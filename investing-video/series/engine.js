@@ -87,3 +87,18 @@ function render(t){
   flash(t);for(let i=1;i<SCENES.length;i++)wipe(t,SCENES[i].at);progressBar(t);
 }
 window.render=render;
+
+// ---- optional host (presenter cut-out). Call loadHost(src) before render; render.js waits for it to load.
+let HOST=null;function loadHost(src){HOST=new Image();HOST.src=src;window.HOST=HOST}
+const HOST_FACE={x:0.443,y:0.13};   // face centre as a fraction of the cut-out (set per photo)
+function hostFull(cx,bottom,h,a=1,t=0,glow='rgba(255,200,61,0.45)'){if(!HOST||!HOST.complete||a<=0.001)return;const w=h*HOST.width/HOST.height;
+  ctx.save();ctx.globalAlpha*=clamp(a);ctx.shadowColor=glow;ctx.shadowBlur=45;ctx.drawImage(HOST,cx-w/2,bottom-h+Math.sin(t*1.6)*4,w,h);ctx.restore()}
+function hostBadge(x,y,r,a=1,t=0,label=null){if(!HOST||!HOST.complete||a<=0.001)return;const sc=eoBack(clamp(a));
+  ctx.save();ctx.globalAlpha*=clamp(a*1.5);ctx.translate(x,y);ctx.scale(sc,sc);
+  ctx.shadowColor='rgba(255,200,61,0.7)';ctx.shadowBlur=35;ctx.fillStyle='#0C1436';ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.shadowBlur=0;
+  ctx.save();ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.clip();const h=r*2/0.36,w=h*HOST.width/HOST.height;
+  const g=ctx.createRadialGradient(0,-r*0.2,0,0,0,r);g.addColorStop(0,'#2A3A7A');g.addColorStop(1,'#0C1436');ctx.fillStyle=g;ctx.fillRect(-r,-r,2*r,2*r);
+  ctx.drawImage(HOST,-HOST_FACE.x*w,-HOST_FACE.y*h-r*0.05,w,h);ctx.restore();
+  const rg=ctx.createLinearGradient(-r,0,r,0);rg.addColorStop(0,'#FF9933');rg.addColorStop(0.5,'#FFC83D');rg.addColorStop(1,'#19C37D');
+  ctx.strokeStyle=rg;ctx.lineWidth=r*0.09;ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.stroke();ctx.restore();
+  if(label)pill(label,x,y+r+34,{bg:'#FFC83D',fg:'#1A0D00',size:22,alpha:clamp(a*1.5),scale:sc})}

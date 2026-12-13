@@ -6,10 +6,11 @@ const { spawn } = require('child_process');
 const path = require('path');
 (async () => {
   const [mode, ...args] = process.argv.slice(2);
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   const page = await browser.newPage({ viewport: { width: +(process.env.VW || 1080), height: +(process.env.VH || 1920) } });
   await page.goto('file://' + path.resolve(__dirname, process.env.HTML || 'video.html'));
   await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => !window.HOST || (window.HOST.complete && window.HOST.naturalWidth > 0));
   const grab = async (t, fmt) => {
     const d = await page.evaluate(([t, fmt]) => { render(t); return document.getElementById('c').toDataURL(fmt, 0.95); }, [t, fmt]);
     return Buffer.from(d.split(',')[1], 'base64');
