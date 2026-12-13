@@ -84,6 +84,8 @@ for T in (x * TS for x in (1.3, 13.5, 23.0)):
     add(chime(1046.5), T, 0.25, -0.2); add(chime(1567.98), T + 0.08, 0.15, 0.2)
     for k in range(10): add(ding(rs.uniform(2200, 4200)), T + 0.1 + rs.uniform(0, 0.9), 0.12, rs.uniform(-0.8, 0.8))
 add(glitch(), 4.0 * TS, 0.25)
+# chai callback card pop + strike-through
+add(boom(), 23.7 * TS, 0.45); add(chime(1318.5), 23.7 * TS, 0.3); add(whoosh(0.2), 24.1 * TS - 0.2, 0.25)
 for k in range(28): add(ding(3000 + k * 40), (9.3 + k * 0.15) * TS, 0.05, 0.3)   # counter ticks
 # final sustained chord
 for f in (261.63, 329.63, 392.0, 523.25): add(pluck(f, 2.5, 0.7), 26.0 * TS + 0.04 * scale.index(f), 0.25)

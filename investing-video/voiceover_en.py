@@ -25,7 +25,7 @@ SCRIPT = [  # (start, latest end, text) on the 27 s timeline
     (18.85, 21.40, "Ten years late... two point three crore less."),
     (21.65, 22.95, "Don't just save money..."),
     (22.98, 23.95, "grow it!"),
-    (24.00, 26.90, "Start your S.I.P. today."),
+    (23.80, 26.95, "Skip a few chais... start your S.I.P. today."),
 ]
 tts = Kokoro(MODEL, VOICES)
 SR = 44100
