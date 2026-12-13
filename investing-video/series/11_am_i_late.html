@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="engine.js"></script><script>
+const CFG={DUR:24,IMP:[[0.02,12],[1.8,30],[16.2,24]],FLASH:[1.8]};
+function racer(y,name,sub,col,yrs,p,a){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.translate(lerp(-200,0,eo3(a)),0);
+  card(540,y,940,230,{stroke:col===C.grn?C.grn:'rgba(255,255,255,0.14)',lw:col===C.grn?4:2,glow:col===C.grn?35:0,glowColor:'rgba(25,195,125,0.5)'});
+  txt(name,110,y-60,{size:48,align:'left'});txt(sub,110,y-12,{size:32,weight:600,color:C.dim,align:'left'});
+  const v=sip(5000,yrs*p);txt(crf(v),970,y-40,{size:62,color:col,align:'right'});
+  ctx.fillStyle='rgba(255,255,255,0.08)';ctx.beginPath();ctx.roundRect(110,y+45,860,34,17);ctx.fill();
+  const w=Math.max(p>0?34:0,860*v/4.67e7);if(w>0){ctx.shadowColor=col;ctx.shadowBlur=22;ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(110,y+45,w,34,17);ctx.fill()}ctx.restore()}
+const SCENES=[
+{at:0,acc:[255,77,94],fn:(u,t)=>{
+  seriesTag('PAISA BADHAO · FIRST JOB');const p=P(u,0,0.3);
+  txt('“I’m 26.',540,500,{size:124,scale:lerp(1.12,1,eo3(p))});
+  txt('Zero savings.',540,640,{size:124,color:C.red,scale:lerp(1.12,1,eo3(p)),glow:25});
+  rise('Am I too late?”',540,800,u,0.7,{size:90,weight:800});
+  slam('NO.',540,1010,u,1.8,{size:280,color:C.grn,glow:50});
+  rise('But here’s why every year counts  ↓',540,1250,u,3.0,{size:50,weight:800,color:C.saf});
+}},
+{at:5,acc:[25,195,125],fn:(u,t)=>{
+  pillIn('₹5,000/MONTH TILL AGE 60',540,230,u,0.1,{bg:C.grn,fg:'#03200F'});
+  const p=eio(P(u,1.0,5.6));
+  racer(470,'If you’d started at 22','38 years of compounding',C.dim,38,p,P(u,0.4,0.8));
+  racer(760,'YOU, starting at 26','34 years — still huge',C.grn,34,p,P(u,0.6,1.0));
+  racer(1050,'If you wait till 30','30 years',C.red,30,p,P(u,0.8,1.2));
+  rise('Starting at 26 still builds ₹2.88 Cr*',540,1290,u,6.0,{size:56,weight:800,color:C.gold});
+  rise('Waiting 4 more years costs ₹1.1 Cr.',540,1380,u,6.6,{size:50,weight:800,color:C.red});
+}},
+{at:14.5,acc:[255,200,61],fn:(u,t)=>{
+  upArrows(u,1200,P(u,1.7,2.2));
+  rise('You can’t change 22.',540,520,u,0.2,{size:84,color:C.dim});
+  rise('You can still beat 30.',540,650,u,0.9,{size:84});
+  slam('26 is EARLY.',540,880,u,1.7,{size:170,color:goldGrad(lerp(-0.2,1.2,P(u,2.1,2.9))),glow:50,glowColor:'rgba(255,170,0,0.8)'});coins(t,16.2,540,880,44,111);
+  rise('Zero savings is a starting point, not a verdict.',540,1080,u,2.6,{size:46,weight:800});
+  rise('Send this to a friend who thinks it’s too late.',540,1220,u,3.4,{size:42,weight:700,color:C.saf});
+  disclaimer(['*Illustrative maths: ₹5,000/month @12% p.a. till 60. Actual returns vary.'],P(u,0.5,1));
+}}];
+render(0);</script></body></html>

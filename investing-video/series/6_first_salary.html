@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="engine.js"></script><script>
+const CFG={DUR:24,IMP:[[0.02,12],[1.9,24],[15.7,26]],FLASH:[15.7]};
+const SEG=[[0.5,C.blue,'50%','NEEDS','₹17,500','rent · food · travel'],[0.3,C.saf,'30%','WANTS','₹10,500','movies · eating out · shopping'],[0.2,C.grn,'20%','FUTURE','₹7,000','emergency fund → investing']];
+const SCENES=[
+{at:0,acc:[255,200,61],fn:(u,t)=>{
+  seriesTag('PAISA BADHAO · FIRST JOB');const p=P(u,0,0.3);
+  txt('Pehli salary:',540,460,{size:90,weight:800,color:C.dim});
+  txt('₹35,000',540,620,{size:210,scale:lerp(1.15,1,eo3(p)),color:goldGrad(lerp(-0.2,1.2,(u*0.5)%1.6)),glow:40,glowColor:'rgba(255,170,0,0.6)'});
+  rise('Kahan jaaye? Where should it go?',540,830,u,0.8,{size:66,weight:800});
+  slam('Use 50 · 30 · 20',540,1030,u,1.9,{size:130,color:C.grn,glow:35});
+  rise('The simplest rule for a first salary  ↓',540,1260,u,3.0,{size:48,weight:800,color:C.saf});
+}},
+{at:5,acc:[90,184,255],fn:(u,t)=>{
+  pillIn('THE 50 · 30 · 20 RULE',540,230,u,0.1,{bg:C.saf,fg:'#1A0D00'});
+  let st=-Math.PI/2;
+  SEG.forEach(([f,col],i)=>{const a=P(u,0.8+i*1.2,1.6+i*1.2);if(a>0){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=110;ctx.shadowColor=col;ctx.shadowBlur=25;
+    ctx.beginPath();ctx.arc(540,700,250,st,st+Math.PI*2*f*eo3(a)-0.03);ctx.stroke();ctx.restore()}st+=Math.PI*2*f});
+  txt('₹35,000',540,690,{size:80,alpha:P(u,0.6,1)});txt('per month',540,755,{size:34,weight:600,color:C.dim,alpha:P(u,0.6,1)});
+  SEG.forEach(([f,col,pc,nm,amt,ex],i)=>{const a=P(u,0.9+i*1.2,1.3+i*1.2);if(a<=0)return;const y=1120+i*150;
+    ctx.save();ctx.translate(lerp(-100,0,eo3(a)),0);card(540,y,940,130,{alpha:a,stroke:col});
+    txt(pc,110,y,{size:56,color:col,align:'left',alpha:a});txt(nm,270,y-22,{size:44,align:'left',alpha:a});txt(ex,270,y+26,{size:30,weight:600,color:C.dim,align:'left',alpha:a,maxW:460});
+    txt(amt,970,y,{size:56,color:col,align:'right',alpha:a});ctx.restore()});
+  rise('Step 1 of FUTURE: 6 months of needs = ₹1.05 L emergency fund',540,1600,u,5.2,{size:38,weight:800,color:C.gold});
+}},
+{at:14.5,acc:[25,195,125],fn:(u,t)=>{
+  upArrows(u,1100,P(u,1.2,1.7),C.grn);
+  rise('₹7,000/month',540,420,u,0.1,{size:130,color:C.grn,glow:25});
+  rise('for 30 years @12%*',540,540,u,0.5,{size:50,weight:700,color:C.dim});
+  slam('₹2.47 CRORE',540,730,u,1.2,{size:190,color:goldGrad(lerp(-0.2,1.2,P(u,1.6,2.4))),glow:50,glowColor:'rgba(255,170,0,0.8)'});coins(t,15.7,540,730,44,61);
+  rise('…from your FIRST salary habit.',540,900,u,2.2,{size:58,weight:800});
+  rise('Pay your future self first.',540,1080,u,3.0,{size:76,color:C.grn,glow:30});
+  rise('Send this to someone who just got their first salary.',540,1230,u,3.8,{size:40,weight:700,color:C.saf});
+  disclaimer(['*Illustrative maths @12% p.a. Actual returns vary.'],P(u,0.5,1));
+}}];
+render(0);</script></body></html>

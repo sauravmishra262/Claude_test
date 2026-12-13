@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="engine.js"></script><script>
+const CFG={DUR:24,IMP:[[0.02,12],[2.3,28],[16.0,24]],FLASH:[2.3]};
+function diya(x,y,s,t,a=1){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.scale(s,s);
+  const fl=1+0.08*Math.sin(t*13)+0.05*Math.sin(t*7.3);const g=ctx.createRadialGradient(0,-70,0,0,-70,160);g.addColorStop(0,'rgba(255,190,60,0.55)');g.addColorStop(1,'rgba(255,190,60,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,-70,160,0,7);ctx.fill();
+  ctx.save();ctx.translate(0,-40);ctx.scale(1,fl);const f=ctx.createLinearGradient(0,-80,0,0);f.addColorStop(0,'#FFF3B0');f.addColorStop(0.6,'#FFB300');f.addColorStop(1,'#FF6A00');
+  ctx.fillStyle=f;ctx.beginPath();ctx.moveTo(0,-90);ctx.quadraticCurveTo(32,-30,0,0);ctx.quadraticCurveTo(-32,-30,0,-90);ctx.fill();ctx.restore();
+  const b=ctx.createLinearGradient(0,-30,0,50);b.addColorStop(0,'#D2691E');b.addColorStop(1,'#7A3410');ctx.fillStyle=b;
+  ctx.beginPath();ctx.moveTo(-120,-30);ctx.quadraticCurveTo(0,-10,120,-30);ctx.quadraticCurveTo(90,50,0,50);ctx.quadraticCurveTo(-90,50,-120,-30);ctx.fill();
+  ctx.fillStyle='#FFC83D';for(let i=-2;i<=2;i++){ctx.beginPath();ctx.arc(i*36,15,7,0,7);ctx.fill()}ctx.restore()}
+const fvA=n=>{let v=0;for(let i=0;i<n;i++)v=(v+25000)*1.12;return v};
+const SCENES=[
+{at:0,acc:[255,170,40],fn:(u,t)=>{
+  seriesTag('PAISA BADHAO · FIRST JOB');const p=P(u,0,0.3);
+  diya(540,450,1.4,t);
+  txt('Diwali bonus: ₹50,000',540,720,{size:104,scale:lerp(1.15,1,eo3(p)),glow:20,glowColor:'rgba(255,200,61,0.5)'});
+  rise('Ek weekend mein khatam?',540,870,u,0.8,{size:66,weight:800,color:C.dim});
+  rise('Or…',540,990,u,1.7,{size:70,weight:800});
+  slam('₹67 LAKH?',540,1150,u,2.3,{size:200,color:goldGrad(lerp(-0.2,1.2,P(u,2.7,3.5))),glow:50,glowColor:'rgba(255,170,0,0.8)'});coins(t,2.3,540,1150,44,71);
+  rise('Here’s the maths  ↓',540,1380,u,3.3,{size:52,weight:800,color:C.saf});
+}},
+{at:5,acc:[255,153,51],fn:(u,t)=>{
+  pillIn('THE 50:50 DIWALI RULE',540,230,u,0.1,{bg:C.saf,fg:'#1A0D00'});
+  [['CELEBRATE','₹25,000','sweets · gifts · family',C.saf,290,0.6],['INVEST','₹25,000','every single Diwali',C.grn,790,1.1]].forEach(([h,v,s,col,x,d])=>{const a=P(u,d,d+0.35);if(a<=0)return;
+    ctx.save();ctx.translate(x,520);ctx.scale(eoBack(a),eoBack(a));ctx.translate(-x,-520);card(x,520,460,280,{alpha:a,stroke:col,lw:4,glow:30,glowColor:col});
+    txt(h,x,430,{size:40,color:col,spacing:4,alpha:a});txt(v,x,520,{size:84,alpha:a});txt(s,x,600,{size:30,weight:600,color:C.dim,alpha:a,maxW:400});ctx.restore()});
+  const Y=30*eio(P(u,2.2,7.8)),n=Math.min(30,Math.floor(Y)+1),ya=P(u,2.0,2.3);
+  txt('Diwali #'+n,540,820,{size:70,alpha:ya});txt('Your invested half has become',540,920,{size:40,weight:600,color:C.dim,alpha:ya});
+  const v=lerp(fvA(Math.max(0,n-1)),fvA(n),clamp(Y-Math.floor(Y)));
+  txt(inr(v),540,1040,{size:130,color:C.gold,alpha:ya,glow:30});
+  for(let i=0;i<30;i++){const x=150+(i%10)*87,y=1250+Math.floor(i/10)*110;const lit=i<n&&ya>0;diya(x,y,0.28,t+i,lit?1:0.18*ya)}
+}},
+{at:14.5,acc:[25,195,125],fn:(u,t)=>{
+  rise('Celebrate fully.',540,470,u,0.1,{size:96});
+  rise('Invest half.',540,590,u,0.7,{size:96,color:C.grn,glow:25});
+  slam('₹67.6 LAKH',540,800,u,1.5,{size:180,color:goldGrad(lerp(-0.2,1.2,P(u,1.9,2.7))),glow:50,glowColor:'rgba(255,170,0,0.8)'});coins(t,16.0,540,800,40,72);
+  rise('after 30 Diwalis*',540,950,u,2.2,{size:52,weight:700,color:C.dim});
+  rise('Shubh Labh. Literally.',540,1140,u,3.0,{size:84,color:C.saf,glow:30});
+  rise('Send this before the bonus hits.',540,1290,u,3.8,{size:42,weight:700});
+  disclaimer(['*Illustrative maths: ₹25,000 invested every year @12% p.a. Actual returns vary.'],P(u,0.5,1));
+}}];
+render(0);</script></body></html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="engine.js"></script><script>
+const CFG={DUR:24,IMP:[[0.02,12],[1.7,26],[8.8,22],[16.1,18]],FLASH:[]};
+const SCENES=[
+{at:0,acc:[255,77,94],fn:(u,t)=>{
+  seriesTag('PAISA BADHAO · FIRST JOB');const p=P(u,0,0.3);
+  txt('New bike: ₹1,20,000',540,520,{size:110,scale:lerp(1.15,1,eo3(p)),glow:20,glowColor:'rgba(255,255,255,0.3)'});
+  rise('On a 3-year EMI, you actually pay',540,680,u,0.7,{size:56,weight:800,color:C.dim});
+  slam('₹1,45,558',540,850,u,1.7,{size:180,color:C.red,glow:40});
+  rise('Add a phone EMI… and then?',540,1030,u,2.6,{size:60,weight:800});
+  rise('Let’s do the EMI maths  ↓',540,1240,u,3.4,{size:50,weight:800,color:C.saf});
+}},
+{at:5,acc:[255,153,51],fn:(u,t)=>{
+  pillIn('THE EMI STACK',540,230,u,0.1,{bg:C.saf,fg:'#1A0D00'});
+  const X=330,W2=320,T=420,B=1320,Hh=B-T,ya=P(u,0.4,0.8);
+  txt('Salary ₹35,000',X,370,{size:46,alpha:ya});
+  card(X,(T+B)/2,W2,Hh,{alpha:ya,r:24,fill:'rgba(255,255,255,0.06)'});
+  const blocks=[['Bike EMI','₹4,043',4043,C.red,1.2],['Phone EMI','₹7,221',7221,C.saf,2.4]];let acc=0;
+  blocks.forEach(([nm,amt,v,col,at])=>{const a=P(u,at,at+0.5);if(a<=0)return;const h=Hh*v/35000*eoBack(a),y=B-acc-h;
+    ctx.save();ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=25;ctx.beginPath();ctx.roundRect(X-W2/2+8,y,W2-16,h-6,14);ctx.fill();ctx.restore();
+    txt(nm,560,y+h/2-24,{size:44,align:'left',alpha:a});txt(amt+'/month',560,y+h/2+28,{size:40,color:col,align:'left',alpha:a});acc+=Hh*v/35000});
+  const r=P(u,3.4,3.8);if(r>0){const y=B-acc;ctx.save();ctx.globalAlpha=r;ctx.setLineDash([12,10]);ctx.strokeStyle=C.wh;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X-W2/2,y);ctx.lineTo(1000,y);ctx.stroke();ctx.restore()}
+  slam('32% of salary — GONE',540,1460,u,3.8,{size:96,color:C.red,glow:35});
+  rise('…before rent, food or savings.',540,1570,u,4.6,{size:50,weight:800,color:C.dim});
+}},
+{at:14.5,acc:[255,200,61],fn:(u,t)=>{
+  [['Bike price','₹1,20,000',C.wh],['Interest (13%, 3 yrs)','+ ₹25,558',C.red],['Total you pay','₹1,45,558',C.gold]].forEach(([l,v,col],i)=>{const a=P(u,0.2+i*0.5,0.6+i*0.5);if(a<=0)return;const y=380+i*140;
+    ctx.save();ctx.translate(lerp(-120,0,eo3(a)),0);card(540,y,900,110,{alpha:a});txt(l,130,y,{size:46,weight:700,color:C.dim,align:'left',alpha:a});txt(v,950,y,{size:58,color:col,align:'right',alpha:a});ctx.restore()});
+  slam('EMI makes things affordable.',540,860,u,1.6,{size:72,from:1.6});
+  slam('Not cheap.',540,980,u,2.2,{size:150,color:goldGrad(lerp(-0.2,1.2,P(u,2.6,3.4))),glow:45,glowColor:'rgba(255,170,0,0.7)'});
+  rise('A common rule of thumb: keep total EMIs under 20% of salary.',540,1170,u,3.2,{size:38,weight:800,color:C.grn});
+  rise('Tag the friend with 3 EMIs running.',540,1290,u,3.9,{size:42,weight:700,color:C.saf});
+  disclaimer(['Illustrative: ₹1.2 L @13% for 3 yrs; ₹80,000 @15% for 1 yr. Rates vary.'],P(u,0.5,1));
+}}];
+render(0);</script></body></html>
