@@ -1,7 +1,8 @@
 # Synthesises an original 120 BPM soundtrack + SFX synced to video.html.
 import numpy as np, wave, sys
+TS = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0   # time stretch: 30/27 slows the 27s cut to 30s
 from scipy.signal import butter, sosfilt
-SR = 44100; DUR = 27.6; N = int(SR * DUR)
+SR = 44100; DUR = 27.6 * TS; N = int(SR * DUR)
 L = np.zeros(N); R = np.zeros(N)
 rs = np.random.default_rng(3)
 def add(sig, t, gain=1.0, pan=0.0):
@@ -48,24 +49,24 @@ def glitch():
     t = tt(0.5); f = np.repeat(rs.uniform(150, 1500, 25), len(t) // 25 + 1)[:len(t)]
     return np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (rs.random(len(t)) > 0.3) * np.exp(-t * 5) * 0.5
 
-beat = 0.5
+beat = 0.5 * TS
 CH = [(130.81, 65.41), (110.0, 55.0), (87.31, 87.31 / 2 * 2), (98.0, 49.0)]  # C Am F G (pluck ref, bass)
 scale = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99]  # Bhoopali: S R G P D
 mel = rs.integers(0, len(scale), 200)
-transitions = [3.5, 8.5, 15.0, 21.5]
-for b in range(int(27 / beat)):
-    t = b * beat; bar = int(t // 2) % 4; S2 = 3.5 <= t < 8.5
-    pre = any(T - 0.5 <= t < T for T in transitions)
-    if not pre and (not S2 or b % 2 == 0) and t < 26.5: add(kick(), t, 0.9)
-    if b % 2 == 1 and not pre and t < 26.5: add(clap(), t, 0.35, 0.1)
-    add(hat(), t + 0.25, 0.18, 0.4); add(hat(), t, 0.08, -0.4)
+transitions = [x * TS for x in (3.5, 8.5, 15.0, 21.5)]
+for b in range(54):
+    t = b * beat; st = t / TS; bar = int(st // 2) % 4; S2 = 3.5 <= st < 8.5
+    pre = any(T - beat <= t < T for T in transitions)
+    if not pre and (not S2 or b % 2 == 0) and st < 26.5: add(kick(), t, 0.9)
+    if b % 2 == 1 and not pre and st < 26.5: add(clap(), t, 0.35, 0.1)
+    add(hat(), t + beat / 2, 0.18, 0.4); add(hat(), t, 0.08, -0.4)
     bf = CH[bar][1]
-    for k in (0, 0.25):
-        if t + k < 26.5: add(bass(bf * (2 if S2 else 1) if bar != 2 else 43.65), t + k + 0.02, 0.45 if not S2 else 0.3)
+    for k in (0, beat / 2):
+        if st + k / TS < 26.5: add(bass(bf * (2 if S2 else 1) if bar != 2 else 43.65, 0.24 * TS), t + k + 0.02, 0.45 if not S2 else 0.3)
     # melody: 8th notes, sparser in the inflation scene
-    for k in (0, 0.25):
+    for k in (0, beat / 2):
         idx = b * 2 + (1 if k else 0)
-        if t + k > 26.4: continue
+        if st + k / TS > 26.4: continue
         if S2 and idx % 3: continue
         if rs.random() < 0.25: continue
         f = scale[mel[idx]] * (0.5 if S2 else 1)
@@ -77,15 +78,15 @@ drone *= 0.5 + 0.5 * np.sin(2 * np.pi * 0.5 * t) ** 2
 drone = lp(drone, 2500) * 0.035 * np.minimum(1, t / 0.3) * np.clip((DUR - t) / 1.0, 0, 1)
 L += drone; R += drone
 # SFX
-for T in transitions: add(whoosh(), T - 0.55, 0.35)
-for T, g in ((0.0, 0.7), (1.3, 1.0), (4.0, 0.6), (7.8, 0.4), (13.5, 0.7), (19.5, 0.9), (23.0, 1.0)): add(boom(), T, g)
-for T in (1.3, 13.5, 23.0):
+for T in transitions: add(whoosh(0.55 * TS), T - 0.55 * TS, 0.35)
+for T, g in ((0.0, 0.7), (1.3, 1.0), (4.0, 0.6), (7.8, 0.4), (13.5, 0.7), (19.5, 0.9), (23.0, 1.0)): add(boom(), T * TS, g)
+for T in (x * TS for x in (1.3, 13.5, 23.0)):
     add(chime(1046.5), T, 0.25, -0.2); add(chime(1567.98), T + 0.08, 0.15, 0.2)
     for k in range(10): add(ding(rs.uniform(2200, 4200)), T + 0.1 + rs.uniform(0, 0.9), 0.12, rs.uniform(-0.8, 0.8))
-add(glitch(), 4.0, 0.25)
-for k in range(28): add(ding(3000 + k * 40), 9.3 + k * 0.15, 0.05, 0.3)   # counter ticks
+add(glitch(), 4.0 * TS, 0.25)
+for k in range(28): add(ding(3000 + k * 40), (9.3 + k * 0.15) * TS, 0.05, 0.3)   # counter ticks
 # final sustained chord
-for f in (261.63, 329.63, 392.0, 523.25): add(pluck(f, 2.5, 0.7), 26.0 + 0.04 * scale.index(f) if f in scale else 26.0, 0.25)
+for f in (261.63, 329.63, 392.0, 523.25): add(pluck(f, 2.5, 0.7), 26.0 * TS + 0.04 * scale.index(f), 0.25)
 mix = np.stack([L, R], 1); mix = np.tanh(mix * 1.1); mix /= np.abs(mix).max() / 0.89
 fade = np.clip((DUR - np.arange(N) / SR) / 0.8, 0, 1)[:, None]; mix *= fade
 with wave.open(sys.argv[1], 'wb') as w:

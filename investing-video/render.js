@@ -1,5 +1,5 @@
 // Usage: node render.js preview t1 t2 ...   -> PNG stills
-//        node render.js video audio.wav out.mp4
+//        node render.js video audio.wav out.mp4   (env TS=1.111 stretches time, e.g. 27s -> 30s)
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
@@ -17,12 +17,12 @@ const path = require('path');
     const fs = require('fs'); const out = process.env.OUT || '.';
     for (const t of args) fs.writeFileSync(path.join(out, `frame_${t}.png`), await grab(+t, 'image/png'));
   } else {
-    const [audio, out] = args, FPS = 30, N = 27 * FPS;
+    const [audio, out] = args, FPS = 30, TS = +(process.env.TS || 1), N = Math.round(27 * TS * FPS);
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
       '-i', audio, '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
       '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     for (let f = 0; f < N; f++) {
-      if (!ff.stdin.write(await grab(f / FPS, 'image/jpeg'))) await new Promise(r => ff.stdin.once('drain', r));
+      if (!ff.stdin.write(await grab(f / FPS / TS, 'image/jpeg'))) await new Promise(r => ff.stdin.once('drain', r));
       if (f % 90 === 0) console.log('frame', f, '/', N);
     }
     ff.stdin.end(); await new Promise(r => ff.on('close', r));
