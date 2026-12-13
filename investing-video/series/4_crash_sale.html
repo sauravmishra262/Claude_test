@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="engine.js"></script><script>
+const CFG={DUR:24,IMP:[[0.02,12],[2.6,26],[17.0,24]],FLASH:[17.0]};
+const NAV=[100,80,60,80,100];
+const SCENES=[
+{at:0,acc:[255,77,94],fn:(u,t)=>{
+  seriesTag('PAISA BADHAO');
+  const dp=P(u,-0.6,2.4),pts=[[160,250],[380,360],[540,470],[700,360],[920,250]];
+  ctx.save();ctx.lineWidth=12;ctx.lineCap='round';ctx.lineJoin='round';const n=dp*4;
+  for(let i=0;i<4;i++){const f=clamp(n-i);if(f<=0)break;const[a,b]=[pts[i],pts[i+1]];ctx.strokeStyle=i<2?C.red:C.grn;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=25;
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(lerp(a[0],b[0],f),lerp(a[1],b[1],f));ctx.stroke()}ctx.restore();
+  const p=P(u,0,0.3);txt('Market crashed 40%.',540,640,{size:110,color:C.red,scale:lerp(1.15,1,eo3(p)),glow:25});
+  rise('Then came back to the same level.',540,780,u,0.9,{size:58,weight:800});
+  rise('Lump-sum investor: 0% gain.',540,920,u,1.8,{size:54,weight:700,color:C.dim});
+  slam('SIP investor: +23%',540,1080,u,2.6,{size:118,color:C.grn,glow:40});
+  rise('How?  ↓',540,1300,u,3.6,{size:58,weight:800,color:C.saf});
+}},
+{at:5,acc:[255,153,51],fn:(u,t)=>{
+  pillIn('₹1,000 SIP EVERY MONTH',540,230,u,0.1,{bg:C.saf,fg:'#1A0D00'});
+  const xs=[180,360,540,720,900],Y=v=>560+(100-v)*6;
+  const lp=P(u,0.8,0.8+5*1.3);ctx.save();ctx.strokeStyle='rgba(255,255,255,0.5)';ctx.lineWidth=6;ctx.setLineDash([12,10]);ctx.beginPath();
+  for(let i=0;i<5;i++){const f=clamp(lp*4.6-i);if(i&&f<=0)break;i?ctx.lineTo(lerp(xs[i-1],xs[i],Math.min(1,f*1.5)),lerp(Y(NAV[i-1]),Y(NAV[i]),Math.min(1,f*1.5))):ctx.moveTo(xs[0],Y(NAV[0]))}ctx.stroke();ctx.restore();
+  NAV.forEach((nv,i)=>{const at=1.0+i*1.3,a=P(u,at,at+0.35);if(a<=0)return;const x=xs[i],col=nv<100?C.gold:C.wh;
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,Y(nv),14*eoBack(a),0,7);ctx.fill();
+    txt('₹'+nv,x,Y(nv)-48,{size:40,color:col,alpha:a});txt('M'+(i+1),x,Y(nv)+46,{size:28,weight:600,color:C.dim,alpha:a});
+    const units=1000/nv,nc=Math.round(units/2.5);for(let k=0;k<nc;k++){const ca=P(u,at+0.1+k*0.06,at+0.3+k*0.06);if(ca>0)drawCoin(x,lerp(1180,1240,1-eo3(ca))-k*44,30,0.3,ca)}
+    txt(String(Math.round(units*10)/10),x,1300,{size:52,color:col,alpha:a,maxW:170});txt('units',x,1350,{size:30,weight:600,color:C.dim,alpha:a})});
+  rise('Crash = MORE units for the same ₹1,000',540,1450,u,3.9,{size:52,weight:800,color:C.gold});
+  rise('Total: 61.7 units',540,1570,u,7.4,{size:70});
+}},
+{at:15,acc:[25,195,125],fn:(u,t)=>{
+  [['Invested','₹5,000'],['Units bought','61.7'],['Value at ₹100','₹6,167']].forEach(([l,v],i)=>{const a=P(u,0.3+i*0.5,0.7+i*0.5);if(a<=0)return;const y=380+i*140;
+    ctx.save();ctx.translate(lerp(-120,0,eo3(a)),0);card(540,y,840,110,{alpha:a});txt(l,160,y,{size:50,weight:700,color:C.dim,align:'left',alpha:a});txt(v,920,y,{size:60,align:'right',alpha:a});ctx.restore()});
+  slam('+23% PROFIT',540,1020,u,2.0,{size:150,color:C.grn,glow:40});coins(t,17.0,540,1020,36,13);
+  rise('…while the market went NOWHERE.',540,1160,u,2.7,{size:50,weight:800,color:C.dim});
+  rise('Market crash = SALE.',540,1330,u,3.5,{size:84,color:C.gold,glow:25});
+  rise('Don’t stop your SIP.',540,1440,u,4.1,{size:72});
+  disclaimer(['Simplified illustration; real NAVs and returns vary.','Mutual fund investments are subject to market risks. Not financial advice.'],P(u,0.5,1));
+}}];
+render(0);</script></body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="engine.js"></script><script>
+const CFG={DUR:24,IMP:[[0.02,12],[2.3,28],[12.4,16]],FLASH:[2.3]};
+const FL=[0],ST=[0];(()=>{let a=0,b=0;for(let m=0;m<240;m++){const y=Math.floor(m/12);a=(a+5000)*1.01;b=(b+5000*Math.pow(1.1,y))*1.01;FL.push(a);ST.push(b)}})();
+const at=(arr,y)=>{const m=clamp(y*12,0,240),i=Math.floor(m),f=m-i;return i>=240?arr[240]:lerp(arr[i],arr[i+1],f)};
+const SCENES=[
+{at:0,acc:[255,200,61],fn:(u,t)=>{
+  seriesTag('PAISA BADHAO');const p=P(u,0,0.3);
+  txt('Same ₹5,000 SIP.',540,540,{size:120,scale:lerp(1.15,1,eo3(p)),glow:20,glowColor:'rgba(255,200,61,0.5)'});
+  rise('Person A ends with ₹50 lakh.',540,760,u,0.6,{size:66,weight:800,color:C.dim});
+  rise('Person B ends with…',540,900,u,1.6,{size:66,weight:800});
+  slam('₹1 CRORE',540,1080,u,2.3,{size:210,color:goldGrad(lerp(-0.2,1.2,P(u,2.7,3.5))),glow:50,glowColor:'rgba(255,170,0,0.8)'});
+  coins(t,2.3,540,1080,44,5);
+  rise('One setting made the difference  ↓',540,1320,u,3.3,{size:50,weight:800,color:C.saf});
+}},
+{at:5,acc:[255,153,51],fn:(u,t)=>{
+  pillIn('THE SETTING: STEP-UP SIP',540,230,u,0.1,{bg:C.saf,fg:'#1A0D00'});
+  rise('Increase your SIP by 10% every year',540,350,u,0.4,{size:52,weight:800});
+  rise('(as your salary grows)',540,420,u,0.7,{size:40,weight:600,color:C.dim});
+  const L=150,R=950,T=560,B=1180,MAX=1.05e7,X=y=>L+(R-L)*y/20,Yp=v=>B-(B-T)*v/MAX,ca=P(u,0.8,1.2);
+  ctx.save();ctx.globalAlpha=ca;ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.lineWidth=2;
+  for(const[v,l]of[[2.5e6,'25L'],[5e6,'50L'],[7.5e6,'75L'],[1e7,'1Cr']]){ctx.beginPath();ctx.moveTo(L,Yp(v));ctx.lineTo(R,Yp(v));ctx.stroke();txt(l,L-18,Yp(v),{size:28,weight:600,color:C.dim,align:'right'})}
+  ctx.strokeStyle='rgba(255,255,255,0.3)';ctx.beginPath();ctx.moveTo(L,T-20);ctx.lineTo(L,B);ctx.lineTo(R+10,B);ctx.stroke();
+  for(const y of[0,5,10,15,20])txt('Yr '+y,X(y),B+36,{size:28,weight:600,color:C.dim});ctx.restore();
+  const Y=20*eio(P(u,1.2,7.0));
+  if(Y>0.02){for(const[arr,col,w]of[[FL,'rgba(244,246,255,0.75)',7],[ST,C.gold,10]]){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineJoin='round';if(arr===ST){ctx.shadowColor=C.gold;ctx.shadowBlur=25}
+      ctx.beginPath();for(let y=0;y<=Y;y+=Math.min(0.1,Y/50)){const px=X(y),py=Yp(at(arr,y));y?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.lineTo(X(Y),Yp(at(arr,Y)));ctx.stroke();ctx.restore();
+      ctx.fillStyle=arr===ST?C.gold:C.wh;ctx.beginPath();ctx.arc(X(Y),Yp(at(arr,Y)),12,0,7);ctx.fill()}
+    txt(lk(at(ST,Y)),X(Y)-20,Yp(at(ST,Y))-45,{size:44,color:C.gold,align:'right'});
+    txt(lk(at(FL,Y)),X(Y)-20,Yp(at(FL,Y))+45,{size:40,color:C.wh,align:'right',alpha:P(Y,3,5)});
+  }
+  const ta=P(u,1.2,1.5);txt('Step-up SIP this year:',540,1300,{size:40,weight:700,color:C.dim,alpha:ta});
+  txt(inr(5000*Math.pow(1.1,Math.min(19,Math.floor(Y))))+'/month',540,1375,{size:66,color:C.gold,alpha:ta});
+  txt('Flat SIP stays at ₹5,000/month',540,1450,{size:38,weight:600,color:C.dim,alpha:ta});
+  slam('≈ 2× the final amount',540,1600,u,7.4,{size:92,color:C.grn,glow:30});
+}},
+{at:14.5,acc:[25,195,125],fn:(u,t)=>{
+  pillIn('THE FULL PICTURE',540,240,u,0.1,{bg:C.grn,fg:'#03200F'});
+  [['FLAT SIP','₹12 L','₹50 L',C.wh,290,0.4],['STEP-UP 10%','₹34 L','₹99 L',C.gold,790,0.9]].forEach(([h,inv,got,col,x,d])=>{const a=P(u,d,d+0.35);if(a<=0)return;
+    ctx.save();ctx.translate(x,620);ctx.scale(eoBack(a),eoBack(a));ctx.translate(-x,-620);
+    card(x,620,460,520,{alpha:a,stroke:col,lw:col===C.gold?5:2,glow:col===C.gold?40:0,glowColor:'rgba(255,200,61,0.6)'});
+    txt(h,x,430,{size:44,color:col,spacing:3,alpha:a,maxW:400});txt('You invest',x,540,{size:36,weight:600,color:C.dim,alpha:a});txt(inv,x,605,{size:72,alpha:a});
+    txt('You get',x,710,{size:36,weight:600,color:C.dim,alpha:a});txt(got,x,780,{size:96,color:col===C.gold?C.gold:C.wh,alpha:a,glow:col===C.gold?30:0});ctx.restore()});
+  rise('Your salary grows every year.',540,1020,u,2.0,{size:56,weight:800});
+  rise('Let your SIP grow with it.',540,1110,u,2.5,{size:70,color:C.gold,glow:25});
+  button('Turn on Step-Up today  →',540,1320,u,3.4,t);
+  disclaimer(['Illustrative: ₹5,000/month for 20 yrs @12% p.a.; step-up of 10% every year.','Mutual fund investments are subject to market risks. Not financial advice.'],P(u,0.5,1));
+}}];
+render(0);</script></body></html>

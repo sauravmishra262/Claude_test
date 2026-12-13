@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="engine.js"></script><script>
+const CFG={DUR:24,IMP:[[0.02,12],[2.3,28],[17.3,28]],FLASH:[17.3]};
+const AGES=[[25,1540],[30,2833],[35,5270],[40,10009],[45,19819]],COLS=['#19C37D','#8BD34E','#FFC83D','#FF9933','#FF4D5E'];
+function tag(x,y,s,col,sc){if(sc<=0)return;ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);ctx.font=`900 40px ${F}`;const w=ctx.measureText(s).width+60;
+  ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=20;ctx.beginPath();ctx.moveTo(-w/2-24,0);ctx.lineTo(-w/2,-34);ctx.lineTo(w/2,-34);ctx.lineTo(w/2,34);ctx.lineTo(-w/2,34);ctx.closePath();ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle='#0C1436';ctx.beginPath();ctx.arc(-w/2-4,0,7,0,7);ctx.fill();ctx.fillStyle='#0C1436';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,8,2);ctx.restore()}
+const SCENES=[
+{at:0,acc:[255,200,61],fn:(u,t)=>{
+  seriesTag('PAISA BADHAO');const p=P(u,0,0.3);
+  txt('₹1 CRORE by 60?',540,520,{size:140,scale:lerp(1.15,1,eo3(p)),color:goldGrad(lerp(-0.2,1.2,(u*0.5)%1.6)),glow:40,glowColor:'rgba(255,170,0,0.6)'});
+  rise('Start at 25:',540,760,u,0.8,{size:60,weight:800,color:C.dim});rise('₹1,540/month',540,860,u,1.1,{size:110,color:C.grn,glow:20});
+  rise('Start at 45:',540,1040,u,2.0,{size:60,weight:800,color:C.dim});slam('₹19,819/month',540,1150,u,2.3,{size:120,color:C.red,glow:35});
+  rise('Your age is the price tag  ↓',540,1380,u,3.4,{size:52,weight:800,color:C.saf});
+}},
+{at:5,acc:[255,153,51],fn:(u,t)=>{
+  pillIn('MONTHLY SIP NEEDED FOR ₹1 CR AT 60',540,230,u,0.1,{bg:C.saf,fg:'#1A0D00',size:30});
+  const xs=[160,350,540,730,920],base=1350,maxH=760;
+  ctx.strokeStyle='rgba(255,255,255,0.3)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(70,base);ctx.lineTo(1010,base);ctx.stroke();
+  AGES.forEach(([age,amt],i)=>{const at=0.8+i*1.2,a=P(u,at,at+0.7);if(a<=0)return;const h=maxH*amt/19819*eo3(a),x=xs[i],col=COLS[i];
+    const g=ctx.createLinearGradient(0,base-h,0,base);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,255,255,0.05)');ctx.fillStyle=g;ctx.shadowColor=col;ctx.shadowBlur=25;
+    ctx.beginPath();ctx.roundRect(x-60,base-h,120,h,[18,18,0,0]);ctx.fill();ctx.shadowBlur=0;
+    tag(x,base-h-60,inr(amt*eo3(a)),col,eoBack(P(u,at+0.3,at+0.6))*0.82);
+    txt('Age '+age,x,base+50,{size:40,alpha:P(u,at,at+0.3)})});
+  rise('Wait 5 years → the price nearly DOUBLES',540,1530,u,7.2,{size:54,weight:800,color:C.gold});
+}},
+{at:15,acc:[25,195,125],fn:(u,t)=>{
+  upArrows(u,1200,P(u,2.3,2.8));
+  rise('Every year you wait',540,520,u,0.2,{size:80});rise('makes it costlier.',540,630,u,0.7,{size:80,color:C.red});
+  slam('Best day to start?',540,840,u,1.6,{size:90,from:1.8});
+  slam('TODAY.',540,1010,u,2.3,{size:230,color:goldGrad(lerp(-0.2,1.2,(u*0.45)%1.6)),glow:55,glowColor:'rgba(255,170,0,0.8)'});coins(t,17.3,540,1010,46,21);
+  button('Start a SIP today  →',540,1300,u,3.2,t);
+  rise('Start small. Increase later. Just start.',540,1450,u,3.8,{size:44,weight:700,color:C.dim});
+  disclaimer(['Monthly SIP to reach ₹1 Cr by age 60 @12% p.a. Illustrative.','Mutual fund investments are subject to market risks. Not financial advice.'],P(u,0.5,1));
+}}];
+render(0);</script></body></html>

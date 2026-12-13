@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="engine.js"></script><script>
+const CFG={DUR:23.5,IMP:[[0.02,12],[2.0,26],[13.4,18],[15.3,22]],FLASH:[2.0]};
+const LANES=[['Savings account','~3% p.a.',0.03,C.red,23.45,'~24 yrs'],['Fixed deposit','~7% p.a.',0.07,C.saf,10.24,'~10 yrs'],['Equity mutual fund','~12% p.a.*',0.12,C.grn,6.12,'~6 yrs']];
+const SCENES=[
+{at:0,acc:[255,200,61],fn:(u,t)=>{
+  seriesTag('PAISA BADHAO');
+  const p=P(u,0,0.3);drawCoin(400,370,95,Math.sin(t*2)*0.4,1);
+  const p2=P(u,0.3,0.6);if(p2>0){txt('→',540,370,{size:90,alpha:p2});drawCoin(680,370,95*eoBack(p2),Math.sin(t*2+1)*0.4,1);drawCoin(700,340,95*eoBack(p2),Math.sin(t*2+2)*0.4,1)}
+  txt('Your ₹1 lakh',540,640,{size:130,scale:lerp(1.15,1,eo3(p)),glow:20,glowColor:'rgba(255,200,61,0.5)'});
+  txt('will double.',540,780,{size:100,scale:lerp(1.15,1,eo3(p))});
+  rise('But in 24 years…',540,1000,u,0.9,{size:84,color:C.red});
+  slam('…or just 6?',540,1160,u,2.0,{size:150,color:C.grn,glow:40});
+  rise('It depends where it sits  ↓',540,1400,u,3.0,{size:52,weight:800,color:C.saf});
+}},
+{at:4.8,acc:[255,153,51],fn:(u,t)=>{
+  pillIn('SAME ₹1 LAKH · 3 PLACES',540,230,u,0.1,{bg:C.saf,fg:'#1A0D00'});
+  const Y=24*eio(P(u,1.2,8.2));
+  txt('YEAR '+Math.floor(Y),540,370,{size:110,alpha:P(u,0.5,0.9)});
+  LANES.forEach(([nm,rt,r,col,dbl,dl],i)=>{const y=640+i*290,a=P(u,0.4+i*0.25,0.8+i*0.25);if(a<=0)return;
+    ctx.save();ctx.globalAlpha=a;card(540,y,960,250,{});
+    txt(nm,110,y-75,{size:50,align:'left'});txt(rt,110,y-25,{size:36,weight:600,color:C.dim,align:'left'});
+    const v=1e5*Math.pow(1+r,Y);txt(lk(v),970,y-55,{size:64,color:col,align:'right'});
+    ctx.fillStyle='rgba(255,255,255,0.08)';ctx.beginPath();ctx.roundRect(100,y+25,880,30,15);ctx.fill();
+    ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=20;ctx.beginPath();ctx.roundRect(100,y+25,Math.max(30,880*v/15.2e5),30,15);ctx.fill();ctx.shadowBlur=0;
+    if(Y>=dbl){const b=P(Y,dbl,dbl+1.2);txt('DOUBLED in '+dl,110,y+90,{size:34,weight:800,color:col,align:'left',alpha:b,spacing:2})}
+    ctx.restore()});
+  rise('Same ₹1 lakh. Same 24 years.',540,1560,u,8.3,{size:52,weight:800});
+  slam('7.5× difference.',540,1680,u,8.6,{size:100,color:goldGrad(lerp(-0.2,1.2,P(u,9,9.8))),glow:35});
+}},
+{at:15,acc:[25,195,125],fn:(u,t)=>{
+  pillIn('THE SHORTCUT',540,300,u,0.1,{bg:C.grn,fg:'#03200F'});
+  slam('RULE OF 72',540,470,u,0.3,{size:170,color:goldGrad(lerp(-0.2,1.2,P(u,0.8,1.6))),glow:40,glowColor:'rgba(255,170,0,0.7)'});
+  rise('72 ÷ return % = years to double',540,620,u,0.9,{size:52,weight:700});
+  [['72 ÷ 3','= 24 yrs',C.red],['72 ÷ 7','≈ 10 yrs',C.saf],['72 ÷ 12','= 6 yrs',C.grn]].forEach(([l,r,col],i)=>{const a=P(u,1.8+i*0.7,2.2+i*0.7);if(a<=0)return;const y=820+i*150;
+    ctx.save();ctx.translate(lerp(-120,0,eo3(a)),0);card(540,y,800,120,{alpha:a,stroke:col});txt(l,200,y,{size:64,align:'left',alpha:a});txt(r,880,y,{size:64,color:col,align:'right',alpha:a});ctx.restore()});
+  rise('Check the rate before you park your money.',540,1330,u,4.2,{size:46,weight:800,color:C.saf});
+  rise('Save this. Share it with family.',540,1430,u,4.8,{size:44,weight:700});
+  disclaimer(['*Illustrative rates. Equity returns are not guaranteed and can be negative.','Mutual fund investments are subject to market risks. Not financial advice.'],P(u,1,1.5));
+}}];
+render(0);</script></body></html>
