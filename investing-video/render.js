@@ -1,5 +1,5 @@
 // Usage: node render.js preview t1 t2 ...   -> PNG stills
-//        node render.js video audio.wav out.mp4   (env TS=1.111 stretches time, e.g. 27s -> 30s)
+//        node render.js video audio.wav out.mp4   (env TS stretches time: 32/27 for the 32s main cut, 30/27 for the voiceover cuts)
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
