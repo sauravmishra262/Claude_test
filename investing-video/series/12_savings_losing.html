@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="engine.js"></script><script>
+const CFG={DUR:12,IMP:[[0.02,12],[3.8,28],[8.9,30]],FLASH:[8.9]};
+const SCENES=[
+{at:0,acc:[255,77,94],fn:(u,t)=>{
+  seriesTag('PAISA BADHAO');const p=P(u,0,0.3);
+  txt('Your savings account',540,560,{size:96,scale:lerp(1.12,1,eo3(p))});
+  txt('is LOSING money.',540,690,{size:120,color:C.red,scale:lerp(1.12,1,eo3(p)),glow:30});
+  rise('₹1 lakh, sitting for 1 year:',540,880,u,0.8,{size:52,weight:800,color:C.dim});
+  [['Bank interest (3%)','+ ₹3,000',C.grn,1.5],['Inflation (6%)','− ₹6,000',C.red,2.5]].forEach(([l,v,col,at],i)=>{const a=P(u,at,at+0.35);if(a<=0)return;const y=1030+i*150;
+    ctx.save();ctx.translate(lerp(-120,0,eo3(a)),0);card(540,y,900,120,{alpha:a,stroke:col,lw:3});txt(l,130,y,{size:46,weight:800,align:'left',alpha:a});txt(v,950,y,{size:64,color:col,align:'right',alpha:a});ctx.restore()});
+  slam('≈ −₹3,000',540,1420,u,3.8,{size:170,color:C.red,glow:40});
+  rise('of buying power. Every year.',540,1560,u,4.5,{size:52,weight:800});
+}},
+{at:6.5,acc:[255,200,61],fn:(u,t)=>{
+  upArrows(u,1300,P(u,2.4,2.9));
+  rise('Saving is step 1.',540,520,u,0.1,{size:90});
+  rise('Growing is step 2.',540,640,u,0.7,{size:90,color:C.gold,glow:25});
+  slam('Paisa sirf bachao mat…',540,900,u,1.5,{size:84,from:1.6});
+  slam('BADHAO.',540,1080,u,2.4,{size:240,color:goldGrad(lerp(-0.2,1.2,(u*0.5)%1.6)),glow:55,glowColor:'rgba(255,170,0,0.8)'});coins(t,8.9,540,1080,46,121);
+  disclaimer(['Illustrative: 3% savings interest vs 6% inflation. Rates vary.'],P(u,0.5,1));
+}}];
+render(0);
+</script></body></html>
