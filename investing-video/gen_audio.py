@@ -1,6 +1,7 @@
 # Synthesises an original 120 BPM soundtrack + SFX synced to video.html.
 import numpy as np, wave, sys
 TS = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0   # time stretch: 30/27 slows the 27s cut to 30s
+MUSIC = not (len(sys.argv) > 3 and sys.argv[3] == 'sfx')  # 'sfx' = sound effects only, no music
 from scipy.signal import butter, sosfilt
 SR = 44100; DUR = 27.6 * TS; N = int(SR * DUR)
 L = np.zeros(N); R = np.zeros(N)
@@ -54,7 +55,7 @@ CH = [(130.81, 65.41), (110.0, 55.0), (87.31, 87.31 / 2 * 2), (98.0, 49.0)]  # C
 scale = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99]  # Bhoopali: S R G P D
 mel = rs.integers(0, len(scale), 200)
 transitions = [x * TS for x in (3.5, 8.5, 15.0, 21.5)]
-for b in range(54):
+for b in (range(54) if MUSIC else []):
     t = b * beat; st = t / TS; bar = int(st // 2) % 4; S2 = 3.5 <= st < 8.5
     pre = any(T - beat <= t < T for T in transitions)
     if not pre and (not S2 or b % 2 == 0) and st < 26.5: add(kick(), t, 0.9)
@@ -76,7 +77,7 @@ t = tt(DUR)
 drone = sum(np.sin(2*np.pi*f*h*t + h) / h**1.3 for f in (130.81, 196.0, 65.41) for h in range(1, 7))
 drone *= 0.5 + 0.5 * np.sin(2 * np.pi * 0.5 * t) ** 2
 drone = lp(drone, 2500) * 0.035 * np.minimum(1, t / 0.3) * np.clip((DUR - t) / 1.0, 0, 1)
-L += drone; R += drone
+if MUSIC: L += drone; R += drone
 # SFX
 for T in transitions: add(whoosh(0.55 * TS), T - 0.55 * TS, 0.35)
 for T, g in ((0.0, 0.7), (1.3, 1.0), (4.0, 0.6), (7.8, 0.4), (13.5, 0.7), (19.5, 0.9), (23.0, 1.0)): add(boom(), T * TS, g)
@@ -88,7 +89,7 @@ add(glitch(), 4.0 * TS, 0.25)
 add(boom(), 23.7 * TS, 0.45); add(chime(1318.5), 23.7 * TS, 0.3); add(whoosh(0.2), 24.1 * TS - 0.2, 0.25)
 for k in range(28): add(ding(3000 + k * 40), (9.3 + k * 0.15) * TS, 0.05, 0.3)   # counter ticks
 # final sustained chord
-for f in (261.63, 329.63, 392.0, 523.25): add(pluck(f, 2.5, 0.7), 26.0 * TS + 0.04 * scale.index(f), 0.25)
+for f in ((261.63, 329.63, 392.0, 523.25) if MUSIC else ()): add(pluck(f, 2.5, 0.7), 26.0 * TS + 0.04 * scale.index(f), 0.25)
 mix = np.stack([L, R], 1); mix = np.tanh(mix * 1.1); mix /= np.abs(mix).max() / 0.89
 fade = np.clip((DUR - np.arange(N) / SR) / 0.8, 0, 1)[:, None]; mix *= fade
 with wave.open(sys.argv[1], 'wb') as w:
