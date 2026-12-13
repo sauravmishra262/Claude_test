@@ -152,7 +152,7 @@ function s3(t){const u=t-8.5;
   const pop=P(u,5.0,5.3);txt(inr(v),540,1545,{size:140,color:goldGrad(lerp(-0.2,1.2,P(u,5.0,5.8))),alpha:ca2,glow:40,glowColor:'rgba(255,170,0,0.6)',scale:1+0.18*Math.sin(Math.PI*pop)});
   coins(t,13.5,540,1545,36,23);
   pill('≈ 10× YOUR MONEY',540,1690,{bg:C.grn,fg:'#03200F',size:40,scale:eoBack(P(u,5.3,5.6)),alpha:P(u,5.3,5.4)});
-  disclaimer('Illustrative only. 12% p.a. assumed; market returns vary and are not guaranteed.',P(u,0.5,1));
+  disclaimer('Illustrative maths @12% p.a. Actual returns vary.',P(u,0.5,1));
 }
 // ---------- SCENE 4: START EARLY (15 - 21.5) ----------
 function racer(y,name,init,col,age,years,p,a,t){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.translate(lerp(-200,0,eo3(a)),0);
@@ -174,7 +174,7 @@ function s4(t){const u=t-15;
   txt('10 years late =',540,1340,{size:74,weight:800,alpha:P(u,4.2,4.45)});
   const b=P(u,4.5,4.8);txt('₹2.3 CRORE LESS',540,1470,{size:130,color:C.red,scale:lerp(2.5,1,eo3(b)),alpha:b,glow:35});
   txt('That’s the price of “baad mein”.',540,1590,{size:46,weight:700,color:C.saf,alpha:P(u,5.0,5.3)});
-  disclaimer('Illustrative: ₹5,000/month, 12% p.a. assumed, till age 60. Returns not guaranteed.',P(u,0.5,1));
+  disclaimer('Illustrative maths: ₹5,000/month till 60 @12% p.a. Actual returns vary.',P(u,0.5,1));
 }
 // ---------- SCENE 5: CTA (21.5 - 27) ----------
 function s5(t){const u=t-21.5;
@@ -199,18 +199,16 @@ function s5(t){const u=t-21.5;
     txt('Skip a few chais',540+95*sc,1060,{size:78,color:C.saf,scale:sc,maxW:620,glow:25,glowColor:'rgba(255,153,51,0.7)'});
     const gl=P(u,2.7,3.0);txt('₹100/day = ₹1 CRORE*',540+95*sc,1165,{size:56,scale:sc*lerp(1.3,1,eo3(gl)),alpha:gl,maxW:620,color:goldGrad(lerp(-0.2,1.2,P(u,2.9,3.6)))});
   }
-  const bt=P(u,3.1,3.4);if(bt>0){const k=eoBack(bt)*(1+0.03*Math.sin(t*8));ctx.save();ctx.translate(540,1395);ctx.scale(k,k);
+  const tb=P(u,3.1,3.45);txt('Time is your biggest asset.',540,1395,{size:68,color:C.grn,scale:lerp(1.4,1,eo3(tb)),alpha:tb,glow:30,glowColor:'rgba(25,195,125,0.6)'});
+  const bt=0;if(bt>0){const k=eoBack(bt)*(1+0.03*Math.sin(t*8));ctx.save();ctx.translate(540,1395);ctx.scale(k,k);
     const g=ctx.createLinearGradient(-380,0,380,0);g.addColorStop(0,'#19C37D');g.addColorStop(1,'#7EE08A');ctx.fillStyle=g;ctx.shadowColor='#19C37D';ctx.shadowBlur=45;
     ctx.beginPath();ctx.roundRect(-390,-72,780,144,72);ctx.fill();ctx.shadowBlur=0;
     const sx=((t*0.8)%1.6-0.3)*780-390;const sg=ctx.createLinearGradient(sx-60,0,sx+60,0);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,0.45)');sg.addColorStop(1,'rgba(255,255,255,0)');
     ctx.fillStyle=sg;ctx.beginPath();ctx.roundRect(-390,-72,780,144,72);ctx.fill();ctx.restore();
     txt('Start a SIP today  →',540,1397,{size:58,color:'#03200F',scale:k})}
-  txt('Even ₹500/month is a start.',540,1525,{size:42,weight:700,alpha:P(u,3.4,3.7)});
+  txt('Even ₹500/month adds up.',540,1525,{size:42,weight:700,alpha:P(u,3.4,3.7)});
   txt('Send this to that friend who always says “baad mein”.',540,1610,{size:36,weight:700,color:C.saf,alpha:P(u,3.7,4.0)});
-  const d=P(u,3.9,4.2);
-  txt('Mutual fund investments are subject to market risks,',540,1730,{size:27,weight:500,color:C.dim,alpha:d});
-  txt('read all scheme related documents carefully.',540,1770,{size:27,weight:500,color:C.dim,alpha:d});
-  txt('*Illustrative: ₹3,000/month for 30 yrs @12% p.a. Not financial advice.',540,1810,{size:27,weight:500,color:C.dim,alpha:d});
+  disclaimer('*Illustrative maths: ₹3,000/month for 30 yrs @12% p.a. Actual returns vary.',P(u,3.9,4.2));
 }
 function render(t){
   ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;

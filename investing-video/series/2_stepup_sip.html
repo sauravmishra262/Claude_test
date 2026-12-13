@@ -42,7 +42,7 @@ const SCENES=[
     txt('You get',x,710,{size:36,weight:600,color:C.dim,alpha:a});txt(got,x,780,{size:96,color:col===C.gold?C.gold:C.wh,alpha:a,glow:col===C.gold?30:0});ctx.restore()});
   rise('Your salary grows every year.',540,1020,u,2.0,{size:56,weight:800});
   rise('Let your SIP grow with it.',540,1110,u,2.5,{size:70,color:C.gold,glow:25});
-  button('Turn on Step-Up today  →',540,1320,u,3.4,t);
-  disclaimer(['Illustrative: ₹5,000/month for 20 yrs @12% p.a.; step-up of 10% every year.','Mutual fund investments are subject to market risks. Not financial advice.'],P(u,0.5,1));
+  slam('Small step-ups. Big difference.',540,1320,u,3.4,{size:72,color:C.grn,from:1.5,glow:30,glowColor:'rgba(25,195,125,0.6)'});
+  disclaimer(['Illustrative maths: ₹5,000/month, 20 yrs @12% p.a., 10% yearly step-up.'],P(u,0.5,1));
 }}];
 render(0);</script></body></html>

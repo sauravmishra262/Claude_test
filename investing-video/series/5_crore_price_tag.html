@@ -26,10 +26,10 @@ const SCENES=[
 {at:15,acc:[25,195,125],fn:(u,t)=>{
   upArrows(u,1200,P(u,2.3,2.8));
   rise('Every year you wait',540,520,u,0.2,{size:80});rise('makes it costlier.',540,630,u,0.7,{size:80,color:C.red});
-  slam('Best day to start?',540,840,u,1.6,{size:90,from:1.8});
-  slam('TODAY.',540,1010,u,2.3,{size:230,color:goldGrad(lerp(-0.2,1.2,(u*0.45)%1.6)),glow:55,glowColor:'rgba(255,170,0,0.8)'});coins(t,17.3,540,1010,46,21);
-  button('Start a SIP today  →',540,1300,u,3.2,t);
-  rise('Start small. Increase later. Just start.',540,1450,u,3.8,{size:44,weight:700,color:C.dim});
-  disclaimer(['Monthly SIP to reach ₹1 Cr by age 60 @12% p.a. Illustrative.','Mutual fund investments are subject to market risks. Not financial advice.'],P(u,0.5,1));
+  slam('The cheapest year?',540,840,u,1.6,{size:90,from:1.8});
+  slam('THIS ONE.',540,1010,u,2.3,{size:230,color:goldGrad(lerp(-0.2,1.2,(u*0.45)%1.6)),glow:55,glowColor:'rgba(255,170,0,0.8)'});coins(t,17.3,540,1010,46,21);
+  slam('Time is your biggest asset.',540,1300,u,3.2,{size:70,color:C.grn,from:1.5,glow:30,glowColor:'rgba(25,195,125,0.6)'});
+  rise('Earlier = cheaper. That’s the maths.',540,1450,u,3.8,{size:44,weight:700,color:C.dim});
+  disclaimer(['Illustrative maths: monthly amount to reach ₹1 Cr by 60 @12% p.a.'],P(u,0.5,1));
 }}];
 render(0);</script></body></html>
