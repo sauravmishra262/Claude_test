@@ -7,7 +7,7 @@ const path = require('path');
 (async () => {
   const [mode, ...args] = process.argv.slice(2);
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  const page = await browser.newPage({ viewport: { width: +(process.env.VW || 1080), height: +(process.env.VH || 1920) } });
   await page.goto('file://' + path.resolve(__dirname, process.env.HTML || 'video.html'));
   await page.evaluate(() => document.fonts.ready);
   const grab = async (t, fmt) => {
