@@ -40,8 +40,14 @@ function goldGrad(shine){return (w,size)=>{const g=ctx.createLinearGradient(-w/2
 // ---------- background ----------
 const ACC=[[0,[255,200,61]],[3.5,[255,77,94]],[8.5,[25,195,125]],[15,[255,153,51]],[21.5,[255,200,61]]];
 function accentAt(t){let a=ACC[0][1];for(const[s,c]of ACC)if(t>=s)a=c;return a.join(',')}
+// B-roll windows [start,end] in timeline secs (set by the renderer). Inside them the backdrop turns see-through so footage shows under the text.
+window.BROLL=window.BROLL||[];
+function brollAmt(t){let k=0;for(const[a,b]of window.BROLL){const f=Math.min(1,(t-a)/0.35,(b-t)/0.35);if(f>k)k=f}return Math.max(0,k)}
 function bg(t){
-  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0C1436');g.addColorStop(1,'#03050D');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const kb=brollAmt(t);ctx.clearRect(0,0,W,H);
+  if(kb>0){const s=ctx.createLinearGradient(0,0,0,H);s.addColorStop(0,'rgba(5,8,22,0.55)');s.addColorStop(0.5,'rgba(5,8,22,0.42)');s.addColorStop(1,'rgba(3,5,13,0.8)');ctx.globalAlpha=kb;ctx.fillStyle=s;ctx.fillRect(0,0,W,H);}
+  ctx.globalAlpha=1-kb;
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0C1436');g.addColorStop(1,'#03050D');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
   const a=accentAt(t),pulse=0.22+0.06*Math.sin(t*Math.PI*2*2);
   const r=ctx.createRadialGradient(W/2,H*0.45,0,W/2,H*0.45,1000);r.addColorStop(0,`rgba(${a},${pulse})`);r.addColorStop(1,`rgba(${a},0)`);ctx.fillStyle=r;ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='rgba(255,255,255,0.035)';ctx.lineWidth=2;const off=(t*40)%90;
