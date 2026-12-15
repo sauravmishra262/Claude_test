@@ -1,0 +1,215 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script src="engine.js"></script><script>
+// "Same salary. Two habits." Split-screen story: Rahul spends first (leaky bucket), Priya invests first (money tree).
+const CFG={DUR:23,IMP:[[0.02,10],[14,34],[19.2,14]],FLASH:[14]};
+const T_LAY=14, T_END=18.6;
+const LA={y0:330,floor:990}, LB={y0:1080,floor:1740};
+// story clock: timeline secs -> years
+const YK=[[2.6,0],[4.4,0.08],[6,1],[8,3],[10,5],[12.4,10],[14,12]];
+function yrs(t){if(t<=YK[0][0])return 0;for(let i=1;i<YK.length;i++)if(t<YK[i][0]){const[a,ya]=YK[i-1],[b,yb]=YK[i];return lerp(ya,yb,eio((t-a)/(b-a)))}return 12}
+const MILE=[[0,'MONTH 1'],[1,'YEAR 1'],[3,'YEAR 3'],[5,'YEAR 5'],[10,'YEAR 10'],[11.9,'YEAR 12']];
+function chipLabel(y){let s=MILE[0][1];for(const[m,l]of MILE)if(y>=m)s=l;return s}
+
+// ---------- character ----------
+function limb(x,y,a,b,L1,L2,w,col,dir){ // angles from straight down, + = towards facing direction
+  const kx=x+Math.sin(a)*L1*dir,ky=y+Math.cos(a)*L1,ex=kx+Math.sin(a+b)*L2*dir,ey=ky+Math.cos(a+b)*L2;
+  ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(kx,ky);ctx.lineTo(ex,ey);ctx.stroke();return[ex,ey]}
+function person(x,fy,o){
+  const{s=1,dir=1,shirt,pants='#2A2F45',skin='#C98A62',hair='#16131A',girl=false,p,mood=1,sweat=0,t=0}=o;
+  ctx.save();ctx.translate(x,fy);ctx.scale(s,s);
+  const hy=-(p.hipY??175),lean=p.lean||0;
+  const sx=Math.sin(lean)*125*dir,sy=hy-Math.cos(lean)*125;
+  // shadow
+  ctx.fillStyle='rgba(0,0,0,0.35)';ctx.beginPath();ctx.ellipse(0,4,70,14,0,0,7);ctx.fill();
+  const shoe='#E9E6E0';
+  // back limbs (darker)
+  const bA=limb(sx,sy+10,p.shB??0.1,p.elB??0,70,65,24,shade(shirt,-35),dir);
+  const lB=limb(0,hy,p.hipB??0,p.knB??0,88,88,32,shade(pants,-25),dir);
+  foot(lB,dir,shoe);hand(bA,skin);
+  // torso
+  ctx.strokeStyle=shirt;ctx.lineWidth=74;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,hy-8);ctx.lineTo(sx,sy+18);ctx.stroke();
+  if(girl){ctx.fillStyle=shirt;ctx.beginPath();ctx.moveTo(-44,hy-30);ctx.lineTo(44,hy-30);ctx.lineTo(56,hy+42);ctx.lineTo(-56,hy+42);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=C.gold;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-54,hy+34);ctx.lineTo(54,hy+34);ctx.stroke()}
+  const lF=limb(0,hy,p.hipF??0,p.knF??0,88,88,32,pants,dir);foot(lF,dir,shoe);
+  if(girl){ctx.fillStyle=shirt;ctx.beginPath();ctx.moveTo(-40,hy-20);ctx.lineTo(40,hy-20);ctx.lineTo(50,hy+40);ctx.lineTo(-50,hy+40);ctx.closePath();ctx.fill()}
+  // head
+  const hx=sx+Math.sin(lean+(p.tilt||0))*62*dir,hyy=sy-Math.cos(lean+(p.tilt||0))*62;
+  ctx.fillStyle=skin;ctx.fillRect(sx-11,sy-30,22,30);
+  if(girl){ctx.fillStyle=hair;ctx.beginPath();ctx.ellipse(hx-dir*46,hyy+18+Math.sin(t*5)*3,17,34,dir*0.35,0,7);ctx.fill()}
+  ctx.fillStyle=skin;ctx.beginPath();ctx.arc(hx,hyy,44,0,7);ctx.fill();
+  ctx.save();ctx.beginPath();ctx.arc(hx,hyy,47,0,7);ctx.clip();ctx.fillStyle=hair;
+  ctx.beginPath();ctx.ellipse(hx-dir*6,hyy-34,56,30,dir*0.15,0,7);ctx.fill();
+  if(girl){ctx.beginPath();ctx.ellipse(hx-dir*36,hyy-4,18,44,0,0,7);ctx.fill()}
+  ctx.restore();
+  // face
+  const ex=hx+dir*16,ey=hyy+2;ctx.fillStyle='#1A1420';
+  for(const k of[-1,1]){ctx.beginPath();ctx.ellipse(ex+k*13,ey,5,o.blink?1:6.5,0,0,7);ctx.fill()}
+  ctx.strokeStyle='#1A1420';ctx.lineWidth=4;ctx.lineCap='round';
+  if(mood<0){ctx.beginPath();for(const k of[-1,1]){ctx.moveTo(ex+k*13-8,ey-17+k*dir*-3);ctx.lineTo(ex+k*13+8,ey-17-k*dir*-3)}ctx.stroke()}
+  ctx.beginPath();if(mood>0)ctx.arc(ex,ey+14,11,0.15*Math.PI,0.85*Math.PI);else if(mood<0)ctx.arc(ex,ey+26,10,1.15*Math.PI,1.85*Math.PI);else{ctx.moveTo(ex-8,ey+18);ctx.lineTo(ex+8,ey+18)}ctx.stroke();
+  if(sweat>0){ctx.fillStyle=`rgba(120,200,255,${sweat})`;const dy=((t*1.6)%1)*30;ctx.beginPath();ctx.ellipse(hx-dir*40,hyy-20+dy,6,10,0,0,7);ctx.fill()}
+  // front arm
+  const fA=limb(sx,sy+10,p.shF??0.1,p.elF??0,70,65,24,shirt,dir);hand(fA,skin);
+  ctx.restore();
+  // hand positions in world space (for props)
+  return{fA:[x+fA[0]*s,fy+fA[1]*s],bA:[x+bA[0]*s,fy+bA[1]*s],head:[x+hx*s,fy+hyy*s]};
+}
+function hand([x,y],skin){ctx.fillStyle=skin;ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.fill()}
+function foot([x,y],dir,col){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x+dir*12,y+6,26,12,0,0,7);ctx.fill()}
+function shade(hex,d){const n=parseInt(hex.slice(1),16);const f=v=>clamp(v+d,0,255);return`rgb(${f(n>>16)},${f((n>>8)&255)},${f(n&255)})`}
+function mixPose(a,b,k){const o={};for(const key of new Set([...Object.keys(a),...Object.keys(b)]))o[key]=lerp(a[key]??(key==='hipY'?175:0),b[key]??(key==='hipY'?175:0),k);return o}
+
+// ---------- props ----------
+function lanePanel(L,col,label,sub,a){
+  const y0=L.y0,h=L.floor-y0+40;ctx.save();ctx.globalAlpha=a;
+  ctx.fillStyle='rgba(8,12,30,0.75)';ctx.fillRect(0,y0,W,h);
+  for(const sx of[250,560,850]){const g=ctx.createLinearGradient(0,y0,0,L.floor);g.addColorStop(0,'rgba(255,240,200,0.10)');g.addColorStop(1,'rgba(255,240,200,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(sx-30,y0);ctx.lineTo(sx+30,y0);ctx.lineTo(sx+170,L.floor);ctx.lineTo(sx-170,L.floor);ctx.closePath();ctx.fill()}
+  ctx.fillStyle=col;ctx.fillRect(0,y0,W,5);ctx.fillRect(0,L.floor,W,4);
+  ctx.fillStyle='rgba(255,255,255,0.04)';ctx.fillRect(0,L.floor+4,W,h-(L.floor-y0)-4);
+  ctx.restore();
+  pill(label,24+label.length*12.5,y0+52,{bg:col,size:30,alpha:a});
+  txt(sub,1056,y0+52,{size:30,weight:800,color:col,align:'right',alpha:a*0.95});
+}
+function box(x,y,w,h,label,a=1){ctx.save();ctx.globalAlpha*=a;ctx.fillStyle='#B07A45';ctx.strokeStyle='#6E4724';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(x-w/2,y-h,w,h,6);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#D9B27C';ctx.fillRect(x-7,y-h,14,h);ctx.restore();if(label)txt(label,x,y-h*0.42,{size:20,weight:900,color:'#3B220C',alpha:a})}
+function bike(x,y,a){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.scale(eoBack(a),eoBack(a));ctx.strokeStyle='#DDE2F5';ctx.lineWidth=8;
+  for(const wx of[-70,70]){ctx.beginPath();ctx.arc(wx,-42,40,0,7);ctx.stroke()}
+  ctx.strokeStyle=C.red;ctx.lineWidth=12;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-70,-42);ctx.lineTo(-10,-92);ctx.lineTo(48,-92);ctx.lineTo(70,-42);ctx.moveTo(-10,-92);ctx.lineTo(10,-42);ctx.lineTo(-70,-42);ctx.moveTo(48,-92);ctx.lineTo(40,-120);ctx.stroke();
+  ctx.fillStyle='#222';ctx.beginPath();ctx.roundRect(-40,-110,60,16,8);ctx.fill();ctx.restore();pill('BIKE EMI',x,y-160,{bg:'rgba(255,77,94,0.9)',size:22,alpha:a})}
+function leakyBucket(x,fy,level,t,leaks,saved,alarm){
+  const tw=230,bw=180,h=230,top=fy-h;
+  // tap + salary stream
+  ctx.fillStyle='#8A93B8';ctx.fillRect(x+40,top-150,150,26);ctx.fillRect(x+40,top-150,26,50);
+  const st=0.75+0.25*Math.sin(t*9);
+  if(!alarm){const g=ctx.createLinearGradient(0,top-100,0,fy);g.addColorStop(0,'rgba(255,200,61,0.95)');g.addColorStop(1,'rgba(255,200,61,0.6)');ctx.fillStyle=g;ctx.fillRect(x+44,top-100,18*st,h+100-30-level*h*0.9)}
+  pill('SALARY ₹35k',x+115,top-190,{bg:'rgba(25,195,125,0.92)',size:22});
+  // liquid
+  ctx.save();ctx.beginPath();ctx.moveTo(x-tw/2,top);ctx.lineTo(x+tw/2,top);ctx.lineTo(x+bw/2,fy);ctx.lineTo(x-bw/2,fy);ctx.closePath();ctx.clip();
+  ctx.fillStyle=C.gold;const ly=fy-level*h;ctx.beginPath();ctx.moveTo(x-tw/2,ly);for(let i=0;i<=20;i++){const xx=x-tw/2+i*tw/20;ctx.lineTo(xx,ly+Math.sin(t*6+i)*4)}ctx.lineTo(x+tw/2,fy);ctx.lineTo(x-tw/2,fy);ctx.fill();ctx.restore();
+  // bucket body
+  ctx.strokeStyle='#C9D0EA';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(x-tw/2,top);ctx.lineTo(x-bw/2,fy);ctx.lineTo(x+bw/2,fy);ctx.lineTo(x+tw/2,top);ctx.stroke();
+  ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x,top,tw/2,14,0,0,7);ctx.stroke();
+  // leaks: holes on the left side spraying out
+  leaks.forEach(([lab,hy,a],i)=>{if(a<=0)return;const yy=fy-hy*h,xx=x-lerp(bw/2,tw/2,hy)+4;
+    ctx.fillStyle='#0A0E20';ctx.beginPath();ctx.arc(xx,yy,9,0,7);ctx.fill();
+    for(let k=0;k<7;k++){const q=((t*1.8+k/7+i*0.3)%1);const dx=-q*(90+i*20),dy=q*q*(fy-yy);ctx.fillStyle=`rgba(255,200,61,${(1-q)*a})`;ctx.beginPath();ctx.arc(xx+dx,yy+dy,7*(1-q*0.4),0,7);ctx.fill()}
+    pill(lab,xx-120-(i%2)*90,yy-14,{bg:'rgba(255,77,94,0.92)',size:20,alpha:a,scale:eoBack(clamp(a))})});
+  const ac=alarm&&Math.sin(t*14)>0;
+  pill('SAVED '+inr(saved),x,fy-110,{bg:ac?C.red:'rgba(20,24,50,0.95)',fg:ac?'#fff':C.gold,size:24});
+}
+function moneyTree(x,fy,g,t,ycoins){ // g: 0..1 growth
+  if(g<=0)return;
+  const hh=lerp(30,320,eo3(g)),trunkW=lerp(8,36,g);
+  // soil mound
+  ctx.fillStyle='#5A3B22';ctx.beginPath();ctx.ellipse(x,fy,90,20,0,Math.PI,0);ctx.fill();
+  ctx.strokeStyle='#7A4E2A';ctx.lineWidth=trunkW;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,fy);ctx.quadraticCurveTo(x+12*Math.sin(t*1.3),fy-hh*0.5,x,fy-hh);ctx.stroke();
+  if(g<0.12){ // sapling leaves
+    ctx.fillStyle=C.grn;for(const k of[-1,1]){ctx.beginPath();ctx.ellipse(x+k*18,fy-hh,22,10,k*0.5,0,7);ctx.fill()}return}
+  const cr=lerp(40,190,Math.pow(g,0.75)),cy=fy-hh-cr*0.55;
+  const R=rng(41);ctx.fillStyle='#128A54';
+  for(let i=0;i<9;i++){const a=i/9*Math.PI*2,rr=cr*0.55;ctx.beginPath();ctx.arc(x+Math.cos(a)*rr,cy+Math.sin(a)*rr*0.7,cr*0.55,0,7);ctx.fill()}
+  ctx.fillStyle=C.grn;ctx.beginPath();ctx.arc(x,cy-cr*0.1,cr*0.75,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.08)';ctx.beginPath();ctx.arc(x-cr*0.25,cy-cr*0.35,cr*0.35,0,7);ctx.fill();
+  // coin fruits
+  const n=Math.floor(ycoins);for(let i=0;i<n;i++){const a=R()*Math.PI*2,rr=Math.sqrt(R())*cr*0.85;const k=clamp(ycoins-i);
+    drawCoin(x+Math.cos(a)*rr,cy+Math.sin(a)*rr*0.75,15*eoBack(k),t*2+i,1)}
+}
+function jar(x,fy,val,max,t,label){
+  const w=150,h=230,top=fy-h,lev=clamp(val/max);
+  ctx.save();ctx.beginPath();ctx.roundRect(x-w/2,top,w,h,24);ctx.clip();
+  const g=ctx.createLinearGradient(0,fy-lev*h,0,fy);g.addColorStop(0,'#FFE27A');g.addColorStop(1,'#C8920E');ctx.fillStyle=g;ctx.fillRect(x-w/2,fy-lev*h,w,lev*h);
+  ctx.strokeStyle='rgba(120,80,0,0.5)';ctx.lineWidth=3;for(let yy=fy-14;yy>fy-lev*h;yy-=22){ctx.beginPath();ctx.moveTo(x-w/2,yy);ctx.lineTo(x+w/2,yy);ctx.stroke()}
+  ctx.restore();
+  ctx.fillStyle='rgba(255,255,255,0.08)';ctx.strokeStyle='rgba(220,235,255,0.75)';ctx.lineWidth=6;ctx.beginPath();ctx.roundRect(x-w/2,top,w,h,24);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#8A93B8';ctx.beginPath();ctx.roundRect(x-w/2-8,top-22,w+16,26,8);ctx.fill();
+  pill(label,x,top-62,{bg:'rgba(25,195,125,0.95)',size:22});
+  txt(lk(val),x,fy-h/2+10,{size:40,color:'#fff',glow:12,glowColor:'rgba(0,0,0,0.9)'});
+}
+function wateringCan(x,y,a,pour){ctx.save();ctx.translate(x,y);ctx.rotate(pour*0.5);ctx.fillStyle='#2F9BFF';ctx.beginPath();ctx.roundRect(-10,-28,70,50,10);ctx.fill();
+  ctx.strokeStyle='#2F9BFF';ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(55,-5);ctx.lineTo(100,-35);ctx.stroke();ctx.beginPath();ctx.arc(10,-28,18,Math.PI,0);ctx.stroke();
+  ctx.restore();txt('SIP',x+26,y,{size:20,weight:900,color:'#fff'})}
+function bubble(s,x,y,a,col='#fff',fg='#111'){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.scale(eoBack(clamp(a)),eoBack(clamp(a)));ctx.font=`900 30px ${F}`;
+  const w=ctx.measureText(s).width+44;ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(-w/2,-34,w,68,20);ctx.fill();ctx.beginPath();ctx.moveTo(-20,30);ctx.lineTo(-44,64);ctx.lineTo(8,30);ctx.fill();
+  ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,0,2);ctx.restore()}
+function stamp(s,x,y,a,rot=-0.12){if(a<=0)return;const k=lerp(2.2,1,eo3(clamp(a)));ctx.save();ctx.globalAlpha=clamp(a*1.5);ctx.translate(x,y);ctx.rotate(rot);ctx.scale(k,k);
+  ctx.strokeStyle=C.red;ctx.lineWidth=8;ctx.font=`900 64px ${F}`;const w=ctx.measureText(s).width+50;ctx.beginPath();ctx.roundRect(-w/2,-50,w,100,14);ctx.stroke();
+  ctx.fillStyle=C.red;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,0,4);ctx.restore()}
+
+// ---------- poses ----------
+function walkPose(ph){const s=Math.sin(ph);return{hipY:175-Math.abs(Math.cos(ph))*6,hipF:0.38*s,knF:-0.55*Math.max(0,-s),hipB:-0.38*s,knB:-0.55*Math.max(0,s),shF:-0.06,elF:0.1,shB:0.06,elB:0.1,lean:0.06}}
+const SLUMP={hipY:58,hipF:1.45,knF:-1.35,hipB:1.3,knB:-1.2,shF:2.5,elF:1.9,shB:2.35,elB:1.9,lean:0.35,tilt:0.45};
+const WATER={hipY:175,hipF:0.12,hipB:-0.1,shF:1.25,elF:-0.15,shB:-0.1,elB:0.15,lean:0.05};
+const COOL={hipY:175,hipF:0.1,hipB:-0.1,shF:1.05,elF:1.5,shB:-0.1,elB:0.1,lean:-0.04,tilt:-0.08};
+
+// ---------- the scene ----------
+const SCENES=[{at:0,acc:[255,200,61],fn:(u,t)=>{
+  const y=yrs(t),lay=P(t,T_LAY,T_LAY+0.4),endA=P(t,T_END,T_END+0.6);
+  const lanesA=1-0.55*P(t,0,0.01)+0.55*P(t,2.3,2.8); // lanes dim under the hook
+  // ---- lane A: Rahul ----
+  lanePanel(LA,C.red,'RAHUL','spends first, saves the rest',lanesA);
+  ctx.save();ctx.globalAlpha=lanesA;
+  const nBox=t<3?0:Math.min(14,1+Math.floor(y*1.15));const fall=P(t,T_LAY+0.3,T_LAY+1.1);
+  const BX=[[60,0],[150,0],[105,1],[240,0],[60,2],[195,1],[150,2],[105,3],[330,0],[285,1],[240,2],[60,4],[195,3],[150,4]];
+  const LBL=['SALE','EMI','','SALE','','PARTY','EMI','','SALE','','EMI','','',''];
+  for(let i=0;i<nBox;i++){const[bx,row]=BX[i];const tip=fall*(row>1?1:0)*(i%2?1:-1);box(bx+tip*80*row,LA.floor-row*66+fall*row*row*12*(row>1?1:0),82,62,LBL[i],1)}
+  const leaks=[['PHONE EMI',0.18,P(y,0.05,0.4)],['SWIGGY',0.36,P(y,0.4,0.9)],['SALE',0.54,P(y,1.5,2.2)],['BIKE EMI',0.72,P(y,2.6,3.2)],['NEW PHONE',0.9,P(y,4.2,4.9)]];
+  const level=lay>0?lerp(0.12,0,lay):0.1+0.06*Math.sin(t*2.2);
+  const saved=lay>0?Math.round(lerp(2600,0,lay)):t<2.6?0:Math.round(1800+900*Math.sin(t*1.7));
+  leakyBucket(860,LA.floor,level,t,leaks,saved,lay>0);
+  const rp=lay>0?mixPose(walkPose(t*7),SLUMP,eo3(P(t,T_LAY+0.2,T_LAY+0.7))):walkPose(t*7);
+  const R=person(400,LA.floor,{s:0.92,dir:1,shirt:'#E0424F',pants:'#2B3150',p:rp,mood:lay>0?-1:(y>6?0:1),sweat:lay>0?1:P(y,6,8)*0.7,t,blink:(t%3.1)<0.1});
+  if(!lay){for(const [hx,hy] of[R.fA,R.bA]){ctx.fillStyle='#FFB347';ctx.beginPath();ctx.roundRect(hx-26,hy+4,52,56,8);ctx.fill();ctx.strokeStyle='#7A4E00';ctx.lineWidth=4;ctx.beginPath();ctx.arc(hx,hy+6,14,Math.PI,0);ctx.stroke()}}
+  bubble('EMI kaise bharunga?!',R.head[0]+150,R.head[1]-110,P(t,T_LAY+0.8,T_LAY+1.1)*(1-endA));
+  stamp('LAID OFF',420,LA.y0+190,P(t,T_LAY,T_LAY+0.35)*(1-endA));
+  ctx.restore();
+
+  // ---- lane B: Priya ----
+  lanePanel(LB,C.grn,'PRIYA','invests first, spends the rest',lanesA);
+  ctx.save();ctx.globalAlpha=lanesA;
+  const g=t<2.6?0:clamp(0.04+y/12*0.96);
+  moneyTree(600,LB.floor,g,t,y*2.4);
+  const val=sip(5000,y);
+  jar(930,LB.floor,t<2.6?0:val,1.75e6,t,'SIP ₹5,000/mo');
+  // falling coins from tree to jar
+  if(y>1&&!lay){for(let k=0;k<2;k++){const q=((t*0.9+k*0.5)%1);const sx=lerp(660,930,q),sy=lerp(LB.floor-400,LB.floor-240,q)-Math.sin(Math.PI*q)*120;drawCoin(sx,sy,16,t*5+k,Math.sin(Math.PI*q))}}
+  const bob=Math.sin(t*3)*0.03;
+  const pp=lay>0?mixPose(WATER,COOL,eo3(P(t,T_LAY+0.2,T_LAY+0.7))):{...WATER,lean:0.05+bob};
+  const Pr=person(230,LB.floor,{s:0.92,dir:1,shirt:'#19A86B',pants:'#283048',girl:true,p:pp,mood:1,t,blink:((t+1.3)%3.4)<0.1});
+  if(!lay&&t>=2.6){const pour=0.5+0.5*Math.sin(t*2);wateringCan(Pr.fA[0]-6,Pr.fA[1]+4,1,pour*0.6);
+    if(pour>0.35){ctx.strokeStyle='rgba(90,184,255,0.85)';ctx.lineWidth=7;ctx.setLineDash([12,10]);ctx.lineDashOffset=-t*120;ctx.beginPath();ctx.moveTo(Pr.fA[0]+90,Pr.fA[1]-30);ctx.quadraticCurveTo(560,Pr.fA[1]-70,590,LB.floor-14);ctx.stroke();ctx.setLineDash([])}}
+  bubble('Koi tension nahi.',Pr.head[0]+150,Pr.head[1]-110,P(t,T_LAY+1.2,T_LAY+1.5)*(1-endA),'#E9FFF4','#0B3B24');
+  stamp('LAID OFF',430,LB.y0+190,P(t,T_LAY,T_LAY+0.35)*(1-P(t,T_LAY+0.9,T_LAY+1.15))*0.85,0.1);
+  if(lay>0)pillIn('₹16 L CUSHION',930,LB.floor-360,t,T_LAY+1.6,{bg:C.gold,fg:'#1A1200',size:26});
+  ctx.restore();
+
+  // ---- header ----
+  const hk=1-P(t,2.3,2.7);
+  if(hk>0){ctx.fillStyle=`rgba(3,5,13,${0.55*hk})`;ctx.fillRect(0,0,W,H);
+    const p=P(t,0,0.3);
+    txt('Same job. Same ₹35,000 salary.',540,690,{size:64,alpha:hk,scale:lerp(1.1,1,eo3(p))});
+    txt('12 years later,',540,830,{size:92,alpha:hk,scale:lerp(1.1,1,eo3(p))});
+    txt('LAYOFFS hit both.',540,960,{size:112,color:C.red,glow:30,alpha:hk,scale:lerp(1.1,1,eo3(p))});
+    rise('Watch who’s okay.',540,1120,t,0.9,{size:70,color:C.gold,alpha:hk});}
+  const ha=P(t,2.5,2.9)*(1-endA);
+  if(ha>0){const lab=t>=T_LAY?'YEAR 12 · LAYOFFS':chipLabel(y);const isLay=t>=T_LAY;
+    const mk=MILE.findIndex(m=>m[1]===lab);const ms=mk>=0?YK.find(k=>Math.abs(k[1]-MILE[mk][0])<0.15):null;
+    const pop=ms?eoBack(P(t,ms[0]-0.05,ms[0]+0.25)):1;
+    pill(lab,540,170,{bg:isLay?C.red:'rgba(255,200,61,0.95)',fg:isLay?'#fff':'#1A1200',size:isLay?44:50,alpha:ha,scale:t<4.6?1:Math.max(0.85,pop)});
+    txt('SAME SALARY. TWO HABITS.',540,262,{size:36,weight:900,color:C.dim,spacing:4,alpha:ha})}
+
+  // ---- ending ----
+  if(endA>0){ctx.fillStyle=`rgba(3,5,13,${0.86*endA})`;ctx.fillRect(0,0,W,H);
+    const e=t-T_END;
+    rise('He spent first,',540,560,e,0.2,{size:80,color:C.red});
+    rise('and saved what was left.',540,660,e,0.4,{size:56,weight:800,color:C.dim});
+    rise('She invested first,',540,850,e,1.0,{size:80,color:C.grn});
+    rise('and spent what was left.',540,950,e,1.2,{size:56,weight:800,color:C.dim});
+    slam('Same salary.',540,1180,e,1.9,{size:100,from:1.8});
+    slam('Different future.',540,1310,e,2.3,{size:118,color:goldGrad(lerp(-0.2,1.2,(e*0.5)%1.6)),glow:45,glowColor:'rgba(255,170,0,0.8)'});
+    coins(t,T_END+2.3,540,1310,36,77);
+    rise('Pehle khud ko pay karo.',540,1500,e,3.0,{size:56,weight:800,color:C.saf});
+    disclaimer(['Illustrative story. ₹5,000/month SIP for 12 yrs @12% p.a. ≈ ₹16 L. Returns vary.'],P(e,0.6,1.2));
+  }
+}}];
+render(0);
+</script></body></html>
