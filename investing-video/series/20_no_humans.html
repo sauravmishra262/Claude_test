@@ -46,22 +46,27 @@ function tower(o,st,ref){const keep=1-st.crumble*(0.5+0.45*o.s);const h=o.h*keep
 // ---------- ground plane quads ----------
 function quad(X0,X1,z0,z1,col,dy=0){const s0=sOf(z0),s1=sOf(z1);const a=proj(X0,s0),b=proj(X1,s0),c=proj(X1,s1),d=proj(X0,s1);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(a[0],a[1]+dy);ctx.lineTo(b[0],b[1]+dy);ctx.lineTo(c[0],c[1]+dy);ctx.lineTo(d[0],d[1]+dy);ctx.fill()}
 // ---------- bridge running from the shore into the city ----------
-const PZ=9.5;
-function bridge(st,t){if(st.pylon>=1&&st.fall>=1){}
-  const deck=lerpC(lerpC('#CFC9BE','#7B6D5E',st.rust),'#2A3048',st.night*0.8),edge=lerpC(lerpC('#F4F0E8','#8E7F6C',st.rust),'#3A4260',st.night*0.8);
-  const Zb=13;// break point
-  quad(-240,240,Z_GR,Zb,deck);quad(-250,-232,Z_GR,Zb,edge);quad(232,250,Z_GR,Zb,edge);
-  // far span: drops into the water and sinks
-  {const dy=st.fall*70,a=1-P(st.fall,0.6,1)*0.85;ctx.save();ctx.globalAlpha=a;quad(-240,240,Zb,Z_CITY,deck,dy);quad(-250,-232,Zb,Z_CITY,edge,dy);quad(232,250,Zb,Z_CITY,edge,dy);ctx.restore()}
-  // lane marks on deck
-  if(st.green<0.75){const a=1-st.green/0.75;for(let z=Z_GR+0.4;z<Zb;z+=1.6)quad(-5,5,z,z+0.7,`rgba(255,255,255,${0.8*a})`)}
-  if(st.green>0.3){const R=rng(23);for(let i=0;i<10;i++){const z=Z_GR+R()*8,X=(R()-0.5)*400,s=sOf(z);const[x,y]=proj(X,s);ctx.fillStyle=`rgba(98,170,76,${Math.min(1,(st.green-0.3)*2)})`;ctx.beginPath();ctx.ellipse(x,y,120*s,20*s,0,0,7);ctx.fill()}}
-  // pylon (inverted Y) + cables
-  const ps=sOf(PZ);const[bx,by]=proj(0,ps);const ph=2700*ps*(1-st.pylon*0.85);const top=by-ph;const pc=lerpC(lerpC('#FFFFFF','#9C8C78',st.rust),'#394060',st.night*0.8);
-  if(st.pylon<0.1){ctx.strokeStyle=pc;ctx.lineWidth=2.2;const R=rng(5);for(let i=0;i<8;i++)for(const sg of[-1,1]){if(st.cables>R()*(sg>0?1:1.5))continue;const zz=PZ+(i<4?-(i+1)*1.1:(i-3)*1.6);const[cx,cy]=proj(sg*240,sOf(zz));ctx.beginPath();ctx.moveTo(bx,top+16+i*6);ctx.lineTo(cx,cy);ctx.stroke()}}
-  ctx.fillStyle=pc;ctx.beginPath();ctx.moveTo(bx-250*ps,by);ctx.lineTo(bx-7,top);ctx.lineTo(bx+7,top);ctx.lineTo(bx+250*ps,by);ctx.lineTo(bx+170*ps,by);ctx.lineTo(bx,top+ph*0.45);ctx.lineTo(bx-170*ps,by);ctx.fill();
-  // piers into water
-  ctx.fillStyle=lerpC('#BDB6A8','#20263A',st.night*0.8);for(const z of[5.2,7.2]){const s=sOf(z);const[px,py]=proj(0,s);ctx.fillRect(px-200*s,py,400*s,90*s)}}
+function pylon(z,st,dy,alpha,ang=0){const s=sOf(z);const[lx,ly]=proj(-300,s),[rx,ry]=proj(300,s),[cx]=proj(0,s);const h=3000*s*(1-st.pylon*0.9);const top=ly-h+dy;
+  const col=lerpC(lerpC('#34405A','#7A4E34',st.rust*0.8),'#161A26',st.night*0.6);ctx.save();ctx.globalAlpha=alpha;if(ang){ctx.translate(cx,ly+dy);ctx.rotate(ang);ctx.translate(-cx,-(ly+dy))}ctx.fillStyle=col;const w=95*s;
+  ctx.beginPath();ctx.moveTo(lx-w,ly+dy);ctx.lineTo(cx-w*0.5,top);ctx.lineTo(cx+w*0.5,top);ctx.lineTo(rx+w,ry+dy);ctx.lineTo(rx,ry+dy);ctx.lineTo(cx,top+w*3);ctx.lineTo(lx,ly+dy);ctx.closePath();ctx.fill();
+  ctx.fillRect(cx-0.62*(cx-lx),ly+dy-h*0.42,1.24*(cx-lx),w*0.8);
+  ctx.fillStyle='rgba(255,255,255,0.12)';ctx.beginPath();ctx.moveTo(lx-w,ly+dy);ctx.lineTo(cx-w*0.5,top);ctx.lineTo(cx-w*0.1,top);ctx.lineTo(lx-w*0.4,ly+dy);ctx.fill();ctx.restore();return[cx,top]}
+function bridge(st,t){
+  const deck=lerpC(lerpC('#B9B3A8','#7B6D5E',st.rust),'#262C42',st.night*0.8),side=lerpC(lerpC('#56606F','#5E4A3A',st.rust),'#141826',st.night*0.6);
+  const Zb=8.5,dyF=st.fall*90,aF=1-P(st.fall,0.55,1)*0.9;
+  // piers
+  for(const z of[6.4,10.5,15,20]){const s=sOf(z);const[px,py]=proj(0,s);const far=z>Zb;ctx.save();ctx.globalAlpha=far?aF:1;ctx.fillStyle=lerpC(side,'#000000',0.1);ctx.fillRect(px-230*s,py+(far?dyF:0),60*s,260*s);ctx.fillRect(px+170*s,py+(far?dyF:0),60*s,260*s);ctx.restore()}
+  // deck: near span + far span (which falls)
+  const span=(z0,z1,dy)=>{quad(-310,310,z0,z1,side,dy+14*sOf(z0));quad(-300,300,z0,z1,deck,dy);quad(-300,-286,z0,z1,'rgba(255,255,255,0.55)',dy);quad(286,300,z0,z1,'rgba(255,255,255,0.55)',dy)};
+  span(Z_GR,Zb,0);ctx.save();ctx.globalAlpha=aF;span(Zb,Z_CITY,dyF);ctx.restore();
+  if(st.green<0.75){const a=1-st.green/0.75;for(let z=Z_GR+0.3;z<Zb;z+=1.3)quad(-6,6,z,z+0.55,`rgba(255,255,255,${0.85*a})`)}
+  if(st.green>0.3){const R=rng(23);for(let i=0;i<10;i++){const z=Z_GR+R()*7,X=(R()-0.5)*420,s=sOf(z);const[x,y]=proj(X,s);ctx.fillStyle=`rgba(98,170,76,${Math.min(1,(st.green-0.3)*2)})`;ctx.beginPath();ctx.ellipse(x,y,130*s,22*s,0,0,7);ctx.fill()}}
+  // cables + towers (far tower first)
+  const cab=lerpC(lerpC('#56637A','#8A6A50',st.rust),'#202638',st.night*0.6);
+  const cables=(z,dy,alpha,top)=>{if(st.pylon>0.1)return;const R=rng(Math.floor(z*10));ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=cab;ctx.lineWidth=Math.max(2,9*sOf(z));
+    for(const dz of[-0.7,-0.45,0.6,1.3,2.2,3.3])for(const sg of[-1,1]){if(st.cables>R()*(sg>0?1:1.4))continue;const zz=z+dz*(z/6);if(zz<Z_GR)continue;const[x,y]=proj(sg*300,sOf(zz));ctx.beginPath();ctx.moveTo(top[0],top[1]+14*sOf(z)*Math.abs(dz)*8);ctx.lineTo(x,y+(zz>Zb?dyF:0));ctx.stroke()}ctx.restore()};
+  {const z=12.5;const top=pylon(z,st,dyF*1.2,aF);cables(z,dyF,aF,top)}
+  {const z=4.7;const top=pylon(z,st,st.fall*st.fall*160,1,st.fall*st.fall*1.05);cables(z,0,1,top)}}
 // ---------- vehicles ----------
 function vehicle(c,z,st,t){if(st.cars<=0)return;const s=sOf(z);const[x,y]=proj(c.X,s);ctx.save();ctx.globalAlpha=st.cars;ctx.translate(x,y);ctx.scale(s,s);
   const col=k=>lerpC(lerpC(k,'#8A5A3E',st.rust),'#10121A',st.night*0.6);const away=c.v>0;
@@ -151,12 +156,9 @@ const SCENES=[{at:0,acc:[255,200,61],fn:(u,t)=>{
   if(st.strata>0){ctx.save();ctx.globalAlpha=st.strata;strataView(t);ctx.restore()}
   // soft darkening behind the middle text band (no box)
   {const g=ctx.createLinearGradient(0,800,0,1150);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.3,'rgba(0,0,0,0.22)');g.addColorStop(0.75,'rgba(0,0,0,0.22)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,800,W,350)}
-  // hook
-  {const a=P(t,0.2,0.9)*(1-P(t,3.4,4.2));if(a>0){const g=ctx.createLinearGradient(0,0,0,420);g.addColorStop(0,`rgba(0,0,0,${0.45*a})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,420);
-    shadowText(()=>{ctx.globalAlpha=a;ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font=`italic 700 76px ${SERIF}`;ctx.fillText('What if every human',540,200);ctx.fillText('vanished tomorrow?',540,288)})}}
   // counter + caption in the middle band
   if(t<T_END){let si=-1;for(let i=0;i<ST.length;i++)if(t>=ST[i][0])si=i;
-    let lab='PEOPLE ON EARTH',val=8123456789+t*90,unit='',cap='',ca=0,col='#FFFFFF';
+    let lab='PEOPLE ON EARTH',val=8123456789+t*90,unit='',cap=t<T_VAN+0.6?'What if every human vanished tomorrow?':'',ca=P(t,0.3,1.0)*(1-P(t,T_VAN,T_VAN+0.5)),col='#FFFFFF';
     if(t>=T_VAN&&si<0){val=lerp(8123456789,0,eio(P(t,T_VAN,T_VAN+0.9)));col=lerpC('#FFFFFF','#FF8A7B',P(t,T_VAN,T_VAN+0.3))}
     if(si>=0){const[ts,v,un,c]=ST[si];const nx=ST[si+1]?ST[si+1][0]:T_END;lab='TIME WITHOUT HUMANS';val=lerp(ST[si-1]&&ST[si-1][2]===un?ST[si-1][1]:0,v,eio(P(t,ts,ts+1.4)));unit=un;cap=c;ca=P(t,ts+0.6,ts+1.4)*(1-P(t,nx-0.5,nx))}
     shadowText(()=>{ctx.textAlign='left';ctx.fillStyle='#FFFFFF';ctx.font=`600 26px ${F}`;ctx.letterSpacing='6px';ctx.fillText(lab,72,872);ctx.letterSpacing='0px';
