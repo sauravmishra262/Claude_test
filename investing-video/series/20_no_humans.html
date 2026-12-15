@@ -128,32 +128,35 @@ function scene(t){const st=S(t);
 const CITY_Y=GR_B+70+130+100+8;
 function fmt(v){return Math.round(v).toLocaleString('en-US')}
 const SCENES=[{at:0,acc:[255,200,61],fn:(u,t)=>{
-  const st0=S(t);const z=1+0.05*P(t,0,24);const pan=st0.pan*950;
-  ctx.save();ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-W/2,-H/2-pan);scene(t);
+  const st0=S(t);const z=1+0.05*P(t,0,24);const pan=st0.pan*1400;
+  ctx.save();ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-W/2,-H/2-pan+560);scene(t);
   // label the thin city line in the rock
-  if(st0.pan>0){const ly=CITY_Y;ctx.save();ctx.globalAlpha=P(t,25.8,26.3);ctx.strokeStyle='#FFFFFF';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(720,ly);ctx.lineTo(820,ly-120);ctx.stroke();
-    txt('YOUR CITY',820,ly-150,{size:46,weight:900,color:'#FFFFFF',glow:14,glowColor:'rgba(0,0,0,0.6)'});ctx.restore()}
+  if(st0.pan>0){const ly=CITY_Y;ctx.save();ctx.globalAlpha=P(t,25.8,26.3);ctx.strokeStyle='#FFFFFF';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(720,ly);ctx.lineTo(820,ly+120);ctx.stroke();
+    txt('YOUR CITY',820,ly+160,{size:46,weight:900,color:'#FFFFFF',glow:14,glowColor:'rgba(0,0,0,0.6)'});ctx.restore()}
   ctx.restore();
-  // bottom panel
-  const g=ctx.createLinearGradient(0,1480,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.35,'rgba(0,0,0,0.55)');g.addColorStop(1,'rgba(0,0,0,0.75)');ctx.fillStyle=g;ctx.fillRect(0,1480,W,H-1480);
   // hook
   if(t<2.4){const a=P(t,0.1,0.4)*(1-P(t,2.0,2.4));ctx.save();ctx.globalAlpha=a;const hg=ctx.createLinearGradient(0,120,0,460);hg.addColorStop(0,'rgba(0,0,0,0)');hg.addColorStop(0.3,'rgba(0,0,0,0.45)');hg.addColorStop(0.7,'rgba(0,0,0,0.45)');hg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=hg;ctx.fillRect(0,120,W,340);ctx.restore();txt('WHAT IF EVERY HUMAN',540,250,{size:74,color:'#FFFFFF',alpha:a,glow:16,glowColor:'rgba(0,0,0,0.7)'});txt('VANISHED TOMORROW?',540,345,{size:86,color:'#FFD21F',alpha:a,glow:16,glowColor:'rgba(0,0,0,0.7)'})}
-  // counter
-  ctx.save();ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  // counter + caption, centred in the middle of the screen
   let si=-1;for(let i=0;i<ST.length;i++)if(t>=ST[i][0])si=i;
-  if(t<T_END){
-    if(si<0){ctx.fillStyle='rgba(255,255,255,0.8)';ctx.font=`800 30px ${F}`;ctx.letterSpacing='4px';ctx.fillText('PEOPLE ON EARTH',70,1640);ctx.letterSpacing='0px';ctx.fillStyle='#fff';ctx.font=`900 112px ${F}`;ctx.fillText(fmt(8123456789+t*120),66,1750)}
-    else{const[ts,v,unit,cap]=ST[si];const pv=si>0&&ST[si-1][2]===unit?ST[si-1][1]:0;const k=eio(P(t,ts,ts+0.9));
-      const val=si===0?lerp(8123456789,0,eio(P(t,2.0,2.5))):lerp(pv,v,k);
-      ctx.fillStyle='rgba(255,255,255,0.8)';ctx.font=`800 30px ${F}`;ctx.letterSpacing='4px';ctx.fillText(si===0&&t<2.5?'PEOPLE ON EARTH':'TIME WITHOUT HUMANS',70,1610);ctx.letterSpacing='0px';
-      ctx.fillStyle=si===0&&t<2.5?'#FF6B5B':'#FFFFFF';ctx.font=`900 124px ${F}`;ctx.fillText(fmt(val),66,1722);
-      if(!(si===0&&t<2.5)){ctx.fillStyle='#FFD21F';ctx.font=`800 38px ${F}`;ctx.letterSpacing='5px';ctx.fillText(unit,74,1772);ctx.letterSpacing='0px'}
-      const ca=P(t,ts+0.3,ts+0.7);ctx.globalAlpha=ca;ctx.fillStyle='#FFFFFF';ctx.font=`700 46px ${F}`;wrap(cap,70,1840,940,54);ctx.globalAlpha=1}}
-  ctx.restore();
-  // jump label
+  if(t<T_END){const pre=si<0||(si===0&&t<2.5);
+    let lab,val,unit='',cap='',ca=0,col='#FFFFFF';
+    if(si<0){lab='PEOPLE ON EARTH';val=8123456789+t*120}
+    else{const[ts,v,u,c]=ST[si];const pv=si>0&&ST[si-1][2]===u?ST[si-1][1]:0;val=si===0?lerp(8123456789,0,eio(P(t,2.0,2.5))):lerp(pv,v,eio(P(t,ts,ts+0.9)));
+      lab=pre?'PEOPLE ON EARTH':'TIME WITHOUT HUMANS';unit=pre?'':u;cap=c;ca=P(t,ts+0.3,ts+0.7);if(pre&&si===0)col='#FF6B5B'}
+    ctx.save();ctx.font=`700 46px ${F}`;const lines=[];{let line='';for(const w of cap.split(' ')){const tt=line?line+' '+w:w;if(ctx.measureText(tt).width>880&&line){lines.push(line);line=w}else line=tt}if(line)lines.push(line)}
+    const top=520,hgt=(unit?286:210)+(cap?lines.length*54+6:0);
+    ctx.fillStyle='rgba(10,16,36,0.8)';ctx.beginPath();ctx.roundRect(70,top,940,hgt,44);ctx.fill();
+    ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    ctx.fillStyle='rgba(255,255,255,0.85)';ctx.font=`800 32px ${F}`;ctx.letterSpacing='5px';ctx.fillText(lab,540,top+58);ctx.letterSpacing='0px';
+    ctx.fillStyle=col;ctx.font=`900 120px ${F}`;ctx.fillText(fmt(val),540,top+172);
+    if(unit){ctx.fillStyle='#FFD21F';ctx.font=`800 40px ${F}`;ctx.letterSpacing='6px';ctx.fillText(unit,546,top+228);ctx.letterSpacing='0px'}
+    if(cap){ctx.globalAlpha=ca;ctx.fillStyle='#FFFFFF';ctx.font=`700 46px ${F}`;lines.forEach((l,k)=>ctx.fillText(l,540,top+(unit?288:218)+k*54))}
+    ctx.restore()}
+  // jump label, in the sky above the card
   for(const[ts,,,,lab]of ST){if(!lab)continue;const q=P(t,ts-0.05,ts+1.1);if(q<=0||q>=1)continue;const a=Math.min(1,q*6)*(1-P(q,0.7,1));
-    const big=lab.split(' ');const num=big[0],unit=big.slice(1).join(' ');{const sc=lerp(1.15,1,eo3(Math.min(1,q*4)));ctx.save();ctx.globalAlpha=a*0.85;ctx.translate(540,815);ctx.scale(sc,sc);ctx.font=`900 150px ${F}`;const bw=Math.max(ctx.measureText(num).width,unit.length*34)+110;ctx.fillStyle='rgba(10,14,30,0.78)';ctx.beginPath();ctx.roundRect(-bw/2,-130,bw,250,40);ctx.fill();ctx.restore()}txt(num,540,780,{size:150,color:'#FFFFFF',alpha:a,scale:lerp(1.25,1,eo3(Math.min(1,q*4))),glow:26,glowColor:'rgba(0,0,0,0.6)'});
-    txt(unit,540,880,{size:48,color:'#FFD21F',alpha:a,glow:16,glowColor:'rgba(0,0,0,0.6)'})}
+    const big=lab.split(' ');const num=big[0],unit=big.slice(1).join(' ');const sc=lerp(1.2,1,eo3(Math.min(1,q*4)));
+    ctx.save();ctx.globalAlpha=a;ctx.translate(540,330);ctx.scale(sc,sc);ctx.font=`900 130px ${F}`;const bw=Math.max(ctx.measureText(num).width,unit.length*32)+110;ctx.fillStyle='rgba(8,12,28,0.7)';ctx.beginPath();ctx.roundRect(-bw/2,-150,bw,250,40);ctx.fill();
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#FFFFFF';ctx.fillText(num,0,-50);ctx.fillStyle='#FFD21F';ctx.font=`900 46px ${F}`;ctx.letterSpacing='5px';ctx.fillText(unit,3,55);ctx.restore()}
   // ending
   if(t>=T_END){const e=t-T_END;ctx.fillStyle=`rgba(6,8,14,${0.93*P(e,0,0.6)})`;ctx.fillRect(0,0,W,H);
     rise('In 10 million years,',540,800,e,0.3,{size:62,color:'#FFFFFF'});rise('a whole city becomes',540,880,e,0.6,{size:62,color:'#FFFFFF'});rise('a thin line in the rock.',540,960,e,0.9,{size:62,color:'#FFFFFF'});
