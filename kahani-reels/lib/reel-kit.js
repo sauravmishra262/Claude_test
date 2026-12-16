@@ -65,11 +65,19 @@ function toScreen(x, y, p = 1) {
   const s = 1 + (CAM.z - 1) * p;
   return { x: 270 + (x - (270 + (CAM.x - 270) * p)) * s, y: 480 + (y - (480 + (CAM.y - 480) * p)) * s, s };
 }
-// The caption sits in the middle of the screen (about y 430–515). Subjects are framed either with
-// their top just under it (frameTop) or their feet just above it (frameBottom).
-const TOP_Y = 548, BOT_Y = 412;
-const frameTop = (x, topY, z) => ({ x, y: topY - (TOP_Y - 480) / z, z });
-const frameBottom = (x, botY, z) => ({ x, y: botY - (BOT_Y - 480) / z, z });
+// INSTAGRAM / SHORTS SAFE ZONE (540x960 units = half of 1080x1920):
+// the app covers the top ~125 (header), the bottom ~240 (username, description, audio) and a column of
+// buttons on the right (x > ~470, lower half). Everything that matters lives inside y 125–720, x 30–470.
+const SAFE = { top: 125, bottom: 720, left: 30, right: 470 };
+// The caption sits in the middle of the safe zone (ink ~380–460). Subjects are framed either with their
+// top just under it (frameTop / frameBox: the subject fills 482–715) or their feet just above it (frameAbove).
+const CAP_CY = 420;
+const TOP_Y = 482, BOT_Y = 360, FIT_BOT = 715, FIT_TOP = 140;
+const frameTop = (x, topY, z, sx = 270) => ({ x: x - (sx - 270) / z, y: topY - (TOP_Y - 480) / z, z });
+const frameBottom = (x, botY, z, sx = 270) => ({ x: x - (sx - 270) / z, y: botY - (BOT_Y - 480) / z, z });
+// fit a subject spanning world y topY..botY exactly into the space under the caption (sx: its screen x)
+const frameBox = (x, topY, botY, sx = 255) => frameTop(x, topY, (FIT_BOT - TOP_Y) / (botY - topY), sx);
+const frameAbove = (x, topY, botY, sx = 255) => frameBottom(x, botY, (BOT_Y - FIT_TOP) / (botY - topY), sx);
 function camAt(shots, t) {
   for (let i = 0; i < shots.length - 1; i++) {
     const [ta, a] = shots[i], [tb, b] = shots[i + 1];
@@ -97,11 +105,11 @@ function kitSetup(opts = {}) {
     <rect width="540" height="960" fill="url(#kitVignette)"/>
     <rect id="flash" width="540" height="960" fill="#fff6e0" opacity="0"/>
     <g id="hook" opacity="0">
-      <ellipse id="hookScrim" cx="270" cy="470" rx="270" ry="120" fill="#1a0828" opacity="0.4" filter="url(#scrim)"/>
+      <ellipse id="hookScrim" cx="270" cy="410" rx="270" ry="120" fill="#1a0828" opacity="0.4" filter="url(#scrim)"/>
       <g id="hookBadge"></g><g id="hookWords" filter="url(#textShadow)"></g>
     </g>
     <g id="caption">
-      <ellipse id="capScrim" cx="270" cy="472" rx="250" ry="62" fill="#1a0828" opacity="0" filter="url(#scrim)"/>
+      <ellipse id="capScrim" cx="270" cy="420" rx="250" ry="62" fill="#1a0828" opacity="0" filter="url(#scrim)"/>
       <g id="capTags"></g><g id="capWords" filter="url(#textShadow)"></g>
     </g>
     <g id="endCard" opacity="0">
@@ -109,6 +117,11 @@ function kitSetup(opts = {}) {
       <g id="endBadge"></g><g id="endWords" filter="url(#textShadow)"></g>
       <g id="endButton"></g>
     </g>`);
+  if (location.search.includes("safe=1")) frag(svg, `<g opacity="0.55" fill="#ff2a5a">
+      <rect width="540" height="${SAFE.top}"/><rect y="${SAFE.bottom}" width="540" height="${960 - SAFE.bottom}"/>
+      <rect x="${SAFE.right}" y="480" width="${540 - SAFE.right}" height="${SAFE.bottom - 480}"/></g>
+    <g fill="#fff" font-size="16" font-weight="800"><text x="12" y="40">Reels header</text><text x="12" y="${SAFE.bottom + 40}">@channel · description · audio</text>
+      <text x="${SAFE.right + 6}" y="520">♥</text><text x="${SAFE.right + 6}" y="580">💬</text><text x="${SAFE.right + 6}" y="640">➤</text></g>`);
   // fonts may not be ready yet: (re)build text after they are
   window.READY = document.fonts.load("800 33px 'Baloo 2'").then(() => document.fonts.ready).then(() => { textCache.clear(); ["capWords", "capTags", "hookWords", "hookBadge", "endWords", "endBadge", "endButton"].forEach(id => $(id).innerHTML = ""); });
 }
@@ -125,7 +138,7 @@ function parseLine(line) {
 // Lays out centred lines, one <text> per word (so words can pop in); key words (*like this*) are gold.
 // White fill with a dark outline painted behind it (paint-order) — no box, no strokes inside letters.
 function layoutWords(parent, lines, o) {
-  const size = o.size || 33, lineH = o.lineH || size * 1.3, maxW = o.maxW || 476;
+  const size = o.size || 33, lineH = o.lineH || size * 1.3, maxW = o.maxW || 450;
   const g = el("g", { opacity: 0 }, parent), words = [];
   lines.forEach((line, li) => {
     const yc = o.cy + (li - (lines.length - 1) / 2) * lineH, y = yc + size * 0.33;
@@ -170,7 +183,6 @@ const popPill = (g, t, t0, cx = 270, cy = 480) => {
 const textCache = new Map();
 let CAPTIONS = [];
 const cap = (t0, t1, ...rest) => { const o = typeof rest[rest.length - 1] === "object" ? rest.pop() : {}; return { t0, t1, lines: rest, ...o }; };
-const CAP_CY = 472;
 function renderCaption(t) {
   const c = CAPTIONS.find(x => t >= x.t0 && t < x.t1);
   textCache.forEach((v, k) => { if (k.t0 !== undefined) { v.g.setAttribute("opacity", 0); v.pill && v.pill.setAttribute("opacity", 0); } });
@@ -194,7 +206,7 @@ let HOOK = null;
 function renderHook(t) {
   const H = KIT.hook;
   if (!textCache.has("hook")) {
-    const L = layoutWords($("hookWords"), H.lines, { cy: H.cy || 478, size: H.size || 50, lineH: (H.size || 50) * 1.18 });
+    const L = layoutWords($("hookWords"), H.lines, { cy: H.cy || 410, size: H.size || 44, lineH: (H.size || 44) * 1.18 });
     L.g.setAttribute("opacity", 1);
     $("hookBadge").innerHTML = "";
     L.pill = makePill($("hookBadge"), H.badge, L.top - 30, { size: 18 });
@@ -211,13 +223,13 @@ function renderHook(t) {
 function renderEnd(t) {
   const E = KIT.end;
   if (!textCache.has("end")) {
-    const L = layoutWords($("endWords"), E.lines, { cy: E.cy || 470, size: E.size || 48, lineH: (E.size || 48) * 1.2 });
+    const L = layoutWords($("endWords"), E.lines, { cy: E.cy || 400, size: E.size || 48, lineH: (E.size || 48) * 1.2 });
     L.g.setAttribute("opacity", 1);
     $("endBadge").innerHTML = ""; $("endButton").innerHTML = "";
     L.pill = makePill($("endBadge"), E.badge, L.top - 34, { size: 17 });
-    L.sub = E.sub ? layoutWords($("endWords"), E.sub, { cy: (E.cy || 470) + (E.lines.length * (E.size || 48) * 0.6) + 34, size: 24, color: "#f0e2ff", gold: "#ffd84a", stroke: 6 }) : null;
+    L.sub = E.sub ? layoutWords($("endWords"), E.sub, { cy: (E.cy || 400) + (E.lines.length * (E.size || 48) * 0.6) + 34, size: 24, color: "#f0e2ff", gold: "#ffd84a", stroke: 6 }) : null;
     if (L.sub) L.sub.g.setAttribute("opacity", 1);
-    L.btnY = (E.cy || 470) + E.lines.length * (E.size || 48) * 0.6 + (E.sub ? 30 + E.sub.length * 32 : 0) + 64;
+    L.btnY = (E.cy || 400) + E.lines.length * (E.size || 48) * 0.6 + (E.sub ? 30 + E.sub.length * 32 : 0) + 64;
     L.btn = makePill($("endButton"), E.button, L.btnY, { size: 25, bg: "#ff4f7b", color: "#fff" });
     textCache.set("end", L);
   }

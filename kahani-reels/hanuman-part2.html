@@ -38,7 +38,7 @@
     <rect id="stormS" width="540" height="960" fill="#1a2a4a" opacity="0"/>
     <g id="surasa"></g>
     <g id="splashS" fill="#eafaff"></g>
-    <g id="foamS" fill="#ffffff" opacity="0"><ellipse cx="270" cy="955" rx="210" ry="22"/></g>
+    <g id="foamS" fill="#ffffff" opacity="0"><ellipse cx="270" cy="975" rx="10" ry="2"/></g>
     <g id="speedS" stroke="#ffffff" stroke-linecap="round" opacity="0.8"></g>
     <g id="trail" fill="#fff3b0" filter="url(#glow)"></g>
     <g id="hanumanS"></g>
@@ -50,10 +50,12 @@
     <g id="lankaPush">
       <rect x="-60" y="-60" width="660" height="1080" fill="url(#nightSky)"/>
       <g id="starsL" fill="#fff"></g>
-      <circle cx="420" cy="130" r="110" fill="url(#moonGlow)"/><circle cx="420" cy="130" r="36" fill="#fff6dc"/>
-      <ellipse cx="280" cy="300" rx="260" ry="140" fill="url(#cityGlow)"/>
-      <path d="M-40 440 Q60 340 150 312 Q230 250 300 270 Q380 240 450 310 Q520 350 580 440 Z" fill="#1a1638"/>
-      <g id="towers"></g>
+      <circle cx="430" cy="200" r="100" fill="url(#moonGlow)"/><circle cx="430" cy="200" r="32" fill="#fff6dc"/>
+      <g transform="translate(250,362) scale(0.78) translate(-270,-372)">
+        <ellipse cx="280" cy="300" rx="260" ry="140" fill="url(#cityGlow)"/>
+        <path d="M-40 440 Q60 340 150 312 Q230 250 300 270 Q380 240 450 310 Q520 350 580 440 Z" fill="#1a1638"/>
+        <g id="towers"></g>
+      </g>
       <rect x="-60" y="700" width="660" height="320" fill="url(#wallG)"/>
       <g id="crenel" fill="#4a4470"></g>
       <g stroke="#1a1830" stroke-width="2" opacity="0.6" id="bricks"></g>
@@ -76,17 +78,17 @@
     </g>
     <g data-p="1">
       <path d="M-900 880 L1400 880 L1400 1800 L-900 1800 Z" fill="url(#groundN)"/>
-      <path d="M150 884 Q140 700 150 560 Q156 460 190 400 L214 410 Q184 470 180 560 Q172 700 186 884 Z" fill="#5a3a24" stroke="#2e1a10" stroke-width="2.5"/>
-      <path d="M176 520 Q220 470 290 440" stroke="#5a3a24" stroke-width="13" fill="none" stroke-linecap="round"/>
-      <g id="canopyBack"></g>
+      <path d="M150 884 Q144 780 150 710 Q156 610 190 550 L214 560 Q184 620 180 710 Q172 790 186 884 Z" fill="#5a3a24" stroke="#2e1a10" stroke-width="2.5"/>
+      <path d="M176 670 Q220 620 290 590" stroke="#5a3a24" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <g id="canopyBack" transform="translate(0,150)"></g>
       <g id="hanumanTree"></g>
-      <g id="canopyFront"></g>
+      <g id="canopyFront" transform="translate(0,150)"></g>
       <ellipse id="spotV" cx="330" cy="830" rx="190" ry="150" fill="url(#spot)"/>
       <g id="sita"></g>
       <g id="hanumanV"></g>
       <g id="ringFx"></g>
       <g id="guard1"></g><g id="guard2"></g>
-      <g fill="#183a24"><path d="M-60 884 Q-50 800 20 796 Q80 790 100 840 Q110 870 104 884 Z"/><path d="M440 884 Q440 810 500 800 Q570 796 600 884 Z"/></g>
+      <g fill="#183a24"><path d="M-10 884 Q0 800 70 796 Q130 790 150 840 Q160 870 154 884 Z" transform="translate(-10,0)"/><path d="M390 884 Q390 810 450 800 Q520 796 550 884 Z" transform="translate(-20,0)"/></g>
     </g>
     <rect width="540" height="960" fill="#6a74c0" opacity="0.38" style="mix-blend-mode:multiply"/>
     <g data-p="1"><g id="guardEyes" fill="#ff3a1a" filter="url(#glow)"></g><g id="flies" fill="#fff6a0" filter="url(#glow)"></g></g>
@@ -101,8 +103,8 @@ const HOOK_END = 3.8, RISE = 7.4, GROW0 = 11.4, SHRINK = 15.4, SNAP = 17.2, SMIL
 
 kitSetup({
   grade: "#ff9a50", gradeOpacity: 0.12,
-  hook: { badge: "PART 2 OF 3", lines: ["How did *Hanuman*", "escape from a", "*monster's mouth?* 🐍"], size: 50, cy: 470, end: HOOK_END },
-  end: { t0: END_T, badge: "COMING UP IN PART 3", lines: ["*Lanka on Fire* 🔥"], size: 48, cy: 450,
+  hook: { badge: "PART 2 OF 3", lines: ["How did *Hanuman*", "escape from a", "*monster's mouth?* 🐍"], end: HOOK_END },
+  end: { t0: END_T, badge: "COMING UP IN PART 3", lines: ["*Lanka on Fire* 🔥"], size: 48,
          sub: ["What will Ravana do to Hanuman?"], button: "Follow for Part 3 ➜" },
 });
 CAPTIONS = [
@@ -167,47 +169,47 @@ const sita = makeSita($("sita"));
 const g1 = makeGuard($("guard1")), g2 = makeGuard($("guard2"), "#1f6a5a");
 const guardEyes = [0, 1, 2, 3].map(() => el("circle", { r: 4 }, $("guardEyes")));
 
-const SUR_Y = 762;
+const SUR_Y = 622;
 function surasaState(t) {
-  const s = { x: 270, y: SUR_Y, s: 1.05, open: 6, wide: 1 };
-  if (t < HOOK_END) { s.open = 40 + 120 * easeOut(seg(t, 0.3, 1.3)) + Math.sin(t * 14) * 6; return s; }
+  const s = { x: 270, y: SUR_Y, s: 0.62, open: 6, wide: 1 };
+  if (t < HOOK_END) { s.open = 40 + 82 * easeOut(seg(t, 0.3, 1.3)) + Math.sin(t * 14) * 6; return s; }
   if (t < RISE) { s.visible = false; return s; }
-  s.y = lerp(1260, SUR_Y, easeOut(seg(t, RISE, RISE + 1.1)));
+  s.y = lerp(1100, SUR_Y, easeOut(seg(t, RISE, RISE + 1.1)));
   if (t < GROW0) s.open = 20 + (t > RISE + 1.3 ? 26 * Math.abs(Math.sin(t * 7)) : 0);
-  else if (t < SNAP) { const k = easeInOut(seg(t, GROW0 + 0.2, 15.0)); s.open = lerp(46, 172, k); s.wide = lerp(1, 1.22, k); }
-  else { const k = easeOut(seg(t, SNAP, SNAP + 0.22)); s.open = lerp(172, 4, k); s.wide = lerp(1.22, 1, k); s.tilt = t < SMILE ? Math.sin((t - SNAP) * 6) * 6 * (1 - seg(t, 18.4, 19.2)) : 0; }
+  else if (t < SNAP) { const k = easeInOut(seg(t, GROW0 + 0.2, 15.0)); s.open = lerp(40, 125, k); s.wide = lerp(1, 1.22, k); }
+  else { const k = easeOut(seg(t, SNAP, SNAP + 0.22)); s.open = lerp(125, 4, k); s.wide = lerp(1.22, 1, k); s.tilt = t < SMILE ? Math.sin((t - SNAP) * 6) * 6 * (1 - seg(t, 18.4, 19.2)) : 0; }
   if (t >= SMILE) { s.kind = true; s.open = 4; }
   return s;
 }
 // tiny Hanuman's path: into the mouth and straight back out
 function tinyPos(t) {
-  if (t < 16.3) return { x: 270, y: 330 };
-  if (t < 16.8) { const k = easeIn(seg(t, 16.3, 16.8)); return { x: 270 + Math.sin(k * 6) * 20, y: lerp(330, 850, k) }; }
+  if (t < 16.3) return { x: 270, y: 290 };
+  if (t < 16.8) { const k = easeIn(seg(t, 16.3, 16.8)); return { x: 270 + Math.sin(k * 6) * 20, y: lerp(290, 662, k) }; }
   if (t < 17.25) return null;
-  const k = easeOut(seg(t, 17.25, 17.7)); return { x: lerp(270, 300, k), y: lerp(850, 330, k) };
+  const k = easeOut(seg(t, 17.25, 17.7)); return { x: lerp(270, 300, k), y: lerp(662, 290, k) };
 }
 function hanumanS(t) {
-  if (t < HOOK_END) return { x: lerp(-90, 640, t / HOOK_END), y: 300, s: 0.72, rot: 78, armF: -168, armB: 18, head: -30, brow: "fierce", mouth: "grin", tail: 20 };
-  if (t < RISE) { const k = easeOut(seg(t, HOOK_END, HOOK_END + 0.9)); return { x: lerp(-90, 262, k) + Math.sin(t * 1.3) * 5, y: 395 + Math.sin(t * 2.4) * 6, s: 0.95, rot: 78, armF: -168, armB: 18, head: -48, brow: "fierce", mouth: "grin", tail: 20 }; }
-  const s = { x: 270, y: 410 + Math.sin(t * 2.2) * 4, s: 0.95, rot: 0, brow: "normal", mouth: "smile", aura: 0.2 };
+  if (t < HOOK_END) return { x: lerp(-90, 640, t / HOOK_END), y: 252, s: 0.72, rot: 78, armF: -168, armB: 18, head: -30, brow: "fierce", mouth: "grin", tail: 20 };
+  if (t < RISE) { const k = easeOut(seg(t, HOOK_END, HOOK_END + 0.9)); return { x: lerp(-90, 262, k) + Math.sin(t * 1.3) * 5, y: 345 + Math.sin(t * 2.4) * 6, s: 0.9, rot: 78, armF: -168, armB: 18, head: -48, brow: "fierce", mouth: "grin", tail: 20 }; }
+  const s = { x: 270, y: 356 + Math.sin(t * 2.2) * 4, s: 0.72, rot: 0, brow: "normal", mouth: "smile", aura: 0.2 };
   const up = easeInOut(seg(t, RISE, RISE + 0.9));
-  s.x = lerp(262, 270, up); s.y = lerp(395, s.y, up); s.rot = lerp(78, 0, up); s.head = lerp(-48, 8, up); s.armF = lerp(-168, 0, up); s.lookY = 2;
+  s.x = lerp(262, 270, up); s.y = lerp(345, s.y, up); s.s = lerp(0.9, 0.72, up); s.rot = lerp(78, 0, up); s.head = lerp(-48, 8, up); s.armF = lerp(-168, 0, up); s.lookY = 2;
   if (t > RISE + 1.2) s.brow = "fierce";
-  if (t >= GROW0) { const k = easeInOut(seg(t, GROW0 + 0.2, 15.0)); s.s = lerp(0.95, 1.55, k); s.mouth = "grin"; s.aura = 0.2 + 0.5 * k; s.armF = -20 * k; }
+  if (t >= GROW0) { const k = easeInOut(seg(t, GROW0 + 0.2, 15.0)); s.s = lerp(0.72, 1.1, k); s.mouth = "grin"; s.aura = 0.2 + 0.5 * k; s.armF = -20 * k; }
   if (t >= SHRINK) {
-    const k = easeInOut(seg(t, SHRINK, 16.3)); s.s = lerp(1.55, 0.05, k); s.y = lerp(410, 335, k); s.aura = 0.7;
+    const k = easeInOut(seg(t, SHRINK, 16.3)); s.s = lerp(1.1, 0.05, k); s.y = lerp(356, 295, k); s.aura = 0.7;
     if (t > 16.3) s.visible = false;
   }
-  if (t > 17.7) { const k = easeOut(seg(t, 17.7, 18.5)); s.visible = true; s.s = lerp(0.05, 0.95, k); s.x = lerp(300, 270, k); s.y = lerp(335, 410, k); s.mouth = "grin"; s.brow = "normal"; s.aura = 0.5 * (1 - k) + 0.2; s.armF = 0; }
+  if (t > 17.7) { const k = easeOut(seg(t, 17.7, 18.5)); s.visible = true; s.s = lerp(0.05, 0.72, k); s.x = lerp(300, 270, k); s.y = lerp(295, 356, k); s.mouth = "grin"; s.brow = "normal"; s.aura = 0.5 * (1 - k) + 0.2; s.armF = 0; }
   if (t > SMILE) { const b = pulse(t, 20.0, 21.4); s.lean = 22 * b; s.head = 8 + 14 * b; s.mouth = "smile"; s.brow = "normal"; }
   return s;
 }
 
 // ---------------- camera (scene V only)
 const SHOTS_V = [
-  [CUT_V, { x: 270, y: 480, z: 1 }], [30.6, { x: 270, y: 476, z: 1.03 }],
-  [31.5, frameTop(262, 730, 1.65)], [34.7, frameTop(262, 730, 1.7)],
-  [35.5, frameTop(270, 714, 1.04)], [DURATION, frameTop(270, 714, 1.07)],
+  [CUT_V, { x: 262, y: 661, z: 1.05 }], [30.6, { x: 262, y: 659, z: 1.06 }],        // Hanuman in the tree above the caption, Sita below
+  [31.5, frameBox(262, 730, 888, 240)], [34.7, frameBox(262, 728, 888, 240)],
+  [35.5, frameTop(262, 700, 1.0, 262)], [DURATION, frameTop(262, 700, 1.02, 262)],
 ];
 const rotP = (px, py, ox, oy, deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return { x: ox + (px - ox) * c - (py - oy) * s, y: oy + (px - ox) * s + (py - oy) * c }; };
 
@@ -227,7 +229,7 @@ function render(t) {
       const k = seg(t, RISE + 0.1, RISE + 1.5);
       d.e.setAttribute("opacity", k > 0 && k < 1 ? (1 - k).toFixed(3) : 0);
       d.e.setAttribute("cx", 270 + Math.cos(d.a) * d.v * k * 1.3);
-      d.e.setAttribute("cy", 900 + Math.sin(d.a) * d.v * k * 1.6 + 500 * k * k);
+      d.e.setAttribute("cy", 690 + Math.sin(d.a) * d.v * k * 1.6 + 500 * k * k);
     });
     const h = hanumanS(t);
     poseHanuman(hS, h, t);
@@ -263,9 +265,9 @@ function render(t) {
     flies.forEach(f => { f.e.setAttribute("cx", f.x + Math.sin(t * 0.7 + f.ph) * 30); f.e.setAttribute("cy", f.y + Math.cos(t * 0.9 + f.ph) * 20); f.e.setAttribute("opacity", (0.3 + 0.7 * Math.abs(Math.sin(t * 2 + f.ph))).toFixed(3)); });
     // Hanuman hiding in the tree, then jumping down to Sita
     const inTree = t < 30.9;
-    poseHanuman(hT, { x: 238, y: 402 + Math.sin(t * 2) * 2, s: 0.55, visible: inTree, head: 24, lookY: 2, lookX: 1, brow: "normal", mouth: "smile", gada: true, tail: 10 }, t);
+    poseHanuman(hT, { x: 238, y: 552 + Math.sin(t * 2) * 2, s: 0.55, visible: inTree, head: 24, lookY: 2, lookX: 1, brow: "normal", mouth: "smile", gada: true, tail: 10 }, t);
     const jump = seg(t, 30.9, 31.5);
-    const hv = { x: lerp(238, 196, jump), y: lerp(402, 880, easeIn(jump)) - Math.sin(jump * Math.PI) * 60, s: lerp(0.55, 0.72, jump), visible: !inTree, legs: "crouch", lean: 0, head: 0, brow: "normal", mouth: "smile", gada: true };
+    const hv = { x: lerp(238, 196, jump), y: lerp(552, 880, easeIn(jump)) - Math.sin(jump * Math.PI) * 60, s: lerp(0.55, 0.72, jump), visible: !inTree, legs: "crouch", lean: 0, head: 0, brow: "normal", mouth: "smile", gada: true };
     if (t > 31.5) { hv.lean = 18 * seg(t, 31.5, 31.8); hv.head = -10; }
     const offer = seg(t, 31.8, 32.2), give = seg(t, 33.0, 33.3);
     hv.armF = -72 * offer * (1 - give); hv.ring = offer > 0 && give < 0.5;
@@ -286,7 +288,7 @@ function render(t) {
     });
     // the guards rise from behind the bushes
     const gk = easeOut(seg(t, GUARDS + 0.1, GUARDS + 0.8));
-    [[g1, 46, 1], [g2, 496, -1]].forEach(([g, x, f], i) => {
+    [[g1, 92, 1], [g2, 432, -1]].forEach(([g, x, f], i) => {
       const gy = lerp(1010, 884, gk), sc = 0.82, glow = seg(t, GUARDS + 0.6, GUARDS + 0.9) * (0.7 + 0.3 * Math.sin(t * 6 + i));
       poseGuard(g, { x, y: gy, s: sc, flip: f, visible: t > GUARDS, glow, head: 6 }, t);
       [12, 23].forEach((ex, j) => { const e = guardEyes[i * 2 + j]; e.setAttribute("cx", x + f * ex * sc); e.setAttribute("cy", gy - 140 * sc); e.setAttribute("opacity", (glow * (t > GUARDS ? 1 : 0)).toFixed(3)); });

@@ -66,8 +66,8 @@
     <g data-p="0.3">
       <rect x="-900" y="-900" width="2340" height="2700" fill="url(#skyGold)"/>
       <g id="raysF" opacity="0.55"></g>
-      <circle id="sunF" cx="420" cy="170" r="150" fill="url(#bigSun)"/>
-      <circle id="sunCore" cx="420" cy="170" r="48" fill="#fff6c8"/>
+      <circle id="sunF" cx="420" cy="290" r="150" fill="url(#bigSun)"/>
+      <circle id="sunCore" cx="420" cy="290" r="48" fill="#fff6c8"/>
       <g fill="#fff1d8" opacity="0.8"><ellipse cx="90" cy="170" rx="60" ry="16"/><ellipse cx="130" cy="156" rx="34" ry="14"/><ellipse cx="300" cy="330" rx="50" ry="12"/></g>
     </g>
     <g data-p="1">
@@ -91,12 +91,12 @@
     <g id="cloudsB"></g>
     <rect id="seaDark" y="600" width="540" height="360" fill="#03111f" opacity="0"/>
     <g id="monster" opacity="0">
-      <path id="monsterBody" d="M-60 880 Q60 760 200 800 Q320 836 420 760 Q500 700 620 740 L620 990 L-60 990 Z" fill="#021626" opacity="0.85" filter="url(#soft)"/>
-      <ellipse cx="275" cy="770" rx="150" ry="60" fill="#021626" opacity="0.9" filter="url(#soft)"/>
+      <path id="monsterBody" d="M-60 715 Q60 595 200 635 Q320 671 420 595 Q500 535 620 575 L620 990 L-60 990 Z" fill="#021626" opacity="0.85" filter="url(#soft)"/>
+      <ellipse cx="270" cy="605" rx="150" ry="60" fill="#021626" opacity="0.9" filter="url(#soft)"/>
       <g id="mEyes">
-        <circle cx="225" cy="765" r="34" fill="url(#eyeGlow)" opacity="0.8"/><circle cx="325" cy="765" r="34" fill="url(#eyeGlow)" opacity="0.8"/>
-        <g id="mEyeL" transform="translate(225,765)"><path d="M-17 0 Q0 -11 17 0 Q0 11 -17 0 Z" fill="#ffe14a"/><ellipse rx="2.6" ry="8" fill="#1a0a00"/></g>
-        <g id="mEyeR" transform="translate(325,765)"><path d="M-17 0 Q0 -11 17 0 Q0 11 -17 0 Z" fill="#ffe14a"/><ellipse rx="2.6" ry="8" fill="#1a0a00"/></g>
+        <circle cx="220" cy="600" r="34" fill="url(#eyeGlow)" opacity="0.8"/><circle cx="320" cy="600" r="34" fill="url(#eyeGlow)" opacity="0.8"/>
+        <g id="mEyeL" transform="translate(220,600)"><path d="M-17 0 Q0 -11 17 0 Q0 11 -17 0 Z" fill="#ffe14a"/><ellipse rx="2.6" ry="8" fill="#1a0a00"/></g>
+        <g id="mEyeR" transform="translate(320,600)"><path d="M-17 0 Q0 -11 17 0 Q0 11 -17 0 Z" fill="#ffe14a"/><ellipse rx="2.6" ry="8" fill="#1a0a00"/></g>
       </g>
       <g id="bubbles" fill="none" stroke="#9fd8ff" stroke-width="2" opacity="0.7"></g>
     </g>
@@ -114,8 +114,8 @@ const HOOK_END = 3.8, CUT_F = 11.8, CUT_A2 = 19.8, CUT_B = 30.6, END_T = 38.6;
 
 kitSetup({
   grade: "#ff9a50", gradeOpacity: 0.14,
-  hook: { badge: "PART 1 OF 3", lines: ["Why did *Hanuman*", "*forget* his own", "*superpowers?* 🤔"], size: 50, cy: 470, end: HOOK_END },
-  end: { t0: END_T, badge: "COMING UP IN PART 2", lines: ["The *Sea Monster* 🐍"], size: 46, cy: 450,
+  hook: { badge: "PART 1 OF 3", lines: ["Why did *Hanuman*", "*forget* his own", "*superpowers?* 🤔"], end: HOOK_END },
+  end: { t0: END_T, badge: "COMING UP IN PART 2", lines: ["The *Sea Monster* 🐍"], size: 46,
          sub: ["Can Hanuman escape her *mouth?*"], button: "Follow for Part 2 ➜" },
 });
 CAPTIONS = [
@@ -170,7 +170,7 @@ const baby = makeHanuman($("baby"));
 const hB = makeHanuman($("hanumanB"));
 const shadow = {};
 ["v1", "v2", "jam", "h"].forEach(k => shadow[k] = el("ellipse", { rx: 30, ry: 7 }, $("shadowsA")));
-const GROUND = 762, HX = 235, JX = 400;
+const GROUND = 762, HX = 235, JX = 380;
 
 // Hanuman on the cliff: scale (he grows), pose and expression over time
 const GROW0 = 24.4, GROW1 = 27.2, LEAP = 29.3;
@@ -206,22 +206,22 @@ function hanumanA(t) {
 }
 
 // ---------------- camera
-const hookShot = z => ({ x: 228, y: 590 - (600 - 480) / z, z });
+const hookShot = z => frameTop(232, 590 - 14 / z, z, 262);   // under the hook text
 const SHOTS_A = [
-  [0, hookShot(2.05)], [HOOK_END - 0.01, hookShot(2.15)],
-  [HOOK_END, frameTop(218, 588, 1.12)], [7.95, frameTop(224, 588, 1.18)],          // the vanaras and the ocean
-  [8.0, frameTop(242, 594, 2.45)], [CUT_F, frameTop(242, 594, 2.6)],                // close: sad Hanuman
-  [CUT_A2, frameTop(318, 594, 1.55)], [23.8, frameTop(314, 594, 1.6)],              // Jambavan and Hanuman
+  [0, hookShot(1.22)], [HOOK_END - 0.01, hookShot(1.27)],
+  [HOOK_END, frameTop(218, 586, 1.04, 262)], [7.95, frameTop(220, 586, 1.07, 262)],  // the vanaras and the ocean
+  [8.0, frameBox(238, 588, 770)], [CUT_F, frameBox(238, 594, 770)],                  // closer: sad Hanuman
+  [CUT_A2, frameBox(300, 592, 770)], [23.8, frameBox(300, 594, 770)],                // Jambavan and Hanuman
 ];
 const SHOTS_F = [
-  [CUT_F, { x: 270, y: 480, z: 1 }], [15.6, { x: 270, y: 470, z: 1.04 }],
-  [16.5, frameTop(392, 746, 1.4)], [CUT_A2, frameTop(392, 746, 1.45)],
+  [CUT_F, { x: 270, y: 532, z: 1 }], [15.6, { x: 270, y: 528, z: 1.03 }],         // hilltop + sun, above the caption
+  [16.5, frameBox(392, 668, 878)], [CUT_A2, frameBox(392, 666, 878)],            // the child and the sage, below it
 ];
 function cameraA(t) {
   if (t < 23.8) return camAt(SHOTS_A, t);
   // follow Hanuman as he grows: keep his crown just under the caption, so everyone else shrinks
-  const sc = hScale(Math.min(t, 28.2)), top = GROUND - 200 * sc, z = 330 / (200 * sc);
-  const want = frameTop(lerp(314, 250, seg(t, 23.8, 25)), top, z), from = SHOTS_A[SHOTS_A.length - 1][1];
+  const sc = hScale(Math.min(t, 28.2)), top = GROUND - 200 * sc, z = (FIT_BOT - TOP_Y) / (205 * sc);
+  const want = frameTop(lerp(300, 245, seg(t, 23.8, 25)), top, z, 255), from = SHOTS_A[SHOTS_A.length - 1][1];
   const k = ease(seg(t, 23.8, 24.6));
   const c = { x: lerp(from.x, want.x, k), y: lerp(from.y, want.y, k), z: lerp(from.z, want.z, k) };
   const shake = Math.sin(seg(t, LEAP, LEAP + 0.6) * Math.PI) * 10;
@@ -268,7 +268,7 @@ function render(t) {
 
   if (sceneF) {
     CAM = camAt(SHOTS_F, t); applyCam($("scF"));
-    $("raysF").setAttribute("transform", `translate(420,170) rotate(${t * 6})`);
+    $("raysF").setAttribute("transform", `translate(420,290) rotate(${t * 6})`);
     const sunK = pulse(t, 14.4, 15.9);
     $("sunF").setAttribute("r", 150 + 40 * sunK);
     // baby Hanuman: on the hilltop -> leaps at the sun -> later, playing near the sage
@@ -276,7 +276,7 @@ function render(t) {
     if (t < 13.0) { b.armF = -150 * easeOut(seg(t, 12.0, 12.5)); if (t > 12.6) { b.legs = "crouch"; b.lean = 10; } }
     else if (t < 15.8) {
       const k = easeInOut(seg(t, 13.0, 14.6));
-      b.x = lerp(110, 360, k); b.y = lerp(404, 290, k) - Math.sin(k * Math.PI) * 120; b.rot = 55 * Math.min(1, k * 3);
+      b.x = lerp(110, 360, k); b.y = lerp(404, 345, k) - Math.sin(k * Math.PI) * 70; b.rot = 55 * Math.min(1, k * 3);
       b.armF = -170; b.armB = 20; b.head = -40;
       if (t > 14.6) { b.y += Math.sin(t * 9) * 4; b.x += Math.sin(t * 5) * 3; }
     } else {
@@ -290,6 +290,7 @@ function render(t) {
       if (t > 18.6) { b.x = lerp(352, 320, easeOut(seg(t, 18.6, 19.1))); b.mouth = "sad"; b.brow = "sad"; b.head = 10 * Math.sin(seg(t, 19.0, 19.8) * Math.PI); }
     }
     poseHanuman(baby, b, t);
+    sage.root.setAttribute("visibility", t > 15.7 ? "visible" : "hidden");
     poseSage(sage, { x: 448, y: 872, s: 1.05, flip: -1, eyesOpen: t > 17.7, arm: t > 18.0 ? -110 * easeOut(seg(t, 18.0, 18.35)) : 0, head: t > 17.3 && t < 18.0 ? Math.sin(t * 30) * 4 : 0 }, t);
     // the sages' curse: golden light flows from his raised hand to the child
     curse.forEach(c => {
@@ -299,14 +300,14 @@ function render(t) {
     });
     const q = seg(t, 19.0, 19.3);
     $("qmark").setAttribute("opacity", q.toFixed(3));
-    $("qmark").setAttribute("transform", `translate(${b.x + 4},${b.y - 108 - Math.sin(t * 5) * 3}) scale(${(0.5 + 0.5 * backOut(q)).toFixed(3)})`);
+    $("qmark").setAttribute("transform", `translate(${b.x + 4},${b.y - 176 - Math.sin(t * 5) * 3}) scale(${(0.5 + 0.5 * backOut(q)).toFixed(3)})`);
   }
 
   if (sceneB) {
     cloudsB.forEach(c => { const x = ((c.x - (t - CUT_B) * c.v * 3) % 760 + 760) % 760 - 160; c.g.setAttribute("transform", `translate(${x},${c.y}) scale(${c.s})`); });
     wavesB.forEach(w => { const x = ((w.x - (t - CUT_B) * 90 * w.s) % 700 + 700) % 700 - 100; w.e.setAttribute("d", `M${x} ${w.y} q${10 * w.s} -${5 * w.s} ${20 * w.s} 0 t${20 * w.s} 0`); });
     const enter = easeOut(seg(t, CUT_B, CUT_B + 0.9));
-    const fx = lerp(-80, 262, enter) + Math.sin(t * 1.3) * 6, fy = 395 + Math.sin(t * 2.4) * 8;
+    const fx = lerp(-80, 262, enter) + Math.sin(t * 1.3) * 6, fy = 352 + Math.sin(t * 2.4) * 8;
     poseHanuman(hB, { x: fx, y: fy, s: 1.15, rot: 78, legs: "stand", armF: -168, armB: 18, head: -48, brow: "fierce", mouth: t > 36.6 ? "smile" : "grin", aura: 0.25, tail: 20 }, t);
     speed.forEach(sp => {
       const k = (t * 1.6 + sp.ph) % 1, x0 = fx - 150 - k * 140;
@@ -319,10 +320,10 @@ function render(t) {
     $("monster").setAttribute("opacity", seg(t, 35.0, 36.2).toFixed(3));
     $("monsterBody").setAttribute("transform", `translate(${Math.sin(t * 0.8) * 20},0)`);
     const eo = easeOut(seg(t, 36.4, 36.7)) * (t > 37.8 && t < 37.95 ? 0.1 : 1);
-    $("mEyeL").setAttribute("transform", `translate(225,765) scale(1,${Math.max(0.02, eo).toFixed(3)})`);
-    $("mEyeR").setAttribute("transform", `translate(325,765) scale(1,${Math.max(0.02, eo).toFixed(3)})`);
+    $("mEyeL").setAttribute("transform", `translate(220,600) scale(1,${Math.max(0.02, eo).toFixed(3)})`);
+    $("mEyeR").setAttribute("transform", `translate(320,600) scale(1,${Math.max(0.02, eo).toFixed(3)})`);
     $("mEyes").setAttribute("opacity", seg(t, 36.3, 36.5).toFixed(3));
-    bubbles.forEach(b => { const k = (t * 0.6 + b.ph) % 1; b.e.setAttribute("cx", b.x + Math.sin(k * 8) * 6); b.e.setAttribute("cy", 820 - k * 180); b.e.setAttribute("opacity", Math.sin(k * Math.PI).toFixed(3)); });
+    bubbles.forEach(b => { const k = (t * 0.6 + b.ph) % 1; b.e.setAttribute("cx", b.x + Math.sin(k * 8) * 6); b.e.setAttribute("cy", 690 - k * 130); b.e.setAttribute("opacity", Math.sin(k * Math.PI).toFixed(3)); });
   }
 
   flashAt(t, [HOOK_END, CUT_F, CUT_A2, CUT_B]);
