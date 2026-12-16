@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Fast Did Hanuman Fly? — Ramayana × Science — Kahani Reel</title>
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; }
+  svg { display: block; }
+  text { font-family: "Baloo 2", "Noto Color Emoji", sans-serif; }
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" width="540" height="960" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f66bf"/><stop offset="0.5" stop-color="#7fb8ec"/><stop offset="0.6" stop-color="#ffd9a8"/><stop offset="0.62" stop-color="#ffe6bc"/>
+    </linearGradient>
+    <linearGradient id="seaDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc0e4"/><stop offset="0.08" stop-color="#3f97cc"/><stop offset="1" stop-color="#0d4677"/></linearGradient>
+    <radialGradient id="sunGlow"><stop offset="0" stop-color="#fff8d8"/><stop offset="0.3" stop-color="#ffe2a0" stop-opacity="0.7"/><stop offset="1" stop-color="#ffc070" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cliffG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b08a6a"/><stop offset="0.25" stop-color="#8a6650"/><stop offset="1" stop-color="#4e3628"/></linearGradient>
+    <linearGradient id="grassG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc45a"/><stop offset="1" stop-color="#5a9a3a"/></linearGradient>
+    <radialGradient id="cloudG" cx="0.5" cy="0.3" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9f6"/></radialGradient>
+    <!-- map -->
+    <linearGradient id="mapSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8fc4"/><stop offset="1" stop-color="#1b5d93"/></linearGradient>
+    <linearGradient id="landG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c48a"/><stop offset="0.6" stop-color="#a9bf6a"/><stop offset="1" stop-color="#7fa850"/></linearGradient>
+    <!-- physics -->
+    <linearGradient id="paperSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3dc"/><stop offset="0.36" stop-color="#f6e2b8"/><stop offset="0.37" stop-color="#7cbad8"/><stop offset="1" stop-color="#2a6a9a"/></linearGradient>
+    <!-- flight -->
+    <linearGradient id="skyFly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5fb4"/><stop offset="0.7" stop-color="#8fc8f2"/><stop offset="1" stop-color="#e4f4ff"/></linearGradient>
+    <linearGradient id="seaFly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa6d8"/><stop offset="1" stop-color="#0b3f70"/></linearGradient>
+    <linearGradient id="jetG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c6d6"/></linearGradient>
+    <!-- space -->
+    <radialGradient id="earthGlow" cx="0.5" cy="1" r="0.9"><stop offset="0.7" stop-color="#7fd0ff" stop-opacity="0.9"/><stop offset="1" stop-color="#7fd0ff" stop-opacity="0"/></radialGradient>
+    <!-- lanka -->
+    <linearGradient id="skyLanka" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9e5a"/><stop offset="0.5" stop-color="#ffc98a"/><stop offset="0.58" stop-color="#ffe2b4"/></linearGradient>
+    <linearGradient id="towerG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#d9962a"/></linearGradient>
+    <linearGradient id="lankaGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fae4a"/><stop offset="0.2" stop-color="#5e8a36"/><stop offset="1" stop-color="#2f4a1c"/></linearGradient>
+    <radialGradient id="watchG" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ecf4"/></radialGradient>
+  </defs>
+
+  <!-- SCENE A: Hanuman on the cliff, looking at the ocean -->
+  <g id="scA">
+    <g id="camA">
+      <rect x="-200" y="-200" width="940" height="790" fill="url(#skyDay)"/>
+      <circle cx="420" cy="250" r="190" fill="url(#sunGlow)"/>
+      <circle cx="420" cy="250" r="30" fill="#fffbe8"/>
+      <g id="cloudsA"></g>
+      <rect x="-200" y="575" width="940" height="600" fill="url(#seaDay)"/>
+      <path d="M380 576 q30 -22 60 -14 q20 -14 40 4 q30 -6 40 10 Z" fill="#6c8fa0" opacity="0.7"/>
+      <g id="wavesA" stroke="#cfeeff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"></g>
+      <path d="M-200 702 L280 702 Q330 706 350 740 Q372 790 380 1000 L-200 1000 Z" fill="url(#cliffG)"/>
+      <path d="M-200 702 L280 702 Q330 706 350 740" stroke="url(#grassG)" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <g fill="#7ab64c"><path d="M40 704 q6 -16 10 0 q4 -12 8 0 Z"/><path d="M110 704 q5 -13 9 0 q4 -10 7 0 Z"/></g>
+      <ellipse id="shadowA" cx="200" cy="704" rx="40" ry="7" fill="#3a2418" opacity="0.3"/>
+      <g id="hanumanA"></g>
+      <g id="dustA" fill="#e8d4b8"></g>
+    </g>
+  </g>
+
+  <!-- SCENE M: the map — 100 yojanas -->
+  <g id="scM" opacity="0">
+    <rect width="540" height="960" fill="url(#mapSea)"/>
+    <g id="wavesM" stroke="#9fd4f2" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"></g>
+    <path d="M-20 -20 L560 -20 L560 250 Q470 270 390 330 Q300 400 230 470 Q190 515 165 538 Q148 552 132 532 Q80 450 -20 400 Z" fill="url(#landG)" stroke="#f3e7c0" stroke-width="5"/>
+    <path id="lanka" d="M392 578 Q438 590 446 640 Q450 692 404 706 Q362 712 352 668 Q344 612 392 578 Z" fill="url(#landG)" stroke="#f3e7c0" stroke-width="5"/>
+    <g fill="#5f8f3a" opacity="0.7"><circle cx="395" cy="635" r="9"/><circle cx="410" cy="660" r="7"/><circle cx="380" cy="670" r="8"/></g>
+    <text x="398" y="742" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" stroke="#14385a" stroke-width="5" paint-order="stroke" letter-spacing="2">LANKA</text>
+    <path id="route" d="M158 544 Q250 610 366 612" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+    <g id="ticks" fill="#ffd84a"></g>
+    <circle cx="158" cy="544" r="9" fill="#ff4f7b" stroke="#fff" stroke-width="3"/>
+    <g id="mapH"></g>
+    <g id="kmChip" opacity="0">
+      <rect x="185" y="640" width="150" height="46" rx="23" fill="#ffd84a" stroke="#24103a" stroke-width="3"/>
+      <text id="kmText" x="260" y="672" text-anchor="middle" font-size="26" font-weight="800" fill="#24103a">0 km</text>
+    </g>
+  </g>
+
+  <!-- SCENE P: which angle goes farthest? -->
+  <g id="scP" opacity="0">
+    <rect width="540" height="960" fill="url(#paperSky)"/>
+    <g stroke="#d9c292" stroke-width="1" opacity="0.5" id="grid"></g>
+    <path d="M-10 335 L96 335 L112 360 L-10 360 Z" fill="#8a6650"/>
+    <path d="M-10 335 L96 335" stroke="#6fae44" stroke-width="7" stroke-linecap="round"/>
+    <path d="M410 335 Q430 318 452 322 Q476 316 500 335 L550 360 L400 360 Z" fill="#6c9a3c"/>
+    <g id="lankaTowers" fill="url(#towerG)" stroke="#9a6200" stroke-width="1.2">
+      <path d="M432 322 L432 302 L438 294 L444 302 L444 322 Z"/><path d="M452 320 L452 296 L459 286 L466 296 L466 320 Z"/>
+    </g>
+    <g id="arcs" fill="none" stroke-linecap="round"></g>
+    <g id="protractor"></g>
+    <g id="wavesP" stroke="#d8f2ff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"></g>
+    <g id="splashes" fill="none" stroke="#ffffff" stroke-width="3"></g>
+    <g id="arcH"></g>
+    <g id="starP" opacity="0" fill="#ffd84a" stroke="#9a6200" stroke-width="2"><path d="M0 -22 L6 -7 L22 -7 L9 3 L14 19 L0 9 L-14 19 L-9 3 L-22 -7 L-6 -7 Z"/></g>
+  </g>
+
+  <!-- SCENE V: the speed — past a jet plane -->
+  <g id="scV" opacity="0">
+    <rect width="540" height="620" fill="url(#skyFly)"/>
+    <rect y="610" width="540" height="350" fill="url(#seaFly)"/>
+    <g fill="#ffffff" opacity="0.85"><ellipse cx="80" cy="612" rx="140" ry="12"/><ellipse cx="420" cy="614" rx="170" ry="10"/></g>
+    <g id="wavesV" stroke="#d8f2ff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.55"></g>
+    <g id="cloudsV"></g>
+    <g id="jet">
+      <path d="M-46 0 Q-40 -9 30 -8 Q48 -7 52 0 Q48 6 30 7 L-40 7 Q-48 5 -46 0 Z" fill="url(#jetG)" stroke="#55657a" stroke-width="2"/>
+      <path d="M2 -2 L-14 -30 L-4 -30 L18 -2 Z M2 4 L-10 22 L-2 22 L16 4 Z" fill="#c8d4e2" stroke="#55657a" stroke-width="1.8"/>
+      <path d="M-38 -3 L-48 -22 L-40 -22 L-28 -4 Z" fill="#ff4f7b" stroke="#55657a" stroke-width="1.5"/>
+      <g fill="#55657a"><circle cx="38" cy="-3" r="1.8"/><circle cx="24" cy="-3" r="1.8"/><circle cx="16" cy="-3" r="1.8"/><circle cx="8" cy="-3" r="1.8"/><circle cx="0" cy="-3" r="1.8"/></g>
+      <path d="M-50 1 h-60" stroke="#ffffff" stroke-width="3" opacity="0.6" stroke-linecap="round"/>
+    </g>
+    <g id="speedLines" stroke="#ffffff" stroke-linecap="round" opacity="0.8"></g>
+    <g id="hanumanV"></g>
+  </g>
+
+  <!-- SCENE H: how high? (altitude climbs, the sky turns to space) -->
+  <g id="scH" opacity="0">
+    <rect id="skyH" width="540" height="960" fill="#7fb8ec"/>
+    <g id="starsH" fill="#ffffff"></g>
+    <g id="earthH" opacity="0"><ellipse cx="270" cy="1700" rx="1300" ry="1040" fill="url(#earthGlow)"/><ellipse cx="270" cy="1700" rx="1250" ry="1000" fill="#2d6fb0"/>
+      <path d="M-200 760 Q100 700 300 712 Q420 718 700 790 L700 960 L-200 960 Z" fill="#5f9a46" opacity="0.6"/></g>
+    <g id="levels"></g>
+    <g id="hanumanH"></g>
+    <g id="altChip" opacity="0">
+      <rect x="-62" y="-22" width="124" height="44" rx="22" fill="#ffd84a" stroke="#24103a" stroke-width="3"/>
+      <text id="altText" x="0" y="9" text-anchor="middle" font-size="24" font-weight="800" fill="#24103a">0 km</text>
+    </g>
+  </g>
+
+  <!-- SCENE L: landing in Lanka -->
+  <g id="scL" opacity="0">
+    <rect width="540" height="620" fill="url(#skyLanka)"/>
+    <circle cx="440" cy="250" r="150" fill="url(#sunGlow)"/>
+    <rect y="590" width="540" height="370" fill="url(#seaDay)"/>
+    <g id="cityL" fill="url(#towerG)" stroke="#9a6200" stroke-width="1.5"></g>
+    <path d="M-20 702 Q150 680 300 690 Q430 696 560 676 L560 960 L-20 960 Z" fill="url(#lankaGround)"/>
+    <path d="M-20 702 Q150 680 300 690 Q430 696 560 676" stroke="#9ccc5a" stroke-width="6" fill="none"/>
+    <ellipse id="shadowL" cx="245" cy="694" rx="40" ry="7" fill="#1e2e10" opacity="0.35"/>
+    <g id="dustL" fill="#e8dcb8"></g>
+    <g id="watch" transform="translate(96,580)">
+      <rect x="-8" y="-62" width="16" height="12" rx="3" fill="#8a97a8"/><circle cy="-66" r="6" fill="#ff4f7b" stroke="#24103a" stroke-width="2"/>
+      <circle r="46" fill="url(#watchG)" stroke="#24103a" stroke-width="5"/>
+      <g id="watchTicks" stroke="#24103a" stroke-width="2.5" stroke-linecap="round"></g>
+      <path id="watchFill" d="" fill="#ffd84a" opacity="0.75"/>
+      <path id="watchHand" d="M0 6 L0 -36" stroke="#ff4f7b" stroke-width="4" stroke-linecap="round"/>
+      <circle r="5" fill="#24103a"/>
+    </g>
+    <g id="hanumanL"></g>
+    <g id="sparksL" fill="#fff3b0"></g>
+  </g>
+</svg>
+</div>
+
+<script src="lib/reel-kit.js"></script>
+<script>
+const DURATION = 42;
+const HOOK_END = 3.8, CUT_M = 8.0, CUT_P = 12.6, CUT_V = 18.0, CUT_H = 24.4, CUT_L = 31.0, END_T = 38.6;
+
+kitSetup({
+  grade: "#ff9a50", gradeOpacity: 0.12,
+  hook: { badge: "RAMAYANA × SCIENCE", lines: ["How *fast* did", "Hanuman fly", "to *Lanka?* 🤔"], end: HOOK_END },
+  end: { t0: END_T, badge: "RAMAYANA × SCIENCE", lines: ["*Jai Hanuman!* 🙏"], size: 50,
+         sub: ["Simple physics: no air, flat ground 🙂", "Which feat should we *calculate* next?"], button: "Follow for more ➜" },
+});
+CAPTIONS = [
+  cap(3.8, 8.0, "The *Ramayana* says he crossed", "*100 yojanas* in one leap!"),
+  cap(8.0, 12.6, "1 yojana is about *13 km…*", "so that's nearly *1,300 km!* 😮"),
+  cap(12.6, 15.6, "For the *longest* jump,", "which angle is best? 🤔"),
+  cap(15.6, 18.0, "Physics says: *45°!* 📐"),
+  cap(18.0, 21.2, "So he'd launch at almost", "*13,000 km/h!* 🚀"),
+  cap(21.2, 24.4, "That's *14 times* faster", "than a *jet plane!* ✈️"),
+  cap(24.4, 27.8, "And at the top of his leap,", "he'd be *325 km* high…"),
+  cap(27.8, 31.0, "That's in *SPACE!* 🌌", "Almost up to the *space station!*"),
+  cap(31.0, 35.0, "The whole journey?", "Just about *9 minutes!* ⏱️"),
+  cap(35.0, 38.6, "No wonder they call him", "*Mahaveer* — the great hero! 💪"),
+];
+
+// ---------------- scene A
+const cloudsA = [];
+const cloud = (parent, x, y, s) => { const g = el("g", {}, parent); [[0, 0, 34], [36, -14, 30], [70, 2, 26], [34, 10, 28], [-30, 6, 22]].forEach(([cx, cy, r]) => el("circle", { cx, cy, r, fill: "url(#cloudG)", opacity: 0.92 }, g)); return { g, x, y, s }; };
+[[-40, 180, 1.0], [190, 120, 0.8], [330, 330, 0.7]].forEach(([x, y, s]) => cloudsA.push(cloud($("cloudsA"), x, y, s)));
+const wavesA = [];
+for (let i = 0; i < 8; i++) wavesA.push({ e: el("path", {}, $("wavesA")), x: rnd() * 700, y: 595 + Math.pow(i / 7, 1.4) * 260, s: 0.5 + i * 0.12 });
+const hA = makeHanuman($("hanumanA"));
+const dustA = [];
+for (let i = 0; i < 12; i++) dustA.push({ e: el("circle", { r: 8, opacity: 0 }, $("dustA")), a: Math.PI + rnd() * Math.PI, v: 60 + rnd() * 80 });
+const HX = 200, GA = 702, LEAP = 7.0;
+function hanumanA(t) {
+  const s = { x: HX, y: GA, s: 0.98, legs: "stand", head: -4, brow: "normal", mouth: "smile", lookX: 1.5, armF: -10, armB: 8, aura: 0 };
+  s.blink = [1.6, 5.2].some(b => t > b && t < b + 0.13);
+  if (t < HOOK_END) { s.armF = -110 * easeOut(seg(t, 1.0, 1.5)) * (1 - seg(t, 3.0, 3.5)); s.head = -10; }   // hand shading his eyes, looking far
+  if (t > 4.2) { s.brow = "fierce"; s.mouth = "grin"; s.aura = 0.6 * seg(t, 4.2, 5.0); }
+  if (t > 6.2) { const k = seg(t, 6.2, 6.7); s.legs = k > 0.3 ? "crouch" : "stand"; s.lean = 14 * k; s.armF = lerp(-10, 30, k); }
+  if (t > LEAP) {
+    const k = easeIn(seg(t, LEAP, LEAP + 0.8));
+    s.legs = "stand"; s.lean = 0; s.armF = -165; s.head = -40;
+    s.x = HX + 520 * k; s.y = GA - 1100 * k; s.rot = 55 * seg(t, LEAP, LEAP + 0.25);
+  }
+  return s;
+}
+
+// ---------------- scene M
+const wavesM = [];
+for (let i = 0; i < 12; i++) wavesM.push({ e: el("path", {}, $("wavesM")), x: rnd() * 600, y: 480 + rnd() * 460 });
+const route = $("route"), RLEN = route.getTotalLength();
+const ticks = [];
+for (let i = 1; i <= 20; i++) { const p = route.getPointAtLength(RLEN * i / 20); ticks.push(el("circle", { cx: p.x, cy: p.y, r: i % 5 ? 4 : 6.5, opacity: 0 }, $("ticks"))); }
+const mapH = makeHanuman($("mapH"));
+
+// ---------------- scene P
+for (let x = 30; x <= 510; x += 30) el("path", { d: `M${x} 120 V335` }, $("grid"));
+for (let y = 125; y <= 335; y += 30) el("path", { d: `M0 ${y} H540` }, $("grid"));
+const P0 = { x: 84, y: 332 }, RMAX = 370;
+const TRIES = [
+  { deg: 20, t0: 12.9, t1: 14.1, color: "#ff6a5a" },
+  { deg: 70, t0: 14.3, t1: 15.5, color: "#ff6a5a" },
+  { deg: 45, t0: 15.8, t1: 17.1, color: "#ffb21a" },
+];
+TRIES.forEach(tr => {
+  const a = tr.deg * Math.PI / 180, r = RMAX * Math.sin(2 * a), pts = [];
+  for (let i = 0; i <= 60; i++) { const u = i / 60; pts.push([P0.x + r * u, P0.y - r * u * Math.tan(a) * (1 - u)]); }
+  tr.r = r; tr.a = a;
+  tr.path = el("path", { d: "M" + pts.map(p => p.map(v => v.toFixed(1)).join(" ")).join(" L"), stroke: tr.color, "stroke-width": 5 }, $("arcs"));
+  tr.len = tr.path.getTotalLength();
+  tr.path.setAttribute("stroke-dasharray", `${tr.len} ${tr.len}`);
+  // protractor wedge + label
+  const g = el("g", { opacity: 0 }, $("protractor"));
+  el("path", { d: `M${P0.x} ${P0.y} L${P0.x + 58} ${P0.y} A58 58 0 0 0 ${P0.x + 58 * Math.cos(a)} ${P0.y - 58 * Math.sin(a)} Z`, fill: tr.color, opacity: 0.35, stroke: tr.color, "stroke-width": 2 }, g);
+  const lx = P0.x + 80 * Math.cos(a / 2) + 6, ly = P0.y - 80 * Math.sin(a / 2) + 8;
+  const tx = el("text", { x: lx, y: ly, "font-size": 24, "font-weight": 800, fill: "#fff", stroke: "#24103a", "stroke-width": 6, "paint-order": "stroke" }, g); tx.textContent = tr.deg + "°";
+  tr.wedge = g;
+  tr.splash = el("g", { opacity: 0 }, $("splashes"));
+  [10, 20, 30].forEach(rr => el("ellipse", { cx: P0.x + r, cy: 345, rx: rr, ry: rr * 0.3 }, tr.splash));
+});
+const arcH = makeHanuman($("arcH"));
+const wavesP = [];
+for (let i = 0; i < 12; i++) wavesP.push({ e: el("path", {}, $("wavesP")), x: rnd() * 700, y: 380 + Math.pow(i / 11, 1.3) * 560, s: 0.6 + i * 0.1 });
+
+// ---------------- scene V
+const cloudsV = [];
+[[40, 160, 1.2, 70], [330, 250, 0.9, 55], [600, 120, 0.8, 45], [180, 520, 1.1, 80], [420, 560, 0.9, 70]].forEach(([x, y, s, v]) => { const c = cloud($("cloudsV"), x, y, s); c.v = v; cloudsV.push(c); });
+const wavesV = [];
+for (let i = 0; i < 14; i++) wavesV.push({ e: el("path", {}, $("wavesV")), x: rnd() * 700, y: 625 + Math.pow(i / 13, 1.4) * 320, s: 0.5 + i * 0.1 });
+const speed = [];
+for (let i = 0; i < 8; i++) speed.push({ e: el("path", { "stroke-width": 2 + rnd() * 2 }, $("speedLines")), y: -70 + i * 18 + rnd() * 8, ph: rnd(), len: 50 + rnd() * 60 });
+const hV = makeHanuman($("hanumanV"));
+
+// ---------------- scene H: altitude levels on a log scale
+const LEVELS = [
+  { km: 9, label: "🏔️ Mt Everest · 9 km" },
+  { km: 11, label: "✈️ Jet planes · 11 km", right: true },
+  { km: 100, label: "🌌 SPACE begins · 100 km", gold: true },
+  { km: 400, label: "🛰️ Space Station · 400 km", right: true },
+];
+LEVELS.forEach(L => {
+  L.g = el("g", {}, $("levels"));
+  el("path", { d: "M30 0 H470", stroke: L.gold ? "#ffd84a" : "#ffffff", "stroke-width": L.gold ? 3 : 2, "stroke-dasharray": "10 8", opacity: 0.8 }, L.g);
+  const tx = el("text", { x: L.right ? 462 : 38, y: -10, "text-anchor": L.right ? "end" : "start", "font-size": 19, "font-weight": 800, fill: L.gold ? "#ffd84a" : "#fff", stroke: "#14203a", "stroke-width": 5, "paint-order": "stroke" }, L.g);
+  tx.textContent = L.label;
+});
+const iss = frag($("levels"), `<g><rect x="-26" y="-4" width="52" height="8" fill="#c8d4e2" stroke="#55657a" stroke-width="1.5"/>
+  <rect x="-40" y="-16" width="12" height="32" fill="#3b5fa8" stroke="#24305a" stroke-width="1.5"/><rect x="28" y="-16" width="12" height="32" fill="#3b5fa8" stroke="#24305a" stroke-width="1.5"/>
+  <rect x="-8" y="-8" width="16" height="16" rx="3" fill="#e6ecf4" stroke="#55657a" stroke-width="1.5"/></g>`);
+const starsH = [];
+for (let i = 0; i < 40; i++) starsH.push(el("circle", { cx: 20 + rnd() * 500, cy: 130 + rnd() * 600, r: 0.8 + rnd() * 1.6, opacity: 0 }, $("starsH")));
+const hH = makeHanuman($("hanumanH"));
+const H_Y = 530, H_K = 330;                         // H_Y: Hanuman's crown                         // Hanuman's screen height and pixels per decade of altitude
+const f = km => Math.log10(1 + km);
+const altAt = t => Math.pow(10, f(325) * easeInOut(seg(t, CUT_H + 0.3, 28.6))) - 1;
+
+// ---------------- scene L
+for (let i = 0; i < 7; i++) {
+  const x = 330 + i * 22 + (i % 2) * 5, h = 40 + ((i * 37) % 50), w = 15;
+  el("path", { d: `M${x} 690 L${x} ${690 - h} L${x + w / 2} ${680 - h} L${x + w} ${690 - h} L${x + w} 690 Z` }, $("cityL"));
+  el("circle", { cx: x + w / 2, cy: 676 - h, r: 3 }, $("cityL"));
+}
+for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; el("path", { d: `M${Math.cos(a) * 38} ${Math.sin(a) * 38} L${Math.cos(a) * (i % 3 ? 41 : 34)} ${Math.sin(a) * (i % 3 ? 41 : 34)}` }, $("watchTicks")); }
+const hL = makeHanuman($("hanumanL"));
+const dustL = [];
+for (let i = 0; i < 12; i++) dustL.push({ e: el("circle", { r: 8, opacity: 0 }, $("dustL")), a: Math.PI + rnd() * Math.PI, v: 60 + rnd() * 80 });
+const sparksL = [];
+for (let i = 0; i < 8; i++) sparksL.push({ e: el("path", { d: "M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2 Z", opacity: 0 }, $("sparksL")), a: i / 8 * Math.PI * 2, r: 80 + rnd() * 30, ph: rnd() });
+const LAND = 31.5;
+
+function dust(list, t, t0, x, y) {
+  list.forEach(d => {
+    const k = seg(t, t0, t0 + 1.1);
+    d.e.setAttribute("opacity", k > 0 && k < 1 ? (0.9 * (1 - k)).toFixed(3) : 0);
+    d.e.setAttribute("cx", x + Math.cos(d.a) * d.v * easeOut(k) * 2.2);
+    d.e.setAttribute("cy", y + Math.sin(d.a) * d.v * easeOut(k) * 0.4);
+    d.e.setAttribute("r", (10 + 26 * k) * (0.6 + 0.4 * (d.v / 140)));
+  });
+}
+const waveD = (x, y, s) => `M${x} ${y} q${10 * s} -${5 * s} ${20 * s} 0 t${20 * s} 0`;
+
+function render(t) {
+  const sA = t < CUT_M, sM = t >= CUT_M && t < CUT_P, sP = t >= CUT_P && t < CUT_V, sV = t >= CUT_V && t < CUT_H, sH = t >= CUT_H && t < CUT_L, sL = t >= CUT_L;
+  [["scA", sA], ["scM", sM], ["scP", sP], ["scV", sV], ["scH", sH], ["scL", sL]].forEach(([id, on]) => show($(id), on));
+
+  if (sA) {
+    const z = lerp(1.0, 1.06, seg(t, 0, CUT_M));
+    $("camA").setAttribute("transform", `translate(${HX},${GA}) scale(${z}) translate(${-HX},${-GA})`);
+    cloudsA.forEach((c, i) => c.g.setAttribute("transform", `translate(${c.x + t * (4 + i * 2)},${c.y}) scale(${c.s})`));
+    wavesA.forEach(w => w.e.setAttribute("d", waveD(((w.x + t * 14 * w.s) % 800) - 150, w.y, w.s)));
+    const h = hanumanA(t);
+    poseHanuman(hA, h, t);
+    $("shadowA").setAttribute("opacity", t < LEAP + 0.1 ? 0.3 : 0);
+    dust(dustA, t, LEAP, HX, GA);
+  }
+
+  if (sM) {
+    wavesM.forEach(w => w.e.setAttribute("d", waveD(((w.x + t * 10) % 640) - 60, w.y, 0.8)));
+    const k = easeInOut(seg(t, 8.5, 11.4));
+    route.setAttribute("stroke-dasharray", "2 12");
+    route.setAttribute("opacity", 0.5 + 0.5 * k);
+    ticks.forEach((e, i) => { const kk = seg(t, 8.5 + (i / 20) * 2.9, 8.5 + (i / 20) * 2.9 + 0.15); e.setAttribute("opacity", kk.toFixed(3)); });
+    const p = route.getPointAtLength(RLEN * k), p2 = route.getPointAtLength(Math.min(RLEN, RLEN * k + 2));
+    const ang = Math.atan2(p2.y - p.y, p2.x - p.x) * 180 / Math.PI;
+    poseHanuman(mapH, { x: p.x, y: p.y + 14, s: 0.3, rot: 90 + ang - 12, legs: "stand", armF: -168, armB: 18, head: -48, brow: "fierce", mouth: "grin", aura: 0.4 }, t);
+    $("kmChip").setAttribute("opacity", seg(t, 8.4, 8.7).toFixed(3));
+    $("kmText").textContent = (Math.round(1300 * k / 10) * 10).toLocaleString("en-US") + " km";
+    const pop = 1 + 0.12 * pulse(t, 11.4, 11.8);
+    $("kmChip").setAttribute("transform", `translate(260,663) scale(${pop}) translate(-260,-663)`);
+  }
+
+  if (sP) {
+    wavesP.forEach(w => w.e.setAttribute("d", waveD(((w.x + t * 14 * w.s) % 800) - 150, w.y, w.s)));
+    let cur = null;
+    TRIES.forEach((tr, i) => {
+      const k = seg(t, tr.t0, tr.t1), on = t >= tr.t0;
+      const done = i < 2 ? t > tr.t1 : false;
+      tr.path.setAttribute("stroke-dashoffset", (tr.len * (1 - k)).toFixed(1));
+      tr.path.setAttribute("opacity", !on ? 0 : done ? 0.35 : 1);
+      tr.wedge.setAttribute("opacity", !on || (i < 2 && t > 15.6) ? 0 : done ? 0.25 : seg(t, tr.t0 - 0.2, tr.t0 + 0.1));
+      const sk = seg(t, tr.t1, tr.t1 + 0.7);
+      tr.splash.setAttribute("opacity", i < 2 && sk > 0 && sk < 1 ? (1 - sk).toFixed(3) : 0);
+      tr.splash.setAttribute("transform", `translate(${P0.x + tr.r},345) scale(${0.4 + sk}) translate(${-(P0.x + tr.r)},-345)`);
+      if (t >= tr.t0 - 0.2 && (t < tr.t1 + 0.15 || i === 2)) cur = { tr, k };
+    });
+    if (cur) {
+      const { tr, k } = cur, u = easeInOut(k), x = P0.x + tr.r * u, y = P0.y - tr.r * u * Math.tan(tr.a) * (1 - u);
+      const slope = -Math.tan(tr.a) * (1 - 2 * u), ang = Math.atan(slope) * 180 / Math.PI;
+      const landed = cur.tr.deg === 45 && k >= 1;
+      poseHanuman(arcH, landed
+        ? { x, y: P0.y + 2, s: 0.24, legs: "stand", armF: -160, armB: -30, brow: "fierce", mouth: "grin", aura: 0.6 }
+        : { x, y: y + 12, s: 0.24, rot: k > 0 ? 90 + ang : 0, legs: k > 0 ? "stand" : "crouch", armF: k > 0 ? -168 : 20, armB: 18, head: -40, brow: "fierce", mouth: "grin", aura: 0.3 }, t);
+      arcH.root.setAttribute("opacity", tr.deg !== 45 && k >= 1 ? 0 : 1);
+    } else arcH.root.setAttribute("opacity", 0);
+    const st = seg(t, 17.1, 17.4);
+    $("starP").setAttribute("opacity", st.toFixed(3));
+    $("starP").setAttribute("transform", `translate(${P0.x + RMAX - 6},${250 - Math.sin(t * 4) * 4}) scale(${(0.5 + 0.5 * backOut(st)).toFixed(3)}) rotate(${t * 40})`);
+  }
+
+  if (sV) {
+    const tt = t - CUT_V;
+    cloudsV.forEach(c => { const x = ((c.x - tt * c.v * 5) % 760 + 760) % 760 - 160; c.g.setAttribute("transform", `translate(${x},${c.y}) scale(${c.s})`); });
+    wavesV.forEach(w => w.e.setAttribute("d", waveD(((w.x - tt * 160 * w.s) % 700 + 700) % 700 - 100, w.y, w.s)));
+    const enter = easeOut(seg(t, CUT_V, CUT_V + 0.8));
+    const fx = lerp(-80, 270, enter) + Math.sin(t * 1.3) * 6, fy = 345 + Math.sin(t * 2.4) * 7;
+    poseHanuman(hV, { x: fx, y: fy, s: 1.0, rot: 78, legs: "stand", armF: -168, armB: 18, head: -48, brow: "fierce", mouth: "grin", aura: 0.3, tail: 20 }, t);
+    speed.forEach(sp => {
+      const k = (t * 2.2 + sp.ph) % 1, x0 = fx - 130 - k * 160;
+      sp.e.setAttribute("d", `M${x0} ${fy - 70 + sp.y} h${-sp.len}`);
+      sp.e.setAttribute("opacity", (Math.sin(k * Math.PI) * 0.85).toFixed(3));
+    });
+    // a jet plane is overtaken (it seems to slide backwards)
+    const jk = seg(t, 20.6, 23.6);
+    $("jet").setAttribute("transform", `translate(${lerp(600, -160, jk)},${172 + Math.sin(t * 2) * 2}) scale(0.95)`);
+    $("jet").setAttribute("opacity", jk > 0 && jk < 1 ? 1 : 0);
+  }
+
+  if (sH) {
+    const alt = altAt(t), fa = f(alt), space = seg(fa, f(30), f(150));
+    $("skyH").setAttribute("fill", `rgb(${Math.round(lerp(127, 8, space))},${Math.round(lerp(184, 14, space))},${Math.round(lerp(236, 40, space))})`);
+    starsH.forEach((s, i) => s.setAttribute("opacity", (space * (0.6 + 0.4 * Math.sin(t * 3 + i))).toFixed(3)));
+    $("earthH").setAttribute("opacity", seg(fa, f(60), f(200)).toFixed(3));
+    $("earthH").setAttribute("transform", `translate(0,${(1 - seg(fa, f(60), f(325))) * 120})`);
+    LEVELS.forEach(L => { const y = H_Y - (f(L.km) - fa) * H_K; L.g.setAttribute("transform", `translate(0,${y.toFixed(1)})`);
+      L.g.setAttribute("opacity", (seg(y, 135, 160) * (1 - seg(y, 325, 345)) + seg(y, 478, 492) * (1 - seg(y, 700, 715))).toFixed(3)); });
+    const issY = H_Y - (f(400) - fa) * H_K;
+    iss.setAttribute("transform", `translate(${lerp(70, 170, seg(t, 27.4, 31))},${issY}) rotate(-8)`);
+    iss.setAttribute("opacity", seg(issY, 478, 492).toFixed(3));
+    const bob = alt >= 324 ? Math.sin(t * 2) * 4 : 0;
+    poseHanuman(hH, { x: 330, y: H_Y + 165 + bob, s: 0.82, legs: "stand", armF: -172, armB: -150, head: -14, lookY: -2, brow: "fierce", mouth: t > 27.6 ? "open" : "grin", aura: 0.5 + 0.3 * space, tail: -10 }, t);
+    $("altChip").setAttribute("opacity", seg(t, CUT_H + 0.2, CUT_H + 0.5).toFixed(3));
+    $("altText").textContent = Math.round(alt).toLocaleString("en-US") + " km";
+    const pop = 1 + 0.15 * pulse(t, 28.6, 29.0);
+    $("altChip").setAttribute("transform", `translate(170,${H_Y + 80}) scale(${pop})`);
+  }
+
+  if (sL) {
+    // Hanuman drops in and lands
+    const fall = easeIn(seg(t, CUT_L, LAND));
+    const h = { x: lerp(320, 245, fall), y: lerp(-80, 694, fall), s: 0.95, legs: "stand", armF: -150, armB: -20, head: -10, brow: "fierce", mouth: "grin", aura: 0.4 };
+    if (t >= LAND) {
+      const k = seg(t, LAND, LAND + 0.35);
+      h.x = 245; h.y = 694; h.legs = k < 0.7 ? "crouch" : "stand"; h.sy = 0.85 + 0.15 * backOut(k); h.armF = lerp(30, -20, k); h.head = -2;
+      if (t > 35.0) { h.armF = -160 * easeOut(seg(t, 35.0, 35.4)); h.armB = 10; h.mouth = "open"; h.aura = 0.8; }
+    }
+    h.blink = t > 33.2 && t < 33.33;
+    poseHanuman(hL, h, t);
+    $("shadowL").setAttribute("opacity", (0.35 * fall).toFixed(3));
+    $("shadowL").setAttribute("rx", 15 + 25 * fall);
+    dust(dustL, t, LAND, 245, 694);
+    // stopwatch sweeps to 8.6 "minutes" (one turn = 10 minutes)
+    const wk = easeInOut(seg(t, 31.4, 33.6)), a = wk * 0.86 * Math.PI * 2;
+    $("watchHand").setAttribute("transform", `rotate(${a * 180 / Math.PI})`);
+    const ex = Math.sin(a) * 34, ey = -Math.cos(a) * 34;
+    $("watchFill").setAttribute("d", a > 0.01 ? `M0 0 L0 -34 A34 34 0 ${a > Math.PI ? 1 : 0} 1 ${ex.toFixed(2)} ${ey.toFixed(2)} Z` : "");
+    const wp = 1 + 0.1 * pulse(t, 33.6, 34.0);
+    $("watch").setAttribute("transform", `translate(96,580) scale(${wp * (0.6 + 0.4 * backOut(seg(t, 31.1, 31.5)))})`);
+    sparksL.forEach(p => {
+      const aa = p.a + t * 0.8, vis = seg(t, 35.0, 35.4) * Math.max(0, Math.sin(t * 3 + p.ph * 6));
+      p.e.setAttribute("transform", `translate(${245 + Math.cos(aa) * p.r},${600 + Math.sin(aa) * p.r * 1.1})`);
+      p.e.setAttribute("opacity", vis.toFixed(3));
+    });
+  }
+
+  flashAt(t, [HOOK_END, CUT_M, CUT_P, CUT_V, CUT_H, CUT_L]);
+  renderHook(t);
+  renderCaption(t);
+  renderEnd(t);
+}
+
+window.render = render;
+window.DURATION = DURATION;
+if (!location.search.includes("render=1")) {
+  const t0 = performance.now();
+  const loop = () => { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+  window.READY.then(loop);
+}
+</script>
+</body>
+</html>

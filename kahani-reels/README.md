@@ -10,10 +10,11 @@ Animated short story reels (Hindi and English): vertical 1080×1920 MP4s, ready 
 | `out/hanuman-part1.mp4` | Hanuman's Journey to Lanka, Part 1: the forgotten powers and the great leap (cliffhanger: the sea monster) | 42 s |
 | `out/hanuman-part2.mp4` | Part 2: Surasa the sea monster, Lanka at night, Rama's ring for Sita (cliffhanger: the guards) | 42 s |
 | `out/hanuman-part3.mp4` | Part 3: Ravana's court, the tail seat, Lanka on fire, back to Rama: moral "Believe in your own strength!" | 41.5 s |
+| `out/hanuman-leap-science.mp4` | Ramayana × Science: how fast did Hanuman fly to Lanka? 100 yojanas ≈ 1,300 km, best angle 45°, ≈13,000 km/h, 325 km high (in space!), about 9 minutes | 42 s |
 
 ## How it works
 - `pyaasa-kauwa.html`, `monkey-crocodile.html`, `squirrel-ram-setu.html`: each reel is an SVG scene animated by `render(t)`. Open it in a browser for a live, looping preview.
-- `hanuman-part1.html` … `hanuman-part3.html` share `lib/reel-kit.js`: the camera, the centred word-by-word captions, the hook and end cards, and the characters (Hanuman, Jambavan, vanaras, a sage, Sita, Surasa, Ravana and his throne, guards, Rama, fire).
+- `hanuman-part1.html` … `hanuman-part3.html` and `hanuman-leap-science.html` share `lib/reel-kit.js`: the camera, the centred word-by-word captions, the hook and end cards, and the characters (Hanuman, Jambavan, vanaras, a sage, Sita, Surasa, Ravana and his throne, guards, Rama, fire).
 - Layout rules for every reel:
   - Everything that matters stays inside the Instagram/Shorts safe zone: clear of the top ~250px (app header), the bottom ~480px (channel name, description, audio) and the button column on the right (1080×1920 pixels).
   - The caption sits in the middle of that zone and the action is framed just above or below it, so the eye never has to jump.
@@ -22,7 +23,7 @@ Animated short story reels (Hindi and English): vertical 1080×1920 MP4s, ready 
 - `render.js`: steps through time frame by frame in headless Chromium (Playwright) and encodes the frames with ffmpeg.
 
 ```bash
-python3 make_audio.py monkey-crocodile audio.wav      # or: pyaasa-kauwa, squirrel-ram-setu, hanuman-part1/2/3
+python3 make_audio.py monkey-crocodile audio.wav      # or: pyaasa-kauwa, squirrel-ram-setu, hanuman-part1/2/3, hanuman-leap-science
 node render.js monkey-crocodile.html out/monkey-crocodile-reel.mp4 --audio audio.wav
 # quick check frames:
 node render.js pyaasa-kauwa.html preview --stills 2,12,20
