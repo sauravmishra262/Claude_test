@@ -39,6 +39,11 @@ const KIT_DEFS = `
   <radialGradient id="demonG" cx="0.4" cy="0.3" r="0.9"><stop offset="0" stop-color="#9a7ad6"/><stop offset="0.6" stop-color="#5e3f9a"/><stop offset="1" stop-color="#34205e"/></radialGradient>
   <radialGradient id="ravanaSkin" cx="0.4" cy="0.3" r="0.85"><stop offset="0" stop-color="#d9a07a"/><stop offset="1" stop-color="#9a5a3a"/></radialGradient>
   <linearGradient id="royalG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a1e4a"/><stop offset="1" stop-color="#4a0a2a"/></linearGradient>
+  <radialGradient id="ramaSkin" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#9cc4ff"/><stop offset="0.6" stop-color="#5f8fd8"/><stop offset="1" stop-color="#3c62aa"/></radialGradient>
+  <linearGradient id="dhotiG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe066"/><stop offset="0.6" stop-color="#ffc23d"/><stop offset="1" stop-color="#e09000"/></linearGradient>
+  <linearGradient id="bowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a2a"/><stop offset="0.5" stop-color="#c08040"/><stop offset="1" stop-color="#6a3a18"/></linearGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="#fff3a8" stop-opacity="0.95"/><stop offset="0.6" stop-color="#ffd54a" stop-opacity="0.4"/><stop offset="1" stop-color="#ffb300" stop-opacity="0"/></radialGradient>
+  <linearGradient id="throneG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe08a"/><stop offset="0.5" stop-color="#e0a83a"/><stop offset="1" stop-color="#9a6a1a"/></linearGradient>
   <radialGradient id="fireG" cx="0.5" cy="0.7" r="0.7"><stop offset="0" stop-color="#fff6b0"/><stop offset="0.4" stop-color="#ffb01a"/><stop offset="1" stop-color="#e8360a"/></radialGradient>
   <radialGradient id="kitVignette" cx="0.5" cy="0.48" r="0.75"><stop offset="0.55" stop-color="#14061e" stop-opacity="0"/><stop offset="1" stop-color="#14061e" stop-opacity="0.5"/></radialGradient>
   <linearGradient id="endShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12061e" stop-opacity="0.55"/><stop offset="0.5" stop-color="#12061e" stop-opacity="0.85"/><stop offset="1" stop-color="#12061e" stop-opacity="0.55"/></linearGradient>
@@ -199,7 +204,7 @@ function renderHook(t) {
   const vis = seg(t, 0, 0.15) * (1 - seg(t, H.end - 0.3, H.end - 0.05));
   $("hook").setAttribute("opacity", vis.toFixed(3));
   popPill(L.pill, t, 0.05, 270, L.top - 30);
-  popWords(L.words, t, 0.25, H.gap || 0.16, 0.26);
+  popWords(L.words, t, 0.15, H.gap || 0.1, 0.24);
 }
 
 // ---- end card: badge, big lines, a button
@@ -236,6 +241,21 @@ function flashAt(t, times, width = 0.22, amount = 0.85) {
 const RING = `<g transform="translate(4,-6)"><circle r="7" fill="none" stroke="#9a6200" stroke-width="4"/><circle r="7" fill="none" stroke="url(#goldG)" stroke-width="2.6"/>
   <path d="M-3 -8 l3 -5 l3 5 Z" fill="#7fd8ff" stroke="#fff" stroke-width="0.8"/></g>`;
 
+// FIRE — a flickering three-layer flame; place the returned group, then call animFlame each frame.
+function makeFlame(parent, size = 1) {
+  const g = el("g", {}, parent);
+  g.innerHTML = `<ellipse cx="0" cy="-16" rx="26" ry="30" fill="#ff7a1a" opacity="0.4" filter="url(#bigGlow)"/>
+    <path d="M0 4 C-16 0 -18 -18 -8 -30 C-6 -20 0 -22 -2 -40 C10 -30 18 -14 14 -2 C12 2 6 5 0 4 Z" fill="#e8360a"/>
+    <path d="M0 3 C-10 0 -11 -12 -5 -20 C-3 -13 2 -15 1 -27 C8 -19 11 -9 9 -2 C7 1 4 3 0 3 Z" fill="#ffa01a"/>
+    <path d="M0 2 C-5 0 -6 -6 -2 -11 C-1 -7 2 -8 2 -14 C5 -9 6 -4 5 -1 C4 1 2 2 0 2 Z" fill="#fff3a0"/>`;
+  g._k = rnd() * 10; g._s = size;
+  return g;
+}
+function animFlame(g, t, grow = 1) {
+  const k = g._k, s = g._s * grow;
+  g.setAttribute("transform", `scale(${(s * (1 + Math.sin(t * 13 + k) * 0.08)).toFixed(3)},${(s * (1 + Math.sin(t * 17 + k * 2) * 0.15)).toFixed(3)}) skewX(${(Math.sin(t * 5 + k) * 9).toFixed(2)})`);
+}
+
 // HANUMAN — saffron fur, gold mukut crown, red dhoti, gada (mace) resting on his shoulder.
 function makeHanuman(parent) {
   const root = el("g", {}, parent), h = { root };
@@ -245,7 +265,8 @@ function makeHanuman(parent) {
     <path d="M-14 -60 C-46 -62 -74 -60 -80 -92 C-84 -114 -60 -122 -56 -106 C-54 -98 -64 -94 -68 -100" stroke="#7a3510" stroke-width="10" fill="none" stroke-linecap="round"/>
     <path d="M-14 -60 C-46 -62 -74 -60 -80 -92 C-84 -114 -60 -122 -56 -106 C-54 -98 -64 -94 -68 -100" stroke="#e07a2e" stroke-width="6.5" fill="none" stroke-linecap="round"/>
     <ellipse cx="-68" cy="-100" rx="6" ry="5" fill="#c4661f" stroke="#7a3510" stroke-width="1.5"/>`);
-  h.tailFire = el("g", { transform: "translate(-68,-104)", opacity: 0 }, h.tail);
+  h.tailFire = el("g", { transform: "translate(-68,-100)", opacity: 0 }, h.tail);
+  h.flame = makeFlame(h.tailFire, 1.5);
   h.armB = el("g", {}, h.back);
   h.gada = frag(h.armB, `
     <path d="M-12 -52 L-27 -136" stroke="#5a3214" stroke-width="6.5" stroke-linecap="round"/>
@@ -288,6 +309,8 @@ function makeHanuman(parent) {
     <path d="M-19 -57 L20 -57" stroke="#d8342c" stroke-width="7"/><path d="M-19 -57 L20 -57" stroke="url(#goldG)" stroke-width="2.5"/>
     <path d="M-10 -102 Q6 -86 21 -100" stroke="url(#goldG)" stroke-width="4.5" fill="none"/>
     <path d="M7 -92 l5 7 l-5 7 l-5 -7 Z" fill="#d42a3c" stroke="#ffd56a" stroke-width="1.5"/>`);
+  h.rope = frag(h.up, `<path d="M-21 -90 Q1 -80 23 -92 M-21 -76 Q1 -66 22 -78 M-20 -63 Q1 -55 21 -65" stroke="#6a4a22" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M-21 -90 Q1 -80 23 -92 M-21 -76 Q1 -66 22 -78 M-20 -63 Q1 -55 21 -65" stroke="#d6b47a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-dasharray="4 2"/>`);
   h.head = el("g", {}, h.up);
   h.headInner = frag(h.head, `
     <ellipse cx="-14" cy="-128" rx="8" ry="9.5" fill="url(#hFur)" stroke="#7a3510" stroke-width="2"/><ellipse cx="-14" cy="-128" rx="4" ry="5.5" fill="#f2b98a"/>
@@ -347,6 +370,10 @@ function poseHanuman(h, s, t) {
   h.aura.setAttribute("transform", `translate(0,-95) scale(${1 + Math.sin(t * 7) * 0.04}) translate(0,95)`);
   show(h.gada, s.gada !== false && !s.child);
   show(h.ring, !!s.ring);
+  show(h.rope, !!s.rope);
+  h.tail.setAttribute("opacity", s.noTail ? 0 : 1);
+  h.tailFire.setAttribute("opacity", s.fire ? 1 : 0);
+  if (s.fire) animFlame(h.flame, t);
   show(h.crown, !s.child); show(h.tuft, !!s.child);
   for (const k in h.brows) show(h.brows[k], k === (s.brow || "normal"));
   for (const k in h.mouths) show(h.mouths[k], k === (s.mouth || "smile"));
@@ -601,4 +628,153 @@ function poseGuard(r, s, t) {
   r.head.setAttribute("transform", `rotate(${s.head || 0},3,-120)`);
   r.arm.setAttribute("transform", `rotate(${s.arm || 0},22,-112)`);
   r.glow.setAttribute("opacity", (s.glow || 0).toFixed(3));
+}
+
+// RAMA — blue-skinned prince with a gold crown, yellow dhoti, bow and quiver (from the squirrel reel).
+function makeRama(parent) {
+  const root = el("g", {}, parent), r = { root };
+  frag(root, `
+    <circle cx="4" cy="-196" r="74" fill="url(#halo)"/>
+    <path d="M-12 -214 C-36 -200 -38 -168 -30 -146 C-26 -136 -14 -142 -12 -156 C-10 -172 -6 -190 -2 -204 Z" fill="url(#hairG)"/>
+    <path d="M-28 -160 Q-30 -150 -24 -146" stroke="#4a5aa0" stroke-width="1.5" fill="none"/>
+    <path d="M-36 -238 Q-106 -132 -36 -24" stroke="url(#bowG)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="-36" cy="-238" r="4" fill="url(#goldG)"/><circle cx="-36" cy="-24" r="4" fill="url(#goldG)"/>
+    <path d="M-36 -238 L-36 -24" stroke="#f3e6c8" stroke-width="1.4"/>
+    <g transform="rotate(16,-18,-150)">
+      <rect x="-31" y="-198" width="18" height="74" rx="6" fill="url(#goldG)" stroke="#a06a00" stroke-width="2"/>
+      <path d="M-31 -180 h18 M-31 -150 h18" stroke="#c0262d" stroke-width="3"/>
+      <path d="M-27 -198 l0 -18 M-22 -198 l0 -22 M-17 -198 l0 -17" stroke="#7a5a3a" stroke-width="3"/>
+      <path d="M-31 -216 l4 -8 l4 8 Z M-26 -220 l4 -8 l4 8 Z M-21 -215 l4 -8 l4 8 Z" fill="#e04d4d"/>
+    </g>
+    <ellipse cx="-14" cy="-1" rx="14" ry="6" fill="url(#ramaSkin)"/><ellipse cx="17" cy="-1" rx="14" ry="6" fill="url(#ramaSkin)"/>
+    <path d="M-22 -8 h14 M9 -8 h14" stroke="url(#goldG)" stroke-width="3"/>
+    <path d="M-30 -104 L30 -104 L35 -8 L11 -8 L3 -56 L-5 -8 L-35 -8 Z" fill="url(#dhotiG)" stroke="#b87400" stroke-width="2.5"/>
+    <g stroke="#d99a00" stroke-width="1.8" fill="none" opacity="0.8">
+      <path d="M-16 -98 Q-20 -60 -26 -14"/><path d="M18 -98 Q22 -60 27 -14"/><path d="M2 -96 Q4 -76 3 -58"/><path d="M-6 -98 Q-10 -70 -14 -40"/>
+    </g>
+    <path d="M-35 -15 L-8 -15 M10 -15 L35 -15" stroke="#c0262d" stroke-width="6"/>
+    <path d="M-35 -15 L-8 -15 M10 -15 L35 -15" stroke="#ffd56a" stroke-width="2" stroke-dasharray="2 4"/>
+    <path d="M-30 -172 Q-32 -150 -28 -104 L28 -104 Q32 -150 26 -172 Z" fill="url(#ramaSkin)" stroke="#3c62aa" stroke-width="2.5"/>
+    <ellipse cx="-8" cy="-150" rx="12" ry="9" fill="#b8d4ff" opacity="0.35"/>
+    <path d="M28 -166 Q32 -136 28 -106" stroke="#ffd6a0" stroke-width="3" fill="none" opacity="0.7"/>
+    <path d="M-22 -170 L24 -106" stroke="#fff6dd" stroke-width="2.5"/>
+    <path d="M-32 -106 L32 -106" stroke="#c0262d" stroke-width="9"/>
+    <path d="M-32 -106 L32 -106" stroke="#ffd56a" stroke-width="2"/>
+    <path d="M-4 -104 q-6 22 -12 40 l9 2 q5 -20 9 -42 Z" fill="#c0262d"/>
+    <path d="M-18 -170 Q4 -136 26 -170" stroke="url(#goldG)" stroke-width="5" fill="none"/>
+    <path d="M-14 -168 Q4 -142 22 -168" stroke="#fff" stroke-width="2" stroke-dasharray="1 3" fill="none"/>
+    <path d="M4 -148 l6 8 l-6 8 l-6 -8 Z" fill="#2fa36b" stroke="url(#goldG)" stroke-width="2.5"/>
+    <path d="M-28 -172 Q-6 -150 30 -112 L27 -103 Q-10 -138 -31 -160 Z" fill="url(#shawlG)"/>
+    <path d="M-29 -170 Q-46 -140 -42 -94 L-31 -96 Q-35 -136 -21 -166 Z" fill="url(#shawlG)"/>
+    <path d="M-38 -140 Q-39 -120 -37 -100" stroke="#b8400f" stroke-width="1.5" fill="none"/>
+    <path d="M-24 -170 L-35 -108" stroke="url(#ramaSkin)" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="-29" cy="-146" rx="8" ry="3.5" fill="url(#goldG)" transform="rotate(-70 -29 -146)"/>
+    <circle cx="-35" cy="-104" r="8" fill="url(#ramaSkin)"/>
+    <rect x="-1" y="-180" width="12" height="12" fill="url(#ramaSkin)"/>`);
+  r.arm = frag(root, `<path d="M24 -164 L36 -112" stroke="url(#ramaSkin)" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="29" cy="-144" rx="8" ry="3.5" fill="url(#goldG)" transform="rotate(75 29 -144)"/>
+    <ellipse cx="35" cy="-118" rx="7" ry="3" fill="url(#goldG)" transform="rotate(75 35 -118)"/>
+    <ellipse cx="38" cy="-106" rx="12" ry="7.5" fill="url(#ramaSkin)" stroke="#3c62aa" stroke-width="2"/>`);
+  r.head = frag(root, `
+    <circle cx="4" cy="-196" r="24" fill="url(#ramaSkin)" stroke="#3c62aa" stroke-width="2.5"/>
+    <path d="M24 -210 Q31 -196 24 -180" stroke="#ffd6a0" stroke-width="3" fill="none" opacity="0.75"/>
+    <ellipse cx="-6" cy="-193" rx="5" ry="7" fill="url(#ramaSkin)" stroke="#3c62aa" stroke-width="1.5"/>
+    <circle cx="-6" cy="-181" r="5" fill="none" stroke="url(#goldG)" stroke-width="3"/>
+    <path d="M-20 -206 Q-6 -226 27 -212 L27 -205 Q6 -214 -12 -200 L-14 -186 Q-22 -192 -20 -206 Z" fill="url(#hairG)"/>
+    <path d="M-20 -212 L28 -212 L28 -221 L-20 -221 Z" fill="url(#goldG)" stroke="#a06a00" stroke-width="1.5"/>
+    <path d="M-17 -216 h42" stroke="#fff" stroke-width="2" stroke-dasharray="1.5 3"/>
+    <path d="M-18 -221 L-14 -249 L-6 -239 L4 -268 L14 -239 L22 -249 L26 -221 Z" fill="url(#goldG)" stroke="#a06a00" stroke-width="2.5"/>
+    <path d="M2 -258 L-1 -226" stroke="#fff7d0" stroke-width="2.5" opacity="0.7"/>
+    <circle cx="4" cy="-234" r="5.5" fill="#d42a3c" stroke="#fff3b0" stroke-width="1.5"/>
+    <circle cx="-9" cy="-229" r="2.6" fill="#2fa36b"/><circle cx="17" cy="-229" r="2.6" fill="#2fa36b"/>
+    <circle cx="4" cy="-271" r="3.2" fill="url(#goldG)"/>
+    <path d="M9 -219 Q14 -206 19 -219" stroke="#fff" stroke-width="2" fill="none"/><path d="M14 -217 L14 -209" stroke="#d42a3c" stroke-width="2"/>
+    <path d="M5 -205 Q10 -208 15 -205" stroke="#1b1530" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M18 -205 Q22 -207.5 26 -204.5" stroke="#1b1530" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="9" cy="-187" rx="4.5" ry="2.5" fill="#ff9ab0" opacity="0.35"/>
+    <path d="M26 -197 Q29.5 -191 25 -189" stroke="#2f4f90" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M15 -182 Q20 -177.5 25 -182" stroke="#8a2a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
+  r.eyes = frag(r.head, `
+    <path d="M4.5 -198 Q10 -203.5 15.5 -198 Q10 -193.5 4.5 -198 Z" fill="#fff"/>
+    <circle cx="11" cy="-198" r="2.7" fill="#2a1a10"/><circle cx="11.8" cy="-199" r="0.9" fill="#fff"/>
+    <path d="M18.5 -198 Q22 -202.5 25.5 -198 Q22 -194.5 18.5 -198 Z" fill="#fff"/>
+    <circle cx="22.6" cy="-198" r="2.3" fill="#2a1a10"/><circle cx="23.2" cy="-198.8" r="0.8" fill="#fff"/>
+    <path d="M4.5 -198 Q10 -203.5 15.5 -198 M18.5 -198 Q22 -202.5 25.5 -198" stroke="#1b1530" stroke-width="1.4" fill="none"/>`);
+  return r;
+}
+
+function poseRama(r, s, t) {
+  r.root.setAttribute("transform", xf(s.x, s.y, s.s, s.flip || 1, 0));
+  r.arm.setAttribute("transform", `rotate(${s.arm || 0},24,-164)`);
+  r.eyes.setAttribute("transform", s.blink ? "translate(0,-198) scale(1,0.12) translate(0,198)" : "");
+}
+
+// RAVANA — the ten-headed demon king, seated, facing right. mouth: "grim" | "laugh" | "roar"
+function ravanaHead(sc, x, y, dim) {
+  return `<g transform="translate(${x},${y}) scale(${sc})">
+    <path d="M-22 4 Q-32 30 -18 42 Q-8 30 -10 8 Z" fill="#14081a"/>
+    <circle cx="4" cy="0" r="24" fill="url(#ravanaSkin)" stroke="#5a2a1a" stroke-width="2.5"/>
+    <circle cx="-14" cy="10" r="5" fill="none" stroke="url(#goldG)" stroke-width="3"/>
+    <path d="M-18 -16 L-16 -48 L-6 -36 L4 -66 L14 -36 L24 -48 L26 -16 Q4 -24 -18 -16 Z" fill="url(#goldG)" stroke="#9a6200" stroke-width="2"/>
+    <circle cx="4" cy="-30" r="4.5" fill="#d42a3c" stroke="#fff3b0" stroke-width="1.2"/>
+    <path d="M-14 -18 Q4 -24 24 -18" stroke="#fff" stroke-width="1.5" stroke-dasharray="1.5 3" fill="none"/>
+    <path d="M13 -13 h12 M13 -10 h12" stroke="#fff" stroke-width="1.4"/><circle cx="19" cy="-11.5" r="1.4" fill="#d42a3c"/>
+    <path d="M8 -6 L20 -1 M22 -1 L31 -5" stroke="#14081a" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="15" cy="2" rx="3.6" ry="3" fill="#fff"/><circle cx="16" cy="2.3" r="1.9" fill="#3a0a0a"/>
+    <ellipse cx="25" cy="2" rx="3" ry="2.8" fill="#fff"/><circle cx="25.8" cy="2.3" r="1.7" fill="#3a0a0a"/>
+    <path d="M28 4 Q34 10 28 12" stroke="#5a2a1a" stroke-width="1.8" fill="none"/>
+    <path d="M12 16 Q22 10 32 16 Q38 20 42 14 Q41 24 32 21 Q22 18 12 22 Q6 24 4 18 Q8 16 12 16 Z" fill="#14081a"/>
+    ${dim ? `<circle cx="4" cy="-8" r="34" fill="#2a0a1a" opacity="${dim}"/>` : ""}
+  </g>`;
+}
+function makeRavana(parent) {
+  const root = el("g", {}, parent), r = { root };
+  const side = [-4, 5, -3, 4, -2, 3, -1, 2, 1].map(k => ravanaHead(0.82, 4 + k * 27, -250 + Math.abs(k) * 6, 0.12 + Math.abs(k) * 0.04)).join("");
+  r.heads = frag(root, side);
+  frag(root, `
+    <path d="M-46 -226 Q-74 -150 -64 -60 L-20 -60 Q-30 -150 -10 -224 Z" fill="#5a0a2a" stroke="#2a0010" stroke-width="2"/>
+    <path d="M-40 -112 L40 -114 Q72 -112 76 -82 L76 -8 L50 -8 L48 -72 L-34 -72 Q-48 -82 -40 -112 Z" fill="url(#royalG)" stroke="#2a0010" stroke-width="2.5"/>
+    <path d="M-36 -74 L48 -74 M50 -10 L76 -10" stroke="url(#goldG)" stroke-width="4"/>
+    <ellipse cx="70" cy="-4" rx="17" ry="6.5" fill="url(#ravanaSkin)" stroke="#5a2a1a" stroke-width="1.8"/>
+    <path d="M-36 -110 Q-48 -172 -34 -216 Q0 -236 34 -216 Q48 -172 36 -110 Z" fill="url(#ravanaSkin)" stroke="#5a2a1a" stroke-width="2.5"/>
+    <path d="M-4 -200 Q4 -180 -2 -166 M14 -200 Q20 -184 16 -168" stroke="#8a4a2a" stroke-width="1.8" fill="none"/>
+    <path d="M-30 -214 Q0 -170 34 -118" stroke="#ffc23d" stroke-width="6" fill="none"/>
+    <path d="M-22 -222 Q4 -196 28 -220" stroke="url(#goldG)" stroke-width="6" fill="none"/>
+    <path d="M-26 -218 Q4 -182 32 -216" stroke="url(#goldG)" stroke-width="3.5" fill="none"/>
+    <circle cx="4" cy="-198" r="5" fill="#2fa36b" stroke="#ffd56a" stroke-width="2"/>
+    <path d="M-38 -112 L38 -112" stroke="url(#goldG)" stroke-width="8"/>
+    <path d="M-30 -206 Q-48 -170 -44 -128" stroke="#5a2a1a" stroke-width="17" stroke-linecap="round" fill="none"/>
+    <path d="M-30 -206 Q-48 -170 -44 -128" stroke="#c88a62" stroke-width="13.5" stroke-linecap="round" fill="none"/>
+    <circle cx="-44" cy="-124" r="8.5" fill="#d9a07a" stroke="#5a2a1a" stroke-width="2"/>`);
+  r.head = frag(root, ravanaHead(1, 4, -252, 0));
+  r.mouths = {
+    grim: frag(r.head, `<path d="M20 -223.5 Q27 -226 34 -223.5" stroke="#3a0a0a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`),
+    laugh: frag(r.head, `<path d="M17 -226 Q27 -207 37 -226 Z" fill="#4a0a10" stroke="#3a0a0a" stroke-width="1.5"/><path d="M18 -225 L36 -225" stroke="#fff" stroke-width="2.4"/>`),
+    roar: frag(r.head, `<path d="M16 -227 Q27 -200 38 -227 Z" fill="#4a0a10" stroke="#3a0a0a" stroke-width="1.5"/><path d="M18 -226 l3 5 l3 -5 M30 -226 l3 5 l3 -5" fill="#fff"/>`),
+  };
+  r.arm = frag(root, `<path d="M28 -208 Q46 -170 58 -128" stroke="#5a2a1a" stroke-width="17" stroke-linecap="round" fill="none"/>
+    <path d="M28 -208 Q46 -170 58 -128" stroke="#d9a07a" stroke-width="13.5" stroke-linecap="round" fill="none"/>
+    <path d="M36 -186 l14 -6" stroke="url(#goldG)" stroke-width="6" stroke-linecap="round"/><path d="M50 -144 l13 -3" stroke="url(#goldG)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="59" cy="-124" r="9" fill="#e6b08a" stroke="#5a2a1a" stroke-width="2"/>`);
+  return r;
+}
+function poseRavana(r, s, t) {
+  r.root.setAttribute("transform", xf(s.x, s.y, s.s, s.flip || 1, 0));
+  const shake = s.mouth === "roar" ? Math.sin(t * 40) * 1.5 : s.mouth === "laugh" ? Math.sin(t * 18) * 2 : 0;
+  r.head.setAttribute("transform", `rotate(${(s.head || 0) + shake},4,-228)`);
+  r.heads.setAttribute("transform", `translate(0,${s.mouth === "laugh" ? Math.abs(Math.sin(t * 9)) * -3 : 0})`);
+  r.arm.setAttribute("transform", `rotate(${s.arm || 0},28,-208)`);
+  for (const k in r.mouths) show(r.mouths[k], k === (s.mouth || "grim"));
+}
+function makeThrone(parent) {
+  return frag(parent, `
+    <path d="M-170 0 L210 0 L200 -16 L-160 -16 Z" fill="#6a4a1a"/><path d="M-150 -16 L190 -16 L180 -32 L-140 -32 Z" fill="#8a6428"/>
+    <path d="M-160 -100 L-160 -336 Q12 -430 188 -336 L188 -100 Z" fill="url(#throneG)" stroke="#6a4a10" stroke-width="3"/>
+    <path d="M-136 -112 L-136 -324 Q12 -398 164 -324 L164 -112 Z" fill="#8a1030"/>
+    <path d="M-120 -130 L-120 -314 Q12 -380 148 -314 L148 -130" stroke="#ffd56a" stroke-width="2" fill="none" stroke-dasharray="3 5"/>
+    <circle cx="14" cy="-408" r="26" fill="url(#throneG)" stroke="#6a4a10" stroke-width="2.5"/>
+    <circle cx="14" cy="-408" r="11" fill="#d42a3c" stroke="#fff3b0" stroke-width="2"/>
+    <path d="M-90 -32 L-90 -112 L-70 -112 L-70 -32 Z M98 -32 L98 -112 L118 -112 L118 -32 Z" fill="url(#throneG)" stroke="#6a4a10" stroke-width="2"/>
+    <rect x="-96" y="-122" width="220" height="22" rx="10" fill="#b81a40" stroke="#5a0a20" stroke-width="2"/>
+    <circle cx="-80" cy="-126" r="12" fill="url(#throneG)" stroke="#6a4a10" stroke-width="2"/><circle cx="108" cy="-126" r="12" fill="url(#throneG)" stroke="#6a4a10" stroke-width="2"/>`);
 }

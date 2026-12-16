@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hanuman's Journey to Lanka — Part 3 — Kahani Reel</title>
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; }
+  svg { display: block; }
+  text { font-family: "Baloo 2", "Noto Color Emoji", sans-serif; }
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" width="540" height="960" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fireSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0614"/><stop offset="0.45" stop-color="#5a1024"/><stop offset="0.8" stop-color="#d8461a"/><stop offset="1" stop-color="#ff9a3a"/></linearGradient>
+    <radialGradient id="fireGlow"><stop offset="0" stop-color="#ffb03a" stop-opacity="0.7"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="houseG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a32"/><stop offset="1" stop-color="#2a1018"/></linearGradient>
+    <linearGradient id="courtWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0614"/><stop offset="1" stop-color="#5a1028"/></linearGradient>
+    <linearGradient id="courtFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a3a"/><stop offset="1" stop-color="#1e0a14"/></linearGradient>
+    <linearGradient id="pillarG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a6a1a"/><stop offset="0.5" stop-color="#ffd56a"/><stop offset="1" stop-color="#8a5a10"/></linearGradient>
+    <linearGradient id="dawnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a6a"/><stop offset="0.6" stop-color="#ff9a7a"/><stop offset="1" stop-color="#ffd6a8"/></linearGradient>
+    <linearGradient id="dawnSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e89a8a"/><stop offset="0.06" stop-color="#4a7ab0"/><stop offset="1" stop-color="#14305a"/></linearGradient>
+    <linearGradient id="rockG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7a8a"/><stop offset="1" stop-color="#3a3040"/></linearGradient>
+    <linearGradient id="morning" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cbcec"/><stop offset="0.7" stop-color="#cfe6f4"/><stop offset="1" stop-color="#ffe6c0"/></linearGradient>
+    <linearGradient id="grassM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc45a"/><stop offset="1" stop-color="#4a8a3a"/></linearGradient>
+    <radialGradient id="lampGlow"><stop offset="0" stop-color="#ffd36a" stop-opacity="0.7"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <!-- SCENE F: Lanka's rooftops on fire -->
+  <g id="scF">
+    <rect width="540" height="960" fill="url(#fireSky)"/>
+    <g id="smoke" fill="#1a0a12" filter="url(#bigGlow)" opacity="0.75"></g>
+    <g id="farCity" fill="#2a0a18"></g>
+    <ellipse cx="270" cy="760" rx="420" ry="160" fill="url(#fireGlow)"/>
+    <g id="houses"></g>
+    <g id="roofFire"></g>
+    <g id="hanumanF"></g>
+    <g id="embers" fill="#ffb03a"></g>
+  </g>
+
+  <!-- SCENE C: Ravana's court -->
+  <g id="scC" opacity="0">
+    <g data-p="0.55">
+      <rect x="-800" y="-600" width="2200" height="1500" fill="url(#courtWall)"/>
+      <g id="pillars"></g>
+    </g>
+    <g data-p="1">
+      <rect x="-800" y="860" width="2200" height="900" fill="url(#courtFloor)"/>
+      <g id="floorLines" stroke="#6a3a4a" stroke-width="2" opacity="0.5"></g>
+      <g id="throne"></g>
+      <g id="ravana"></g>
+      <g id="coil"></g>
+      <g id="ropes" fill="none" stroke-linecap="round"></g>
+      <g id="hanumanC"></g>
+      <g id="guardA"></g><g id="guardB"></g>
+      <g id="torch"><path id="torchStick" stroke="#4a2a10" stroke-width="5" stroke-linecap="round"/><g id="torchFlameWrap"></g></g>
+    </g>
+  </g>
+
+  <!-- SCENE D: dawn — cooling the tail in the sea -->
+  <g id="scD" opacity="0">
+    <rect width="540" height="420" fill="url(#dawnSky)"/>
+    <g id="smokeD" fill="#4a3a4a" opacity="0.6" filter="url(#bigGlow)"></g>
+    <path d="M20 412 Q40 392 70 388 L84 370 L92 386 L110 376 L120 390 Q150 394 170 412 Z" fill="#2a1a2a"/>
+    <g id="lankaFlames"></g>
+    <rect y="410" width="540" height="550" fill="url(#dawnSea)"/>
+    <g id="wavesD" stroke="#c8e0ff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"></g>
+    <path d="M226 960 L232 880 Q236 846 270 842 L390 840 Q428 846 440 900 L452 960 Z" fill="url(#rockG)" stroke="#2a2030" stroke-width="3"/>
+    <path d="M150 878 Q200 870 236 876" stroke="#fff" stroke-width="3" fill="none" opacity="0.7"/>
+    <g id="hanumanD"></g>
+    <g id="steam" fill="#ffffff"></g>
+  </g>
+
+  <!-- SCENE R: back with Rama -->
+  <g id="scR" opacity="0">
+    <g data-p="0.2">
+      <rect x="-900" y="-900" width="2340" height="2700" fill="url(#morning)"/>
+      <circle cx="420" cy="320" r="150" fill="url(#lampGlow)" opacity="0.6"/>
+      <path d="M-900 760 Q-200 620 200 700 Q500 640 1400 720 L1400 1800 L-900 1800 Z" fill="#9ac0b8"/>
+    </g>
+    <g data-p="1">
+      <path d="M-900 862 L1400 862 L1400 1800 L-900 1800 Z" fill="url(#grassM)"/>
+      <g fill="#6aa848"><path d="M60 864 q5 -14 9 0 q4 -10 7 0 Z"/><path d="M470 864 q5 -14 9 0 q4 -10 7 0 Z"/></g>
+      <g id="rama"></g>
+      <g id="hanumanR"></g>
+      <g id="petals"></g>
+    </g>
+  </g>
+</svg>
+</div>
+
+<script src="lib/reel-kit.js"></script>
+<script>
+const DURATION = 41.5;
+const HOOK_END = 3.8, COURT = 7.6, SEAT = 11.6, ROAR = 15.6, FIRE = 19.6, CUT_F = 23.6, CUT_D = 28.6, CUT_R = 31.8, END_T = 35.8;
+
+kitSetup({
+  grade: "#ff9a50", gradeOpacity: 0.12,
+  hook: { badge: "PART 3 OF 3", lines: ["What happens when", "you set *Hanuman's tail*", "*on fire?* 🔥"], size: 48, cy: 466, end: HOOK_END },
+  end: { t0: END_T, badge: "THE MORAL", lines: ["Believe in", "*your own strength!*"], size: 50, cy: 430,
+         sub: ["Hanuman always had the power —", "he just had to *remember* it."], button: "More stories ➜ Follow" },
+});
+CAPTIONS = [
+  cap(3.8, COURT, "*Hanuman* found Sita,", "but *Ravana's guards* caught him.", { tag: "PREVIOUSLY" }),
+  cap(COURT, SEAT, "The demon king *Ravana*", "*laughed* and gave him no seat."),
+  cap(SEAT, ROAR, "So Hanuman made a *seat* of his *tail*", "*higher* than Ravana himself! 😄"),
+  cap(ROAR, FIRE, "Ravana *roared* in anger:", "“Set his *tail on fire!*” 🔥"),
+  cap(FIRE, CUT_F, "The guards set his tail *ablaze*…", "but Hanuman just *smiled.* 😄"),
+  cap(CUT_F, CUT_D, "He leapt from *roof to roof*", "and set *Lanka ablaze!* 🔥"),
+  cap(CUT_D, CUT_R, "Then he cooled his tail", "in the *ocean.* 🌊"),
+  cap(CUT_R, END_T, "He flew back and told *Rama:*", "“I have found *Sita!*” 🙏"),
+];
+
+// ---------------- scene F: rooftops
+const HOUSES = [];
+{
+  let x = -260;
+  for (let i = 0; i < 16; i++) {
+    const w = 110 + rnd() * 50, top = 748 + rnd() * 34;
+    HOUSES.push({ x, w, top, dome: rnd() > 0.55 });
+    x += w + 10 + rnd() * 30;
+  }
+}
+const houseG = el("g", {}, $("houses")), fireG = $("roofFire");
+HOUSES.forEach(h => {
+  const g = el("g", {}, houseG);
+  el("rect", { x: h.x, y: h.top, width: h.w, height: 400, fill: "url(#houseG)", stroke: "#1a0810", "stroke-width": 2 }, g);
+  if (h.dome) el("path", { d: `M${h.x + h.w * 0.2} ${h.top} Q${h.x + h.w * 0.5} ${h.top - h.w * 0.55} ${h.x + h.w * 0.8} ${h.top} Z`, fill: "#3a1622", stroke: "#1a0810", "stroke-width": 2 }, g);
+  else el("path", { d: `M${h.x - 8} ${h.top} L${h.x + h.w / 2} ${h.top - 34} L${h.x + h.w + 8} ${h.top} Z`, fill: "#3a1622", stroke: "#1a0810", "stroke-width": 2 }, g);
+  el("path", { d: `M${h.x} ${h.top} H${h.x + h.w}`, stroke: "#ff8a3a", "stroke-width": 3, opacity: 0.8 }, g);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) el("rect", { x: h.x + h.w * (0.25 + c * 0.38) - 7, y: h.top + 28 + r * 52, width: 14, height: 22, rx: 7, fill: "#ffb03a", opacity: 0.85 }, g);
+  h.flames = [0.28, 0.72].map(f => { const wrap = el("g", { transform: `translate(${h.x + h.w * f},${h.top - (h.dome ? h.w * 0.12 : 10)})` }, fireG); return makeFlame(wrap, 1.2 + rnd() * 0.9); });
+  h.roofY = h.dome ? h.top - h.w * 0.26 : h.top - 17;
+});
+[[-40, 600, 30, 80], [20, 600, 40, 120], [80, 600, 26, 70], [420, 600, 34, 100], [470, 600, 44, 140], [530, 600, 26, 70], [250, 610, 30, 60]].forEach(([x, b, w, h]) => {
+  el("rect", { x: x - w / 2, y: b - h, width: w, height: h + 200 }, $("farCity"));
+  el("path", { d: `M${x - w / 2 - 2} ${b - h} Q${x} ${b - h - w * 1.2} ${x + w / 2 + 2} ${b - h} Z` }, $("farCity"));
+});
+const smokes = [];
+for (let i = 0; i < 6; i++) smokes.push({ e: el("ellipse", { rx: 90 + rnd() * 60, ry: 50 + rnd() * 30 }, $("smoke")), x: rnd() * 600 - 30, y: 120 + rnd() * 260, ph: rnd() });
+const embers = [];
+for (let i = 0; i < 26; i++) embers.push({ e: el("circle", { r: 1.2 + rnd() * 2 }, $("embers")), x: rnd() * 540, ph: rnd(), sp: 0.5 + rnd() });
+// Hanuman's run across the roofs: lands on house k at LAND[k]
+const LAND = [24.0, 24.85, 25.7, 26.55, 27.4, 28.25].map((t, k) => ({ t, h: HOUSES[3 + k] }));
+const roofPt = h => ({ x: h.x + h.w / 2, y: h.roofY });
+function hanumanF(t) {
+  const s = { s: 0.72, legs: "stand", fire: true, brow: "fierce", mouth: "grin", aura: 0.25, gada: true, tail: 0 };
+  if (t < HOOK_END) { const p = roofPt(HOUSES[5]); return { ...s, s: 0.95, x: p.x, y: p.y, head: Math.sin(t * 2) * 4, armF: -40 * easeOut(seg(t, 1.0, 1.5)) }; }
+  if (t < LAND[0].t) { const p = roofPt(LAND[0].h), k = easeIn(seg(t, CUT_F, LAND[0].t)); return { ...s, x: p.x - 60 * (1 - k), y: lerp(p.y - 420, p.y, k), rot: 20 * (1 - k), armF: -150 }; }
+  for (let i = 0; i < LAND.length; i++) {
+    const a = LAND[i], b = LAND[i + 1], pa = roofPt(a.h);
+    if (!b || t < b.t) {
+      if (!b || t < a.t + 0.18) return { ...s, x: pa.x, y: pa.y, legs: t < a.t + 0.18 ? "crouch" : "stand", lean: t < a.t + 0.18 ? 10 : 0, armF: -30 };
+      const pb = roofPt(b.h), k = seg(t, a.t + 0.18, b.t), e = easeInOut(k);
+      return { ...s, x: lerp(pa.x, pb.x, e), y: lerp(pa.y, pb.y, e) - Math.sin(k * Math.PI) * 78, rot: Math.sin(k * Math.PI) * 25, armF: -150, armB: 20 };
+    }
+  }
+}
+const camF = t => {
+  if (t < HOOK_END) return roofPt(HOUSES[5]).x - 270;
+  const h = hanumanF(Math.min(t, 28.4)); return h.x - 250;
+};
+// a roof starts burning when Hanuman lands on it (or the one next to it); in the hook every roof is burning
+const igniteAt = i => { const L = LAND.find(l => l.h === HOUSES[i]); return L ? L.t + 0.05 : (i < 3 ? LAND[0].t + 0.3 : (i === 3 + LAND.length ? LAND[LAND.length - 1].t + 0.4 : 99)); };
+
+// ---------------- scene C: Ravana's court
+for (let i = 0; i < 8; i++) {
+  const x = -260 + i * 190, g = el("g", {}, $("pillars"));
+  el("rect", { x: x - 16, y: 260, width: 32, height: 700, fill: "url(#pillarG)" }, g);
+  el("rect", { x: x - 24, y: 250, width: 48, height: 16, fill: "#c8962a" }, g);
+  el("path", { d: `M${x + 16} 300 Q${x + 95} 200 ${x + 174} 300`, stroke: "#c8962a", "stroke-width": 8, fill: "none" }, g);
+  el("circle", { cx: x + 95, cy: 330, r: 40, fill: "url(#lampGlow)" }, g);
+  el("circle", { cx: x + 95, cy: 330, r: 7, fill: "#ffe08a" }, g);
+}
+for (let i = 0; i < 5; i++) el("path", { d: `M-800 ${880 + i * i * 14} H1400` }, $("floorLines"));
+makeThrone($("throne")).setAttribute("transform", "translate(150,860)");
+const rav = makeRavana($("ravana"));
+const hC = makeHanuman($("hanumanC"));
+const gA = makeGuard($("guardA")), gB = makeGuard($("guardB"), "#1f6a5a");
+const torchFlame = makeFlame($("torchFlameWrap"), 1.1);
+const ropeLines = [0, 1].map(() => [el("path", { stroke: "#6a4a22", "stroke-width": 5 }, $("ropes")), el("path", { stroke: "#d6b47a", "stroke-width": 3, "stroke-dasharray": "4 2" }, $("ropes"))]);
+const coilLoops = [];
+for (let i = 0; i < 13; i++) {
+  const g = el("g", { opacity: 0 }, $("coil"));
+  el("ellipse", { cx: 0, cy: 0, rx: 46 - i * 0.8, ry: 13, fill: "#e07a2e", stroke: "#7a3510", "stroke-width": 3 }, g);
+  el("path", { d: `M-34 -4 Q0 6 34 -4`, stroke: "#ffbb6a", "stroke-width": 2.5, fill: "none", opacity: 0.8 }, g);
+  coilLoops.push(g);
+}
+const coilTip = frag($("coil"), `<path d="M30 0 C60 -10 64 -46 40 -52 C26 -55 24 -40 34 -38" stroke="#7a3510" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M30 0 C60 -10 64 -46 40 -52 C26 -55 24 -40 34 -38" stroke="#e07a2e" stroke-width="6.5" fill="none" stroke-linecap="round"/>`);
+const FLOOR = 860, HX = 420, HS = 0.85;
+const coilH = t => t < SEAT || t >= ROAR ? 0 : 200 * easeInOut(seg(t, 12.0, 14.4));
+const SHOTS_C = [
+  [HOOK_END, frameTop(420, 668, 1.55)], [COURT - 0.01, frameTop(420, 668, 1.6)],
+  [COURT, frameTop(290, 430, 0.97)], [ROAR - 0.01, frameTop(290, 430, 0.99)],
+  [ROAR, frameTop(168, 540, 1.5)], [FIRE - 0.01, frameTop(164, 540, 1.6)],
+  [FIRE, frameTop(472, 668, 1.72)], [CUT_F, frameTop(472, 668, 1.8)],
+];
+
+// ---------------- scene D: the sea at dawn
+const wavesD = [];
+for (let i = 0; i < 12; i++) wavesD.push({ e: el("path", {}, $("wavesD")), x: rnd() * 700, y: 430 + Math.pow(i / 11, 1.4) * 500, s: 0.5 + i * 0.1 });
+const smokeD = [];
+for (let i = 0; i < 5; i++) smokeD.push({ e: el("circle", { r: 20 + i * 9 }, $("smokeD")), i });
+const lankaFl = [60, 90, 125].map((x, i) => { const w = el("g", { transform: `translate(${x},${392 - i % 2 * 6})` }, $("lankaFlames")); return makeFlame(w, 0.45); });
+const steam = [];
+for (let i = 0; i < 12; i++) steam.push({ e: el("circle", { r: 6 + rnd() * 8, opacity: 0 }, $("steam")), ph: i / 12, dx: (rnd() - 0.5) * 30 });
+const hD = makeHanuman($("hanumanD"));
+
+// ---------------- scene R: Rama
+const rama = makeRama($("rama"));
+const hR = makeHanuman($("hanumanR"));
+const petals = [];
+for (let i = 0; i < 14; i++) petals.push({ e: el("ellipse", { rx: 4, ry: 2.4, fill: ["#ff8aa8", "#ffb03a", "#ffd84a"][i % 3] }, $("petals")), x: 80 + rnd() * 380, ph: rnd(), sp: 0.6 + rnd() * 0.5 });
+const SHOTS_R = [[CUT_R, frameTop(262, 594, 1.22)], [DURATION, frameTop(266, 594, 1.32)]];
+
+function render(t) {
+  const sF = t < HOOK_END || (t >= CUT_F && t < CUT_D), sC = t >= HOOK_END && t < CUT_F, sD = t >= CUT_D && t < CUT_R, sR = t >= CUT_R;
+  show($("scF"), sF); show($("scC"), sC); show($("scD"), sD); show($("scR"), sR);
+
+  if (sF) {
+    const cx = camF(t);
+    $("houses").setAttribute("transform", `translate(${-cx},0)`);
+    $("roofFire").setAttribute("transform", `translate(${-cx},0)`);
+    $("hanumanF").setAttribute("transform", `translate(${-cx},0)`);
+    $("farCity").setAttribute("transform", `translate(${-cx * 0.25},0)`);
+    HOUSES.forEach((h, i) => {
+      const on = t < HOOK_END ? 1 : easeOut(seg(t, igniteAt(i), igniteAt(i) + 0.5));
+      h.flames.forEach(f => { f.parentNode.setAttribute("opacity", on > 0 ? 1 : 0); animFlame(f, t, on); });
+    });
+    poseHanuman(makeHanumanF, hanumanF(t), t);
+    smokes.forEach(s => { s.e.setAttribute("cx", ((s.x - cx * 0.15 + t * 8) % 700) - 80); s.e.setAttribute("cy", s.y - ((t * 6 + s.ph * 60) % 60)); });
+    embers.forEach(m => {
+      const k = (t * 0.25 * m.sp + m.ph) % 1;
+      m.e.setAttribute("cx", m.x + Math.sin(t * 2 + m.ph * 9) * 14); m.e.setAttribute("cy", 900 - k * 860);
+      m.e.setAttribute("opacity", (Math.sin(k * Math.PI) * (0.4 + 0.6 * Math.abs(Math.sin(t * 7 + m.ph * 20)))).toFixed(3));
+    });
+  }
+
+  if (sC) {
+    CAM = camAt(SHOTS_C, t);
+    const shake = t > ROAR + 0.4 && t < ROAR + 1.6 ? Math.sin(seg(t, ROAR + 0.4, ROAR + 1.6) * Math.PI) * 4 : 0;
+    CAM.x += Math.sin(t * 61) * shake; CAM.y += Math.cos(t * 53) * shake;
+    applyCam($("scC"));
+    // Ravana
+    const rv = { x: 150, y: FLOOR, s: 1, mouth: "grim", arm: 0, head: 0 };
+    if (t > COURT + 0.3 && t < SEAT - 0.4) { rv.mouth = "laugh"; rv.arm = -35 * pulse(t, COURT + 0.3, SEAT - 0.4); }
+    if (t > SEAT + 1.2) rv.head = -8;
+    if (t > ROAR + 0.3) { rv.mouth = "roar"; rv.arm = -75 * easeOut(seg(t, ROAR + 0.3, ROAR + 0.7)); rv.head = 0; }
+    if (t > FIRE + 1.0) { rv.mouth = "grim"; rv.arm = 0; }
+    poseRavana(rav, rv, t);
+    rav.root.setAttribute("opacity", t >= FIRE ? 0 : 1);   // he is out of this close shot
+    // Hanuman
+    const ch = coilH(t), seated = t > SEAT + 0.3 && t < ROAR;
+    const h = { x: HX, y: FLOOR - ch, s: HS, flip: -1, rope: t < FIRE, brow: "normal", mouth: "smile", head: 0, gada: false, noTail: seated };
+    if (seated) { h.legs = "sit"; h.mouth = "grin"; h.head = t > 14.4 ? -6 : 0; }
+    if (t >= FIRE) {
+      h.fire = t > FIRE + 0.6; h.mouth = "grin"; h.aura = 0.3 * seg(t, FIRE + 0.6, FIRE + 1.4); h.tail = 10;
+      if (t > 22.6) { const k = seg(t, 22.6, 23.0); h.legs = k > 0.3 ? "crouch" : "stand"; h.lean = 12 * k; }
+      if (t > 23.05) { const k = easeIn(seg(t, 23.05, 23.5)); h.legs = "stand"; h.lean = 0; h.armF = -160; h.y = FLOOR - 900 * k; h.x = HX - 80 * k; }
+    }
+    poseHanuman(hC, h, t);
+    coilLoops.forEach((g, i) => {
+      const y = FLOOR - 8 - i * 16;
+      g.setAttribute("transform", `translate(${HX},${y})`);
+      g.setAttribute("opacity", seated && FLOOR - y < ch + 4 ? 1 : 0);
+    });
+    coilTip.setAttribute("transform", `translate(${HX + 10},${FLOOR - ch - 4})`);
+    coilTip.setAttribute("opacity", seated && ch > 20 ? 1 : 0);
+    // guards: holding the ropes (Previously), then the torch bearer
+    const prev = t < COURT, fire = t >= FIRE;
+    poseGuard(gA, { x: 312, y: FLOOR, s: HS, flip: 1, visible: prev, head: 4 }, t);
+    const recoil = easeOut(seg(t, FIRE + 0.7, FIRE + 1.1));
+    const gbx = fire ? lerp(560, 600, recoil) : 528;
+    poseGuard(gB, { x: gbx, y: FLOOR, s: HS, flip: -1, visible: prev || fire, head: fire ? -10 * recoil : 4, arm: fire ? lerp(-70, -20, recoil) : 0, rot: fire ? 6 * pulse(t, FIRE + 0.7, FIRE + 1.6) : 0 }, t);
+    const chest = { x: HX, y: FLOOR - 80 * HS };
+    [[312 + 32 * HS, -1], [528 - 32 * HS, 1]].forEach(([hx, side], i) => {
+      const d = `M${hx} ${FLOOR - 72 * HS} Q${(hx + chest.x) / 2} ${FLOOR - 50 * HS} ${chest.x + side * 14} ${chest.y}`;
+      ropeLines[i].forEach(p => { p.setAttribute("d", d); p.setAttribute("opacity", prev ? 1 : 0); });
+    });
+    // torch in the guard's raised hand
+    const arm = fire ? lerp(-70, -20, recoil) : 0, hand = (() => { const a = arm * Math.PI / 180, vx = 10, vy = 40; return { x: 22 + vx * Math.cos(a) - vy * Math.sin(a), y: -112 + vx * Math.sin(a) + vy * Math.cos(a) }; })();
+    const tx = gbx - hand.x * HS, ty = FLOOR + hand.y * HS;
+    $("torch").setAttribute("opacity", fire && t < 22.4 ? 1 : 0);
+    $("torchStick").setAttribute("d", `M${tx} ${ty + 10} L${tx - 14} ${ty - 30}`);
+    $("torchFlameWrap").setAttribute("transform", `translate(${tx - 15},${ty - 30})`);
+    animFlame(torchFlame, t);
+  }
+
+  if (sD) {
+    wavesD.forEach(w => { const x = ((w.x - t * 14 * w.s) % 700 + 700) % 700 - 100; w.e.setAttribute("d", `M${x} ${w.y} q${10 * w.s} -${5 * w.s} ${20 * w.s} 0 t${20 * w.s} 0`); });
+    smokeD.forEach(s => { const k = ((t * 0.15 + s.i / 5) % 1); s.e.setAttribute("cx", 90 + k * 40); s.e.setAttribute("cy", 380 - k * 300); s.e.setAttribute("opacity", Math.sin(k * Math.PI).toFixed(3)); });
+    lankaFl.forEach(f => animFlame(f, t));
+    const dip = easeInOut(seg(t, CUT_D + 0.2, CUT_D + 0.8)), out = t > CUT_D + 0.8;
+    poseHanuman(hD, { x: 252, y: 842, s: 0.95, legs: "sit", tail: -112 * dip, fire: !out, brow: "normal", mouth: out ? "grin" : "smile", head: -4, blink: t > 30.2 && t < 30.6, gada: true }, t);
+    steam.forEach(s => {
+      const k = ((t - CUT_D - 0.8) * 0.7 + s.ph) % 1;
+      const on = t > CUT_D + 0.8;
+      s.e.setAttribute("cx", 206 + s.dx * k - 30 * k); s.e.setAttribute("cy", 870 - k * 200);
+      s.e.setAttribute("r", 6 + k * 22);
+      s.e.setAttribute("opacity", on ? (0.55 * Math.sin(k * Math.PI) * (1 - seg(t, 30.8, 31.6) * 0.6)).toFixed(3) : 0);
+    });
+  }
+
+  if (sR) {
+    CAM = camAt(SHOTS_R, t); applyCam($("scR"));
+    poseRama(rama, { x: 188, y: 862, s: 0.95, arm: -72 * easeInOut(seg(t, 33.4, 34.1)), blink: t > 32.6 && t < 32.73 }, t);
+    const land = easeOut(seg(t, CUT_R, CUT_R + 0.6));
+    poseHanuman(hR, { x: 352, y: lerp(400, 862, land), s: 0.82, flip: -1, legs: land < 1 ? "stand" : "crouch", lean: 22 * seg(t, CUT_R + 0.6, CUT_R + 1.0), head: -14, brow: "normal", mouth: t > 32.6 ? "grin" : "smile", armF: land < 1 ? -150 : -50, gada: true }, t);
+    petals.forEach(p => {
+      const k = ((t - 33.4) * 0.3 * p.sp + p.ph) % 1, on = t > 33.4;
+      p.e.setAttribute("transform", `translate(${p.x + Math.sin(t * 2 + p.ph * 9) * 20},${560 + k * 320}) rotate(${t * 120 * p.sp})`);
+      p.e.setAttribute("opacity", on ? Math.sin(k * Math.PI).toFixed(3) : 0);
+    });
+  }
+
+  flashAt(t, [HOOK_END, COURT, ROAR, FIRE, CUT_F, CUT_D, CUT_R]);
+  renderHook(t);
+  renderCaption(t);
+  renderEnd(t);
+}
+const makeHanumanF = makeHanuman($("hanumanF"));
+
+window.render = render;
+window.DURATION = DURATION;
+if (!location.search.includes("render=1")) {
+  const t0 = performance.now();
+  const loop = () => { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+  window.READY.then(loop);
+}
+</script>
+</body>
+</html>
