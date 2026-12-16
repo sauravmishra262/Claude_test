@@ -13,13 +13,13 @@ Pronunciation: *yojana* = YO-ja-naa · *Mahaveer* = ma-haa-VEER · *Valmiki* = v
 | 8.0–12.6 | Map, distance counter | **One yojana is about thirteen kilometres. So that's nearly thirteen hundred kilometres!** | Build up to the number |
 | 12.6–15.6 | 20° and 70° tries splash into the sea | **Now, for the longest jump… which angle is best?** | Questioning |
 | 15.6–18.0 | 45° lands on Lanka | **Physics says: forty-five degrees!** | Confident, a little triumphant |
-| 18.0–21.2 | Hanuman flying | **So he'd take off at almost thirteen thousand kilometres per hour!** | Speed up, energetic |
+| 18.0–21.2 | Hanuman flying | **He'd launch at nearly thirteen thousand kilometres an hour!** | Speed up, energetic |
 | 21.2–24.4 | He overtakes a jet | **That's fourteen times faster than a jet plane!** | Amazed |
-| 24.4–27.8 | Rising through the sky | **And at the top of his leap, he'd be three hundred and twenty-five kilometres high…** | Slow down, rising wonder |
+| 24.4–27.8 | Rising through the sky | **At the top, he'd be three hundred and twenty-five kilometres high…** | Slow down, rising wonder |
 | 27.8–31.0 | Space, stars, space station | **That's in SPACE! Almost up to the space station!** | Big reveal, the loudest line |
 | 31.0–35.0 | Landing, stopwatch | **And the whole journey? Just about nine minutes!** | Short pause after "journey?" |
 | 35.0–38.6 | Hanuman raises his gada | **No wonder they call him Mahaveer — the great hero!** | Proud, warm |
-| 38.6–42.0 | End card | **Jai Hanuman! Which feat should we calculate next? Tell us in the comments!** | Smile in the voice, call to action |
+| 38.6–42.0 | End card | **Jai Hanuman! What should we calculate next? Comment below!** | Smile in the voice, call to action |
 
 Plain text for a text-to-speech tool (ElevenLabs, etc.):
 
@@ -28,13 +28,13 @@ Plain text for a text-to-speech tool (ElevenLabs, etc.):
 > One yojana is about thirteen kilometres. So that's nearly thirteen hundred kilometres!
 > Now, for the longest jump… which angle is best?
 > Physics says: forty-five degrees!
-> So he'd take off at almost thirteen thousand kilometres per hour!
+> He'd launch at nearly thirteen thousand kilometres an hour!
 > That's fourteen times faster than a jet plane!
-> And at the top of his leap, he'd be three hundred and twenty-five kilometres high…
+> At the top, he'd be three hundred and twenty-five kilometres high…
 > That's in SPACE! Almost up to the space station!
 > And the whole journey? Just about nine minutes!
 > No wonder they call him Mahaveer — the great hero!
-> Jai Hanuman! Which feat should we calculate next? Tell us in the comments!
+> Jai Hanuman! What should we calculate next? Comment below!
 
 ## Hindi (optional, same timings)
 
@@ -45,13 +45,13 @@ Plain text for a text-to-speech tool (ElevenLabs, etc.):
 | 8.0–12.6 | **एक योजन लगभग तेरह किलोमीटर। यानी करीब तेरह सौ किलोमीटर!** |
 | 12.6–15.6 | **सबसे लंबी छलांग के लिए… कौन सा कोण सही है?** |
 | 15.6–18.0 | **फ़िज़िक्स कहती है — पैंतालीस डिग्री!** |
-| 18.0–21.2 | **यानी उड़ान की रफ़्तार — लगभग तेरह हज़ार किलोमीटर प्रति घंटा!** |
+| 18.0–21.2 | **रफ़्तार — करीब तेरह हज़ार किलोमीटर प्रति घंटा!** |
 | 21.2–24.4 | **ये जेट विमान से चौदह गुना तेज़ है!** |
-| 24.4–27.8 | **और छलांग के सबसे ऊँचे बिंदु पर… तीन सौ पच्चीस किलोमीटर ऊपर!** |
+| 24.4–27.8 | **सबसे ऊपर — तीन सौ पच्चीस किलोमीटर!** |
 | 27.8–31.0 | **यानी अंतरिक्ष में! लगभग स्पेस स्टेशन तक!** |
 | 31.0–35.0 | **और पूरा सफ़र? बस लगभग नौ मिनट!** |
 | 35.0–38.6 | **तभी तो उन्हें कहते हैं — महावीर!** |
-| 38.6–42.0 | **जय हनुमान! अगला कौन सा चमत्कार कैलकुलेट करें? कमेंट में बताइए!** |
+| 38.6–42.0 | **जय हनुमान! अगला क्या कैलकुलेट करें? कमेंट करें!** |
 
 ## Notes
 - The background music is already in the video. When you add the voice, lower the music to about 30% (or ask Claude to mix it: send the voice file and it can be laid over the reel with the music ducked).
