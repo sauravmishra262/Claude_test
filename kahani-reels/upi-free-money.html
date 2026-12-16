@@ -356,8 +356,21 @@ function render(t) {
   renderEnd(t);
 }
 
-window.render = render;
-window.DURATION = DURATION;
+// ?vo=1: the voiceover version. Each shot is stretched to the length of its voice line
+// (points [design time, real time], written by mix_voiceover.py).
+const WARP = location.search.includes("vo=1")
+  ? [[0, 0.0], [4.0, 4.79], [8.2, 10.44], [12.2, 13.78], [17.2, 19.36], [22.2, 24.25], [27.0, 29.17], [31.8, 33.58], [36.4, 40.07], [41.4, 45.26], [45.6, 49.21], [50.0, 53.85]]
+  : null;
+function designTime(T) {
+  for (let i = 1; i < WARP.length; i++) {
+    const [d0, r0] = WARP[i - 1], [d1, r1] = WARP[i];
+    if (T <= r1) return d0 + (T - r0) * (d1 - d0) / (r1 - r0);
+  }
+  return DURATION;
+}
+const drawFrame = render;   // (a global function: window.render is the same binding)
+window.render = WARP ? T => drawFrame(designTime(T)) : drawFrame;
+window.DURATION = WARP ? WARP[WARP.length - 1][1] : DURATION;
 if (!location.search.includes("render=1")) {
   const t0 = performance.now();
   const loop = () => { window.render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); };
