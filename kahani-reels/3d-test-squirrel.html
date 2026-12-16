@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3D style test — The Little Squirrel of Ram Setu</title>
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; font-family: "Baloo 2", sans-serif; }
+  #stage canvas { position: absolute; inset: 0; width: 540px !important; height: 960px !important; }
+  .overlay { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; }
+  #hook { top: 150px; color: #fff; font-weight: 800; font-size: 52px; line-height: 1.12;
+          text-shadow: 0 4px 0 #2a1238, 0 0 24px rgba(40, 10, 60, .55); -webkit-text-stroke: 2px #2a1238; }
+  #hook .gold { color: #ffd35a; }
+  #hookSub { top: 330px; color: #fff3c4; font-weight: 700; font-size: 25px; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+  #caption { top: 676px; left: 22px; right: 22px; padding: 14px 18px 12px; border-radius: 24px;
+             background: rgba(35, 16, 6, .78); border: 3px solid #ffd35a; color: #fff;
+             font-weight: 800; font-size: 28px; line-height: 1.3; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  #caption .l2 { color: #ffe08a; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="overlay" id="hook">Why do squirrels<br>have <span class="gold">3 stripes</span><br>on their back? 🤔</div>
+  <div class="overlay" id="hookSub">The answer is in the Ramayana 🙏</div>
+  <div class="overlay" id="caption"><div>A tiny squirrel watched the vanaras</div><div class="l2">build a bridge all the way to Lanka…</div></div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+const DURATION = 8;
+const W = 540, H = 960;
+const DPR = new URLSearchParams(location.search).has("render") ? 2 : Math.min(2, devicePixelRatio);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const backOut = k => { const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+// deterministic pseudo-random
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// ---------- renderer ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(DPR);
+renderer.setSize(W, H);
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById("stage").prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 2000);
+
+// ---------- sky, sun, environment ----------
+const sunDir = new THREE.Vector3(0.45, 0.10, -1).normalize();
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: {
+    top: { value: new THREE.Color(0x2f6fd0) }, mid: { value: new THREE.Color(0xff9e7a) },
+    low: { value: new THREE.Color(0xffd08a) }, sunDir: { value: sunDir },
+  },
+  vertexShader: `varying vec3 vDir; void main(){ vDir = normalize((modelMatrix * vec4(position,1.0)).xyz - cameraPosition); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); gl_Position.z = gl_Position.w; }`,
+  fragmentShader: `uniform vec3 top; uniform vec3 mid; uniform vec3 low; uniform vec3 sunDir; varying vec3 vDir;
+    #include <common>
+    void main(){
+      vec3 d = normalize(vDir); float h = d.y;
+      vec3 c = mix(low, mid, smoothstep(-0.02, 0.10, h));
+      c = mix(c, top, smoothstep(0.08, 0.55, h));
+      float s = max(dot(d, sunDir), 0.0);
+      c += vec3(1.0, 0.75, 0.45) * (pow(s, 12.0) * 0.55 + pow(s, 400.0) * 3.0);
+      gl_FragColor = vec4(c, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+});
+const skyDome = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), skyMat);
+scene.add(skyDome);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(skyDome.geometry, skyMat));
+scene.environment = pmrem.fromScene(envScene, 0.03).texture;
+scene.fog = new THREE.Fog(0xffbf98, 90, 420);
+
+const hemi = new THREE.HemisphereLight(0xcfe6ff, 0xf3c48a, 1.1);
+scene.add(hemi);
+const key = new THREE.DirectionalLight(0xffe2b8, 2.6);
+key.position.set(6, 7, 6);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -8; key.shadow.camera.right = 8; key.shadow.camera.top = 8; key.shadow.camera.bottom = -8;
+key.shadow.camera.near = 1; key.shadow.camera.far = 40;
+key.shadow.radius = 6; key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xffa868, 2.0);
+rim.position.copy(sunDir).multiplyScalar(30); rim.position.y = 8;
+scene.add(rim);
+
+// ---------- sand ----------
+const sandGeo = new THREE.PlaneGeometry(80, 60, 200, 150);
+sandGeo.rotateX(-Math.PI / 2);
+{
+  const p = sandGeo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i) + 25; // world z (mesh is offset by +25)
+    const shore = -1.6 + Math.sin(x * 0.35) * 0.6;          // waterline in z
+    let y = THREE.MathUtils.smoothstep(z, shore - 4, shore + 1.5) * 0.45 - 0.35;
+    y += Math.sin(x * 2.1 + z * 1.3) * 0.015 + Math.sin(x * 0.7 - z * 2.3) * 0.02; // ripples
+    p.setY(i, y);
+  }
+  sandGeo.computeVertexNormals();
+}
+const sand = new THREE.Mesh(sandGeo, new THREE.MeshStandardMaterial({ color: 0xf5c983, roughness: 0.95 }));
+sand.position.z = 25;
+sand.receiveShadow = true;
+scene.add(sand);
+
+// shells & pebbles
+const decoMat = [new THREE.MeshStandardMaterial({ color: 0xffe9dc, roughness: 0.5 }), new THREE.MeshStandardMaterial({ color: 0xb9a99a, roughness: 0.8 })];
+for (let i = 0; i < 26; i++) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.06 + rnd() * 0.06, 12, 8), decoMat[i % 2]);
+  m.scale.y = 0.5; m.position.set((rnd() - 0.5) * 10, 0.1, 0.5 + rnd() * 6); m.castShadow = true;
+  scene.add(m);
+}
+
+// ---------- ocean ----------
+const seaGeo = new THREE.PlaneGeometry(500, 400, 220, 160);
+seaGeo.rotateX(-Math.PI / 2);
+const seaBase = Float32Array.from(seaGeo.attributes.position.array);
+const sea = new THREE.Mesh(seaGeo, new THREE.MeshPhysicalMaterial({
+  color: 0x0e9cc4, roughness: 0.16, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.08,
+  transmission: 0.0, envMapIntensity: 0.75, transparent: true, opacity: 0.94,
+}));
+sea.position.set(0, -0.06, -199); // ends at z = 1, so waves never poke through the beach
+sea.receiveShadow = true;
+scene.add(sea);
+function updateSea(t) {
+  const p = seaGeo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = seaBase[i * 3], z = seaBase[i * 3 + 2];
+    const y = Math.sin(x * 0.18 + t * 1.3) * 0.07 + Math.sin(z * 0.27 - t * 1.7) * 0.09 + Math.sin((x + z) * 0.6 + t * 2.3) * 0.03;
+    p.setY(i, y);
+  }
+  p.needsUpdate = true;
+  seaGeo.computeVertexNormals();
+}
+// foam line along the shore
+const foamMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, transparent: true, opacity: 0.85 });
+const foamPts = [];
+for (let x = -30; x <= 30; x += 0.5) foamPts.push(new THREE.Vector3(x, 0.02, -1.2 + Math.sin(x * 0.35) * 0.6 + 25 - 25));
+const foam = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(foamPts), 240, 0.06, 6), foamMat);
+scene.add(foam);
+
+// ---------- text texture for the stones ----------
+async function ramTexture() {
+  await document.fonts.load('800 120px "Baloo 2"');
+  const c = document.createElement("canvas"); c.width = 256; c.height = 160;
+  const g = c.getContext("2d");
+  g.font = '800 112px "Baloo 2"'; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 10; g.strokeStyle = "rgba(255,240,210,0.9)"; g.strokeText("राम", 128, 92);
+  g.fillStyle = "#e2541b"; g.fillText("राम", 128, 92);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  return tex;
+}
+
+// ---------- floating stone bridge ----------
+const stoneMat = new THREE.MeshStandardMaterial({ color: 0x8e8a99, roughness: 0.8 });
+function makeStone(labelTex) {
+  const geo = new THREE.SphereGeometry(0.75, 36, 24);
+  const p = geo.attributes.position;
+  const ph = rnd() * 10;
+  for (let i = 0; i < p.count; i++) {
+    const v = new THREE.Vector3().fromBufferAttribute(p, i);
+    const n = 1 + Math.sin(v.x * 4 + ph) * 0.06 + Math.sin(v.y * 5 + ph * 2) * 0.05 + Math.sin(v.z * 6 - ph) * 0.05;
+    v.multiplyScalar(n); v.y *= 0.42;
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals();
+  const g = new THREE.Group();
+  const rock = new THREE.Mesh(geo, stoneMat); rock.castShadow = true; rock.receiveShadow = true;
+  g.add(rock);
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.56), new THREE.MeshStandardMaterial({ map: labelTex, transparent: true, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2 }));
+  label.rotation.x = -Math.PI / 2 + 0.35; label.position.set(0, 0.33, 0.12);
+  g.add(label);
+  return g;
+}
+
+// ---------- the squirrel ----------
+function furMat(c, r = 0.75) { return new THREE.MeshStandardMaterial({ color: c, roughness: r }); }
+const M = {
+  fur: furMat(0xb5713c), furDark: furMat(0x8a4f26), cream: furMat(0xf6dcb4), pink: furMat(0xf08a9a, 0.45),
+  eye: new THREE.MeshPhysicalMaterial({ color: 0x111111, roughness: 0.05, clearcoat: 1 }), white: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 }),
+  stripeLight: furMat(0xfff1d0, 0.7), stripeDark: furMat(0x4a2610, 0.8),
+};
+function sph(r, mat, sx = 1, sy = 1, sz = 1, seg = 32) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, seg, Math.round(seg * 0.75)), mat);
+  m.scale.set(sx, sy, sz); m.castShadow = true; m.receiveShadow = true; return m;
+}
+function makeSquirrel() {
+  const root = new THREE.Group();
+  const bodyPivot = new THREE.Group(); root.add(bodyPivot);
+  // body (faces +x)
+  const body = sph(0.42, M.fur, 1.18, 0.95, 0.9); body.position.set(0, 0.5, 0); bodyPivot.add(body);
+  const belly = sph(0.3, M.cream, 0.9, 1.05, 0.95); belly.position.set(0.2, 0.45, 0); bodyPivot.add(belly);
+  // stripes along the back: tubes over the ellipsoid surface
+  const stripes = new THREE.Group(); bodyPivot.add(stripes);
+  [[-0.2, M.stripeDark], [-0.1, M.stripeLight], [0, M.stripeDark], [0.1, M.stripeLight], [0.2, M.stripeDark]].forEach(([zOff, mat]) => {
+    const pts = [];
+    for (let a = 0.25; a <= 2.6; a += 0.1) {
+      const nx = Math.cos(a), ny = Math.sin(a), nz = zOff / 0.4;
+      const len = Math.hypot(nx, ny, nz);
+      pts.push(new THREE.Vector3(0.42 * 1.18 * nx / len * 1.01, 0.5 + 0.42 * 0.95 * ny / len * 1.01, 0.42 * 0.9 * nz / len * 1.01));
+    }
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.035, 8), mat);
+    tube.castShadow = true; stripes.add(tube);
+  });
+  // head
+  const head = new THREE.Group(); head.position.set(0.42, 0.92, 0); bodyPivot.add(head);
+  head.add(sph(0.34, M.fur, 1.05, 0.98, 1));
+  const muzzle = sph(0.18, M.cream, 1.1, 0.85, 1.1); muzzle.position.set(0.24, -0.08, 0); head.add(muzzle);
+  const nose = sph(0.055, M.pink); nose.position.set(0.43, -0.03, 0); head.add(nose);
+  const eyes = [];
+  [-1, 1].forEach(s => {
+    const e = new THREE.Group(); e.position.set(0.2, 0.07, 0.2 * s); head.add(e);
+    const ball = sph(0.105, M.eye); e.add(ball);
+    const hl = sph(0.032, M.white); hl.position.set(0.07, 0.05, 0.04 * s); e.add(hl);
+    const hl2 = sph(0.014, M.white); hl2.position.set(0.085, -0.03, 0.02 * s); e.add(hl2);
+    eyes.push(e);
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.26, 20), M.fur); ear.position.set(-0.08, 0.32, 0.17 * s); ear.rotation.x = 0.25 * s; ear.castShadow = true; head.add(ear);
+    const inner = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.17, 16), M.pink); inner.position.set(-0.035, 0.3, 0.17 * s); inner.rotation.x = 0.25 * s; head.add(inner);
+    const cheek = sph(0.07, M.pink, 1, 0.6, 1); cheek.position.set(0.24, -0.1, 0.2 * s); cheek.material = new THREE.MeshStandardMaterial({ color: 0xf6a0a8, roughness: 0.6, transparent: true, opacity: 0.7 }); head.add(cheek);
+    // arms and feet
+    const arm = sph(0.08, M.fur, 1.6, 0.8, 0.8); arm.position.set(0.36, 0.52, 0.16 * s); arm.rotation.z = -0.9; bodyPivot.add(arm);
+    const foot = sph(0.11, M.furDark, 1.7, 0.6, 1); foot.position.set(0.2, 0.08, 0.2 * s); root.add(foot);
+    const thigh = sph(0.2, M.fur, 1.1, 1, 0.8); thigh.position.set(-0.12, 0.3, 0.27 * s); bodyPivot.add(thigh);
+  });
+  // bushy tail: a chain of overlapping spheres along an S-curve
+  const tail = new THREE.Group(); tail.position.set(-0.42, 0.35, 0); root.add(tail);
+  const segs = [];
+  const tailCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 0, 0), new THREE.Vector3(-0.35, 0.25, 0), new THREE.Vector3(-0.45, 0.75, 0),
+    new THREE.Vector3(-0.25, 1.2, 0), new THREE.Vector3(0.1, 1.38, 0), new THREE.Vector3(0.22, 1.2, 0)]);
+  const N = 34;
+  let parent = tail;
+  const pts = tailCurve.getPoints(N);
+  for (let i = 0; i < N; i++) {
+    const g = new THREE.Group();
+    const local = pts[i].clone().sub(i ? pts[i - 1] : new THREE.Vector3());
+    g.position.copy(local);
+    const r = 0.15 + Math.sin(Math.pow(i / (N - 1), 0.8) * Math.PI) * 0.13;
+    const ball = sph(r, i > N - 6 ? M.furDark : M.fur, 1, 1, 0.75, 24);
+    g.add(ball);
+    parent.add(g); segs.push(g); parent = g;
+  }
+  return { root, bodyPivot, head, eyes, tail, segs, stripes };
+}
+const sq = makeSquirrel();
+sq.root.position.set(-1.1, 0.1, 1.3);
+sq.root.rotation.y = -0.85; // three-quarter view toward camera
+scene.add(sq.root);
+
+// sand puffs when the squirrel lands
+const puffMat = new THREE.MeshStandardMaterial({ color: 0xf0d09a, roughness: 1, transparent: true });
+const puffs = [];
+for (let i = 0; i < 14; i++) { const m = sph(0.05 + rnd() * 0.04, puffMat, 1, 1, 1, 10); m.userData = { a: rnd() * Math.PI * 2, v: 0.6 + rnd() * 0.8, up: 1 + rnd() * 1.2 }; scene.add(m); puffs.push(m); }
+
+// splash particles
+const splashMat = new THREE.MeshStandardMaterial({ color: 0xe8fbff, roughness: 0.2, transparent: true });
+const drops = [];
+for (let i = 0; i < 26; i++) { const m = sph(0.07 + rnd() * 0.06, splashMat, 1, 1, 1, 10); m.userData = { a: rnd() * Math.PI * 2, v: 0.8 + rnd() * 1.6, up: 2.5 + rnd() * 2.5 }; scene.add(m); drops.push(m); }
+
+// ---------- Lanka on the horizon ----------
+const gold = new THREE.MeshStandardMaterial({ color: 0xffc23d, metalness: 0.9, roughness: 0.25, emissive: 0x6a3a00, emissiveIntensity: 0.3 });
+const island = new THREE.Group(); scene.add(island);
+const hill = sph(14, new THREE.MeshStandardMaterial({ color: 0x5f8a4a, roughness: 0.9 }), 1.6, 0.35, 1); hill.position.y = -1; island.add(hill);
+[[-6, 4.5, 1.2], [-2, 7.5, 1.6], [2.5, 6, 1.4], [6, 4, 1.1], [0.4, 9.5, 1.1]].forEach(([x, h, r]) => {
+  const tower = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.1, h, 16), gold); tower.position.set(x, h / 2 + 2.5, 0); island.add(tower);
+  const dome = new THREE.Mesh(new THREE.ConeGeometry(r * 1.2, r * 2.4, 16), gold); dome.position.set(x, h + 2.5 + r * 1.2, 0); island.add(dome);
+});
+island.position.set(12, 0, -120);
+
+let stones = [];
+const BRIDGE = { start: new THREE.Vector3(0.9, 0, -2.2), dir: new THREE.Vector3(0.1, 0, -1).normalize(), step: 1.45 };
+function stonePos(i) { return BRIDGE.start.clone().addScaledVector(BRIDGE.dir, i * BRIDGE.step).add(new THREE.Vector3(Math.sin(i * 1.7) * 0.18, 0, 0)); }
+const NSTONES = 30, LANDING_INDEX = 9; // the stone being thrown in during the test
+
+// ---------- composer (bloom) ----------
+const composer = new EffectComposer(renderer);
+composer.setPixelRatio(DPR);
+composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.22, 0.5, 0.96));
+composer.addPass(new OutputPass());
+
+// ---------- animation ----------
+const hook = document.getElementById("hook"), hookSub = document.getElementById("hookSub"), caption = document.getElementById("caption");
+const camClose = { pos: new THREE.Vector3(0.65, 1.35, 6.9), look: new THREE.Vector3(-1.0, 1.65, 1.2) };
+const camWide = { pos: new THREE.Vector3(-2.2, 3.4, 10.8), look: new THREE.Vector3(0.75, -0.9, -6) };
+const THROW = { start: 4.4, land: 5.5 };
+
+function render(t) {
+  updateSea(t);
+  foam.material.opacity = 0.55 + 0.3 * Math.sin(t * 1.6);
+  foam.position.z = Math.sin(t * 1.6) * 0.12;
+
+  // camera: close-up on the squirrel for the hook, then a sweeping pull-back to reveal the bridge
+  const k = ease(seg(t, 2.9, 6.2));
+  camera.position.lerpVectors(camClose.pos, camWide.pos, k);
+  camera.position.x += Math.sin(t * 0.6) * 0.05;
+  const look = new THREE.Vector3().lerpVectors(camClose.look, camWide.look, k);
+  camera.lookAt(look);
+
+  // bridge: stones bob on the water; the stone being thrown flies in from the left
+  stones.forEach((s, i) => {
+    const p = stonePos(i);
+    s.position.set(p.x, 0.08 + Math.sin(t * 1.8 + i) * 0.05, p.z);
+    s.rotation.z = Math.sin(t * 1.3 + i * 2) * 0.04;
+    s.visible = i !== LANDING_INDEX || t >= THROW.land;
+    if (i === LANDING_INDEX && t >= THROW.land) s.position.y -= 0.4 * Math.exp(-(t - THROW.land) * 5) * Math.cos((t - THROW.land) * 14);
+  });
+  const fly = flyingStone;
+  const fk = seg(t, THROW.start, THROW.land);
+  fly.visible = fk > 0 && fk < 1;
+  if (fly.visible) {
+    const target = stonePos(LANDING_INDEX);
+    const from = new THREE.Vector3(-9, 5, 2);
+    fly.position.lerpVectors(from, target, fk); fly.position.y += Math.sin(fk * Math.PI) * 4;
+    fly.rotation.set(fk * 6, fk * 4, fk * 3);
+  }
+  // splash
+  const sk = seg(t, THROW.land, THROW.land + 1.1);
+  const sp = stonePos(LANDING_INDEX);
+  drops.forEach(d => {
+    d.visible = sk > 0 && sk < 1;
+    if (!d.visible) return;
+    const u = d.userData, tt = sk * 1.1;
+    d.position.set(sp.x + Math.cos(u.a) * u.v * tt, 0.1 + u.up * tt - 5 * tt * tt, sp.z + Math.sin(u.a) * u.v * tt);
+    d.material.opacity = 1 - sk;
+  });
+
+  // squirrel acting
+  const r = sq.root;
+  r.position.y = 0.1; sq.bodyPivot.rotation.set(0, 0, 0); sq.head.rotation.set(0, 0, 0);
+  // breathing
+  sq.bodyPivot.scale.set(1, 1 + Math.sin(t * 3) * 0.015, 1);
+  // hook: curious head tilt toward camera
+  sq.head.rotation.x = Math.sin(t * 1.4) * 0.18;
+  sq.head.rotation.y = -0.25 * Math.sin(seg(t, 0.4, 1.2) * Math.PI / 2);
+  sq.head.rotation.z = 0.08 * Math.sin(t * 2.2);
+  // hop twice when the bridge is revealed and the stone splashes
+  const hops = [[3.4, 3.9], [5.6, 6.1], [6.2, 6.7]];
+  let landT = null;
+  hops.forEach(([a, b]) => {
+    const h = seg(t, a, b);
+    if (h > 0 && h < 1) {
+      r.position.y = 0.1 + Math.sin(h * Math.PI) * 0.55;
+      const sq2 = h < 0.15 ? 1 - Math.sin(h / 0.15 * Math.PI) * 0.2 : 1 + Math.sin(h * Math.PI) * 0.08;
+      sq.bodyPivot.scale.set(1 / Math.sqrt(sq2), sq2, 1 / Math.sqrt(sq2));
+    }
+    if (t >= b) landT = b;
+  });
+  // turn to look at the bridge during the reveal
+  r.rotation.y = lerp(-0.85, 0.35, ease(seg(t, 3.2, 4.4)));
+  if (t > 5.4) sq.head.rotation.y = lerp(sq.head.rotation.y, -0.5, seg(t, 5.4, 5.8));
+  // sand puffs on landing
+  puffs.forEach(p => {
+    const lk = landT == null ? 1 : seg(t, landT, landT + 0.6);
+    p.visible = lk > 0 && lk < 1;
+    if (!p.visible) return;
+    const u = p.userData;
+    p.position.set(r.position.x + Math.cos(u.a) * (0.3 + u.v * lk * 0.7), 0.1 + Math.sin(lk * Math.PI) * 0.25 * u.up, r.position.z + Math.sin(u.a) * (0.3 + u.v * lk * 0.7));
+    p.material.opacity = 1 - lk;
+  });
+  // tail sways as a wave down the chain
+  sq.segs.forEach((g, i) => { g.rotation.z = Math.sin(t * 3.2 - i * 0.25) * 0.035; g.rotation.x = Math.sin(t * 2.1 - i * 0.2) * 0.02; });
+  // blink
+  const bl = [1.6, 4.9, 7.2].some(b => t > b && t < b + 0.14);
+  sq.eyes.forEach(e => e.scale.y = bl ? 0.12 : 1);
+
+  // overlays
+  const hIn = seg(t, 0.1, 0.5), hOut = seg(t, 2.7, 3.1);
+  hook.style.opacity = hIn * (1 - hOut);
+  hook.style.transform = `scale(${0.8 + 0.2 * backOut(seg(t, 0.1, 0.7))})`;
+  hookSub.style.opacity = seg(t, 0.9, 1.4) * (1 - hOut);
+  const cIn = seg(t, 3.9, 4.3);
+  caption.style.opacity = cIn;
+  caption.style.transform = `translateY(${(1 - cIn) * 24}px) scale(${0.9 + 0.1 * backOut(cIn)})`;
+
+  composer.render();
+  const v = sq.root.position.clone().add(new THREE.Vector3(0, 0.6, 0)).project(camera);
+  window.SQ_SCREEN = [Math.round((v.x + 1) / 2 * W), Math.round((1 - v.y) / 2 * H)];
+}
+
+const flyingStone = (() => { const g = new THREE.Group(); scene.add(g); return g; })();
+window.READY = (async () => {
+  await document.fonts.ready;
+  const tex = await ramTexture();
+  for (let i = 0; i < NSTONES; i++) { const s = makeStone(tex); s.rotation.y = rnd() * 0.6 - 0.3; scene.add(s); stones.push(s); }
+  flyingStone.add(makeStone(tex));
+  return true;
+})();
+window.render = t => render(t);
+window.DURATION = DURATION;
+if (!location.search.includes("render=1")) {
+  await window.READY;
+  const t0 = performance.now();
+  const loop = () => { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+  loop();
+}
+</script>
+</body>
+</html>

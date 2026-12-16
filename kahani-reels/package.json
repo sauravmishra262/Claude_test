@@ -1,0 +1,8 @@
+{
+  "name": "kahani-reels",
+  "private": true,
+  "description": "Animated story reels rendered with Playwright + ffmpeg",
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

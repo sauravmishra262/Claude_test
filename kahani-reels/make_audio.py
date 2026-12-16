@@ -16,6 +16,8 @@ STORIES = {
     "monkey-crocodile": dict(dur=42.0, moral=37.5, chimes=[(0.25, 24), (25.7, 28), (25.9, 31)],
                              plops=[(10.7, 0.5), (12.1, 0.5)], splashes=[9.3, 19.5, 34.2], boings=[18.4, 33.2],
                              stings=[23.4]),
+    "3d-test-squirrel": dict(dur=8.0, moral=7.0, chimes=[(0.2, 24), (0.45, 31)],
+                             splashes=[5.5], boings=[3.4, 5.6, 6.2]),
     "squirrel-ram-setu": dict(dur=43.0, moral=38.5,
                               chimes=[(0.25, 24), (12.6, 26), (31.6, 24), (32.9, 28), (34.2, 31), (36.2, 36)],
                               splashes=[round(8.0 + 2.4 * k + 1.68 + 0.7, 2) for k in range(6)]
@@ -37,6 +39,8 @@ for f, a in [(SA, 0.10), (hz(7), 0.06), (hz(12), 0.05), (SA / 2, 0.07)]:
 
 def add(start, sig):
     i = int(start * SR)
+    if i >= len(mix):
+        return
     j = min(len(mix), i + len(sig))
     mix[i:j] += sig[: j - i]
 

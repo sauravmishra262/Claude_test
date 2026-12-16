@@ -1,10 +1,24 @@
 // Renders a kahani reel HTML page to a 1080x1920 MP4.
 // Usage: node render.js <reel.html> <out.mp4> [--fps 30] [--audio music.wav] [--stills 2,10,20]
+// Pages are served over a local HTTP server (so ES modules such as three.js load), and
+// WebGL runs through SwiftShader, so 3D reels render without a GPU.
 const { chromium } = require("playwright");
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
+const http = require("http");
+
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".ttf": "font/ttf", ".png": "image/png", ".jpg": "image/jpeg", ".json": "application/json", ".glb": "model/gltf-binary", ".wav": "audio/wav" };
+function serve(root) {
+  const server = http.createServer((req, res) => {
+    const file = path.join(root, decodeURIComponent(new URL(req.url, "http://x").pathname));
+    if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream" });
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise(ok => server.listen(0, "127.0.0.1", () => ok(server)));
+}
 
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : def; };
@@ -14,10 +28,14 @@ const audio = opt("--audio");
 const stills = opt("--stills");
 
 (async () => {
-  const browser = await chromium.launch();
+  const root = path.dirname(path.resolve(htmlFile));
+  const server = await serve(root);
+  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   const page = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
-  await page.goto("file://" + path.resolve(htmlFile) + "?render=1");
-  await page.evaluate(() => document.fonts.ready);
+  page.on("pageerror", e => console.error("page error:", e.message));
+  await page.goto(`http://127.0.0.1:${server.address().port}/${path.basename(htmlFile)}?render=1`);
+  await page.waitForFunction(() => typeof window.render === "function");
+  await page.evaluate(async () => { await document.fonts.ready; if (window.READY) await window.READY; });
   await page.addStyleTag({ content: "body{min-height:0!important;display:block!important}" });
   const stage = await page.$("#stage");
   const duration = await page.evaluate(() => window.DURATION);
@@ -28,6 +46,7 @@ const stills = opt("--stills");
       await stage.screenshot({ path: `${outFile}-${t}.png` });
     }
     await browser.close();
+    server.close();
     return;
   }
 
@@ -39,6 +58,7 @@ const stills = opt("--stills");
     if (f % 60 === 0) process.stdout.write(`frame ${f}/${total}\n`);
   }
   await browser.close();
+  server.close();
 
   const ff = ["-y", "-framerate", String(fps), "-i", path.join(dir, "f%05d.jpg")];
   if (audio) ff.push("-i", audio);
