@@ -1,13 +1,24 @@
-"""Generates a royalty-free soundtrack for the Pyaasa Kauwa reel:
-a soft tanpura-like drone, a plucked pentatonic melody, a chime on the idea
-and the moral, and a 'plop' each time a pebble lands in the pot."""
+"""Generates an original, royalty-free soundtrack for a kahani reel:
+a soft tanpura-like drone, a plucked pentatonic melody, chimes and sound
+effects timed to the animation.
+
+Usage: python3 make_audio.py <story> <out.wav>   (story: pyaasa-kauwa | monkey-crocodile)"""
 import sys
 import wave
 import numpy as np
 
 SR = 44100
-DUR = 33.0
-OUT = sys.argv[1] if len(sys.argv) > 1 else "pyaasa-kauwa.wav"
+STORY = sys.argv[1] if len(sys.argv) > 1 else "pyaasa-kauwa"
+OUT = sys.argv[2] if len(sys.argv) > 2 else STORY + ".wav"
+STORIES = {
+    "pyaasa-kauwa": dict(dur=33.0, moral=29.5, chimes=[(0.25, 24), (16.6, 28), (16.8, 31)],
+                         plops=[(19.0 + 1.55 * (i + 0.8875) + 0.28, 0.6) for i in range(4)] + [(x, 0.3) for x in (25.6, 26.2, 26.8)]),
+    "monkey-crocodile": dict(dur=42.0, moral=37.5, chimes=[(0.25, 24), (25.7, 28), (25.9, 31)],
+                             plops=[(10.7, 0.5), (12.1, 0.5)], splashes=[9.3, 19.5, 34.2], boings=[18.4, 33.2],
+                             stings=[23.4]),
+}
+CFG = STORIES[STORY]
+DUR = CFG["dur"]
 t = np.arange(int(SR * DUR)) / SR
 mix = np.zeros_like(t)
 
@@ -35,6 +46,22 @@ def chime(f, amp=0.25):
     env = np.exp(-n * 2.5)
     return amp * env * (np.sin(2 * np.pi * f * n) + 0.5 * np.sin(2 * np.pi * f * 2.76 * n) + 0.25 * np.sin(2 * np.pi * f * 5.4 * n))
 
+def splash(amp=0.35):
+    n = np.arange(int(SR * 0.6)) / SR
+    noise = np.random.default_rng(1).standard_normal(len(n))
+    noise = np.convolve(noise, np.ones(6) / 6, mode="same")
+    return amp * noise * np.exp(-n * 7) * (1 - np.exp(-n * 200))
+
+def boing(amp=0.35):
+    n = np.arange(int(SR * 0.5)) / SR
+    f = 220 + 500 * n + 40 * np.sin(2 * np.pi * 14 * n)
+    return amp * np.exp(-n * 5) * np.sin(2 * np.pi * np.cumsum(f) / SR)
+
+def sting(amp=0.3):
+    n = np.arange(int(SR * 1.4)) / SR
+    env = np.exp(-n * 2.2) * (1 - np.exp(-n * 80))
+    return amp * env * sum(np.sin(2 * np.pi * hz(x) * n) for x in (-12, -11, -6))
+
 def plop(amp=0.6):
     n = np.arange(int(SR * 0.35)) / SR
     f = 900 * np.exp(-n * 18) + 180
@@ -45,26 +72,26 @@ def plop(amp=0.6):
 scale = [0, 2, 4, 7, 9, 12, 14, 16]
 phrase = [5, 4, 3, 4, 2, 3, 1, 0, 2, 3, 4, 3, 2, 1, 2, 0]
 beat = 0.5
-for k in range(int((29.2 - 1.0) / beat)):
+MORAL = CFG["moral"]
+for k in range(int((MORAL - 0.3 - 1.0) / beat)):
     step = phrase[k % len(phrase)]
     if k % 8 == 7:
         continue  # breathing space
     add(1.0 + k * beat, pluck(hz(scale[step] + 12), amp=0.16))
 # moral section: brighter arpeggio
 for k, s in enumerate([0, 2, 4, 5, 7, 5, 4, 5]):
-    add(29.6 + k * 0.4, pluck(hz(scale[s] + 12), length=1.6, amp=0.2))
+    add(MORAL + 0.1 + k * 0.4, pluck(hz(scale[s] + 12), length=1.6, amp=0.2))
 
-add(0.25, chime(hz(24)))
-add(16.6, chime(hz(28)))
-add(16.8, chime(hz(31)))
-add(29.5, chime(hz(24)))
-add(29.7, chime(hz(31)))
-
-TRIP_START, TRIP_LEN = 19.0, 1.55
-for i in range(4):
-    add(TRIP_START + TRIP_LEN * (i + 0.85 + 0.0375) + 0.28, plop())
-for x in (25.6, 26.2, 26.8):  # sips
-    add(x, plop(0.3))
+for at, semi in CFG["chimes"] + [(MORAL, 24), (MORAL + 0.2, 31)]:
+    add(at, chime(hz(semi)))
+for at, a in CFG.get("plops", []):
+    add(at, plop(a))
+for at in CFG.get("splashes", []):
+    add(at, splash())
+for at in CFG.get("boings", []):
+    add(at, boing())
+for at in CFG.get("stings", []):
+    add(at, sting())
 
 # fade in/out and normalise
 fade = np.minimum(1, t / 0.8) * np.minimum(1, (DUR - t) / 1.5)
