@@ -24,6 +24,17 @@ STORIES = {
                               chimes=[(0.25, 24), (0.5, 31), (4.0, 28), (13.0, 26), (31.8, 24), (33.1, 28), (34.4, 31), (36.3, 36)],
                               splashes=[10.78, 11.98, 13.18, 14.38, 15.58, 16.78, 17.98, 19.18, 20.38, 21.58, 22.78, 18.4],
                               boings=[28.0], plops=[(20.7, 0.25), (22.8, 0.25)]),
+    # Hanuman's Journey to Lanka — the series ends each part on a cliffhanger card instead of a moral
+    "hanuman-part1": dict(dur=42.0, moral=38.6, melody_end=34.6, moral_arp=False,
+                          chimes=[(0.3, 24), (0.6, 31), (0.9, 28), (3.8, 28), (14.6, 31), (14.9, 36), (22.6, 24), (22.8, 28)],
+                          whooshes=[(11.7, 0.6), (19.7, 0.6), (29.2, 1.0), (30.5, 0.8), (31.5, 1.6)],
+                          rumbles=[(24.3, 3.2), (29.3, 1.2)], booms=[29.3], stings=[36.4],
+                          sparkles=[(18.3, 1.0)], pulses=[(35.0, 38.6)]),
+    "hanuman-part2": dict(dur=42.0, moral=38.4, melody_end=34.8, moral_arp=False,
+                          chimes=[(0.25, 24), (3.8, 28), (19.5, 24), (19.7, 28), (19.9, 31), (26.8, 28)],
+                          rumbles=[(0.2, 1.6), (7.4, 1.8), (11.6, 3.4)], stings=[0.5, 8.5, 35.3],
+                          splashes=[7.6, 8.0], whooshes=[(3.7, 0.7), (16.3, 0.5), (17.25, 0.5), (22.7, 0.7), (26.7, 0.6), (30.9, 0.6)],
+                          booms=[17.2], boings=[18.0], sparkles=[(15.4, 0.9), (33.2, 1.0)], pulses=[(35.2, 38.4)]),
 }
 CFG = STORIES[STORY]
 DUR = CFG["dur"]
@@ -78,18 +89,62 @@ def plop(amp=0.6):
     phase = 2 * np.pi * np.cumsum(f) / SR
     return amp * np.exp(-n * 14) * np.sin(phase)
 
+def whoosh(length=0.8, amp=0.32):
+    n = np.arange(int(SR * length)) / SR
+    noise = np.random.default_rng(7).standard_normal(len(n))
+    out, lp = np.zeros_like(noise), 0.0
+    cut = 0.04 + 0.5 * np.sin(np.pi * n / length) ** 2      # filter opens and closes = swish
+    for i in range(len(noise)):
+        lp += cut[i] * (noise[i] - lp)
+        out[i] = lp
+    return amp * 2.5 * out * np.sin(np.pi * n / length) ** 2
+
+def rumble(length=2.0, amp=0.35):
+    n = np.arange(int(SR * length)) / SR
+    env = np.minimum(1, n / 0.4) * np.minimum(1, (length - n) / 0.6)
+    f = 46 + 18 * n / length
+    return amp * env * (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.5 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR))
+
+def boom(amp=0.55):
+    n = np.arange(int(SR * 1.2)) / SR
+    f = 90 * np.exp(-n * 3) + 38
+    noise = np.convolve(np.random.default_rng(3).standard_normal(len(n)), np.ones(40) / 40, mode="same")
+    return amp * np.exp(-n * 3.5) * (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.6 * noise)
+
+def sparkle(length=1.0, amp=0.12):
+    out = np.zeros(int(SR * (length + 1.0)))
+    for k in range(8):
+        c = chime(hz([24, 28, 31, 36, 33, 28, 24, 19][k]), amp)
+        i = int(k * length / 8 * SR)
+        out[i:i + len(c)] += c[: len(out) - i]
+    return out
+
+def heartbeat(amp=0.4):
+    n = np.arange(int(SR * 0.25)) / SR
+    return amp * np.exp(-n * 22) * np.sin(2 * np.pi * 55 * n)
+
+def crackle(length=2.0, amp=0.25):
+    rng = np.random.default_rng(5)
+    n = np.arange(int(SR * length)) / SR
+    hiss = np.convolve(rng.standard_normal(len(n)), np.ones(3) / 3, mode="same") * 0.25
+    pops = (rng.random(len(n)) > 0.9993) * rng.standard_normal(len(n)) * 4
+    pops = np.convolve(pops, np.exp(-np.arange(200) / 30), mode="same")
+    env = np.minimum(1, n / 0.3) * np.minimum(1, (length - n) / 0.5)
+    return amp * env * (hiss + pops)
+
 # melody: major pentatonic (Sa Re Ga Pa Dha), gentle and folk-like
 scale = [0, 2, 4, 7, 9, 12, 14, 16]
 phrase = [5, 4, 3, 4, 2, 3, 1, 0, 2, 3, 4, 3, 2, 1, 2, 0]
 beat = 0.5
 MORAL = CFG["moral"]
-for k in range(int((MORAL - 0.3 - 1.0) / beat)):
+for k in range(int((CFG.get("melody_end", MORAL) - 0.3 - 1.0) / beat)):
     step = phrase[k % len(phrase)]
     if k % 8 == 7:
         continue  # breathing space
     add(1.0 + k * beat, pluck(hz(scale[step] + 12), amp=0.16))
-# moral section: brighter arpeggio
-for k, s in enumerate([0, 2, 4, 5, 7, 5, 4, 5]):
+# moral section: brighter arpeggio (or, for a cliffhanger, a rising "to be continued" motif)
+end_notes = [0, 2, 4, 5, 7, 5, 4, 5] if CFG.get("moral_arp", True) else [0, 2, 3, 5, 7]
+for k, s in enumerate(end_notes):
     add(MORAL + 0.1 + k * 0.4, pluck(hz(scale[s] + 12), length=1.6, amp=0.2))
 
 for at, semi in CFG["chimes"] + [(MORAL, 24), (MORAL + 0.2, 31)]:
@@ -102,6 +157,21 @@ for at in CFG.get("boings", []):
     add(at, boing())
 for at in CFG.get("stings", []):
     add(at, sting())
+
+for at, length in CFG.get("whooshes", []):
+    add(at, whoosh(length))
+for at, length in CFG.get("rumbles", []):
+    add(at, rumble(length))
+for at in CFG.get("booms", []):
+    add(at, boom())
+for at, length in CFG.get("sparkles", []):
+    add(at, sparkle(length))
+for at, length in CFG.get("crackles", []):
+    add(at, crackle(length))
+for a, b in CFG.get("pulses", []):
+    x = a
+    while x < b:
+        add(x, heartbeat()); add(x + 0.28, heartbeat(0.28)); x += 1.0
 
 # fade in/out and normalise
 fade = np.minimum(1, t / 0.8) * np.minimum(1, (DUR - t) / 1.5)

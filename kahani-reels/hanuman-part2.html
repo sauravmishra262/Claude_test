@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hanuman's Journey to Lanka — Part 2 — Kahani Reel</title>
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; }
+  svg { display: block; }
+  text { font-family: "Baloo 2", "Noto Color Emoji", sans-serif; }
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" width="540" height="960" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyFly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5fb4"/><stop offset="0.7" stop-color="#8fc8f2"/><stop offset="1" stop-color="#e4f4ff"/></linearGradient>
+    <linearGradient id="seaFly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa6d8"/><stop offset="1" stop-color="#0b3f70"/></linearGradient>
+    <radialGradient id="cloudG" cx="0.5" cy="0.3" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9f6"/></radialGradient>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b26"/><stop offset="0.6" stop-color="#1c1f55"/><stop offset="1" stop-color="#3e2c6e"/></linearGradient>
+    <radialGradient id="moonGlow"><stop offset="0" stop-color="#fff8e0" stop-opacity="0.9"/><stop offset="0.3" stop-color="#d8e0ff" stop-opacity="0.35"/><stop offset="1" stop-color="#8090ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cityGlow"><stop offset="0" stop-color="#ffd36a" stop-opacity="0.75"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="towerG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe08a"/><stop offset="0.5" stop-color="#e0a83a"/><stop offset="1" stop-color="#9a6a1a"/></linearGradient>
+    <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4470"/><stop offset="1" stop-color="#22203a"/></linearGradient>
+    <linearGradient id="groundN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7a46"/><stop offset="1" stop-color="#1e4a2a"/></linearGradient>
+    <radialGradient id="spot"><stop offset="0" stop-color="#fff4d6" stop-opacity="0.5"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <!-- SCENE S: over the sea — Surasa (screen space) -->
+  <g id="scS">
+    <rect width="540" height="590" fill="url(#skyFly)"/>
+    <g fill="#ffffff" opacity="0.85"><ellipse cx="80" cy="580" rx="140" ry="14"/><ellipse cx="420" cy="582" rx="170" ry="12"/></g>
+    <rect y="580" width="540" height="380" fill="url(#seaFly)"/>
+    <g id="wavesS" stroke="#d8f2ff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.55"></g>
+    <g id="cloudsS"></g>
+    <rect id="stormS" width="540" height="960" fill="#1a2a4a" opacity="0"/>
+    <g id="surasa"></g>
+    <g id="splashS" fill="#eafaff"></g>
+    <g id="foamS" fill="#ffffff" opacity="0"><ellipse cx="270" cy="955" rx="210" ry="22"/></g>
+    <g id="speedS" stroke="#ffffff" stroke-linecap="round" opacity="0.8"></g>
+    <g id="trail" fill="#fff3b0" filter="url(#glow)"></g>
+    <g id="hanumanS"></g>
+    <g id="tiny" opacity="0"><circle r="16" fill="#ffd84a" opacity="0.8" filter="url(#bigGlow)"/><circle r="5" fill="#fffbe0"/></g>
+  </g>
+
+  <!-- SCENE L: golden Lanka at night (screen space) -->
+  <g id="scL" opacity="0">
+    <g id="lankaPush">
+      <rect x="-60" y="-60" width="660" height="1080" fill="url(#nightSky)"/>
+      <g id="starsL" fill="#fff"></g>
+      <circle cx="420" cy="130" r="110" fill="url(#moonGlow)"/><circle cx="420" cy="130" r="36" fill="#fff6dc"/>
+      <ellipse cx="280" cy="300" rx="260" ry="140" fill="url(#cityGlow)"/>
+      <path d="M-40 440 Q60 340 150 312 Q230 250 300 270 Q380 240 450 310 Q520 350 580 440 Z" fill="#1a1638"/>
+      <g id="towers"></g>
+      <rect x="-60" y="700" width="660" height="320" fill="url(#wallG)"/>
+      <g id="crenel" fill="#4a4470"></g>
+      <g stroke="#1a1830" stroke-width="2" opacity="0.6" id="bricks"></g>
+      <path d="M432 700 L432 646" stroke="#3a2a1a" stroke-width="5"/>
+      <g id="torchL" transform="translate(432,640)"><ellipse rx="40" ry="40" fill="#ffb03a" opacity="0.25" filter="url(#bigGlow)"/><path id="flameL" d="M0 4 Q-10 -6 0 -26 Q10 -6 0 4 Z" fill="url(#fireG)"/></g>
+      <g id="hanumanL"></g>
+      <rect width="540" height="960" fill="#6a74c0" opacity="0.4" style="mix-blend-mode:multiply"/>
+    </g>
+  </g>
+
+  <!-- SCENE V: Ashok Vatika — Sita under the Ashoka tree -->
+  <g id="scV" opacity="0">
+    <g data-p="0.2">
+      <rect x="-900" y="-900" width="2340" height="2700" fill="url(#nightSky)"/>
+      <g id="starsV" fill="#fff"></g>
+      <circle cx="90" cy="120" r="100" fill="url(#moonGlow)"/><circle cx="90" cy="120" r="30" fill="#fff6dc"/>
+    </g>
+    <g data-p="0.5" fill="#1e3a3a">
+      <ellipse cx="420" cy="760" rx="160" ry="120"/><ellipse cx="640" cy="780" rx="140" ry="120"/><ellipse cx="-80" cy="790" rx="160" ry="110"/>
+    </g>
+    <g data-p="1">
+      <path d="M-900 880 L1400 880 L1400 1800 L-900 1800 Z" fill="url(#groundN)"/>
+      <path d="M150 884 Q140 700 150 560 Q156 460 190 400 L214 410 Q184 470 180 560 Q172 700 186 884 Z" fill="#5a3a24" stroke="#2e1a10" stroke-width="2.5"/>
+      <path d="M176 520 Q220 470 290 440" stroke="#5a3a24" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <g id="canopyBack"></g>
+      <g id="hanumanTree"></g>
+      <g id="canopyFront"></g>
+      <ellipse id="spotV" cx="330" cy="830" rx="190" ry="150" fill="url(#spot)"/>
+      <g id="sita"></g>
+      <g id="hanumanV"></g>
+      <g id="ringFx"></g>
+      <g id="guard1"></g><g id="guard2"></g>
+      <g fill="#183a24"><path d="M-60 884 Q-50 800 20 796 Q80 790 100 840 Q110 870 104 884 Z"/><path d="M440 884 Q440 810 500 800 Q570 796 600 884 Z"/></g>
+    </g>
+    <rect width="540" height="960" fill="#6a74c0" opacity="0.38" style="mix-blend-mode:multiply"/>
+    <g data-p="1"><g id="guardEyes" fill="#ff3a1a" filter="url(#glow)"></g><g id="flies" fill="#fff6a0" filter="url(#glow)"></g></g>
+  </g>
+</svg>
+</div>
+
+<script src="lib/reel-kit.js"></script>
+<script>
+const DURATION = 42;
+const HOOK_END = 3.8, RISE = 7.4, GROW0 = 11.4, SHRINK = 15.4, SNAP = 17.2, SMILE = 19.4, CUT_L = 22.8, CUT_V = 26.8, GUARDS = 34.8, END_T = 38.4;
+
+kitSetup({
+  grade: "#ff9a50", gradeOpacity: 0.12,
+  hook: { badge: "PART 2 OF 3", lines: ["How did *Hanuman*", "escape from a", "*monster's mouth?* 🐍"], size: 50, cy: 470, end: HOOK_END },
+  end: { t0: END_T, badge: "COMING UP IN PART 3", lines: ["*Lanka on Fire* 🔥"], size: 48, cy: 450,
+         sub: ["What will Ravana do to Hanuman?"], button: "Follow for Part 3 ➜" },
+});
+CAPTIONS = [
+  cap(3.8, 7.4, "*Hanuman* leapt across the ocean", "to find *Sita* in Lanka.", { tag: "PREVIOUSLY" }),
+  cap(7.4, 11.4, "*Surasa* the sea monster rose up:", "“You must enter my *mouth!*”"),
+  cap(11.4, 15.4, "Hanuman grew *bigger and bigger…*", "so she opened her mouth *even wider!*"),
+  cap(15.4, 19.4, "Then he became *tiny as a thumb,*", "flew in… and *zipped right out!* 😄"),
+  cap(19.4, 22.8, "Surasa smiled: “You are *clever.*", "Go, and *succeed!*”"),
+  cap(22.8, 26.8, "At night, he reached *golden Lanka.*", "He became tiny to search *secretly.*"),
+  cap(26.8, 30.8, "Under an *Ashoka tree*", "sat *Sita* — sad and alone."),
+  cap(30.8, 34.8, "Hanuman gave her *Rama's ring:*", "“Rama is coming for you!” 💍"),
+  cap(34.8, 38.4, "But *Ravana's guards*", "had seen him… 😨"),
+];
+
+// ---------------- scenery
+const cloud = (parent, fill) => { const g = el("g", {}, parent); [[0, 0, 34], [36, -14, 30], [70, 2, 26], [34, 10, 28], [-30, 6, 22]].forEach(([cx, cy, r]) => el("circle", { cx, cy, r, fill, opacity: 0.95 }, g)); return g; };
+const cloudsS = [[40, 110, 1.3, 40], [330, 200, 1.0, 30], [600, 70, 0.8, 25]].map(([x, y, s, v]) => ({ g: cloud($("cloudsS"), "url(#cloudG)"), x, y, s, v }));
+const wavesS = [];
+for (let i = 0; i < 14; i++) wavesS.push({ e: el("path", {}, $("wavesS")), x: rnd() * 700, y: 595 + Math.pow(i / 13, 1.4) * 350, s: 0.5 + i * 0.1 });
+const speedS = [];
+for (let i = 0; i < 6; i++) speedS.push({ e: el("path", { "stroke-width": 2 + rnd() * 2 }, $("speedS")), y: -50 + i * 18 + rnd() * 8, ph: rnd(), len: 40 + rnd() * 50 });
+const drops = [];
+for (let i = 0; i < 26; i++) drops.push({ e: el("circle", { r: 2 + rnd() * 4, opacity: 0 }, $("splashS")), a: -Math.PI * (0.08 + rnd() * 0.84), v: 140 + rnd() * 260 });
+const trail = [];
+for (let i = 0; i < 8; i++) trail.push(el("circle", { r: 6 - i * 0.6, opacity: 0 }, $("trail")));
+for (let i = 0; i < 40; i++) el("circle", { cx: rnd() * 540, cy: rnd() * 330, r: 0.6 + rnd() * 1.3, opacity: 0.4 + rnd() * 0.6 }, $("starsL"));
+for (let i = 0; i < 50; i++) el("circle", { cx: rnd() * 1400 - 400, cy: rnd() * 700 - 200, r: 0.6 + rnd() * 1.3, opacity: 0.4 + rnd() * 0.6 }, $("starsV"));
+// golden palaces of Lanka on Mount Trikuta
+[[120, 330, 34, 60], [170, 300, 40, 90], [232, 270, 52, 130], [300, 280, 44, 110], [356, 300, 38, 80], [404, 326, 32, 56], [205, 320, 30, 50], [330, 322, 30, 46]]
+  .sort((a, b) => b[1] - a[1]).forEach(([x, base, w, h]) => {
+    const g = el("g", {}, $("towers"));
+    el("rect", { x: x - w / 2, y: base - h, width: w, height: h + 40, fill: "url(#towerG)", stroke: "#6a4a10", "stroke-width": 1.5 }, g);
+    el("path", { d: `M${x - w / 2 - 3} ${base - h} Q${x - w / 2} ${base - h - w * 0.9} ${x} ${base - h - w * 1.15} Q${x + w / 2} ${base - h - w * 0.9} ${x + w / 2 + 3} ${base - h} Z`, fill: "url(#towerG)", stroke: "#6a4a10", "stroke-width": 1.5 }, g);
+    el("path", { d: `M${x} ${base - h - w * 1.15} v-12`, stroke: "#ffe08a", "stroke-width": 2 }, g);
+    for (let r = 0; r < Math.floor(h / 22); r++) for (let c = -1; c <= 1; c += 2) el("rect", { x: x + c * w * 0.2 - 3, y: base - h + 12 + r * 22, width: 6, height: 9, rx: 3, fill: "#fff2b0" }, g);
+  });
+{ // palace base: a long golden rampart with arches, in front of the towers
+  const g = el("g", {}, $("towers"));
+  el("path", { d: "M80 372 L80 330 Q270 312 460 330 L460 372 Z", fill: "url(#towerG)", stroke: "#6a4a10", "stroke-width": 1.5 }, g);
+  for (let i = 0; i < 9; i++) el("path", { d: `M${100 + i * 40} 372 v-20 a10 10 0 0 1 20 0 v20 Z`, fill: "#5a3a10", opacity: 0.8 }, g);
+  for (let i = 0; i < 9; i++) el("circle", { cx: 110 + i * 40, cy: 344, r: 3, fill: "#fff2b0" }, g);
+}
+for (let i = 0; i < 12; i++) el("rect", { x: -40 + i * 52, y: 684, width: 30, height: 18 }, $("crenel"));
+for (let r = 0; r < 6; r++) el("path", { d: `M-60 ${730 + r * 40} H600` }, $("bricks"));
+for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) el("path", { d: `M${(r % 2) * 40 + c * 80} ${702 + r * 40} v28` }, $("bricks"));
+// Ashoka tree canopy: leaves with clusters of red-orange flowers; a front layer hides Hanuman's body
+function canopy(parent, blobs, flowers) {
+  blobs.forEach(([cx, cy, rx, ry, c]) => el("ellipse", { cx, cy, rx, ry, fill: c }, parent));
+  for (let i = 0; i < flowers; i++) { const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()); el("circle", { cx: 220 + Math.cos(a) * 190 * rr, cy: 300 + Math.sin(a) * 100 * rr, r: 3 + rnd() * 3, fill: rnd() > 0.4 ? "#ff5a32" : "#ffb03a" }, parent); }
+}
+canopy($("canopyBack"), [[200, 300, 230, 120, "#24563a"], [90, 330, 120, 80, "#2e6a44"], [330, 290, 140, 90, "#2e6a44"], [210, 230, 150, 80, "#347a4c"]], 60);
+canopy($("canopyFront"), [[150, 410, 110, 40, "#2e6a44"], [300, 410, 110, 36, "#2a6040"], [230, 420, 70, 26, "#347a4c"]], 18);
+const flies = [];
+for (let i = 0; i < 9; i++) flies.push({ e: el("circle", { r: 2.2 }, $("flies")), x: 40 + rnd() * 460, y: 560 + rnd() * 300, ph: rnd() * 6 });
+const ringFx = [];
+for (let i = 0; i < 8; i++) ringFx.push({ e: el("path", { d: "M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z", fill: "#fff3b0", opacity: 0 }, $("ringFx")), a: i / 8 * Math.PI * 2 });
+
+// ---------------- characters
+const sur = makeSurasa($("surasa"));
+const hS = makeHanuman($("hanumanS")), hL = makeHanuman($("hanumanL")), hT = makeHanuman($("hanumanTree")), hV = makeHanuman($("hanumanV"));
+const sita = makeSita($("sita"));
+const g1 = makeGuard($("guard1")), g2 = makeGuard($("guard2"), "#1f6a5a");
+const guardEyes = [0, 1, 2, 3].map(() => el("circle", { r: 4 }, $("guardEyes")));
+
+const SUR_Y = 762;
+function surasaState(t) {
+  const s = { x: 270, y: SUR_Y, s: 1.05, open: 6, wide: 1 };
+  if (t < HOOK_END) { s.open = 40 + 120 * easeOut(seg(t, 0.3, 1.3)) + Math.sin(t * 14) * 6; return s; }
+  if (t < RISE) { s.visible = false; return s; }
+  s.y = lerp(1260, SUR_Y, easeOut(seg(t, RISE, RISE + 1.1)));
+  if (t < GROW0) s.open = 20 + (t > RISE + 1.3 ? 26 * Math.abs(Math.sin(t * 7)) : 0);
+  else if (t < SNAP) { const k = easeInOut(seg(t, GROW0 + 0.2, 15.0)); s.open = lerp(46, 172, k); s.wide = lerp(1, 1.22, k); }
+  else { const k = easeOut(seg(t, SNAP, SNAP + 0.22)); s.open = lerp(172, 4, k); s.wide = lerp(1.22, 1, k); s.tilt = t < SMILE ? Math.sin((t - SNAP) * 6) * 6 * (1 - seg(t, 18.4, 19.2)) : 0; }
+  if (t >= SMILE) { s.kind = true; s.open = 4; }
+  return s;
+}
+// tiny Hanuman's path: into the mouth and straight back out
+function tinyPos(t) {
+  if (t < 16.3) return { x: 270, y: 330 };
+  if (t < 16.8) { const k = easeIn(seg(t, 16.3, 16.8)); return { x: 270 + Math.sin(k * 6) * 20, y: lerp(330, 850, k) }; }
+  if (t < 17.25) return null;
+  const k = easeOut(seg(t, 17.25, 17.7)); return { x: lerp(270, 300, k), y: lerp(850, 330, k) };
+}
+function hanumanS(t) {
+  if (t < HOOK_END) return { x: lerp(-90, 640, t / HOOK_END), y: 300, s: 0.72, rot: 78, armF: -168, armB: 18, head: -30, brow: "fierce", mouth: "grin", tail: 20 };
+  if (t < RISE) { const k = easeOut(seg(t, HOOK_END, HOOK_END + 0.9)); return { x: lerp(-90, 262, k) + Math.sin(t * 1.3) * 5, y: 395 + Math.sin(t * 2.4) * 6, s: 0.95, rot: 78, armF: -168, armB: 18, head: -48, brow: "fierce", mouth: "grin", tail: 20 }; }
+  const s = { x: 270, y: 410 + Math.sin(t * 2.2) * 4, s: 0.95, rot: 0, brow: "normal", mouth: "smile", aura: 0.2 };
+  const up = easeInOut(seg(t, RISE, RISE + 0.9));
+  s.x = lerp(262, 270, up); s.y = lerp(395, s.y, up); s.rot = lerp(78, 0, up); s.head = lerp(-48, 8, up); s.armF = lerp(-168, 0, up); s.lookY = 2;
+  if (t > RISE + 1.2) s.brow = "fierce";
+  if (t >= GROW0) { const k = easeInOut(seg(t, GROW0 + 0.2, 15.0)); s.s = lerp(0.95, 1.55, k); s.mouth = "grin"; s.aura = 0.2 + 0.5 * k; s.armF = -20 * k; }
+  if (t >= SHRINK) {
+    const k = easeInOut(seg(t, SHRINK, 16.3)); s.s = lerp(1.55, 0.05, k); s.y = lerp(410, 335, k); s.aura = 0.7;
+    if (t > 16.3) s.visible = false;
+  }
+  if (t > 17.7) { const k = easeOut(seg(t, 17.7, 18.5)); s.visible = true; s.s = lerp(0.05, 0.95, k); s.x = lerp(300, 270, k); s.y = lerp(335, 410, k); s.mouth = "grin"; s.brow = "normal"; s.aura = 0.5 * (1 - k) + 0.2; s.armF = 0; }
+  if (t > SMILE) { const b = pulse(t, 20.0, 21.4); s.lean = 22 * b; s.head = 8 + 14 * b; s.mouth = "smile"; s.brow = "normal"; }
+  return s;
+}
+
+// ---------------- camera (scene V only)
+const SHOTS_V = [
+  [CUT_V, { x: 270, y: 480, z: 1 }], [30.6, { x: 270, y: 476, z: 1.03 }],
+  [31.5, frameTop(262, 730, 1.65)], [34.7, frameTop(262, 730, 1.7)],
+  [35.5, frameTop(270, 714, 1.04)], [DURATION, frameTop(270, 714, 1.07)],
+];
+const rotP = (px, py, ox, oy, deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return { x: ox + (px - ox) * c - (py - oy) * s, y: oy + (px - ox) * s + (py - oy) * c }; };
+
+function render(t) {
+  const sS = t < CUT_L, sL = t >= CUT_L && t < CUT_V, sV = t >= CUT_V;
+  show($("scS"), sS); show($("scL"), sL); show($("scV"), sV);
+
+  if (sS) {
+    cloudsS.forEach(c => { const x = ((c.x - t * c.v * (t < RISE ? 3 : 0.6)) % 760 + 760) % 760 - 160; c.g.setAttribute("transform", `translate(${x},${c.y}) scale(${c.s})`); });
+    wavesS.forEach(w => { const x = ((w.x - t * 40 * w.s) % 700 + 700) % 700 - 100; w.e.setAttribute("d", `M${x} ${w.y} q${10 * w.s} -${5 * w.s} ${20 * w.s} 0 t${20 * w.s} 0`); });
+    $("stormS").setAttribute("opacity", (t < HOOK_END ? 0.25 : 0.3 * seg(t, RISE, RISE + 0.8) * (1 - seg(t, SMILE, SMILE + 1))).toFixed(3));
+    const su = surasaState(t);
+    poseSurasa(sur, su, t);
+    $("foamS").setAttribute("opacity", su.visible === false ? 0 : 0.6);
+    // splash as she rises
+    drops.forEach(d => {
+      const k = seg(t, RISE + 0.1, RISE + 1.5);
+      d.e.setAttribute("opacity", k > 0 && k < 1 ? (1 - k).toFixed(3) : 0);
+      d.e.setAttribute("cx", 270 + Math.cos(d.a) * d.v * k * 1.3);
+      d.e.setAttribute("cy", 900 + Math.sin(d.a) * d.v * k * 1.6 + 500 * k * k);
+    });
+    const h = hanumanS(t);
+    poseHanuman(hS, h, t);
+    const flying = t < RISE + 0.5;
+    speedS.forEach(sp => {
+      const k = (t * 1.6 + sp.ph) % 1, x0 = h.x - 150 * h.s - k * 140;
+      sp.e.setAttribute("d", `M${x0} ${h.y - 80 * h.s + sp.y} h${-sp.len}`);
+      sp.e.setAttribute("opacity", flying ? (Math.sin(k * Math.PI) * 0.8).toFixed(3) : 0);
+    });
+    // tiny glowing Hanuman and his trail
+    const p = tinyPos(t), tinyOn = t > 16.0 && t < 17.9 && p;
+    $("tiny").setAttribute("opacity", tinyOn ? 1 : 0);
+    if (tinyOn) $("tiny").setAttribute("transform", `translate(${p.x},${p.y}) scale(${0.8 + 0.2 * Math.sin(t * 30)})`);
+    trail.forEach((c, i) => {
+      const q = tinyPos(t - (i + 1) * 0.035), on = q && ((t > 16.3 && t < 16.85) || (t > 17.25 && t < 17.8));
+      c.setAttribute("opacity", on ? (0.8 - i * 0.09).toFixed(3) : 0);
+      if (q) { c.setAttribute("cx", q.x); c.setAttribute("cy", q.y); }
+    });
+  }
+
+  if (sL) {
+    const k = seg(t, CUT_L, CUT_V);
+    $("lankaPush").setAttribute("transform", `translate(270,480) scale(${1 + 0.05 * k}) translate(-270,-480)`);
+    $("flameL").setAttribute("transform", `scale(${1 + Math.sin(t * 17) * 0.12},${1 + Math.sin(t * 23) * 0.15})`);
+    // tiny Hanuman tiptoes along the city wall, glancing around
+    const w = seg(t, 23.2, 26.4), stepPhase = t * 9;
+    const x = lerp(30, 340, w);
+    poseHanuman(hL, { x, y: 684 - Math.abs(Math.sin(stepPhase)) * 4 * (w > 0 && w < 1 ? 1 : 0), s: 0.42, legs: "crouch", lean: 16, head: Math.sin(t * 2.2) * 14 - 6, brow: "normal", mouth: "smile", armF: -30, gada: true, tail: 25 }, t);
+  }
+
+  if (sV) {
+    CAM = camAt(SHOTS_V, t); applyCam($("scV"));
+    flies.forEach(f => { f.e.setAttribute("cx", f.x + Math.sin(t * 0.7 + f.ph) * 30); f.e.setAttribute("cy", f.y + Math.cos(t * 0.9 + f.ph) * 20); f.e.setAttribute("opacity", (0.3 + 0.7 * Math.abs(Math.sin(t * 2 + f.ph))).toFixed(3)); });
+    // Hanuman hiding in the tree, then jumping down to Sita
+    const inTree = t < 30.9;
+    poseHanuman(hT, { x: 238, y: 402 + Math.sin(t * 2) * 2, s: 0.55, visible: inTree, head: 24, lookY: 2, lookX: 1, brow: "normal", mouth: "smile", gada: true, tail: 10 }, t);
+    const jump = seg(t, 30.9, 31.5);
+    const hv = { x: lerp(238, 196, jump), y: lerp(402, 880, easeIn(jump)) - Math.sin(jump * Math.PI) * 60, s: lerp(0.55, 0.72, jump), visible: !inTree, legs: "crouch", lean: 0, head: 0, brow: "normal", mouth: "smile", gada: true };
+    if (t > 31.5) { hv.lean = 18 * seg(t, 31.5, 31.8); hv.head = -10; }
+    const offer = seg(t, 31.8, 32.2), give = seg(t, 33.0, 33.3);
+    hv.armF = -72 * offer * (1 - give); hv.ring = offer > 0 && give < 0.5;
+    if (t > GUARDS + 0.4) { hv.flip = -1; hv.x = 196; hv.lean = 0; hv.legs = "stand"; hv.brow = "fierce"; hv.mouth = "sad"; hv.head = -8; }
+    poseHanuman(hV, hv, t);
+    const looks = t > 32.3, gotRing = give >= 0.5;
+    const si = { x: 336, y: 880, s: 1.18, flip: -1, head: looks ? -6 : 14, down: !looks, sad: !gotRing, tear: !looks && t < 31.8, arm: -48 * seg(t, 32.7, 33.1), ring: gotRing };
+    if (gotRing) { si.arm = lerp(-48, -70, seg(t, 33.3, 33.8)); }
+    if (t > GUARDS + 0.5) { si.sad = true; si.head = -10; si.down = false; }
+    poseSita(sita, si, t);
+    $("spotV").setAttribute("opacity", 0.6 + 0.4 * seg(t, 32.6, 33.6));
+    // sparkles around the ring in Sita's hand
+    const hand = rotP(27, -48, 12, -84, si.arm), hx = si.x - hand.x * si.s, hy = si.y + hand.y * si.s;
+    ringFx.forEach((f, i) => {
+      const k = seg(t, 33.2 + i * 0.06, 34.4 + i * 0.06);
+      f.e.setAttribute("opacity", k > 0 && k < 1 ? Math.sin(k * Math.PI).toFixed(3) : 0);
+      f.e.setAttribute("transform", `translate(${hx + Math.cos(f.a) * (10 + 26 * k)},${hy - 6 + Math.sin(f.a) * (10 + 26 * k)}) scale(${0.6 + 0.4 * k})`);
+    });
+    // the guards rise from behind the bushes
+    const gk = easeOut(seg(t, GUARDS + 0.1, GUARDS + 0.8));
+    [[g1, 46, 1], [g2, 496, -1]].forEach(([g, x, f], i) => {
+      const gy = lerp(1010, 884, gk), sc = 0.82, glow = seg(t, GUARDS + 0.6, GUARDS + 0.9) * (0.7 + 0.3 * Math.sin(t * 6 + i));
+      poseGuard(g, { x, y: gy, s: sc, flip: f, visible: t > GUARDS, glow, head: 6 }, t);
+      [12, 23].forEach((ex, j) => { const e = guardEyes[i * 2 + j]; e.setAttribute("cx", x + f * ex * sc); e.setAttribute("cy", gy - 140 * sc); e.setAttribute("opacity", (glow * (t > GUARDS ? 1 : 0)).toFixed(3)); });
+    });
+  }
+
+  flashAt(t, [HOOK_END, CUT_L, CUT_V]);
+  renderHook(t);
+  renderCaption(t);
+  renderEnd(t);
+}
+
+window.render = render;
+window.DURATION = DURATION;
+if (!location.search.includes("render=1")) {
+  const t0 = performance.now();
+  const loop = () => { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+  window.READY.then(loop);
+}
+</script>
+</body>
+</html>
