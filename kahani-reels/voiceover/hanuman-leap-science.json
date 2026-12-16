@@ -1,0 +1,19 @@
+{
+  "story": "hanuman-leap-science",
+  "voice": "voiceover/hanuman-leap-science-vo.wav",
+  "design": [0, 3.8, 8.0, 12.6, 15.6, 18.0, 21.2, 24.4, 27.8, 31.0, 35.0, 38.6, 42.0],
+  "lines": [
+    { "span": [0.00, 3.57], "text": "How fast did Hanuman fly to Lanka? Let's do the maths!" },
+    { "span": [3.88, 9.66], "text": "The Ramayana says he crossed a hundred yojanas… in one single leap!" },
+    { "span": [10.43, 15.76], "text": "One yojana is about thirteen kilometres. So that's nearly thirteen hundred kilometres!" },
+    { "span": [16.46, 19.10], "text": "Now, for the longest jump… which angle is best?" },
+    { "span": [19.64, 21.42], "text": "Physics says: forty-five degrees!" },
+    { "span": [21.75, 25.79], "text": "He'd launch at nearly thirteen thousand kilometres an hour!" },
+    { "span": [26.07, 29.00], "text": "That's fourteen times faster than a jet plane!" },
+    { "span": [29.46, 33.39], "text": "At the top, he'd be three hundred and twenty-five kilometres high…" },
+    { "span": [33.87, 37.03], "text": "That's in SPACE! Almost up to the space station!" },
+    { "span": [37.58, 40.32], "text": "And the whole journey? Just about nine minutes!" },
+    { "span": [40.63, 43.92], "text": "No wonder they call him Mahaveer — the great hero!" },
+    { "span": [44.40, 47.80], "text": "Jai Hanuman! What should we calculate next? Comment below!" }
+  ]
+}

@@ -1,5 +1,5 @@
 // Renders a kahani reel HTML page to a 1080x1920 MP4.
-// Usage: node render.js <reel.html> <out.mp4> [--fps 30] [--audio music.wav] [--stills 2,10,20] [--safe]
+// Usage: node render.js <reel.html> <out.mp4> [--fps 30] [--audio music.wav] [--stills 2,10,20] [--safe] [--query vo=1]
 // Pages are served over a local HTTP server (so ES modules such as three.js load), and
 // WebGL runs through SwiftShader, so 3D reels render without a GPU.
 const { chromium } = require("playwright");
@@ -27,6 +27,7 @@ const fps = Number(opt("--fps", 30));
 const audio = opt("--audio");
 const stills = opt("--stills");
 const safe = args.includes("--safe");   // draw the Instagram UI zones on top (for checking only)
+const query = opt("--query");           // extra page query, e.g. vo=1 (the voiceover timing)
 
 (async () => {
   const root = path.dirname(path.resolve(htmlFile));
@@ -34,7 +35,7 @@ const safe = args.includes("--safe");   // draw the Instagram UI zones on top (f
   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   const page = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
   page.on("pageerror", e => console.error("page error:", e.message));
-  await page.goto(`http://127.0.0.1:${server.address().port}/${path.basename(htmlFile)}?render=1${safe ? "&safe=1" : ""}`);
+  await page.goto(`http://127.0.0.1:${server.address().port}/${path.basename(htmlFile)}?render=1${safe ? "&safe=1" : ""}${query ? "&" + query : ""}`);
   await page.waitForFunction(() => typeof window.render === "function");
   await page.evaluate(async () => { await document.fonts.ready; if (window.READY) await window.READY; });
   await page.addStyleTag({ content: "body{min-height:0!important;display:block!important}" });

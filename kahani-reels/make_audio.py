@@ -2,7 +2,7 @@
 a soft tanpura-like drone, a plucked pentatonic melody, chimes and sound
 effects timed to the animation.
 
-Usage: python3 make_audio.py <story> <out.wav>   (story: a key of STORIES below)"""
+Usage: python3 make_audio.py <story> <out.wav> [warp.json]   (story: a key of STORIES below)"""
 import sys
 import wave
 import numpy as np
@@ -48,7 +48,24 @@ STORIES = {
                           plops=[(8.5 + i * 0.145, 0.18) for i in range(20)] + [(31.4 + i * 0.25, 0.15) for i in range(9)],
                           sparkles=[(28.0, 1.2), (35.0, 1.0)]),
 }
-CFG = STORIES[STORY]
+CFG = dict(STORIES[STORY])
+# optional time warp (a reel re-timed to a voiceover): a JSON list of [design_time, real_time] points
+if len(sys.argv) > 3:
+    import json
+    PTS = json.load(open(sys.argv[3]))
+    def W(x):
+        for (d0, r0), (d1, r1) in zip(PTS, PTS[1:]):
+            if x <= d1:
+                return r0 + (x - d0) * (r1 - r0) / (d1 - d0)
+        return PTS[-1][1] + x - PTS[-1][0]
+    for k in ("dur", "moral", "melody_end"):
+        if k in CFG:
+            CFG[k] = W(CFG[k])
+    for k in ("splashes", "boings", "stings", "booms"):
+        CFG[k] = [W(x) for x in CFG.get(k, [])]
+    for k in ("chimes", "plops", "whooshes", "rumbles", "sparkles", "crackles"):
+        CFG[k] = [(W(x), v) for x, v in CFG.get(k, [])]
+    CFG["pulses"] = [(W(x), W(y)) for x, y in CFG.get("pulses", [])]
 DUR = CFG["dur"]
 t = np.arange(int(SR * DUR)) / SR
 mix = np.zeros_like(t)

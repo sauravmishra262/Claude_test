@@ -11,6 +11,7 @@ Animated short story reels (Hindi and English): vertical 1080×1920 MP4s, ready 
 | `out/hanuman-part2.mp4` | Part 2: Surasa the sea monster, Lanka at night, Rama's ring for Sita (cliffhanger: the guards) | 42 s |
 | `out/hanuman-part3.mp4` | Part 3: Ravana's court, the tail seat, Lanka on fire, back to Rama: moral "Believe in your own strength!" | 41.5 s |
 | `out/hanuman-leap-science.mp4` | Ramayana × Science: how fast did Hanuman fly to Lanka? 100 yojanas ≈ 1,300 km, best angle 45°, ≈13,000 km/h, 325 km high (in space!), about 9 minutes | 42 s |
+| `out/hanuman-leap-science-vo.mp4` (+ `.srt`) | The same reel with the voiceover: each shot stretched to its voice line, music ducked under the voice | 49 s |
 
 ## How it works
 - `pyaasa-kauwa.html`, `monkey-crocodile.html`, `squirrel-ram-setu.html`: each reel is an SVG scene animated by `render(t)`. Open it in a browser for a live, looping preview.
@@ -30,3 +31,12 @@ node render.js pyaasa-kauwa.html preview --stills 2,12,20
 ```
 
 Font: Baloo 2 (SIL Open Font License), in `assets/`.
+
+## Adding a voiceover
+
+1. Generate the voice from `scripts/<story>-voiceover.md` (one file, the lines in order, a short pause between lines).
+2. Save it as `voiceover/<story>-vo.wav` and list each line's start/end in `voiceover/<story>.json`
+   (find the pauses with `ffmpeg -i vo.wav -af silencedetect=noise=-35dB:d=0.3 -f null -`).
+3. `python3 mix_voiceover.py voiceover/<story>.json /tmp/vo`: writes the warp points, the SRT and the mixed audio.
+4. Copy the printed warp points into the page's `WARP` table, then
+   `node render.js <story>.html out/<story>-vo.mp4 --query vo=1 --audio /tmp/vo/<story>-vo-mix.wav`.
