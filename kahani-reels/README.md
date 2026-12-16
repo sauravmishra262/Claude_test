@@ -12,10 +12,11 @@ Animated short story reels (Hindi and English): vertical 1080×1920 MP4s, ready 
 | `out/hanuman-part3.mp4` | Part 3: Ravana's court, the tail seat, Lanka on fire, back to Rama: moral "Believe in your own strength!" | 41.5 s |
 | `out/hanuman-leap-science.mp4` | Ramayana × Science: how fast did Hanuman fly to Lanka? 100 yojanas ≈ 1,300 km, best angle 45°, ≈13,000 km/h, 325 km high (in space!), about 9 minutes | 42 s |
 | `out/hanuman-leap-science-vo.mp4` (+ `.srt`) | The same reel with the voiceover: each shot stretched to its voice line, music ducked under the voice | 49 s |
+| `out/upi-free-money.mp4` | Money Secrets: UPI is free… so how do UPI apps make money? Soundbox rent, loans, products, scratch-card ads, small fees, your data | 50 s |
 
 ## How it works
 - `pyaasa-kauwa.html`, `monkey-crocodile.html`, `squirrel-ram-setu.html`: each reel is an SVG scene animated by `render(t)`. Open it in a browser for a live, looping preview.
-- `hanuman-part1.html` … `hanuman-part3.html` and `hanuman-leap-science.html` share `lib/reel-kit.js`: the camera, the centred word-by-word captions, the hook and end cards, and the characters (Hanuman, Jambavan, vanaras, a sage, Sita, Surasa, Ravana and his throne, guards, Rama, fire).
+- `hanuman-part1.html` … `hanuman-part3.html` and `hanuman-leap-science.html` share `lib/reel-kit.js` (the money reels also load `lib/people.js`: everyday Indian characters, a phone, the app piggy bank, coins and bubbles): the camera, the centred word-by-word captions, the hook and end cards, and the characters (Hanuman, Jambavan, vanaras, a sage, Sita, Surasa, Ravana and his throne, guards, Rama, fire).
 - Layout rules for every reel:
   - Everything that matters stays inside the Instagram/Shorts safe zone: clear of the top ~250px (app header), the bottom ~480px (channel name, description, audio) and the button column on the right (1080×1920 pixels).
   - The caption sits in the middle of that zone and the action is framed just above or below it, so the eye never has to jump.

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UPI is free… so how do UPI apps make money? — Money Secrets Reel</title>
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; }
+  svg { display: block; }
+  text { font-family: "Baloo 2", "Noto Color Emoji", sans-serif; }
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" width="540" height="960" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="streetWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd59a"/><stop offset="1" stop-color="#f2a85e"/></linearGradient>
+    <linearGradient id="stallIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2e1a"/><stop offset="1" stop-color="#7a4224"/></linearGradient>
+    <linearGradient id="roadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b99a7a"/><stop offset="1" stop-color="#7a5e48"/></linearGradient>
+    <linearGradient id="roomWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6cc"/><stop offset="1" stop-color="#f6c79a"/></linearGradient>
+    <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a5a"/><stop offset="1" stop-color="#8a5432"/></linearGradient>
+    <linearGradient id="sofaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb0a0"/><stop offset="1" stop-color="#207a6e"/></linearGradient>
+    <linearGradient id="appBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a5e"/><stop offset="0.5" stop-color="#5a3aa8"/><stop offset="1" stop-color="#2a1a5e"/></linearGradient>
+    <linearGradient id="cardG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf4a"/><stop offset="1" stop-color="#ff7a3a"/></linearGradient>
+    <linearGradient id="silverG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8ecf2"/><stop offset="0.5" stop-color="#b4bccb"/><stop offset="1" stop-color="#d6dbe4"/></linearGradient>
+    <radialGradient id="bokeh"><stop offset="0" stop-color="#fff3c0" stop-opacity="0.7"/><stop offset="1" stop-color="#fff3c0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="scanG"><stop offset="0" stop-color="#7affd8" stop-opacity="0.35"/><stop offset="1" stop-color="#7affd8" stop-opacity="0"/></radialGradient>
+    <mask id="scratchMask"><rect x="0" y="0" width="540" height="960" fill="#fff"/><g id="scratchStrokes" stroke="#000" stroke-width="34" stroke-linecap="round" fill="none"></g></mask>
+  </defs>
+
+  <!-- S1: the chai stall -->
+  <g id="s1">
+    <g id="cam1">
+      <rect x="-100" y="-100" width="740" height="1160" fill="url(#streetWall)"/>
+      <g fill="#ffffff" opacity="0.18"><rect x="20" y="160" width="90" height="120" rx="6"/><rect x="40" y="560" width="70" height="90" rx="6"/></g>
+      <rect x="215" y="300" width="300" height="420" fill="url(#stallIn)" stroke="#3a1a0e" stroke-width="3"/>
+      <g id="shelf"><rect x="230" y="560" width="270" height="8" fill="#a86a3a"/>
+        <g fill="#ffd59a" stroke="#7a4224" stroke-width="2"><rect x="250" y="520" width="28" height="40" rx="5"/><rect x="286" y="526" width="26" height="34" rx="5"/><rect x="440" y="522" width="26" height="38" rx="5"/></g>
+        <g fill="#e84a3a" opacity="0.85"><rect x="253" y="534" width="22" height="10"/><rect x="443" y="534" width="20" height="10"/></g></g>
+      <path d="M205 300 L525 300 L535 350 L195 350 Z" fill="#e8341b" stroke="#8a1a0e" stroke-width="2.5"/>
+      <g fill="#fff">
+        <path d="M245 300 L270 300 L274 350 L245 350 Z"/><path d="M310 300 L335 300 L338 350 L307 350 Z"/><path d="M375 300 L400 300 L402 350 L372 350 Z"/><path d="M440 300 L465 300 L466 350 L437 350 Z"/>
+      </g>
+      <path d="M195 350 Q215 366 235 350 Q255 366 275 350 Q295 366 315 350 Q335 366 355 350 Q375 366 395 350 Q415 366 435 350 Q455 366 475 350 Q495 366 515 350 Q525 362 535 350" fill="#e8341b" stroke="#8a1a0e" stroke-width="2"/>
+      <rect x="-100" y="712" width="740" height="400" fill="url(#roadG)"/>
+      <path d="M-100 712 H640" stroke="#6a4a34" stroke-width="3"/>
+      <g id="chaiwala"></g>
+      <!-- counter -->
+      <rect x="215" y="632" width="300" height="90" fill="url(#woodG)" stroke="#5a3418" stroke-width="3"/>
+      <path d="M215 646 H515" stroke="#e0a868" stroke-width="3" opacity="0.6"/>
+      <g id="kettle" transform="translate(455,632)">
+        <path d="M-18 0 L-14 -30 Q0 -38 14 -30 L18 0 Z" fill="#c9ccd4" stroke="#55596a" stroke-width="2"/>
+        <path d="M14 -24 Q30 -28 30 -14" stroke="#55596a" stroke-width="4" fill="none"/><path d="M-14 -26 L-26 -40" stroke="#55596a" stroke-width="4" stroke-linecap="round"/>
+        <g id="steam" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"></g>
+      </g>
+      <g transform="translate(402,632)"><path d="M-8 0 L-10 -20 L10 -20 L8 0 Z" fill="#ffe6c0" opacity="0.8" stroke="#a86a3a" stroke-width="1.5"/><rect x="-8" y="-12" width="16" height="10" fill="#c97a3a" opacity="0.8"/></g>
+      <g id="qrStand" transform="translate(262,632)">
+        <path d="M-4 0 L-26 -2 L-22 -70 L22 -70 L26 -2 L4 0 Z" fill="#ffffff" stroke="#24103a" stroke-width="2.5"/>
+        <rect x="-16" y="-62" width="32" height="32" fill="#fff" stroke="#24103a" stroke-width="2"/>
+        <g fill="#24103a"><rect x="-14" y="-60" width="10" height="10"/><rect x="4" y="-60" width="10" height="10"/><rect x="-14" y="-42" width="10" height="10"/><rect x="0" y="-46" width="4" height="4"/><rect x="6" y="-40" width="8" height="8"/><rect x="-2" y="-36" width="4" height="4"/></g>
+        <rect x="-18" y="-24" width="36" height="12" rx="3" fill="#7d5ce0"/><text x="0" y="-14.5" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">SCAN &amp; PAY</text>
+      </g>
+      <g id="sbox1" transform="translate(320,632)">
+        <rect x="-16" y="-44" width="32" height="44" rx="7" fill="url(#boxG)" stroke="#0a0c12" stroke-width="2"/>
+        <g fill="#7a8094"><circle cx="-6" cy="-30" r="2"/><circle cx="0" cy="-30" r="2"/><circle cx="6" cy="-30" r="2"/><circle cx="-6" cy="-24" r="2"/><circle cx="0" cy="-24" r="2"/><circle cx="6" cy="-24" r="2"/></g>
+        <rect x="-10" y="-14" width="20" height="6" rx="2" fill="#7d5ce0"/>
+      </g>
+      <g id="rohan1"></g>
+    </g>
+  </g>
+
+  <!-- S2: the soundbox, close up -->
+  <g id="s2" opacity="0">
+    <rect width="540" height="960" fill="#7a4224"/>
+    <g id="bokeh2"></g>
+    <rect x="-20" y="712" width="580" height="260" fill="url(#woodG)"/>
+    <path d="M-20 712 H560" stroke="#e0a868" stroke-width="4" opacity="0.6"/>
+    <g id="sbox2" transform="translate(170,712)">
+      <ellipse cx="0" cy="4" rx="80" ry="10" fill="#000" opacity="0.25"/>
+      <rect x="-70" y="-180" width="140" height="180" rx="26" fill="url(#boxG)" stroke="#0a0c12" stroke-width="3"/>
+      <rect x="-60" y="-170" width="30" height="160" rx="12" fill="#ffffff" opacity="0.07"/>
+      <g fill="#7a8094"></g>
+      <g id="grill" fill="#8a90a4"></g>
+      <rect x="-44" y="-58" width="88" height="24" rx="6" fill="#7d5ce0"/><text x="0" y="-40" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">SOUNDBOX</text>
+      <circle cx="0" cy="-18" r="5" fill="#4ade80"/>
+      <g id="waves" fill="none" stroke="#ffd84a" stroke-width="5" stroke-linecap="round"></g>
+    </g>
+  </g>
+
+  <!-- S3: Rohan at home with his phone -->
+  <g id="s3" opacity="0">
+    <rect width="540" height="960" fill="url(#roomWall)"/>
+    <g opacity="0.9"><rect x="300" y="150" width="150" height="190" rx="8" fill="#9fd4f2" stroke="#c98a5a" stroke-width="8"/><path d="M375 150 V340 M300 245 H450" stroke="#c98a5a" stroke-width="6"/></g>
+    <rect x="-20" y="712" width="580" height="260" fill="url(#floorG)"/>
+    <path d="M-20 600 Q-20 586 0 586 L250 586 Q268 586 268 600 L268 712 L-20 712 Z" fill="url(#sofaG)" stroke="#155a50" stroke-width="3"/>
+    <path d="M-20 650 L268 650" stroke="#155a50" stroke-width="2" opacity="0.6"/>
+    <g id="plant" transform="translate(468,712)"><path d="M-16 0 L-20 -40 L20 -40 L16 0 Z" fill="#d9703a" stroke="#8a3a1a" stroke-width="2"/>
+      <g fill="#4caf50" stroke="#2a6a2a" stroke-width="1.5"><path d="M0 -40 Q-30 -70 -20 -100 Q0 -80 0 -40 Z"/><path d="M0 -40 Q30 -80 18 -110 Q-4 -84 0 -40 Z"/><path d="M0 -40 Q-8 -90 6 -120 Q14 -80 0 -40 Z"/></g></g>
+    <g id="rohan3"></g>
+    <g id="bank3" opacity="0"><circle r="34" fill="#fff" stroke="#24103a" stroke-width="3"/><text y="13" text-anchor="middle" font-size="36">🏦</text></g>
+  </g>
+
+  <!-- S4: the scratch card -->
+  <g id="s4" opacity="0">
+    <rect width="540" height="960" fill="url(#appBg)"/>
+    <g id="sparkle4" fill="#ffffff"></g>
+    <g id="card4" transform="translate(200,600)">
+      <rect x="-118" y="-92" width="236" height="184" rx="22" fill="url(#cardG)" stroke="#24103a" stroke-width="4"/>
+      <text x="0" y="-30" text-anchor="middle" font-size="40">👟</text>
+      <text x="0" y="16" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" stroke="#8a2a0a" stroke-width="6" paint-order="stroke">₹50 OFF</text>
+      <text x="0" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="#5a1a0a">on sneakers at a brand store</text>
+      <g mask="url(#scratchMask)" id="foil">
+        <rect x="-118" y="-92" width="236" height="184" rx="22" fill="url(#silverG)" stroke="#24103a" stroke-width="4"/>
+        <text x="0" y="10" text-anchor="middle" font-size="26" font-weight="800" fill="#7a8094">SCRATCH ME</text>
+      </g>
+      <g id="finger4"><text font-size="44">👆</text></g>
+    </g>
+  </g>
+
+  <!-- S5: tiny fees -->
+  <g id="s5" opacity="0">
+    <rect width="540" height="960" fill="url(#appBg)"/>
+    <g id="receipt" transform="translate(190,615)">
+      <rect x="-120" y="-100" width="240" height="200" rx="20" fill="url(#screenG)" stroke="#24103a" stroke-width="4"/>
+      <text x="0" y="-62" text-anchor="middle" font-size="20" font-weight="800" fill="#24103a">📱 Mobile recharge</text>
+      <path d="M-100 -46 H100" stroke="#c8cfe0" stroke-width="2"/>
+      <text x="-100" y="-14" font-size="20" font-weight="700" fill="#4a4f63">Plan</text><text x="100" y="-14" text-anchor="end" font-size="20" font-weight="800" fill="#24103a">₹299</text>
+      <rect id="feeRow" x="-108" y="4" width="216" height="32" rx="8" fill="#ffd84a" opacity="0"/>
+      <text x="-100" y="27" font-size="20" font-weight="700" fill="#4a4f63">Platform fee</text><text x="100" y="27" text-anchor="end" font-size="20" font-weight="800" fill="#e8341b">₹2</text>
+      <path d="M-100 48 H100" stroke="#c8cfe0" stroke-width="2"/>
+      <text x="-100" y="80" font-size="22" font-weight="800" fill="#24103a">Total</text><text x="100" y="80" text-anchor="end" font-size="22" font-weight="800" fill="#24103a">₹301</text>
+    </g>
+  </g>
+
+  <!-- S6: your data -->
+  <g id="s6" opacity="0">
+    <rect width="540" height="960" fill="#1a1238"/>
+    <g id="grid6" stroke="#3a2f6e" stroke-width="1"></g>
+    <circle id="scanGlow" cx="250" cy="600" r="150" fill="url(#scanG)"/>
+    <rect id="scanLine" x="140" y="0" width="220" height="5" rx="2.5" fill="#7affd8" opacity="0.8"/>
+    <g id="links6" stroke="#7affd8" stroke-width="2" stroke-dasharray="5 6" opacity="0.7"></g>
+    <g id="rohan6"></g>
+    <g id="icons6"></g>
+  </g>
+
+  <!-- shared: the app piggy bank and the coins (screen space, on top of the scenes) -->
+  <g id="shared">
+    <g id="piggy"></g>
+    <g id="coins"></g>
+    <g id="bubbles"></g>
+  </g>
+</svg>
+</div>
+
+<script src="lib/reel-kit.js"></script>
+<script src="lib/people.js"></script>
+<script>
+const DURATION = 50;
+const HOOK_END = 4.0, C1 = 4.0, C2 = 8.2, S2 = 12.2, S3 = 17.2, C5 = 22.2, S4 = 27.0, S5 = 31.8, S6 = 36.4, S7 = 41.4, END_T = 45.6;
+
+kitSetup({
+  grade: "#ff9a50", gradeOpacity: 0.1,
+  hook: { badge: "MONEY SECRETS 💰", lines: ["UPI is *FREE*…", "so how do *PhonePe* &", "*Google Pay* make money? 🤔"], cy: 392, size: 40, end: HOOK_END },
+  end: { t0: END_T, badge: "MONEY SECRETS 💰", lines: ["Now you *know!* 💡"], size: 50,
+         sub: ["Send this to a friend who pays", "for *everything* with UPI 📲"], button: "Follow for more ➜" },
+});
+CAPTIONS = [
+  cap(C1, 6.3, "*Billions* of UPI payments", "happen every month…"),
+  cap(6.3, C2, "…and you pay a fee of", "exactly *₹0!* 😮"),
+  cap(C2, S2, "The *shopkeeper* pays nothing too.", "So where's the *money?* 🤨"),
+  cap(S2, S3, "That *talking speaker*?", "Shopkeepers pay *rent* for it! 🔊", { tag: "SECRET #1" }),
+  cap(S3, C5, "*Loans!* 💸 Every loan you take", "earns the app a *commission.*", { tag: "SECRET #2" }),
+  cap(C5, S4, "Insurance, gold, mutual funds…", "they *sell* you all of it! 🛒", { tag: "SECRET #3" }),
+  cap(S4, S5, "Those *scratch cards?*", "Brands *pay* to be inside them!", { tag: "SECRET #4" }),
+  cap(S5, S6, "Tiny *fees* on some recharges", "& bills… *₹2 × crores of users!* 🤯", { tag: "SECRET #5" }),
+  cap(S6, S7, "The *biggest one?* Your *data!*", "Every payment shows what to sell you next.", { tag: "SECRET #6" }),
+  cap(S7, END_T, "UPI is free *for you*…", "because *you* are the business! 😉"),
+];
+
+// ---------------- lazily made text bits (after the font has loaded)
+const BUB = new Map();
+const B = (key, text, o) => { if (!BUB.has(key)) BUB.set(key, makeBubble($("bubbles"), text, o)); return BUB.get(key); };
+const hideBubbles = () => BUB.forEach(g => g.setAttribute("opacity", 0));
+
+// ---------------- characters
+const ROHAN = { skin: "url(#skinA)", shirt: "url(#shirtBlue)", hair: "neat" };
+const rohan1 = makePerson($("rohan1"), ROHAN); phoneInHand(rohan1);
+const rohan3 = makePerson($("rohan3"), ROHAN); phoneInHand(rohan3);
+const rohan6 = makePerson($("rohan6"), ROHAN); phoneInHand(rohan6);
+const chai = makePerson($("chaiwala"), { skin: "url(#skinB)", vest: true, lungi: "url(#lungiG)", mustache: true, grey: true, tilak: true });
+
+// ---------------- props
+const steam = []; for (let i = 0; i < 3; i++) steam.push(el("path", {}, $("steam")));
+for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) el("circle", { cx: -40 + c * 16, cy: -160 + r * 16, r: 4.5 }, $("grill"));
+const waves = []; for (let i = 0; i < 3; i++) waves.push(el("path", { d: `M${80 + i * 22} -150 Q${100 + i * 26} -100 ${80 + i * 22} -50` }, $("waves")));
+for (let i = 0; i < 9; i++) el("circle", { cx: rnd() * 540, cy: 140 + rnd() * 560, r: 30 + rnd() * 50, fill: "url(#bokeh)" }, $("bokeh2"));
+const spark4 = []; for (let i = 0; i < 14; i++) spark4.push(el("circle", { cx: 40 + rnd() * 460, cy: 150 + rnd() * 560, r: 1.5 + rnd() * 2.5, opacity: 0 }, $("sparkle4")));
+for (let x = 0; x <= 540; x += 40) el("path", { d: `M${x} 0 V960` }, $("grid6"));
+for (let y = 0; y <= 960; y += 40) el("path", { d: `M0 ${y} H540` }, $("grid6"));
+const scratch = []; [[-90, -50, 90, -40], [90, -10, -90, 10], [-90, 40, 90, 50], [80, -80, -80, 80], [-80, -80, 80, 80], [-100, 70, 100, -70]].forEach(([x0, y0, x1, y1]) => {
+  const e = el("path", { d: `M${200 + x0} ${600 + y0} L${200 + x1} ${600 + y1}` }, $("scratchStrokes")); const L = Math.hypot(x1 - x0, y1 - y0);
+  e.setAttribute("stroke-dasharray", `${L} ${L}`); scratch.push({ e, L, x0, y0, x1, y1 });
+});
+const ICONS = ["☕", "🎬", "⛽", "🛒", "✈️", "🍕"];
+const icons6 = ICONS.map((e, i) => { const g = el("g", {}, $("icons6")); el("circle", { r: 26, fill: "#2a1f5e", stroke: "#7affd8", "stroke-width": 2.5 }, g); const tx = el("text", { y: 10, "text-anchor": "middle", "font-size": 28 }, g); tx.textContent = e; return g; });
+const links6 = ICONS.map(() => el("path", {}, $("links6")));
+const piggy = makePiggy($("piggy"));
+const coinsA = makeCoinStream($("coins"), 6), coinsB = makeCoinStream($("coins"), 6), coinsC = makeCoinStream($("coins"), 12);
+
+// the piggy fills up secret by secret
+const PIG = { x: 392, y: 712 };
+const pigScale = t => 0.85 + 0.12 * [S2 + 3.6, S3 + 3.4, C5 + 4.0, S4 + 3.8, S5 + 3.4].filter(x => t > x).length;
+
+function render(t) {
+  const sc = [["s1", t < S2], ["s2", t >= S2 && t < S3], ["s3", t >= S3 && t < S4], ["s4", t >= S4 && t < S5], ["s5", t >= S5 && t < S6], ["s6", t >= S6 && t < S7]];
+  sc.forEach(([id, on]) => show($(id), on));
+  hideBubbles();
+  [...coinsA, ...coinsB, ...coinsC].forEach(c => c.setAttribute("opacity", 0));
+
+  // ---------- S1: chai stall
+  if (t < S2) {
+    const z = lerp(1.0, 1.05, seg(t, 0, S2));
+    $("cam1").setAttribute("transform", `translate(270,640) scale(${z}) translate(-270,-640)`);
+    steam.forEach((p, i) => { const k = (t * 0.6 + i / 3) % 1; p.setAttribute("d", `M${-4 + i * 4} ${-40 - k * 40} q6 -8 0 -16`); p.setAttribute("opacity", Math.sin(k * Math.PI).toFixed(2)); });
+    // Rohan scans the QR code, then looks at us
+    const r = { x: 140, y: 712, s: 1.05, armF: -58, elbow: -40, armB: 6, head: 4, lookX: 1, brow: "normal", mouth: "smile", blink: blinkAt(t, [2.6, 7.4, 10.6]) };
+    if (t < 1.0) { r.armF = lerp(-10, -58, easeOut(seg(t, 0.1, 0.8))); r.elbow = lerp(-10, -40, seg(t, 0.1, 0.8)); }
+    if (t > 1.3 && t < 2.2) r.mouth = "grin";
+    if (t > C2) { const k = easeOut(seg(t, C2, C2 + 0.4)); r.armF = lerp(-58, -15, k); r.elbow = lerp(-40, -95, k); r.armB = lerp(6, 40, k); r.brow = "up"; r.mouth = "flat"; r.head = -6; }
+    posePerson(rohan1, r, t);
+    const c = { x: 362, y: 712, s: 1.0, flip: -1, armF: -20, elbow: -50, armB: 10, head: 0, lookX: -1, brow: "normal", mouth: "smile", blink: blinkAt(t, [3.4, 9.2]), item: false };
+    if (t > 1.2 && t < 3.0) { c.mouth = "grin"; c.brow = "up"; }
+    if (t > C2 + 0.6) { const k = easeOut(seg(t, C2 + 0.6, C2 + 1.0)); c.armF = lerp(-20, -15, k); c.elbow = lerp(-50, -100, k); c.armB = lerp(10, 45, k); c.brow = "up"; c.mouth = "open"; c.head = -8; }
+    posePerson(chai, c, t);
+    // "ding": the payment
+    popAt(B("paid", "✓ ₹10 paid", { bg: "#4ade80", size: 22 }), t, 1.1, 3.6, 252, 498);
+    // billions of payments
+    const PAYS = [["₹20", 112, 500], ["₹150", 300, 512], ["₹45", 96, 610], ["₹999", 228, 690], ["₹10", 420, 515], ["₹80", 330, 600], ["₹1,200", 170, 560], ["₹35", 430, 610]];
+    PAYS.forEach(([v, x, y], i) => popAt(B("p" + i, "✓ " + v, { bg: "#4ade80", size: 17 }), t, C1 + 0.15 + i * 0.2, 6.2, x, y));
+    const st = seg(t, 6.4, 6.7);
+    const stamp = B("fee0", "FEE: ₹0", { bg: "#fff", color: "#e8341b", stroke: "#e8341b", size: 38, rx: 12 });
+    stamp.setAttribute("opacity", (st * (1 - seg(t, C2 - 0.2, C2))).toFixed(3));
+    stamp.setAttribute("transform", `translate(270,590) rotate(-8) scale(${(2.2 - 1.2 * easeOut(st)).toFixed(3)})`);
+    popAt(B("q1", "?", { bg: "#ffd84a", size: 26 }), t, C2 + 0.5, S2, 205, 492);
+    popAt(B("q2", "₹0 ?", { bg: "#ffd84a", size: 22 }), t, C2 + 0.9, S2, 395, 486);
+  }
+
+  // ---------- S2: the soundbox earns rent
+  if (t >= S2 && t < S3) {
+    const ring = pulse(t, S2 + 0.4, S2 + 2.4);
+    waves.forEach((w, i) => w.setAttribute("opacity", (ring * Math.max(0, Math.sin(t * 9 - i * 1.2))).toFixed(2)));
+    $("sbox2").setAttribute("transform", `translate(170,712) scale(${(1 + 0.03 * ring * Math.sin(t * 30)).toFixed(3)})`);
+    popAt(B("recv", "🔊 “₹10 received!”", { size: 22, tail: true }), t, S2 + 0.35, S2 + 2.6, 190, 505);
+    popAt(B("rent", "📅 Monthly rent", { bg: "#ffd84a", size: 21 }), t, S2 + 2.5, S3, 205, 505);
+    flyCoins(coinsA, t, S2 + 2.7, 0.18, 0.8, 200, 600, PIG.x - 10, PIG.y - 80, 70);
+  }
+
+  // ---------- S3: loans, then products
+  if (t >= S3 && t < S4) {
+    const r = { x: 128, y: 712, s: 1.05, armF: -70, elbow: -62, armB: 4, head: 8, lookY: 1.5, lookX: 0.5, brow: "normal", mouth: "smile", blink: blinkAt(t, [19.4, 24.6]) };
+    if (t > S3 + 1.8 && t < S3 + 2.3) r.elbow = -50;                         // taps "Apply"
+    if (t > S3 + 0.4 && t < S3 + 1.8) { r.brow = "up"; r.mouth = "open"; }
+    if (t > C5 + 0.2) { r.brow = "up"; r.mouth = "grin"; }
+    posePerson(rohan3, r, t);
+    popAt(B("loan", "✨ Pre-approved loan: ₹2,00,000", { size: 19, bg: "#ffffff", rx: 14 }), t, S3 + 0.3, C5 - 0.1, 285, 508);
+    popAt(B("apply", "Apply ✓", { size: 18, bg: "#7d5ce0", color: "#fff", stroke: "#2e1a6e" }), t, S3 + 1.4, S3 + 2.6, 330, 556);
+    const bk = seg(t, S3 + 2.2, S3 + 2.5) * (1 - seg(t, C5 - 0.2, C5));
+    $("bank3").setAttribute("opacity", bk.toFixed(2));
+    $("bank3").setAttribute("transform", `translate(290,612) scale(${(0.6 + 0.4 * backOut(seg(t, S3 + 2.2, S3 + 2.5))).toFixed(3)})`);
+    popAt(B("comm", "commission 💰", { size: 17, bg: "#ffd84a" }), t, S3 + 2.6, C5, 300, 560);
+    flyCoins(coinsA, t, S3 + 2.6, 0.16, 0.75, 290, 612, PIG.x - 10, PIG.y - 80, 50);
+    // products pop out of his phone, each one pays the app
+    [["🛡️ Insurance", 0], ["🪙 Digital gold", 1], ["📈 Mutual funds", 2]].forEach(([txt, i]) => {
+      const t0 = C5 + 0.3 + i * 0.7;
+      const g = B("prod" + i, txt, { size: 19, bg: "#fff", rx: 12 });
+      const k = easeOut(seg(t, t0, t0 + 0.4));
+      popAt(g, t, t0, S4, lerp(170, 290, k), lerp(600, 508 + i * 52, k));
+      flyCoins(coinsB.slice(i * 2, i * 2 + 2), t, t0 + 0.8, 0.2, 0.7, 340, 508 + i * 52, PIG.x - 10, PIG.y - 80, 30);
+    });
+  }
+
+  // ---------- S4: the scratch card
+  if (t >= S4 && t < S5) {
+    spark4.forEach((s, i) => s.setAttribute("opacity", Math.max(0, Math.sin(t * 2 + i)).toFixed(2)));
+    const ck = easeOut(seg(t, S4, S4 + 0.4));
+    $("card4").setAttribute("transform", `translate(200,600) scale(${(0.7 + 0.3 * ck).toFixed(3)}) rotate(${(-6 + 6 * ck).toFixed(1)})`);
+    let fx = 0, fy = 0;
+    scratch.forEach((s, i) => {
+      const k = seg(t, S4 + 0.5 + i * 0.28, S4 + 0.5 + (i + 1) * 0.28);
+      s.e.setAttribute("stroke-dashoffset", (s.L * (1 - k)).toFixed(1));
+      if (k > 0 && k < 1) { fx = lerp(s.x0, s.x1, k); fy = lerp(s.y0, s.y1, k); }
+    });
+    const scratching = t > S4 + 0.5 && t < S4 + 0.5 + scratch.length * 0.28;
+    $("finger4").setAttribute("opacity", scratching ? 1 : 0);
+    $("finger4").setAttribute("transform", `translate(${fx - 10},${fy + 34})`);
+    $("foil").setAttribute("opacity", (1 - seg(t, S4 + 2.1, S4 + 2.4)).toFixed(2));
+    popAt(B("brand", "🏪 Brand pays the app", { size: 18, bg: "#ffd84a" }), t, S4 + 2.6, S5, 230, 505);
+    flyCoins(coinsA, t, S4 + 2.8, 0.15, 0.75, 250, 560, PIG.x - 10, PIG.y - 80, 40);
+  }
+
+  // ---------- S5: tiny fees add up
+  if (t >= S5 && t < S6) {
+    $("receipt").setAttribute("transform", `translate(190,615) scale(${(0.8 + 0.2 * easeOut(seg(t, S5, S5 + 0.4))).toFixed(3)})`);
+    $("feeRow").setAttribute("opacity", (0.9 * seg(t, S5 + 0.8, S5 + 1.1)).toFixed(2));
+    popAt(B("times", "₹2 × crores of users", { size: 20, bg: "#ffd84a" }), t, S5 + 1.6, S6, 300, 494);
+    coinsC.forEach((c, i) => {
+      const t0 = S5 + 1.8 + i * 0.16, k = seg(t, t0, t0 + 0.7), e = easeIn(k);
+      const x0 = 120 + (i * 53) % 200, x = lerp(x0, PIG.x - 10, e), y = lerp(500, PIG.y - 80, e) - Math.sin(k * Math.PI) * 20;
+      c.setAttribute("opacity", k > 0 && k < 1 ? 1 : 0);
+      c.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(k * 300).toFixed(0)})`);
+    });
+  }
+
+  // ---------- S6: your data
+  if (t >= S6 && t < S7) {
+    const sy = 480 + ((t - S6) * 140) % 240;
+    $("scanLine").setAttribute("y", sy.toFixed(1));
+    $("scanLine").setAttribute("opacity", (0.8 * (1 - seg(t, S7 - 1.2, S7 - 0.8))).toFixed(2));
+    posePerson(rohan6, { x: 250, y: 712, s: 1.05, armF: -70, elbow: -62, armB: 4, head: t > S6 + 2.6 ? -6 : 8, lookY: t > S6 + 2.6 ? 0 : 1.5, lookX: t > S6 + 2.6 ? 1.5 : 0.5,
+      brow: t > S6 + 2.6 ? "up" : "normal", mouth: t > S6 + 2.6 ? "open" : "smile", blink: blinkAt(t, [S6 + 1.4]) }, t);
+    icons6.forEach((g, i) => {
+      const a = -Math.PI * 0.95 + i * (Math.PI * 0.9 / (ICONS.length - 1)) * 1.0 + Math.sin(t * 1.4 + i) * 0.03;
+      const k = easeOut(seg(t, S6 + 0.3 + i * 0.22, S6 + 0.7 + i * 0.22));
+      const pull = easeIn(seg(t, S7 - 1.4, S7 - 0.6));            // finally: everything flows into the phone
+      const R = 150 * k, x = 250 + Math.cos(a) * R * 1.05, y = 600 + Math.sin(a) * R * 0.75 + 20;
+      const px = lerp(x, 160, pull), py = lerp(y, 570, pull);
+      g.setAttribute("opacity", (k * (1 - pull)).toFixed(2));
+      g.setAttribute("transform", `translate(${px.toFixed(1)},${py.toFixed(1)}) scale(${(0.5 + 0.5 * k).toFixed(2)})`);
+      links6[i].setAttribute("d", `M160 570 L${px.toFixed(1)} ${py.toFixed(1)}`);
+      links6[i].setAttribute("opacity", (k * (1 - pull) * 0.8).toFixed(2));
+    });
+  }
+
+  // ---------- the piggy (from secret #1 on), big at the end
+  const pigOn = t >= S2 && t < S6 || t >= S7;
+  piggy.root.setAttribute("opacity", pigOn ? 1 : 0);
+  if (pigOn) {
+    let s = pigScale(t), x = PIG.x, y = PIG.y;
+    const gulp = [S2 + 3.6, S3 + 3.4, C5 + 4.0, S4 + 3.8, S5 + 3.4].reduce((a, b) => a + pulse(t, b - 0.25, b + 0.15), 0);
+    s *= 1 + 0.08 * gulp;
+    if (t >= S7) { const k = easeOut(seg(t, S7, S7 + 0.7)); s = lerp(1.45, 2.3, k) * (1 + 0.03 * Math.sin(t * 5)); x = lerp(PIG.x, 300, k); }
+    piggy.root.setAttribute("transform", `translate(${x},${y}) scale(${s.toFixed(3)})`);
+  }
+  if (t >= S7 && t < END_T) {
+    // final shot: the big piggy and Rohan, who finally gets it
+    show($("s3"), true);
+    posePerson(rohan3, { x: 110, y: 712, s: 0.95, armF: -150, elbow: 90, armB: 30, head: -4, lookX: 2, brow: "up", mouth: t > S7 + 1.5 ? "grin" : "open", blink: blinkAt(t, [S7 + 2.4]) }, t);
+    flyCoins(coinsC, t, S7 + 0.4, 0.25, 0.8, 200 + 0, 500, 320, 560, 60);
+  }
+
+  flashAt(t, [S2, S3, S4, S5, S6, S7], 0.2, 0.6);
+  renderHook(t);
+  renderCaption(t);
+  renderEnd(t);
+}
+
+window.render = render;
+window.DURATION = DURATION;
+if (!location.search.includes("render=1")) {
+  const t0 = performance.now();
+  const loop = () => { window.render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); };
+  window.READY.then(loop);
+}
+</script>
+</body>
+</html>

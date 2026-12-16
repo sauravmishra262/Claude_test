@@ -47,6 +47,14 @@ STORIES = {
                           splashes=[14.1, 15.5], rumbles=[(24.6, 4.0), (7.0, 0.8)], booms=[7.0, 31.5],
                           plops=[(8.5 + i * 0.145, 0.18) for i in range(20)] + [(31.4 + i * 0.25, 0.15) for i in range(9)],
                           sparkles=[(28.0, 1.2), (35.0, 1.0)]),
+    "upi-free-money": dict(dur=50.0, moral=45.6,
+                          chimes=[(0.25, 24), (1.1, 31), (1.25, 36), (4.0, 28), (12.55, 31), (12.7, 36), (17.5, 28), (22.5, 24), (23.2, 26), (23.9, 28),
+                                  (29.6, 31), (33.0, 26), (41.4, 24), (41.6, 28), (41.8, 31)],
+                          plops=[(4.15 + i * 0.2, 0.25) for i in range(8)] + [(14.9 + i * 0.18, 0.18) for i in range(6)] + [(19.8 + i * 0.16, 0.18) for i in range(6)]
+                                + [(31.0 + i * 0.15, 0.18) for i in range(6)] + [(33.6 + i * 0.16, 0.15) for i in range(12)] + [(41.8 + i * 0.25, 0.15) for i in range(12)],
+                          booms=[6.4], boings=[8.7, 9.1, 15.8, 20.6, 26.2, 30.6, 35.2],
+                          whooshes=[(12.1, 0.5), (17.1, 0.5), (26.9, 0.5), (31.7, 0.5), (36.3, 0.6), (37.0, 3.0), (39.6, 0.9), (41.3, 0.5)],
+                          crackles=[(27.5, 1.7)], sparkles=[(29.2, 1.0), (45.6, 1.2)]),
 }
 CFG = dict(STORIES[STORY])
 # optional time warp (a reel re-timed to a voiceover): a JSON list of [design_time, real_time] points
