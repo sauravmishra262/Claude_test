@@ -2,7 +2,7 @@
 a soft tanpura-like drone, a plucked pentatonic melody, chimes and sound
 effects timed to the animation.
 
-Usage: python3 make_audio.py <story> <out.wav>   (story: pyaasa-kauwa | monkey-crocodile)"""
+Usage: python3 make_audio.py <story> <out.wav>   (story: a key of STORIES below)"""
 import sys
 import wave
 import numpy as np
@@ -16,6 +16,11 @@ STORIES = {
     "monkey-crocodile": dict(dur=42.0, moral=37.5, chimes=[(0.25, 24), (25.7, 28), (25.9, 31)],
                              plops=[(10.7, 0.5), (12.1, 0.5)], splashes=[9.3, 19.5, 34.2], boings=[18.4, 33.2],
                              stings=[23.4]),
+    "squirrel-ram-setu": dict(dur=43.0, moral=38.5,
+                              chimes=[(0.25, 24), (12.6, 26), (31.6, 24), (32.9, 28), (34.2, 31), (36.2, 36)],
+                              splashes=[round(8.0 + 2.4 * k + 1.68 + 0.7, 2) for k in range(6)]
+                                       + [round(9.2 + 2.4 * k + 1.68 + 0.7, 2) for k in range(5)] + [18.0],
+                              boings=[28.0], plops=[(20.5, 0.25), (23.0, 0.25)]),
 }
 CFG = STORIES[STORY]
 DUR = CFG["dur"]
