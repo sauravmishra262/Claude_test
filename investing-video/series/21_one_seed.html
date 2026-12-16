@@ -135,9 +135,14 @@ const SCENES=[{at:0,acc:[120,200,90],fn:(u,t)=>{
   // soft darkening behind the middle text band (no box)
   {const g=ctx.createLinearGradient(0,850,0,1200);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.25,'rgba(0,0,0,0.42)');g.addColorStop(0.75,'rgba(0,0,0,0.42)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,850,W,350)}
   if(t<T_END){let si=-1;for(let i=0;i<ST.length;i++)if(t>=ST[i][0])si=i;
-    let val=0,unit='DAYS',cap='What if you planted one seed today?',ca=P(t,0.3,1.0)*(1-P(t,ST[0][0]-0.5,ST[0][0]));
+    let val=0,unit='DAYS',cap='',ca=0;
     if(si>=0){const[ts,v,un,c]=ST[si];const nx=ST[si+1]?ST[si+1][0]:T_END;val=lerp(ST[si-1]&&ST[si-1][2]===un?ST[si-1][1]:0,v,eio(P(t,ts,ts+1.4)));unit=un;cap=c;ca=P(t,ts+0.6,ts+1.4)*(1-P(t,nx-0.5,nx))}
-    shadowText(()=>{ctx.textAlign='left';ctx.fillStyle='#FFFFFF';ctx.font=`600 26px ${F}`;ctx.letterSpacing='6px';ctx.fillText('TIME SINCE PLANTING',72,902);ctx.letterSpacing='0px';
+    // big hook in the middle band (first 4.5s)
+    {const hq=P(t,0,0.5),ha=hq*(1-P(t,4.0,4.6));if(ha>0){ctx.save();ctx.globalAlpha=ha*0.55;ctx.fillStyle='#000';const g=ctx.createLinearGradient(0,860,0,1220);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.3,'rgba(0,0,0,1)');g.addColorStop(0.7,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,860,W,360);ctx.restore();
+      shadowText(()=>{ctx.globalAlpha=ha;ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font=`italic 700 66px ${SERIF}`;ctx.fillText('What if you planted',540,960);
+        const sc=lerp(1.25,1,eoBack(P(t,0.35,1.1)));ctx.save();ctx.globalAlpha=ha*P(t,0.35,0.7);ctx.translate(540,1090);ctx.scale(sc,sc);ctx.fillStyle='#FFD45E';ctx.font=`700 132px ${SERIF}`;ctx.fillText('ONE SEED',0,0);ctx.restore();
+        ctx.globalAlpha=ha*P(t,0.8,1.3);ctx.fillStyle='#FFFFFF';ctx.font=`italic 700 66px ${SERIF}`;ctx.fillText('today?',540,1170)},22,0.9)}}
+    if(si>=0)shadowText(()=>{ctx.globalAlpha=P(t,ST[0][0]+0.1,ST[0][0]+0.7);ctx.textAlign='left';ctx.fillStyle='#FFFFFF';ctx.font=`600 26px ${F}`;ctx.letterSpacing='6px';ctx.fillText('TIME SINCE PLANTING',72,902);ctx.letterSpacing='0px';
       ctx.font=`400 92px ${SERIF}`;ctx.fillText(fmt(val),68,992);
       ctx.font=`600 24px ${F}`;ctx.letterSpacing='6px';ctx.fillText(unit,74,1030);ctx.letterSpacing='0px';
       if(ca>0){ctx.globalAlpha=ca;ctx.textAlign='center';ctx.font=`italic 700 46px ${SERIF}`;wrapC(cap,540,1094,1000,56)}},18,0.8)}
