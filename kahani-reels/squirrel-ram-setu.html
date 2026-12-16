@@ -43,6 +43,11 @@
     <radialGradient id="vanaraG" cx="0.35" cy="0.25" r="0.9"><stop offset="0" stop-color="#e2a060"/><stop offset="0.6" stop-color="#b8702f"/><stop offset="1" stop-color="#80461a"/></radialGradient>
     <radialGradient id="insetBg" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#ffc870"/></radialGradient>
     <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.75"><stop offset="0.55" stop-color="#1a0820" stop-opacity="0"/><stop offset="1" stop-color="#1a0820" stop-opacity="0.5"/></radialGradient>
+    <linearGradient id="bowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a2a"/><stop offset="0.5" stop-color="#c08040"/><stop offset="1" stop-color="#6a3a18"/></linearGradient>
+    <linearGradient id="hairG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2450"/><stop offset="1" stop-color="#0f0c22"/></linearGradient>
+    <linearGradient id="gradeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4cc8"/><stop offset="0.55" stop-color="#ff9a50"/><stop offset="1" stop-color="#ffcf7a"/></linearGradient>
+    <linearGradient id="frondG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5a2a"/><stop offset="1" stop-color="#5f8f3a"/></linearGradient>
+    <filter id="scrim" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
     <clipPath id="insetClip"><circle cx="270" cy="255" r="150"/></clipPath>
     <filter id="blurFar" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="blurFarAmt" stdDeviation="0"/></filter>
     <filter id="blurFg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
@@ -104,6 +109,17 @@
     <g fill="#8aa84a"><path d="M500 1060 Q510 940 540 890 Q550 960 555 1060 Z"/><path d="M530 1060 Q550 960 590 920 Q580 1000 585 1060 Z"/></g>
   </g>
   <g id="sparkles"></g>
+  <!-- out-of-focus palm fronds and rocks framing the shot (screen space, slight parallax) -->
+  <g id="fgScreen" filter="url(#blurFg)" opacity="0.92">
+    <g id="frondL" fill="url(#frondG)">
+      <path d="M-30 -20 Q60 30 150 120 Q80 90 -10 60 Z"/><path d="M-30 -20 Q80 0 190 50 Q100 60 -10 30 Z"/>
+      <path d="M-30 -20 Q20 80 60 190 Q10 140 -20 70 Z"/><path d="M-30 -20 Q110 -30 230 -10 Q120 20 0 10 Z"/>
+    </g>
+    <g id="frondR" fill="url(#frondG)" transform="translate(540,0) scale(-1,1)">
+      <path d="M-30 -30 Q50 10 120 80 Q60 60 -10 40 Z"/><path d="M-30 -30 Q70 -20 160 20 Q80 30 -10 15 Z"/>
+    </g>
+    <g id="rocksFg" fill="#5a4a5a"><ellipse cx="30" cy="930" rx="80" ry="45"/><ellipse cx="520" cy="945" rx="70" ry="38" fill="#6a5868"/></g>
+  </g>
 
   <!-- close-up of Rama's stroke, ABOVE the centred caption -->
   <g id="inset" opacity="0">
@@ -124,6 +140,7 @@
     <circle cx="270" cy="255" r="150" fill="none" stroke="#fff6d8" stroke-width="7"/>
   </g>
 
+  <rect width="540" height="960" fill="url(#gradeG)" opacity="0.22" style="mix-blend-mode:soft-light"/>
   <rect width="540" height="960" fill="url(#vignette)"/>
   <rect id="flash" width="540" height="960" fill="#fff6e0" opacity="0"/>
 
@@ -139,13 +156,10 @@
     </g>
   </g>
 
-  <!-- CAPTION: fixed in the middle of the screen -->
-  <g id="caption" opacity="0">
-    <rect x="28" y="418" width="484" height="104" rx="24" fill="#2a1206" opacity="0.8" stroke="#ffd35a" stroke-width="3" filter="url(#cardShadow)"/>
-    <g font-size="27" font-weight="800" text-anchor="middle">
-      <text id="cap1" x="270" y="460" fill="#ffffff"></text>
-      <text id="cap2" x="270" y="499" fill="#ffe08a"></text>
-    </g>
+  <!-- CAPTION: fixed in the middle of the screen; built word by word in script -->
+  <g id="caption">
+    <ellipse id="capScrim" cx="270" cy="472" rx="250" ry="62" fill="#1a0828" opacity="0" filter="url(#scrim)"/>
+    <g id="capWords" filter="url(#textShadow)"></g>
   </g>
 
   <!-- MORAL -->
@@ -236,35 +250,72 @@ const flyRock = frag($("flyRock"), STONE);
 function makeRama(parent) {
   const root = el("g", {}, parent), r = { root };
   frag(root, `
-    <circle cx="4" cy="-196" r="66" fill="url(#halo)"/>
-    <path d="M-34 -230 Q-96 -130 -34 -30" stroke="#8a5a2a" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <path d="M-34 -230 L-34 -30" stroke="#f3e6c8" stroke-width="1.5"/>
-    <g transform="rotate(18,-20,-150)"><rect x="-30" y="-196" width="16" height="70" rx="5" fill="#a0522d"/>
-      <path d="M-27 -196 l0 -16 M-22 -196 l0 -20 M-17 -196 l0 -15" stroke="#7a5a3a" stroke-width="3"/>
-      <path d="M-31 -214 l4 -6 l4 6 M-26 -218 l4 -6 l4 6 M-21 -213 l4 -6 l4 6" fill="#e04d4d"/></g>
-    <ellipse cx="-14" cy="0" rx="13" ry="6" fill="#4f7fcc"/><ellipse cx="16" cy="0" rx="13" ry="6" fill="#4f7fcc"/>
-    <path d="M-28 -102 L28 -102 L32 -4 L10 -4 L2 -50 L-6 -4 L-32 -4 Z" fill="url(#dhotiG)" stroke="#c07a00" stroke-width="3"/>
-    <path d="M-28 -16 L-8 -16 M10 -16 L30 -16" stroke="#e04d4d" stroke-width="5"/>
-    <path d="M-28 -100 Q-31 -160 -22 -172 L24 -172 Q32 -160 28 -100 Z" fill="url(#ramaSkin)" stroke="#3c62aa" stroke-width="3"/>
-    <path d="M-20 -170 L22 -104" stroke="#fff6dd" stroke-width="3"/>
-    <path d="M-30 -104 L30 -104" stroke="#e04d4d" stroke-width="8"/>
-    <path d="M-16 -170 Q4 -140 24 -170" stroke="#ffc23d" stroke-width="5" fill="none"/>
-    <circle cx="4" cy="-146" r="6" fill="#e04d4d" stroke="#ffc23d" stroke-width="3"/>
-    <path d="M-26 -172 Q-40 -140 -34 -96" stroke="url(#shawlG)" stroke-width="10" fill="none" stroke-linecap="round"/>
-    <path d="M-24 -170 L-34 -106" stroke="#5f8fd8" stroke-width="13" stroke-linecap="round"/>
-    <circle cx="-34" cy="-102" r="8" fill="#5f8fd8"/>`);
-  r.arm = frag(root, `<path d="M24 -164 L36 -112" stroke="#5f8fd8" stroke-width="13" stroke-linecap="round"/>
-    <ellipse cx="38" cy="-106" rx="11" ry="7" fill="url(#ramaSkin)" stroke="#3c62aa" stroke-width="2"/>`);
-  frag(root, `
-    <path d="M-20 -214 Q-30 -170 -18 -160 L-10 -186 Z" fill="#1d1d2e"/>
-    <circle cx="4" cy="-196" r="24" fill="url(#ramaSkin)" stroke="#3c62aa" stroke-width="3"/>
-    <path d="M-18 -206 Q-4 -224 26 -212 L26 -204 Q4 -212 -18 -198 Z" fill="#1d1d2e"/>
-    <path d="M-22 -212 L-18 -246 L-8 -234 L4 -262 L16 -234 L26 -246 L28 -212 Z" fill="url(#goldG)" stroke="#c08a00" stroke-width="3"/>
-    <circle cx="4" cy="-226" r="5" fill="#e04d4d"/>
-    <path d="M14 -210 Q18 -198 22 -210" stroke="#fff" stroke-width="2.5" fill="none"/><path d="M18 -208 L18 -201" stroke="#e04d4d" stroke-width="2"/>
-    <path d="M10 -196 Q14 -192 19 -196" stroke="#1d1d2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <path d="M14 -184 Q19 -180 24 -184" stroke="#1d1d2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <circle cx="-6" cy="-184" r="4" fill="#ffc23d"/>`);
+    <circle cx="4" cy="-196" r="74" fill="url(#halo)"/>
+    <path d="M-12 -214 C-36 -200 -38 -168 -30 -146 C-26 -136 -14 -142 -12 -156 C-10 -172 -6 -190 -2 -204 Z" fill="url(#hairG)"/>
+    <path d="M-28 -160 Q-30 -150 -24 -146" stroke="#4a5aa0" stroke-width="1.5" fill="none"/>
+    <path d="M-36 -238 Q-106 -132 -36 -24" stroke="url(#bowG)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="-36" cy="-238" r="4" fill="url(#goldG)"/><circle cx="-36" cy="-24" r="4" fill="url(#goldG)"/>
+    <path d="M-36 -238 L-36 -24" stroke="#f3e6c8" stroke-width="1.4"/>
+    <g transform="rotate(16,-18,-150)">
+      <rect x="-31" y="-198" width="18" height="74" rx="6" fill="url(#goldG)" stroke="#a06a00" stroke-width="2"/>
+      <path d="M-31 -180 h18 M-31 -150 h18" stroke="#c0262d" stroke-width="3"/>
+      <path d="M-27 -198 l0 -18 M-22 -198 l0 -22 M-17 -198 l0 -17" stroke="#7a5a3a" stroke-width="3"/>
+      <path d="M-31 -216 l4 -8 l4 8 Z M-26 -220 l4 -8 l4 8 Z M-21 -215 l4 -8 l4 8 Z" fill="#e04d4d"/>
+    </g>
+    <ellipse cx="-14" cy="-1" rx="14" ry="6" fill="url(#ramaSkin)"/><ellipse cx="17" cy="-1" rx="14" ry="6" fill="url(#ramaSkin)"/>
+    <path d="M-22 -8 h14 M9 -8 h14" stroke="url(#goldG)" stroke-width="3"/>
+    <path d="M-30 -104 L30 -104 L35 -8 L11 -8 L3 -56 L-5 -8 L-35 -8 Z" fill="url(#dhotiG)" stroke="#b87400" stroke-width="2.5"/>
+    <g stroke="#d99a00" stroke-width="1.8" fill="none" opacity="0.8">
+      <path d="M-16 -98 Q-20 -60 -26 -14"/><path d="M18 -98 Q22 -60 27 -14"/><path d="M2 -96 Q4 -76 3 -58"/><path d="M-6 -98 Q-10 -70 -14 -40"/>
+    </g>
+    <path d="M-35 -15 L-8 -15 M10 -15 L35 -15" stroke="#c0262d" stroke-width="6"/>
+    <path d="M-35 -15 L-8 -15 M10 -15 L35 -15" stroke="#ffd56a" stroke-width="2" stroke-dasharray="2 4"/>
+    <path d="M-30 -172 Q-32 -150 -28 -104 L28 -104 Q32 -150 26 -172 Z" fill="url(#ramaSkin)" stroke="#3c62aa" stroke-width="2.5"/>
+    <ellipse cx="-8" cy="-150" rx="12" ry="9" fill="#b8d4ff" opacity="0.35"/>
+    <path d="M28 -166 Q32 -136 28 -106" stroke="#ffd6a0" stroke-width="3" fill="none" opacity="0.7"/>
+    <path d="M-22 -170 L24 -106" stroke="#fff6dd" stroke-width="2.5"/>
+    <path d="M-32 -106 L32 -106" stroke="#c0262d" stroke-width="9"/>
+    <path d="M-32 -106 L32 -106" stroke="#ffd56a" stroke-width="2"/>
+    <path d="M-4 -104 q-6 22 -12 40 l9 2 q5 -20 9 -42 Z" fill="#c0262d"/>
+    <path d="M-18 -170 Q4 -136 26 -170" stroke="url(#goldG)" stroke-width="5" fill="none"/>
+    <path d="M-14 -168 Q4 -142 22 -168" stroke="#fff" stroke-width="2" stroke-dasharray="1 3" fill="none"/>
+    <path d="M4 -148 l6 8 l-6 8 l-6 -8 Z" fill="#2fa36b" stroke="url(#goldG)" stroke-width="2.5"/>
+    <path d="M-28 -172 Q-6 -150 30 -112 L27 -103 Q-10 -138 -31 -160 Z" fill="url(#shawlG)"/>
+    <path d="M-29 -170 Q-46 -140 -42 -94 L-31 -96 Q-35 -136 -21 -166 Z" fill="url(#shawlG)"/>
+    <path d="M-38 -140 Q-39 -120 -37 -100" stroke="#b8400f" stroke-width="1.5" fill="none"/>
+    <path d="M-24 -170 L-35 -108" stroke="url(#ramaSkin)" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="-29" cy="-146" rx="8" ry="3.5" fill="url(#goldG)" transform="rotate(-70 -29 -146)"/>
+    <circle cx="-35" cy="-104" r="8" fill="url(#ramaSkin)"/>
+    <rect x="-1" y="-180" width="12" height="12" fill="url(#ramaSkin)"/>`);
+  r.arm = frag(root, `<path d="M24 -164 L36 -112" stroke="url(#ramaSkin)" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="29" cy="-144" rx="8" ry="3.5" fill="url(#goldG)" transform="rotate(75 29 -144)"/>
+    <ellipse cx="35" cy="-118" rx="7" ry="3" fill="url(#goldG)" transform="rotate(75 35 -118)"/>
+    <ellipse cx="38" cy="-106" rx="12" ry="7.5" fill="url(#ramaSkin)" stroke="#3c62aa" stroke-width="2"/>`);
+  r.head = frag(root, `
+    <circle cx="4" cy="-196" r="24" fill="url(#ramaSkin)" stroke="#3c62aa" stroke-width="2.5"/>
+    <path d="M24 -210 Q31 -196 24 -180" stroke="#ffd6a0" stroke-width="3" fill="none" opacity="0.75"/>
+    <ellipse cx="-6" cy="-193" rx="5" ry="7" fill="url(#ramaSkin)" stroke="#3c62aa" stroke-width="1.5"/>
+    <circle cx="-6" cy="-181" r="5" fill="none" stroke="url(#goldG)" stroke-width="3"/>
+    <path d="M-20 -206 Q-6 -226 27 -212 L27 -205 Q6 -214 -12 -200 L-14 -186 Q-22 -192 -20 -206 Z" fill="url(#hairG)"/>
+    <path d="M-20 -212 L28 -212 L28 -221 L-20 -221 Z" fill="url(#goldG)" stroke="#a06a00" stroke-width="1.5"/>
+    <path d="M-17 -216 h42" stroke="#fff" stroke-width="2" stroke-dasharray="1.5 3"/>
+    <path d="M-18 -221 L-14 -249 L-6 -239 L4 -268 L14 -239 L22 -249 L26 -221 Z" fill="url(#goldG)" stroke="#a06a00" stroke-width="2.5"/>
+    <path d="M2 -258 L-1 -226" stroke="#fff7d0" stroke-width="2.5" opacity="0.7"/>
+    <circle cx="4" cy="-234" r="5.5" fill="#d42a3c" stroke="#fff3b0" stroke-width="1.5"/>
+    <circle cx="-9" cy="-229" r="2.6" fill="#2fa36b"/><circle cx="17" cy="-229" r="2.6" fill="#2fa36b"/>
+    <circle cx="4" cy="-271" r="3.2" fill="url(#goldG)"/>
+    <path d="M9 -219 Q14 -206 19 -219" stroke="#fff" stroke-width="2" fill="none"/><path d="M14 -217 L14 -209" stroke="#d42a3c" stroke-width="2"/>
+    <path d="M5 -205 Q10 -208 15 -205" stroke="#1b1530" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M18 -205 Q22 -207.5 26 -204.5" stroke="#1b1530" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="9" cy="-187" rx="4.5" ry="2.5" fill="#ff9ab0" opacity="0.35"/>
+    <path d="M26 -197 Q29.5 -191 25 -189" stroke="#2f4f90" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M15 -182 Q20 -177.5 25 -182" stroke="#8a2a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
+  r.eyes = frag(r.head, `
+    <path d="M4.5 -198 Q10 -203.5 15.5 -198 Q10 -193.5 4.5 -198 Z" fill="#fff"/>
+    <circle cx="11" cy="-198" r="2.7" fill="#2a1a10"/><circle cx="11.8" cy="-199" r="0.9" fill="#fff"/>
+    <path d="M18.5 -198 Q22 -202.5 25.5 -198 Q22 -194.5 18.5 -198 Z" fill="#fff"/>
+    <circle cx="22.6" cy="-198" r="2.3" fill="#2a1a10"/><circle cx="23.2" cy="-198.8" r="0.8" fill="#fff"/>
+    <path d="M4.5 -198 Q10 -203.5 15.5 -198 M18.5 -198 Q22 -202.5 25.5 -198" stroke="#1b1530" stroke-width="1.4" fill="none"/>`);
   return r;
 }
 const RAMA = { x: 92, y: 742, s: 0.9 };
@@ -276,33 +327,50 @@ function ramaHand(angle) {
 
 function makeVanara(parent, band) {
   const root = el("g", {}, parent), r = { root };
-  r.tail = el("path", { d: "M-14 -12 C-50 -10 -54 -52 -32 -54 C-18 -55 -20 -42 -28 -43", stroke: "#9a5a26", "stroke-width": 7, fill: "none", "stroke-linecap": "round" }, root);
-  r.armL = frag(root, `<path d="M-10 -38 L-28 -24" stroke="#9a5a26" stroke-width="8" stroke-linecap="round"/><circle cx="-29" cy="-23" r="5" fill="#f0c9a0"/>`);
-  frag(root, `<ellipse cx="-10" cy="-5" rx="11" ry="6" fill="#80461a"/><ellipse cx="12" cy="-5" rx="11" ry="6" fill="#80461a"/>
-    <ellipse cx="0" cy="-26" rx="19" ry="23" fill="url(#vanaraG)" stroke="#6a3814" stroke-width="2"/><ellipse cx="3" cy="-22" rx="11" ry="14" fill="url(#creamG)"/>`);
+  r.tail = frag(root, `<path d="M-14 -12 C-54 -8 -62 -56 -36 -60 C-20 -62 -20 -46 -30 -46" stroke="#7a4018" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="-31" cy="-46" r="5" fill="#9a5a26"/>`);
+  r.armL = frag(root, `<path d="M-12 -40 L-30 -26" stroke="#9a5a26" stroke-width="9" stroke-linecap="round"/>
+    <path d="M-18 -36 l-4 5" stroke="url(#goldG)" stroke-width="4"/><circle cx="-31" cy="-25" r="5.5" fill="#f0c9a0"/>`);
+  frag(root, `
+    <ellipse cx="-10" cy="-6" rx="11" ry="7" fill="url(#vanaraG)"/><ellipse cx="12" cy="-6" rx="11" ry="7" fill="url(#vanaraG)"/>
+    <ellipse cx="-12" cy="-1" rx="8" ry="3.5" fill="#f0c9a0"/><ellipse cx="14" cy="-1" rx="8" ry="3.5" fill="#f0c9a0"/>
+    <path d="M-20 -26 Q-22 -50 0 -52 Q22 -50 20 -26 Q18 -4 0 -4 Q-18 -4 -20 -26 Z" fill="url(#vanaraG)" stroke="#6a3814" stroke-width="2"/>
+    <path d="M-18 -44 l-5 -4 l6 0 l-1 -5 l5 4 M14 -46 l4 -5 l0 6 l5 -2 l-4 5" stroke="#6a3814" stroke-width="1.5" fill="#b8702f"/>
+    <ellipse cx="3" cy="-24" rx="11" ry="15" fill="url(#creamG)"/>
+    <path d="M19 -24 Q21 -14 15 -7" stroke="#ffd6a0" stroke-width="2.5" fill="none" opacity="0.7"/>
+    <path d="M-18 -10 Q0 -4 18 -10" stroke="${band}" stroke-width="5" fill="none"/>`);
   r.head = frag(root, `
-    <circle cx="-17" cy="-62" r="9" fill="#b8702f"/><circle cx="23" cy="-62" r="9" fill="#b8702f"/>
-    <circle cx="3" cy="-64" r="21" fill="url(#vanaraG)" stroke="#6a3814" stroke-width="2"/><ellipse cx="7" cy="-58" rx="15" ry="13" fill="url(#creamG)"/>
-    <path d="M-17 -74 Q3 -82 23 -74" stroke="${band}" stroke-width="6" fill="none"/>
-    <ellipse cx="1" cy="-63" rx="3.2" ry="3.8" fill="url(#eyeG)"/><ellipse cx="13" cy="-63" rx="3.2" ry="3.8" fill="url(#eyeG)"/>
-    <circle cx="2" cy="-64.5" r="1.1" fill="#fff"/><circle cx="14" cy="-64.5" r="1.1" fill="#fff"/>`);
-  r.smile = el("path", { d: "M1 -52 Q7 -46 14 -52", stroke: "#5a2e10", "stroke-width": 2.5, fill: "none", "stroke-linecap": "round" }, r.head);
-  r.laugh = el("path", { d: "M0 -53 Q7 -40 15 -53 Z", fill: "#5a2e10" }, r.head);
-  r.armR = frag(root, `<path d="M12 -38 L30 -26" stroke="#9a5a26" stroke-width="8" stroke-linecap="round"/><circle cx="31" cy="-25" r="5" fill="#f0c9a0"/>`);
+    <circle cx="-18" cy="-66" r="10" fill="url(#vanaraG)" stroke="#6a3814" stroke-width="1.5"/><circle cx="-18" cy="-66" r="5" fill="#f0c9a0"/>
+    <circle cx="24" cy="-66" r="10" fill="url(#vanaraG)" stroke="#6a3814" stroke-width="1.5"/><circle cx="24" cy="-66" r="5" fill="#f0c9a0"/>
+    <path d="M-12 -84 l2 -9 l5 6 l3 -9 l4 8 l5 -7 l1 9" fill="#9a5a26"/>
+    <circle cx="3" cy="-66" r="22" fill="url(#vanaraG)" stroke="#6a3814" stroke-width="2"/>
+    <path d="M-12 -70 Q-6 -78 3 -70 Q12 -78 18 -70 Q24 -54 3 -46 Q-18 -54 -12 -70 Z" fill="url(#creamG)"/>
+    <path d="M-17 -80 Q3 -90 23 -80" stroke="${band}" stroke-width="6" fill="none"/>
+    <circle cx="3" cy="-86" r="4" fill="url(#goldG)" stroke="#a06a00" stroke-width="1"/>
+    <path d="M23 -76 Q27 -66 23 -56" stroke="#ffd6a0" stroke-width="2.5" fill="none" opacity="0.7"/>
+    <path d="M-6 -74 Q-1 -77 3 -74 M7 -74 Q12 -77 16 -74" stroke="#4a2410" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-1" cy="-67" rx="4.2" ry="5" fill="#fff"/><ellipse cx="12" cy="-67" rx="4.2" ry="5" fill="#fff"/>
+    <circle cx="0" cy="-66.5" r="2.8" fill="#2a1408"/><circle cx="13" cy="-66.5" r="2.8" fill="#2a1408"/>
+    <circle cx="0.9" cy="-67.6" r="1" fill="#fff"/><circle cx="13.9" cy="-67.6" r="1" fill="#fff"/>
+    <circle cx="4" cy="-58" r="1.3" fill="#5a2e10"/><circle cx="8" cy="-58" r="1.3" fill="#5a2e10"/>`);
+  r.smile = el("path", { d: "M0 -53 Q6 -48 12 -53", stroke: "#5a2e10", "stroke-width": 2.2, fill: "none", "stroke-linecap": "round" }, r.head);
+  r.laugh = frag(r.head, `<path d="M-1 -54 Q6 -40 13 -54 Z" fill="#5a1e10"/><path d="M1 -54 L11 -54" stroke="#fff" stroke-width="2"/><ellipse cx="6" cy="-46" rx="3.5" ry="2" fill="#ff7a8a"/>`);
+  r.armR = frag(root, `<path d="M14 -40 L32 -28" stroke="#9a5a26" stroke-width="9" stroke-linecap="round"/>
+    <path d="M20 -37 l4 4" stroke="url(#goldG)" stroke-width="4"/><circle cx="33" cy="-27" r="5.5" fill="#f0c9a0"/>`);
   r.rock = frag(root, STONE);
   return r;
 }
 function poseVanara(r, s, t) {
   r.root.setAttribute("transform", xf(s.x, s.y, s.s, s.flip, s.rot));
   r.root.setAttribute("opacity", s.visible === false ? 0 : 1);
-  r.armR.setAttribute("transform", `rotate(${s.armR || 0},12,-38)`);
-  r.armL.setAttribute("transform", `rotate(${s.armL || 0},-10,-38)`);
-  r.head.setAttribute("transform", `rotate(${s.head || 0},3,-44)`);
+  r.armR.setAttribute("transform", `rotate(${s.armR || 0},14,-40)`);
+  r.armL.setAttribute("transform", `rotate(${s.armL || 0},-12,-40)`);
+  r.head.setAttribute("transform", `rotate(${s.head || 0},3,-46)`);
   r.tail.setAttribute("transform", `rotate(${Math.sin(t * 2.5) * 8},-14,-12)`);
   r.smile.setAttribute("opacity", s.laugh ? 0 : 1);
   r.laugh.setAttribute("opacity", s.laugh ? 1 : 0);
   r.rock.setAttribute("opacity", s.rock ? 1 : 0);
-  r.rock.setAttribute("transform", "translate(4,-104) scale(0.8)");
+  r.rock.setAttribute("transform", "translate(4,-112) scale(0.8)");
 }
 
 function makeSquirrel(parent) {
@@ -365,20 +433,20 @@ const shadowOf = {};
 // ---------- timeline ----------
 const HOOK_END = 4.0;
 const CAPTIONS = [
-  [4.0, 8.5, "To rescue Sita from Lanka,", "Lord Rama had to cross the ocean."],
-  [8.5, 13.0, "The mighty vanaras began building", "a bridge of floating stones."],
-  [13.0, 17.0, "A tiny squirrel watched them", "and wanted to help too!"],
-  [17.0, 23.0, "She rolled in the wet sand and", "shook it off onto the bridge!"],
-  [23.0, 27.0, "The vanaras laughed: “What can", "a tiny squirrel ever do?”"],
-  [27.0, 30.5, "But Rama lifted her up gently", "and stroked her back with love."],
-  [30.5, 33.6, "“Every bit of help matters,”", "said Rama."],
-  [33.6, 36.0, "His fingers left three stripes", "on her back!"],
-  [36.0, 39.5, "That's why squirrels have", "stripes to this day! 🐿️"],
+  [4.0, 8.5, "To rescue *Sita* from *Lanka,*", "Lord *Rama* had to cross the ocean."],
+  [8.5, 13.0, "The mighty *vanaras* began building", "a *bridge* of floating stones."],
+  [13.0, 17.0, "A *tiny squirrel* watched them", "and wanted to *help* too!"],
+  [17.0, 23.0, "She rolled in the *wet sand* and", "shook it off onto the *bridge!*"],
+  [23.0, 27.0, "The vanaras *laughed:* “What can", "a *tiny squirrel* ever do?”"],
+  [27.0, 30.5, "But *Rama* lifted her up gently", "and stroked her back with *love.*"],
+  [30.5, 33.6, "“Every bit of *help matters,*”", "said *Rama.*"],
+  [33.6, 36.0, "His fingers left", "*three stripes* on her back!"],
+  [36.0, 39.5, "That's why squirrels have", "*stripes* to this day! 🐿️"],
 ];
 const CYCLE = 2.4, THROW_PHASE = 0.7, THROW_FLIGHT = 0.7, THROW_END = 22.6;
 const VAN = [
-  { r: vA, start: 8.4, pile: { x: 262, y: 758 }, spot: { x: 330, y: 726 } },
-  { r: vB, start: 9.6, pile: { x: 196, y: 734 }, spot: { x: 300, y: 700 } },
+  { r: vA, start: 8.4, pile: { x: 275, y: 770 }, spot: { x: 345, y: 736 } },
+  { r: vB, start: 9.6, pile: { x: 205, y: 738 }, spot: { x: 290, y: 700 } },
 ];
 const THROWS = [];
 VAN.forEach((v, vi) => { for (let k = 0; ; k++) { const th = v.start + CYCLE * k + CYCLE * THROW_PHASE; if (th > THROW_END) break; THROWS.push({ t: th, v: vi }); } });
@@ -394,16 +462,18 @@ const SQ = { enter: { x: 600, y: 770 }, watch: { x: 446, y: 752 }, water: { x: 4
 const STROKES = [[30.8, 31.8], [32.1, 33.1], [33.4, 34.4]];
 const stripeAmount = t => (seg(t, STROKES[0][0], STROKES[0][1]) + seg(t, STROKES[1][0], STROKES[1][1]) + seg(t, STROKES[2][0], STROKES[2][1])) / 3;
 
-// camera keyframes: every shot keeps the action right under the centred caption
+// camera keyframes: every shot places the subject's head just under the centred caption
+const TOP_Y = 548;
+const frameTop = (x, topY, z) => ({ x, y: topY - (TOP_Y - 480) / z, z });
 const SHOTS = [
-  [0.0, frameOn(438, SQ.watch.y, 2.15)], [HOOK_END - 0.01, frameOn(436, SQ.watch.y, 2.3)],
-  [HOOK_END, frameOn(190, RAMA.y, 1.4)], [8.3, frameOn(200, RAMA.y, 1.3)],
-  [9.4, frameOn(300, 760, 1.05)], [12.9, frameOn(300, 760, 1.05)],
-  [14.2, frameOn(420, SQ.watch.y, 1.75)], [16.9, frameOn(424, SQ.watch.y, 1.8)],
-  [17.6, frameOn(430, 760, 1.5)], [22.9, frameOn(430, 760, 1.5)],
-  [23.6, frameOn(360, 760, 1.3)], [26.9, frameOn(360, 760, 1.3)],
-  [28.0, frameOn(190, RAMA.y, 1.45)], [35.9, frameOn(190, RAMA.y, 1.45)],
-  [37.4, frameOn(285, 760, 1.04)], [44, frameOn(285, 760, 1.04)],
+  [0.0, frameTop(438, 647, 2.1)], [HOOK_END - 0.01, frameTop(436, 647, 2.25)],
+  [HOOK_END, frameTop(134, 506, 1.6)], [8.3, frameTop(140, 506, 1.72)],          // Rama, chest-up
+  [9.3, frameTop(290, 612, 1.5)], [12.9, frameTop(296, 612, 1.55)],              // vanaras throwing stones
+  [14.0, frameTop(432, 647, 1.95)], [16.9, frameTop(436, 647, 2.0)],            // the squirrel watches
+  [17.6, frameTop(446, 612, 1.7)], [22.9, frameTop(446, 612, 1.7)],             // sand and shake
+  [23.6, frameTop(345, 598, 1.55)], [26.9, frameTop(345, 598, 1.55)],           // laughter
+  [28.0, frameTop(200, 506, 1.5)], [35.6, frameTop(196, 506, 1.6)],             // Rama lifts her
+  [36.6, frameTop(150, 512, 2.1)], [44, frameTop(150, 512, 2.15)],              // Rama and the striped squirrel
 ];
 function camera(t) {
   for (let i = 0; i < SHOTS.length - 1; i++) {
@@ -483,6 +553,8 @@ function render(t) {
   $("fg").setAttribute("opacity", clamp(1.8 - CAM.z * 0.6).toFixed(3));
   $("blurFarAmt").setAttribute("stdDeviation", Math.max(0, (CAM.z - 1.1) * 2.2).toFixed(2));
 
+  $("fgScreen").setAttribute("transform", `translate(${-(CAM.x - 270) * 0.08},${-(CAM.y - 480) * 0.05})`);
+  $("frondL").setAttribute("transform", `rotate(${Math.sin(t * 0.9) * 1.5},-30,-20)`);
   // ambient life
   $("rays").setAttribute("transform", `translate(420,300) rotate(${Math.sin(t * 0.4) * 4})`);
   $("rays").setAttribute("opacity", (0.42 + 0.12 * Math.sin(t * 1.3)).toFixed(3));
@@ -537,6 +609,8 @@ function render(t) {
   poseVanara(vA, a, t); poseVanara(vB, b, t);
   rama.root.setAttribute("transform", xf(RAMA.x, RAMA.y, RAMA.s, 1, 0));
   rama.root.setAttribute("opacity", t >= HOOK_END ? 1 : 0);
+  rama.eyes.setAttribute("transform", [6.4, 11.0, 29.2, 38.2].some(b => t > b && t < b + 0.13) ? "translate(0,-198) scale(1,0.12) translate(0,198)" : "");
+  $("bridge").setAttribute("opacity", t < HOOK_END ? 0 : 1);
   rama.arm.setAttribute("transform", `rotate(${ARM_UP * easeInOut(seg(t, 27.0, 27.9))},${SHOULDER.x},${SHOULDER.y})`);
   const sq = squirrelState(t);
   poseSquirrel(sqMain, sq, t);
@@ -572,7 +646,7 @@ function render(t) {
   // laughter and sadness
   const lk = seg(t, 23.1, 23.4), lo = seg(t, 26.6, 27);
   $("laugh").setAttribute("opacity", (lk * (1 - lo)).toFixed(3));
-  $("laugh").setAttribute("transform", `translate(300,612) scale(${0.6 + 0.4 * backOut(lk)}) rotate(${Math.sin(t * 20) * 3})`);
+  $("laugh").setAttribute("transform", `translate(262,636) scale(${(0.6 + 0.4 * backOut(lk)) * 0.72}) rotate(${Math.sin(t * 20) * 3})`);
   if (t > 24.2 && t < 27) {
     const k = ((t - 24.2) / 1.2) % 1;
     $("sadDrop").setAttribute("opacity", Math.sin(k * Math.PI).toFixed(3));
@@ -615,14 +689,8 @@ function render(t) {
   $("hook").setAttribute("transform", `translate(270,390) scale(${0.85 + 0.15 * backOut(seg(t, 0.05, 0.6))}) translate(-270,-390)`);
   $("hookSub").setAttribute("opacity", seg(t, 0.8, 1.2).toFixed(3));
 
-  // caption — always in the same central place
-  const cap = CAPTIONS.find(x => t >= x[0] && t < x[1]);
-  if (cap) {
-    const kin = easeOut(seg(t, cap[0], cap[0] + 0.3)), kout = seg(t, cap[1] - 0.2, cap[1]);
-    $("cap1").textContent = cap[2]; $("cap2").textContent = cap[3];
-    $("caption").setAttribute("opacity", (kin * (1 - kout)).toFixed(3));
-    $("caption").setAttribute("transform", `translate(270,470) scale(${0.92 + 0.08 * backOut(seg(t, cap[0], cap[0] + 0.35))}) translate(-270,-470)`);
-  } else $("caption").setAttribute("opacity", 0);
+  // caption — always in the same central place, words pop in one by one
+  renderCaption(t);
 
   // moral
   $("moral").setAttribute("opacity", seg(t, 39.5, 40.2).toFixed(3));
@@ -632,6 +700,51 @@ function render(t) {
   const fp = seg(t, 41.4, 41.9);
   $("follow").setAttribute("opacity", fp.toFixed(3));
   $("follow").setAttribute("transform", `translate(270,681) scale(${(0.9 + 0.1 * backOut(fp)) * (1 + Math.sin(t * 6) * 0.03)}) translate(-270,-681)`);
+}
+
+// Each caption is laid out once (after the font has loaded): one <text> per word, so words can pop in
+// individually. Key words (*like this*) are gold; everything is white with a dark outline behind the fill.
+const capCache = new Map();
+const WORD_GAP = 0.11;
+function layoutCaption(cap) {
+  const g = el("g", { opacity: 0 }, $("capWords"));
+  const words = [];
+  [cap[2], cap[3]].forEach((line, li) => {
+    const y = li === 0 ? 459 : 502;
+    const parts = line.split(" ").map(w => ({ key: /^\*.*\*[,.!:?”]*$/.test(w) || /^\*.*\*$/.test(w), text: w.replace(/\*/g, "") }));
+    const measured = parts.map(p => {
+      const e = el("text", { x: 0, y, "font-size": 33, "font-weight": 800, "text-anchor": "start",
+        fill: p.key ? "#ffd84a" : "#ffffff", stroke: "#24103a", "stroke-width": 8, "stroke-linejoin": "round", "paint-order": "stroke" }, g);
+      e.textContent = p.text;
+      return { e, w: e.getComputedTextLength() };
+    });
+    let space = 9, total = measured.reduce((a, m) => a + m.w, 0) + space * (measured.length - 1);
+    const MAX_W = 476;
+    if (total > MAX_W) { // shrink this line to fit the screen
+      const f = MAX_W / total;
+      measured.forEach(m => { m.e.setAttribute("font-size", (33 * f).toFixed(2)); m.w *= f; });
+      space *= f; total = MAX_W;
+    }
+    let x = 270 - total / 2;
+    measured.forEach(m => { m.e.setAttribute("x", x.toFixed(1)); m.cx = x + m.w / 2; m.cy = y - 11; x += m.w + space; words.push(m); });
+  });
+  return { g, words };
+}
+function renderCaption(t) {
+  const cap = CAPTIONS.find(x => t >= x[0] && t < x[1]);
+  capCache.forEach(c => c.g.setAttribute("opacity", 0));
+  if (!cap) { $("capScrim").setAttribute("opacity", 0); return; }
+  if (!capCache.has(cap)) capCache.set(cap, layoutCaption(cap));
+  const c = capCache.get(cap);
+  const out = 1 - seg(t, cap[1] - 0.2, cap[1]);
+  c.g.setAttribute("opacity", out.toFixed(3));
+  $("capScrim").setAttribute("opacity", (0.42 * seg(t, cap[0], cap[0] + 0.3) * out).toFixed(3));
+  c.words.forEach((w, i) => {
+    const k = seg(t, cap[0] + i * WORD_GAP, cap[0] + i * WORD_GAP + 0.22);
+    const sc = 0.55 + 0.45 * backOut(k);
+    w.e.setAttribute("opacity", k.toFixed(3));
+    w.e.setAttribute("transform", `translate(${w.cx.toFixed(1)},${(w.cy + (1 - k) * 10).toFixed(1)}) scale(${sc.toFixed(3)}) translate(${(-w.cx).toFixed(1)},${(-w.cy).toFixed(1)})`);
+  });
 }
 
 window.render = render;
