@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>प्यासा कौआ — Kahani Reel</title>
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; font-family: "Baloo 2", sans-serif; }
+  svg { display: block; }
+  text { font-family: "Baloo 2", "Noto Color Emoji", sans-serif; }
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" width="540" height="960" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb347"/>
+      <stop offset="0.55" stop-color="#ffd98a"/>
+      <stop offset="1" stop-color="#fff1c9"/>
+    </linearGradient>
+    <radialGradient id="sunGlow">
+      <stop offset="0" stop-color="#fff6b0" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffcf4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd3ff"/>
+      <stop offset="1" stop-color="#2f7fd1"/>
+    </linearGradient>
+    <linearGradient id="potShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9c4520"/>
+      <stop offset="0.45" stop-color="#d4733a"/>
+      <stop offset="1" stop-color="#8a3a18"/>
+    </linearGradient>
+    <clipPath id="potInner">
+      <path d="M176 622 C262 640 262 766 228 776 L172 776 C138 766 138 640 176 622 Z" transform="translate(0,0)"/>
+    </clipPath>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.35"/>
+    </radialGradient>
+  </defs>
+
+  <!-- sky & sun -->
+  <rect width="540" height="960" fill="url(#sky)"/>
+  <g id="sun" transform="translate(430,190)">
+    <circle r="150" fill="url(#sunGlow)"/>
+    <g id="rays"></g>
+    <circle r="58" fill="#ffe14d" stroke="#ffb300" stroke-width="5"/>
+    <g id="sunFace">
+      <circle cx="-18" cy="-6" r="5" fill="#a0522d"/>
+      <circle cx="18" cy="-6" r="5" fill="#a0522d"/>
+      <path d="M-16 16 Q0 26 16 16" stroke="#a0522d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g id="clouds"></g>
+  <g id="birdsFar"></g>
+
+  <!-- ground -->
+  <path d="M0 720 Q140 690 270 712 T540 702 L540 960 L0 960 Z" fill="#e9b86a"/>
+  <path d="M0 790 Q160 770 300 792 T540 786 L540 960 L0 960 Z" fill="#dca456"/>
+  <g stroke="#b98336" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7">
+    <path d="M40 850 l18 10 l-6 14 l16 8"/>
+    <path d="M330 880 l-14 10 l8 12 l-12 10"/>
+    <path d="M460 830 l12 12 l-8 10"/>
+    <path d="M120 920 l20 -6 l10 10"/>
+  </g>
+
+  <!-- dry tree -->
+  <g id="tree" stroke="#6b3f1f" stroke-linecap="round" fill="none">
+    <path d="M70 760 C66 680 74 620 60 540" stroke-width="18"/>
+    <path d="M64 610 C40 590 30 570 20 540" stroke-width="9"/>
+    <path d="M66 580 C96 560 110 540 122 506" stroke-width="9"/>
+    <path d="M60 545 C50 520 56 500 48 478" stroke-width="7"/>
+    <path d="M118 520 l18 -10" stroke-width="5"/>
+  </g>
+
+  <!-- heat shimmer lines -->
+  <g id="heat" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"></g>
+
+  <!-- pebble pile -->
+  <g id="pile"></g>
+
+  <!-- the pot (matka) -->
+  <g id="pot">
+    <ellipse cx="200" cy="790" rx="78" ry="10" fill="#000" opacity="0.18"/>
+    <path d="M165 600 L235 600 L232 620 C330 640 330 770 260 788 L140 788 C70 770 70 640 168 620 Z" fill="url(#potShade)" stroke="#6e2c10" stroke-width="4"/>
+    <ellipse cx="200" cy="600" rx="38" ry="9" fill="#5c240c" stroke="#6e2c10" stroke-width="4"/>
+    <!-- cutaway window -->
+    <path d="M176 622 C262 640 262 766 228 776 L172 776 C138 766 138 640 176 622 Z" fill="#4a1d08" stroke="#f7d9a8" stroke-width="3" stroke-dasharray="7 6"/>
+    <g clip-path="url(#potInner)">
+      <rect id="waterRect" x="120" y="740" width="160" height="60" fill="url(#water)"/>
+      <path id="waterTop" d="" fill="#c9efff" opacity="0.8"/>
+      <g id="potPebbles"></g>
+      <g id="fallingPebble"></g>
+    </g>
+    <path d="M110 690 Q200 716 290 690" stroke="#f3c48e" stroke-width="5" fill="none" opacity="0.8"/>
+    <path d="M118 706 Q200 730 282 706" stroke="#f3c48e" stroke-width="3" fill="none" opacity="0.6" stroke-dasharray="4 8"/>
+  </g>
+
+  <!-- crow -->
+  <g id="crow">
+    <g id="crowBody">
+      <path d="M-34 -34 L-74 -24 L-70 -44 L-36 -48 Z" fill="#1b1b2a"/>
+      <g id="legs" stroke="#f0a020" stroke-width="4" stroke-linecap="round">
+        <path d="M-6 -20 L-9 0 M-14 0 L-3 0"/>
+        <path d="M8 -20 L9 0 M4 0 L15 0"/>
+      </g>
+      <ellipse cx="0" cy="-40" rx="38" ry="25" fill="#1d1d2e"/>
+      <ellipse cx="6" cy="-32" rx="22" ry="11" fill="#2d2d45" opacity="0.8"/>
+      <g id="head">
+        <circle cx="28" cy="-64" r="18" fill="#1d1d2e"/>
+        <path id="beakTop" d="M42 -68 L70 -60 L42 -58 Z" fill="#f5a524"/>
+        <path id="beakBottom" d="M42 -58 L66 -58 L42 -52 Z" fill="#d98a10"/>
+        <circle cx="34" cy="-69" r="6" fill="#fff"/>
+        <circle id="pupil" cx="36" cy="-69" r="3" fill="#111"/>
+        <g id="beakPebble"><circle cx="68" cy="-58" r="6" fill="#8d8d99" stroke="#555" stroke-width="2"/></g>
+        <g id="sweat"><path d="M14 -86 q-5 8 0 12 q5 -4 0 -12 Z" fill="#7fd3ff"/><path d="M4 -80 q-4 6 0 9 q4 -3 0 -9 Z" fill="#7fd3ff"/></g>
+      </g>
+      <g id="wing"><path d="M-4 -50 Q-46 -84 -60 -46 Q-34 -34 -4 -40 Z" fill="#2c2c44" stroke="#14141f" stroke-width="2"/></g>
+    </g>
+  </g>
+
+  <g id="bulb" opacity="0">
+    <g id="bulbRays" stroke="#ffcc00" stroke-width="4" stroke-linecap="round">
+      <path d="M0 -58 v-14"/><path d="M34 -44 l10 -10"/><path d="M-34 -44 l-10 -10"/><path d="M44 -14 h14"/><path d="M-44 -14 h-14"/>
+    </g>
+    <circle cx="0" cy="-14" r="26" fill="#fff36b" stroke="#e0a800" stroke-width="4"/>
+    <rect x="-11" y="10" width="22" height="14" rx="3" fill="#9a9a9a"/>
+  </g>
+  <g id="sparkles"></g>
+  <g id="ripples" fill="none" stroke="#e9fbff" stroke-width="3"></g>
+
+  <rect width="540" height="960" fill="url(#vignette)" pointer-events="none"/>
+
+  <!-- caption card -->
+  <g id="caption" opacity="0">
+    <rect id="capBg" x="30" y="70" width="480" height="130" rx="26" fill="#fffaf0" stroke="#3a1d0a" stroke-width="4"/>
+    <text id="cap1" x="270" y="125" text-anchor="middle" font-size="34" font-weight="800" fill="#3a1d0a"></text>
+    <text id="cap2" x="270" y="170" text-anchor="middle" font-size="34" font-weight="800" fill="#3a1d0a"></text>
+  </g>
+
+  <!-- title -->
+  <g id="title" opacity="0">
+    <rect x="0" y="0" width="540" height="960" fill="#2b1306" opacity="0.25"/>
+    <rect x="22" y="340" width="496" height="225" rx="34" fill="#fff4dc" opacity="0.92" stroke="#5a2a0a" stroke-width="4"/>
+    <text x="270" y="380" text-anchor="middle" font-size="28" font-weight="700" fill="#5a2a0a" letter-spacing="2">✦ कहानी #1 ✦</text>
+    <g id="titleMain">
+      <text x="270" y="470" text-anchor="middle" font-size="96" font-weight="800" fill="#fff" stroke="#5a2a0a" stroke-width="14" paint-order="stroke" stroke-linejoin="round">प्यासा कौआ</text>
+    </g>
+    <text id="titleSub" x="270" y="535" text-anchor="middle" font-size="32" font-weight="700" fill="#5a2a0a">एक छोटी सी, बड़ी सीख वाली कहानी</text>
+  </g>
+
+  <!-- moral -->
+  <g id="moral" opacity="0">
+    <rect width="540" height="960" fill="#1e0f3a" opacity="0.82"/>
+    <text x="270" y="360" text-anchor="middle" font-size="40" font-weight="700" fill="#ffd35a">✨ सीख ✨</text>
+    <g id="moralMain">
+      <text x="270" y="460" text-anchor="middle" font-size="68" font-weight="800" fill="#fff">जहाँ चाह,</text>
+      <text x="270" y="540" text-anchor="middle" font-size="68" font-weight="800" fill="#fff">वहाँ राह!</text>
+    </g>
+    <text id="moralEn" x="270" y="610" text-anchor="middle" font-size="26" font-weight="600" fill="#cdbfff">Where there's a will, there's a way.</text>
+    <g id="follow">
+      <rect x="140" y="700" width="260" height="62" rx="31" fill="#ff4f7b"/>
+      <text x="270" y="741" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">और कहानियाँ ➜ Follow</text>
+    </g>
+  </g>
+</svg>
+</div>
+
+<script>
+const DURATION = 33;
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const easeInOut = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+const easeOut = k => 1 - Math.pow(1 - k, 3);
+const backOut = k => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+
+// ---- static decorations ----
+for (let i = 0; i < 12; i++) {
+  const a = i * 30;
+  el("path", { d: "M0 -74 L8 -96 L-8 -96 Z", fill: "#ffcc33", transform: `rotate(${a})` }, $("rays"));
+}
+const clouds = [];
+[[60, 120, 1], [300, 70, 0.8], [520, 260, 0.9]].forEach(([x, y, s]) => {
+  const g = el("g", {}, $("clouds"));
+  [[0, 0, 34], [32, -12, 30], [60, 2, 26], [28, 10, 28]].forEach(([cx, cy, r]) => el("circle", { cx, cy, r, fill: "#fff", opacity: 0.85 }, g));
+  clouds.push({ g, x, y, s });
+});
+const heat = [];
+for (let i = 0; i < 4; i++) heat.push(el("path", {}, $("heat")));
+// pebble pile (right side)
+const pileSpots = [[408, 790], [432, 792], [456, 790], [420, 778], [444, 778], [432, 766]];
+const pilePebbles = pileSpots.map(([x, y], i) => el("ellipse", { cx: x, cy: y, rx: 13, ry: 10, fill: ["#9a9aa6", "#a8a094", "#85858f"][i % 3], stroke: "#555", "stroke-width": 2 }, $("pile")));
+// pebbles that end up in pot
+const potSpots = [[182, 766], [214, 768], [198, 752], [226, 752]];
+const potPebbles = potSpots.map(([x, y]) => el("ellipse", { cx: x, cy: y, rx: 13, ry: 10, fill: "#8d8d99", stroke: "#444", "stroke-width": 2, opacity: 0 }, $("potPebbles")));
+const fallPebble = el("ellipse", { rx: 11, ry: 9, fill: "#8d8d99", stroke: "#444", "stroke-width": 2, opacity: 0 }, $("fallingPebble"));
+const sparkles = [];
+for (let i = 0; i < 8; i++) sparkles.push(el("text", { "font-size": 26, "text-anchor": "middle", opacity: 0 }, $("sparkles")));
+const ripples = [];
+for (let i = 0; i < 3; i++) ripples.push(el("ellipse", { cx: 200, rx: 10, ry: 3, opacity: 0 }, $("ripples")));
+
+// ---- timeline ----
+const CAPTIONS = [
+  [4.0, 8.5, "गर्मी का दिन था…", "एक कौआ बहुत प्यासा था।"],
+  [8.5, 12.5, "पानी ढूँढते-ढूँढते", "उसे एक घड़ा दिखा।"],
+  [12.5, 16.5, "पर पानी बहुत नीचे था…", "चोंच पहुँच ही नहीं रही थी!"],
+  [16.5, 19.0, "तभी उसे एक", "तरकीब सूझी! 💡"],
+  [19.0, 22.5, "वह एक-एक करके", "घड़े में कंकड़ डालने लगा…"],
+  [22.5, 25.2, "…और पानी धीरे-धीरे", "ऊपर आ गया!"],
+  [25.2, 29.2, "कौए ने जी भर के पानी पिया", "और ख़ुशी से उड़ गया।"],
+];
+const TRIP_START = 19.0, TRIP_LEN = 1.55, TRIPS = 4;
+const WATER = [760, 728, 695, 662, 630];
+const RIM = { x: 244, y: 601 };
+const PILE = { x: 486, y: 786 };
+
+function crowState(t) {
+  // returns {x,y,s,flip,rot,flap,head,legs,pebble,sweat,visible}
+  const st = { x: -200, y: 0, s: 0.9, flip: 1, rot: 0, flap: 0, head: 0, legs: false, pebble: false, sweat: false, visible: true };
+  const fastFlap = Math.sin(t * 28) * 32;
+  if (t < 4) { st.visible = false; return st; }
+  if (t < 8) { // fly across, thirsty
+    const k = seg(t, 4, 8);
+    st.x = lerp(-90, 640, k); st.y = 330 + Math.sin(k * 10) * 22; st.flap = fastFlap; st.rot = Math.sin(k * 10 + 1) * 6; st.sweat = true;
+    return st;
+  }
+  if (t < 11.5) { // spots the pot, glides back and lands on rim
+    const k = easeOut(seg(t, 8, 11.5));
+    st.flip = -1; st.x = lerp(640, RIM.x, k); st.y = lerp(300, RIM.y, k) - Math.sin(k * Math.PI) * 60;
+    st.flap = k < 0.9 ? fastFlap : 0; st.rot = lerp(-10, 0, k); st.legs = k > 0.8; st.sweat = true;
+    return st;
+  }
+  st.flip = -1; st.x = RIM.x; st.y = RIM.y; st.legs = true;
+  if (t < 12.5) { st.head = lerp(0, 25, seg(t, 11.5, 12)); st.sweat = true; return st; }
+  if (t < 16.5) { // trying to reach the water
+    const k = seg(t, 12.5, 16.5);
+    const dip = Math.max(0, Math.sin(k * Math.PI * 3)); // three attempts
+    st.rot = 12 + dip * 30; st.head = 20 + dip * 25; st.flap = dip * 10; st.sweat = true;
+    return st;
+  }
+  if (t < TRIP_START) { st.head = -8 + Math.sin(t * 8) * 3; return st; }
+  const tripEnd = TRIP_START + TRIP_LEN * TRIPS;
+  if (t < tripEnd) {
+    const i = Math.floor((t - TRIP_START) / TRIP_LEN);
+    const k = (t - TRIP_START - i * TRIP_LEN) / TRIP_LEN;
+    if (k < 0.33) { // hop to pile
+      const h = easeInOut(k / 0.33);
+      st.flip = 1; st.x = lerp(RIM.x, PILE.x, h); st.y = lerp(RIM.y, PILE.y, h) - Math.sin(h * Math.PI) * 90; st.flap = fastFlap * 0.8; st.legs = h > 0.85 || h < 0.1;
+    } else if (k < 0.52) { // peck a pebble
+      const p = (k - 0.33) / 0.19;
+      st.flip = -1; st.x = PILE.x; st.y = PILE.y; st.rot = Math.sin(p * Math.PI) * 35; st.head = Math.sin(p * Math.PI) * 30; st.pebble = p > 0.5;
+    } else if (k < 0.85) { // hop back with pebble
+      const h = easeInOut((k - 0.52) / 0.33);
+      st.flip = -1; st.x = lerp(PILE.x, RIM.x, h); st.y = lerp(PILE.y, RIM.y, h) - Math.sin(h * Math.PI) * 90; st.flap = fastFlap * 0.8; st.pebble = true; st.legs = h > 0.85;
+    } else { // drop it in
+      const p = (k - 0.85) / 0.15;
+      st.rot = 22 * Math.sin(Math.min(1, p * 1.4) * Math.PI / 2); st.head = 15; st.pebble = p < 0.25;
+    }
+    return st;
+  }
+  if (t < 27.5) { // drink!
+    const k = seg(t, tripEnd, 27.5);
+    const dip = Math.max(0, Math.sin(k * Math.PI * 4));
+    st.rot = 18 + dip * 18; st.head = 15 + dip * 18;
+    return st;
+  }
+  // happy fly away
+  const k = seg(t, 27.5, 29.6);
+  st.flip = 1; st.x = lerp(RIM.x, 620, easeInOut(k)); st.y = lerp(RIM.y, 220, k) - Math.sin(k * Math.PI) * 40; st.flap = fastFlap; st.rot = -15; st.legs = k < 0.1;
+  return st;
+}
+
+function waterLevel(t) {
+  let lvl = WATER[0];
+  for (let i = 0; i < TRIPS; i++) {
+    const drop = TRIP_START + TRIP_LEN * (i + 0.85 + 0.15 * 0.25); // pebble released
+    const land = drop + 0.28;
+    lvl = lerp(lvl, WATER[i + 1], easeOut(seg(t, land, land + 0.45)));
+  }
+  // drinking lowers water a little
+  lvl += seg(t, 25.4, 27.4) * 12;
+  return lvl;
+}
+
+function render(t) {
+  // sun & sky
+  $("rays").setAttribute("transform", `rotate(${t * 12})`);
+  $("sun").setAttribute("transform", `translate(430,${190 + Math.sin(t * 1.5) * 6}) scale(${1 + Math.sin(t * 3) * 0.03})`);
+  clouds.forEach((c, i) => {
+    const x = ((c.x + t * (8 + i * 4)) % 700) - 80;
+    c.g.setAttribute("transform", `translate(${x},${c.y}) scale(${c.s})`);
+  });
+  heat.forEach((h, i) => {
+    const x = 120 + i * 100, y = 700 - ((t * 30 + i * 40) % 120);
+    h.setAttribute("d", `M${x} ${y} q8 -10 0 -20 q-8 -10 0 -20`);
+    h.setAttribute("opacity", (0.6 * Math.sin(((t * 30 + i * 40) % 120) / 120 * Math.PI)).toFixed(3));
+  });
+
+  // pebbles
+  const tripsStarted = t < TRIP_START ? 0 : Math.floor((t - TRIP_START) / TRIP_LEN + (1 - 0.43));
+  pilePebbles.forEach((p, i) => p.setAttribute("opacity", i < pilePebbles.length - Math.min(TRIPS, tripsStarted) ? 1 : 0));
+  // pebble falling into pot
+  fallPebble.setAttribute("opacity", 0);
+  potPebbles.forEach(p => p.setAttribute("opacity", 0));
+  for (let i = 0; i < TRIPS; i++) {
+    const drop = TRIP_START + TRIP_LEN * (i + 0.85 + 0.15 * 0.25);
+    const land = drop + 0.28;
+    if (t >= land) potPebbles[i].setAttribute("opacity", 1);
+    else if (t >= drop) {
+      const k = seg(t, drop, land);
+      fallPebble.setAttribute("opacity", 1);
+      fallPebble.setAttribute("cx", lerp(196, potSpots[i][0], k));
+      fallPebble.setAttribute("cy", lerp(600, potSpots[i][1], k * k));
+    }
+  }
+  // water
+  const wl = waterLevel(t);
+  $("waterRect").setAttribute("y", wl);
+  let d = `M120 ${wl}`;
+  for (let x = 120; x <= 280; x += 8) d += ` L${x} ${wl + Math.sin(x / 14 + t * 5) * 2.5}`;
+  d += ` L280 ${wl + 5} L120 ${wl + 5} Z`;
+  $("waterTop").setAttribute("d", d);
+
+  // ripples on splash / drink
+  const rippleTimes = [];
+  for (let i = 0; i < TRIPS; i++) rippleTimes.push(TRIP_START + TRIP_LEN * (i + 0.85 + 0.0375) + 0.28);
+  [25.6, 26.2, 26.8].forEach(x => rippleTimes.push(x));
+  ripples.forEach(r => r.setAttribute("opacity", 0));
+  let ri = 0;
+  rippleTimes.forEach(rt => {
+    const k = seg(t, rt, rt + 0.7);
+    if (k > 0 && k < 1 && ri < ripples.length) {
+      const r = ripples[ri++];
+      r.setAttribute("cy", wl + 2); r.setAttribute("rx", 8 + k * 40); r.setAttribute("ry", 2 + k * 6);
+      r.setAttribute("opacity", (1 - k).toFixed(3));
+    }
+  });
+
+  // crow
+  const c = crowState(t);
+  const crow = $("crow");
+  crow.setAttribute("opacity", c.visible ? 1 : 0);
+  crow.setAttribute("transform", `translate(${c.x},${c.y}) scale(${c.s * c.flip},${c.s}) rotate(${c.rot})`);
+  $("wing").setAttribute("transform", `rotate(${c.flap},-4,-46)`);
+  $("head").setAttribute("transform", `rotate(${c.head},20,-56)`);
+  $("legs").setAttribute("opacity", c.legs ? 1 : 0);
+  $("beakPebble").setAttribute("opacity", c.pebble ? 1 : 0);
+  $("sweat").setAttribute("opacity", c.sweat ? (0.6 + 0.4 * Math.sin(t * 6)).toFixed(3) : 0);
+  const happy = t > 25.2;
+  $("pupil").setAttribute("r", happy ? 3.8 : 3);
+  $("beakBottom").setAttribute("transform", c.sweat ? `rotate(${6 + Math.sin(t * 14) * 4},42,-58)` : "");
+
+  // idea bulb
+  const bk = seg(t, 16.6, 17.2), bOut = seg(t, 18.6, 19.0);
+  const bulbScale = backOut(bk) * (1 - bOut);
+  $("bulb").setAttribute("opacity", bulbScale > 0.01 ? 1 : 0);
+  $("bulb").setAttribute("transform", `translate(${RIM.x - 18},${RIM.y - 96 + Math.sin(t * 6) * 4}) scale(${Math.max(0.001, bulbScale)})`);
+  $("bulbRays").setAttribute("opacity", (0.5 + 0.5 * Math.sin(t * 16)).toFixed(3));
+
+  // sparkles when happy
+  sparkles.forEach((s, i) => {
+    const start = 25.6 + i * 0.45;
+    const k = seg(t, start, start + 1.3);
+    if (k <= 0 || k >= 1) { s.setAttribute("opacity", 0); return; }
+    const ref = crowState(Math.min(t, 29.4));
+    s.textContent = ["✨", "💧", "❤️", "⭐"][i % 4];
+    s.setAttribute("x", ref.x + Math.sin(i * 2.3) * 50);
+    s.setAttribute("y", ref.y - 90 - k * 70);
+    s.setAttribute("opacity", Math.sin(k * Math.PI).toFixed(3));
+  });
+
+  // captions
+  const cap = CAPTIONS.find(c => t >= c[0] && t < c[1]);
+  if (cap) {
+    const kin = easeOut(seg(t, cap[0], cap[0] + 0.35)), kout = seg(t, cap[1] - 0.25, cap[1]);
+    $("cap1").textContent = cap[2]; $("cap2").textContent = cap[3];
+    $("caption").setAttribute("opacity", (kin * (1 - kout)).toFixed(3));
+    const pop = 0.85 + 0.15 * backOut(seg(t, cap[0], cap[0] + 0.4));
+    $("caption").setAttribute("transform", `translate(270,135) scale(${pop}) translate(-270,-135) translate(0,${(1 - kin) * -30})`);
+  } else $("caption").setAttribute("opacity", 0);
+
+  // title
+  const tIn = seg(t, 0.1, 0.8), tOut = seg(t, 3.5, 4.0);
+  $("title").setAttribute("opacity", (tIn * (1 - tOut)).toFixed(3));
+  const ts = backOut(seg(t, 0.2, 1.0));
+  $("titleMain").setAttribute("transform", `translate(270,445) scale(${Math.max(0.001, ts)}) rotate(${Math.sin(t * 4) * 2}) translate(-270,-445)`);
+  $("titleSub").setAttribute("opacity", seg(t, 1.0, 1.6).toFixed(3));
+
+  // moral
+  const mIn = seg(t, 29.2, 29.9);
+  $("moral").setAttribute("opacity", mIn.toFixed(3));
+  const ms = backOut(seg(t, 29.5, 30.3));
+  $("moralMain").setAttribute("transform", `translate(270,500) scale(${Math.max(0.001, ms)}) translate(-270,-500)`);
+  $("moralEn").setAttribute("opacity", seg(t, 30.4, 31).toFixed(3));
+  const fp = seg(t, 31, 31.5);
+  $("follow").setAttribute("opacity", fp.toFixed(3));
+  $("follow").setAttribute("transform", `translate(270,731) scale(${(0.9 + 0.1 * backOut(fp)) * (1 + Math.sin(t * 6) * 0.03)}) translate(-270,-731)`);
+}
+
+window.render = render;
+window.DURATION = DURATION;
+// Live preview when opened in a browser (the renderer sets ?render=1 to drive time itself)
+if (!location.search.includes("render=1")) {
+  const t0 = performance.now();
+  const loop = () => { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+} else render(0);
+</script>
+</body>
+</html>
