@@ -18,6 +18,8 @@ STORIES = {
                              stings=[23.4]),
     "3d-test-squirrel": dict(dur=8.0, moral=7.0, chimes=[(0.2, 24), (0.45, 31)],
                              splashes=[5.5], boings=[3.4, 5.6, 6.2]),
+    "2d-plus-test-squirrel": dict(dur=8.0, moral=7.0, chimes=[(0.2, 24), (0.45, 31), (3.05, 28)],
+                                  splashes=[5.4], boings=[3.7, 5.6, 6.15]),
     "squirrel-ram-setu": dict(dur=43.0, moral=38.5,
                               chimes=[(0.25, 24), (12.6, 26), (31.6, 24), (32.9, 28), (34.2, 31), (36.2, 36)],
                               splashes=[round(8.0 + 2.4 * k + 1.68 + 0.7, 2) for k in range(6)]

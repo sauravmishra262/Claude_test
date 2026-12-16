@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upgraded 2D style test — The Little Squirrel of Ram Setu</title>
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; }
+  svg { display: block; }
+  text { font-family: "Baloo 2", "Noto Color Emoji", sans-serif; }
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" width="540" height="960" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c4a9a"/>
+      <stop offset="0.35" stop-color="#7a6fc0"/>
+      <stop offset="0.62" stop-color="#f2907a"/>
+      <stop offset="0.8" stop-color="#ffc27a"/>
+      <stop offset="1" stop-color="#ffe1a0"/>
+    </linearGradient>
+    <radialGradient id="sunGlow">
+      <stop offset="0" stop-color="#fff7d0" stop-opacity="1"/>
+      <stop offset="0.25" stop-color="#ffd58a" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ff9a6a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1c0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff1c0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6a88a"/>
+      <stop offset="0.06" stop-color="#5fa8c8"/>
+      <stop offset="0.45" stop-color="#1f78a8"/>
+      <stop offset="1" stop-color="#0f4f80"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd9a0"/>
+      <stop offset="0.4" stop-color="#f2bf7e"/>
+      <stop offset="1" stop-color="#d99a5c"/>
+    </linearGradient>
+    <linearGradient id="wetSand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9905c" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#c9905c" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="cloudG" cx="0.5" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="#fff4ec"/>
+      <stop offset="1" stop-color="#f3b0a8"/>
+    </radialGradient>
+    <linearGradient id="islandG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a7aa8"/>
+      <stop offset="1" stop-color="#c98f98"/>
+    </linearGradient>
+    <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd56a"/>
+      <stop offset="0.5" stop-color="#ffb030"/>
+      <stop offset="1" stop-color="#d98a20"/>
+    </linearGradient>
+    <radialGradient id="stoneG" cx="0.35" cy="0.25" r="0.85">
+      <stop offset="0" stop-color="#c9c4d6"/>
+      <stop offset="0.55" stop-color="#8f8aa2"/>
+      <stop offset="1" stop-color="#5c5873"/>
+    </radialGradient>
+    <!-- squirrel shading -->
+    <radialGradient id="furG" cx="0.35" cy="0.25" r="0.9">
+      <stop offset="0" stop-color="#f0b070"/>
+      <stop offset="0.55" stop-color="#c47838"/>
+      <stop offset="1" stop-color="#8a4a20"/>
+    </radialGradient>
+    <radialGradient id="tailG" cx="0.4" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#e9a868"/>
+      <stop offset="0.6" stop-color="#b56a30"/>
+      <stop offset="1" stop-color="#7a3e18"/>
+    </radialGradient>
+    <radialGradient id="creamG" cx="0.4" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#fff6e4"/>
+      <stop offset="1" stop-color="#efcfa0"/>
+    </radialGradient>
+    <radialGradient id="eyeG" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#4a2a18"/>
+      <stop offset="1" stop-color="#0d0805"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.75">
+      <stop offset="0.55" stop-color="#1a0820" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1a0820" stop-opacity="0.5"/>
+    </radialGradient>
+    <filter id="blurFar" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="blurFarAmt" stdDeviation="0"/></filter>
+    <filter id="blurFg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <filter id="textShadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1b0828" flood-opacity="0.55"/></filter>
+  </defs>
+
+  <!-- FAR: sky, sun, rays, clouds, horizon sea, Lanka (parallax 0.12) -->
+  <g id="far" filter="url(#blurFar)">
+    <rect x="-600" y="-600" width="1740" height="1100" fill="url(#sky)"/>
+    <g id="rays" opacity="0.55"></g>
+    <circle cx="330" cy="395" r="210" fill="url(#sunGlow)"/>
+    <circle cx="330" cy="395" r="34" fill="#fff6d6"/>
+    <g id="cloudsFar"></g>
+    <rect x="-600" y="428" width="1740" height="900" fill="url(#sea)"/>
+    <g id="lanka">
+      <path d="M318 430 Q400 392 500 404 Q540 410 560 430 Z" fill="url(#islandG)"/>
+      <g fill="url(#goldG)" opacity="0.95">
+        <path d="M410 412 v-26 l7 -14 l7 14 v26 Z"/><path d="M428 410 v-40 l9 -18 l9 18 v40 Z"/>
+        <path d="M450 410 v-30 l7 -14 l7 14 v30 Z"/><path d="M470 410 v-20 l6 -11 l6 11 v20 Z"/>
+      </g>
+      <path d="M318 430 Q400 392 500 404 Q540 410 560 430 Z" fill="#ffb48a" opacity="0.35"/>
+    </g>
+    <g id="glitter" fill="#fff6d6" filter="url(#glow)"></g>
+  </g>
+
+  <!-- MID sea details (parallax 0.45) -->
+  <g id="mid"><g id="waves" stroke="#bfe8ff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.55"></g></g>
+
+  <!-- bridge stones: each has its own depth -->
+  <g id="bridge"></g>
+  <g id="flyStone"></g>
+  <g id="splash" fill="#eafaff"></g>
+
+  <!-- ACTION plane: beach, squirrel (parallax 1) -->
+  <g id="action">
+    <path d="M-300 640 Q60 618 200 632 Q330 646 420 682 Q520 720 900 726 L900 1500 L-300 1500 Z" fill="url(#wetSand)"/>
+    <path id="beach" d="M-300 648 Q60 628 200 640 Q330 654 420 690 Q520 728 900 734 L900 1500 L-300 1500 Z" fill="url(#sand)"/>
+    <path id="foam" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+    <g id="sandDots" fill="#c98e55" opacity="0.5"></g>
+    <g fill="#fff0e0"><ellipse cx="300" cy="760" rx="6" ry="3.5"/><ellipse cx="80" cy="720" rx="5" ry="3"/></g>
+    <ellipse id="sqShadow" cx="150" cy="642" rx="34" ry="7" fill="#7a4020" opacity="0.35" filter="url(#soft)"/>
+    <g id="squirrel"></g>
+    <g id="puffs" fill="#f4d29a"></g>
+  </g>
+
+  <!-- light motes -->
+  <g id="motes" fill="#fff3c8" filter="url(#glow)"></g>
+
+  <!-- FOREGROUND out-of-focus (parallax 1.6) -->
+  <g id="fg" filter="url(#blurFg)">
+    <g fill="#6b8a3a"><path d="M-40 960 Q-10 820 10 760 Q20 840 30 960 Z"/><path d="M0 960 Q30 800 60 740 Q60 840 70 960 Z"/><path d="M40 960 Q70 860 110 800 Q90 880 95 960 Z"/></g>
+    <g fill="#8aa84a"><path d="M490 960 Q500 840 530 790 Q540 860 545 960 Z"/><path d="M520 960 Q540 860 580 820 Q570 900 575 960 Z"/></g>
+    <ellipse cx="420" cy="930" rx="38" ry="16" fill="#ffe6d0"/>
+  </g>
+
+  <rect width="540" height="960" fill="url(#vignette)"/>
+  <rect id="flash" width="540" height="960" fill="#fff6e0" opacity="0"/>
+
+  <!-- hook text: stroke painted behind the fill, one soft shadow -->
+  <g id="hook" opacity="0" filter="url(#textShadow)">
+    <g font-size="54" font-weight="800" text-anchor="middle" fill="#ffffff" stroke="#2a1238" stroke-width="10" stroke-linejoin="round" paint-order="stroke">
+      <text x="270" y="200">Why do squirrels</text>
+      <text x="270" y="264">have <tspan fill="#ffd35a">3 stripes</tspan></text>
+      <text x="270" y="328">on their back?</text>
+    </g>
+    <text id="hookEmoji" x="270" y="392" text-anchor="middle" font-size="44">🤔</text>
+  </g>
+  <text id="hookSub" x="270" y="372" text-anchor="middle" font-size="0" opacity="0"></text>
+
+  <!-- caption, directly under the action -->
+  <g id="caption" opacity="0">
+    <rect x="22" y="676" width="496" height="104" rx="24" fill="#2a1206" opacity="0.82" stroke="#ffd35a" stroke-width="3"/>
+    <g font-size="27" font-weight="800" text-anchor="middle">
+      <text x="270" y="718" fill="#ffffff">A tiny squirrel watched the vanaras</text>
+      <text x="270" y="757" fill="#ffe08a">build a bridge all the way to Lanka…</text>
+    </g>
+  </g>
+</svg>
+</div>
+
+<script>
+const DURATION = 8;
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const easeOut = k => 1 - Math.pow(1 - k, 3);
+const backOut = k => { const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+function frag(parent, markup) { const g = el("g", {}, parent); g.innerHTML = markup; return g; }
+
+// ---------- multi-plane camera ----------
+// A layer with parallax p moves p times as much as the action plane and zooms 1+(z-1)p.
+let CAM = { x: 270, y: 480, z: 1 };
+function camT(p) {
+  const s = 1 + (CAM.z - 1) * p;
+  return `translate(270,480) scale(${s}) translate(${-(270 + (CAM.x - 270) * p)},${-(480 + (CAM.y - 480) * p)})`;
+}
+
+// ---------- scenery ----------
+for (let i = 0; i < 9; i++) el("path", { d: "M0 0 L-26 -700 L26 -700 Z", fill: "url(#ray)", transform: `rotate(${-80 + i * 20})` }, $("rays"));
+const clouds = [];
+[[60, 250, 1.1], [300, 170, 0.8], [470, 300, 1.0], [180, 330, 0.6]].forEach(([x, y, s]) => {
+  const g = el("g", {}, $("cloudsFar"));
+  [[0, 0, 30], [32, -12, 28], [62, 2, 24], [30, 9, 26], [-26, 6, 20]].forEach(([cx, cy, r]) => el("circle", { cx, cy, r, fill: "url(#cloudG)", opacity: 0.92 }, g));
+  clouds.push({ g, x, y, s });
+});
+const glints = [];
+for (let i = 0; i < 40; i++) glints.push(el("ellipse", { cx: 330 + (rnd() - 0.5) * (20 + i * 3), cy: 434 + i * 1.6 + rnd() * 3, rx: 3 + rnd() * 6, ry: 0.9, opacity: 0 }, $("glitter")));
+const waves = [];
+for (let i = 0; i < 12; i++) waves.push({ e: el("path", {}, $("waves")), x: rnd() * 700 - 80, y: 450 + Math.pow(i / 11, 1.6) * 200, s: 0.4 + i * 0.09 });
+for (let i = 0; i < 70; i++) el("circle", { cx: rnd() * 700 - 80, cy: 660 + rnd() * 320, r: 0.8 + rnd() * 1.4 }, $("sandDots"));
+const motes = [];
+for (let i = 0; i < 18; i++) motes.push({ e: el("circle", { r: 1 + rnd() * 2.2 }, $("motes")), x: rnd() * 540, y: 300 + rnd() * 450, sp: 0.3 + rnd() * 0.7, ph: rnd() * 6 });
+const puffs = [];
+for (let i = 0; i < 10; i++) puffs.push({ e: el("circle", { r: 2 + rnd() * 2.5, opacity: 0 }, $("puffs")), a: Math.PI + rnd() * Math.PI, v: 14 + rnd() * 22 });
+const drops = [];
+for (let i = 0; i < 16; i++) drops.push({ e: el("circle", { r: 1.5 + rnd() * 2.5, opacity: 0 }, $("splash")), a: -Math.PI * (0.1 + rnd() * 0.8), v: 18 + rnd() * 30 });
+
+// bridge stones with per-stone depth (near stones move like the beach, far ones like the horizon)
+const STONE = `<ellipse cx="0" cy="9" rx="34" ry="7" fill="#0f3a5c" opacity="0.35"/>
+  <path d="M-34 4 Q-38 -16 -16 -24 Q8 -31 28 -20 Q40 -8 32 6 Q0 14 -34 4 Z" fill="url(#stoneG)" stroke="#4a4660" stroke-width="2"/>
+  <path d="M-22 -14 Q-6 -24 14 -20" stroke="#e4e0ee" stroke-width="2.5" fill="none" opacity="0.6" stroke-linecap="round"/>
+  <text x="0" y="0" text-anchor="middle" font-size="19" font-weight="800" fill="#e2541b" stroke="#fff0d8" stroke-width="3" paint-order="stroke">राम</text>`;
+const NST = 16, LAND = 4;
+const stones = [];
+for (let i = 0; i < NST; i++) {
+  const u = (1 - Math.pow(0.84, i)) / (1 - Math.pow(0.84, NST - 1));
+  const g = frag($("bridge"), STONE);
+  stones.push({ g, x: lerp(262, 396, u) + Math.sin(i * 1.9) * 6 * (1 - u), y: lerp(668, 433, Math.pow(u, 0.9)), s: lerp(1.15, 0.13, u), p: lerp(1.0, 0.32, u) });
+}
+stones.slice().reverse().forEach(s => $("bridge").appendChild(s.g));
+const flyStone = frag($("flyStone"), STONE);
+
+// ---------- squirrel (drawn facing right, origin at its feet) ----------
+const sqRoot = el("g", {}, $("squirrel"));
+const tail = frag(sqRoot, `
+  <path d="M-12 -14 C-46 -8 -64 -40 -54 -72 C-46 -98 -12 -106 -2 -88 C6 -74 -8 -64 -22 -68 C-32 -52 -28 -34 -10 -26 Z" fill="url(#tailG)" stroke="#6e3614" stroke-width="2"/>
+  <g stroke="#f2c08a" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.7">
+    <path d="M-44 -44 q-4 -12 2 -22"/><path d="M-36 -82 q8 -8 18 -6"/><path d="M-50 -60 q-2 -10 4 -16"/><path d="M-26 -30 q-10 -4 -14 -12"/>
+  </g>`);
+const body = frag(sqRoot, `
+  <ellipse cx="-8" cy="-9" rx="11" ry="9.5" fill="#a95f2c"/>
+  <ellipse cx="0" cy="-21" rx="21" ry="19" fill="url(#furG)" stroke="#6e3614" stroke-width="2"/>
+  <ellipse cx="7" cy="-17" rx="11" ry="13" fill="url(#creamG)"/>
+  <ellipse cx="-4" cy="-1" rx="8" ry="3.6" fill="#7a3e18"/><ellipse cx="11" cy="-1" rx="8" ry="3.6" fill="#7a3e18"/>
+  <ellipse cx="15" cy="-23" rx="4" ry="7" fill="#c47838" stroke="#6e3614" stroke-width="1.5" transform="rotate(-25 15 -23)"/>`);
+const stripes = frag(sqRoot, `
+  <path d="M-17 -22 Q-9 -40 10 -39" stroke="#5a2a10" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M-18 -18 Q-10 -36 11 -35" stroke="#fff2d4" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M-16 -22 Q-8 -40 10 -39" stroke="#fff2d4" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M-14 -26 Q-6 -44 9 -43" stroke="#fff2d4" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
+const head = frag(sqRoot, `
+  <path d="M9 -54 Q8 -70 14 -72 Q19 -64 18 -54 Z" fill="#b56a30" stroke="#6e3614" stroke-width="1.5"/>
+  <circle cx="15" cy="-45" r="16" fill="url(#furG)" stroke="#6e3614" stroke-width="2"/>
+  <path d="M2 -56 Q0 -72 7 -75 Q13 -66 12 -56 Z" fill="#c47838" stroke="#6e3614" stroke-width="1.5"/>
+  <path d="M5 -59 Q5 -68 7.5 -70 Q10 -64 9.5 -59 Z" fill="#f2a0a8"/>
+  <ellipse cx="23" cy="-39" rx="9" ry="6.5" fill="url(#creamG)"/>
+  <ellipse cx="30" cy="-41" rx="3" ry="2.4" fill="#e86f80"/>
+  <path d="M25 -35 Q28 -33 31 -35" stroke="#6e3614" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="12" cy="-38" rx="4.5" ry="2.6" fill="#ff8f9a" opacity="0.55"/>`);
+const eyes = frag(head, `
+  <ellipse cx="20" cy="-48" rx="4.6" ry="5.6" fill="url(#eyeG)"/>
+  <circle cx="21.6" cy="-50.2" r="1.8" fill="#fff"/><circle cx="18.8" cy="-45.6" r="0.9" fill="#fff"/>
+  <ellipse cx="10" cy="-48" rx="3.4" ry="4.8" fill="url(#eyeG)"/>
+  <circle cx="11.2" cy="-50" r="1.3" fill="#fff"/>`);
+
+// ---------- timeline ----------
+const SQ = { x: 150, y: 640 };
+const THROW = { start: 4.5, land: 5.4 };
+const hops = [[3.7, 4.15], [5.6, 6.05], [6.15, 6.6]];
+
+function camera(t) {
+  if (t < 3.05) { // hook close-up, slow push in
+    const k = seg(t, 0, 3);
+    return { x: lerp(136, 134, k), y: 572, z: lerp(2.55, 2.8, k) };
+  }
+  const k = ease(seg(t, 3.2, 6.4)); // story: medium shot pulling back to wide
+  return { x: lerp(185, 262, k) + Math.sin(t * 0.7) * 2, y: lerp(575, 492, k), z: lerp(1.9, 1.15, k) };
+}
+
+function render(t) {
+  CAM = camera(t);
+  $("far").setAttribute("transform", camT(0.12));
+  $("mid").setAttribute("transform", camT(0.45));
+  $("action").setAttribute("transform", camT(1));
+  $("motes").setAttribute("transform", camT(1.15));
+  $("fg").setAttribute("transform", camT(1.6));
+  $("fg").setAttribute("opacity", clamp(1.8 - CAM.z * 0.7));
+  // depth of field: the background softens when the camera is close
+  $("blurFarAmt").setAttribute("stdDeviation", Math.max(0, (CAM.z - 1.1) * 2.2).toFixed(2));
+
+  // sky life
+  $("rays").setAttribute("transform", `translate(330,395) rotate(${Math.sin(t * 0.4) * 4})`);
+  $("rays").setAttribute("opacity", (0.45 + 0.12 * Math.sin(t * 1.3)).toFixed(3));
+  clouds.forEach((c, i) => c.g.setAttribute("transform", `translate(${c.x + t * (3 + i)},${c.y}) scale(${c.s})`));
+  glints.forEach((g, i) => g.setAttribute("opacity", Math.max(0, Math.sin(t * 5 + i * 2.7)).toFixed(3)));
+  waves.forEach(w => {
+    const x = ((w.x + t * 10 * w.s) % 700) - 80;
+    w.e.setAttribute("d", `M${x} ${w.y} q${10 * w.s} -${5 * w.s} ${20 * w.s} 0 t${20 * w.s} 0`);
+  });
+  motes.forEach(m => {
+    m.e.setAttribute("cx", m.x + Math.sin(t * m.sp + m.ph) * 20);
+    m.e.setAttribute("cy", m.y - ((t * 12 * m.sp) % 80));
+    m.e.setAttribute("opacity", (0.3 + 0.5 * Math.abs(Math.sin(t * m.sp * 2 + m.ph))).toFixed(3));
+  });
+  const sh = Math.sin(t * 1.5);
+  $("foam").setAttribute("d", `M-300 ${646 - sh * 4} Q60 ${626 - sh * 4} 200 ${638 - sh * 4} Q330 ${652 - sh * 4} 420 ${688 - sh * 4} Q520 ${726 - sh * 4} 900 ${732 - sh * 4}`);
+
+  // bridge, each stone with its own parallax
+  stones.forEach((s, i) => {
+    const bob = Math.sin(t * 2 + i) * 1.5;
+    let dy = 0;
+    if (i === LAND) { s.g.setAttribute("opacity", t >= THROW.land ? 1 : 0); if (t >= THROW.land) dy = 10 * Math.exp(-(t - THROW.land) * 5) * Math.cos((t - THROW.land) * 14); }
+    s.g.setAttribute("transform", `${camT(s.p)} translate(${s.x},${s.y + bob + dy}) scale(${s.s})`);
+  });
+  const fk = seg(t, THROW.start, THROW.land), ls = stones[LAND];
+  flyStone.setAttribute("opacity", fk > 0 && fk < 1 ? 1 : 0);
+  if (fk > 0 && fk < 1) {
+    const x = lerp(-60, ls.x, fk), y = lerp(520, ls.y, fk) - Math.sin(fk * Math.PI) * 140;
+    flyStone.setAttribute("transform", `${camT(lerp(1, ls.p, fk))} translate(${x},${y}) rotate(${fk * 300}) scale(${lerp(1.3, ls.s, fk)})`);
+  }
+  const sk = seg(t, THROW.land, THROW.land + 0.9);
+  $("splash").setAttribute("transform", camT(ls.p));
+  drops.forEach(d => {
+    d.e.setAttribute("opacity", sk > 0 && sk < 1 ? (1 - sk).toFixed(3) : 0);
+    const tt = sk * 0.9;
+    d.e.setAttribute("cx", ls.x + Math.cos(d.a) * d.v * tt * ls.s * 2);
+    d.e.setAttribute("cy", ls.y + (Math.sin(d.a) * d.v * 2.2 * tt + 60 * tt * tt) * ls.s * 2);
+  });
+
+  // squirrel acting
+  let y = 0, sx = 1, sy = 1, landT = null;
+  hops.forEach(([a, b]) => {
+    const h = seg(t, a, b);
+    if (h > 0 && h < 1) { y = -Math.sin(h * Math.PI) * 38; const st = 1 + Math.sin(h * Math.PI) * 0.1; sx = 1 / Math.sqrt(st); sy = st; }
+    if (t >= b && t < b + 0.6) landT = b;
+  });
+  const breathe = 1 + Math.sin(t * 3) * 0.015;
+    sqRoot.setAttribute("transform", `translate(${SQ.x},${SQ.y + y}) scale(${sx},${sy * breathe})`);
+  $("sqShadow").setAttribute("rx", (34 * (1 + y / 120)).toFixed(1));
+  $("sqShadow").setAttribute("opacity", (0.35 * (1 + y / 90)).toFixed(3));
+  tail.setAttribute("transform", `rotate(${Math.sin(t * 3) * 5},-10,-20)`);
+  const headTilt = t < 3.05 ? Math.sin(t * 1.6) * 7 : -6 + Math.sin(t * 2) * 3;
+  head.setAttribute("transform", `rotate(${headTilt},12,-32)`);
+  const blink = [1.5, 4.8, 7.3].some(b => t > b && t < b + 0.13);
+  eyes.setAttribute("transform", blink ? "translate(0,-48) scale(1,0.12) translate(0,48)" : "");
+  // stripes only on today's squirrel in the hook; the squirrel in the story has none yet
+  stripes.setAttribute("opacity", t < 3.05 ? 1 : 0);
+  puffs.forEach(p => {
+    const k = landT == null ? 1 : seg(t, landT, landT + 0.5);
+    p.e.setAttribute("opacity", k > 0 && k < 1 ? (1 - k).toFixed(3) : 0);
+    p.e.setAttribute("cx", SQ.x + Math.cos(p.a) * p.v * k * 1.4);
+    p.e.setAttribute("cy", SQ.y + Math.sin(p.a) * p.v * k * 0.5);
+  });
+
+  // transition flash between the hook and the story
+  $("flash").setAttribute("opacity", (Math.max(0, 1 - Math.abs(t - 3.1) / 0.22) * 0.9).toFixed(3));
+
+  // hook text
+  const hIn = seg(t, 0.05, 0.45), hOut = seg(t, 2.75, 3.0);
+  $("hook").setAttribute("opacity", (hIn * (1 - hOut)).toFixed(3));
+  const hs = 0.85 + 0.15 * backOut(seg(t, 0.05, 0.6));
+  $("hook").setAttribute("transform", `translate(270,270) scale(${hs}) translate(-270,-270)`);
+  $("hookEmoji").setAttribute("transform", `translate(270,378) rotate(${Math.sin(t * 4) * 10}) translate(-270,-378)`);
+
+  // caption
+  const cIn = seg(t, 3.9, 4.3);
+  $("caption").setAttribute("opacity", cIn.toFixed(3));
+  $("caption").setAttribute("transform", `translate(0,${(1 - easeOut(cIn)) * 20})`);
+}
+
+window.render = render;
+window.DURATION = DURATION;
+if (!location.search.includes("render=1")) {
+  const t0 = performance.now();
+  const loop = () => { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+} else render(0);
+</script>
+</body>
+</html>
