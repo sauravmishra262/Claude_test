@@ -24,7 +24,8 @@ const PEOPLE_DEFS = `
 // ---------------------------------------------------------------- a person
 // o: { skin, shirt, pants, hair: "neat"|"side", mustache, vest (sleeveless vest + gamcha), lungi, grey }
 function makePerson(parent, o = {}) {
-  const root = el("g", {}, parent), p = { root };
+  const root = el("g", {}, parent), p = { root, seed: (makePerson.n = (makePerson.n || 0) + 1) * 1.37 };
+  p.shadow = el("ellipse", { cx: 3, cy: 1, rx: 36, ry: 7, fill: "#000", opacity: 0.22 }, root);
   const skin = o.skin || "url(#skinA)", line = o.line || "#4a2a18", hairC = o.grey ? "#b8b4c0" : "url(#hairG)";
   const legsG = el("g", {}, root);
   p.up = el("g", {}, root);
@@ -32,7 +33,7 @@ function makePerson(parent, o = {}) {
   const limb = (d, c, w) => `<path d="${d}" stroke="${line}" stroke-width="${w + 4}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   // back arm (behind the body): shoulder (-13,-142)
-  if (o.longHair) frag(upRoot, `<path d="M-14 -214 C-38 -196 -40 -164 -30 -140 C-24 -132 -14 -140 -12 -154 Z" fill="url(#hairG)"/>`);
+  if (o.longHair) p.hairBack = frag(upRoot, `<path d="M-14 -214 C-38 -196 -40 -164 -30 -140 C-24 -132 -14 -140 -12 -154 Z" fill="url(#hairG)"/>`);
   p.armB = el("g", {}, upRoot);
   const sleeve = o.vest || o.bare || o.armor ? skin : o.shirt || "url(#shirtBlue)";
   frag(p.armB, limb("M-13 -142 Q-19 -118 -16 -96", sleeve, 13) + (o.bare || o.armor ? `<path d="M-22 -128 L-10 -126" stroke="url(#goldG)" stroke-width="4" stroke-linecap="round"/>` : "") +
@@ -142,17 +143,31 @@ function makePerson(parent, o = {}) {
   frag(p.hand, `<circle r="7" fill="${skin}" stroke="${line}" stroke-width="2"/><path d="M3 -4 Q8 -3 7 2" stroke="${line}" stroke-width="1.3" fill="none"/>`);
   return p;
 }
-// s: { x, y, s, flip, armF, elbow, armB, head, lookX, lookY, brow, mouth, blink, lean, bob, item }
+// s: { x, y, s, flip, armF, elbow, armB, head, lookX, lookY, brow, mouth, blink, lean, bob, item,
+//      talk (0..1: the mouth moves and the front hand gestures), still (no breathing / idle sway) }
+// When blink is left out the character blinks by itself every few seconds.
 function posePerson(p, s, t) {
+  const live = !s.still, sd = p.seed;
+  if (s.talk) {
+    s = Object.assign({}, s);
+    s.armF = (s.armF || 0) + Math.sin(t * 3.1 + sd) * 14 * s.talk; s.elbow = (s.elbow || 0) + Math.sin(t * 2.3 + sd) * 12 * s.talk;
+    s.head = (s.head || 0) + Math.sin(t * 2.7) * 3 * s.talk;
+    const ph = Math.sin(t * 15 + sd) + Math.sin(t * 9.3);
+    if (ph > 0.4) s.mouth = "open";
+  }
+  if (live && s.blink === undefined) s.blink = ((t + sd * 2.1) % 3.6) < 0.12;
+  const breath = live ? Math.sin(t * 2.2 + sd) : 0;
   const bob = s.bob ? Math.abs(Math.sin(t * s.bob)) * 4 : 0;
   p.root.setAttribute("transform", `translate(${s.x},${s.y - bob}) scale(${s.s * (s.flip || 1)},${s.s}) rotate(${s.lean || 0},0,-20)`);
   p.root.setAttribute("opacity", s.visible === false ? 0 : (s.opacity ?? 1));
   show(p.legs.stand, !s.sit); show(p.legs.sit, !!s.sit);
-  p.up.setAttribute("transform", s.sit ? "translate(0,66)" : "");
+  p.up.setAttribute("transform", `translate(0,${((s.sit ? 66 : 0) - 1.2 * breath).toFixed(2)})`);
+  if (p.hairBack) p.hairBack.setAttribute("transform", live ? `rotate(${(Math.sin(t * 1.9 + sd) * 4).toFixed(2)},-14,-205)` : "");
+  p.shadow.setAttribute("rx", s.sit ? 50 : 36);
   p.armF.setAttribute("transform", `rotate(${s.armF || 0},15,-142)`);
   p.fore.setAttribute("transform", `rotate(${s.elbow || 0},19,-116)`);
   p.armB.setAttribute("transform", `rotate(${s.armB || 0},-13,-142)`);
-  p.head.setAttribute("transform", `rotate(${s.head || 0},2,-150)`);
+  p.head.setAttribute("transform", `rotate(${((s.head || 0) + (live ? Math.sin(t * 1.3 + sd) * 1.6 : 0)).toFixed(2)},2,-150)`);
   p.pupils.setAttribute("transform", `translate(${s.lookX || 0},${s.lookY || 0})`);
   p.eyes.setAttribute("transform", s.blink ? "translate(0,-186) scale(1,0.12) translate(0,186)" : "");
   for (const k in p.brows) show(p.brows[k], k === (s.brow || "normal"));

@@ -20,6 +20,7 @@ Animated short story reels (Hindi and English): vertical 1080×1920 MP4s, ready 
 ## How it works
 - `pyaasa-kauwa.html`, `monkey-crocodile.html`, `squirrel-ram-setu.html`: each reel is an SVG scene animated by `render(t)`. Open it in a browser for a live, looping preview.
 - `hanuman-part1.html` … `hanuman-part3.html` and `hanuman-leap-science.html` share `lib/reel-kit.js` (the money reels also load `lib/people.js`: everyday Indian characters, a phone, the app piggy bank, coins and bubbles): the camera, the centred word-by-word captions, the hook and end cards, and the characters (Hanuman, Jambavan, vanaras, a sage, Sita, Surasa, Ravana and his throne, guards, Rama, fire).
+- `lib/cinema.js` (used by `gita-100-seconds.html`) adds the cinematic look: a keyframed camera per shot (dolly in to faces, pans, pull-backs, shake), light rays, bloom, floating dust/petals/embers/stars, soft clouds, horizon haze and out-of-focus lights. `lib/people.js` characters now breathe, sway their hair, blink on their own and can talk (`talk: 1`). Krishna and Arjun presets live there too.
 - Layout rules for every reel:
   - Everything that matters stays inside the Instagram/Shorts safe zone: clear of the top ~250px (app header), the bottom ~480px (channel name, description, audio) and the button column on the right (1080×1920 pixels).
   - The caption sits in the middle of that zone and the action is framed just above or below it, so the eye never has to jump.

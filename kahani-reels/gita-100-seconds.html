@@ -8,7 +8,7 @@
   html, body { margin: 0; background: #111; }
   body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
   #stage { width: 540px; height: 960px; position: relative; overflow: hidden; }
-  svg { display: block; }
+  svg { display: block; filter: saturate(1.35) contrast(1.06); }
   text { font-family: "Baloo 2", "Noto Color Emoji", sans-serif; }
 </style>
 </head>
@@ -17,7 +17,11 @@
 <svg id="svg" width="540" height="960" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a4a"/><stop offset="0.45" stop-color="#ffc07a"/><stop offset="0.7" stop-color="#ffe0aa"/></linearGradient>
-    <linearGradient id="fieldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a860"/><stop offset="1" stop-color="#9a6a34"/></linearGradient>
+    <linearGradient id="fieldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a848"/><stop offset="1" stop-color="#c0661e"/></linearGradient>
+    <linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcf4a"/><stop offset="1" stop-color="#4e9a2a"/></linearGradient>
+    <linearGradient id="hillG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6c86a"/><stop offset="1" stop-color="#7aa04a"/></linearGradient>
+    <linearGradient id="railG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a4a"/><stop offset="1" stop-color="#b0121e"/></linearGradient>
+    <linearGradient id="roofG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9a1a"/><stop offset="0.5" stop-color="#ffc94a"/><stop offset="1" stop-color="#ff8a10"/></linearGradient>
     <linearGradient id="dayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb4ee"/><stop offset="0.7" stop-color="#bfe2ff"/><stop offset="1" stop-color="#eaf6ff"/></linearGradient>
     <linearGradient id="cosmicG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0820"/><stop offset="0.6" stop-color="#2a1458"/><stop offset="1" stop-color="#4a1a6a"/></linearGradient>
     <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb4d8"/><stop offset="1" stop-color="#1f6a96"/></linearGradient>
@@ -35,14 +39,29 @@
   </defs>
 
   <!-- the battlefield + chariot (hook, chapters 1, 2 and 18, the end) -->
+  <g id="cam">
   <g id="field">
-    <rect width="540" height="960" fill="url(#duskSky)"/>
-    <circle cx="410" cy="250" r="120" fill="url(#sunSmall)" opacity="0.8"/>
+    <g id="fieldSky"><rect x="-200" y="-200" width="940" height="1000" fill="url(#duskSky)"/>
+    <circle cx="410" cy="250" r="150" fill="url(#sunSmall)" opacity="0.95"/><circle cx="410" cy="250" r="34" fill="#fff6d0"/></g>
+    <g id="hills">
+      <path d="M-200 600 Q-60 520 80 560 Q200 500 330 552 Q450 510 740 570 L740 640 L-200 640 Z" fill="url(#hillG2)"/>
+      <path d="M-200 612 Q0 560 160 586 Q300 548 420 584 Q560 556 740 590 L740 640 L-200 640 Z" fill="url(#hillG)"/>
+      <g id="trees"></g>
+    </g>
     <g id="armies"></g>
     <rect y="612" width="540" height="360" fill="url(#fieldG)"/>
     <path d="M0 612 H540" stroke="#b8844a" stroke-width="3"/>
     <rect y="600" width="540" height="22" fill="#ffe0aa" opacity="0.5" filter="url(#soft)"/>
     <g id="chariot">
+      <g stroke="#7a2a0a" stroke-width="3">
+        <rect x="108" y="440" width="12" height="252" fill="#ffb630"/><rect x="414" y="440" width="12" height="252" fill="#ffb630"/>
+        <path d="M90 452 Q267 318 444 452 Z" fill="url(#roofG)"/>
+        <path d="M90 452 H444 V470 H90 Z" fill="#d42a3c"/>
+      </g>
+      <path d="M140 430 Q267 340 394 430 M186 400 L190 452 M267 372 V452 M348 400 L344 452" stroke="#d42a3c" stroke-width="5" fill="none"/>
+      <path d="M94 461 H440" stroke="#ffe066" stroke-width="3" stroke-dasharray="6 6"/>
+      <g fill="#ffe066" stroke="#7a2a0a" stroke-width="1.5"><path d="M98 470 l8 14 l8 -14 Z M150 470 l8 14 l8 -14 Z M202 470 l8 14 l8 -14 Z M254 470 l8 14 l8 -14 Z M306 470 l8 14 l8 -14 Z M358 470 l8 14 l8 -14 Z M410 470 l8 14 l8 -14 Z"/></g>
+      <circle cx="267" cy="336" r="10" fill="url(#goldG)" stroke="#7a2a0a" stroke-width="2"/>
       <path d="M96 700 L96 290" stroke="#7a4a1a" stroke-width="6"/>
       <path id="flag" d="M99 292 L180 312 L99 338 Z" fill="#ff7a1a" stroke="#a8400a" stroke-width="2"/>
       <text x="124" y="324" font-size="20">🐒</text>
@@ -50,7 +69,14 @@
       <path d="M86 700 H444" stroke="#d42a3c" stroke-width="5"/><path d="M86 700 H444" stroke="#ffd56a" stroke-width="1.6" stroke-dasharray="3 5"/>
     </g>
     <g id="fieldKrishna"></g><g id="fieldArjun"></g>
-    <g id="wheel" transform="translate(300,712)">
+    <g id="chariotFront">
+      <path d="M70 640 H462 L470 714 H62 Z" fill="url(#railG)" stroke="#6a0a10" stroke-width="3"/>
+      <path d="M74 648 H458 M70 704 H464" stroke="#ffd04a" stroke-width="4"/>
+      <path d="M74 648 H458" stroke="#8a1a10" stroke-width="1" stroke-dasharray="4 4"/>
+      <g id="medals"></g>
+      <circle cx="74" cy="636" r="9" fill="url(#goldG)" stroke="#7a2a0a" stroke-width="2"/><circle cx="458" cy="636" r="9" fill="url(#goldG)" stroke="#7a2a0a" stroke-width="2"/>
+    </g>
+    <g id="wheel" transform="translate(392,726) scale(1.4)">
       <circle r="44" fill="none" stroke="#7a4a10" stroke-width="10"/><circle r="44" fill="none" stroke="url(#chariotG)" stroke-width="6"/>
       <g id="spokes" stroke="#7a4a10" stroke-width="4"></g><circle r="9" fill="url(#chariotG)" stroke="#7a4a10" stroke-width="3"/>
     </g>
@@ -60,19 +86,23 @@
 
   <!-- chapter scenes (screen space) -->
   <g id="scenes"></g>
+  <g id="atmo"></g>
   <g id="hudBubbles"></g>
+  </g>
+  <g id="frontFx"></g>
 </svg>
 </div>
 
 <script src="lib/reel-kit.js"></script>
 <script src="lib/people.js"></script>
+<script src="lib/cinema.js"></script>
 <script>
 const DURATION = 100;
 const HOOK_END = 5, CH0 = 5, CH_LEN = 5, OUTRO = 95;
 const chStart = i => CH0 + (i - 1) * CH_LEN;           // chapter i: [chStart(i), chStart(i)+5)
 
 kitSetup({
-  grade: "#ff9a50", gradeOpacity: 0.1,
+  grade: "#ff9a50", gradeOpacity: 0.14,
   hook: { badge: "⏱️ सिर्फ़ 100 सेकंड", lines: ["पूरी *भगवद गीता*", "*100 सेकंड* में! 📖"], cy: 410, size: 50, end: HOOK_END },
   end: { t0: OUTRO, badge: "जय श्री कृष्ण 🙏", lines: ["पूरी *गीता* — 100 सेकंड में ✅"], size: 40,
          sub: ["हर अध्याय *विस्तार* से चाहिए?"], button: "फ़ॉलो करें ➜" },
@@ -100,6 +130,33 @@ const CH = [
 ];
 CAPTIONS = CH.slice(1).map((c, i) => cap(chStart(i + 1), chStart(i + 1) + CH_LEN, c[1], c[2], { size: 30 }));
 
+cinemaSetup();
+
+// ---------------- the look of every shot: camera, light, particles (see lib/cinema.js)
+const SUN = { x: 410, y: 250, color: "#ffd88a", rays: 0.9, bloom: 0.7 };
+const LOOK = {
+  0:  { cam: { keys: [[0, 275, 600, 1.05, 270, 660], [2.2, 280, 565, 1.6, 270, 640], [5, 290, 560, 1.8, 270, 640]] }, light: SUN, motes: { type: "dust", color: "#ffd27a" }, clouds: "#ffe6c8", haze: [612, "#ffd6a0"] },
+  1:  { cam: { keys: [[0, 275, 580, 1.4], [1.2, 196, 544, 2.3], [2.0, 196, 548, 2.4], [2.6, 200, 590, 1.7], [5, 196, 597, 2.2]], shake: [2.0, 2.8, 3] }, light: { ...SUN, rays: 0.5 }, motes: { type: "dust", color: "#ffcfa0", speed: 0.5 }, clouds: "#f0d8c8", haze: [612, "#ffd6a0"] },
+  2:  { cam: { keys: [[0, 300, 560, 1.8], [2.2, 310, 560, 2.05], [2.7, 275, 575, 1.45], [5, 275, 575, 1.55]] }, light: SUN, motes: { type: "dust", color: "#fff0b0" }, clouds: "#ffe6c8", haze: [612, "#ffd6a0"] },
+  3:  { cam: { keys: [[0, 240, 600, 1.3, 270, 640], [1.4, 165, 527, 2.0], [3.0, 290, 640, 2.0], [5, 230, 590, 1.5, 270, 640]] }, light: { x: 300, y: 650, color: "#ffb347", bloom: 0.9 }, motes: { type: "embers", color: "#ff9a2a", n: 26 } },
+  4:  { cam: { keys: [[0, 270, 620, 1.1, 270, 650], [1.5, 270, 580, 1.3], [2.5, 270, 560, 1.9], [3.2, 190, 600, 1.6], [5, 250, 580, 1.5]] }, light: { x: 270, y: 560, color: "#fff0b0", rays: 1, burst: true, bloom: 0.8 }, motes: { type: "stars", color: "#cfe0ff", n: 30 } },
+  5:  { cam: { keys: [[0, 250, 640, 1.3], [2.0, 230, 650, 2.0], [3.5, 330, 660, 1.8], [5, 260, 650, 1.4]] }, light: { x: 470, y: 140, color: "#fff6d0", rays: 0.7 }, motes: { type: "petals", color: "#ff9ac0", n: 16 }, clouds: "#ffffff", haze: [560, "#e8f6ff"] },
+  6:  { cam: { keys: [[0, 270, 600, 1.2], [2.2, 275, 605, 1.6], [3.6, 277, 600, 2.4], [5, 277, 600, 2.6]] }, light: { x: 270, y: 560, color: "#ffe9a0", rays: 0.5, bloom: 0.5 }, motes: { type: "dust", color: "#fff6c0" }, clouds: "#ffffff", haze: [640, "#f0ffe0"] },
+  7:  { cam: { keys: [[0, 270, 600, 1.05, 270, 640], [2.0, 270, 600, 1.15, 270, 640], [3.0, 263, 545, 2.0], [5, 263, 545, 2.2]] }, light: { x: 270, y: 600, color: "#ffe9a0", rays: 0.6, burst: true, bloom: 0.6 }, motes: { type: "stars", color: "#ffffff", n: 30 } },
+  8:  { cam: { keys: [[0, 230, 620, 1.3], [1.6, 149, 583, 2.2], [2.6, 250, 590, 1.5], [5, 240, 600, 1.7]] }, light: { x: 230, y: 690, color: "#ffb347", bloom: 0.9 }, motes: { type: "dust", color: "#ffcf80", n: 20, speed: 0.4 } },
+  9:  { cam: { keys: [[0, 250, 620, 1.3], [1.8, 200, 640, 1.5], [2.8, 362, 523, 2.1], [5, 362, 530, 2.3]] }, light: { x: 360, y: 520, color: "#ffe28a", rays: 0.8, bloom: 0.6 }, motes: { type: "petals", color: "#ff8ab4", n: 14 } },
+  10: { cam: { keys: [[0, 200, 540, 1.7], [1.4, 220, 560, 1.6], [2.2, 340, 670, 1.7], [3.2, 430, 560, 1.8], [5, 300, 600, 1.15, 270, 640]] }, light: { x: 440, y: 530, color: "#fff2c0", rays: 0.9, bloom: 0.6 }, motes: { type: "dust", color: "#ffffff" }, clouds: "#ffffff", haze: [600, "#e8f4ff"] },
+  11: { cam: { keys: [[0, 300, 600, 1.6], [1.2, 300, 600, 1.15], [2.0, 84, 610, 2.6], [3.0, 84, 610, 2.6], [3.6, 300, 600, 1.05], [5, 300, 600, 1.0]], shake: [1.1, 2.4, 3] }, light: { x: 300, y: 560, color: "#fff3b0", rays: 1, burst: true, bloom: 1 }, motes: { type: "embers", color: "#ffe066", n: 30 } },
+  12: { cam: { keys: [[0, 260, 600, 1.3], [1.6, 208, 520, 2.1], [3.0, 290, 560, 1.5], [5, 208, 520, 2.0]] }, light: { x: 380, y: 520, color: "#fff2c0", rays: 0.6 }, motes: { type: "dust", color: "#ffffff", n: 16 }, clouds: "#ffffff" },
+  13: { cam: { keys: [[0, 270, 600, 1.15, 270, 640], [1.8, 260, 600, 1.2, 270, 640], [2.4, 340, 560, 1.5], [5, 345, 560, 1.6]] }, light: { x: 60, y: 150, color: "#fff2c0", rays: 0.7 }, motes: { type: "dust", color: "#fffbe0" }, clouds: "#ffffff", haze: [560, "#f0ffe8"] },
+  14: { cam: { keys: [[0, 270, 610, 1.15], [2.0, 275, 560, 1.7], [5, 279, 520, 2.1]] }, light: { x: 270, y: 520, color: "#c9b0ff", rays: 0.5, bloom: 0.5 }, motes: { type: "stars", color: "#e0d0ff", n: 24 } },
+  15: { cam: { keys: [[0, 270, 600, 1.2], [1.5, 320, 570, 1.7], [3.0, 280, 600, 1.6], [5, 270, 620, 1.15, 270, 640]] }, light: { x: 90, y: 160, color: "#fff2c0", rays: 0.7 }, motes: { type: "leaves", color: "#5fb84a", n: 12 }, clouds: "#ffffff", haze: [700, "#f0ffe0"] },
+  16: { cam: { keys: [[0, 120, 640, 1.9], [1.0, 270, 640, 1.9], [1.7, 420, 640, 1.9], [2.8, 270, 640, 1.15, 270, 650], [5, 270, 640, 1.25, 270, 650]], shake: [0.4, 2.6, 1.2] }, light: { x: 270, y: 640, color: "#ff5a2a", bloom: 0.9 }, motes: { type: "embers", color: "#ff6a2a", n: 34, speed: 1.2 }, haze: [712, "#ff3a1a"] },
+  17: { cam: { keys: [[0, 140, 650, 1.9], [0.7, 140, 650, 1.9], [1.2, 270, 650, 1.9], [1.6, 270, 650, 1.9], [2.1, 400, 650, 1.9], [2.6, 400, 650, 1.9], [3.4, 270, 660, 1.15, 270, 640], [5, 270, 660, 1.25, 270, 640]] }, light: { x: 270, y: 200, color: "#ffe9b0", rays: 0.6 }, motes: { type: "dust", color: "#ffe9b0" } },
+  18: { cam: { keys: [[0, 354, 548, 2.3], [1.5, 354, 548, 2.4], [2.0, 275, 575, 1.5], [2.6, 196, 550, 2.1], [5, 210, 555, 2.2]] }, light: { ...SUN, rays: 1, bloom: 0.9 }, motes: { type: "embers", color: "#ffe066", n: 30 }, clouds: "#ffe6c8", haze: [612, "#ffd6a0"] },
+  19: { cam: { keys: [[0, 275, 575, 1.9], [5, 275, 600, 1.1, 270, 660]] }, light: { ...SUN, rays: 1, bloom: 0.8 }, motes: { type: "dust", color: "#ffd27a" }, clouds: "#ffe6c8", haze: [612, "#ffd6a0"] },
+};
+
 // ---------------- helpers
 const BUB = new Map();
 const B = (key, text, o) => { if (!BUB.has(key)) BUB.set(key, makeBubble($("hudBubbles"), text, o)); return BUB.get(key); };
@@ -113,11 +170,19 @@ const flameAt = (parent, x, y, size) => { const g = el("g", { transform: `transl
 const ground = (parent, fill, y = 712) => el("rect", { x: -20, y, width: 580, height: 300, fill }, parent);
 
 // ---------------- the battlefield
-for (let row = 0; row < 3; row++) for (let i = 0; i < 40; i++) {
-  const x = i * 14 + (row % 2) * 7 - 4, y = 604 - row * 7, h = 10 + (i * 7 % 5);
-  el("path", { d: `M${x} ${y} v-${h}`, stroke: row === 0 ? "#6a3a1a" : "#8a5a34", "stroke-width": 1.6, opacity: 0.7 - row * 0.15 }, $("armies"));
-  if (i % 6 === row) el("path", { d: `M${x} ${y - h} l8 3 l-8 3 Z`, fill: ["#d42a3c", "#2f6fc0", "#ffb630"][row] }, $("armies"));
+for (let i = 0; i < 16; i++) {                 // round trees on the hills
+  const x = -150 + i * 58 + (i % 3) * 9, y = 588 - (i % 2) * 16, r = 14 + (i % 3) * 4;
+  frag($("trees"), `<path d="M${x} ${y} v${r + 10}" stroke="#7a4a1a" stroke-width="4"/><circle cx="${x}" cy="${y - 4}" r="${r}" fill="${i % 2 ? "#3f9a3a" : "#56b84a"}" stroke="#2a6a2a" stroke-width="2"/><circle cx="${x - r * 0.35}" cy="${y - r * 0.45}" r="${r * 0.35}" fill="#8fdc6a" opacity="0.6"/>`);
 }
+for (let row = 2; row >= 0; row--) for (let i = 0; i < 44; i++) {   // two armies of little soldiers
+  const x = -160 + i * 20 + (row % 2) * 10, y = 612 - row * 8, sc = 1 - row * 0.18, left = x < 270;
+  const c = left ? ["#d42a3c", "#ff7a1a", "#ffb630"][row] : ["#2f6fc0", "#6a4ad0", "#1f9a8a"][row];
+  frag($("armies"), `<g transform="translate(${x},${y}) scale(${sc})"><path d="M-5 0 V-12 Q0 -16 5 -12 V0 Z" fill="${c}" stroke="#3a1a10" stroke-width="1.2"/>
+    <circle cy="-17" r="4.2" fill="#c98a5a" stroke="#3a1a10" stroke-width="1"/><path d="M-4.5 -18 Q0 -25 4.5 -18 Z" fill="#ffd04a" stroke="#3a1a10" stroke-width="0.8"/>
+    ${i % 3 === 0 ? `<path d="M7 2 V-30" stroke="#6a4a2a" stroke-width="1.4"/><path d="M7 -30 l-2 5 h4 Z" fill="#ddd"/>` : ""}${i % 7 === row ? `<path d="M7 -30 l12 4 l-12 4 Z" fill="${c}"/>` : ""}</g>`);
+}
+for (let i = 0; i < 6; i++) { const x = 110 + i * 63;
+  frag($("medals"), `<g transform="translate(${x},676)"><circle r="17" fill="#ffb630" stroke="#7a2a0a" stroke-width="2"/><circle r="12" fill="none" stroke="#fff3b0" stroke-width="3" stroke-dasharray="3 2.3"/><circle r="6.5" fill="#d42a3c" stroke="#7a2a0a" stroke-width="1.5"/></g>`); }
 for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; el("path", { d: `M0 0 L${Math.cos(a) * 40} ${Math.sin(a) * 40}` }, $("spokes")); }
 const fK = makePerson($("fieldKrishna"), KRISHNA); fluteInHand(fK);
 const fA = makePerson($("fieldArjun"), ARJUN); bowIn(fA.itemB);
@@ -141,7 +206,7 @@ S[3] = (() => { const g = scene("c3"); el("rect", { width: 540, height: 960, fil
   return { g, draw(lt, t) {
     fl.forEach((f, i) => animFlame(f, t, 1 + 0.15 * Math.sin(t * 3 + i)));
     const off = popK(lt, 1.2, 0.5);
-    posePerson(a, { x: 150, y: 712, s: 0.82, armF: lerp(-20, -75, off), elbow: lerp(-30, 10, off), head: 6, brow: "normal", mouth: "smile", blink: blinkAt(lt, [3.4]) }, t);
+    posePerson(a, { x: 150, y: 712, s: 1.0, armF: lerp(-20, -75, off), elbow: lerp(-30, 10, off), head: 6, brow: "normal", mouth: "smile", blink: blinkAt(lt, [3.4]) }, t);
     sp.forEach((p, i) => { const k = ((lt * 0.7 + i / 10) % 1); p.setAttribute("cx", 300 + Math.sin(i * 7 + lt) * 30); p.setAttribute("cy", 640 - k * 140); fade(p, Math.sin(k * Math.PI) * seg(lt, 0.3, 0.8)); });
   } }; })();
 // 4: the avatar rises when dharma declines
@@ -206,7 +271,7 @@ S[7] = (() => { const g = scene("c7"); el("rect", { width: 540, height: 960, fil
   const pearls = ICON.map(ic => { const p = el("g", {}, g); el("circle", { r: 22, fill: "url(#pearlG)", stroke: "#b8a8d8", "stroke-width": 2 }, p); emoji(p, ic, 22); return p; });
   const th = () => $("thread7");
   return { g, draw(lt, t) {
-    posePerson(k, { x: 270, y: 712, s: 0.8, armF: -40, elbow: -60, mouth: "smile", blink: blinkAt(lt, [2.8]) }, t);
+    posePerson(k, { x: 270, y: 712, s: 0.92, armF: -40, elbow: -60, mouth: "smile", talk: 0.8 }, t);
     const L = th().getTotalLength();
     pearls.forEach((p, i) => { const k2 = easeOut(seg(lt, 0.3 + i * 0.25, 1.0 + i * 0.25)); const pos = th().getPointAtLength(L * (0.08 + i * 0.14) * k2 + 0); at(p, pos.x, pos.y, 0.4 + 0.6 * k2); fade(p, k2); });
   } }; })();
@@ -222,7 +287,7 @@ S[8] = (() => { const g = scene("c8"); el("rect", { width: 540, height: 960, fil
     <ellipse cx="20" cy="-20" rx="72" ry="44" fill="#fff" stroke="#24103a" stroke-width="3"/></g>`);
   const inside = emoji(bubble, "🦚", 34, -16, -20); const word = label(bubble, "कृष्ण", 22, { fill: "#24103a", stroke: "#fff" }); at(word, 34, -12);
   return { g, draw(lt, t) {
-    posePerson(old, { x: 130, y: 712, s: 0.85, sit: true, armF: 20, elbow: -40, head: -10, lookX: 1, lookY: -1.5, brow: "normal", mouth: "smile", blink: blinkAt(lt, [1.4, 3.8]), item: false }, t);
+    posePerson(old, { x: 140, y: 712, s: 1.08, sit: true, armF: 20, elbow: -40, head: -10, lookX: 1, lookY: -1.5, brow: "normal", mouth: "smile", blink: blinkAt(lt, [1.4, 3.8]), item: false }, t);
     animFlame(fl, t, 1 - 0.3 * seg(lt, 3, 4.5));
     const b = popK(lt, 0.9, 0.5); at(bubble, 300, 560, 0.5 + 0.5 * b); fade(bubble, b);
   } }; })();
@@ -233,7 +298,7 @@ S[9] = (() => { const g = scene("c9"); el("rect", { width: 540, height: 960, fil
   const offer = ["🍃", "🌸", "🍎", "💧"].map(e => emoji(g, e, 34));
   const hearts = []; for (let i = 0; i < 5; i++) hearts.push(emoji(g, "💛", 20));
   return { g, draw(lt, t) {
-    posePerson(k, { x: 370, y: 712, s: 0.82, flip: -1, armF: -60, elbow: -40, mouth: lt > 1.6 ? "grin" : "smile", brow: "up", blink: blinkAt(lt, [3.6]) }, t);
+    posePerson(k, { x: 370, y: 712, s: 1.02, flip: -1, armF: -60, elbow: -40, mouth: lt > 1.6 ? "grin" : "smile", brow: "up", talk: lt < 1.6 ? 0.7 : 0 }, t);
     offer.forEach((o, i) => { const t0 = 0.3 + i * 0.6, kk = easeInOut(seg(lt, t0, t0 + 1.0)); const x = lerp(70, 300, kk), y = lerp(560 + i * 30, 690, kk) - Math.sin(kk * Math.PI) * 60; at(o, x, y, 1 - 0.2 * kk); fade(o, seg(lt, t0 - 0.1, t0 + 0.1)); });
     hearts.forEach((h, i) => { const kk = (lt * 0.5 + i / 5) % 1; at(h, 330 + Math.sin(i * 3 + lt) * 40, 600 - kk * 100); fade(h, seg(lt, 2.4, 2.8) * Math.sin(kk * Math.PI)); });
   } }; })();
@@ -281,7 +346,7 @@ S[12] = (() => { const g = scene("c12"); const sky = el("rect", { width: 540, he
     fade(rain, wet * 0.65); fade(sun, 1 - wet); fade(cloud, wet);
     at(sun, 380, 530, 1 + 0.05 * Math.sin(t * 3)); at(cloud, 380, 530);
     drops.forEach((d, i) => { const k = (lt * 2 + i / 16) % 1, x = 140 + (i * 37) % 280; d.setAttribute("d", `M${x} ${520 + k * 190} l-4 12`); fade(d, wet); });
-    posePerson(p, { x: 200, y: 712, s: 0.95, armF: -78, elbow: -70, armB: 0, head: -2, mouth: "smile", brow: "normal", blink: true, item: false }, t);
+    posePerson(p, { x: 200, y: 712, s: 1.05, armF: -78, elbow: -70, armB: 0, head: -2, mouth: "smile", brow: "normal", blink: true, item: false }, t);
     hearts.forEach((h, i) => { const kk = (lt * 0.5 + i / 5) % 1; at(h, 200 + Math.sin(i * 3 + lt) * 50, 560 - kk * 70); fade(h, Math.sin(kk * Math.PI) * 0.9); });
   } }; })();
 // 13: the field and its knower
@@ -291,9 +356,9 @@ S[13] = (() => { const g = scene("c13"); el("rect", { width: 540, height: 960, f
   const glow = el("circle", { cx: 400, cy: 600, r: 90, fill: "url(#soulG)", opacity: 0 }, g);
   const p = makePerson(el("g", {}, g), ARJUN);
   return { g, draw(lt, t) {
-    posePerson(p, { x: 400, y: 712, s: 0.8, flip: -1, armF: -60, elbow: -20, head: 8, lookY: 1.5, mouth: "smile", itemB: false, blink: blinkAt(lt, [3]) }, t);
+    posePerson(p, { x: 400, y: 712, s: 1.0, flip: -1, armF: -60, elbow: -20, head: 8, lookY: 1.5, mouth: "smile", itemB: false, blink: blinkAt(lt, [3]) }, t);
     fade(glow, seg(lt, 2.2, 2.8) * (0.8 + 0.2 * Math.sin(t * 4)));
-  }, tags(lt) { popAt(B("f1", "खेत = शरीर", { size: 19, bg: "#ffd84a" }), lt, 0.5, 5, 170, 520); popAt(B("f2", "जानने वाला = आत्मा ✨", { size: 19 }), lt, 2.2, 5, 360, 500); } }; })();
+  }, tags(lt) { popAt(B("f1", "खेत = शरीर", { size: 19, bg: "#ffd84a" }), lt, 0.5, 2.5, 170, 520); popAt(B("f2", "जानने वाला = आत्मा ✨", { size: 19 }), lt, 2.2, 5, 360, 470); } }; })();
 // 14: the three gunas
 S[14] = (() => { const g = scene("c14"); el("rect", { width: 540, height: 960, fill: "#2a2050" }, g); ground(g, "#3a2f6e");
   const p = makePerson(el("g", {}, g), { skin: "url(#skinA)", shirt: "url(#shirtBlue)" });
@@ -303,19 +368,19 @@ S[14] = (() => { const g = scene("c14"); el("rect", { width: 540, height: 960, f
   return { g, draw(lt, t) {
     let front = 0, best = -9;
     G.forEach((q, i) => { const a = lt * 1.6 + i * Math.PI * 2 / 3, x = 270 + Math.cos(a) * 140, y = 600 + Math.sin(a) * 40; at(q.o, x, y, 0.8 + 0.25 * Math.sin(a)); if (Math.sin(a) > best) { best = Math.sin(a); front = i; } });
-    posePerson(p, { x: 270, y: 712, s: 0.95, armF: [-20, -120, 10][front], elbow: [-30, 40, 0][front], head: [0, -6, 14][front], brow: ["normal", "angry", "sad"][front], mouth: G[front].m, blink: front === 2, item: false }, t);
+    posePerson(p, { x: 270, y: 712, s: 1.08, armF: [-20, -120, 10][front], elbow: [-30, 40, 0][front], head: [0, -6, 14][front], brow: ["normal", "angry", "sad"][front], mouth: G[front].m, blink: front === 2, item: false }, t);
   } }; })();
 // 15: the upside-down tree and the axe of detachment
 S[15] = (() => { const g = scene("c15"); el("rect", { width: 540, height: 960, fill: "url(#dayG)" }, g); ground(g, "url(#grassG2)");
   const tree = frag(g, `<g><path d="M262 500 L262 640 L278 640 L278 500 Z" fill="#8a5a2a" stroke="#5a3418" stroke-width="2"/>
-    <g stroke="#8a5a2a" stroke-width="5" fill="none" stroke-linecap="round"><path d="M268 500 Q240 480 220 488 M272 500 Q300 476 326 486 M270 500 L270 478"/></g>
+    <g stroke="#8a5a2a" stroke-width="6" fill="none" stroke-linecap="round"><path d="M268 500 Q230 470 180 476 Q160 470 150 452 M268 500 Q240 466 228 440 M272 500 Q310 470 360 476 Q380 470 392 452 M272 500 Q300 466 312 440 M270 500 L270 450"/><path d="M180 476 Q170 490 160 488 M360 476 Q372 490 384 488 M228 440 Q216 432 214 420 M312 440 Q324 432 326 420" stroke-width="3"/></g>
     <g fill="#4caf50" stroke="#2a6a2a" stroke-width="2"><circle cx="270" cy="660" r="48"/><circle cx="220" cy="650" r="34"/><circle cx="320" cy="650" r="34"/><circle cx="250" cy="690" r="30"/><circle cx="296" cy="690" r="30"/></g></g>`);
   const split = frag(g, `<path d="M240 560 L300 560" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`);
   const axe = emoji(g, "🪓", 60);
   return { g, draw(lt, t) {
     const sw = Math.max(0, Math.sin(seg(lt, 1.0, 2.8) * Math.PI * 3));
     at(axe, 360 - sw * 30, 560, 1, -40 + sw * 70); fade(axe, seg(lt, 0.4, 0.7));
-    popAt(B("vair", "वैराग्य की कुल्हाड़ी", { size: 18, bg: "#ffd84a" }), lt, 0.6, 4.2, 400, 500);
+    popAt(B("vair", "वैराग्य की कुल्हाड़ी", { size: 18, bg: "#ffd84a" }), lt, 0.6, 4.2, 340, 548);
     const cut = seg(lt, 2.8, 3.4);
     fade(split, cut * (1 - seg(lt, 3.6, 4))); tree.setAttribute("transform", `translate(0,${(easeIn(seg(lt, 3.3, 4.4)) * 200).toFixed(1)}) rotate(${(seg(lt, 3.3, 4.4) * 12).toFixed(1)},270,600)`);
     fade(tree, 1 - seg(lt, 3.8, 4.5));
@@ -370,7 +435,7 @@ function drawField(t) {
   let A = { x: 190, y: 692, s: 0.8, armF: -10, elbow: -10, armB: 6, mouth: "flat", brow: "normal", blink: blinkAt(t, [3.1, 8.4]) };
   fade(fieldSoul, 0); fade(fieldSword, 0); conchFx.forEach(c => fade(c, 0));
   $("fallingBow").setAttribute("opacity", 0);
-  if (t < HOOK_END) { A.head = -4; A.lookX = 1.5; K.mouth = t > 2.2 ? "grin" : "smile"; }
+  if (t < HOOK_END) { A.head = -4; A.lookX = 1.5; K.mouth = t > 2.2 ? "grin" : "smile"; K.armF = -60; K.elbow = -30; K.talk = 0.6; }
   else if (t < chStart(2)) {                    // ch 1: he sees his family, drops the bow, sits down
     const k = t - chStart(1);
     A.brow = "sad"; A.mouth = k > 1 ? "sad" : "flat"; A.head = k > 2.4 ? 14 : 0;
@@ -382,14 +447,14 @@ function drawField(t) {
   } else if (t < chStart(3)) {                  // ch 2: the soul never dies
     const k = t - chStart(2);
     A.sit = true; A.itemB = false; A.brow = "up"; A.head = 4; A.mouth = "flat";
-    K.armF = -110; K.elbow = 20; K.mouth = "smile";
+    K.armF = -110; K.elbow = 20; K.mouth = "smile"; K.talk = 1;
     const sk = popK(k, 0.3, 0.6);
     fieldSoul.setAttribute("cx", 270); fieldSoul.setAttribute("cy", 545); fieldSoul.setAttribute("r", (45 + 6 * Math.sin(t * 5)) * sk); fade(fieldSoul, sk);
     const sw = seg(k, 0.9, 1.6); at(fieldSword, lerp(170, 370, sw), 540, 1, lerp(-40, 40, sw)); fade(fieldSword, sw > 0 && sw < 1 ? 1 : 0);
-    const [c0, c1] = chips2(); popAt(c0, k, 2.4, 5, 175, 500); popAt(c1, k, 3.0, 5, 360, 500);
+    const [c0, c1] = chips2(); popAt(c0, k, 2.4, 5, 205, 505); popAt(c1, k, 3.0, 5, 345, 505);
   } else {                                      // ch 18 + outro: "surrender to me"; Arjun rises with his bow
     const k = t - chStart(18);
-    K.armF = -150; K.elbow = 10; K.mouth = "smile"; K.brow = "normal";
+    K.armF = -115; K.elbow = -25; K.mouth = "smile"; K.brow = "normal"; K.talk = k < 1.8 ? 1 : 0;
     const rise = seg(k, 1.6, 2.2);
     A.sit = rise < 0.5; A.itemB = rise >= 0.5; A.brow = rise > 0.5 ? "angry" : "up"; A.mouth = rise > 0.5 ? "grin" : "flat";
     if (rise >= 0.5) { A.armB = -150 * easeOut(seg(k, 2.0, 2.6)); A.head = -6; }
@@ -403,6 +468,11 @@ function drawField(t) {
 function render(t) {
   const chapter = t < HOOK_END ? 0 : t >= OUTRO ? 19 : Math.floor((t - CH0) / CH_LEN) + 1;
   const onField = [0, 1, 2, 18, 19].includes(chapter);
+  const shot0 = chapter === 0 ? 0 : chapter === 19 ? OUTRO : chStart(chapter);
+  const cam = renderCinema(t, t - shot0, chapter === 0 || chapter === 19 ? 5 : CH_LEN, LOOK[chapter]);
+  // parallax on the battlefield: the sky zooms less than the chariot, the armies in between
+  const par = (id, k) => $(id).setAttribute("transform", `translate(${cam.fx},${cam.fy}) scale(${Math.pow(cam.z, -k).toFixed(4)}) translate(${-cam.fx},${-cam.fy})`);
+  if (onField) { par("fieldSky", 0.6); par("hills", 0.45); par("armies", 0.3); }
   show($("field"), onField);
   BUB.forEach(b => b.setAttribute("opacity", 0));
   if (onField) drawField(t);
