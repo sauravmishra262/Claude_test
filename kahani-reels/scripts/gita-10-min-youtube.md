@@ -1,6 +1,6 @@
 # YouTube long video: भगवद गीता — पूरी कहानी, 10 मिनट में (Hindi)
 
-**Format:** 16:9 (1920×1080), about 12 minutes at the voice speed of the reel (155 words a minute; 1,830 words). Over 8 minutes, so YouTube allows mid-roll ads. Same characters and look as the reel (Krishna, Arjun, the red-and-gold chariot, camera close-ups, light).
+**Format:** 16:9 (1920×1080), about 10 minutes at the voice speed of the reel (155 words a minute). Over 8 minutes, so YouTube allows mid-roll ads. Same characters and look as the reel (Krishna, Arjun, the red-and-gold chariot, camera close-ups, light).
 **Voice (AI Studio style line):** `Warm Hindi storyteller, cinematic and gripping, devotional yet energetic; slow down for the shlokas, speed up for the action`
 **How to record:** AI Studio handles shorter text better, so generate the **4 parts separately** (same voice, same style line) and send me all 4 files. I'll join them and build the video on them.
 
@@ -8,40 +8,40 @@
 1. **Cold open in the middle of the action:** the greatest archer drops his bow and weeps, seconds before the war, not "नमस्ते दोस्तों".
 2. **An open loop in the first 40 seconds:** "the one line for which Krishna spoke the whole Gita" is promised at the start and only paid off in chapter 18, so viewers stay to the end.
 3. **Three acts with a cliffhanger between them:** "what to do" (1–6), "who is Krishna" (7–12), "how to be free" (13–18). Each act ends on a question.
-4. **A modern example in every chapter** (exams, phone scrolling, leaders, food), so it feels like it is about the viewer.
+4. **Modern examples** (exams, phone scrolling, the cinema screen, food), so it feels like it is about the viewer.
 5. **Surprising lines most people don't know:** Krishna taught the Sun first, "among cheats I am gambling", even goodness binds you, the upside-down tree.
-6. **Direct questions to the viewer** (comment prompts at 3:40 and 6:45), which also feed the algorithm.
+6. **Direct questions to the viewer** (comment prompts at about 4:35 and 7:40), which also feed the algorithm.
 7. **A twist ending:** after everything, God doesn't command; he says "think it over, then do as you wish" (18.63).
 
 ## Visual plan (for the animation)
 | Time (approx.) | Section | What we see |
 |---|---|---|
 | 0:00 | Cold open | Fast cuts: conches, arrows on bowstrings, armies charging; freeze; the bow falls in slow motion; Arjun sits and weeps; Krishna's face in light; title card "पूरी गीता — एक कहानी" |
-| 0:40 | Ch 1 | Wide battlefield, conches, chariot rolls to the middle; close-ups on Bhishma and Drona; Arjun's hands shake, the Gandiva slips, he sits |
-| 1:15 | Ch 2 | Krishna close-up, gentle smile; a soul-light leaves old clothes for new; sword / fire / water pass through it; "8 steps to ruin" staircase |
-| 2:15 | Ch 3 | Everything breathing and moving (even sitting still is action); a yajna fire; a leader walking with a crowd copying |
-| 2:45 | Ch 4 | The Sun receiving the teaching; Arjun puzzled; a montage of avatars; the fire of knowledge burning chains |
-| 3:20 | Ch 5 | Lotus leaf, water drops rolling off; scholar, cow, elephant, dog lit by the same light |
-| 3:40 | Ch 6 | One person as both friend and enemy (mirror); a balance scale of food and sleep; the wind; a still lamp flame |
-| 4:20 | Act 2 cliffhanger | Arjun looks at Krishna: "आप हैं कौन?" |
-| 4:30 | Ch 7 | Pearls on a thread made of worlds; water, sun, moon; four kinds of people |
-| 5:00 | Ch 8 | An old man's last thought bubble; a soldier fighting while chanting |
-| 5:20 | Ch 9 | Leaf, flower, fruit, water offered; Krishna smiling; a sinner turning back into light |
-| 5:55 | Ch 10 | Ganga, Himalaya, the sun, then a dice game (surprise); sparks of glory everywhere |
-| 6:25 | Ch 11 | The cosmic form: a thousand suns, many arms and faces, warriors pulled into its mouths; "मैं काल हूँ"; Arjun trembling with folded hands |
-| 7:15 | Ch 12 | The four-step ladder; a devotee calm in sun and rain |
-| 7:45 | Act 3 cliffhanger | The 18-chapter map with 6 chapters left glowing |
-| 7:55 | Ch 13 | A body as a farm field; a cinema screen that doesn't change while the film does |
-| 8:20 | Ch 14 | Three orbs (white, red, dark) orbiting a person scrolling a phone |
-| 8:50 | Ch 15 | The upside-down tree, roots in the sky; the axe of detachment |
-| 9:15 | Ch 16 | Fearless person vs. arrogant person; three burning gates: काम, क्रोध, लोभ |
-| 9:40 | Ch 17 | Three plates of food; speech as gentle light vs. thorns |
-| 10:05 | Ch 18 | "मेरी शरण में आओ"; then the line, slow zoom on Krishna; Arjun rises and lifts the Gandiva |
-| 10:55 | Outro | The chariot at sunrise, "यत्र योगेश्वरः कृष्णो…"; subscribe card |
+| 0:42 | Ch 1 | Wide battlefield, conches, chariot rolls to the middle; close-ups on Bhishma and Drona; Arjun's hands shake, the Gandiva slips, he sits |
+| 1:19 | Ch 2 | Krishna close-up, gentle smile; a soul-light leaves old clothes for new; sword / fire / water pass through it; "8 steps to ruin" staircase |
+| 2:22 | Ch 3 | Everything breathing and moving (even sitting still is action); a yajna fire for selfless work |
+| 2:54 | Ch 4 | The Sun receiving the teaching; Arjun puzzled; a montage of avatars rising when dharma falls |
+| 3:26 | Ch 5 | A forest path vs. a busy city; a lotus leaf, water drops rolling off |
+| 3:43 | Ch 6 | One person as both friend and enemy (mirror); the wind; a still lamp flame |
+| 4:13 | Act 2 cliffhanger | Arjun looks at Krishna: "आप हैं कौन?" |
+| 4:26 | Ch 7 | Pearls on a thread made of worlds; four kinds of people |
+| 4:45 | Ch 8 | An old man's last thought bubble; a soldier fighting while chanting |
+| 5:05 | Ch 9 | Leaf, flower, fruit, water offered; Krishna smiling; a hand of protection |
+| 5:29 | Ch 10 | Ganga, Himalaya, the sun, then a dice game (surprise) |
+| 5:49 | Ch 11 | The cosmic form: a thousand suns, many arms and faces, warriors pulled into its mouths; "मैं काल हूँ"; Arjun trembling with folded hands |
+| 6:33 | Ch 12 | The four-step ladder to God |
+| 6:54 | Act 3 cliffhanger | The 18-chapter map with 6 chapters left glowing |
+| 7:08 | Ch 13 | A body as a farm field; a cinema screen that doesn't change while the film does |
+| 7:26 | Ch 14 | Three orbs (white, red, dark) orbiting a person scrolling a phone |
+| 7:49 | Ch 15 | The upside-down tree, roots in the sky; the axe of detachment |
+| 8:04 | Ch 16 | A fearless person; three burning gates: काम, क्रोध, लोभ |
+| 8:22 | Ch 17 | Three plates of food |
+| 8:36 | Ch 18 | "मेरी शरण में आओ"; then the line, slow zoom on Krishna; Arjun rises and lifts the Gandiva |
+| 9:24 | Outro | The chariot at sunrise, "यत्र योगेश्वरः कृष्णो…"; subscribe card |
 
 ## The script (paste each part separately in AI Studio, spoken words only)
 
-### Part 1: cold open + Act 1 (chapters 1–6), about 5 min
+### Part 1: cold open + Act 1 (chapters 1–6), about 4.2 min
 ```
 युद्ध शुरू होने में बस कुछ ही पल बाकी हैं। शंख बज चुके हैं। तीर कमान पर चढ़ चुके हैं।
 
@@ -61,8 +61,6 @@
 
 उसके हाथ काँपने लगते हैं। मुँह सूख जाता है। और गांडीव — दुनिया का सबसे मशहूर धनुष — उसके हाथ से फिसल जाता है।
 
-दुनिया का सबसे बड़ा योद्धा… रथ में बैठकर रो पड़ता है।
-
 और सच कहें, तो हम सब कभी न कभी अर्जुन बनते हैं। जब फ़ैसला बहुत बड़ा हो… और दिल बहुत भारी।
 
 अर्जुन हार मानकर कहता है — "कृष्ण, मैं आपका शिष्य हूँ। मुझे रास्ता दिखाइए।" और यहीं से… गीता शुरू होती है।
@@ -75,15 +73,13 @@
 
 सोचो — एग्ज़ाम की तैयारी तुम्हारे हाथ में है, रिज़ल्ट नहीं। जिस दिन ये बात समझ आ गई, आधा तनाव वहीं ख़त्म।
 
-और कृष्ण एक चेतावनी भी देते हैं। किसी चीज़ के बारे में बार-बार सोचो, तो उससे लगाव होता है। लगाव से चाहत। चाहत पूरी न हो, तो गुस्सा। गुस्से से भ्रम। भ्रम से याददाश्त जाती है, याददाश्त से बुद्धि… और बुद्धि गई, तो इंसान गया। एक छोटे से ख़याल से बर्बादी तक — बस आठ क़दम।
+और एक चेतावनी — किसी चीज़ के बारे में बार-बार सोचो, तो लगाव होता है। लगाव से चाहत, चाहत से गुस्सा… और गुस्से में इंसान की बुद्धि ही चली जाती है।
 
 अर्जुन पूछता है — "अगर ज्ञान ही सबसे बड़ा है, तो आप मुझे इस भयानक कर्म में क्यों लगा रहे हैं?"
 
 कृष्ण कहते हैं — कोई भी इंसान एक पल के लिए भी बिना कर्म के नहीं रह सकता। साँस लेना भी कर्म है। तो सवाल ये नहीं कि कर्म करें या नहीं। सवाल ये है — किसके लिए करें।
 
 अपने स्वार्थ के लिए किया गया कर्म बाँधता है। सबके भले के लिए किया गया कर्म — यज्ञ बन जाता है।
-
-और एक बात, जो हर लीडर, हर माता-पिता को याद रखनी चाहिए — बड़े लोग जैसा करते हैं, बाकी लोग वैसा ही करते हैं।
 
 फिर कृष्ण एक चौंकाने वाली बात कहते हैं — "ये ज्ञान मैंने सबसे पहले सूर्य देव को दिया था।"
 
@@ -93,28 +89,22 @@
 
 और फिर वो वादा — "यदा यदा हि धर्मस्य…" जब-जब धर्म घटता है और अधर्म बढ़ता है, तब-तब मैं आता हूँ। अच्छे लोगों की रक्षा के लिए, और बुराई के अंत के लिए।
 
-और ज्ञान? ज्ञान ऐसी आग है, जो हर कर्म के बंधन को राख कर देती है।
-
-अब सवाल — सब छोड़कर जंगल चले जाएँ, या दुनिया में रहकर काम करें? कौन सा रास्ता बेहतर?
+सब छोड़कर जंगल चले जाएँ, या दुनिया में रहकर काम करें?
 
 कृष्ण कहते हैं — कमल का पत्ता देखो। पानी में ही रहता है, पर उस पर पानी की एक बूँद नहीं टिकती। दुनिया में रहो, काम करो… पर अंदर से बंधे मत रहो।
 
-और ज्ञानी कौन है? जो एक विद्वान में, एक गाय में, एक हाथी में, एक कुत्ते में — सबमें एक ही आत्मा देखता है।
-
 फिर कृष्ण कहते हैं — इंसान ख़ुद ही अपना सबसे अच्छा दोस्त है… और ख़ुद ही अपना सबसे बड़ा दुश्मन।
-
-न बहुत ज़्यादा खाओ, न भूखे रहो। न बहुत सोओ, न रात भर जागो। संतुलन ही योग है।
 
 अर्जुन ईमानदारी से कहता है — "कृष्ण, मन तो हवा जैसा है। हवा को कोई कैसे पकड़े?"
 
 कृष्ण मानते हैं — "हाँ, मन चंचल है। पर अभ्यास और वैराग्य से, ये वश में आ जाता है।" और ध्यान में बैठा मन ऐसा हो जाता है, जैसे बिना हवा वाली जगह में दीपक की लौ — बिलकुल स्थिर।
 ```
 
-### Part 2: Act 2 (chapters 7–12), about 3.3 min
+### Part 2: Act 2 (chapters 7–12), about 2.7 min
 ```
 यहाँ तक कृष्ण ने बताया — क्या करना है। पर अब अर्जुन के मन में सबसे बड़ा सवाल आता है — "कृष्ण… आप हैं कौन?" और इसका जवाब… गीता का सबसे रोमांचक हिस्सा है।
 
-कृष्ण कहते हैं — ये सारी दुनिया मुझमें ऐसे पिरोई है, जैसे धागे में मोती। पानी में स्वाद मैं हूँ। सूरज और चाँद में रोशनी मैं हूँ।
+कृष्ण कहते हैं — ये सारी दुनिया मुझमें ऐसे पिरोई है, जैसे धागे में मोती।
 
 और चार तरह के लोग भगवान को याद करते हैं — जो दुखी हैं, जो पैसा चाहते हैं, जो जानना चाहते हैं, और जो ज्ञानी हैं। आप इनमें से कौन हैं? सच-सच कमेंट में लिखिए।
 
@@ -122,21 +112,15 @@
 
 पर आख़िरी पल में वही याद आता है, जो पूरी ज़िंदगी याद किया हो। इसलिए कृष्ण कहते हैं — "हर समय मुझे याद करो… और युद्ध करो।" याद भी, और काम भी — दोनों साथ-साथ।
 
-फिर कृष्ण वो बताते हैं, जिसे वो ख़ुद "सबसे गुप्त रहस्य" कहते हैं।
-
 जो मुझे प्रेम से एक पत्ता, एक फूल, एक फल, या थोड़ा सा पानी भी देता है — मैं उसे स्वीकार करता हूँ। भगवान को दाम नहीं चाहिए… भाव चाहिए।
 
 और एक बहुत बड़ा वादा — जो मुझ पर पूरा भरोसा करता है, उसकी ज़रूरतें मैं ख़ुद पूरी करता हूँ, और जो उसके पास है, उसकी रक्षा भी करता हूँ।
-
-यहाँ तक कि सबसे बड़ा पापी भी, अगर सच्चे मन से मेरी ओर मुड़ जाए, तो उसे भी साधु ही मानना चाहिए।
 
 अर्जुन पूछता है — "मैं आपको कहाँ-कहाँ देखूँ?"
 
 कृष्ण कहते हैं — "नदियों में मैं गंगा हूँ। पर्वतों में हिमालय। रोशनियों में सूरज।"
 
 और फिर एक हैरान करने वाली लाइन — "छल करने वालों में… मैं जुआ हूँ।" यानी जहाँ भी कोई ताक़त दिखे, उस ताक़त का स्रोत भी वही एक है।
-
-जहाँ भी कुछ अद्भुत दिखे, समझना — वो मेरे तेज की बस एक चिंगारी है।
 
 अब अर्जुन हिम्मत करके कहता है — "मुझे आपका असली रूप दिखाइए।"
 
@@ -150,14 +134,12 @@
 
 अर्जुन काँप उठता है। हाथ जोड़कर कहता है — "बस, प्रभु… मुझे फिर से आपका वही सौम्य रूप दिखाइए।"
 
-तो सच्चा भक्त कौन है? जो किसी से नफ़रत नहीं करता। सबसे दोस्ती रखता है। जिसके लिए मान-अपमान, सर्दी-गर्मी, सुख-दुख — सब एक जैसे हैं।
-
-और कृष्ण का सबसे प्यारा रास्ता सुनो — मन मुझमें लगाओ। नहीं लगता? तो अभ्यास करो। अभ्यास भी नहीं होता? तो मेरे लिए काम करो। वो भी मुश्किल है? तो बस अपने कर्मों का फल छोड़ दो।
+तो भगवान तक पहुँचें कैसे? कृष्ण का सबसे प्यारा रास्ता सुनो — मन मुझमें लगाओ। नहीं लगता? तो अभ्यास करो। अभ्यास भी नहीं होता? तो मेरे लिए काम करो। वो भी मुश्किल है? तो बस अपने कर्मों का फल छोड़ दो।
 
 देखा? भगवान ने हर इंसान के लिए एक सीढ़ी रखी है। कोई पीछे नहीं छूटता।
 ```
 
-### Part 3: Act 3 (chapters 13–17), about 2.1 min
+### Part 3: Act 3 (chapters 13–17), about 1.7 min
 ```
 अब तक बारह अध्याय। बाकी छह में कृष्ण बताते हैं — हम सच में हैं क्या, हमें बाँधता क्या है… और आज़ादी कैसे मिलती है। और वो आख़िरी लाइन — बस आने ही वाली है।
 
@@ -175,19 +157,13 @@
 
 इसकी शाखाएँ इच्छाओं से बढ़ती ही जाती हैं। और इसे काटने का एक ही हथियार है — वैराग्य की कुल्हाड़ी।
 
-और कृष्ण कहते हैं — मैं सबके दिल में बैठा हूँ। याद रहना, ज्ञान, और भूल जाना — सब मुझसे ही है।
-
 दुनिया में दो तरह के स्वभाव हैं — दैवी और आसुरी। और दैवी गुणों की लिस्ट में सबसे पहला गुण है — अभय। यानी निडरता।
-
-आसुरी इंसान सोचता है — "आज ये मिला, कल वो मिलेगा। मैं ही सबसे बड़ा हूँ।"
 
 और फिर कृष्ण साफ़ चेतावनी देते हैं — नर्क के तीन दरवाज़े हैं। काम, क्रोध और लोभ। इन तीनों को छोड़ दो।
 
 कृष्ण कहते हैं — जैसी तुम्हारी श्रद्धा, वैसे तुम।
 
 और तुम्हारा खाना भी तुम्हारे बारे में बताता है। ताज़ा, रसीला, सेहतमंद — सात्त्विक। बहुत तीखा, बहुत खट्टा, बहुत नमकीन — राजसिक। बासी, बेस्वाद, जूठा — तामसिक।
-
-बोलने का भी एक तप होता है — ऐसी बात बोलो जो सच हो, प्यारी हो, फ़ायदेमंद हो… और किसी को चोट न पहुँचाए।
 ```
 
 ### Part 4: chapter 18 + outro, about 1.3 min
@@ -218,7 +194,7 @@
 ## Sources (so every line stays true to the text)
 Cold open: 1.20, 1.47; 700 verses in 18 chapters.
 1: 1.21–1.47 (1.29–30: hands shake, the Gandiva slips) · 2: 2.7, 2.11, 2.20, 2.22, 2.23, 2.47, 2.62–63 ·
-3: 3.1, 3.5, 3.9–13, 3.21 · 4: 4.1, 4.4–5, 4.7–8, 4.37 · 5: 5.1–2, 5.10, 5.18 · 6: 6.5–6, 6.16–17, 6.19, 6.34–35 ·
-7: 7.7–8, 7.16 · 8: 8.5–7 · 9: 9.2, 9.22, 9.26, 9.30 · 10: 10.21, 10.25, 10.31, 10.36, 10.41 ·
-11: 11.8, 11.12, 11.16, 11.26–27, 11.32–33, 11.45–51 · 12: 12.8–11, 12.13–19 · 13: 13.1–2 · 14: 14.5–8, 14.20 ·
-15: 15.1–3, 15.15 · 16: 16.1–3, 16.13–14, 16.21 · 17: 17.3, 17.8–10, 17.15 · 18: 18.63, 18.66, 18.73, 18.78.
+3: 3.1, 3.5, 3.9–13 · 4: 4.1, 4.4–5, 4.7–8 · 5: 5.1–2, 5.10 · 6: 6.5–6, 6.19, 6.34–35 ·
+7: 7.7, 7.16 · 8: 8.5–7 · 9: 9.22, 9.26 · 10: 10.21, 10.25, 10.31, 10.36 ·
+11: 11.8, 11.12, 11.16, 11.26–27, 11.32–33, 11.45–51 · 12: 12.8–11 · 13: 13.1–2 · 14: 14.5–8, 14.20 ·
+15: 15.1–3 · 16: 16.1–3, 16.21 · 17: 17.3, 17.8–10 · 18: 18.63, 18.66, 18.73, 18.78.
