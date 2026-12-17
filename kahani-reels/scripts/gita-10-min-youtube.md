@@ -5,7 +5,7 @@
 **How to record:** AI Studio handles shorter text better, so generate the **4 parts separately** (same voice, same style line) and send me all 4 files. I'll join them and build the video on them.
 
 ## Why people won't skip (what the script does)
-1. **Cold open with a shock fact** (Oppenheimer and the atom bomb quoting the Gita), not "नमस्ते दोस्तों".
+1. **Cold open in the middle of the action:** the greatest archer drops his bow and weeps, seconds before the war, not "नमस्ते दोस्तों".
 2. **An open loop in the first 40 seconds:** "the one line for which Krishna spoke the whole Gita" is promised at the start and only paid off in chapter 18, so viewers stay to the end.
 3. **Three acts with a cliffhanger between them:** "what to do" (1–6), "who is Krishna" (7–12), "how to be free" (13–18). Each act ends on a question.
 4. **A modern example in every chapter** (exams, phone scrolling, leaders, food), so it feels like it is about the viewer.
@@ -16,7 +16,7 @@
 ## Visual plan (for the animation)
 | Time (approx.) | Section | What we see |
 |---|---|---|
-| 0:00 | Cold open | Desert at dawn, a blinding flash, a mushroom cloud in silhouette, then the screen fills with the Gita's light; title card "पूरी गीता — 10 मिनट में" |
+| 0:00 | Cold open | Fast cuts: conches, arrows on bowstrings, armies charging; freeze; the bow falls in slow motion; Arjun sits and weeps; Krishna's face in light; title card "पूरी गीता — एक कहानी" |
 | 0:40 | Ch 1 | Wide battlefield, conches, chariot rolls to the middle; close-ups on Bhishma and Drona; Arjun's hands shake, the Gandiva slips, he sits |
 | 1:15 | Ch 2 | Krishna close-up, gentle smile; a soul-light leaves old clothes for new; sword / fire / water pass through it; "8 steps to ruin" staircase |
 | 2:15 | Ch 3 | Everything breathing and moving (even sitting still is action); a yajna fire; a leader walking with a crowd copying |
@@ -43,13 +43,15 @@
 
 ### Part 1: cold open + Act 1 (chapters 1–6), about 5 min
 ```
-16 जुलाई 1945। अमेरिका का एक रेगिस्तान। सुबह होने से पहले… दुनिया का पहला परमाणु बम फटता है। आसमान में ऐसी रोशनी, जैसे हज़ार सूरज एक साथ उग आए हों।
+युद्ध शुरू होने में बस कुछ ही पल बाकी हैं। शंख बज चुके हैं। तीर कमान पर चढ़ चुके हैं।
 
-उसे बनाने वाले वैज्ञानिक, ओपेनहाइमर, को उस पल एक ही चीज़ याद आई — भगवद गीता का एक श्लोक। "मैं काल हूँ… लोकों का नाश करने वाला।"
+और तभी… दुनिया का सबसे बड़ा धनुर्धर अपना धनुष नीचे रख देता है। और रथ में बैठकर रो पड़ता है।
 
-सोचो… हज़ारों साल पुरानी एक किताब, जो दुनिया के सबसे मशहूर वैज्ञानिकों में से एक के दिमाग़ में बसी थी। आख़िर ऐसा क्या है गीता में?
+उस पल उसके सारथी ने उससे जो बातें कहीं — हज़ारों साल बाद भी, करोड़ों लोग उन्हें रोज़ पढ़ते हैं। हम उसे कहते हैं — भगवद गीता।
 
-आज, अगले दस मिनट में — पूरी गीता, सभी अठारह अध्याय, एक कहानी की तरह। और वीडियो के आख़िर में, वो एक लाइन… जिसके लिए कृष्ण ने पूरी गीता कही। जो ज़्यादातर लोग जानते ही नहीं।
+सात सौ श्लोक। अठारह अध्याय। और आज, अगले कुछ मिनटों में — पूरी गीता, एक कहानी की तरह।
+
+और वीडियो के आख़िर में, वो एक लाइन… जिसके लिए कृष्ण ने पूरी गीता कही। जो ज़्यादातर लोग जानते ही नहीं।
 
 तो चलो… कुरुक्षेत्र।
 
@@ -144,7 +146,7 @@
 
 और अर्जुन देखता है — भीष्म, द्रोण, सारे योद्धा… उस रूप के मुँह में समाते जा रहे हैं।
 
-तब कृष्ण वो लाइन कहते हैं, जो ओपेनहाइमर को याद आई थी — "मैं काल हूँ, लोकों का नाश करने वाला।" जो होना है, वो तय हो चुका है। तुम बस निमित्त बनो।
+तब कृष्ण कहते हैं — "मैं काल हूँ… लोकों का नाश करने वाला।" जो होना है, वो तय हो चुका है। तुम बस निमित्त बनो।
 
 अर्जुन काँप उठता है। हाथ जोड़कर कहता है — "बस, प्रभु… मुझे फिर से आपका वही सौम्य रूप दिखाइए।"
 
@@ -214,7 +216,7 @@
 ```
 
 ## Sources (so every line stays true to the text)
-Cold open: Oppenheimer, Trinity test, 16 July 1945; he said 11.32 came to his mind (and 11.12, "a thousand suns").
+Cold open: 1.20, 1.47; 700 verses in 18 chapters.
 1: 1.21–1.47 (1.29–30: hands shake, the Gandiva slips) · 2: 2.7, 2.11, 2.20, 2.22, 2.23, 2.47, 2.62–63 ·
 3: 3.1, 3.5, 3.9–13, 3.21 · 4: 4.1, 4.4–5, 4.7–8, 4.37 · 5: 5.1–2, 5.10, 5.18 · 6: 6.5–6, 6.16–17, 6.19, 6.34–35 ·
 7: 7.7–8, 7.16 · 8: 8.5–7 · 9: 9.2, 9.22, 9.26, 9.30 · 10: 10.21, 10.25, 10.31, 10.36, 10.41 ·
