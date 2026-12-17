@@ -14,6 +14,10 @@ const PEOPLE_DEFS = `
   <radialGradient id="piggyG" cx="0.38" cy="0.3" r="0.85"><stop offset="0" stop-color="#b9a4ff"/><stop offset="0.6" stop-color="#7d5ce0"/><stop offset="1" stop-color="#4f33a8"/></radialGradient>
   <radialGradient id="coinG" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff2a8"/><stop offset="0.5" stop-color="#ffc23d"/><stop offset="1" stop-color="#c98a10"/></radialGradient>
   <linearGradient id="boxG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4f63"/><stop offset="1" stop-color="#1e2130"/></linearGradient>
+  <radialGradient id="krishnaSkin" cx="0.4" cy="0.3" r="0.85"><stop offset="0" stop-color="#8fb8ff"/><stop offset="0.6" stop-color="#4f7fd6"/><stop offset="1" stop-color="#34589e"/></radialGradient>
+  <linearGradient id="pitambar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe066"/><stop offset="0.6" stop-color="#ffc23d"/><stop offset="1" stop-color="#e09000"/></linearGradient>
+  <linearGradient id="arjunDhoti" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2f2f6"/><stop offset="1" stop-color="#c9cfdc"/></linearGradient>
+  <linearGradient id="armorG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="0.5" stop-color="#e8b040"/><stop offset="1" stop-color="#a8701a"/></linearGradient>
   <linearGradient id="woodG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a50"/><stop offset="1" stop-color="#8a5428"/></linearGradient>`;
 (function addPeopleDefs() { const d = el("defs", {}, null); d.innerHTML = PEOPLE_DEFS; $("svg").insertBefore(d, $("svg").firstChild); })();
 
@@ -21,28 +25,55 @@ const PEOPLE_DEFS = `
 // o: { skin, shirt, pants, hair: "neat"|"side", mustache, vest (sleeveless vest + gamcha), lungi, grey }
 function makePerson(parent, o = {}) {
   const root = el("g", {}, parent), p = { root };
-  const skin = o.skin || "url(#skinA)", line = "#4a2a18", hairC = o.grey ? "#b8b4c0" : "url(#hairG)";
+  const skin = o.skin || "url(#skinA)", line = o.line || "#4a2a18", hairC = o.grey ? "#b8b4c0" : "url(#hairG)";
+  const legsG = el("g", {}, root);
+  p.up = el("g", {}, root);
+  const upRoot = p.up;
   const limb = (d, c, w) => `<path d="${d}" stroke="${line}" stroke-width="${w + 4}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   // back arm (behind the body): shoulder (-13,-142)
-  p.armB = el("g", {}, root);
-  frag(p.armB, limb("M-13 -142 Q-19 -118 -16 -96", o.vest ? skin : o.shirt || "url(#shirtBlue)", 13) +
+  if (o.longHair) frag(upRoot, `<path d="M-14 -214 C-38 -196 -40 -164 -30 -140 C-24 -132 -14 -140 -12 -154 Z" fill="url(#hairG)"/>`);
+  p.armB = el("g", {}, upRoot);
+  const sleeve = o.vest || o.bare || o.armor ? skin : o.shirt || "url(#shirtBlue)";
+  frag(p.armB, limb("M-13 -142 Q-19 -118 -16 -96", sleeve, 13) + (o.bare || o.armor ? `<path d="M-22 -128 L-10 -126" stroke="url(#goldG)" stroke-width="4" stroke-linecap="round"/>` : "") +
     `<circle cx="-16" cy="-92" r="7" fill="${skin}" stroke="${line}" stroke-width="2"/>`);
+  p.itemB = el("g", { transform: "translate(-16,-92)" }, p.armB);
   // legs
   const pants = o.pants || "url(#jeansG)";
-  if (o.lungi) {
-    frag(root, limb("M-6 -60 L-8 -8", skin, 10) + limb("M8 -60 L11 -8", skin, 10) +
+  p.legs = { stand: el("g", {}, legsG), sit: el("g", {}, legsG) };
+  const LG = p.legs.stand;
+  if (o.dhoti) {
+    frag(LG, limb("M-7 -40 L-9 -8", skin, 10) + limb("M9 -40 L12 -8", skin, 10) +
+      `<path d="M-25 -94 L25 -94 L30 -34 Q18 -28 10 -34 L3 -60 L-4 -34 Q-14 -28 -28 -34 Z" fill="${o.dhoti}" stroke="${line}" stroke-width="2.2"/>
+       <path d="M-27 -36 Q-14 -30 -4 -36 M10 -36 Q18 -30 29 -36" stroke="url(#goldG)" stroke-width="3" fill="none"/>
+       <path d="M-14 -88 Q-18 -60 -22 -38 M14 -88 Q18 -60 22 -38 M2 -90 L1 -64" stroke="#000" stroke-width="1.4" fill="none" opacity="0.18"/>
+       <path d="M-12 -12 h8 M6 -12 h9" stroke="url(#goldG)" stroke-width="3"/>`);
+  } else if (o.lungi) {
+    frag(LG, limb("M-6 -60 L-8 -8", skin, 10) + limb("M8 -60 L11 -8", skin, 10) +
       `<path d="M-24 -92 L24 -92 L28 -26 Q0 -20 -26 -26 Z" fill="${o.lungi}" stroke="${line}" stroke-width="2.2"/>
        <path d="M-25 -40 Q0 -34 27 -40 M-25 -52 Q0 -46 27 -52" stroke="#ffe07a" stroke-width="2" fill="none" opacity="0.8"/>`);
   } else {
-    frag(root, limb("M-8 -90 Q-6 -46 -9 -10", pants, 17) + limb("M9 -90 Q14 -46 12 -10", pants, 17) +
+    frag(LG, limb("M-8 -90 Q-6 -46 -9 -10", pants, 17) + limb("M9 -90 Q14 -46 12 -10", pants, 17) +
       `<path d="M3 -84 Q5 -60 4 -40" stroke="#1a2440" stroke-width="1.5" fill="none" opacity="0.5"/>`);
   }
-  frag(root, `<path d="M-20 -8 Q-20 -16 -10 -15 L1 -14 Q4 -6 1 0 L-18 0 Q-22 -2 -20 -8 Z" fill="#3a2a22" stroke="${line}" stroke-width="1.8"/>
-    <path d="M3 -8 Q3 -16 13 -15 L26 -13 Q30 -6 27 0 L5 0 Q1 -2 3 -8 Z" fill="#4a362c" stroke="${line}" stroke-width="1.8"/>`);
+  frag(LG, `<path d="M-20 -8 Q-20 -16 -10 -15 L1 -14 Q4 -6 1 0 L-18 0 Q-22 -2 -20 -8 Z" fill="${o.barefoot ? skin : "#3a2a22"}" stroke="${line}" stroke-width="1.8"/>
+    <path d="M3 -8 Q3 -16 13 -15 L26 -13 Q30 -6 27 0 L5 0 Q1 -2 3 -8 Z" fill="${o.barefoot ? skin : "#4a362c"}" stroke="${line}" stroke-width="1.8"/>`);
+  // sitting cross-legged (the upper body drops by 66)
+  frag(p.legs.sit, `<path d="M-44 -4 Q-30 -30 2 -22 Q34 -32 46 -6 Q40 4 2 0 Q-36 4 -44 -4 Z" fill="${o.dhoti || o.lungi || pants}" stroke="${line}" stroke-width="2.2"/>
+    <ellipse cx="38" cy="-6" rx="10" ry="5.5" fill="${skin}" stroke="${line}" stroke-width="1.6"/><ellipse cx="-34" cy="-7" rx="10" ry="5.5" fill="${skin}" stroke="${line}" stroke-width="1.6"/>
+    <path d="M-30 -14 Q2 -8 34 -16" stroke="url(#goldG)" stroke-width="2.5" fill="none" opacity="${o.dhoti ? 1 : 0}"/>`);
   // torso
-  p.body = el("g", {}, root);
-  if (o.vest) {
+  p.body = el("g", {}, upRoot);
+  if (o.bare || o.armor) {
+    frag(p.body, `<path d="M-23 -150 Q-29 -120 -24 -88 L24 -88 Q29 -120 23 -150 Q0 -158 -23 -150 Z" fill="${skin}" stroke="${line}" stroke-width="2.4"/>
+      <path d="M18 -148 Q26 -120 22 -92" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.25"/>` +
+      (o.armor ? `<path d="M-20 -146 Q0 -138 20 -146 L22 -96 Q0 -88 -22 -96 Z" fill="url(#armorG)" stroke="#8a5a10" stroke-width="2"/>
+        <path d="M-12 -128 Q0 -120 12 -128 M-14 -112 Q0 -104 14 -112" stroke="#8a5a10" stroke-width="1.8" fill="none"/><circle cx="0" cy="-134" r="4" fill="#d42a3c" stroke="#fff3b0" stroke-width="1.2"/>`
+      : `<path d="M-18 -148 Q0 -126 18 -148" stroke="url(#goldG)" stroke-width="4" fill="none"/><path d="M-12 -146 Q0 -118 12 -146" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="1 3"/>
+        <path d="M0 -122 l5 7 l-5 7 l-5 -7 Z" fill="#2fa36b" stroke="url(#goldG)" stroke-width="2"/>`) +
+      `<path d="M-24 -150 Q-2 -132 22 -96 L19 -88 Q-6 -122 -27 -140 Z" fill="${o.sash || "url(#shawlG)"}" stroke="${line}" stroke-width="1.2"/>
+       <path d="M-26 -92 L26 -92" stroke="#c0262d" stroke-width="7"/><path d="M-26 -92 L26 -92" stroke="#ffd56a" stroke-width="2" stroke-dasharray="2 4"/>`);
+  } else if (o.vest) {
     frag(p.body, `<path d="M-22 -150 Q-29 -120 -24 -88 L24 -88 Q29 -120 22 -150 Q0 -158 -22 -150 Z" fill="${skin}" stroke="${line}" stroke-width="2.4"/>
       <path d="M-18 -149 Q-24 -120 -21 -88 L21 -88 Q25 -120 18 -149 Q12 -130 0 -128 Q-12 -130 -18 -149 Z" fill="url(#shirtVest)" stroke="#9aa2b4" stroke-width="1.6"/>
       <path d="M-24 -150 Q-4 -138 4 -112 Q6 -100 2 -90" stroke="#e8541b" stroke-width="7" fill="none" stroke-linecap="round"/>
@@ -57,7 +88,7 @@ function makePerson(parent, o = {}) {
       <path d="M-24 -90 L25 -90" stroke="#3a2a22" stroke-width="5"/><rect x="-3" y="-93" width="8" height="6" fill="#d9b25a"/>`);
   }
   // head: pivot at the neck (2,-150)
-  p.head = el("g", {}, root);
+  p.head = el("g", {}, upRoot);
   frag(p.head, `<path d="M-6 -160 L-6 -146 L10 -146 L10 -160 Z" fill="${skin}" stroke="${line}" stroke-width="2"/>`);
   if (o.hair === "side" || o.grey) frag(p.head, `<path d="M-22 -196 Q-28 -176 -18 -160 Q-26 -180 -14 -196 Z" fill="${hairC}"/>`);
   frag(p.head, `<ellipse cx="-14" cy="-176" rx="6" ry="8" fill="${skin}" stroke="${line}" stroke-width="2"/>
@@ -89,11 +120,23 @@ function makePerson(parent, o = {}) {
     open: frag(p.face, `<ellipse cx="18.5" cy="-157" rx="5" ry="6" fill="#5a1a10" stroke="${line}" stroke-width="1.4"/><ellipse cx="18.5" cy="-154" rx="3" ry="2" fill="#ff7a8a"/>`) };
   if (o.glasses) frag(p.face, `<g fill="none" stroke="#1a1210" stroke-width="2"><circle cx="10" cy="-186" r="7"/><circle cx="24" cy="-186" r="6.5"/><path d="M17 -186 h0.5 M3 -187 L-10 -184"/></g>`);
   // front arm: shoulder (15,-142) -> elbow (19,-116) -> hand (21,-92)
-  p.armF = el("g", {}, root);
-  frag(p.armF, limb("M15 -142 Q20 -130 19 -116", o.vest ? skin : o.shirt || "url(#shirtBlue)", 13));
+  // crowns
+  if (o.crown === "feather") frag(p.head, `<path d="M-12 -206 Q8 -214 30 -206 L30 -214 Q8 -222 -12 -214 Z" fill="url(#goldG)" stroke="#9a6200" stroke-width="1.5"/>
+      <path d="M-8 -214 L-4 -236 L6 -226 L12 -246 L18 -226 L26 -234 L28 -214 Q8 -222 -8 -214 Z" fill="url(#goldG)" stroke="#9a6200" stroke-width="2"/>
+      <circle cx="12" cy="-226" r="4" fill="#d42a3c" stroke="#fff3b0" stroke-width="1.2"/>
+      <g transform="translate(-4,-232) rotate(-22)"><path d="M0 0 Q-6 -26 0 -48 Q8 -26 0 0 Z" fill="#2fa36b" stroke="#145a3a" stroke-width="1.4"/>
+        <ellipse cx="0" cy="-34" rx="5.5" ry="7" fill="#1f6fd0"/><ellipse cx="0" cy="-34" rx="3" ry="4" fill="#0a2a6a"/><circle cx="0" cy="-35" r="1.4" fill="#ffd84a"/></g>`);
+  if (o.crown === "tall") frag(p.head, `<path d="M-14 -206 Q8 -214 30 -206 L30 -214 Q8 -222 -14 -214 Z" fill="url(#goldG)" stroke="#9a6200" stroke-width="1.5"/>
+      <path d="M-11 -214 L-7 -234 Q8 -246 24 -234 L28 -214 Q8 -222 -11 -214 Z" fill="url(#goldG)" stroke="#9a6200" stroke-width="2"/>
+      <path d="M-4 -232 L8 -252 L20 -232" fill="url(#goldG)" stroke="#9a6200" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="-254" r="3.5" fill="url(#goldG)"/>
+      <path d="M-11 -218 Q8 -226 28 -218" stroke="#fff" stroke-width="1.6" stroke-dasharray="1.5 3" fill="none"/>
+      <path d="M2 -240 L0 -222" stroke="#fff7d0" stroke-width="2" opacity="0.7"/><circle cx="9" cy="-228" r="4.5" fill="#d42a3c" stroke="#fff3b0" stroke-width="1.2"/>`);
+  if (o.crown) frag(p.head, `<circle cx="-14" cy="-166" r="4" fill="none" stroke="url(#goldG)" stroke-width="2.6"/>`);
+  p.armF = el("g", {}, upRoot);
+  frag(p.armF, limb("M15 -142 Q20 -130 19 -116", sleeve, 13) + (o.bare || o.armor ? `<path d="M12 -128 L25 -126" stroke="url(#goldG)" stroke-width="4" stroke-linecap="round"/>` : ""));
   p.fore = el("g", {}, p.armF);
-  frag(p.fore, limb("M19 -116 Q21 -104 21 -94", o.vest ? skin : o.shirt || "url(#shirtBlue)", 12));
-  if (!o.vest) frag(p.fore, `<path d="M15 -108 L27 -106" stroke="${line}" stroke-width="1.5" opacity="0.4"/>`);
+  frag(p.fore, limb("M19 -116 Q21 -104 21 -94", sleeve, 12) + (o.bare || o.armor ? `<path d="M15 -100 L27 -99" stroke="url(#goldG)" stroke-width="3.5" stroke-linecap="round"/>` : ""));
+  if (!o.vest && !o.bare && !o.armor) frag(p.fore, `<path d="M15 -108 L27 -106" stroke="${line}" stroke-width="1.5" opacity="0.4"/>`);
   p.hand = el("g", { transform: "translate(21,-90)" }, p.fore);
   p.item = el("g", {}, p.hand);
   frag(p.hand, `<circle r="7" fill="${skin}" stroke="${line}" stroke-width="2"/><path d="M3 -4 Q8 -3 7 2" stroke="${line}" stroke-width="1.3" fill="none"/>`);
@@ -104,6 +147,8 @@ function posePerson(p, s, t) {
   const bob = s.bob ? Math.abs(Math.sin(t * s.bob)) * 4 : 0;
   p.root.setAttribute("transform", `translate(${s.x},${s.y - bob}) scale(${s.s * (s.flip || 1)},${s.s}) rotate(${s.lean || 0},0,-20)`);
   p.root.setAttribute("opacity", s.visible === false ? 0 : (s.opacity ?? 1));
+  show(p.legs.stand, !s.sit); show(p.legs.sit, !!s.sit);
+  p.up.setAttribute("transform", s.sit ? "translate(0,66)" : "");
   p.armF.setAttribute("transform", `rotate(${s.armF || 0},15,-142)`);
   p.fore.setAttribute("transform", `rotate(${s.elbow || 0},19,-116)`);
   p.armB.setAttribute("transform", `rotate(${s.armB || 0},-13,-142)`);
@@ -113,6 +158,7 @@ function posePerson(p, s, t) {
   for (const k in p.brows) show(p.brows[k], k === (s.brow || "normal"));
   for (const k in p.mouths) show(p.mouths[k], k === (s.mouth || "smile"));
   p.item.setAttribute("opacity", s.item === false ? 0 : 1);
+  p.itemB.setAttribute("opacity", s.itemB === false ? 0 : 1);
 }
 const blinkAt = (t, list) => list.some(b => t > b && t < b + 0.13);
 
@@ -175,3 +221,17 @@ function popAt(g, t, t0, t1, x, y, sc = 1) {
   g.setAttribute("opacity", (k * out).toFixed(3));
   g.setAttribute("transform", `translate(${x},${y}) scale(${((0.5 + 0.5 * backOut(k)) * sc).toFixed(3)})`);
 }
+
+// Krishna's flute (front hand) and Arjun's bow (either hand: p.item or p.itemB)
+function fluteInHand(p) {
+  return frag(p.item, `<g transform="rotate(-70)"><rect x="-4" y="-46" width="8" height="70" rx="4" fill="#8a5a2a" stroke="#4a2a10" stroke-width="1.5"/>
+    <g fill="#2a1408"><circle cx="0" cy="-34" r="1.6"/><circle cx="0" cy="-24" r="1.6"/><circle cx="0" cy="-14" r="1.6"/><circle cx="0" cy="-4" r="1.6"/></g>
+    <path d="M-4 10 h8 M-4 16 h8" stroke="url(#goldG)" stroke-width="2.5"/><path d="M0 20 q8 8 2 16" stroke="#d42a3c" stroke-width="2" fill="none"/></g>`);
+}
+function bowIn(g) {
+  return frag(g, `<g><path d="M-6 -82 Q-60 0 -6 82" stroke="url(#bowG)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="-6" cy="-82" r="4" fill="url(#goldG)"/><circle cx="-6" cy="82" r="4" fill="url(#goldG)"/>
+    <path d="M-6 -82 L-6 82" stroke="#f3e6c8" stroke-width="1.4"/><path d="M-36 -6 h8 M-36 6 h8" stroke="url(#goldG)" stroke-width="3"/></g>`);
+}
+const KRISHNA = { skin: "url(#krishnaSkin)", line: "#24306a", bare: true, dhoti: "url(#pitambar)", crown: "feather", longHair: true, barefoot: true };
+const ARJUN = { skin: "url(#skinA)", armor: true, dhoti: "url(#arjunDhoti)", crown: "tall", longHair: true, sash: "url(#shawlG)" };

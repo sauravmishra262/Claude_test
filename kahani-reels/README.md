@@ -14,6 +14,8 @@ Animated short story reels (Hindi and English): vertical 1080×1920 MP4s, ready 
 | `out/hanuman-leap-science-vo.mp4` (+ `.srt`) | The same reel with the voiceover: each shot stretched to its voice line, music ducked under the voice | 49 s |
 | `out/upi-free-money.mp4` | Money Secrets: UPI is free… so how do UPI apps make money? Soundbox rent, loans, products, scratch-card ads, small fees, your data | 50 s |
 | `out/upi-free-money-vo.mp4` (+ `.srt`) | The same reel with the voiceover | 54 s |
+| `out/gita-100-seconds.mp4` | पूरी भगवद गीता 100 सेकंड में (Hindi): hook, all 18 chapters with a chapter counter and countdown timer, outro | 100 s |
+| `out/gita-100-seconds-vo.mp4` (+ `.srt`) | The same reel with the Hindi voiceover | 95 s |
 
 ## How it works
 - `pyaasa-kauwa.html`, `monkey-crocodile.html`, `squirrel-ram-setu.html`: each reel is an SVG scene animated by `render(t)`. Open it in a browser for a live, looping preview.

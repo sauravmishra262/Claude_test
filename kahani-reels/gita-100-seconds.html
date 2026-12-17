@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>पूरी भगवद गीता — सिर्फ़ 100 सेकंड में — Kahani Reel</title>
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; }
+  svg { display: block; }
+  text { font-family: "Baloo 2", "Noto Color Emoji", sans-serif; }
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="svg" width="540" height="960" viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a4a"/><stop offset="0.45" stop-color="#ffc07a"/><stop offset="0.7" stop-color="#ffe0aa"/></linearGradient>
+    <linearGradient id="fieldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a860"/><stop offset="1" stop-color="#9a6a34"/></linearGradient>
+    <linearGradient id="dayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb4ee"/><stop offset="0.7" stop-color="#bfe2ff"/><stop offset="1" stop-color="#eaf6ff"/></linearGradient>
+    <linearGradient id="cosmicG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0820"/><stop offset="0.6" stop-color="#2a1458"/><stop offset="1" stop-color="#4a1a6a"/></linearGradient>
+    <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb4d8"/><stop offset="1" stop-color="#1f6a96"/></linearGradient>
+    <linearGradient id="templeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#f2a860"/></linearGradient>
+    <linearGradient id="hellG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14060e"/><stop offset="1" stop-color="#3a0a14"/></linearGradient>
+    <linearGradient id="grassG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc45a"/><stop offset="1" stop-color="#4a8a2a"/></linearGradient>
+    <linearGradient id="chariotG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b040"/><stop offset="1" stop-color="#a8701a"/></linearGradient>
+    <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c8d6ea"/></linearGradient>
+    <radialGradient id="soulG"><stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#fff3b0"/><stop offset="0.7" stop-color="#ffcf4a" stop-opacity="0.5"/><stop offset="1" stop-color="#ff9a1a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sunSmall"><stop offset="0" stop-color="#fffbe0"/><stop offset="0.4" stop-color="#ffe066" stop-opacity="0.9"/><stop offset="1" stop-color="#ff9a1a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pearlG" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8d2e8"/></radialGradient>
+    <radialGradient id="leafPad" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#8fd06a"/><stop offset="1" stop-color="#3a8a3a"/></radialGradient>
+    <radialGradient id="doorGlow"><stop offset="0" stop-color="#ff5a2a" stop-opacity="0.9"/><stop offset="1" stop-color="#ff2a00" stop-opacity="0"/></radialGradient>
+    <radialGradient id="plateG" cx="0.5" cy="0.4" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6dbe4"/></radialGradient>
+  </defs>
+
+  <!-- the battlefield + chariot (hook, chapters 1, 2 and 18, the end) -->
+  <g id="field">
+    <rect width="540" height="960" fill="url(#duskSky)"/>
+    <circle cx="410" cy="250" r="120" fill="url(#sunSmall)" opacity="0.8"/>
+    <g id="armies"></g>
+    <rect y="612" width="540" height="360" fill="url(#fieldG)"/>
+    <path d="M0 612 H540" stroke="#b8844a" stroke-width="3"/>
+    <rect y="600" width="540" height="22" fill="#ffe0aa" opacity="0.5" filter="url(#soft)"/>
+    <g id="chariot">
+      <path d="M96 700 L96 290" stroke="#7a4a1a" stroke-width="6"/>
+      <path id="flag" d="M99 292 L180 312 L99 338 Z" fill="#ff7a1a" stroke="#a8400a" stroke-width="2"/>
+      <text x="124" y="324" font-size="20">🐒</text>
+      <path d="M86 690 L440 690 L456 712 L70 712 Z" fill="url(#chariotG)" stroke="#7a4a10" stroke-width="3"/>
+      <path d="M86 700 H444" stroke="#d42a3c" stroke-width="5"/><path d="M86 700 H444" stroke="#ffd56a" stroke-width="1.6" stroke-dasharray="3 5"/>
+    </g>
+    <g id="fieldKrishna"></g><g id="fieldArjun"></g>
+    <g id="wheel" transform="translate(300,712)">
+      <circle r="44" fill="none" stroke="#7a4a10" stroke-width="10"/><circle r="44" fill="none" stroke="url(#chariotG)" stroke-width="6"/>
+      <g id="spokes" stroke="#7a4a10" stroke-width="4"></g><circle r="9" fill="url(#chariotG)" stroke="#7a4a10" stroke-width="3"/>
+    </g>
+    <g id="fallingBow"></g>
+    <g id="fieldFx"></g>
+  </g>
+
+  <!-- chapter scenes (screen space) -->
+  <g id="scenes"></g>
+  <g id="hudBubbles"></g>
+</svg>
+</div>
+
+<script src="lib/reel-kit.js"></script>
+<script src="lib/people.js"></script>
+<script>
+const DURATION = 100;
+const HOOK_END = 5, CH0 = 5, CH_LEN = 5, OUTRO = 95;
+const chStart = i => CH0 + (i - 1) * CH_LEN;           // chapter i: [chStart(i), chStart(i)+5)
+
+kitSetup({
+  grade: "#ff9a50", gradeOpacity: 0.1,
+  hook: { badge: "⏱️ सिर्फ़ 100 सेकंड", lines: ["पूरी *भगवद गीता*", "*100 सेकंड* में! 📖"], cy: 410, size: 50, end: HOOK_END },
+  end: { t0: OUTRO, badge: "जय श्री कृष्ण 🙏", lines: ["पूरी *गीता* — 100 सेकंड में ✅"], size: 40,
+         sub: ["हर अध्याय *विस्तार* से चाहिए?"], button: "फ़ॉलो करें ➜" },
+});
+const CH = [
+  null,
+  ["अर्जुन विषाद योग", "सामने अपने ही *भाई* और *गुरु*…", "अर्जुन ने *धनुष* रख दिया।"],
+  ["सांख्य योग", "आत्मा कभी *नहीं मरती।*", "कर्म करो, *फल* की चिंता मत करो।"],
+  ["कर्म योग", "कुछ न करना कोई *हल* नहीं।", "*निःस्वार्थ कर्म* ही सबसे बड़ा यज्ञ है।"],
+  ["ज्ञान कर्म संन्यास योग", "जब-जब *धर्म* घटता है, मैं आता हूँ।", "*ज्ञान की आग* हर बंधन जला देती है।"],
+  ["कर्म संन्यास योग", "*कमल के पत्ते* जैसे जियो —", "पानी में रहकर भी *गीले मत हो।*"],
+  ["ध्यान योग", "मन *हवा* जैसा चंचल है…", "पर *अभ्यास* से वश में आता है।"],
+  ["ज्ञान विज्ञान योग", "सारी दुनिया मुझमें पिरोई है —", "जैसे *धागे में मोती।*"],
+  ["अक्षर ब्रह्म योग", "अंत समय में जिसे *याद* करोगे,", "उसी को *पाओगे।*"],
+  ["राजविद्या योग", "*प्रेम* से दिया एक पत्ता, एक फूल", "भी मुझे *स्वीकार* है।"],
+  ["विभूति योग", "नदियों में *गंगा*, पर्वतों में *हिमालय* —", "हर तेज में *मैं* हूँ।"],
+  ["विश्वरूप दर्शन योग", "*विराट रूप* — हज़ार सूरज जैसा तेज!", "अर्जुन *काँप* उठा।"],
+  ["भक्ति योग", "सच्चा भक्त किसी से *नफ़रत* नहीं करता,", "*सुख-दुख* में एक-सा रहता है।"],
+  ["क्षेत्र क्षेत्रज्ञ योग", "शरीर एक *खेत* है…", "और इसे जानने वाली है *आत्मा।*"],
+  ["गुणत्रय विभाग योग", "हर इंसान में *तीन गुण* —", "*सत्व, रज* और *तम।*"],
+  ["पुरुषोत्तम योग", "संसार एक *उल्टा पेड़* है —", "इसे *वैराग्य* की कुल्हाड़ी से काटो।"],
+  ["दैवासुर संपद योग", "नर्क के *तीन दरवाज़े* —", "*काम, क्रोध* और *लोभ।*"],
+  ["श्रद्धात्रय विभाग योग", "जैसी *श्रद्धा*, वैसे तुम —", "तुम्हारा *खाना* भी तुम्हें बताता है।"],
+  ["मोक्ष संन्यास योग", "*“मेरी शरण में आओ।”*", "और अर्जुन ने फिर *धनुष उठा लिया!*"],
+];
+CAPTIONS = CH.slice(1).map((c, i) => cap(chStart(i + 1), chStart(i + 1) + CH_LEN, c[1], c[2], { size: 30 }));
+
+// ---------------- helpers
+const BUB = new Map();
+const B = (key, text, o) => { if (!BUB.has(key)) BUB.set(key, makeBubble($("hudBubbles"), text, o)); return BUB.get(key); };
+const scene = id => { const g = el("g", { id, opacity: 0 }, $("scenes")); return g; };
+const emoji = (parent, ch, size, x = 0, y = 0) => { const t = el("text", { x, y: y + size * 0.35, "text-anchor": "middle", "font-size": size }, parent); t.textContent = ch; return t; };
+const label = (parent, text, size = 18, o = {}) => { const t = el("text", { "text-anchor": "middle", "font-size": size, "font-weight": 800, fill: o.fill || "#fff", stroke: o.stroke || "#24103a", "stroke-width": size * 0.26, "paint-order": "stroke", "stroke-linejoin": "round" }, parent); t.textContent = text; return t; };
+const at = (e, x, y, s = 1, r = 0) => e.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${s.toFixed(3)}) rotate(${r.toFixed(1)})`);
+const fade = (e, v) => e.setAttribute("opacity", clamp(v).toFixed(3));
+const popK = (t, t0, d = 0.35) => easeOut(seg(t, t0, t0 + d));
+const flameAt = (parent, x, y, size) => { const g = el("g", { transform: `translate(${x},${y})` }, parent); return makeFlame(g, size); };
+const ground = (parent, fill, y = 712) => el("rect", { x: -20, y, width: 580, height: 300, fill }, parent);
+
+// ---------------- the battlefield
+for (let row = 0; row < 3; row++) for (let i = 0; i < 40; i++) {
+  const x = i * 14 + (row % 2) * 7 - 4, y = 604 - row * 7, h = 10 + (i * 7 % 5);
+  el("path", { d: `M${x} ${y} v-${h}`, stroke: row === 0 ? "#6a3a1a" : "#8a5a34", "stroke-width": 1.6, opacity: 0.7 - row * 0.15 }, $("armies"));
+  if (i % 6 === row) el("path", { d: `M${x} ${y - h} l8 3 l-8 3 Z`, fill: ["#d42a3c", "#2f6fc0", "#ffb630"][row] }, $("armies"));
+}
+for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; el("path", { d: `M0 0 L${Math.cos(a) * 40} ${Math.sin(a) * 40}` }, $("spokes")); }
+const fK = makePerson($("fieldKrishna"), KRISHNA); fluteInHand(fK);
+const fA = makePerson($("fieldArjun"), ARJUN); bowIn(fA.itemB);
+const fallBow = bowIn($("fallingBow"));
+const fieldFx = $("fieldFx");
+const fieldSoul = el("circle", { r: 60, fill: "url(#soulG)", opacity: 0 }, fieldFx);
+const fieldSword = emoji(fieldFx, "🗡️", 44); fade(fieldSword, 0);
+const chips2 = () => [B("karma", "कर्म ✅", { size: 20, bg: "#4ade80" }), B("phal", "फल की चिंता ❌", { size: 20, bg: "#ffd84a" })];
+const conchFx = []; for (let i = 0; i < 12; i++) conchFx.push(el("path", { d: "M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2 Z", fill: "#fff3b0", opacity: 0 }, fieldFx));
+
+// ---------------- chapter scenes
+const S = {};
+// 3: yajna
+S[3] = (() => { const g = scene("c3"); el("rect", { width: 540, height: 960, fill: "url(#templeG)" }, g);
+  frag(g, `<g opacity="0.35" fill="#c97a3a"><rect x="40" y="250" width="30" height="470"/><rect x="470" y="250" width="30" height="470"/><path d="M20 250 Q270 150 520 250 L520 270 Q270 170 20 270 Z"/></g>`);
+  ground(g, "url(#fieldG)");
+  const k = frag(g, `<g transform="translate(300,712)"><path d="M-56 0 L-44 -40 L44 -40 L56 0 Z" fill="#b8643a" stroke="#6a3418" stroke-width="3"/><path d="M-44 -40 H44" stroke="#ffd56a" stroke-width="3"/></g>`);
+  const fl = [flameAt(g, 300, 672, 1.6), flameAt(g, 280, 676, 1.1), flameAt(g, 322, 676, 1.1)];
+  const a = makePerson(el("g", {}, g), ARJUN);
+  const sp = []; for (let i = 0; i < 10; i++) sp.push(el("circle", { r: 2 + rnd() * 2.5, fill: "#ffe066", opacity: 0 }, g));
+  return { g, draw(lt, t) {
+    fl.forEach((f, i) => animFlame(f, t, 1 + 0.15 * Math.sin(t * 3 + i)));
+    const off = popK(lt, 1.2, 0.5);
+    posePerson(a, { x: 150, y: 712, s: 0.82, armF: lerp(-20, -75, off), elbow: lerp(-30, 10, off), head: 6, brow: "normal", mouth: "smile", blink: blinkAt(lt, [3.4]) }, t);
+    sp.forEach((p, i) => { const k = ((lt * 0.7 + i / 10) % 1); p.setAttribute("cx", 300 + Math.sin(i * 7 + lt) * 30); p.setAttribute("cy", 640 - k * 140); fade(p, Math.sin(k * Math.PI) * seg(lt, 0.3, 0.8)); });
+  } }; })();
+// 4: the avatar rises when dharma declines
+S[4] = (() => { const g = scene("c4"); el("rect", { width: 540, height: 960, fill: "url(#cosmicG)" }, g);
+  const stars = []; for (let i = 0; i < 40; i++) stars.push(el("circle", { cx: rnd() * 540, cy: 130 + rnd() * 600, r: 0.8 + rnd() * 1.6, fill: "#fff" }, g));
+  const halo = el("circle", { cx: 270, cy: 560, r: 10, fill: "url(#soulG)" }, g);
+  const clouds = []; for (let i = 0; i < 6; i++) { const c = el("g", {}, g); [[0, 0, 40], [34, -10, 30], [-34, -6, 28]].forEach(([x, y, r]) => el("circle", { cx: x, cy: y, r, fill: "#2a1a3a", opacity: 0.95 }, c)); clouds.push({ c, a: i / 6 * Math.PI * 2 }); }
+  const k = makePerson(el("g", {}, g), KRISHNA);
+  const ring = []; for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; const p = el("g", { transform: `translate(${270 + Math.cos(a) * 120},${600 + Math.sin(a) * 90})` }, g); ring.push(makeFlame(p, 0.8)); }
+  const chain = emoji(g, "⛓️", 40, 0, 0);
+  return { g, draw(lt, t) {
+    stars.forEach((s, i) => fade(s, 0.5 + 0.5 * Math.sin(t * 2 + i)));
+    const rise = easeOut(seg(lt, 0.2, 1.4));
+    halo.setAttribute("r", (20 + 170 * rise + 8 * Math.sin(t * 4)).toFixed(1));
+    clouds.forEach((c, i) => { const R = 70 + 260 * rise; at(c.c, 270 + Math.cos(c.a) * R, 600 + Math.sin(c.a) * R * 0.6, 1 - 0.4 * rise); fade(c.c, 1 - rise); });
+    posePerson(k, { x: 270, y: lerp(860, 712, rise), s: 0.82, armF: -150, elbow: 30, armB: 10, mouth: "smile", brow: "normal", blink: blinkAt(lt, [3.9]) }, t);
+    const burn = seg(lt, 2.6, 3.2);
+    ring.forEach(f => { animFlame(f, t, burn); });
+    at(chain, 120, 600, 1 + 0.3 * pulse(lt, 2.6, 3.6)); fade(chain, seg(lt, 2.0, 2.4) * (1 - seg(lt, 3.4, 3.9)));
+  } }; })();
+// 5: the lotus leaf
+S[5] = (() => { const g = scene("c5"); el("rect", { width: 540, height: 960, fill: "url(#dayG)" }, g);
+  el("rect", { y: 560, width: 540, height: 400, fill: "url(#waterG)" }, g);
+  const rip = []; for (let i = 0; i < 4; i++) rip.push(el("ellipse", { rx: 10, ry: 3, fill: "none", stroke: "#d8f2ff", "stroke-width": 2, opacity: 0 }, g));
+  frag(g, `<g transform="translate(250,650)"><ellipse rx="130" ry="44" fill="url(#leafPad)" stroke="#2a6a2a" stroke-width="3"/>
+    <path d="M0 0 L120 -12 M0 0 L80 30 M0 0 L-90 26 M0 0 L-110 -16 M0 0 L20 -40" stroke="#2a6a2a" stroke-width="2" opacity="0.5"/>
+    <path d="M0 0 L132 -8 L126 6 Z" fill="#5fb4d8"/></g>
+    <g transform="translate(400,640)"><ellipse rx="40" ry="10" fill="#3a8a3a" opacity="0.7"/>
+    <path d="M0 0 Q-20 -30 0 -60 Q20 -30 0 0 Z M0 0 Q-40 -20 -34 -48 Q-6 -36 0 0 Z M0 0 Q40 -20 34 -48 Q6 -36 0 0 Z" fill="#ff8ab4" stroke="#c0407a" stroke-width="2"/></g>`);
+  const drops = []; for (let i = 0; i < 5; i++) drops.push(el("ellipse", { rx: 8, ry: 6.5, fill: "#ffffff", stroke: "#5fb4d8", "stroke-width": 2, opacity: 0.9 }, g));
+  return { g, draw(lt, t) {
+    drops.forEach((d, i) => {
+      const t0 = 0.4 + i * 0.7, k = seg(lt, t0, t0 + 1.1), x0 = 180 + i * 30, y0 = 640 - (i % 2) * 10;
+      const x = lerp(x0, i % 2 ? 380 : 110, easeIn(k)), y = k < 0.75 ? lerp(y0, y0 + 8, k) : lerp(y0 + 8, 720, (k - 0.75) * 4);
+      d.setAttribute("cx", x.toFixed(1)); d.setAttribute("cy", y.toFixed(1)); fade(d, lt < t0 ? 1 : k < 1 ? 1 : 0);
+      const r = rip[i % 4], rk = seg(lt, t0 + 1.1, t0 + 1.9);
+      if (rk > 0 && rk < 1) { r.setAttribute("cx", x.toFixed(1)); r.setAttribute("cy", 712); r.setAttribute("rx", 10 + 40 * rk); r.setAttribute("ry", 3 + 10 * rk); fade(r, 1 - rk); }
+    });
+  } }; })();
+// 6: meditation calms the wind
+S[6] = (() => { const g = scene("c6"); el("rect", { width: 540, height: 960, fill: "url(#dayG)" }, g);
+  frag(g, `<path d="M-20 640 Q120 560 260 610 Q400 560 560 630 L560 960 L-20 960 Z" fill="#a9cf7a"/>`); ground(g, "url(#grassG2)");
+  const glow = el("circle", { cx: 270, cy: 600, r: 120, fill: "url(#soulG)", opacity: 0 }, g);
+  const a = makePerson(el("g", {}, g), ARJUN);
+  const wind = []; for (let i = 0; i < 6; i++) wind.push(el("path", { fill: "none", stroke: "#ffffff", "stroke-width": 4, "stroke-linecap": "round", opacity: 0.9 }, g));
+  return { g, draw(lt, t) {
+    const calm = easeInOut(seg(lt, 2.2, 3.6));
+    posePerson(a, { x: 270, y: 712, s: 0.9, sit: true, armF: 28, elbow: -50, armB: -10, head: calm > 0.5 ? 0 : Math.sin(t * 7) * 8, brow: calm > 0.5 ? "normal" : "sad", mouth: calm > 0.5 ? "smile" : "flat", blink: calm > 0.6, itemB: false }, t);
+    fade(glow, calm * 0.9);
+    wind.forEach((w, i) => {
+      const a0 = t * (3 - 2.5 * calm) + i, R = 70 + i * 14, cy = 540 + i * 6;
+      w.setAttribute("d", `M${270 + Math.cos(a0) * R} ${cy + Math.sin(a0) * R * 0.35} A${R} ${R * 0.35} 0 0 1 ${270 + Math.cos(a0 + 1.1) * R} ${cy + Math.sin(a0 + 1.1) * R * 0.35}`);
+      fade(w, (1 - calm) * 0.9);
+    });
+  } }; })();
+// 7: pearls on a thread
+S[7] = (() => { const g = scene("c7"); el("rect", { width: 540, height: 960, fill: "url(#cosmicG)" }, g);
+  const halo = el("circle", { cx: 270, cy: 600, r: 150, fill: "url(#soulG)", opacity: 0.55 }, g);
+  const k = makePerson(el("g", {}, g), KRISHNA); fluteInHand(k);
+  el("path", { id: "thread7", d: "M30 560 Q270 680 510 560", fill: "none", stroke: "#ffd84a", "stroke-width": 3 }, g);
+  const ICON = ["🌍", "☀️", "🌙", "⭐", "🌊", "🔥", "🌳"];
+  const pearls = ICON.map(ic => { const p = el("g", {}, g); el("circle", { r: 22, fill: "url(#pearlG)", stroke: "#b8a8d8", "stroke-width": 2 }, p); emoji(p, ic, 22); return p; });
+  const th = () => $("thread7");
+  return { g, draw(lt, t) {
+    posePerson(k, { x: 270, y: 712, s: 0.8, armF: -40, elbow: -60, mouth: "smile", blink: blinkAt(lt, [2.8]) }, t);
+    const L = th().getTotalLength();
+    pearls.forEach((p, i) => { const k2 = easeOut(seg(lt, 0.3 + i * 0.25, 1.0 + i * 0.25)); const pos = th().getPointAtLength(L * (0.08 + i * 0.14) * k2 + 0); at(p, pos.x, pos.y, 0.4 + 0.6 * k2); fade(p, k2); });
+  } }; })();
+// 8: what you remember at the end
+S[8] = (() => { const g = scene("c8"); el("rect", { width: 540, height: 960, fill: "#2a1a3a" }, g);
+  frag(g, `<rect x="0" y="480" width="540" height="480" fill="#3a2440"/><rect x="380" y="500" width="110" height="140" rx="6" fill="#1a1030" stroke="#6a4a8a" stroke-width="4"/><circle cx="430" cy="540" r="16" fill="#fff8d8" opacity="0.8"/>`);
+  ground(g, "#4a2e1e");
+  const old = makePerson(el("g", {}, g), { skin: "url(#skinB)", vest: true, lungi: "#e8e2d8", grey: true, mustache: true });
+  const light = el("circle", { cx: 230, cy: 690, r: 90, fill: "url(#soulG)", opacity: 0.6 }, g);
+  const diya = frag(g, `<g transform="translate(230,712)"><path d="M-22 -10 Q0 8 22 -10 Z" fill="#c9702a" stroke="#6a3418" stroke-width="2"/></g>`);
+  const fl = flameAt(g, 230, 700, 0.6);
+  const bubble = frag(g, `<g><circle cx="-40" cy="40" r="6" fill="#fff"/><circle cx="-22" cy="24" r="9" fill="#fff"/>
+    <ellipse cx="20" cy="-20" rx="72" ry="44" fill="#fff" stroke="#24103a" stroke-width="3"/></g>`);
+  const inside = emoji(bubble, "🦚", 34, -16, -20); const word = label(bubble, "कृष्ण", 22, { fill: "#24103a", stroke: "#fff" }); at(word, 34, -12);
+  return { g, draw(lt, t) {
+    posePerson(old, { x: 130, y: 712, s: 0.85, sit: true, armF: 20, elbow: -40, head: -10, lookX: 1, lookY: -1.5, brow: "normal", mouth: "smile", blink: blinkAt(lt, [1.4, 3.8]), item: false }, t);
+    animFlame(fl, t, 1 - 0.3 * seg(lt, 3, 4.5));
+    const b = popK(lt, 0.9, 0.5); at(bubble, 300, 560, 0.5 + 0.5 * b); fade(bubble, b);
+  } }; })();
+// 9: a leaf, a flower, given with love
+S[9] = (() => { const g = scene("c9"); el("rect", { width: 540, height: 960, fill: "url(#templeG)" }, g); ground(g, "#d9a06a");
+  const halo = el("circle", { cx: 360, cy: 600, r: 120, fill: "url(#soulG)", opacity: 0.6 }, g);
+  const k = makePerson(el("g", {}, g), KRISHNA); fluteInHand(k);
+  const offer = ["🍃", "🌸", "🍎", "💧"].map(e => emoji(g, e, 34));
+  const hearts = []; for (let i = 0; i < 5; i++) hearts.push(emoji(g, "💛", 20));
+  return { g, draw(lt, t) {
+    posePerson(k, { x: 370, y: 712, s: 0.82, flip: -1, armF: -60, elbow: -40, mouth: lt > 1.6 ? "grin" : "smile", brow: "up", blink: blinkAt(lt, [3.6]) }, t);
+    offer.forEach((o, i) => { const t0 = 0.3 + i * 0.6, kk = easeInOut(seg(lt, t0, t0 + 1.0)); const x = lerp(70, 300, kk), y = lerp(560 + i * 30, 690, kk) - Math.sin(kk * Math.PI) * 60; at(o, x, y, 1 - 0.2 * kk); fade(o, seg(lt, t0 - 0.1, t0 + 0.1)); });
+    hearts.forEach((h, i) => { const kk = (lt * 0.5 + i / 5) % 1; at(h, 330 + Math.sin(i * 3 + lt) * 40, 600 - kk * 100); fade(h, seg(lt, 2.4, 2.8) * Math.sin(kk * Math.PI)); });
+  } }; })();
+// 10: Ganga, Himalaya, the sun
+S[10] = (() => { const g = scene("c10"); el("rect", { width: 540, height: 960, fill: "url(#dayG)" }, g);
+  const sun = el("circle", { cx: 440, cy: 530, r: 34, fill: "#ffe066" }, g); const sunG = el("circle", { cx: 440, cy: 530, r: 70, fill: "url(#sunSmall)" }, g);
+  frag(g, `<path d="M-20 660 L90 520 L160 600 L250 490 L340 590 L410 540 L560 650 Z" fill="#7a8cb0" stroke="#4a5a80" stroke-width="2"/>
+    <path d="M70 545 L90 520 L110 545 L98 540 L90 550 Z M228 518 L250 490 L272 518 L258 512 L250 524 L240 512 Z M394 556 L410 540 L426 556 L410 552 Z" fill="url(#snowG)"/>`);
+  frag(g, `<path d="M-20 660 Q270 610 560 660 L560 960 L-20 960 Z" fill="#8cc45a"/>`);
+  frag(g, `<path d="M250 520 Q230 600 280 640 Q340 690 270 760 L330 760 Q400 690 330 630 Q280 600 262 520 Z" fill="#7fd0f2" stroke="#3a8ab0" stroke-width="2"/>`);
+  const halos = [[250, 505], [300, 680], [440, 530]].map(([x, y]) => { const c = el("circle", { cx: x, cy: y, r: 60, fill: "url(#soulG)", opacity: 0 }, g); return c; });
+  const tags = [["हिमालय 🏔️", 160, 505], ["गंगा 🌊", 380, 700], ["सूर्य ☀️", 440, 590]].map(([s, x, y]) => ({ s, x, y }));
+  return { g, draw(lt, t) {
+    halos.forEach((h, i) => fade(h, pulse(lt, 0.4 + i * 1.2, 1.8 + i * 1.2) * 0.9));
+    tags.forEach((tg, i) => popAt(B("v" + tg.s, tg.s, { size: 18 }), lt, 0.4 + i * 1.2, 5, tg.x, tg.y));
+    sunG.setAttribute("r", 70 + 8 * Math.sin(t * 3));
+  } }; })();
+// 11: the cosmic form
+S[11] = (() => { const g = scene("c11"); el("rect", { width: 540, height: 960, fill: "url(#cosmicG)" }, g);
+  const suns = []; for (let i = 0; i < 26; i++) suns.push(el("circle", { cx: rnd() * 540, cy: 140 + rnd() * 600, r: 8 + rnd() * 20, fill: "url(#sunSmall)" }, g));
+  const big = el("circle", { cx: 300, cy: 560, r: 240, fill: "url(#soulG)", opacity: 0.8 }, g);
+  const arms = el("g", {}, g);
+  for (let i = 0; i < 14; i++) { const a = -170 + i * 26; const arm = el("g", { transform: `rotate(${a},300,610)` }, arms);
+    frag(arm, `<path d="M300 610 L300 480" stroke="#24306a" stroke-width="30" stroke-linecap="round"/><path d="M300 610 L300 480" stroke="url(#krishnaSkin)" stroke-width="24" stroke-linecap="round"/>
+      <path d="M288 520 h24" stroke="url(#goldG)" stroke-width="5"/><text x="300" y="474" text-anchor="middle" font-size="26">${["🌀", "🌸", "🐚", "🔱", "☀️", "🌙", "⭐"][i % 7]}</text>`); }
+  const k = makePerson(el("g", {}, g), KRISHNA);
+  const a = makePerson(el("g", {}, g), ARJUN);
+  return { g, draw(lt, t) {
+    suns.forEach((s, i) => fade(s, seg(lt, 0.1 + i * 0.05, 0.4 + i * 0.05) * (0.6 + 0.4 * Math.sin(t * 3 + i))));
+    const grow = easeOut(seg(lt, 0.1, 1.2));
+    at(arms, 300, 610, 0.3 + 0.7 * grow, t * 4); arms.setAttribute("transform", `translate(300,610) scale(${0.3 + 0.7 * grow}) rotate(${Math.sin(t) * 4}) translate(-300,-610)`);
+    big.setAttribute("r", 120 + 140 * grow);
+    posePerson(k, { x: 300, y: lerp(820, 905, grow), s: lerp(0.9, 1.7, grow), armF: -95, elbow: -35, mouth: "smile", brow: "normal", blink: blinkAt(lt, [3.2]) }, t);
+    posePerson(a, { x: 80 + Math.sin(t * 40) * 1.5 * seg(lt, 1.2, 1.4), y: 712, s: 0.55, armF: -150, elbow: 40, armB: -140, head: -10, brow: "up", mouth: "open", itemB: false }, t);
+  } }; })();
+// 12: the devotee: the same in joy and sorrow
+S[12] = (() => { const g = scene("c12"); const sky = el("rect", { width: 540, height: 960, fill: "url(#dayG)" }, g);
+  const rain = el("rect", { width: 540, height: 960, fill: "#4a5a74", opacity: 0 }, g); ground(g, "url(#grassG2)");
+  const sun = emoji(g, "☀️", 56); const cloud = emoji(g, "🌧️", 56);
+  const drops = []; for (let i = 0; i < 16; i++) drops.push(el("path", { stroke: "#cfe8ff", "stroke-width": 2, "stroke-linecap": "round" }, g));
+  const p = makePerson(el("g", {}, g), { skin: "url(#skinA)", shirt: "#f2f2f6", pants: "#e8e2d8", tilak: true });
+  const hearts = []; for (let i = 0; i < 5; i++) hearts.push(emoji(g, "💛", 20));
+  return { g, draw(lt, t) {
+    const wet = pulse(lt, 1.6, 3.8);
+    fade(rain, wet * 0.65); fade(sun, 1 - wet); fade(cloud, wet);
+    at(sun, 380, 530, 1 + 0.05 * Math.sin(t * 3)); at(cloud, 380, 530);
+    drops.forEach((d, i) => { const k = (lt * 2 + i / 16) % 1, x = 140 + (i * 37) % 280; d.setAttribute("d", `M${x} ${520 + k * 190} l-4 12`); fade(d, wet); });
+    posePerson(p, { x: 200, y: 712, s: 0.95, armF: -78, elbow: -70, armB: 0, head: -2, mouth: "smile", brow: "normal", blink: true, item: false }, t);
+    hearts.forEach((h, i) => { const kk = (lt * 0.5 + i / 5) % 1; at(h, 200 + Math.sin(i * 3 + lt) * 50, 560 - kk * 70); fade(h, Math.sin(kk * Math.PI) * 0.9); });
+  } }; })();
+// 13: the field and its knower
+S[13] = (() => { const g = scene("c13"); el("rect", { width: 540, height: 960, fill: "url(#dayG)" }, g);
+  frag(g, `<path d="M-20 560 L560 560 L560 960 L-20 960 Z" fill="#6aa84a"/>`);
+  for (let r = 0; r < 7; r++) { const y = 570 + r * 22; for (let i = 0; i < 16; i++) el("path", { d: `M${10 + i * 34 + (r % 2) * 17} ${y} q4 -14 8 0 q4 -10 7 0`, fill: "#3a7a2a" }, g); }
+  const glow = el("circle", { cx: 400, cy: 600, r: 90, fill: "url(#soulG)", opacity: 0 }, g);
+  const p = makePerson(el("g", {}, g), ARJUN);
+  return { g, draw(lt, t) {
+    posePerson(p, { x: 400, y: 712, s: 0.8, flip: -1, armF: -60, elbow: -20, head: 8, lookY: 1.5, mouth: "smile", itemB: false, blink: blinkAt(lt, [3]) }, t);
+    fade(glow, seg(lt, 2.2, 2.8) * (0.8 + 0.2 * Math.sin(t * 4)));
+  }, tags(lt) { popAt(B("f1", "खेत = शरीर", { size: 19, bg: "#ffd84a" }), lt, 0.5, 5, 170, 520); popAt(B("f2", "जानने वाला = आत्मा ✨", { size: 19 }), lt, 2.2, 5, 360, 500); } }; })();
+// 14: the three gunas
+S[14] = (() => { const g = scene("c14"); el("rect", { width: 540, height: 960, fill: "#2a2050" }, g); ground(g, "#3a2f6e");
+  const p = makePerson(el("g", {}, g), { skin: "url(#skinA)", shirt: "url(#shirtBlue)" });
+  const G = [["सत्व", "#ffffff", "#c8d6ea", "smile"], ["रज", "#ff4a3a", "#a81a10", "open"], ["तम", "#3a3a5a", "#14142a", "flat"]].map(([n, c1, c2, m]) => {
+    const o = el("g", {}, g); el("circle", { r: 28, fill: c1, stroke: c2, "stroke-width": 4 }, o); const l = label(o, n, 18, { fill: c1 === "#ffffff" ? "#24103a" : "#fff", stroke: c1 === "#ffffff" ? "#fff" : "#000" }); l.setAttribute("y", 7); return { o, m };
+  });
+  return { g, draw(lt, t) {
+    let front = 0, best = -9;
+    G.forEach((q, i) => { const a = lt * 1.6 + i * Math.PI * 2 / 3, x = 270 + Math.cos(a) * 140, y = 600 + Math.sin(a) * 40; at(q.o, x, y, 0.8 + 0.25 * Math.sin(a)); if (Math.sin(a) > best) { best = Math.sin(a); front = i; } });
+    posePerson(p, { x: 270, y: 712, s: 0.95, armF: [-20, -120, 10][front], elbow: [-30, 40, 0][front], head: [0, -6, 14][front], brow: ["normal", "angry", "sad"][front], mouth: G[front].m, blink: front === 2, item: false }, t);
+  } }; })();
+// 15: the upside-down tree and the axe of detachment
+S[15] = (() => { const g = scene("c15"); el("rect", { width: 540, height: 960, fill: "url(#dayG)" }, g); ground(g, "url(#grassG2)");
+  const tree = frag(g, `<g><path d="M262 500 L262 640 L278 640 L278 500 Z" fill="#8a5a2a" stroke="#5a3418" stroke-width="2"/>
+    <g stroke="#8a5a2a" stroke-width="5" fill="none" stroke-linecap="round"><path d="M268 500 Q240 480 220 488 M272 500 Q300 476 326 486 M270 500 L270 478"/></g>
+    <g fill="#4caf50" stroke="#2a6a2a" stroke-width="2"><circle cx="270" cy="660" r="48"/><circle cx="220" cy="650" r="34"/><circle cx="320" cy="650" r="34"/><circle cx="250" cy="690" r="30"/><circle cx="296" cy="690" r="30"/></g></g>`);
+  const split = frag(g, `<path d="M240 560 L300 560" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`);
+  const axe = emoji(g, "🪓", 60);
+  return { g, draw(lt, t) {
+    const sw = Math.max(0, Math.sin(seg(lt, 1.0, 2.8) * Math.PI * 3));
+    at(axe, 360 - sw * 30, 560, 1, -40 + sw * 70); fade(axe, seg(lt, 0.4, 0.7));
+    popAt(B("vair", "वैराग्य की कुल्हाड़ी", { size: 18, bg: "#ffd84a" }), lt, 0.6, 4.2, 400, 500);
+    const cut = seg(lt, 2.8, 3.4);
+    fade(split, cut * (1 - seg(lt, 3.6, 4))); tree.setAttribute("transform", `translate(0,${(easeIn(seg(lt, 3.3, 4.4)) * 200).toFixed(1)}) rotate(${(seg(lt, 3.3, 4.4) * 12).toFixed(1)},270,600)`);
+    fade(tree, 1 - seg(lt, 3.8, 4.5));
+  } }; })();
+// 16: the three gates of hell
+S[16] = (() => { const g = scene("c16"); el("rect", { width: 540, height: 960, fill: "url(#hellG)" }, g); ground(g, "#1a0608");
+  const doors = [["काम", 120], ["क्रोध", 270], ["लोभ", 420]].map(([n, x]) => {
+    const d = el("g", { transform: `translate(${x},712)` }, g);
+    const glow = el("ellipse", { cx: 0, cy: -70, rx: 70, ry: 90, fill: "url(#doorGlow)", opacity: 0 }, d);
+    frag(d, `<path d="M-46 0 L-46 -120 Q0 -170 46 -120 L46 0 Z" fill="#ff6a2a" stroke="#8a2a1a" stroke-width="4"/><path d="M-30 0 L-30 -110 Q0 -146 30 -110 L30 0 Z" fill="#ffd06a" opacity="0.7"/>`);
+    const leaf = frag(d, `<path d="M-40 0 L-40 -116 Q0 -160 40 -116 L40 0 Z" fill="#5a2a1a" stroke="#2a0a08" stroke-width="2"/><circle cx="26" cy="-56" r="4" fill="#ffb630"/>`);
+    const l = label(d, n, 24, { fill: "#ff6a3a", stroke: "#1a0404" }); l.setAttribute("y", -136);
+    return { glow, leaf };
+  });
+  return { g, draw(lt, t) {
+    doors.forEach((d, i) => { const k = easeOut(seg(lt, 0.4 + i * 0.7, 1.0 + i * 0.7)); d.leaf.setAttribute("transform", `scale(${(1 - 0.8 * k).toFixed(3)},1) translate(${(-40 * k).toFixed(1)},0)`); fade(d.glow, k * (0.8 + 0.2 * Math.sin(t * 9 + i))); });
+  } }; })();
+// 17: food shows your nature
+S[17] = (() => { const g = scene("c17"); el("rect", { width: 540, height: 960, fill: "url(#templeG)" }, g); ground(g, "#c98a5a", 650);
+  const P = [["🍎🍌🥗", "सात्त्विक", 120, "#4ade80"], ["🌶️🍟🌶️", "राजसिक", 270, "#ff6a3a"], ["🍞🦠", "तामसिक", 420, "#8a8aa0"]].map(([food, n, x, c]) => {
+    const p = el("g", {}, g); el("ellipse", { cx: 0, cy: 0, rx: 62, ry: 20, fill: "url(#plateG)", stroke: "#8a90a4", "stroke-width": 2.5 }, p);
+    const f = emoji(p, food, 30); f.setAttribute("y", -6); if (n === "तामसिक") f.setAttribute("opacity", 0.6);
+    return { p, x, n, c };
+  });
+  const flies = []; for (let i = 0; i < 3; i++) flies.push(emoji(g, "🪰", 16));
+  return { g, draw(lt, t) {
+    P.forEach((q, i) => { const k = popK(lt, 0.3 + i * 0.8, 0.4); at(q.p, q.x, 640, 0.5 + 0.5 * backOut(k)); fade(q.p, k);
+      if (!q.tag) { q.tag = makeBubble(q.p, q.n, { size: 17, bg: q.c, color: "#24103a" }); q.tag.setAttribute("opacity", 1); q.tag.setAttribute("transform", "translate(0,52)"); } });
+    flies.forEach((f, i) => { at(f, 420 + Math.cos(t * 5 + i * 2) * 40, 600 + Math.sin(t * 7 + i) * 16); fade(f, seg(lt, 2.0, 2.3)); });
+  } }; })();
+
+// ---------------- HUD: chapter pill, the 100-second timer, a progress bar
+const hud = el("g", { id: "hud", opacity: 0 }, $("svg"));
+el("rect", { x: 160, y: 362, width: 220, height: 6, rx: 3, fill: "#000", opacity: 0.3 }, hud);
+const bar = el("rect", { x: 160, y: 362, width: 0, height: 6, rx: 3, fill: "#ffd84a" }, hud);
+const pills = el("g", {}, hud);
+const timerG = el("g", { transform: "translate(452,330)" }, hud);
+el("circle", { r: 27, fill: "#24103a", opacity: 0.85 }, timerG);
+const timerArc = el("circle", { r: 23, fill: "none", stroke: "#ffd84a", "stroke-width": 4, transform: "rotate(-90)", "stroke-dasharray": `${2 * Math.PI * 23} ${2 * Math.PI * 23}` }, timerG);
+const timerTxt = el("text", { y: 7, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#fff" }, timerG);
+const chPill = {};
+function hudPill(i) {
+  if (!chPill[i]) { chPill[i] = makePill(pills, `अध्याय ${i} / 18 · ${CH[i][0]}`, 336, { size: 16, bg: "#ffd84a" }); }
+  return chPill[i];
+}
+
+// ---------------- the battlefield, shot by shot
+function drawField(t) {
+  const lt = t;
+  // which shot: hook / ch1 / ch2 / ch18 / outro
+  let K = { x: 360, y: 692, s: 0.78, flip: -1, armF: -30, elbow: -40, mouth: "smile", brow: "normal", blink: blinkAt(t, [2.4, 13.2, 92.1]) };
+  let A = { x: 190, y: 692, s: 0.8, armF: -10, elbow: -10, armB: 6, mouth: "flat", brow: "normal", blink: blinkAt(t, [3.1, 8.4]) };
+  fade(fieldSoul, 0); fade(fieldSword, 0); conchFx.forEach(c => fade(c, 0));
+  $("fallingBow").setAttribute("opacity", 0);
+  if (t < HOOK_END) { A.head = -4; A.lookX = 1.5; K.mouth = t > 2.2 ? "grin" : "smile"; }
+  else if (t < chStart(2)) {                    // ch 1: he sees his family, drops the bow, sits down
+    const k = t - chStart(1);
+    A.brow = "sad"; A.mouth = k > 1 ? "sad" : "flat"; A.head = k > 2.4 ? 14 : 0;
+    const drop = seg(k, 2.0, 2.7);
+    A.itemB = drop === 0;
+    if (drop > 0) { const b = $("fallingBow"); b.setAttribute("opacity", 1); b.setAttribute("transform", `translate(${154 - 30 * drop},${lerp(620, 700, easeIn(drop))}) rotate(${-70 * easeIn(drop)})`); }
+    A.sit = k > 2.8;
+    K.brow = k > 3 ? "sad" : "normal"; K.mouth = "flat";
+  } else if (t < chStart(3)) {                  // ch 2: the soul never dies
+    const k = t - chStart(2);
+    A.sit = true; A.itemB = false; A.brow = "up"; A.head = 4; A.mouth = "flat";
+    K.armF = -110; K.elbow = 20; K.mouth = "smile";
+    const sk = popK(k, 0.3, 0.6);
+    fieldSoul.setAttribute("cx", 270); fieldSoul.setAttribute("cy", 545); fieldSoul.setAttribute("r", (45 + 6 * Math.sin(t * 5)) * sk); fade(fieldSoul, sk);
+    const sw = seg(k, 0.9, 1.6); at(fieldSword, lerp(170, 370, sw), 540, 1, lerp(-40, 40, sw)); fade(fieldSword, sw > 0 && sw < 1 ? 1 : 0);
+    const [c0, c1] = chips2(); popAt(c0, k, 2.4, 5, 175, 500); popAt(c1, k, 3.0, 5, 360, 500);
+  } else {                                      // ch 18 + outro: "surrender to me"; Arjun rises with his bow
+    const k = t - chStart(18);
+    K.armF = -150; K.elbow = 10; K.mouth = "smile"; K.brow = "normal";
+    const rise = seg(k, 1.6, 2.2);
+    A.sit = rise < 0.5; A.itemB = rise >= 0.5; A.brow = rise > 0.5 ? "angry" : "up"; A.mouth = rise > 0.5 ? "grin" : "flat";
+    if (rise >= 0.5) { A.armB = -150 * easeOut(seg(k, 2.0, 2.6)); A.head = -6; }
+    conchFx.forEach((c, i) => { const a = i / 12 * Math.PI * 2 + t, r = 80 + 20 * Math.sin(t * 3 + i); at(c, 270 + Math.cos(a) * r * 1.4, 580 + Math.sin(a) * r * 0.6); fade(c, seg(k, 2.4, 2.8) * (0.6 + 0.4 * Math.sin(t * 6 + i))); });
+  }
+  posePerson(fK, K, t); posePerson(fA, A, t);
+  $("spokes").setAttribute("transform", `rotate(${t * 6})`);
+  $("flag").setAttribute("d", `M99 292 Q${140 + Math.sin(t * 4) * 6} ${300 + Math.sin(t * 5) * 4} 180 312 Q${140 + Math.sin(t * 4 + 1) * 6} ${326 + Math.sin(t * 5) * 3} 99 338 Z`);
+}
+
+function render(t) {
+  const chapter = t < HOOK_END ? 0 : t >= OUTRO ? 19 : Math.floor((t - CH0) / CH_LEN) + 1;
+  const onField = [0, 1, 2, 18, 19].includes(chapter);
+  show($("field"), onField);
+  BUB.forEach(b => b.setAttribute("opacity", 0));
+  if (onField) drawField(t);
+  for (const i in S) { const on = +i === chapter; show(S[i].g, on); if (on) { S[i].draw(t - chStart(i), t); S[i].tags && S[i].tags(t - chStart(i)); } }
+
+  // HUD
+  const hk = chapter >= 1 && chapter <= 18 ? 1 : 0;
+  fade(hud, hk);
+  Object.values(chPill).forEach(p => p.setAttribute("opacity", 0));
+  if (hk) {
+    const p = hudPill(chapter); popPill(p, t, chStart(chapter), 270, 336);
+    const prog = clamp((t - CH0) / (OUTRO - CH0));
+    bar.setAttribute("width", (220 * prog).toFixed(1));
+    const left = Math.max(0, Math.ceil(100 * (1 - prog)));
+    timerTxt.textContent = left;
+    timerArc.setAttribute("stroke-dashoffset", (2 * Math.PI * 23 * prog).toFixed(1));
+    timerArc.setAttribute("stroke", left <= 10 ? "#ff4f7b" : "#ffd84a");
+  }
+  flashAt(t, [HOOK_END, ...Array.from({ length: 18 }, (_, i) => chStart(i + 2)).filter(x => x < OUTRO), OUTRO], 0.14, 0.45);
+  renderHook(t);
+  renderCaption(t);
+  renderEnd(t);
+}
+
+// ?vo=1: the voiceover version. Each shot is stretched to the length of its voice line
+// (points [design time, real time], written by mix_voiceover.py).
+const WARP = location.search.includes("vo=1")
+  ? [[0, 0.0], [5, 4.63], [10, 10.36], [15, 15.79], [20, 20.98], [25, 26.8], [30, 31.18], [35, 35.38], [40, 39.68], [45, 43.68], [50, 47.71], [55, 52.14], [60, 58.25], [65, 62.74], [70, 66.74], [75, 70.83], [80, 75.32], [85, 79.45], [90, 83.77], [95, 88.86], [100, 95.41]]
+  : null;
+function designTime(T) {
+  for (let i = 1; i < WARP.length; i++) {
+    const [d0, r0] = WARP[i - 1], [d1, r1] = WARP[i];
+    if (T <= r1) return d0 + (T - r0) * (d1 - d0) / (r1 - r0);
+  }
+  return DURATION;
+}
+const drawFrame = render;   // (a global function: window.render is the same binding)
+window.render = WARP ? T => drawFrame(designTime(T)) : drawFrame;
+window.DURATION = WARP ? WARP[WARP.length - 1][1] : DURATION;
+if (!location.search.includes("render=1")) {
+  const t0 = performance.now();
+  const loop = () => { window.render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); };
+  window.READY.then(loop);
+}
+</script>
+</body>
+</html>

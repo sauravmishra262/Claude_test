@@ -55,6 +55,13 @@ STORIES = {
                           booms=[6.4], boings=[8.7, 9.1, 15.8, 20.6, 26.2, 30.6, 35.2],
                           whooshes=[(12.1, 0.5), (17.1, 0.5), (26.9, 0.5), (31.7, 0.5), (36.3, 0.6), (37.0, 3.0), (39.6, 0.9), (41.3, 0.5)],
                           crackles=[(27.5, 1.7)], sparkles=[(29.2, 1.0), (45.6, 1.2)]),
+    # the 100-second Gita: a soft clock tick every second, a whoosh at every chapter
+    "gita-100-seconds": dict(dur=100.0, moral=95.0,
+                          chimes=[(0.25, 24), (0.5, 31), (5.0, 28), (11.0, 31), (55.0, 24), (55.3, 31), (90.0, 24), (90.2, 28), (90.4, 31), (92.4, 36)],
+                          plops=[(5.0 + i, 0.07) for i in range(90)],
+                          whooshes=[(4.9 + 5 * i, 0.4) for i in range(18)] + [(94.9, 0.6)],
+                          booms=[55.1], rumbles=[(55.0, 3.0), (20.2, 1.6)], crackles=[(15.0, 5.0), (22.6, 2.2)],
+                          sparkles=[(20.3, 1.2), (60.0, 1.0), (92.3, 1.6), (95.0, 1.2)], splashes=[26.6, 27.3, 28.0]),
 }
 CFG = dict(STORIES[STORY])
 # optional time warp (a reel re-timed to a voiceover): a JSON list of [design_time, real_time] points
