@@ -1,45 +1,26 @@
-# How IPL Teams Make Money: Reel Script (v3, cinematic version)
+# How IPL Teams Make Money: Reel Script (v4, clean version)
 
-**File:** `out/ipl_teams_money_reel_v3.mp4` · 1080×1920 · 47.6 s · 30 fps · same voiceover and captions as v2, with new scenes and full camera direction.
+**File:** `out/ipl_teams_money_reel_v4.mp4` · 1080×1920 · 47.6 s · 30 fps · same voiceover as v2 and v3.
 
-## Shot list (v3)
+**What changed from v3:** each scene has only one or two slow, smooth camera moves. There are no snap zooms, whip pans or screen shakes, and scenes cross-fade into each other. The extra characters, logo walls and pop-up labels are gone. Each subtitle line sits on one fixed dark caption card just above the middle of the screen, with a small yellow "SECRET #n" label above it. The action always plays underneath the card, inside Instagram's safe area.
 
-| Time | Shot / camera move | What happens |
-|---|---|---|
-| 0:00 | **Extreme close-up** on the Owner's face and his "07" paddle, slight dutch angle | He bids, grinning |
-| 0:01 | **Crash zoom out** (motion blur) to a wide shot of the auction hall | Rival owners (Team Orange, Team Pink) bid too; audience heads in the foreground (parallax) |
-| 0:02 | **Whip pan →** to the rival in pink, then **whip pan ←** back to the Owner | Bidding war |
-| 0:03 | **Snap push-in** on the LED wall | Bid climbs, **SOLD!** stamp slams down with a **screen shake** |
-| 0:04 | **Push in** on the money bag | Cash flies out and the bag shrinks |
-| 0:05 | **Hard cut** to the Owner's face, dutch angle, **slow push-in** | Sweating, "?" bubbles → **whip out** |
-| 0:07 | Opens **inside the TV broadcast** | Batter hits a **SIX!** |
-| 0:08 | **Pull out of the TV** to reveal the living room | Dad and kid jump off the sofa |
-| 0:10 | **Tracking pan right**, following a stream of coins | Coins fly from the TV and phone into the **BCCI HQ** jar; counter runs to ₹48,390 Cr |
-| 0:12 | **Snap zoom** onto the counter, impact shake | "TV + digital · 2023–27" |
-| 0:14 | **Whip in** on the jar tipping into a golden pipeline, then a **long lateral tracking shot** | Coins fill **10 team money bags** one by one |
-| 0:16 | **Snap zoom** on the Owner jumping next to our bulging bag | "≈ 60% of income" |
-| 0:18 | Wide shot of a **sponsor photo shoot** (logo wall, softboxes, photographers in the foreground, camera flashes) | |
-| 0:19–0:21 | Rapid **snap zooms with whip pans**: chest → left sleeve → right sleeve → helmet → bat | A sticker slams on with each one, plus coin bursts and shakes |
-| 0:21 | **Crash zoom out** to full body, with a flash burst | "Every inch = ₹ crores" |
-| 0:23 | **Tracking shot** along a long queue of fans (rope barrier in the foreground) up to the ticket booth | |
-| 0:24 | **Crane up** over the stadium wall | The packed bowl, a big screen with **7 home games**, **HOUSEFULL** |
-| 0:25 | **Crane down** onto the booth, push-in | **SOLD OUT!**, gate money flies into the team bag |
-| 0:28 | **Walking tracking shot** following the fan down a market street of three stalls | **Punch-in zooms** at each *poof*: jersey, cap, flag |
-| 0:32 | **Zoom out** to the whole street | Fan celebrates |
-| 0:33 | **Low-angle wide** at a night stadium, then a **dolly-in** | Trophy lift, fireworks, confetti, sweeping spotlights, crowd silhouettes in the foreground |
-| 0:34 | **Whip pan** to the giant prize cheque, slow push-in | ₹20,00,00,000 |
-| 0:36 | Penthouse office: the Owner points at the "TEAM VALUE" chart | |
-| 0:37 | Camera **tilts up following a rocket** as the chart line climbs **through the roof** into the night sky | |
-| 0:39 | Rocket explodes into fireworks: **₹5,625 Cr · Gujarat Titans · 2021**, with an impact shake | |
-| 0:40 | **Huge zoom out**: the tall chart line rising from a tiny penthouse in a city skyline | |
-| 0:42 | **Close-up** of the Owner laughing | |
-| 0:43 | **Big zoom out** to reveal him dancing on a **mountain of coins** with the bag, a fan and a player | "It's a money machine!" |
-| 0:45 | **Push in** on the money bag, screen dims | **Follow for more ➜** |
+## Shot list (v4)
 
-Every camera move has motion blur based on how fast the camera is moving, and the sets use parallax layers (far background, mid ground, foreground). The soundtrack adds whooshes for the whips and snaps, a riser for the crane, and booms for the fireworks.
+| Time | Scene | Camera | What happens |
+|---|---|---|---|
+| 0:00 | Auction hall | Slow push-in, then a gentle drift onto the Owner | Owner raises his "07" paddle, the bid climbs to ₹17.5 Cr, **SOLD**, and his money bag shrinks |
+| 0:05 | Owner close-up | Slow push-in | He looks worried, with one "?" bubble |
+| 0:07 | Inside the TV | Pull back out of the screen into a living room | Batter hits a **SIX!**, and dad and kid cheer on the sofa |
+| 0:10 | Living room → BCCI jar | One smooth pan right | Coins stream from the TV into the **BCCI** jar, and the counter rolls up to ₹48,390 Cr |
+| 0:14 | Golden pipeline | One slow lateral pan | The jar pours along a pipe into **10 team bags**, and the Owner cheers beside our bag |
+| 0:18 | Photo studio | Slow push-in to a medium shot, then ease back | Sponsor logos appear one at a time on chest, sleeves, helmet and bat, with two soft flashes |
+| 0:23 | Ticket booth | Slow pan along the queue, crane up to the stadium, crane back down | 4 fans queue, the stadium screen counts 7 home games, and gate money flows into the team bag |
+| 0:28 | Merch street | Smooth tracking shot that follows the fan, then a gentle widen | Fan picks up a jersey, a cap and a flag at three stalls |
+| 0:33 | Night stadium | Slow dolly-in, then an easy pan to the right | Trophy lift with 3 fireworks and confetti, and a ₹20 Crore prize cheque |
+| 0:36 | Owner's office | Camera follows the chart line as a rocket carries it up through the roof | Burst of fireworks and a big gold coin, then a wide zoom-out over the city |
+| 0:42 | Coin mountain | Close-up of the Owner, then a zoom out and a slow push in on the bag | "It's a money machine!" and "Follow for more money secrets!" |
 
----
-## Voiceover & captions (shared by v2 and v3)
+## Voiceover & captions (shared by v2, v3 and v4)
 
 _v2 (character version, simpler camera)_
 
@@ -90,13 +71,13 @@ _v2 (character version, simpler camera)_
 ```bash
 cd ipl-reel
 python3 vo.py <dir with kokoro-v1.0.onnx + voices-v1.0.bin> af_heart 1.12   # voiceover -> out/vo/
-node render3.js                    # v3 frames -> out/v3_video_noaudio.mp4 (~4 min)  (render2.js for v2)
-python3 audio3.py                  # VO + music + SFX -> out/v3_audio.wav     (audio2.py for v2)
-ffmpeg -y -i out/v3_video_noaudio.mp4 -i out/v3_audio.wav -c:v copy \
+node render4.js                    # v4 frames -> out/v4_video_noaudio.mp4 (~3 min)  (render3.js / render2.js for older versions)
+python3 audio4.py                  # VO + music + SFX -> out/v4_audio.wav     (audio3.py / audio2.py)
+ffmpeg -y -i out/v4_video_noaudio.mp4 -i out/v4_audio.wav -c:v copy \
   -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -shortest \
-  -movflags +faststart out/ipl_teams_money_reel_v3.mp4
-node render3.js preview 3 12 30    # stills with the Instagram safe-zone overlay
+  -movflags +faststart out/ipl_teams_money_reel_v4.mp4
+node render4.js preview 3 12 30    # stills with the Instagram safe-zone overlay
 ```
-The Kokoro model files come from the `model-files-v1.0` release of github.com/thewh1teagle/kokoro-onnx. Open `reel2.html` in a browser for a live preview.
+The Kokoro model files come from the `model-files-v1.0` release of github.com/thewh1teagle/kokoro-onnx. Open `reel4.html` in a browser for a live preview.
 
 *(v1, the motion-graphics version without characters, is still in `reel.html` / `out/ipl_franchise_money_reel.mp4`.)*
