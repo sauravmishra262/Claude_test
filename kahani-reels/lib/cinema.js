@@ -11,7 +11,8 @@
 //   haze:   [y, colour] a glowing band at the horizon
 // renderCinema(t, lt, len, look): t = global time, lt = time in the shot, len = shot length.
 
-const CIN = { grads: new Set() };
+// CIN.W/CIN.H: the screen size; CIN.bounds: the world the camera may show ([x0, x1, y0, y1]).
+const CIN = { grads: new Set(), W: 540, H: 960, bounds: null };
 function cinGrad(kind, color) {
   const id = `cin${kind}_${color.replace(/[^a-z0-9]/gi, "")}`;
   if (CIN.grads.has(id)) return `url(#${id})`;
@@ -64,7 +65,9 @@ function camTransform(c, lt, len) {
   z *= 1 + 0.08 * (1 - easeOut(seg(lt, 0, 0.5)));                                   // a small push on every cut
   if (c.shake) { const s = pulse(lt, c.shake[0], c.shake[1]) * c.shake[2]; ax += Math.sin(lt * 53) * s; ay += Math.cos(lt * 47) * s; }
   ax += Math.sin(lt * 0.9) * 3; ay += Math.cos(lt * 0.7) * 2;                        // a hand-held drift
-  fx = clamp(fx, ax / z, 540 - (540 - ax) / z); fy = clamp(fy, ay / z, 960 - (960 - ay) / z);
+  const [bx0, bx1, by0, by1] = CIN.bounds || [0, CIN.W, 0, CIN.H];
+  const lo = bx0 + ax / z, hi = bx1 - (CIN.W - ax) / z, loY = by0 + ay / z, hiY = by1 - (CIN.H - ay) / z;
+  fx = lo <= hi ? clamp(fx, lo, hi) : (lo + hi) / 2; fy = loY <= hiY ? clamp(fy, loY, hiY) : (loY + hiY) / 2;
   return { z, fx, fy, ax, ay, str: `translate(${ax.toFixed(2)},${ay.toFixed(2)}) scale(${z.toFixed(4)}) translate(${(-fx).toFixed(2)},${(-fy).toFixed(2)})` };
 }
 
@@ -120,7 +123,7 @@ function renderCinema(t, lt, len, look) {
   // big soft out-of-focus lights in front of the camera (they move against it: depth)
   CIN.bokeh.forEach((b, i) => {
     if (!L.rays && !L.bloom) return cfade(b, 0);
-    const x = ((hash(i + 20) * 700 + t * 9 - (cam.fx - 270) * 0.8) % 700) - 80, y = 160 + hash(i + 30) * 640 - (cam.fy - 600) * 0.4;
+    const x = ((hash(i + 20) * (CIN.W + 160) + t * 9 - (cam.fx - 270) * 0.8) % (CIN.W + 160)) - 80, y = CIN.H * (0.17 + hash(i + 30) * 0.66) - (cam.fy - 600) * 0.4;
     b.setAttribute("cx", x.toFixed(1)); b.setAttribute("cy", y.toFixed(1)); b.setAttribute("r", (24 + 36 * hash(i + 40)).toFixed(1));
     b.setAttribute("fill", cinGrad("bloom", col)); cfade(b, 0.22 + 0.12 * Math.sin(t * 0.9 + i));
   });

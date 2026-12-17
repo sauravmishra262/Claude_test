@@ -1,5 +1,6 @@
 // Renders a kahani reel HTML page to a 1080x1920 MP4.
 // Usage: node render.js <reel.html> <out.mp4> [--fps 30] [--audio music.wav] [--stills 2,10,20] [--safe] [--query vo=1]
+//        [--size 960x540] (page size in CSS px; the video is twice that) [--from 0 --to 120] (render one piece, video only)
 // Pages are served over a local HTTP server (so ES modules such as three.js load), and
 // WebGL runs through SwiftShader, so 3D reels render without a GPU.
 const { chromium } = require("playwright");
@@ -28,12 +29,14 @@ const audio = opt("--audio");
 const stills = opt("--stills");
 const safe = args.includes("--safe");   // draw the Instagram UI zones on top (for checking only)
 const query = opt("--query");           // extra page query, e.g. vo=1 (the voiceover timing)
+const [W, H] = opt("--size", "540x960").split("x").map(Number);
+const from = opt("--from"), to = opt("--to");
 
 (async () => {
   const root = path.dirname(path.resolve(htmlFile));
   const server = await serve(root);
   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-  const page = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
   page.on("pageerror", e => console.error("page error:", e.message));
   await page.goto(`http://127.0.0.1:${server.address().port}/${path.basename(htmlFile)}?render=1${safe ? "&safe=1" : ""}${query ? "&" + query : ""}`);
   await page.waitForFunction(() => typeof window.render === "function");
@@ -52,6 +55,21 @@ const query = opt("--query");           // extra page query, e.g. vo=1 (the voic
     return;
   }
 
+  if (from !== undefined) {               // one piece: frames go straight into ffmpeg (no frames on disk)
+    const { spawn } = require("child_process");
+    const f0 = Math.round(Number(from) * fps), f1 = Math.min(Math.round(Number(to) * fps), Math.round(duration * fps));
+    const enc = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-",
+      "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "20", outFile], { stdio: ["pipe", "inherit", "inherit"] });
+    for (let f = f0; f < f1; f++) {
+      await page.evaluate(t => window.render(t), f / fps);
+      const buf = await stage.screenshot({ type: "jpeg", quality: 92 });
+      if (!enc.stdin.write(buf)) await new Promise(ok => enc.stdin.once("drain", ok));
+      if ((f - f0) % 300 === 0) process.stdout.write(`frame ${f - f0}/${f1 - f0}\n`);
+    }
+    enc.stdin.end(); await new Promise(ok => enc.on("close", ok));
+    await browser.close(); server.close();
+    console.log("wrote", outFile); return;
+  }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "reel-"));
   const total = Math.round(duration * fps);
   for (let f = 0; f < total; f++) {
