@@ -18,7 +18,7 @@
 |---|---|---|
 | 0:00 | Cold open | Fast cuts: conches, arrows on bowstrings, armies charging; freeze; the bow falls in slow motion; Arjun sits and weeps; Krishna's face in light; title card "पूरी गीता — एक कहानी" |
 | 0:42 | Ch 1 | Wide battlefield, conches, chariot rolls to the middle; close-ups on Bhishma and Drona; Arjun's hands shake, the Gandiva slips, he sits |
-| 1:19 | Ch 2 | Krishna close-up, gentle smile; a soul-light leaves old clothes for new; sword / fire / water pass through it; "8 steps to ruin" staircase |
+| 1:19 | Ch 2 | Krishna close-up, gentle smile; a soul-light leaves old clothes for new; sword / fire / water pass through it; a staircase: thought → attachment → desire → anger |
 | 2:22 | Ch 3 | Everything breathing and moving (even sitting still is action); a yajna fire for selfless work |
 | 2:54 | Ch 4 | The Sun receiving the teaching; Arjun puzzled; a montage of avatars rising when dharma falls |
 | 3:26 | Ch 5 | A forest path vs. a busy city; a lotus leaf, water drops rolling off |
