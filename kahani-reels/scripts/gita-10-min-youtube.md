@@ -1,6 +1,6 @@
 # YouTube long video: भगवद गीता — पूरी कहानी, 10 मिनट में (Hindi)
 
-**Format:** 16:9 (1920×1080), about 10–11 minutes. Same characters and look as the reel (Krishna, Arjun, the red-and-gold chariot, camera close-ups, light).
+**Format:** 16:9 (1920×1080), about 12 minutes at the voice speed of the reel (155 words a minute; 1,830 words). Over 8 minutes, so YouTube allows mid-roll ads. Same characters and look as the reel (Krishna, Arjun, the red-and-gold chariot, camera close-ups, light).
 **Voice (AI Studio style line):** `Warm Hindi storyteller, cinematic and gripping, devotional yet energetic; slow down for the shlokas, speed up for the action`
 **How to record:** AI Studio handles shorter text better, so generate the **4 parts separately** (same voice, same style line) and send me all 4 files. I'll join them and build the video on them.
 
@@ -41,7 +41,7 @@
 
 ## The script (paste each part separately in AI Studio, spoken words only)
 
-### Part 1: cold open + Act 1 (chapters 1–6), about 4.5 min
+### Part 1: cold open + Act 1 (chapters 1–6), about 5 min
 ```
 16 जुलाई 1945। अमेरिका का एक रेगिस्तान। सुबह होने से पहले… दुनिया का पहला परमाणु बम फटता है। आसमान में ऐसी रोशनी, जैसे हज़ार सूरज एक साथ उग आए हों।
 
@@ -155,7 +155,7 @@
 देखा? भगवान ने हर इंसान के लिए एक सीढ़ी रखी है। कोई पीछे नहीं छूटता।
 ```
 
-### Part 3: Act 3 (chapters 13–17), about 2.2 min
+### Part 3: Act 3 (chapters 13–17), about 2.1 min
 ```
 अब तक बारह अध्याय। बाकी छह में कृष्ण बताते हैं — हम सच में हैं क्या, हमें बाँधता क्या है… और आज़ादी कैसे मिलती है। और वो आख़िरी लाइन — बस आने ही वाली है।
 
