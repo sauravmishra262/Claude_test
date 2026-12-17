@@ -6,3 +6,7 @@ ipl-reel/out/vo/*
 !ipl-reel/out/vo/timeline.json
 !ipl-reel/out/ipl_teams_money_reel_v3.mp4
 !ipl-reel/out/ipl_teams_money_reel_v4.mp4
+!ipl-reel/out/ipl_teams_money_reel_v4_male.mp4
+!ipl-reel/out/vo_male/
+ipl-reel/out/vo_male/*
+!ipl-reel/out/vo_male/timeline.json

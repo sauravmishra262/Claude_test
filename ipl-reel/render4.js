@@ -11,7 +11,7 @@ const path = require('path'), fs = require('fs');
   page.on('pageerror', e => console.error('PAGE ERROR', e)); page.on('console', m => console.log('console:', m.text()));
   await page.goto('file://' + path.join(__dirname, 'reel4.html') + '?capture');
   await page.evaluate(async () => { await document.fonts.load('800 60px Baloo'); await document.fonts.load('800 60px Baloo', '₹'); await document.fonts.ready; });
-  const tl = path.join(out, 'vo', 'timeline.json');
+  const tl = path.join(out, process.env.VO || 'vo', 'timeline.json');
   if (fs.existsSync(tl)) await page.evaluate(v => window.setVO(v), JSON.parse(fs.readFileSync(tl, 'utf8')));
   const canvas = await page.$('canvas');
   if (process.argv[2] === 'preview') {
@@ -20,7 +20,7 @@ const path = require('path'), fs = require('fs');
     await browser.close(); return;
   }
   const FPS = 30, N = Math.round(FPS * await page.evaluate(() => window.DURATION()));
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', path.join(out, 'v4_video_noaudio.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', path.join(out, (process.env.TAG || 'v4') + '_video_noaudio.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let i = 0; i < N; i++) {
     await page.evaluate(t => window.render(t), i / FPS);
     const buf = await canvas.screenshot({ type: 'png' });

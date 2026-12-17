@@ -81,3 +81,14 @@ node render4.js preview 3 12 30    # stills with the Instagram safe-zone overlay
 The Kokoro model files come from the `model-files-v1.0` release of github.com/thewh1teagle/kokoro-onnx. Open `reel4.html` in a browser for a live preview.
 
 *(v1, the motion-graphics version without characters, is still in `reel.html` / `out/ipl_franchise_money_reel.mp4`.)*
+
+## Male Indian-English voiceover (v4 male)
+`out/ipl_teams_money_reel_v4_male.mp4` (49.6 s) uses the same v4 animation with a male voice. It uses Kokoro's Hindi male voice `hm_omega` reading the English script with British-English pronunciation, at 1.15× speed, so it sounds like Indian English. Scenes and captions are re-timed to this voice.
+```bash
+python3 vo.py <model_dir> hm_omega 1.15 en-gb out/vo_male
+VO=vo_male TAG=v4male node render4.js
+VO=vo_male TAG=v4male python3 audio4.py
+ffmpeg -y -i out/v4male_video_noaudio.mp4 -i out/v4male_audio.wav -c:v copy \
+  -af "loudnorm=I=-14:TP=-1.5" -c:a aac -b:a 192k -shortest -movflags +faststart out/ipl_teams_money_reel_v4_male.mp4
+```
+Other male voice: `hm_psi`.

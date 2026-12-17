@@ -1,9 +1,9 @@
 """Soundtrack for the character version: voiceover + ducked music bed + SFX -> out/v4_audio.wav (v4: calmer SFX)"""
-import json, wave, numpy as np, soundfile as sf
+import json, wave, os, numpy as np, soundfile as sf
 src = open('audio.py').read()
 exec(src[:src.index('# ---------- music bed')])          # reuse instruments & SFX generators
 
-tl = json.load(open('out/vo/timeline.json'))
+tl = json.load(open(f"out/{os.environ.get('VO', 'vo')}/timeline.json"))
 P = lambda lid, f=0: next(l['start'] + l['dur'] * f for l in tl['lines'] if l['id'] == lid)
 DUR = tl['total'] + .45
 N = int(SR * DUR); L = np.zeros(N); Rr = np.zeros(N)
@@ -16,7 +16,7 @@ def put(buf_l, buf_r, sig, t, g=1.0, pan=0.0):
 # --- voice ---
 vo = np.zeros(N)
 for l in tl['lines']:
-    a, sr = sf.read(f"out/vo/{l['id']}.wav"); assert sr == 24000
+    a, sr = sf.read(f"out/{os.environ.get('VO', 'vo')}/{l['id']}.wav"); assert sr == 24000
     a = np.interp(np.arange(int(len(a) * SR / sr)) * sr / SR, np.arange(len(a)), a)   # resample to 44.1k
     i = int(l['start'] * SR); a = a[:N - i]; vo[i:i + len(a)] += a
 vo = vo / np.max(np.abs(vo)) * .9
@@ -78,6 +78,6 @@ put(sl, sr_, whoosh(.9, False), P('out1', .52) - .2, .25)             # zoom out
 mixL = vo + ml + sl; mixR = vo + mr + sr_
 mix = np.stack([mixL, mixR], 1)
 mix = np.tanh(mix * 1.05) / np.tanh(1.05); mix /= np.max(np.abs(mix)) / .95
-with wave.open('out/v4_audio.wav', 'wb') as w:
+with wave.open(f"out/{os.environ.get('TAG', 'v4')}_audio.wav", 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 print('ok', DUR)
