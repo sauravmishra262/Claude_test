@@ -68,7 +68,7 @@
       <path d="M86 690 L440 690 L456 712 L70 712 Z" fill="url(#chariotG)" stroke="#7a4a10" stroke-width="3"/>
       <path d="M86 700 H444" stroke="#d42a3c" stroke-width="5"/><path d="M86 700 H444" stroke="#ffd56a" stroke-width="1.6" stroke-dasharray="3 5"/>
     </g>
-    <g id="fieldKrishna"></g><g id="fieldArjun"></g>
+    <g id="kHalo" opacity="0"></g><g id="fieldKrishna"></g><g id="fieldArjun"></g>
     <g id="chariotFront">
       <path d="M70 640 H462 L470 714 H62 Z" fill="url(#railG)" stroke="#6a0a10" stroke-width="3"/>
       <path d="M74 648 H458 M70 704 H464" stroke="#ffd04a" stroke-width="4"/>
@@ -337,7 +337,7 @@ S_[12] = (() => { const g = scene("c12"); const sky = el("rect", { width: 540, h
     at(sun, 380, 530, 1 + 0.05 * Math.sin(t * 3)); at(cloud, 380, 530);
     drops.forEach((d, i) => { const k = (lt * 2 + i / 16) % 1, x = 140 + (i * 37) % 280; d.setAttribute("d", `M${x} ${520 + k * 190} l-4 12`); fade(d, wet); });
     posePerson(p, { x: 200, y: 712, s: 1.05, armF: -78, elbow: -70, armB: 0, head: -2, mouth: "smile", brow: "normal", blink: true, item: false }, t);
-    hearts.forEach((h, i) => { const kk = (lt * 0.5 + i / 5) % 1; at(h, 200 + Math.sin(i * 3 + lt) * 50, 560 - kk * 70); fade(h, Math.sin(kk * Math.PI) * 0.9); });
+    hearts.forEach((h, i) => { const kk = (lt * 0.5 + i / 5) % 1; at(h, 300 + Math.sin(i * 3 + lt) * 30, 600 - kk * 90); fade(h, Math.sin(kk * Math.PI) * 0.9); });
   } }; })();
 // 13: the field and its knower
 S_[13] = (() => { const g = scene("c13"); el("rect", { width: 540, height: 960, fill: "url(#dayG)" }, g);
@@ -551,6 +551,11 @@ function drawField2(st, k, lt, t, sh) {
   }
   if (st === "victory") { A.itemB = true; A.armB = -150; A.brow = "angry"; A.mouth = "grin"; A.head = -6; K.armF = -150; K.elbow = 10; }
   if (sh.grin) K.mouth = "grin";
+  const haloOn = ["teach", "teachStand", "soul", "victory", "listen", "rise"].includes(st) ? 1 : 0;
+  fade($("kHalo"), haloOn * (0.85 + 0.15 * Math.sin(t * 2)) * seg(lt, 0, 0.4));
+  $("kHalo").setAttribute("transform", `translate(${(K.x - 7 * K.s).toFixed(1)},${(K.y - 186 * K.s).toFixed(1)}) scale(${(1 + 0.03 * Math.sin(t * 1.5)).toFixed(3)})`);
+  $("haloSpin").setAttribute("transform", `rotate(${(t * 12) % 360})`); $("haloSpin2").setAttribute("transform", `rotate(${(-t * 20) % 360})`);
+  if (A.sit && !A.talk && st !== "sit") A.head = (A.head || 0) + Math.max(0, Math.sin(t * 1.7)) * 5;   // Arjun nods while he listens
   if (sh.arjunFace === "up") { A.brow = "up"; A.mouth = "open"; A.lookY = -1; }
   if (sh.conch) conchFx.forEach((c, i) => { const a = i / 12 * Math.PI * 2 + t, r = 80 + 20 * Math.sin(t * 3 + i); at(c, 270 + Math.cos(a) * r * 1.4, 580 + Math.sin(a) * r * 0.6); fade(c, seg(lt, 0.3, 0.8) * (0.6 + 0.4 * Math.sin(t * 6 + i))); });
   posePerson(fK, K, t); posePerson(fA, A, t);
@@ -562,7 +567,19 @@ function drawField2(st, k, lt, t, sh) {
 const ui = $("ui");
 const T = (parent, text, size, o = {}) => { const e = el("text", { "text-anchor": o.anchor || "middle", "font-size": size, "font-weight": 800, fill: o.fill || "#fff",
   stroke: o.stroke || "#1a0828", "stroke-width": size * (o.sw ?? 0.22), "paint-order": "stroke", "stroke-linejoin": "round", filter: o.shadow === false ? null : "url(#textShadow)" }, parent); e.textContent = text; return e; };
+el("rect", { width: 960, height: 540, fill: "url(#vign16)" }, ui);
 const shade = el("rect", { width: 960, height: 540, fill: "#0c0418", opacity: 0 }, ui);
+frag(CIN.defs, `<radialGradient id="vign16" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0418" stop-opacity="0.45"/></radialGradient>
+  <linearGradient id="leakG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffcf6a" stop-opacity="0"/><stop offset="0.45" stop-color="#ffe9b0" stop-opacity="0.85"/><stop offset="0.55" stop-color="#ffb347" stop-opacity="0.85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></linearGradient>`);
+const leak = el("rect", { x: -300, y: -300, width: 420, height: 1200, fill: "url(#leakG)", opacity: 0, style: "mix-blend-mode:screen" }, ui);
+// Krishna's halo: a slowly turning golden mandala behind his head
+(function buildHalo() {
+  const h = $("kHalo"); let petals = "";
+  for (let i = 0; i < 16; i++) petals += `<path d="M0 -58 Q7 -44 0 -32 Q-7 -44 0 -58 Z" transform="rotate(${i * 22.5})"/>`;
+  frag(h, `<circle r="78" fill="url(#soulG)" opacity="0.75"/><g id="haloSpin"><g fill="#ffd84a" stroke="#ff9a1a" stroke-width="1.2" opacity="0.9">${petals}</g>
+    <circle r="62" fill="none" stroke="#fff3b0" stroke-width="2.5" stroke-dasharray="2 6"/><circle r="30" fill="none" stroke="#ffd84a" stroke-width="2"/></g>
+    <g id="haloSpin2"><circle r="70" fill="none" stroke="#ffe9a0" stroke-width="1.6" stroke-dasharray="14 8" opacity="0.8"/></g>`);
+})();
 const flashR = el("rect", { width: 960, height: 540, fill: "#fff6e0", opacity: 0 }, ui);
 // HUD: chapter pill (top left) + 18 dots (top right)
 const hud = el("g", { opacity: 0 }, ui);
@@ -614,7 +631,23 @@ const READY_TL = fetch("voiceover/gita-10min/gita-10min-timeline.json").then(r =
   BEATS.forEach((b, i) => { b.dur = b.end - b.start; b.chapter = b.ch || (i ? BEATS[i - 1].chapter : 0); });
   window.DURATION = d.duration + 3;
 });
+// long dialogue shots are cut into 3-4 s shots: speaker, listener's reaction, two-shot (pattern breaks keep people watching)
+const CUTS = { teach: ["krishna", "arjunSit", "two", [342, 556, 2.7]], soul: null, teachStand: ["krishna", "arjun", "two", [342, 556, 2.7]],
+  listen: ["two", "krishna", "arjunSit", "chariot"], askSit: ["arjunSit", "krishna", "two"], plead: ["arjunSit", "krishna", "two"], sit: ["arjunSit", "chariot", [198, 600, 3.5]] };
+function autoCut(b) {
+  const list = b.kind === "field" ? CUTS[b.st] : null;
+  if (!list || b.dur < 6.5 || b.noCut || b.keys.length > 2) return null;
+  const n = Math.max(2, Math.round(b.dur / 3.6)), L = b.dur / n, out = [];
+  const first = b.keys[0][1], start = list.findIndex(x => x === first);
+  for (let j = 0; j < n; j++) {
+    const p = list[((start < 0 ? 0 : start) + j) % list.length], [x, y, z] = typeof p === "string" ? FP[p] : p, dx = (j % 2 ? -1 : 1) * 10 / z;
+    out.push([j * L, x - dx, y, z, Q[0], Q[1]], [(j + 1) * L - 0.02, x + dx, y - 4, z * 1.08, Q[0], Q[1]]);
+  }
+  b.cutTimes = Array.from({ length: n - 1 }, (_, j) => (j + 1) * L);
+  return out;
+}
 function camKeys(b) {
+  const auto = autoCut(b); if (auto) return auto;
   const P = b.kind === "field" ? FP : { ...SP[b.n] };
   return b.keys.map(([f, p]) => { const [x, y, z] = typeof p === "string" ? P[p] : p; return [f * b.dur, x, y, z, Q[0], Q[1]]; });
 }
@@ -641,7 +674,10 @@ function render(t) {
   const actK = b.act ? 1 - seg(lt, 2.6, 3.2) : 0; dark = Math.max(dark, actK * 0.72);
   fade(shade, dark);
   const prev = BEATS[i - 1], cut = prev && (prev.kind !== b.kind || prev.n !== b.n);
-  fade(flashR, (cut ? 0.5 : 0.18) * (1 - seg(lt, 0, cut ? 0.25 : 0.15)) + (b.flashAt ? 0.9 * pulse(k, b.flashAt - 0.03, b.flashAt + 0.08) : 0));
+  const lk = (cut || b.ch || b.act) ? seg(lt, 0, 0.7) : -1;
+  if (lk >= 0 && lk < 1) { leak.setAttribute("transform", `translate(${lerp(-200, 1300, easeInOut(lk)).toFixed(1)},0) rotate(18)`); fade(leak, Math.sin(lk * Math.PI)); } else fade(leak, 0);
+  const sub = b.cutTimes && b.cutTimes.some(c => lt >= c && lt < c + 0.12);
+  fade(flashR, (cut ? 0.5 : 0.18) * (1 - seg(lt, 0, cut ? 0.25 : 0.15)) + (sub ? 0.12 : 0) + (b.flashAt ? 0.9 * pulse(k, b.flashAt - 0.03, b.flashAt + 0.08) : 0));
   // HUD
   const chN = b.chapter, chCard = b.ch ? 1 - seg(lt, 2.3, 2.7) : 0;
   fade(hud, chN >= 1 && !b.outro ? 1 - chCard : 0);
