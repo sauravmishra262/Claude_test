@@ -1,2 +1,6 @@
 ipl-reel/out/*
 !ipl-reel/out/ipl_franchise_money_reel.mp4
+!ipl-reel/out/ipl_teams_money_reel_v2.mp4
+!ipl-reel/out/vo/
+ipl-reel/out/vo/*
+!ipl-reel/out/vo/timeline.json
