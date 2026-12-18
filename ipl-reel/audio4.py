@@ -41,6 +41,7 @@ for b in range(int(DUR / bar) + 1):
 env_v = np.abs(vo); k = int(.08 * SR); env_v = np.convolve(env_v, np.ones(k) / k, 'same'); env_v = env_v / env_v.max()
 duck = 1 - .55 * np.clip(env_v * 6, 0, 1)
 duck = np.convolve(duck, np.ones(int(.05 * SR)) / int(.05 * SR), 'same')
+if os.environ.get('NOVO'): vo[:] = 0; duck[:] = 1     # music + SFX only (for adding your own voiceover)
 fade = np.ones(N); fo = int(1.5 * SR); fade[-fo:] = np.linspace(1, 0, fo) ** 1.5
 ml *= duck * fade * .42; mr *= duck * fade * .42
 
