@@ -11,7 +11,7 @@
   #stage canvas { position: absolute; inset: 0; width: 960px !important; height: 540px !important; }
   .ov { position: absolute; pointer-events: none; }
   /* captions: 2-3 words at a time, big, centre-low, the spoken word in gold */
-  #cap { left: 0; right: 0; top: 402px; text-align: center; font-weight: 800; font-size: 50px; line-height: 1.1; color: #fff;
+  #cap { left: 0; right: 0; top: 412px; text-align: center; font-weight: 800; font-size: 39px; line-height: 1.1; color: #fff;
          paint-order: stroke fill; -webkit-text-stroke: 0; text-shadow: 0 3px 0 #2a1238, 0 -2px 0 #2a1238, 3px 0 0 #2a1238, -3px 0 0 #2a1238, 2px 2px 0 #2a1238, -2px 2px 0 #2a1238, 2px -2px 0 #2a1238, -2px -2px 0 #2a1238, 0 6px 14px rgba(0,0,0,.45); }
   #cap .on { color: #ffd84a; }
   /* top-left cards: a big stat / title, with a red tag under it */
@@ -1234,7 +1234,7 @@ async function render(t) {
   const spoken = drawCaption(t);
   const chStart = x.ch && x.first, chOn = chStart && lt < 3.4;
   if (chOn) { chcardEl.querySelector(".tag").textContent = "अध्याय " + x.ch; chcardEl.querySelector(".name").textContent = CH_NAMES[x.ch];
-    const kk = seg(lt, 0.05, 0.45), out = seg(lt, 3.0, 3.4); chcardEl.style.opacity = Math.min(1, kk * 3) * (1 - out); capEl.style.top = `${(402 - 18 * easeOut(kk) * (1 - out)).toFixed(1)}px`; chcardEl.style.transform = `translateY(${((1 - backOut(kk)) * 80 + out * 80).toFixed(1)}px)`; const tg = chcardEl.querySelector(".tag"), pk = seg(lt, 0.35, 0.75); tg.style.transform = `scale(${(0.4 + 0.6 * backOut(pk)).toFixed(3)})`; chcardEl.querySelector(".shine").style.left = `${(-150 + seg(lt, 0.6, 1.6) * 1250).toFixed(0)}px`; } else { chcardEl.style.opacity = 0; capEl.style.top = ""; }
+    const kk = seg(lt, 0.05, 0.45), out = seg(lt, 3.0, 3.4); chcardEl.style.opacity = Math.min(1, kk * 3) * (1 - out); capEl.style.top = `${(412 - 14 * easeOut(kk) * (1 - out)).toFixed(1)}px`; chcardEl.style.transform = `translateY(${((1 - backOut(kk)) * 80 + out * 80).toFixed(1)}px)`; const tg = chcardEl.querySelector(".tag"), pk = seg(lt, 0.35, 0.75); tg.style.transform = `scale(${(0.4 + 0.6 * backOut(pk)).toFixed(3)})`; chcardEl.querySelector(".shine").style.left = `${(-150 + seg(lt, 0.6, 1.6) * 1250).toFixed(0)}px`; } else { chcardEl.style.opacity = 0; capEl.style.top = ""; }
   if (x.chNum > 0) { chnumEl.style.opacity = 1; chnumEl.querySelector(".n").textContent = x.chNum; const kk = chStart ? seg(lt, 0.3, 0.7) : 1; const pulse = chStart ? 0.35 * Math.max(0, 1 - lt / 2.5) * (0.5 + 0.5 * Math.sin(lt * 7)) : 0; chnumEl.style.transform = `scale(${((chStart ? 0.5 + 0.5 * backOut(kk) : 1) * (1 + pulse)).toFixed(3)})`; chnumEl.style.boxShadow = `0 4px 0 #2a1238, 0 0 ${(18 + pulse * 120).toFixed(0)}px rgba(255,200,80,${(0.5 + pulse).toFixed(2)})`; } else chnumEl.style.opacity = 0;
   const showCard = x.card && !chOn && lt > (x.cardAt || 0.15);
   if (showCard) { cardEl.querySelector(".big").textContent = x.card[0]; cardEl.querySelector(".tag").textContent = x.card[1]; cardEl.querySelector(".tag").style.display = x.card[1] ? "inline-block" : "none"; cardEl.querySelector(".sub").textContent = x.card[2];
