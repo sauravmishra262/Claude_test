@@ -8,12 +8,14 @@ const LOOKS = {
   dusk:   { css: "saturate(1.2) contrast(1.08) sepia(0.12)", tint: "#ff9a40", tintO: 0.2, motes: "dust", rays: 0.35 },
   gold:   { css: "saturate(1.22) contrast(1.06) brightness(1.03) sepia(0.06)", tint: "#ffcf6a", tintO: 0.2, motes: "dust", rays: 0.55 },
   calm:   { css: "saturate(1.15) contrast(1.05)", tint: "#ffd9a0", tintO: 0.12, motes: "dust", rays: 0.3 },
-  cosmic: { css: "saturate(1.45) contrast(1.18) brightness(1.02)", tint: "#7a4aff", tintO: 0.22, motes: "stars", rays: 0.5 },
+  cosmic: { css: "saturate(1.35) contrast(1.15) brightness(0.95)", tint: "#7a4aff", tintO: 0.22, motes: "stars", rays: 0.25 },
   dread:  { css: "saturate(1.1) contrast(1.25) brightness(0.82) sepia(0.2)", tint: "#c01818", tintO: 0.3, motes: "embers", rays: 0, shake: 1.6 },
   night:  { css: "saturate(1.05) contrast(1.12) brightness(0.8)", tint: "#3a4aa0", tintO: 0.22, motes: "dust", rays: 0.15 },
   nature: { css: "saturate(1.12) contrast(1.05)", tint: "#ffe0b0", tintO: 0.08, motes: "dust", rays: 0.25 },
 };
 let ART = {};
+const at = (e, x, y, s = 1, r = 0) => e.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${s.toFixed(3)}) rotate(${r.toFixed(1)})`);
+const fade = (e, v) => e.setAttribute("opacity", clamp(v).toFixed(3));
 const plates = $("plates");
 const slots = [0, 1].map(() => {
   const d = document.createElement("div"); d.className = "slot";

@@ -1,7 +1,7 @@
 import json, sys, urllib.parse, urllib.request, urllib.error
 def q(params):
     url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({**params, "format": "json"})
-    req = urllib.request.Request(url, headers={"User-Agent": "kahani-reels-asset-finder/1.0 (research script)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "kahani-reels-asset-finder/1.0 (https://github.com/sauravmishra262)"})
     import time
     for k in range(6):
         try: return json.load(urllib.request.urlopen(req, timeout=30))

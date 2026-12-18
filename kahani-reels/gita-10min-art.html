@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>भगवद गीता — पूरी कहानी (चित्र + फ़ुटेज, YouTube 16:9)</title>
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 960px; height: 540px; position: relative; overflow: hidden; background: #000; }
+  #plates { position: absolute; inset: 0; overflow: hidden; }
+  .slot { position: absolute; inset: 0; opacity: 0; }
+  .slot img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; }
+  .slot img.bg { filter: blur(2px) brightness(0.5) saturate(1.2); }
+  svg { position: absolute; left: 0; top: 0; display: block; }
+  text { font-family: "Baloo 2", "Noto Color Emoji", sans-serif; }
+</style>
+</head>
+<body>
+<!-- The 10-minute Gita video, second version: public-domain and openly licensed paintings and real footage
+     (credits: assets/gita-art/CREDITS.md), filmed with camera moves, light and cuts; same voice, timing and text layer
+     as gita-10min.html. Built by tools/build_gita_art.py from that page plus scripts/gita-art-plan.js. -->
+<div id="stage">
+<div id="plates"></div>
+<svg id="svg" width="960" height="540" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs0">
+    <radialGradient id="soulG"><stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#fff3b0"/><stop offset="0.7" stop-color="#ffcf4a" stop-opacity="0.5"/><stop offset="1" stop-color="#ff9a1a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="moteG"><stop offset="0" stop-color="#fffbe8"/><stop offset="0.4" stop-color="#ffe9a8" stop-opacity="0.7"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="emberG"><stop offset="0" stop-color="#fff2c0"/><stop offset="0.35" stop-color="#ffab3a" stop-opacity="0.85"/><stop offset="1" stop-color="#ff4a0a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d0" stop-opacity="0.9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="subFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0a0410" stop-opacity="0.62"/></linearGradient>
+    <linearGradient id="topFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0410" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <filter id="rayBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <g id="fx"></g>
+  <g id="ui"></g>
+</svg>
+</div>
+<script src="lib/reel-kit.js"></script>
+<script src="lib/people.js"></script>
+<script>
+(function kitDefs() { const d = $("defs0"); d.insertAdjacentHTML("beforeend", KIT_DEFS); })();
+const CH = [
+  null,
+  ["अर्जुन विषाद योग", "सामने अपने ही *भाई* और *गुरु*…", "अर्जुन ने *धनुष* रख दिया।"],
+  ["सांख्य योग", "आत्मा कभी *नहीं मरती।*", "कर्म करो, *फल* की चिंता मत करो।"],
+  ["कर्म योग", "कुछ न करना कोई *हल* नहीं।", "*निःस्वार्थ कर्म* ही सबसे बड़ा यज्ञ है।"],
+  ["ज्ञान कर्म संन्यास योग", "जब-जब *धर्म* घटता है, मैं आता हूँ।", "*ज्ञान की आग* हर बंधन जला देती है।"],
+  ["कर्म संन्यास योग", "*कमल के पत्ते* जैसे जियो —", "पानी में रहकर भी *गीले मत हो।*"],
+  ["ध्यान योग", "मन *हवा* जैसा चंचल है…", "पर *अभ्यास* से वश में आता है।"],
+  ["ज्ञान विज्ञान योग", "सारी दुनिया मुझमें पिरोई है —", "जैसे *धागे में मोती।*"],
+  ["अक्षर ब्रह्म योग", "अंत समय में जिसे *याद* करोगे,", "उसी को *पाओगे।*"],
+  ["राजविद्या योग", "*प्रेम* से दिया एक पत्ता, एक फूल", "भी मुझे *स्वीकार* है।"],
+  ["विभूति योग", "नदियों में *गंगा*, पर्वतों में *हिमालय* —", "हर तेज में *मैं* हूँ।"],
+  ["विश्वरूप दर्शन योग", "*विराट रूप* — हज़ार सूरज जैसा तेज!", "अर्जुन *काँप* उठा।"],
+  ["भक्ति योग", "सच्चा भक्त किसी से *नफ़रत* नहीं करता,", "*सुख-दुख* में एक-सा रहता है।"],
+  ["क्षेत्र क्षेत्रज्ञ योग", "शरीर एक *खेत* है…", "और इसे जानने वाली है *आत्मा।*"],
+  ["गुणत्रय विभाग योग", "हर इंसान में *तीन गुण* —", "*सत्व, रज* और *तम।*"],
+  ["पुरुषोत्तम योग", "संसार एक *उल्टा पेड़* है —", "इसे *वैराग्य* की कुल्हाड़ी से काटो।"],
+  ["दैवासुर संपद योग", "नर्क के *तीन दरवाज़े* —", "*काम, क्रोध* और *लोभ।*"],
+  ["श्रद्धात्रय विभाग योग", "जैसी *श्रद्धा*, वैसे तुम —", "तुम्हारा *खाना* भी तुम्हें बताता है।"],
+  ["मोक्ष संन्यास योग", "*“मेरी शरण में आओ।”*", "और अर्जुन ने फिर *धनुष उठा लिया!*"],
+];
+const CHNAME = CH.map(c => c && c[0]);
+// ---------------------------------------------------------------- what is written on screen, per voice paragraph (same as gita-10min.html)
+const F = (st, keys, o = {}) => ({ ...o });
+const S = (n, keys, o = {}) => ({ ...o });
+const chip = (text, x, y, f0, f1 = 1, o = {}) => ({ text, x, y, f0, f1, ...o });
+
+const OVER = [
+  // ---------------- part 1: cold open
+  F("tense", [[0, "armL"], [0.55, "armR"], [1, "chariot"]], { conch: true }),
+  F("drop", [[0, "chariot"], [0.25, "arjun"], [1, "arjunSit"]], { shake: true }),
+  F("listen", [[0, "two"], [0.65, "krishna"], [1, [350, 545, 3.3]]], { title: { text: "भगवद गीता", f0: 0.72, f1: 1.0 } }),
+  F("listen", [[0, "wide"], [1, "chariot"]], { chips: [chip("📜 700 श्लोक", 300, 210, 0.05, 1, { size: 40, big: true }), chip("📖 18 अध्याय", 660, 210, 0.45, 1, { size: 40, big: true })] }),
+  F("listen", [[0, "two"], [1, [350, 545, 3.4]]], { dark: 0.45, chips: [chip("🔒 वो एक लाइन…", 480, 150, 0.2, 1, { size: 34, bg: "#24103a", color: "#ffd84a" })] }),
+  F("tense", [[0, "sky"], [1, "wide"]], { title: { text: "कुरुक्षेत्र", f0: 0.0, f1: 1.0 } }),
+  // ---------------- chapter 1
+  F("askStand", [[0, "armR"], [0.45, "chariot"], [1, "two"]], { ch: 1, conch: true }),
+  F("see", [[0, "armR"], [0.6, [560, 590, 2.6]], [0.75, "arjun"], [1, [198, 548, 3.3]]], { chips: [chip("👴 दादा भीष्म", 330, 160, 0.18, 0.58), chip("🏹 गुरु द्रोण", 640, 160, 0.3, 0.58), chip("भाई · चाचा · दोस्त", 480, 220, 0.45, 0.62, { bg: "#ffd84a" })] }),
+  F("shake", [[0, "arjun"], [0.5, [198, 560, 3.4]], [0.7, "chariot"], [1, "arjunSit"]], { shake: true }),
+  F("sit", [[0, "chariot"], [1, "arjunSit"]], { chips: [chip("हम सब = अर्जुन 🙋", 700, 170, 0.35, 1, { bg: "#ffd84a" })] }),
+  // ---------------- chapter 2
+  F("plead", [[0, "two"], [0.5, "arjunSit"], [1, [198, 600, 3.3]]], { ch: 2 }),
+  F("teach", [[0, "two"], [0.4, "krishna"], [1, [350, 548, 3.3]]]),
+  F("soul", [[0, "two"], [0.5, [270, 560, 2.6]], [1, "two"]], { chips: [chip("👕 ➜ 👕✨", 760, 160, 0.3, 0.7, { size: 34, big: true }), chip("🗡️ 🔥 💧 ❌", 760, 160, 0.7, 1, { size: 34, big: true })] }),
+  F("teach", [[0, "krishna"], [1, [350, 548, 3.4]]], { shloka: { lines: ["कर्मण्येवाधिकारस्ते", "मा फलेषु कदाचन ।"], ref: "गीता 2.47", f0: 0.3, f1: 0.98 } }),
+  S(12, [[0, "w"], [1, "c"]], { chips: [chip("📚 तैयारी — तुम्हारे हाथ ✅", 690, 170, 0.12), chip("📝 रिज़ल्ट — नहीं ❌", 690, 240, 0.4, 1, { bg: "#ffb0b0" })], lt: k => 0.4 }),
+  S(16, [[0, "w"], [1, [270, 600, 1.7]]], { lt: k => 0, chips: [chip("💭 सोच", 200, 140, 0.06), chip("🧲 लगाव", 330, 200, 0.22), chip("🔥 चाहत", 460, 260, 0.38), chip("😡 गुस्सा", 590, 320, 0.55), chip("🌀 बुद्धि गई", 740, 380, 0.75, 1, { bg: "#ff6a6a" })] }),
+  // ---------------- chapter 3
+  F("askSit", [[0, "two"], [1, "arjunSit"]], { ch: 3 }),
+  F("teach", [[0, "krishna"], [1, "two"]], { chips: [chip("🫁 साँस लेना भी कर्म", 700, 170, 0.45, 1, { bg: "#c8f0ff" })] }),
+  S(3, [[0, "w"], [0.5, "c"], [1, "fire"]], { lt: k => k * 4.5, chips: [chip("🙅 स्वार्थ = बंधन", 240, 150, 0.08, 0.5, { bg: "#ffb0b0" }), chip("🔥 सबका भला = यज्ञ", 700, 150, 0.5, 1, { bg: "#ffd84a" })] }),
+  // ---------------- chapter 4
+  F("teachStand", [[0, "krishna"], [0.55, "two"], [1, "sky"]], { ch: 4, chips: [chip("☀️ सूर्य देव", 640, 150, 0.6, 1, { bg: "#ffd84a" })] }),
+  F("askStand", [[0, "arjun"], [1, [198, 548, 3.4]]], { arjunFace: "up" }),
+  F("teachStand", [[0, "krishna"], [1, [350, 548, 3.5]]], { grin: true }),
+  S(4, [[0, "w"], [0.55, "c"], [1, "w"]], { lt: k => k * 4.5, shloka: { lines: ["यदा यदा हि धर्मस्य", "ग्लानिर्भवति भारत ।"], ref: "गीता 4.7", f0: 0.03, f1: 0.42 } }),
+  // ---------------- chapter 5
+  S(6, [[0, [270, 600, 1.3]], [1, "w"]], { ch: 5, lt: k => 5, chips: [chip("🌳 जंगल?", 300, 190, 0.15, 1, { size: 32, bg: "#b8f0a0" }), chip("🏙️ दुनिया?", 660, 190, 0.45, 1, { size: 32, bg: "#c8e0ff" })] }),
+  S(5, [[0, "w"], [0.6, "c"], [1, "lotus"]], { lt: k => k * 5 }),
+  // ---------------- chapter 6
+  F("teach", [[0, "two"], [1, "krishna"]], { ch: 6, chips: [chip("🤝 दोस्त", 300, 170, 0.35, 1, { bg: "#b8f0a0", size: 30 }), chip("⚔️ दुश्मन", 660, 170, 0.6, 1, { bg: "#ffb0b0", size: 30 })] }),
+  S(6, [[0, "w"], [1, "c"]], { lt: k => 0.6 + k * 1.2, chips: [chip("🌪️ मन = हवा", 700, 160, 0.3, 1, { bg: "#c8e0ff" })] }),
+  S(6, [[0, "c"], [0.6, "w"], [1, [277, 600, 3.0]]], { lt: k => 1.6 + k * 3.4, chips: [chip("अभ्यास + वैराग्य", 300, 150, 0.12, 0.7, { bg: "#ffd84a" }), chip("🪔 स्थिर लौ", 680, 150, 0.62, 1, { bg: "#ffe9b0" })] }),
+  // ---------------- part 2: act 2
+  F("listen", [[0, "wide"], [0.6, "two"], [1, [350, 548, 3.2]]], { act: { n: "भाग 2", text: "कृष्ण कौन हैं?" }, chips: [chip("❓", 760, 180, 0.55, 1, { size: 70, big: true })] }),
+  S(7, [[0, "w"], [1, "c"]], { ch: 7, lt: k => k * 4 }),
+  S(9, [[0, "w"], [1, [280, 610, 1.6]]], { lt: k => 0, comment: 0.75, chips: [chip("😢 दुखी", 200, 150, 0.12), chip("💰 धन चाहने वाले", 430, 150, 0.27), chip("🤔 जिज्ञासु", 650, 150, 0.42), chip("🧘 ज्ञानी", 830, 150, 0.57, 1, { bg: "#ffd84a" })] }),
+  S(8, [[0, "w"], [1, "c"]], { ch: 8, lt: k => k * 3 }),
+  F("teachStand", [[0, "two"], [1, "chariot"]], { chips: [chip("🙏 याद", 330, 170, 0.45, 1, { bg: "#ffd84a", size: 30 }), chip("+ ⚔️ काम", 600, 170, 0.62, 1, { bg: "#ffd84a", size: 30 })] }),
+  S(9, [[0, "gifts"], [1, "c"]], { ch: 9, lt: k => k * 3.5 }),
+  S(9, [[0, "c"], [1, "w"]], { lt: k => 2.5 + k * 2.5, chips: [chip("🛡️ योगक्षेमं वहाम्यहम्", 680, 170, 0.3, 1, { bg: "#ffd84a" })] }),
+  F("askSit", [[0, "arjunSit"], [1, "two"]], { ch: 10 }),
+  S(10, [[0, "him"], [0.4, "gan"], [0.8, "sun"], [1, "w"]], { lt: k => k * 4 }),
+  F("teach", [[0, "krishna"], [1, [350, 548, 3.4]]], { grin: true, chips: [chip("🎲", 760, 200, 0.35, 1, { size: 90, big: true, spin: true })] }),
+  // ---------------- chapter 11
+  F("askSit", [[0, "arjunSit"], [1, "krishna"]], { ch: 11 }),
+  S(11, [[0, [300, 600, 2.4]], [0.5, "w"], [1, "c"]], { lt: k => k * 2.5, flashAt: 0.25 }),
+  S(11, [[0, "c"], [0.5, [200, 520, 2.2]], [1, [420, 640, 2.2]]], { lt: k => 2.5 + k }),
+  S(11, [[0, "w"], [1, "c"]], { lt: k => 3.5, chips: [chip("भीष्म", 180, 200, 0.2, 1, { suck: true }), chip("द्रोण", 780, 220, 0.35, 1, { suck: true }), chip("योद्धा", 300, 400, 0.5, 1, { suck: true }), chip("योद्धा", 700, 400, 0.6, 1, { suck: true })] }),
+  S(11, [[0, "c"], [1, [300, 590, 2.6]]], { lt: k => 3.5, red: true, shloka: { lines: ["कालोऽस्मि लोकक्षयकृत्प्रवृद्धो"], ref: "गीता 11.32", f0: 0.08, f1: 0.75 } }),
+  S(11, [[0, "arjun"], [1, [84, 600, 3.6]]], { lt: k => 1.3 + k * 0.1 }),
+  // ---------------- chapter 12
+  S(12, [[0, "w"], [1, [260, 600, 1.7]]], { ch: 12, lt: k => 0.4, ladder: true }),
+  S(12, [[0, "w"], [1, "c"]], { lt: k => 1 + k * 3 }),
+  // ---------------- part 3: act 3
+  F("listen", [[0, "chariot"], [1, "wide"]], { act: { n: "भाग 3", text: "आज़ादी का रास्ता" }, chips: [chip("12 / 18 ✅", 480, 160, 0.55, 1, { size: 40, bg: "#ffd84a" })] }),
+  S(13, [[0, "w"], [1, "c"]], { ch: 13, lt: k => k * 2 }),
+  S(13, [[0, "c"], [1, "tag"]], { lt: k => 2.2 + k * 2, chips: [chip("🎬 फ़िल्म बदलती है… स्क्रीन नहीं", 250, 330, 0.45, 1, { bg: "#fff" })] }),
+  S(14, [[0, "w"], [1, [270, 600, 1.8]]], { ch: 14, lt: k => k * 5, chips: [chip("☀️ सत्व — शांति", 200, 160, 0.15), chip("🔥 रज — बेचैनी", 480, 160, 0.42, 1, { bg: "#ffb0a0" }), chip("🌑 तम — आलस", 760, 160, 0.68, 1, { bg: "#c0c0d8" })] }),
+  S(14, [[0, "c"], [1, "w"]], { lt: k => 2 + k * 3, chips: [chip("⛓️ अच्छाई भी बाँधती है!", 480, 150, 0.55, 1, { bg: "#ffd84a", size: 30 })] }),
+  S(14, [[0, "c"], [1, [279, 512, 3.0]]], { lt: k => 1 + k, comment: 0.4, chips: [chip("📱", 760, 220, 0.0, 1, { size: 80, big: true })] }),
+  S(15, [[0, "w"], [1, "c"]], { ch: 15, lt: k => k * 2.2 }),
+  S(15, [[0, "c"], [1, "w"]], { lt: k => 1.6 + k * 3.2 }),
+  S(16, [[0, "w"], [1, "d2"]], { ch: 16, lt: k => 0, chips: [chip("😇 दैवी", 300, 170, 0.2, 1, { bg: "#c8f0ff", size: 30 }), chip("😈 आसुरी", 660, 170, 0.35, 1, { bg: "#ffb0a0", size: 30 }), chip("🦁 अभय = निडरता", 480, 250, 0.6, 1, { bg: "#ffd84a", size: 30 })] }),
+  S(16, [[0, "d1"], [0.35, "d2"], [0.6, "d3"], [1, "w"]], { lt: k => k * 3.2, shake: true }),
+  F("teach", [[0, "krishna"], [1, "two"]], { ch: 17, chips: [chip("जैसी श्रद्धा = वैसे तुम", 480, 160, 0.3, 1, { bg: "#ffd84a", size: 30 })] }),
+  S(17, [[0, "p1"], [0.35, "p2"], [0.65, "p3"], [1, "w"]], { lt: k => 0.3 + k * 2.4 }),
+  // ---------------- part 4: chapter 18 and the end
+  F("teach", [[0, "two"], [1, [350, 548, 3.4]]], { ch: 18, shloka: { lines: ["सर्वधर्मान्परित्यज्य", "मामेकं शरणं व्रज ।"], ref: "गीता 18.66", f0: 0.45, f1: 0.98 } }),
+  F("listen", [[0, "krishna"], [1, [350, 548, 3.6]]], { dark: 0.4, chips: [chip("🔓", 760, 200, 0.4, 1, { size: 80, big: true })] }),
+  F("listen", [[0, "two"], [1, "krishna"]]),
+  F("teach", [[0, "krishna"], [1, [350, 548, 3.4]]], { shloka: { lines: ["विमृश्यैतदशेषेण", "यथेच्छसि तथा कुरु ॥"], ref: "गीता 18.63", f0: 0.0, f1: 1.0, big: true } }),
+  F("teach", [[0, "krishna"], [1, "two"]], { grin: true }),
+  F("sit", [[0, "arjunSit"], [1, [198, 600, 3.3]]], { arjunFace: "up", chips: [chip("❌ हुक्म", 300, 170, 0.1, 1, { bg: "#ffb0b0", size: 32 }), chip("✅ आज़ादी", 660, 170, 0.35, 1, { bg: "#b8f0a0", size: 32 })] }),
+  F("rise", [[0, "arjunSit"], [0.35, "arjun"], [1, "chariot"]], { conch: true }),
+  F("victory", [[0, "chariot"], [1, "wide"]], { conch: true, shloka: { lines: ["यत्र योगेश्वरः कृष्णो", "यत्र पार्थो धनुर्धरः ।"], ref: "गीता 18.78", f0: 0.1, f1: 0.95 } }),
+  F("victory", [[0, "wide"], [1, [275, 560, 1.15]]]),
+  F("listen", [[0, "two"], [1, "wide"]], { comment: 0.2, chips: [chip("💬 अध्याय 1 – 18 ?", 480, 160, 0.2, 1, { size: 36, bg: "#ffd84a" })] }),
+  F("victory", [[0, "wide"], [1, "chariot"]], { outro: true }),
+];
+
+// ================================================================ the picture layer: paintings and footage, filmed by a camera
+// ART: key -> { src, bg, w, h, clip?: { dir, n, fps } }  (assets/gita-art/assets.json)
+// PLAN[i] (one per voice paragraph): { look, shots: [ shot, ... ], trans: "cut" | "fade" }
+// shot: { k: asset key, a: [x, y, z] start, b: [x, y, z] end, fit?: "contain", off?: clip start (s), punch?: bool }
+//   x, y: the point of the picture (0..1) at the screen centre; z: zoom over "fill the screen"
+const LOOKS = {
+  war:    { css: "saturate(1.25) contrast(1.14) brightness(0.96) sepia(0.12)", tint: "#ff6a1a", tintO: 0.22, motes: "embers", rays: 0.0, shake: 1.2 },
+  dusk:   { css: "saturate(1.2) contrast(1.08) sepia(0.12)", tint: "#ff9a40", tintO: 0.2, motes: "dust", rays: 0.35 },
+  gold:   { css: "saturate(1.22) contrast(1.06) brightness(1.03) sepia(0.06)", tint: "#ffcf6a", tintO: 0.2, motes: "dust", rays: 0.55 },
+  calm:   { css: "saturate(1.15) contrast(1.05)", tint: "#ffd9a0", tintO: 0.12, motes: "dust", rays: 0.3 },
+  cosmic: { css: "saturate(1.35) contrast(1.15) brightness(0.95)", tint: "#7a4aff", tintO: 0.22, motes: "stars", rays: 0.25 },
+  dread:  { css: "saturate(1.1) contrast(1.25) brightness(0.82) sepia(0.2)", tint: "#c01818", tintO: 0.3, motes: "embers", rays: 0, shake: 1.6 },
+  night:  { css: "saturate(1.05) contrast(1.12) brightness(0.8)", tint: "#3a4aa0", tintO: 0.22, motes: "dust", rays: 0.15 },
+  nature: { css: "saturate(1.12) contrast(1.05)", tint: "#ffe0b0", tintO: 0.08, motes: "dust", rays: 0.25 },
+};
+let ART = {};
+const at = (e, x, y, s = 1, r = 0) => e.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${s.toFixed(3)}) rotate(${r.toFixed(1)})`);
+const fade = (e, v) => e.setAttribute("opacity", clamp(v).toFixed(3));
+const plates = $("plates");
+const slots = [0, 1].map(() => {
+  const d = document.createElement("div"); d.className = "slot";
+  const bg = new Image(), fg = new Image(); bg.className = "bg"; fg.className = "fg";
+  d.append(bg, fg); plates.append(d); return { d, bg, fg };
+});
+function setSrc(img, src) {
+  if (img.dataset.src !== src) { img.dataset.src = src; img.src = src; img._p = img.decode().catch(() => {}); }
+  return img._p;
+}
+const clampR = (v, a, b) => Math.min(Math.max(v, Math.min(a, b)), Math.max(a, b));
+const noise = (t, s) => Math.sin(t * 1.7 + s) * 0.6 + Math.sin(t * 2.9 + s * 2.3) * 0.4;
+// put one shot on a slot; u = 0..1 through the shot (may run past 1 while fading out)
+function placeShot(slot, sh, u, lt, opacity, look, t) {
+  const a = ART[sh.k]; if (!a) { slot.d.style.opacity = 0; return null; }
+  const e = easeInOut(clampR(u, 0, 1)) + (u > 1 ? (u - 1) * 0.5 : 0);
+  let x = lerp(sh.a[0], sh.b[0], e), y = lerp(sh.a[1], sh.b[1], e), z = lerp(sh.a[2], sh.b[2], e);
+  if (sh.punch) z *= 1 + 0.12 * (1 - easeOut(clampR(lt / 0.45, 0, 1)));
+  const contain = sh.fit === "contain";
+  const s = (contain ? Math.min(960 / a.w, 540 / a.h) : Math.max(960 / a.w, 540 / a.h)) * z;
+  let tx = 480 - x * a.w * s, ty = 270 - y * a.h * s;
+  if (!contain) { tx = clampR(tx, 960 - a.w * s, 0); ty = clampR(ty, 540 - a.h * s, 0); }
+  const amp = (sh.shake ?? look.shake ?? 0) * 3;
+  if (amp) { tx += noise(t * 9, 1) * amp; ty += noise(t * 8, 4) * amp; }
+  let src = a.src;
+  if (a.clip) { const f = Math.min(a.clip.n - 1, Math.floor(((sh.off || 0) + Math.max(0, lt)) * a.clip.fps * (sh.speed || 1))); src = `${a.clip.dir}/${String(f + 1).padStart(4, "0")}.jpg`; }
+  const p = [setSrc(slot.fg, src)];
+  Object.assign(slot.fg.style, { width: a.w + "px", height: a.h + "px", transform: `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${s.toFixed(5)})` });
+  if (contain) {
+    p.push(setSrc(slot.bg, a.bg)); const sb = Math.max(960 / a.bw, 540 / a.bh) * 1.1;
+    Object.assign(slot.bg.style, { display: "block", width: a.bw + "px", height: a.bh + "px", transform: `translate(${(480 - a.bw * sb / 2).toFixed(1)}px,${(270 - a.bh * sb / 2).toFixed(1)}px) scale(${sb.toFixed(4)})` });
+  } else slot.bg.style.display = "none";
+  slot.d.style.opacity = opacity.toFixed(3);
+  return Promise.all(p);
+}
+// --------------------------------------------------------------- light and particles over the pictures
+const fx = $("fx");
+const tintR = el("rect", { width: 960, height: 540, fill: "#ff9a40", opacity: 0.15, style: "mix-blend-mode:soft-light" }, fx);
+const raysG = el("g", { style: "mix-blend-mode:screen", filter: "url(#rayBlur)" }, fx);
+const rays = []; for (let i = 0; i < 7; i++) rays.push(el("path", { fill: "url(#rayG)", opacity: 0 }, raysG));
+const motesG = el("g", { style: "mix-blend-mode:screen" }, fx);
+const motes = []; for (let i = 0; i < 70; i++) motes.push(el("circle", { r: 2, fill: "url(#moteG)", opacity: 0 }, motesG));
+el("rect", { width: 960, height: 540, fill: "url(#vign16)" }, fx);
+el("rect", { y: 360, width: 960, height: 180, fill: "url(#subFade)" }, fx);
+el("rect", { width: 960, height: 90, fill: "url(#topFade)" }, fx);
+const hsh = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function drawFx(look, t, lt) {
+  tintR.setAttribute("fill", look.tint); tintR.setAttribute("opacity", look.tintO);
+  const ro = look.rays || 0, ox = look.rayX ?? 760, oy = -60;
+  rays.forEach((r, i) => {
+    const a = (100 + i * 9 + Math.sin(t * 0.25 + i) * 3) * Math.PI / 180, w = (0.035 + 0.02 * hsh(i)) * (1 + 0.3 * Math.sin(t * 0.5 + i * 2));
+    const L = 1300, x1 = ox + Math.cos(a - w) * L, y1 = oy + Math.sin(a - w) * L, x2 = ox + Math.cos(a + w) * L, y2 = oy + Math.sin(a + w) * L;
+    r.setAttribute("d", `M${ox} ${oy} L${x1.toFixed(0)} ${y1.toFixed(0)} L${x2.toFixed(0)} ${y2.toFixed(0)} Z`);
+    r.setAttribute("opacity", (ro * (0.35 + 0.3 * Math.sin(t * 0.7 + i * 1.3))).toFixed(3));
+  });
+  const kind = look.motes;
+  motes.forEach((m, i) => {
+    if (!kind || i >= (kind === "stars" ? 70 : 55)) { m.setAttribute("opacity", 0); return; }
+    const h1 = hsh(i), h2 = hsh(i + 50), h3 = hsh(i + 99);
+    let x, y, r, o;
+    if (kind === "embers") { const sp = 40 + 60 * h2, yy = (h1 * 640 - t * sp) % 640; y = yy < 0 ? yy + 640 : yy; y -= 50; x = h3 * 980 + Math.sin(t * 1.3 + i) * 18; r = 1.2 + 2.4 * h2; o = 0.5 + 0.5 * Math.sin(t * 5 + i); m.setAttribute("fill", "url(#emberG)"); }
+    else if (kind === "stars") { x = h1 * 960; y = h3 * 540; r = 0.8 + 2 * h2; o = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * (1 + 2 * h2) + i), 3); m.setAttribute("fill", "url(#moteG)"); }
+    else { const sp = 6 + 12 * h2; x = (h1 * 1000 + t * sp) % 1000 - 20; y = h3 * 540 + Math.sin(t * 0.6 + i) * 14; r = 1 + 3 * h2; o = 0.25 + 0.35 * Math.sin(t * 0.9 + i * 2); m.setAttribute("fill", "url(#moteG)"); }
+    m.setAttribute("cx", x.toFixed(1)); m.setAttribute("cy", y.toFixed(1)); m.setAttribute("r", (r * 1.6).toFixed(2)); m.setAttribute("opacity", Math.max(0, o).toFixed(3));
+  });
+}
+// --------------------------------------------------------------- which shot is on screen at time t
+function shotsAt(b, lt) {
+  const P = b.plan, n = P.shots.length, L = b.dur / n;
+  const j = Math.min(n - 1, Math.floor(lt / L)), sl = lt - j * L;
+  return { P, j, L, sl };
+}
+let SHOTNO = [];   // global running shot number per paragraph start (alternates the two slots)
+async function drawPlates(i, b, lt, t) {
+  const { P, j, L, sl } = shotsAt(b, lt);
+  const look = LOOKS[P.look] || LOOKS.dusk;
+  plates.style.filter = look.css;
+  const g = SHOTNO[i] + j, cur = slots[g % 2], other = slots[(g + 1) % 2];
+  const jobs = [placeShot(cur, P.shots[j], sl / L, sl, 1, look, t)];
+  // the shot before: still visible while this one fades in
+  const fadeLen = P.trans === "fade" ? 0.6 : 0;
+  let prevB = b, prevJ = j - 1, prevL = L, prevLt;
+  if (j === 0) { prevB = BEATS[i - 1]; if (prevB) { prevJ = prevB.plan.shots.length - 1; prevL = prevB.dur / prevB.plan.shots.length; } }
+  const fadeIn = j === 0 ? ((b.plan.trans === "fade" || (prevB && prevB.plan.look !== b.plan.look && b.plan.trans !== "cut")) ? 0.6 : 0) : fadeLen;
+  if (prevB && prevJ >= 0 && fadeIn > 0 && sl < fadeIn) {
+    prevLt = prevL + sl;
+    const plook = LOOKS[prevB.plan.look] || look;
+    jobs.push(placeShot(other, prevB.plan.shots[prevJ], prevLt / prevL, prevLt, 1, plook, t));
+    cur.d.style.opacity = easeInOut(sl / fadeIn).toFixed(3); cur.d.style.zIndex = 2; other.d.style.zIndex = 1;
+  } else { other.d.style.opacity = 0; cur.d.style.zIndex = 2; other.d.style.zIndex = 1; }
+  drawFx(look, t, lt);
+  return { jobs, look, cutFlash: fadeIn === 0 && sl < 0.14 && (j > 0 || i > 0) ? (1 - sl / 0.14) : 0 };
+}
+
+// ---------------------------------------------------------------- the shot plan
+// s(key, x, y, z0, z1, dx, dy, opts): the camera starts on point (x, y) of the picture at zoom z0 and ends at (x+dx, y+dy), zoom z1
+const s = (k, x, y, z0 = 1.05, z1 = 1.25, dx = 0, dy = 0, o = {}) => ({ k, a: [x, y, z0], b: [x + dx, y + dy, z1], ...o });
+const c = (k, off = 0, z0 = 1.0, z1 = 1.12, o = {}) => ({ k, a: [0.5, 0.5, z0], b: [0.5, 0.5, z1], off, ...o });   // footage
+const pin = o => ({ punch: true, ...o });
+const P = (look, trans, ...shots) => ({ look, trans, shots });
+const PLAN = [
+  // ---------------- cold open
+  P("war", "cut", s("btlP", 0.5, 0.6, 1.3, 1.6, 0, 0.1, pin()), s("conchK", 0.53, 0.25, 1.6, 2.1, 0, 0, pin()), s("armies", 0.5, 0.5, 1.0, 1.35, 0, 0, pin()), s("start", 0.4, 0.5, 1.3, 1.6, 0, -0.08, pin())),
+  P("war", "cut", s("blue", 0.68, 0.32, 1.5, 1.9, 0, 0, pin()), s("despair", 0.33, 0.58, 2.2, 2.7, 0, 0, pin()), s("despair", 0.45, 0.55, 1.4, 1.55, 0.1, -0.05)),
+  P("gold", "fade", s("instruct", 0.5, 0.25, 1.15, 1.5, 0, 0.02), s("point", 0.5, 0.35, 1.2, 1.45, 0.05, 0), c("sun", 4, 1.0, 1.15)),
+  P("gold", "cut", s("title", 0.5, 0.55, 1.0, 1.2, 0, 0, { fit: "contain" }), s("ms", 0.32, 0.5, 1.2, 1.4, 0.08, 0), s("flute", 0.5, 0.45, 1.0, 1.25, 0, 0)),
+  P("night", "fade", s("instruct", 0.45, 0.4, 1.6, 2.0, 0, -0.1), s("virat", 0.5, 0.15, 1.6, 2.2), s("instruct", 0.5, 0.22, 2.0, 2.6)),
+  P("dusk", "fade", s("kkstatue", 0.45, 0.4, 1.05, 1.3, 0.05, 0)),
+  // ---------------- chapter 1
+  P("war", "cut", s("armies", 0.3, 0.5, 1.3, 1.6, 0.25, 0), s("conchK", 0.55, 0.3, 1.3, 1.7, 0, 0, pin()), s("panch", 0.45, 0.45, 1.1, 1.35), s("karna", 0.27, 0.6, 2.0, 2.4, 0, 0, pin()), s("blue", 0.68, 0.32, 1.3, 1.6)),
+  P("war", "cut", s("bhishma", 0.62, 0.32, 1.6, 2.0), s("counsel", 0.5, 0.45, 1.2, 1.5, 0.12, 0), s("armies", 0.6, 0.45, 1.6, 2.0, -0.1, 0), s("despair", 0.33, 0.55, 1.8, 2.3)),
+  P("dread", "cut", s("despair", 0.3, 0.55, 2.4, 3.0, 0, 0, pin()), s("bw", 0.55, 0.45, 1.2, 1.5), s("roer", 0.45, 0.62, 1.3, 1.8)),
+  P("dusk", "fade", s("despair", 0.45, 0.55, 1.4, 1.65), s("roer", 0.5, 0.45, 1.1, 1.3, -0.1, 0), s("sarovar", 0.5, 0.5, 1.6, 1.8, 0.1, 0)),
+  // ---------------- chapter 2
+  P("gold", "fade", s("despair", 0.33, 0.6, 1.9, 2.3), s("kangra", 0.6, 0.4, 1.25, 1.4), s("instruct", 0.75, 0.65, 1.6, 2.0)),
+  P("gold", "cut", s("instruct", 0.5, 0.22, 1.8, 2.3, 0, 0, pin()), s("point", 0.42, 0.33, 1.6, 2.0), s("instruct", 0.45, 0.4, 1.3, 1.6, 0, -0.08)),
+  P("cosmic", "fade", c("space", 20, 1.0, 1.15), c("candle", 0, 1.0, 1.1), s("vblue", 0.5, 0.3, 1.2, 1.6), c("sun", 10, 1.05, 1.2), c("flare", 2, 1.0, 1.15), s("instruct", 0.5, 0.22, 1.6, 2.0)),
+  P("gold", "fade", s("instruct", 0.45, 0.35, 1.5, 1.9), s("ms", 0.3, 0.5, 1.4, 1.7, 0.08, 0), s("point", 0.45, 0.33, 1.4, 1.8), s("kangra", 0.55, 0.4, 1.2, 1.4)),
+  P("calm", "cut", s("ms", 0.75, 0.5, 1.4, 1.8), s("counsel", 0.4, 0.45, 1.3, 1.6), s("instruct", 0.75, 0.65, 1.5, 1.9)),
+  P("dread", "cut", s("roer", 0.5, 0.4, 1.2, 1.5), c("light", 0, 1.05, 1.2, { speed: 0.3 }), s("mura", 0.35, 0.45, 1.4, 1.8, 0, 0, pin()), c("flare2", 0, 1.0, 1.2)),
+  // ---------------- chapter 3
+  P("dusk", "fade", s("point", 0.72, 0.33, 1.7, 2.1), s("despair", 0.33, 0.58, 1.7, 2.1)),
+  P("gold", "cut", s("point", 0.42, 0.33, 1.5, 1.9), c("sunset", 2, 1.0, 1.15), s("counsel", 0.5, 0.45, 1.3, 1.6, -0.1, 0), s("instruct", 0.5, 0.25, 1.5, 1.9)),
+  P("gold", "cut", s("thali", 0.45, 0.55, 1.1, 1.35), c("candle", 3, 1.05, 1.2), s("wel", 0.25, 0.45, 1.3, 1.6, 0.1, 0)),
+  // ---------------- chapter 4
+  P("gold", "fade", c("sun", 1, 1.0, 1.2), c("flare", 6, 1.0, 1.15)),
+  P("dusk", "cut", s("kangra", 0.73, 0.38, 1.25, 1.4, 0, 0, pin()), s("point", 0.72, 0.33, 1.6, 2.0)),
+  P("cosmic", "fade", s("instruct", 0.5, 0.22, 1.7, 2.2), c("galaxy", 2, 1.5, 1.75), s("vstatue", 0.45, 0.25, 1.2, 1.5)),
+  P("gold", "fade", s("avatar", 0.5, 0.3, 1.1, 1.4), s("vidol", 0.5, 0.25, 1.2, 1.5), c("sun", 6, 1.05, 1.2), s("instruct", 0.5, 0.22, 1.4, 1.9)),
+  // ---------------- chapter 5
+  P("nature", "fade", s("park2", 0.55, 0.45, 1.2, 1.5)),
+  P("nature", "fade", c("falls", 2, 1.0, 1.15), s("sarovar", 0.5, 0.5, 1.6, 1.9, -0.1, 0), c("fog", 2, 1.0, 1.15), s("flute", 0.55, 0.25, 1.5, 1.9)),
+  // ---------------- chapter 6
+  P("gold", "cut", s("instruct", 0.5, 0.22, 1.6, 2.0), s("karna", 0.5, 0.5, 1.1, 1.3), s("blue", 0.68, 0.32, 1.3, 1.6)),
+  P("night", "cut", s("roer", 0.45, 0.4, 1.0, 1.25, 0.08, 0), c("fog", 6, 1.05, 1.2)),
+  P("calm", "fade", c("candle", 1, 1.0, 1.25), s("point", 0.45, 0.35, 1.5, 1.8), c("him", 2, 1.0, 1.15), s("sarovar", 0.5, 0.5, 1.5, 1.7), c("candle", 5, 1.2, 1.45)),
+  // ---------------- act 2
+  P("cosmic", "fade", s("blue", 0.55, 0.4, 1.0, 1.3), s("despair", 0.33, 0.58, 1.8, 2.2), c("space", 40, 1.0, 1.15), s("instruct", 0.5, 0.22, 1.7, 2.3), s("virat", 0.5, 0.15, 1.5, 2.0)),
+  P("cosmic", "fade", s("pearls", 0.5, 0.5, 1.1, 1.4, 0.1, 0), c("galaxy", 6, 1.5, 1.75)),
+  P("gold", "cut", s("counsel", 0.3, 0.45, 1.4, 1.7), s("counsel", 0.7, 0.45, 1.4, 1.7), s("choose", 0.55, 0.45, 1.3, 1.6), s("flute", 0.55, 0.25, 1.5, 1.9)),
+  // ---------------- chapter 8
+  P("night", "fade", c("sunset", 6, 1.0, 1.2), s("bhishma", 0.62, 0.35, 1.3, 1.6)),
+  P("gold", "cut", s("point", 0.45, 0.35, 1.3, 1.6), c("candle", 2, 1.05, 1.2), s("blue", 0.68, 0.32, 1.3, 1.7), s("instruct", 0.5, 0.25, 1.5, 1.9)),
+  // ---------------- chapter 9
+  P("calm", "fade", s("flute", 0.5, 0.25, 1.3, 1.7), s("thali", 0.45, 0.55, 1.2, 1.4), c("falls", 6, 1.0, 1.15), s("vidol", 0.5, 0.3, 1.1, 1.4)),
+  P("gold", "fade", s("instruct", 0.45, 0.35, 1.4, 1.8), s("kangra", 0.55, 0.4, 1.25, 1.4), c("sun", 12, 1.0, 1.15), s("point", 0.45, 0.33, 1.5, 1.9)),
+  // ---------------- chapter 10
+  P("dusk", "cut", s("kangra", 0.73, 0.38, 1.25, 1.4)),
+  P("nature", "cut", s("ganga", 0.5, 0.3, 1.2, 1.5, 0, 0, pin()), s("everest", 0.45, 0.3, 1.1, 1.35, 0, 0, pin())),
+  P("gold", "cut", c("sun", 18, 1.05, 1.2, pin()), s("choose", 0.5, 0.5, 1.2, 1.5), s("instruct", 0.5, 0.22, 1.7, 2.2)),
+  // ---------------- chapter 11
+  P("dusk", "cut", s("despair", 0.33, 0.58, 2.0, 2.5), s("instruct", 0.5, 0.22, 2.0, 2.5)),
+  P("cosmic", "cut", c("light", 0, 1.0, 1.15, { speed: 0.3, punch: true }), c("flare", 10, 1.1, 1.3), c("flare2", 4, 1.0, 1.25), s("virat", 0.5, 0.3, 1.2, 1.7, 0, 0, pin())),
+  P("cosmic", "cut", s("vstatue", 0.45, 0.3, 1.3, 1.8, 0, 0, pin()), s("vidol", 0.5, 0.3, 1.2, 1.6, 0, 0, pin()), s("virat", 0.5, 0.4, 1.4, 1.9, 0, -0.2)),
+  P("dread", "cut", s("vbrook", 0.58, 0.45, 1.3, 1.7), s("start", 0.4, 0.5, 1.3, 1.7, 0, 0, pin()), s("kashmir", 0.5, 0.4, 1.2, 1.6, 0, 0, pin())),
+  P("dread", "cut", s("virat", 0.5, 0.15, 2.0, 2.6, 0, 0, pin()), c("cosmos", 2, 1.0, 1.2), s("vblue", 0.5, 0.15, 2.0, 2.8), s("msbattle", 0.6, 0.45, 1.3, 1.7)),
+  P("dusk", "fade", s("vbrook", 0.22, 0.55, 2.0, 2.5), s("despair", 0.33, 0.58, 1.7, 2.1), s("kangra", 0.5, 0.4, 1.25, 1.4)),
+  // ---------------- chapter 12
+  P("calm", "fade", s("flute", 0.5, 0.25, 1.2, 1.5), c("candle", 0, 1.0, 1.2), s("instruct", 0.5, 0.25, 1.4, 1.8), s("point", 0.45, 0.35, 1.4, 1.7), c("him", 6, 1.0, 1.15), s("kangra", 0.55, 0.4, 1.2, 1.4)),
+  P("gold", "fade", c("sunset", 10, 1.0, 1.15), s("park2", 0.55, 0.45, 1.1, 1.4)),
+  // ---------------- act 3
+  P("dusk", "fade", s("kkstatue", 0.45, 0.4, 1.0, 1.3), s("relief", 0.65, 0.4, 1.2, 1.5), s("baps", 0.75, 0.45, 1.3, 1.6, -0.2, 0), s("blue", 0.68, 0.32, 1.3, 1.6)),
+  P("nature", "fade", c("sunrise2", 0, 1.0, 1.15), s("sarovar", 0.5, 0.5, 1.4, 1.6), s("instruct", 0.5, 0.25, 1.4, 1.8)),
+  P("cosmic", "fade", c("space", 60, 1.0, 1.15), s("roer", 0.45, 0.62, 1.3, 1.7), c("candle", 4, 1.05, 1.2)),
+  P("gold", "cut", c("sun", 24, 1.0, 1.15), s("mura", 0.5, 0.45, 1.2, 1.5), c("fog", 10, 1.0, 1.15), s("roer", 0.5, 0.5, 1.1, 1.3), s("point", 0.45, 0.35, 1.4, 1.8)),
+  P("dusk", "cut", s("karna", 0.5, 0.5, 1.1, 1.4), s("demons", 0.6, 0.5, 1.2, 1.5), s("relief", 0.5, 0.4, 1.1, 1.4), s("kangra", 0.55, 0.4, 1.25, 1.4)),
+  P("night", "cut", s("instruct", 0.5, 0.22, 2.0, 2.5)),
+  P("nature", "fade", s("banyan", 0.2, 0.6, 1.3, 1.6, 0, -0.15), s("wood8", 0.5, 0.5, 1.0, 1.2, 0, 0, { fit: "contain" })),
+  P("dusk", "cut", s("wood43", 0.5, 0.5, 1.0, 1.2, 0, 0, { fit: "contain" }), s("axe", 0.55, 0.5, 1.1, 1.4, 0, 0, pin()), s("instruct", 0.5, 0.25, 1.5, 1.9)),
+  P("gold", "cut", s("counsel", 0.5, 0.45, 1.2, 1.5), s("mura", 0.35, 0.45, 1.3, 1.7), s("conchK", 0.53, 0.25, 1.4, 1.8)),
+  P("dread", "cut", c("light", 0, 1.05, 1.2, { speed: 0.3, punch: true }), s("mura", 0.6, 0.45, 1.4, 1.9, 0, 0, pin()), c("flare2", 6, 1.05, 1.25), s("demons", 0.65, 0.5, 1.4, 1.8, 0, 0, pin()), s("instruct", 0.5, 0.22, 1.8, 2.2)),
+  P("gold", "cut", s("point", 0.42, 0.33, 1.6, 2.0), s("vidol", 0.5, 0.25, 1.2, 1.5)),
+  P("calm", "cut", s("thali", 0.45, 0.55, 1.1, 1.4), s("thali", 0.3, 0.4, 1.6, 2.0), s("thali", 0.55, 0.7, 1.6, 2.0), c("candle", 2, 1.0, 1.2), s("flute", 0.55, 0.25, 1.3, 1.7), s("instruct", 0.5, 0.25, 1.4, 1.8)),
+  // ---------------- chapter 18 and the end
+  P("gold", "fade", s("instruct", 0.45, 0.35, 1.2, 1.6), s("kangra", 0.5, 0.4, 1.25, 1.4), s("point", 0.45, 0.33, 1.6, 2.0), c("sun", 4, 1.0, 1.15), s("instruct", 0.5, 0.22, 1.8, 2.4)),
+  P("night", "cut", s("ms", 0.32, 0.5, 1.6, 2.1), s("instruct", 0.5, 0.22, 2.3, 2.9)),
+  P("gold", "cut", s("point", 0.42, 0.33, 1.6, 2.0), s("kangra", 0.6, 0.4, 1.25, 1.4)),
+  P("gold", "fade", s("instruct", 0.5, 0.25, 1.3, 1.7), s("instruct", 0.4, 0.42, 1.8, 2.3)),
+  P("gold", "cut", s("point", 0.72, 0.33, 1.6, 2.0), c("sunset", 14, 1.0, 1.15)),
+  P("gold", "cut", c("sun", 10, 1.0, 1.2), s("choose", 0.55, 0.45, 1.3, 1.6)),
+  P("war", "cut", s("despair", 0.3, 0.55, 1.8, 2.2), s("start", 0.35, 0.45, 1.5, 1.9, 0, 0, pin()), s("demons", 0.6, 0.5, 1.3, 1.7, 0, 0, pin()), s("blue", 0.68, 0.32, 1.5, 1.9, 0, 0, pin()), s("conchK", 0.53, 0.25, 1.6, 2.0, 0, 0, pin())),
+  P("gold", "fade", s("kkstatue", 0.45, 0.4, 1.0, 1.3), s("instruct", 0.5, 0.4, 1.1, 1.3), s("blue", 0.55, 0.4, 1.0, 1.25)),
+  P("dusk", "fade", s("sarovar", 0.5, 0.5, 1.5, 1.8, -0.1, 0), c("sunrise2", 6, 1.0, 1.15)),
+  P("gold", "cut", s("instruct", 0.5, 0.25, 1.2, 1.5), s("ms", 0.32, 0.5, 1.3, 1.6), s("flute", 0.5, 0.3, 1.2, 1.5)),
+  P("gold", "fade", s("park2", 0.55, 0.45, 1.0, 1.3), s("kkstatue", 0.45, 0.4, 1.1, 1.3), c("sun", 14, 1.0, 1.15)),
+];
+
+// ---------------------------------------------------------------- screen layers: HUD, cards, chips, subtitles
+const ui = $("ui");
+const T = (parent, text, size, o = {}) => { const e = el("text", { "text-anchor": o.anchor || "middle", "font-size": size, "font-weight": 800, fill: o.fill || "#fff",
+  stroke: o.stroke || "#1a0828", "stroke-width": size * (o.sw ?? 0.22), "paint-order": "stroke", "stroke-linejoin": "round", filter: o.shadow === false ? null : "url(#textShadow)" }, parent); e.textContent = text; return e; };
+el("rect", { width: 960, height: 540, fill: "url(#vign16)" }, ui);
+const shade = el("rect", { width: 960, height: 540, fill: "#0c0418", opacity: 0 }, ui);
+frag($("defs0"), `<radialGradient id="vign16" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0418" stop-opacity="0.45"/></radialGradient>
+  <linearGradient id="leakG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffcf6a" stop-opacity="0"/><stop offset="0.45" stop-color="#ffe9b0" stop-opacity="0.85"/><stop offset="0.55" stop-color="#ffb347" stop-opacity="0.85"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></linearGradient>`);
+const leak = el("rect", { x: -300, y: -300, width: 420, height: 1200, fill: "url(#leakG)", opacity: 0, style: "mix-blend-mode:screen" }, ui);
+const flashR = el("rect", { width: 960, height: 540, fill: "#fff6e0", opacity: 0 }, ui);
+// HUD: chapter pill (top left) + 18 dots (top right)
+const hud = el("g", { opacity: 0 }, ui);
+const hudPills = {};
+const dots = []; for (let i = 0; i < 18; i++) dots.push(el("circle", { cx: 616 + i * 18, cy: 34, r: 5.5, stroke: "#1a0828", "stroke-width": 2 }, hud));
+function hudPill(n) {
+  if (!hudPills[n]) { const g = makeBubble(hud, `अध्याय ${n} · ${CHNAME[n]}`, { size: 17, bg: "#ffd84a" }); const w = +g.querySelector("rect").getAttribute("width"); g.dataset.w = w; hudPills[n] = g; }
+  return hudPills[n];
+}
+// big centred cards
+const card = el("g", { opacity: 0 }, ui);
+const cardCache = new Map();
+function cardGroup(key, build) { if (!cardCache.has(key)) { const g = el("g", { opacity: 0 }, card); build(g); cardCache.set(key, g); } return cardCache.get(key); }
+// subtitles
+const subsG = el("g", {}, ui);
+const subCache = new Map();
+function subGroup(s) {
+  if (subCache.has(s)) return subCache.get(s);
+  const g = el("g", { opacity: 0 }, subsG), size = 27, words = s.text.split(" "), items = [];
+  const probe = T(g, "", size); const space = size * 0.3; const lines = [[]]; let lw = 0;
+  const widths = words.map(w => { probe.textContent = w; return probe.getComputedTextLength(); }); probe.remove();
+  words.forEach((w, i) => { if (lw + widths[i] > 820 && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push(i); lw += widths[i] + space; });
+  lines.forEach((L, li) => {
+    const total = L.reduce((a, i) => a + widths[i], 0) + space * (L.length - 1); let x = 480 - total / 2;
+    const y = 505 - (lines.length - 1 - li) * (size * 1.25);
+    L.forEach(i => { const e = T(g, words[i], size, { anchor: "start" }); e.setAttribute("x", x.toFixed(1)); e.setAttribute("y", y.toFixed(1)); items[i] = e; x += widths[i] + space; });
+  });
+  const o = { g, items }; subCache.set(s, o); return o;
+}
+// chips
+const chipsG = el("g", {}, ui);
+const chipCache = new Map(), chipByText = new Map();
+function chipEl(c) {
+  if (chipCache.has(c)) return chipCache.get(c);
+  let g;
+  if (c.big) { g = el("g", { opacity: 0 }, chipsG); T(g, c.text, c.size || 40).setAttribute("y", (c.size || 40) * 0.35); }
+  else g = makeBubble(chipsG, c.text, { size: c.size || 24, bg: c.bg || "#ffffff", color: c.color || "#24103a" });
+  chipCache.set(c, g); return g;
+}
+const LADDER = [["1 · मन मुझमें लगाओ", 0.12], ["2 · नहीं? अभ्यास करो", 0.32], ["3 · नहीं? मेरे लिए काम", 0.52], ["4 · नहीं? फल छोड़ दो", 0.72]].map(([s, f], i) => chip(s, 640 + i * 20, 400 - i * 72, f, 1, { bg: ["#c8f0ff", "#b8f0a0", "#ffe9a0", "#ffd84a"][i] }));
+const commentChip = chip("💬 कमेंट में लिखिए", 830, 410, 0, 1, { bg: "#ff4f7b", color: "#fff", size: 22 });
+const endChips = [chip("👍 लाइक", 360, 300, 0.1, 1, { bg: "#ff3b3b", color: "#fff", size: 32 }), chip("🔔 सब्सक्राइब", 600, 300, 0.25, 1, { bg: "#ff3b3b", color: "#fff", size: 32 })];
+
+
+// ---------------------------------------------------------------- timeline
+let TL = null, BEATS = [];
+const READY_TL = Promise.all([
+  fetch("voiceover/gita-10min/gita-10min-timeline.json").then(r => r.json()),
+  fetch("assets/gita-art/assets.json").then(r => r.json()),
+]).then(([d, art]) => {
+  TL = d; ART = art;
+  BEATS = d.paras.map((p, i) => ({ ...OVER[i], plan: PLAN[i], start: p.start, end: i + 1 < d.paras.length ? d.paras[i + 1].start : d.duration + 3, para: p }));
+  BEATS.forEach((b, i) => { b.dur = b.end - b.start; b.chapter = b.ch || (i ? BEATS[i - 1].chapter : 0); });
+  let g = 0; BEATS.forEach((b, i) => { SHOTNO[i] = g; g += b.plan.shots.length; });
+  window.DURATION = d.duration + 3;
+});
+async function render(t) {
+  if (!TL) return;
+  let i = BEATS.findIndex(b => t < b.end); if (i < 0) i = BEATS.length - 1;
+  const b = BEATS[i], lt = t - b.start, k = clamp(lt / b.dur);
+  const { jobs, cutFlash } = await drawPlates(i, b, lt, t);
+  // screen: darken, flash on cuts
+  let dark = b.dark ? b.dark * seg(lt, 0, 0.6) : 0;
+  const sl = b.shloka, slk = sl ? seg(k, sl.f0, sl.f0 + 0.06) * (1 - seg(k, sl.f1 - 0.05, sl.f1)) : 0;
+  dark = Math.max(dark, slk * 0.62);
+  const actK = b.act ? 1 - seg(lt, 2.6, 3.2) : 0; dark = Math.max(dark, actK * 0.72);
+  fade(shade, dark);
+  const cut = !!b.bigCut;
+  const lk = (cut || b.ch || b.act) ? seg(lt, 0, 0.7) : -1;
+  if (lk >= 0 && lk < 1) { leak.setAttribute("transform", `translate(${lerp(-200, 1300, easeInOut(lk)).toFixed(1)},0) rotate(18)`); fade(leak, Math.sin(lk * Math.PI)); } else fade(leak, 0);
+  const sub = false;
+  fade(flashR, cutFlash * 0.22 + (cut ? 0.5 * (1 - seg(lt, 0, 0.25)) : 0) + (b.flashAt ? 0.9 * pulse(k, b.flashAt - 0.03, b.flashAt + 0.08) : 0));
+  // HUD
+  const chN = b.chapter, chCard = b.ch ? 1 - seg(lt, 2.3, 2.7) : 0;
+  fade(hud, chN >= 1 && !b.outro ? 1 - chCard : 0);
+  Object.values(hudPills).forEach(p => p.setAttribute("opacity", 0));
+  if (chN >= 1) { const p = hudPill(chN); p.setAttribute("opacity", 1); p.setAttribute("transform", `translate(${(28 + +p.dataset.w / 2).toFixed(1)},34)`); }
+  dots.forEach((d, j) => { d.setAttribute("fill", j + 1 < chN ? "#ffd84a" : j + 1 === chN ? "#ff4f7b" : "#ffffff"); d.setAttribute("r", j + 1 === chN ? 7.5 : 5.5); d.setAttribute("opacity", j + 1 <= chN ? 1 : 0.55); });
+  // cards
+  cardCache.forEach(g => g.setAttribute("opacity", 0)); fade(card, 1);
+  const pop = (g, kk, sc = 1) => { g.setAttribute("opacity", kk.toFixed(3)); g.setAttribute("transform", `translate(480,${g.dataset.cy || 250}) scale(${((0.85 + 0.15 * backOut(clamp(kk))) * sc).toFixed(3)})`); };
+  if (b.ch) {
+    const g = cardGroup("ch" + b.ch, g => { el("ellipse", { rx: 330, ry: 95, fill: "#1a0828", opacity: 0.5, filter: "url(#scrim)" }, g);
+      T(g, `अध्याय ${b.ch}`, 58, { fill: "#ffd84a" }).setAttribute("y", -6); T(g, CHNAME[b.ch], 34).setAttribute("y", 44); });
+    pop(g, seg(lt, 0, 0.3) * chCard);
+  }
+  if (b.act) {
+    const g = cardGroup("act" + b.act.n, g => { T(g, b.act.n, 72, { fill: "#ffd84a" }).setAttribute("y", -10); T(g, b.act.text, 42).setAttribute("y", 52); });
+    pop(g, seg(lt, 0.1, 0.5) * actK);
+  }
+  if (sl) {
+    const g = cardGroup("sl" + sl.ref, g => { const sz = sl.big ? 54 : 46, n = sl.lines.length;
+      sl.lines.forEach((l, j) => T(g, l, sz, { fill: "#ffd84a", stroke: "#3a1400" }).setAttribute("y", (j - (n - 1) / 2) * sz * 1.3));
+      T(g, "— " + sl.ref, 22, { fill: "#fff3d0" }).setAttribute("y", ((n - 1) / 2) * sz * 1.3 + 52); g.dataset.cy = 235; });
+    pop(g, slk);
+  }
+  if (b.title) {
+    const tk = seg(k, b.title.f0, b.title.f0 + 0.08) * (1 - seg(k, b.title.f1 - 0.04, b.title.f1));
+    const g = cardGroup("ti" + b.title.text, g => { T(g, b.title.text, 84, { fill: "#ffd84a", stroke: "#3a1400" }).setAttribute("y", 28); g.dataset.cy = 220; });
+    pop(g, tk, 1 + 0.06 * k);
+  }
+  // chips
+  chipCache.forEach(g => g.setAttribute("opacity", 0));
+  const list = [...(b.chips || []), ...(b.ladder ? LADDER : []), ...(b.comment !== undefined ? [{ ...commentChip, f0: b.comment, pulse: true }] : []), ...(b.outro ? endChips : [])];
+  list.forEach(c0 => { let c = c0;
+    const f0 = b.ch && !c.pulse ? Math.max(c.f0, 2.7 / b.dur) : c.f0; c = { ...c, f0 };
+    const key = c.pulse ? commentChip : (chipByText.get(c.text) || chipByText.set(c.text, c).get(c.text)), g = chipEl(key), kk = seg(k, c.f0, c.f0 + 0.3 / b.dur) * (c.f1 >= 1 ? 1 : 1 - seg(k, c.f1 - 0.25 / b.dur, c.f1));
+    if (kk <= 0) return;
+    let x = c.x, y = c.y, sc = 0.55 + 0.45 * backOut(seg(k, c.f0, c.f0 + 0.35 / b.dur)), rot = 0;
+    if (c.suck) { const s2 = easeIn(seg(k, c.f0 + 0.15, Math.min(1, c.f0 + 0.45))); x = lerp(c.x, 480, s2); y = lerp(c.y, 300, s2); sc *= 1 - 0.9 * s2; rot = 200 * s2; }
+    if (c.pulse) sc *= 1 + 0.06 * Math.sin(t * 6);
+    if (c.spin) rot = Math.sin(t * 3) * 20;
+    g.setAttribute("opacity", Math.min(1, kk).toFixed(3));
+    g.setAttribute("transform", `translate(${x},${y}) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})`);
+  });
+  if (b.outro) { const g = cardGroup("end", g => { T(g, "जय श्री कृष्ण 🙏", 60, { fill: "#ffd84a" }).setAttribute("y", 0); g.dataset.cy = 190; }); pop(g, seg(lt, 0.2, 0.6)); }
+  // subtitles: the current phrase, the word being spoken in gold
+  subCache.forEach(o => o.g.setAttribute("opacity", 0));
+  const s = b.para.subs.find(x => t >= x.start - 0.05 && t < x.end + 0.35);
+  if (s) { const o = subGroup(s); o.g.setAttribute("opacity", 1); o.items.forEach((e, j) => { const on = t >= s.words[j] - 0.02; e.setAttribute("fill", on && (j + 1 >= s.words.length || t < s.words[j + 1]) ? "#ffd84a" : "#ffffff"); }); }
+  await Promise.all(jobs);
+}
+window.READY = Promise.all([document.fonts.load("800 33px 'Baloo 2'"), READY_TL]).then(() => document.fonts.ready);
+window.render = render;
+if (!location.search.includes("render=1")) {
+  const t0 = performance.now();
+  window.READY.then(() => { let busy = false; const loop = async () => { if (!busy) { busy = true; await render(((performance.now() - t0) / 1000) % window.DURATION); busy = false; } requestAnimationFrame(loop); }; loop(); });
+}
+</script>
+</body>
+</html>

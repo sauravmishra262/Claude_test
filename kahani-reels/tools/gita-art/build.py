@@ -1,7 +1,7 @@
 # Assemble kahani-reels/gita-10min-art.html from the cartoon page's text layer + the picture engine + the shot plan.
 import re, sys, pathlib
 ROOT = pathlib.Path("/home/user/Claude_test/kahani-reels")
-HERE = pathlib.Path(__file__).parent  # engine.js and plan.js live here
+HERE = pathlib.Path(__file__).parent
 src = (ROOT / "gita-10min.html").read_text()
 def between(a, b, s=src, incl_b=False):
     i = s.index(a); j = s.index(b, i)

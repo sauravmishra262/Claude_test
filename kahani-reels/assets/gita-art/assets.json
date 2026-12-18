@@ -1,0 +1,516 @@
+{
+ "wel": {
+  "src": "assets/gita-art/stills/wel.jpg",
+  "bg": "assets/gita-art/bg/wel.jpg",
+  "w": 1920,
+  "h": 1395,
+  "bw": 240,
+  "bh": 174
+ },
+ "park1": {
+  "src": "assets/gita-art/stills/park1.jpg",
+  "bg": "assets/gita-art/bg/park1.jpg",
+  "w": 1920,
+  "h": 1280,
+  "bw": 240,
+  "bh": 160
+ },
+ "park2": {
+  "src": "assets/gita-art/stills/park2.jpg",
+  "bg": "assets/gita-art/bg/park2.jpg",
+  "w": 1920,
+  "h": 1280,
+  "bw": 240,
+  "bh": 160
+ },
+ "btlP": {
+  "src": "assets/gita-art/stills/btlP.jpg",
+  "bg": "assets/gita-art/bg/btlP.jpg",
+  "w": 1280,
+  "h": 2258,
+  "bw": 136,
+  "bh": 240
+ },
+ "karna": {
+  "src": "assets/gita-art/stills/karna.jpg",
+  "bg": "assets/gita-art/bg/karna.jpg",
+  "w": 1280,
+  "h": 660,
+  "bw": 240,
+  "bh": 124
+ },
+ "roer": {
+  "src": "assets/gita-art/stills/roer.jpg",
+  "bg": "assets/gita-art/bg/roer.jpg",
+  "w": 1280,
+  "h": 797,
+  "bw": 240,
+  "bh": 149
+ },
+ "choose": {
+  "src": "assets/gita-art/stills/choose.jpg",
+  "bg": "assets/gita-art/bg/choose.jpg",
+  "w": 1280,
+  "h": 955,
+  "bw": 240,
+  "bh": 179
+ },
+ "ms": {
+  "src": "assets/gita-art/stills/ms.jpg",
+  "bg": "assets/gita-art/bg/ms.jpg",
+  "w": 1280,
+  "h": 775,
+  "bw": 240,
+  "bh": 145
+ },
+ "bhishma": {
+  "src": "assets/gita-art/stills/bhishma.jpg",
+  "bg": "assets/gita-art/bg/bhishma.jpg",
+  "w": 500,
+  "h": 683,
+  "bw": 176,
+  "bh": 240
+ },
+ "counsel": {
+  "src": "assets/gita-art/stills/counsel.jpg",
+  "bg": "assets/gita-art/bg/counsel.jpg",
+  "w": 1280,
+  "h": 879,
+  "bw": 240,
+  "bh": 165
+ },
+ "batik": {
+  "src": "assets/gita-art/stills/batik.jpg",
+  "bg": "assets/gita-art/bg/batik.jpg",
+  "w": 1920,
+  "h": 1080,
+  "bw": 240,
+  "bh": 135
+ },
+ "conchK": {
+  "src": "assets/gita-art/stills/conchK.jpg",
+  "bg": "assets/gita-art/bg/conchK.jpg",
+  "w": 1920,
+  "h": 1201,
+  "bw": 240,
+  "bh": 150
+ },
+ "kangra": {
+  "src": "assets/gita-art/stills/kangra.jpg",
+  "bg": "assets/gita-art/bg/kangra.jpg",
+  "w": 500,
+  "h": 365,
+  "bw": 240,
+  "bh": 175
+ },
+ "bw": {
+  "src": "assets/gita-art/stills/bw.jpg",
+  "bg": "assets/gita-art/bg/bw.jpg",
+  "w": 960,
+  "h": 1521,
+  "bw": 151,
+  "bh": 240
+ },
+ "despair": {
+  "src": "assets/gita-art/stills/despair.jpg",
+  "bg": "assets/gita-art/bg/despair.jpg",
+  "w": 1686,
+  "h": 2400,
+  "bw": 169,
+  "bh": 240
+ },
+ "demons": {
+  "src": "assets/gita-art/stills/demons.jpg",
+  "bg": "assets/gita-art/bg/demons.jpg",
+  "w": 1920,
+  "h": 1401,
+  "bw": 240,
+  "bh": 175
+ },
+ "envoy": {
+  "src": "assets/gita-art/stills/envoy.jpg",
+  "bg": "assets/gita-art/bg/envoy.jpg",
+  "w": 960,
+  "h": 1280,
+  "bw": 180,
+  "bh": 240
+ },
+ "instruct": {
+  "src": "assets/gita-art/stills/instruct.jpg",
+  "bg": "assets/gita-art/bg/instruct.jpg",
+  "w": 1569,
+  "h": 2400,
+  "bw": 157,
+  "bh": 240
+ },
+ "armies": {
+  "src": "assets/gita-art/stills/armies.jpg",
+  "bg": "assets/gita-art/bg/armies.jpg",
+  "w": 1920,
+  "h": 1214,
+  "bw": 240,
+  "bh": 152
+ },
+ "banyan": {
+  "src": "assets/gita-art/stills/banyan.jpg",
+  "bg": "assets/gita-art/bg/banyan.jpg",
+  "w": 1920,
+  "h": 1440,
+  "bw": 240,
+  "bh": 180
+ },
+ "vidol": {
+  "src": "assets/gita-art/stills/vidol.jpg",
+  "bg": "assets/gita-art/bg/vidol.jpg",
+  "w": 1920,
+  "h": 1440,
+  "bw": 240,
+  "bh": 180
+ },
+ "relief": {
+  "src": "assets/gita-art/stills/relief.jpg",
+  "bg": "assets/gita-art/bg/relief.jpg",
+  "w": 1920,
+  "h": 1280,
+  "bw": 240,
+  "bh": 160
+ },
+ "kkstatue": {
+  "src": "assets/gita-art/stills/kkstatue.jpg",
+  "bg": "assets/gita-art/bg/kkstatue.jpg",
+  "w": 960,
+  "h": 640,
+  "bw": 240,
+  "bh": 160
+ },
+ "vstatue": {
+  "src": "assets/gita-art/stills/vstatue.jpg",
+  "bg": "assets/gita-art/bg/vstatue.jpg",
+  "w": 960,
+  "h": 806,
+  "bw": 240,
+  "bh": 202
+ },
+ "mura": {
+  "src": "assets/gita-art/stills/mura.jpg",
+  "bg": "assets/gita-art/bg/mura.jpg",
+  "w": 1920,
+  "h": 1280,
+  "bw": 240,
+  "bh": 160
+ },
+ "vbrook": {
+  "src": "assets/gita-art/stills/vbrook.jpg",
+  "bg": "assets/gita-art/bg/vbrook.jpg",
+  "w": 500,
+  "h": 315,
+  "bw": 240,
+  "bh": 151
+ },
+ "baps": {
+  "src": "assets/gita-art/stills/baps.jpg",
+  "bg": "assets/gita-art/bg/baps.jpg",
+  "w": 1920,
+  "h": 1080,
+  "bw": 240,
+  "bh": 135
+ },
+ "ganga": {
+  "src": "assets/gita-art/stills/ganga.jpg",
+  "bg": "assets/gita-art/bg/ganga.jpg",
+  "w": 1690,
+  "h": 2400,
+  "bw": 169,
+  "bh": 240
+ },
+ "point": {
+  "src": "assets/gita-art/stills/point.jpg",
+  "bg": "assets/gita-art/bg/point.jpg",
+  "w": 500,
+  "h": 677,
+  "bw": 177,
+  "bh": 240
+ },
+ "avatar": {
+  "src": "assets/gita-art/stills/avatar.jpg",
+  "bg": "assets/gita-art/bg/avatar.jpg",
+  "w": 500,
+  "h": 797,
+  "bw": 151,
+  "bh": 240
+ },
+ "msbattle": {
+  "src": "assets/gita-art/stills/msbattle.jpg",
+  "bg": "assets/gita-art/bg/msbattle.jpg",
+  "w": 500,
+  "h": 349,
+  "bw": 240,
+  "bh": 168
+ },
+ "sarovar": {
+  "src": "assets/gita-art/stills/sarovar.jpg",
+  "bg": "assets/gita-art/bg/sarovar.jpg",
+  "w": 1920,
+  "h": 691,
+  "bw": 240,
+  "bh": 86
+ },
+ "blue": {
+  "src": "assets/gita-art/stills/blue.jpg",
+  "bg": "assets/gita-art/bg/blue.jpg",
+  "w": 500,
+  "h": 358,
+  "bw": 240,
+  "bh": 172
+ },
+ "start": {
+  "src": "assets/gita-art/stills/start.jpg",
+  "bg": "assets/gita-art/bg/start.jpg",
+  "w": 330,
+  "h": 474,
+  "bw": 167,
+  "bh": 240
+ },
+ "vblue": {
+  "src": "assets/gita-art/stills/vblue.jpg",
+  "bg": "assets/gita-art/bg/vblue.jpg",
+  "w": 1658,
+  "h": 2400,
+  "bw": 166,
+  "bh": 240
+ },
+ "virat": {
+  "src": "assets/gita-art/stills/virat.jpg",
+  "bg": "assets/gita-art/bg/virat.jpg",
+  "w": 1280,
+  "h": 1912,
+  "bw": 161,
+  "bh": 240
+ },
+ "thali": {
+  "src": "assets/gita-art/stills/thali.jpg",
+  "bg": "assets/gita-art/bg/thali.jpg",
+  "w": 1920,
+  "h": 1440,
+  "bw": 240,
+  "bh": 180
+ },
+ "pearls": {
+  "src": "assets/gita-art/stills/pearls.jpg",
+  "bg": "assets/gita-art/bg/pearls.jpg",
+  "w": 1920,
+  "h": 1448,
+  "bw": 240,
+  "bh": 181
+ },
+ "everest": {
+  "src": "assets/gita-art/stills/everest.jpg",
+  "bg": "assets/gita-art/bg/everest.jpg",
+  "w": 1920,
+  "h": 1440,
+  "bw": 240,
+  "bh": 180
+ },
+ "shankha": {
+  "src": "assets/gita-art/stills/shankha.jpg",
+  "bg": "assets/gita-art/bg/shankha.jpg",
+  "w": 1920,
+  "h": 1280,
+  "bw": 240,
+  "bh": 160
+ },
+ "panch": {
+  "src": "assets/gita-art/stills/panch.jpg",
+  "bg": "assets/gita-art/bg/panch.jpg",
+  "w": 1920,
+  "h": 1280,
+  "bw": 240,
+  "bh": 160
+ },
+ "peaks": {
+  "src": "assets/gita-art/stills/peaks.jpg",
+  "bg": "assets/gita-art/bg/peaks.jpg",
+  "w": 1920,
+  "h": 1280,
+  "bw": 240,
+  "bh": 160
+ },
+ "flute": {
+  "src": "assets/gita-art/stills/flute.jpg",
+  "bg": "assets/gita-art/bg/flute.jpg",
+  "w": 500,
+  "h": 321,
+  "bw": 240,
+  "bh": 154
+ },
+ "title": {
+  "src": "assets/gita-art/stills/title.jpg",
+  "bg": "assets/gita-art/bg/title.jpg",
+  "w": 1448,
+  "h": 2400,
+  "bw": 145,
+  "bh": 240
+ },
+ "wood8": {
+  "src": "assets/gita-art/stills/wood8.jpg",
+  "bg": "assets/gita-art/bg/wood8.jpg",
+  "w": 1461,
+  "h": 2400,
+  "bw": 146,
+  "bh": 240
+ },
+ "wood43": {
+  "src": "assets/gita-art/stills/wood43.jpg",
+  "bg": "assets/gita-art/bg/wood43.jpg",
+  "w": 1396,
+  "h": 2400,
+  "bw": 140,
+  "bh": 240
+ },
+ "axe": {
+  "src": "assets/gita-art/stills/axe.jpg",
+  "bg": "assets/gita-art/bg/axe.jpg",
+  "w": 1920,
+  "h": 1280,
+  "bw": 240,
+  "bh": 160
+ },
+ "kashmir": {
+  "src": "assets/gita-art/stills/kashmir.jpg",
+  "bg": "assets/gita-art/bg/kashmir.jpg",
+  "w": 1920,
+  "h": 1439,
+  "bw": 240,
+  "bh": 180
+ },
+ "space": {
+  "src": "assets/gita-art/clips/space/0001.jpg",
+  "w": 1600,
+  "h": 900,
+  "clip": {
+   "dir": "assets/gita-art/clips/space",
+   "n": 2160,
+   "fps": 30
+  }
+ },
+ "candle": {
+  "src": "assets/gita-art/clips/candle/0001.jpg",
+  "w": 1600,
+  "h": 900,
+  "clip": {
+   "dir": "assets/gita-art/clips/candle",
+   "n": 900,
+   "fps": 30
+  }
+ },
+ "sun": {
+  "src": "assets/gita-art/clips/sun/0001.jpg",
+  "w": 1600,
+  "h": 900,
+  "clip": {
+   "dir": "assets/gita-art/clips/sun",
+   "n": 960,
+   "fps": 30
+  }
+ },
+ "flare": {
+  "src": "assets/gita-art/clips/flare/0001.jpg",
+  "w": 1600,
+  "h": 900,
+  "clip": {
+   "dir": "assets/gita-art/clips/flare",
+   "n": 1500,
+   "fps": 30
+  }
+ },
+ "flare2": {
+  "src": "assets/gita-art/clips/flare2/0001.jpg",
+  "w": 1600,
+  "h": 900,
+  "clip": {
+   "dir": "assets/gita-art/clips/flare2",
+   "n": 300,
+   "fps": 30
+  }
+ },
+ "cosmos": {
+  "src": "assets/gita-art/clips/cosmos/0001.jpg",
+  "w": 1600,
+  "h": 900,
+  "clip": {
+   "dir": "assets/gita-art/clips/cosmos",
+   "n": 360,
+   "fps": 30
+  }
+ },
+ "light": {
+  "src": "assets/gita-art/clips/light/0001.jpg",
+  "w": 1600,
+  "h": 900,
+  "clip": {
+   "dir": "assets/gita-art/clips/light",
+   "n": 38,
+   "fps": 30
+  }
+ },
+ "fog": {
+  "src": "assets/gita-art/clips/fog/0001.jpg",
+  "w": 1600,
+  "h": 900,
+  "clip": {
+   "dir": "assets/gita-art/clips/fog",
+   "n": 480,
+   "fps": 30
+  }
+ },
+ "him": {
+  "src": "assets/gita-art/clips/him/0001.jpg",
+  "w": 1600,
+  "h": 900,
+  "clip": {
+   "dir": "assets/gita-art/clips/him",
+   "n": 360,
+   "fps": 30
+  }
+ },
+ "falls": {
+  "src": "assets/gita-art/clips/falls/0001.jpg",
+  "w": 1600,
+  "h": 900,
+  "clip": {
+   "dir": "assets/gita-art/clips/falls",
+   "n": 360,
+   "fps": 30
+  }
+ },
+ "sunset": {
+  "src": "assets/gita-art/clips/sunset/0001.jpg",
+  "w": 1600,
+  "h": 900,
+  "clip": {
+   "dir": "assets/gita-art/clips/sunset",
+   "n": 600,
+   "fps": 30
+  }
+ },
+ "galaxy": {
+  "src": "assets/gita-art/clips/galaxy/0001.jpg",
+  "w": 1600,
+  "h": 900,
+  "clip": {
+   "dir": "assets/gita-art/clips/galaxy",
+   "n": 300,
+   "fps": 30
+  }
+ },
+ "sunrise2": {
+  "src": "assets/gita-art/clips/sunset/0001.jpg",
+  "w": 1600,
+  "h": 900,
+  "clip": {
+   "dir": "assets/gita-art/clips/sunset",
+   "n": 600,
+   "fps": 30
+  }
+ }
+}
