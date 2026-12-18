@@ -281,9 +281,14 @@ const bow = new THREE.Group();
   const str = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 2.2, 4), new THREE.MeshBasicMaterial({ color: 0xfff0d0 })); bow.add(str); }
 bow.position.set(0.62, 1.25, 0.25); ARJUN.add(bow);
 const conch = new THREE.Group();
-{ const pts = [[0, 0], [0.1, 0.05], [0.2, 0.18], [0.24, 0.35], [0.2, 0.5], [0.12, 0.62], [0.05, 0.72], [0, 0.75]].map(([r, y]) => new THREE.Vector2(r, y));
-  const c = mesh(new THREE.LatheGeometry(pts, 24), toon(0xfff4e6), 0.02); c.rotation.z = Math.PI / 2; conch.add(c);
-  for (let i = 0; i < 3; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.2 - i * 0.04, 0.018, 6, 24), toon(0xe8b880)); r.rotation.y = Math.PI / 2; r.position.x = -0.25 - i * 0.12; conch.add(r); } }
+{ // a shankh: the mouthpiece sits at the origin and the shell runs along +x
+  const pts = [[0, 0], [0.04, 0], [0.06, 0.06], [0.12, 0.2], [0.21, 0.42], [0.25, 0.6], [0.22, 0.76], [0.14, 0.9], [0.06, 1.0], [0, 1.04]].map(([r, y]) => new THREE.Vector2(r, y));
+  const tex = canvasTex(256, 512, (c, w, h) => { c.fillStyle = "#fff6e8"; c.fillRect(0, 0, w, h);
+    c.strokeStyle = "#f0a860"; c.lineWidth = 14; for (let i = -6; i < 14; i++) { c.beginPath(); c.moveTo(0, i * 48); c.lineTo(w, i * 48 + 90); c.stroke(); }
+    c.fillStyle = "#ffc83a"; c.fillRect(0, h - 40, w, 26); c.fillRect(0, h * 0.08, w, 18); });
+  const body = mesh(new THREE.LatheGeometry(pts, 28), new THREE.MeshToonMaterial({ map: tex, gradientMap: ramp }), 0.02); body.rotation.z = -Math.PI / 2; conch.add(body);
+  const lip = mesh(new THREE.SphereGeometry(0.2, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), toon(0xff8aa8), 0.012); lip.scale.set(1.3, 0.4, 0.6); lip.position.set(0.55, 0, 0.17); lip.rotation.x = Math.PI / 2; conch.add(lip);
+  for (let i = 0; i < 3; i++) { const k = mesh(new THREE.ConeGeometry(0.05, 0.12, 8), toon(0xfff6e8), 0.01); k.position.set(0.85 + i * 0.05, 0.14 - i * 0.03, 0); conch.add(k); } }
 conch.visible = false; KRISHNA.add(conch);
 const tears = [0, 1].map(s => { const d = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({ color: 0x9ad8ff })); d.scale.y = 1.4; ARJUN.userData.head.add(d); d.visible = false; return d; });
 
@@ -439,7 +444,7 @@ async function render(t) {
   KRISHNA.userData.head.rotation.y = x.krishna === "smile" ? -0.35 : 0;
   // conch
   conch.visible = !!x.conch;
-  if (x.conch) { conch.position.set(0.15, 4.2, 0.7); conch.rotation.set(0, -0.4, 0.2); KRISHNA.userData.arms[1].rotation.set(-1.4, 0, -0.6); KRISHNA.userData.arms[0].rotation.set(-1.2, 0, 0.6); }
+  if (x.conch) { conch.position.set(0.02, 1.93, 0.68); conch.rotation.set(0, 0.15, 0.3); conch.scale.setScalar(1.15); KRISHNA.userData.arms[1].rotation.set(-1.4, 0, -0.6); KRISHNA.userData.arms[0].rotation.set(-1.2, 0, 0.6); }
   else { KRISHNA.userData.arms[1].rotation.set(0, 0, 0.25); KRISHNA.userData.arms[0].rotation.set(0, 0, -0.25); }
   rings.forEach((r, i) => { const u = ((lt - 0.3) * 0.8 - i * 0.25); const on = x.conch && u > 0; const f = u - Math.floor(u);
     r.visible = on; r.position.set(KRISHNA.position.x + 0.9, 4.3, KRISHNA.position.z + 1.1); r.rotation.y = -0.6; r.scale.setScalar(0.4 + f * 4); r.material.opacity = on ? (1 - f) * 0.8 : 0; });
