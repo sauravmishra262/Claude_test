@@ -389,21 +389,21 @@ const KH = new THREE.Vector3(1.0, 4.05, -0.25), AH = new THREE.Vector3(-0.9, 4.1
 const v = (x, y, z) => new THREE.Vector3(x, y, z);
 const SHOTS = [
   // [t0, t1, camFrom, camTo, lookFrom, lookTo, fov, extras]
-  [0.0, 2.6, v(-6, 22, 44), v(-3, 10, 26), v(0, 2, -6), v(0, 3, 0), 34, { card: ["भगवद गीता", "10 मिनट में", "पूरी कहानी · 18 अध्याय"] }],
-  [2.6, 5.2, v(2.6, 4.6, 8.4), v(2.0, 4.4, 6.6), KH.clone().add(v(0, 0.15, 0)), KH, 30, { conch: true }],
-  [5.2, 8.5, v(22, 3.2, 16), v(22, 4.0, -18), v(34, 2.4, 8), v(34, 2.4, -24), 38, {}],
-  [8.5, 11.0, v(-5.5, 4.6, 7.5), v(-3.6, 4.6, 5.4), AH, AH.clone().add(v(0, -0.1, 0)), 32, { plate: ["अर्जुन", "दुनिया का सबसे बड़ा धनुर्धर"], arjun: "stern" }],
-  [11.0, 13.6, v(-2.2, 3.6, 5.2), v(-2.0, 3.0, 4.6), v(-0.5, 2.8, 0.3), v(-0.5, 2.2, 0.3), 36, { arjun: "sad", drop: [11.4, 12.4] }],
-  [13.6, 16.2, v(-4.2, 3.4, 4.8), v(-3.0, 3.2, 3.8), AH.clone().add(v(0, -1.0, 0)), AH.clone().add(v(0, -1.05, 0)), 34, { arjun: "cry", sit: true, tears: true }],
-  [16.2, 19.6, v(2.5, 4.2, 7.8), v(2.0, 4.2, 6.0), KH, KH, 32, { plate: ["कृष्ण", "अर्जुन के सारथी"], krishna: "smile", arjun: "wow", sit: true }],
-  [19.6, 23.0, v(-14, 6, 18), v(14, 8, 16), v(0, 3, 0), v(0, 3.5, 0), 36, { sit: true, card: ["हज़ारों साल बाद", "करोड़ों लोग · रोज़", ""] }],
-  [23.0, 26.0, v(2.3, 4.1, 7.0), v(1.9, 4.2, 5.2), KH, KH.clone().add(v(0, 0.1, 0)), 30, { krishna: "calm", arjun: "normal", sit: true, card: ["भगवद गीता", "700 श्लोक · 18 अध्याय", ""], cardAt: 1.4 }],
+  [0.0, 2.33, v(-6, 22, 44), v(-3, 10, 26), v(0, 2, -6), v(0, 3, 0), 34, { card: ["भगवद गीता", "10 मिनट में", "पूरी कहानी · 18 अध्याय"] }],
+  [2.33, 3.93, v(2.6, 4.6, 8.4), v(2.0, 4.4, 6.6), KH.clone().add(v(0, 0.15, 0)), KH, 30, { conch: true }],
+  [3.93, 6.22, v(22, 3.2, 16), v(22, 4.0, -18), v(34, 2.4, 8), v(34, 2.4, -24), 38, {}],
+  [6.22, 9.54, v(-5.5, 4.6, 7.5), v(-3.6, 4.6, 5.4), AH, AH.clone().add(v(0, -0.1, 0)), 32, { plate: ["अर्जुन", "दुनिया का सबसे बड़ा धनुर्धर"], arjun: "stern" }],
+  [9.54, 12.54, v(-2.2, 3.6, 5.2), v(-2.0, 3.0, 4.6), v(-0.5, 2.8, 0.3), v(-0.5, 2.2, 0.3), 36, { arjun: "sad", drop: [9.99, 11.09] }],
+  [12.54, 15.09, v(-4.2, 3.4, 4.8), v(-3.0, 3.2, 3.8), AH.clone().add(v(0, -1.0, 0)), AH.clone().add(v(0, -1.05, 0)), 34, { arjun: "cry", sit: true, tears: true }],
+  [15.09, 18.36, v(2.5, 4.2, 7.8), v(2.0, 4.2, 6.0), KH, KH, 32, { plate: ["कृष्ण", "अर्जुन के सारथी"], krishna: "smile", arjun: "wow", sit: true }],
+  [18.36, 21.85, v(-14, 6, 18), v(14, 8, 16), v(0, 3, 0), v(0, 3.5, 0), 36, { sit: true, card: ["हज़ारों साल बाद", "करोड़ों लोग · रोज़", ""] }],
+  [21.85, 26.0, v(2.3, 4.1, 7.0), v(1.9, 4.2, 5.2), KH, KH.clone().add(v(0, 0.1, 0)), 30, { krishna: "calm", arjun: "normal", sit: true, card: ["भगवद गीता", "700 श्लोक · 18 अध्याय", ""], cardAt: 1.4 }],
 ];
 window.DURATION = 26;
 
 // captions from the voice timeline: 2-3 words a chunk
 let CHUNKS = [];
-const READY_TL = fetch("voiceover/gita-10min/gita-10min-timeline.json").then(r => r.json()).then(d => {
+const READY_TL = fetch("voiceover/gita-10min-v2/gita-10min-timeline.json").then(r => r.json()).then(d => {
   for (const p of d.paras) for (const s of p.subs) {
     const words = s.text.split(" "), times = s.words;
     for (let i = 0; i < words.length; i += 3) {
