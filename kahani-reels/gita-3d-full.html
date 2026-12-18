@@ -35,9 +35,9 @@
   #shloka .l1, #shloka .l2 { color: #8a0a1a; font-weight: 800; font-size: 32px; line-height: 1.2; }
   #title { left: 50%; top: 42%; color: #fff; font-weight: 800; font-size: 92px; white-space: nowrap; opacity: 0;
     text-shadow: 0 5px 0 #8a0a1a, 5px 0 0 #8a0a1a, -5px 0 0 #8a0a1a, 0 -4px 0 #8a0a1a, 4px 4px 0 #8a0a1a, -4px 4px 0 #8a0a1a, 0 10px 24px rgba(0,0,0,.5); }
-  #hook { right: 18px; top: 16px; max-width: 430px; text-align: right; opacity: 0; transform-origin: 100% 0; }
-  #hook .lbl { display: inline-block; padding: 3px 14px 0; background: #d8262e; color: #fff; font-weight: 800; font-size: 20px; border-radius: 8px 8px 0 0; border: 3px solid #2a1238; border-bottom: 0; }
-  #hook .txt { background: #ffd84a; color: #8a0a1a; font-weight: 800; font-size: 34px; line-height: 1.12; padding: 8px 16px 4px; border: 4px solid #2a1238; border-radius: 14px 0 14px 14px; box-shadow: 0 5px 0 #2a1238, 0 0 26px rgba(255,216,74,.55); text-align: left; }
+  #hook { left: 0; right: 0; bottom: 0; height: 52px; display: flex; align-items: center; justify-content: center; gap: 14px; opacity: 0; background: linear-gradient(90deg, rgba(90,8,24,.0), rgba(90,8,24,.88) 12%, rgba(120,12,30,.92) 50%, rgba(90,8,24,.88) 88%, rgba(90,8,24,.0)); border-top: 3px solid #ffd84a; }
+  #hook .lbl { padding: 2px 12px 0; background: #ffd84a; color: #8a0a1a; font-weight: 800; font-size: 21px; border-radius: 20px; border: 2px solid #2a1238; white-space: nowrap; }
+  #hook .txt { color: #ffe680; font-weight: 800; font-size: 31px; line-height: 1; padding-top: 4px; white-space: nowrap; text-shadow: 0 2px 0 #2a1238, 2px 0 0 #2a1238, -2px 0 0 #2a1238, 0 0 14px rgba(255,216,74,.45); }
   #chips { inset: 0; }
   .chip { position: absolute; white-space: nowrap; padding: 5px 18px 2px; border-radius: 30px; border: 3px solid #2a1238; box-shadow: 0 4px 0 #2a1238; color: #2a1238; font-weight: 800; font-size: 27px; line-height: 1.2; opacity: 0; }
 </style>
@@ -52,7 +52,7 @@
   <div class="ov" id="chcard"><div class="tag"></div><div class="name"></div></div>
   <div class="ov" id="shloka"><div class="l1"></div><div class="l2"></div></div>
   <div class="ov" id="title"></div>
-  <div class="ov" id="hook"><div class="lbl">आख़िर तक देखिए 👀</div><div class="txt"></div></div>
+  <div class="ov" id="hook"><div class="txt"></div><div class="lbl">आख़िर तक देखिए 👀</div></div>
   <div class="ov" id="cap"></div>
 </div>
 <script type="importmap">
@@ -554,7 +554,7 @@ const POND = defSet("pond", "green", {}, { leaf: v(0, 0.3, 0) });
   const bank = new THREE.Mesh(new THREE.RingGeometry(36, 300, 64), toon(0x7cc04a)); bank.rotation.x = -Math.PI / 2; bank.position.set(0, 0.05, -20); POND.add(bank);
 }
 // ---------------------------------------------------------------- study room (exam, phone, the book)
-const ROOM = defSet("room", "room", { ST: [0, 0, 0.4, 0, 1] }, { desk: v(0, 2.6, -1), board: v(0, 4.6, -5.6) });
+const ROOM = defSet("room", "room", { ST: [0, 0, 1.0, 0, 1] }, { desk: v(0, 2.6, -1), board: v(0, 4.6, -5.6) });
 { const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshToonMaterial({ gradientMap: ramp, map: (() => { const t = canvasTex(256, 256, (c, w) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? "#d89a5a" : "#c8884a"; c.fillRect(0, i * w / 8, w, w / 8); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 4); return t; })() }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; ROOM.add(floor);
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(30, 14), new THREE.MeshToonMaterial({ gradientMap: ramp, map: canvasTex(512, 256, (c, w, h) => { c.fillStyle = "#ffe8c8"; c.fillRect(0, 0, w, h); c.fillStyle = "#ffd8a8"; for (let x = 0; x < w; x += 40) c.fillRect(x, 0, 18, h); }) })); wall.position.set(0, 7, -6); wall.receiveShadow = true; ROOM.add(wall);
@@ -815,7 +815,7 @@ const PLAN = [
     { s: 3, c: B.drop(), bow: "drop", a: "cry" }]],
   [9, { asit: 1 }, [
     { c: B.acry(), a: "sad" },
-    { s: 1, set: "room", c: R("ST", [10, 25], [6.5, 4.8], 0.6, -0.2, 34), st: "sad", stsit: 1, chips: [C("😟 बड़ा फ़ैसला", 300, 140, 0.45), C("💔 भारी दिल", 660, 140, 0.75, "#ffb0c0")] },
+    { s: 1, set: "room", c: R("ST", [10, 25], [6.5, 4.8], 0.6, -0.2, 34), st: "sad", chips: [C("😟 बड़ा फ़ैसला", 300, 140, 0.45), C("💔 भारी दिल", 660, 140, 0.75, "#ffb0c0")] },
     { s: 3, c: R("A", -10, [6, 4.2], 1.2, -0.3, 34), a: "cry", tears: 1 }]],
   [10, { ch: 2, asit: 1 }, [
     { c: B.otsK(), a: "talk", at: 1, apose: "namaste" },
@@ -833,11 +833,11 @@ const PLAN = [
   [13, { set: "cosmos", divine: 2 }, [
     { c: R("K", [25, -5], [11, 6.5], [-1, 0], 0.4, 34), k: "calm", kpose: "bless", shloka: ["कर्मण्येवाधिकारस्ते", "मा फलेषु कदाचन"] },
     { s: 2, c: R("K", 0, [6, 5], 0, 0, 30), kt: 1, chips: [C("कर्म ✔", 330, 140, 0.0, "#5affb0"), C("फल ✗", 630, 140, 0.3, "#ffb0a0")] }]],
-  [14, { set: "room", stsit: 1 }, [
+  [14, { set: "room" }, [
     { c: R("desk", [-30, 0], [10, 7.5], [2, 1.2], [0.6, 0.2], 34), st: "normal" },
     { s: 1, c: R("board", 0, [9, 7], 0, -0.5, 34), chips: [C("तैयारी ✔ तुम्हारे हाथ", 270, 345, 0.15, "#5affb0"), C("रिज़ल्ट ✗ नहीं", 700, 345, 0.55)] },
     { s: 2, c: R("ST", 10, [4.8, 3.8], 1.0, -0.3, 32), st: "smile", chips: [C("😌 आधा तनाव ख़त्म", 480, 120, 0.5, "#ffffff")] }]],
-  [15, { set: "room", stsit: 1, props: ["phone"], pchips: [C("🤔 सोचना", 150, 110, 0.1, "#ffffff"), C("❤️ लगाव", 320, 110, 0.3, "#ffc0d8"), C("🔥 चाहत", 490, 110, 0.45), C("😠 गुस्सा", 660, 110, 0.6, "#ffb0a0"), C("🧠 ✗ बुद्धि", 830, 110, 0.85, "#d0d0ff")] }, [
+  [15, { set: "room", props: ["phone"], pchips: [C("🤔 सोचना", 150, 110, 0.1, "#ffffff"), C("❤️ लगाव", 320, 110, 0.3, "#ffc0d8"), C("🔥 चाहत", 490, 110, 0.45), C("😠 गुस्सा", 660, 110, 0.6, "#ffb0a0"), C("🧠 ✗ बुद्धि", 830, 110, 0.85, "#d0d0ff")] }, [
     { c: R("ST", [-25, -5], [6.5, 4.8], 1.3, -0.4, 32), st: "wow" },
     { s: 4, c: R("ST", 5, [4.4, 3.6], 1.0, -0.3, 30), st: "angry", tremble: 1 }]],
   [16, { ch: 3, asit: 1 }, [
@@ -872,8 +872,8 @@ const PLAN = [
     { s: 4, c: R("leaf", [0, 60], [11, 13], [5, 6], 0, 36), chips: [C("🌍 दुनिया में रहो", 280, 120, 0.05, "#b8f0a0"), C("🪷 पर बंधो मत", 680, 120, 0.5, "#ffd0e4")] }]],
   [25, { ch: 6 }, [
     { c: B.kclose(), kt: 1, asit: 1 },
-    { s: 1, set: "room", stsit: 1, c: R("ST", [-15, 5], [6, 4.4], 0.4, 0, 32), st: "smile", chips: [C("😊 सबसे अच्छा दोस्त", 480, 120, 0.3, "#5affb0")] },
-    { s: 2, set: "room", stsit: 1, c: R("ST", 0, [4.2, 3.2], 0.3, 0, 30), st: "angry", chips: [C("😠 सबसे बड़ा दुश्मन", 480, 120, 0.15, "#ffb0a0")] }]],
+    { s: 1, set: "room", c: R("ST", [-15, 5], [6, 4.4], 0.4, 0, 32), st: "smile", chips: [C("😊 सबसे अच्छा दोस्त", 480, 120, 0.3, "#5affb0")] },
+    { s: 2, set: "room", c: R("ST", 0, [4.2, 3.2], 0.3, 0, 30), st: "angry", chips: [C("😠 सबसे बड़ा दुश्मन", 480, 120, 0.15, "#ffb0a0")] }]],
   [26, { set: "lamp", props: ["wind"], asit: 1, bow: "hidden" }, [
     { c: R("A", [-35, -10], [7.5, 5.5], [1.4, 1.0], -0.3, 34), a: "talk", at: 1, chips: [C("🌬️ मन = हवा", 480, 120, 0.4, "#c8f0ff")] }]],
   [27, {}, [
@@ -957,7 +957,7 @@ const PLAN = [
     { c: B.kclose(), kt: 1, asit: 1 },
     { s: 1, set: "farm", c: R("field", [-30, 0], [26, 17], [9, 5], 0, 38), chips: [C("🌾 शरीर = खेत", 480, 110, 0.15, "#b8f0a0")] },
     { s: 2, set: "farm", c: R("D2", 15, [6, 4.5], 0.4, 0, 32), d2: "smile", soulGlow: 1, chips: [C("✨ जानने वाला = आत्मा", 480, 110, 0.4)] }]],
-  [48, { set: "screen", stsit: 1, st: "wow" }, [
+  [48, { set: "screen", st: "wow" }, [
     { c: RAW(v(0.8, 4.2, 13), v(0.5, 3.8, 10), v(0, 4.2, -6), v(0, 4.4, -6), 40) },
     { s: 2, c: R("screen", [-15, 15], [15, 12.5], 0, 0, 36), chips: [C("🎬 फ़िल्म बदलती है", 290, 105, 0.05), C("🖥️ स्क्रीन वही", 690, 105, 0.5, "#c8e0ff")] }]],
   [49, { ch: 14, set: "cosmos", props: ["gunas"], who: { K: false } }, [
@@ -969,7 +969,7 @@ const PLAN = [
     { c: R([0, 2.8, 6], [-15, 15], [15, 13], [2, 1.5], 0, 36), who: { K: false }, chips: [C("☀️ → सुख ⛓️", 230, 130, 0.0, "#fff4c0"), C("🔥 → कर्म ⛓️", 480, 170, 0.15, "#ffb0a0"), C("🌑 → लापरवाही ⛓️", 730, 130, 0.3, "#c0c8ff")] },
     { s: 3, c: R([0, 2.8, 6], 0, [9, 8], 1, 0, 34), who: { K: false }, chips: [C("😮 अच्छाई भी बाँधती है!", 480, 120, 0.1)] },
     { s: 4, c: R("K", [0, 15], [22, 14], [3, 1.5], -0.5, 36), divine: 3, kpose: "open", chips: [C("🕊️ तीनों के पार = आज़ाद", 480, 110, 0.3, "#ffffff")] }]],
-  [51, { set: "room", stsit: 1, props: ["phone"], phoneBack: 1 }, [
+  [51, { set: "room", props: ["phone"], phoneBack: 1 }, [
     { c: R("ST", [10, 25], [4.8, 3.8], 0.9, -0.4, 32), st: "wow", chips: [C("☀️ 🔥 🌑 — आप कौन?", 480, 110, 0.4)] }]],
   [52, { ch: 15, set: "tree" }, [
     { c: R("tree", [-30, 30], [34, 26], [-2, 0], 0, 40) },
@@ -1020,8 +1020,8 @@ const PLAN = [
     { c: B.khero(), divine: 3, chips: [C("योगेश्वर कृष्ण", 480, 110, 0.3)] },
     { s: 2, c: R("A", -20, [6.5, 5], -1.4, 0.5, 36), bow: "up", chips: [C("धनुर्धर अर्जुन", 480, 110, 0.15, "#ffffff")] },
     { s: 3, c: B.craneOut(), rings: 1, chips: [C("🏆 जीत", 340, 120, 0.0), C("🌾 समृद्धि", 620, 120, 0.4, "#5affb0")] }]],
-  [66, { set: "room", props: ["book"], stsit: 1 }, [
-    { c: R(v(0, 2.3, -1.3), [-20, 20], [5, 4], [1.8, 1.2], 0, 34), chips: [C("📖 पुरानी किताब नहीं", 480, 110, 0.15)] },
+  [66, { set: "room", props: ["book"] }, [
+    { who: { ST: false }, c: R(v(0, 2.3, -1.3), [-20, 20], [5, 4], [1.8, 1.2], 0, 34), chips: [C("📖 पुरानी किताब नहीं", 480, 110, 0.15)] },
     { s: 1, c: R("ST", 10, [5, 4], 0.3, 0, 32), st: "smile" },
     { s: 2, set: "bf", bow: "held", c: R([0, 3, 0], [160, 200], [42, 32], [12, 8], 0, 38), chips: [C("आपका कुरुक्षेत्र ⚔️", 480, 110, 0.4)] }]],
   [67, { bow: "held" }, [
@@ -1171,7 +1171,6 @@ async function render(t) {
     const sit = (code === "ST" && x.stsit) || (code === "D4" && x.d4sit);
     pose(p, code[0] === "D" && code !== "DV" && code !== "DM" ? x.dpose : null, t, sit);
     if (code === "ST" && x.tremble) p.userData.body.position.x = Math.sin(t * 43) * 0.025; }
-  if (STUDENT.visible && setName === "room") { STUDENT.position.set(0, 0, -2.6); STUDENT.rotation.y = 0; }
   if (STUDENT.visible && setName === "screen") { STUDENT.position.set(0, 0, 6); STUDENT.rotation.y = Math.PI; }
   // breathing
   [ARJUN, KRISHNA].forEach((p, i) => { p.userData.body.scale.x = 1 + 0.012 * Math.sin(t * 2.4 + i); p.userData.head.rotation.z = 0.04 * Math.sin(t * 1.6 + i * 2); });
@@ -1202,7 +1201,7 @@ async function render(t) {
   if (setName === "sun") SUNSET.userData.rays.rotation.z = t * 0.08;
   if (setName === "pond") { const L2 = POND.userData.drops; L2.forEach((d, i) => { const u = x.drops ? ((lt * 0.45 + i * 0.33) % 1) : 0.15 + i * 0.25; const a = i * 2.1; const r = u * 2.9;
       d.position.set(Math.cos(a) * r, r < 2.6 ? 0.34 : 0.34 - (r - 2.6) * 3, Math.sin(a) * r); d.visible = d.position.y > -0.1; }); POND.userData.water.material.map.offset.set(t * 0.01, t * 0.006); }
-  if (setName === "room") { const ph = PROPS.phone; if (ph.visible) { ph.position.set(0.1, 2.75, -1.95); ph.rotation.set(-0.9, Math.PI, 0); ph.userData.feed.offset.y = (t * 0.35) % 1; } PROPS.book.position.set(0, 2.15, -1.2); }
+  if (setName === "room") { const ph = PROPS.phone; if (ph.visible) { ph.position.set(0.8, 2.0 + 0.04 * Math.sin(t * 2), 1.4); ph.rotation.set(-0.15, -0.3, 0.1); ph.scale.setScalar(0.4); ph.userData.feed.offset.y = (t * 0.35) % 1; } PROPS.book.position.set(0, 2.15, -1.2); }
   if (setName === "fire" || setName === "doors" || setName === "lamp") FLAMES.concat(setName === "lamp" ? [LAMP.userData.flame] : []).forEach((f, i) => { const s = setName === "lamp" && x.apose === "meditate" ? 1 : 1 + 0.12 * Math.sin(t * 13 + i * 2.3) + 0.08 * Math.sin(t * 23 + i); f.scale.set(1, s, 1); f.rotation.z = setName === "lamp" && x.apose === "meditate" ? 0 : 0.08 * Math.sin(t * 7 + i); });
   if (setName === "fire") { const a = FIRE.userData.sparks.geometry.attributes.position; for (let i = 0; i < a.count; i++) { let y = a.getY(i) + 0.05; if (y > 6) y = 0; a.setY(i, y); } a.needsUpdate = true; }
   if (setName === "doors") { const a = DOORS.userData.emb.geometry.attributes.position; for (let i = 0; i < a.count; i++) { let y = a.getY(i) + 0.03; if (y > 14) y = 0; a.setY(i, y); } a.needsUpdate = true; DOORS.userData.divGlow.material.opacity = x.divGlow ? 0.7 : 0; }
@@ -1247,7 +1246,7 @@ async function render(t) {
   if (t < 39.3) { const txt = t < 15 ? "😳 दुनिया का सबसे बड़ा योद्धा… रो क्यों पड़ा?" : "🤫 आख़िर में वो एक लाइन — जो ज़्यादातर लोग नहीं जानते";
     if (hookEl.dataset.t !== txt) { hookEl.querySelector(".txt").textContent = txt; hookEl.dataset.t = txt; }
     const t0h = t < 15 ? 0.6 : 15.1, kk = seg(t, t0h, t0h + 0.35), out = seg(t, 38.9, 39.3);
-    hookEl.style.opacity = (kk * (1 - out)).toFixed(3); hookEl.style.transform = `scale(${((0.6 + 0.4 * backOut(kk)) * (1 + 0.025 * Math.sin(t * 4))).toFixed(3)})`; } else hookEl.style.opacity = 0;
+    hookEl.style.opacity = (kk * (1 - out)).toFixed(3); hookEl.style.transform = `translateY(${((1 - easeOut(kk) + out) * 50).toFixed(1)}px)`; hookEl.querySelector(".lbl").style.transform = `scale(${(1 + 0.06 * Math.max(0, Math.sin(t * 3))).toFixed(3)})`; } else hookEl.style.opacity = 0;
   const pList = x.pchips || [], sList = chOn ? [] : (x.chips || []);
   drawChips([...pList, ...sList], t, 0, 0);
   // chip timing: paragraph chips by paragraph fraction, shot chips by shot fraction
