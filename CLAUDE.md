@@ -9,6 +9,7 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
 1. **Read `VIDEOS.md`** (repo root) first. It lists every video by topic with its page, MP4, script, voice and status. When the owner says "like the XYZ video", find it there.
 2. **Stay on your topic.** Name new files with the topic prefix (`gita-…`, `hanuman-…`, `upi-…`).
 3. **When a video is delivered, add or update its row in `VIDEOS.md`**, plus any new lesson about the owner's taste in this file. Then commit and push, so the next session sees it.
+   - **Keep `main` up to date.** The owner has approved this permanently. After pushing your work branch, also update `main`: `git fetch origin main`, merge it into your branch if needed, then `git push origin HEAD:main`. Never force-push `main`.
 4. Reuse the approved styles and tools from older videos rather than starting from scratch.
 
 ## How the owner likes to work
