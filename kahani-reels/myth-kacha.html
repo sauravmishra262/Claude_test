@@ -622,9 +622,10 @@ const shake = (t, a) => v(Math.sin(t * 1.3) * 0.04 + Math.sin(t * 7.1) * a, Math
 
 // ================================================================== render
 let curSet = null;
+const TQ = new URLSearchParams(location.search), TSHOT = TQ.has("tshot") ? JSON.parse(TQ.get("tshot")) : null;   // one custom shot (thumbnails)
 async function render(t) {
   await READY_TL;
-  const S = SHOTS_T.find(s => t < s.t1) || SHOTS_T[SHOTS_T.length - 1];
+  const S = TSHOT ? { t0: 0, t1: 100, x: TSHOT } : (SHOTS_T.find(s => t < s.t1) || SHOTS_T[SHOTS_T.length - 1]);
   const { t0, t1, x } = S, lt = t - t0, k = ease(seg(t, t0, t1)), setName = x.set, SET = SETS[setName];
   if (curSet !== setName) { for (const [n, s] of Object.entries(SETS)) s.group.visible = n === setName; curSet = setName; }
   applyMood(x.mood || SET.mood);
@@ -655,11 +656,11 @@ async function render(t) {
     for (let i = 0; i < revN; i++) { const q = (t * 0.6 + i / revN) % 1, ang = q * 12 + i; a.setXYZ(i, P.x + Math.cos(ang) * 1.1, q * 5, P.z + Math.sin(ang) * 1.1); } a.needsUpdate = true;
     revCol.position.set(P.x, 4.5, P.z); revCol.material.opacity = 0.8 * Math.sin(Math.min(1, u * 1.2) * Math.PI) + 0.15; rev.material.opacity = 0.9; }
   ghost.visible = !!x.ghost;
-  if (ghost.visible) { const p = SHUKRA.localToWorld(v(0, 0.55, 0.15)); ghost.position.copy(p); ghost.rotation.y = SHUKRA.rotation.y; ghost.scale.setScalar(0.38 * (1 + 0.04 * Math.sin(t * 5)));
+  if (ghost.visible) { const p = SHUKRA.localToWorld(v(0, 0.55, 0.15)); ghost.position.copy(p); ghost.rotation.y = SHUKRA.rotation.y; ghost.scale.setScalar((x.ghostScale || 0.38) * (1 + 0.04 * Math.sin(t * 5)));
     ghost.children.forEach(m => { if (m.material) m.material.opacity = (x.ghost) * (0.55 + 0.3 * Math.sin(t * 6)) * seg(lt, 0.3, 0.8); }); }
   glyphs.forEach((g, i) => { g.visible = !!x.glyphs; if (!g.visible) return; const m = SHUKRA.localToWorld(v(0, 2.35, 0.5)), b = SHUKRA.localToWorld(v(0, 1.0, 0.3)), u = (t * 0.45 + i / glyphs.length) % 1;
     g.position.copy(m.lerp(b, u)).add(v(Math.sin(u * 9 + i) * 0.8 * (1 - u), 0.3 * Math.sin(u * Math.PI), 0)); g.scale.setScalar(0.6 + 0.6 * Math.sin(u * Math.PI)); g.material.opacity = Math.sin(u * Math.PI); });
-  burst.visible = !!x.burst; if (burst.visible) { const u = seg(lt, 0.1, 1.0); burst.position.copy(SHUKRA.position).add(v(0, 1.5, 0.5)); burst.scale.setScalar(0.3 + u * 2.4); burst.material.opacity = Math.sin(u * Math.PI); }
+  burst.visible = !!x.burst; if (burst.visible) { const u = seg(lt, 0.1, 1.0); burst.position.copy(SHUKRA.position).add(v(0, 1.5, 0.5)); burst.scale.setScalar(x.burstScale || (0.3 + u * 2.4)); burst.material.opacity = x.burstOp ?? Math.sin(u * Math.PI); if (x.burstAt) burst.position.set(...x.burstAt); }
   FLAMES.forEach((f, i) => f.scale.set(1, 1 + 0.14 * Math.sin(t * 13 + i * 2.3) + 0.08 * Math.sin(t * 23 + i), 1));
   // the mantra orb in Kacha's raised hands
   orb.visible = x.kcpose === "orb"; if (orb.visible) { orb.position.copy(headOf("KC")).add(v(0, 1.5, 0.1)); orb.scale.setScalar(1 + 0.06 * Math.sin(t * 4)); }

@@ -774,9 +774,10 @@ const curve = (pts, t) => { if (t <= pts[0][0]) return pts[0][1]; for (let i = 1
 
 // ================================================================== render
 let curSet = null;
+const TQ = new URLSearchParams(location.search), TSHOT = TQ.has("tshot") ? JSON.parse(TQ.get("tshot")) : null;   // one custom shot (thumbnails)
 async function render(t) {
   await READY_TL; if (!STR) buildSwing();
-  const S = SHOTS_T.find(s => t < s.t1) || SHOTS_T[SHOTS_T.length - 1];
+  const S = TSHOT ? { t0: 0, t1: 100, x: TSHOT } : (SHOTS_T.find(s => t < s.t1) || SHOTS_T[SHOTS_T.length - 1]);
   const { t0, t1, x } = S, lt = t - t0, k = ease(seg(t, t0, t1)), setName = x.set, SET = SETS[setName];
   if (curSet !== setName) { for (const [n, s] of Object.entries(SETS)) s.group.visible = n === setName; curSet = setName; }
   applyMood(x.mood || SET.mood);

@@ -1,0 +1,14 @@
+@font-face { font-family: B; src: url(Baloo2.ttf); font-weight: 400 800; }
+* { margin: 0; box-sizing: border-box; }
+body { background: #120618; width: 1080px; height: 1920px; overflow: hidden; font-family: B; position: relative; }
+.abs { position: absolute; }
+.scr { position: absolute; mix-blend-mode: screen; pointer-events: none; }
+.godrays { border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255,220,150,.55) 0 3deg, rgba(255,220,150,0) 3deg 11deg); -webkit-mask: radial-gradient(circle, #000 5%, rgba(0,0,0,.5) 30%, transparent 62%); }
+.grade { position: absolute; inset: 0; pointer-events: none; }
+.edge { position: absolute; left: 0; right: 0; top: 0; height: 520px; background: #ffd21a; clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%); }
+.panel { position: absolute; left: 0; right: 0; top: 0; height: 504px; background: linear-gradient(170deg, #1c0a2e 0%, #0e0418 100%); clip-path: polygon(0 0, 100% 0, 100% 87.5%, 0 100%); }
+.t { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; line-height: 1; white-space: nowrap;
+  text-shadow: 7px 0 0 #14040c, -7px 0 0 #14040c, 0 7px 0 #14040c, 0 -7px 0 #14040c, 5px 5px 0 #14040c, -5px 5px 0 #14040c, 5px -5px 0 #14040c, -5px -5px 0 #14040c, 0 13px 0 #14040c, 0 20px 30px rgba(0,0,0,.6); }
+.l1 { top: 34px; font-size: 62px; color: #fff; }
+.l2 { top: 150px; font-size: 200px; color: #ffd21a; }
+.q { position: absolute; left: 50%; transform: translateX(-50%) rotate(-2deg); bottom: 120px; width: 940px; text-align: center; padding: 18px 26px 4px; background: #e8202a; border: 6px solid #fff; border-radius: 22px; color: #fff; font-weight: 800; font-size: 86px; line-height: 1.08; box-shadow: 0 10px 0 #14040c, 0 16px 40px rgba(0,0,0,.55); }
