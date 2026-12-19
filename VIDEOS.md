@@ -18,7 +18,7 @@ Status: **FINAL** = delivered to the owner · sample = test or preview · reject
 ## Topic: Ramayana / Hanuman
 | Video | Format | Page | Video file | Script / voice | Status |
 |---|---|---|---|---|---|
-| Hanuman's Journey to Lanka, parts 1–3 | Short reels | `hanuman-part1/2/3.html` | `out/hanuman-part1/2/3.mp4` | — | FINAL |
+| Hanuman's Journey to Lanka, parts 1–3 | Short reels | `hanuman-part1/2/3.html` | `out/hanuman-part1/2/3.mp4` | `scripts/hanuman-lanka-3parts-script.md` (Hindi VO script) | FINAL |
 | How fast did Hanuman fly? (Ramayana × Science) | Short reel | `hanuman-leap-science.html` | `out/hanuman-leap-science-vo.mp4` (+ `.srt`) | `scripts/hanuman-leap-science-voiceover.md` | FINAL |
 | The little squirrel of Ram Setu | Short reel | `squirrel-ram-setu.html` | `out/squirrel-ram-setu-reel.mp4` | — | FINAL |
 
