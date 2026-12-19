@@ -34,7 +34,12 @@ Status: **FINAL** = delivered to the owner · sample = test or preview · reject
 | UPI is free, so how do UPI apps make money? | Short reel | `upi-free-money.html` | `out/upi-free-money-vo.mp4` (+ `.srt`) | `scripts/upi-free-money-voiceover.md` | FINAL |
 
 ## Topic: Mythological short reels
-Lesser-known myth stories as vertical reels. Ideas list (10 stories, none made yet): `scripts/myth-reels-ideas.md`. File prefix: `myth-`.
+Lesser-known myth stories as vertical reels. Ideas list (10 stories): `scripts/myth-reels-ideas.md`. File prefix: `myth-`.
+
+| Video | Format | Page | Video file | Script / voice | Status |
+|---|---|---|---|---|---|
+| Barbarika, parts 1–2 | Short reels, ~55 s each | — | — | `scripts/myth-barbarika-script.md` | script ready, waiting for voice |
+| Kacha | Short reel, ~60 s | — | — | `scripts/myth-kacha-script.md` | script ready, waiting for voice |
 
 ## Style tests (not for upload)
 | Test | Page | Video file | Result |
