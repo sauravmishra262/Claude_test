@@ -33,6 +33,9 @@ Status: **FINAL** = delivered to the owner · sample = test or preview · reject
 |---|---|---|---|---|---|
 | UPI is free, so how do UPI apps make money? | Short reel | `upi-free-money.html` | `out/upi-free-money-vo.mp4` (+ `.srt`) | `scripts/upi-free-money-voiceover.md` | FINAL |
 
+## Topic: Lesser-known myths
+Ideas list (10 stories, none made yet): `scripts/ideas-lesser-known-myths.md`
+
 ## Style tests (not for upload)
 | Test | Page | Video file | Result |
 |---|---|---|---|
