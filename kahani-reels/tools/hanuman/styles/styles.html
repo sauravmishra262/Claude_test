@@ -1,0 +1,74 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: B; src: url(/home/user/Claude_test/kahani-reels/assets/Baloo2.ttf); font-weight: 400 800; }
+body{margin:0} #s{width:540px;height:960px;position:relative;overflow:hidden;font-family:B}
+.tag{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:800}
+.t0{top:70px;font-size:46px;padding:4px 30px 0;border-radius:30px;background:linear-gradient(#ffe680,#ffc21a);color:#8a0a1a;border:3px solid #2a1238;box-shadow:0 4px 0 #2a1238}
+.t1{top:152px;font-size:40px;padding:8px 22px 2px;border-radius:12px;background:linear-gradient(#e8343a,#a00a1a);color:#fff;border:3px solid #ffd84a;box-shadow:0 5px 0 #2a1238;transform:translateX(-50%) rotate(-2deg)}
+.neon .t0{background:none;color:#ffd84a;border:3px solid #ffd84a;box-shadow:0 0 18px #ffb020, inset 0 0 12px #ffb020;text-shadow:0 0 12px #ffb020}
+.neon .t1{background:none;color:#fff;border:3px solid #ff3a6a;box-shadow:0 0 22px #ff3a6a, inset 0 0 14px #ff3a6a;text-shadow:0 0 12px #ff3a6a}
+.paper .t0,.paper .t1{box-shadow:0 6px 10px rgba(0,0,0,.35)}
+</style></head><body><div id="s"></div>
+<script>
+const S = new URLSearchParams(location.search).get("s");
+const st = document.getElementById("s"); st.className = S;
+const P = { // palette per style
+  flat:  { sky: ["#3a1a6a", "#c8407a", "#ff9a4a"], sun: "#ffd85a", sea: ["#e8603a", "#4a1a5a"], skin: "#f06a2a", skinD: "#d0501a", mask: "#ffd8a8", crown: "#ffc21a", crownD: "#e8961a", gem: "#e8243a", body: "#f06a2a", dhoti: "#d8262e", sash: "#ffd84a", line: "none", ink: "#2a1020" },
+  paper: { sky: ["#2a2a6a", "#d85a6a", "#ffb05a"], sun: "#ffe07a", sea: ["#3a8ad8", "#1a3a7a"], skin: "#f07a3a", skinD: "#d8602a", mask: "#ffe2bc", crown: "#ffcc3a", crownD: "#f0a02a", gem: "#e8243a", body: "#f07a3a", dhoti: "#d8262e", sash: "#ffd84a", line: "none", ink: "#2a1020" },
+  folk:  { sky: ["#f4d48a", "#f0c070", "#e8a85a"], sun: "#e8402a", sea: ["#2a4a8a", "#1a2a5a"], skin: "#e8582a", skinD: "#c8401a", mask: "#ffe0b0", crown: "#f4b81a", crownD: "#c8801a", gem: "#1a6a4a", body: "#e8582a", dhoti: "#1a6a4a", sash: "#f4d81a", line: "#1a0a0a", ink: "#1a0a0a" },
+  neon:  { sky: ["#05051a", "#0a0a2a", "#1a0a2a"], sun: "#ff5a3a", sea: ["#0a0a2a", "#05051a"], skin: "#120a1e", skinD: "#120a1e", mask: "#120a1e", crown: "#120a1e", crownD: "#120a1e", gem: "#ff3a6a", body: "#120a1e", dhoti: "#120a1e", sash: "#120a1e", line: "#ff8a2a", ink: "#ffd84a" },
+}[S];
+const neon = S === "neon", paper = S === "paper", folk = S === "folk";
+const sh = paper ? ' filter="url(#ds)"' : (folk ? ' stroke="#1a0a0a" stroke-width="5"' : ""), L = neon ? ` stroke="${P.line}" stroke-width="5" filter="url(#glow)"` : (folk ? ' stroke="#1a0a0a" stroke-width="5"' : "");
+const Lc = c => neon ? ` stroke="${c}" stroke-width="5" filter="url(#glow)"` : "";
+let svg = `<svg width="540" height="960" viewBox="0 0 540 960"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.sky[0]}"/><stop offset=".55" stop-color="${P.sky[1]}"/><stop offset=".8" stop-color="${P.sky[2]}"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.sea[0]}"/><stop offset="1" stop-color="${P.sea[1]}"/></linearGradient>
+<filter id="ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#2a0a1a" flood-opacity=".45"/></filter>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 .16 0"/></filter>
+</defs>
+<rect width="540" height="960" fill="url(#sky)"/>`;
+// background
+if (neon) { for (let i = 0; i < 70; i++) svg += `<circle cx="${(i * 97) % 540}" cy="${(i * 53) % 560}" r="${1 + i % 3 * .6}" fill="#fff" opacity=".6"/>`;
+  svg += `<circle cx="270" cy="700" r="200" fill="none" stroke="#ff5a3a" stroke-width="6" filter="url(#glow)"/>`;
+  for (let i = 0; i < 6; i++) svg += `<line x1="0" y1="${760 + i * 34}" x2="540" y2="${760 + i * 34}" stroke="#3a8aff" stroke-width="3" opacity="${.8 - i * .1}" filter="url(#glow)"/>`; }
+else {
+  svg += `<circle cx="270" cy="700" r="${paper ? 210 : 230}" fill="${P.sun}" opacity="${paper ? 1 : .95}"${sh}/>`;
+  if (folk) { for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; svg += `<path d="M${270 + Math.cos(a) * 240} ${700 + Math.sin(a) * 240} L${270 + Math.cos(a + .1) * 290} ${700 + Math.sin(a + .1) * 290} L${270 + Math.cos(a + .2) * 240} ${700 + Math.sin(a + .2) * 240}Z" fill="#e8402a" stroke="#1a0a0a" stroke-width="3"/>`; } }
+  else if (!paper) svg += `<circle cx="270" cy="700" r="300" fill="${P.sun}" opacity=".18"/><circle cx="270" cy="700" r="380" fill="${P.sun}" opacity=".1"/>`;
+  if (paper) { svg += `<path d="M0 360 Q80 320 150 350 T300 340 T540 330 L540 420 L0 420Z" fill="#fff4f0" opacity=".9"${sh}/><path d="M340 250 q30 -30 70 -10 q40 -20 70 10 q30 0 30 20 l-180 0z" fill="#fff" ${sh}/>`;
+    for (let i = 0; i < 4; i++) svg += `<path d="M0 ${740 + i * 55} ${Array.from({ length: 10 }, (_, k) => `Q${k * 60 + 30} ${740 + i * 55 - 22} ${k * 60 + 60} ${740 + i * 55}`).join(" ")} L540 960 L0 960Z" fill="${["#5aa8f0", "#3a8ad8", "#2a6ac0", "#1a4a98"][i]}"${sh}/>`; }
+  else { svg += `<rect y="760" width="540" height="200" fill="url(#sea)"/>`; for (let i = 0; i < 7; i++) svg += `<rect x="${170 + i * 9}" y="${780 + i * 22}" width="${200 - i * 18}" height="6" rx="3" fill="${P.sun}" opacity="${.7 - i * .08}"/>`; } }
+// tail curling up on the right
+svg += `<path d="M380 760 Q470 720 470 620 Q470 520 420 470 Q392 440 410 405" fill="none" stroke="${neon ? P.line : P.skin}" stroke-width="${neon ? 6 : 24}" stroke-linecap="round"${paper ? sh : ""}${neon ? ' filter="url(#glow)"' : ""}/>
+<circle cx="412" cy="400" r="${neon ? 14 : 20}" fill="${neon ? "none" : P.skinD}"${Lc(P.line)}${sh}/>`;
+// body / shoulders
+svg += `<path d="M110 960 Q100 760 170 700 Q220 662 270 662 Q320 662 370 700 Q440 760 430 960Z" fill="${P.body}"${L}${sh}/>`;
+if (!neon) svg += `<path d="M110 960 L118 860 Q270 900 422 860 L430 960Z" fill="${P.dhoti}"/>`;
+svg += `<path d="M180 700 L360 900" stroke="${neon ? P.ink : P.sash}" stroke-width="${neon ? 4 : 20}" stroke-linecap="round"${neon ? ' filter="url(#glow)"' : ""}/>`;
+for (let i = 0; i <= 16; i++) { const a = Math.PI * (i / 16), x = 270 - Math.cos(a) * 110, y = 680 + Math.sin(a) * 120; svg += `<circle cx="${x}" cy="${y}" r="${neon ? 6 : 11}" fill="${neon ? "none" : (i % 2 ? "#ffd84a" : "#e8243a")}"${Lc(i % 2 ? "#ffd84a" : "#ff3a6a")}/>`; }
+// ears
+for (const s of [-1, 1]) svg += `<circle cx="${270 + s * 120}" cy="500" r="38" fill="${P.skin}"${L}${sh}/><circle cx="${270 + s * 122}" cy="500" r="21" fill="${neon ? "none" : P.mask}"/>`;
+// head
+svg += `<ellipse cx="270" cy="490" rx="118" ry="112" fill="${P.skin}"${L}${sh}/>`;
+// face mask
+svg += `<g fill="${P.mask}"${neon ? ` stroke="${P.ink}" stroke-width="4" filter="url(#glow)"` : ""}><path d="M270 600 Q190 600 182 540 Q160 500 182 462 Q200 418 240 424 Q262 430 270 442 Q278 430 300 424 Q340 418 358 462 Q380 500 358 540 Q350 600 270 600Z"/></g>`;
+// eyes, brows, nose, mouth
+for (const s of [-1, 1]) { const x = 270 + s * 40;
+  svg += `<ellipse cx="${x}" cy="475" rx="19" ry="24" fill="${neon ? "none" : "#fff"}"${Lc("#fff")}/><ellipse cx="${x + 3}" cy="480" rx="11" ry="14" fill="${neon ? "#9ae8ff" : P.ink}"/><circle cx="${x + 8}" cy="472" r="4.5" fill="#fff"/>`;
+  svg += `<path d="M${x - 22} ${s < 0 ? 440 : 446} Q${x} ${s < 0 ? 430 : 438} ${x + 22} ${s < 0 ? 446 : 436}" fill="none" stroke="${P.ink}" stroke-width="7" stroke-linecap="round"${neon ? ' filter="url(#glow)"' : ""}/>`; }
+svg += `<ellipse cx="270" cy="525" rx="15" ry="9" fill="${neon ? "#ff8a2a" : P.ink}"/><path d="M248 560 Q262 552 284 562" fill="none" stroke="${P.ink}" stroke-width="6" stroke-linecap="round"${neon ? ' filter="url(#glow)"' : ""}/>`;
+if (!neon) svg += `<ellipse cx="200" cy="540" rx="18" ry="10" fill="#ff7a8a" opacity=".55"/><ellipse cx="340" cy="540" rx="18" ry="10" fill="#ff7a8a" opacity=".55"/>`;
+// tilak
+svg += `<path d="M262 400 L270 432 L278 400" fill="${neon ? "none" : "#e8243a"}"${Lc("#ff3a6a")}/>`;
+// crown
+svg += `<path d="M168 410 Q270 380 372 410 L362 360 L340 372 L330 300 L302 330 L270 236 L238 330 L210 300 L200 372 L178 360Z" fill="${P.crown}"${neon ? ` stroke="#ffd84a" stroke-width="5" filter="url(#glow)"` : ""}${sh}/>`;
+if (!neon) svg += `<path d="M168 410 Q270 380 372 410 L370 392 Q270 362 170 392Z" fill="${P.crownD}"/>`;
+for (const [x, y, r] of [[270, 330, 16], [218, 372, 9], [322, 372, 9], [270, 384, 9]]) svg += `<circle cx="${x}" cy="${y}" r="${r}" fill="${neon ? "none" : P.gem}"${Lc("#ff3a6a")}/>`;
+if (paper || folk) svg += `<rect width="540" height="960" filter="url(#grain)"/>`;
+if (folk) { svg += `<rect x="10" y="10" width="520" height="940" fill="none" stroke="#1a0a0a" stroke-width="6"/><rect x="24" y="24" width="492" height="912" fill="none" stroke="#c8301a" stroke-width="10"/>`;
+  for (let i = 0; i < 26; i++) svg += `<circle cx="${40 + i * 18.4}" cy="24" r="5" fill="#f4d81a" stroke="#1a0a0a" stroke-width="2"/><circle cx="${40 + i * 18.4}" cy="936" r="5" fill="#f4d81a" stroke="#1a0a0a" stroke-width="2"/>`;
+  for (let i = 0; i < 49; i++) svg += `<circle cx="24" cy="${40 + i * 18.6}" r="5" fill="#f4d81a" stroke="#1a0a0a" stroke-width="2"/><circle cx="516" cy="${40 + i * 18.6}" r="5" fill="#f4d81a" stroke="#1a0a0a" stroke-width="2"/>`; }
+svg += `</svg>`;
+st.innerHTML = svg + `<div class="tag t0">हनुमान</div><div class="tag t1">अपनी शक्ति कैसे भूले? 🤔</div>`;
+</script></body></html>
