@@ -1,0 +1,6 @@
+.panel { position: absolute; left: 0; top: 0; bottom: 0; width: 560px; background: linear-gradient(160deg, #1c0a2e 0%, #0e0418 100%); clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); }
+.edge { position: absolute; left: 0; top: 0; bottom: 0; width: 574px; background: #ffd21a; clip-path: polygon(0 0, 100% 0, 86.3% 100%, 0 100%); }
+.l1 { position: absolute; left: 34px; top: 40px; font-weight: 800; font-size: 66px; line-height: 1; color: #fff; white-space: nowrap; }
+.l2 { position: absolute; left: 30px; top: 112px; font-weight: 800; font-size: 116px; line-height: 1; color: #ffd21a; white-space: nowrap; }
+.q { position: absolute; left: 30px; top: 290px; max-width: 450px; padding: 12px 22px 2px; background: #e8202a; border-radius: 16px; color: #fff; font-weight: 800; font-size: 70px; line-height: 1.04; box-shadow: 0 7px 0 #000; }
+.learn { position: absolute; left: 34px; bottom: 34px; font-weight: 800; font-size: 31px; color: #8ae8ff; white-space: nowrap; }
