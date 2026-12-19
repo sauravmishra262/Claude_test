@@ -67,9 +67,12 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
 - Don't name the model in commits or files.
 
 ## Vertical 3D reels (mythological short reels)
+- `kahani-reels/hanuman-lanka.html` (3 parts via `?part=1|2|3`) is built from `tools/hanuman/story.js` + the engine in `myth-kacha.html` by `python3 tools/hanuman/build.py`; edit story.js, then rebuild. Before the voice exists, `tools/plan_timeline.py` writes a provisional timeline from the script lines.
 - `kahani-reels/myth-barbarika.html` is the vertical (540×960 page → 1080×1920) version of the 3D toon engine; copy it for new myth reels.
 - Align a one-file voice: `python3 tools/align/reel_align.py <voice.wav> <lines.txt> <align.json>`, then `python3 tools/long_timeline.py <align.json> <dir> <name>`.
 - Render: 4 pieces in parallel with `node render.js <page> <piece.mp4> --size 540x960 --from A --to B` (about 5 min for 70 s), concat, then add the mix (`tools/make_soft_bed.py` + the sidechain mix from `tools/mix_gita_long.sh`).
 - Captions sit at top 612px (inside the Shorts safe zone); hook / titles at the top around 140px.
+- Reel music must be clearly audible under the voice (the Barbarika/Kacha beds at volume 0.32 with ratio-4 ducking were too quiet). Use `tools/mix_reel.sh <voice.wav> <bed.wav> <out.wav>` (bed 0.75, gentle ducking).
+- Reel hooks must be **clean**: one big character with the face clear, a simple background, and only two text pieces (gold name tag + one red question line). The Barbarika/Kacha hooks (giant Krishna + arrows + armies, 3 text lines) were called cluttered.
 - Reel hooks: frame 1 shows the hero's name on a gold tag plus the story's big question (e.g. "कृष्ण ने इसका सिर क्यों माँगा? 😳"). The owner rejected a hook that didn't name the hero or the story.
 - Reel covers (1080×1920) are **Shorts covers, not long-video thumbnails**: no dark side/top panel, no yellow border (that layout is only for 16:9 long videos). Use a full-bleed custom 3D scene (render it with the page's `tshot=` param plus `clean=1`, never a frame from the video), big faces, and text in the same style as the reel hook (gold name tag, yellow outlined line, red tilted tag) in empty sky at the top. Files: `tools/thumbnails/reels/<name>.html`, shot with `node tools/thumbnails/reels/shot.js <name>`.
