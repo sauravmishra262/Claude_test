@@ -1,6 +1,6 @@
 # Mythological short reels: Kacha (1 reel, ~45 s, Hindi)
 
-**Voice style (one line):** Gripping Hindi storyteller: low, suspenseful voice, a short pause before each twist, energy rising towards the end.
+**Voice style (one line):** Natural Hindi narrator, conversational, medium-fast pace, slightly serious, with a small pause before each surprise.
 
 On-screen hook (frame 1): **Guru ke pet se zinda bahar!**
 
