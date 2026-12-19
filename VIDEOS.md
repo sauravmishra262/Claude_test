@@ -38,8 +38,8 @@ Lesser-known myth stories as vertical reels. Ideas list (10 stories): `scripts/m
 
 | Video | Format | Page | Video file | Script / voice | Status |
 |---|---|---|---|---|---|
-| Barbarika | Short reel 9:16, 70 s, 3D toon | `myth-barbarika.html` | `out/myth-barbarika.mp4` | `scripts/myth-barbarika-script.md`, `voiceover/myth-barbarika/` (voice, timeline, Hindi SRT) | first version sent, waiting for feedback |
-| Kacha | Short reel, ~47 s | — | — | `scripts/myth-kacha-script.md`, `voiceover/myth-kacha/` (voice aligned) | voice received, video next |
+| Barbarika | Short reel 9:16, 70 s, 3D toon | `myth-barbarika.html` | `out/myth-barbarika.mp4` | `scripts/myth-barbarika-script.md`, `voiceover/myth-barbarika/` (voice, timeline, Hindi SRT) | FINAL (new hook: name + "कृष्ण ने इसका सिर क्यों माँगा?"); cover `out/thumbnails/myth-barbarika-cover.png` |
+| Kacha | Short reel 9:16, 48 s, 3D toon | `myth-kacha.html` | `out/myth-kacha.mp4` | `scripts/myth-kacha-script.md`, `voiceover/myth-kacha/` | first version sent; cover `out/thumbnails/myth-kacha-cover.png` |
 
 ## Style tests (not for upload)
 | Test | Page | Video file | Result |

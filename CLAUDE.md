@@ -71,3 +71,5 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
 - Align a one-file voice: `python3 tools/align/reel_align.py <voice.wav> <lines.txt> <align.json>`, then `python3 tools/long_timeline.py <align.json> <dir> <name>`.
 - Render: 4 pieces in parallel with `node render.js <page> <piece.mp4> --size 540x960 --from A --to B` (about 5 min for 70 s), concat, then add the mix (`tools/make_soft_bed.py` + the sidechain mix from `tools/mix_gita_long.sh`).
 - Captions sit at top 612px (inside the Shorts safe zone); hook / titles at the top around 140px.
+- Reel hooks: frame 1 shows the hero's name on a gold tag plus the story's big question (e.g. "कृष्ण ने इसका सिर क्यों माँगा? 😳"). The owner rejected a hook that didn't name the hero or the story.
+- Reel covers (1080×1920): a clean still (`--query clean=1`), name tag on top, question at the bottom, faces clear. Template: `tools/thumbnails/reel-cover.html` + `reel-cover-shot.js`.
