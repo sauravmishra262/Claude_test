@@ -12,6 +12,7 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
 4. Reuse the approved styles and tools from older videos rather than starting from scratch.
 
 ## How the owner likes to work
+- **Short reels: about 40–45 s, a new surprise roughly every 10 s, no intro, hook text and motion from frame 1.** Data: the 100-s Gita reel stalled at 1.5k views with 43% swiped away and only 21 s average viewed.
 - **Show a short sample first** (a few stills or a 30–60 s clip) and get approval before any long render.
 - **Visuals:** vibrant, big characters, lots of motion. Flat or dull scenes and small characters get rejected. A painted style and real footage were tried and rejected. The approved look is the **3D toon style** in `gita-3d-full.html`.
 - **Captions:** centred, 2–3 words at a time, with the spoken word in gold. They shouldn't be too big (39px on the 960×540 page).
