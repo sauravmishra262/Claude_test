@@ -1,0 +1,58 @@
+# Kahani videos: guide for new sessions
+
+All the work lives in `kahani-reels/`. Read `kahani-reels/README.md` for the short reels. This file covers how the owner likes to work and the 3D toon pipeline used for the 10-minute Bhagavad Gita YouTube video.
+
+Most of this work was done on the branch `claude/epic-rubin-ibaw2y`. If you're on a different branch, merge or check out that branch first (`git fetch origin claude/epic-rubin-ibaw2y`).
+
+## How the owner likes to work
+- **Show a short sample first** (a few stills or a 30–60 s clip) and get approval before any long render.
+- **Visuals:** vibrant, big characters, lots of motion. Flat or dull scenes and small characters get rejected. A painted style and real footage were tried and rejected. The approved look is the **3D toon style** in `gita-3d-full.html`.
+- **Captions:** centred, 2–3 words at a time, with the spoken word in gold. They shouldn't be too big (39px on the 960×540 page).
+- **Overlays must never cover faces.**
+  - Hook text sits in a slim ribbon at the bottom.
+  - Chapter titles show as a bottom banner for about 4 s.
+  - The chapter number and name sit top-right.
+  - Info cards sit top-left.
+- **Krishna looks divine:** halo, glow, sparkles, and eyes open (closed eyes read as "sleeping").
+- **Voice:** the owner records it in Google AI Studio from a script, often in 4 parts. Give them the script plus a **one-line** voice style; long style notes don't carry across parts. Then align the recording with the tools below.
+- **Thumbnails (1280×720):**
+  - Text on the **left** on a dark panel, visual on the **right**.
+  - Text: "पूरी भगवद गीता 10 मिनट में" plus a question that promises a lesson.
+  - The visual should take up about 60% of the frame: a rich custom 3D scene with lighting effects, not a plain frame from the video.
+  - Long text breaks are set by hand.
+- **Deliverables:** send the files, and give SEO title/description/tags plus YouTube chapter timestamps on request, in Hindi and/or English.
+
+## 10-minute Gita video (3D toon): files
+| What | Where |
+|---|---|
+| Page (all scenes, characters, overlays) | `kahani-reels/gita-3d-full.html` (approved sample: `gita-3d.html`) |
+| Script (4 parts, Hindi) | `kahani-reels/scripts/gita-10-min-youtube.md` |
+| YouTube chapters | `kahani-reels/scripts/gita-10min-youtube-chapters.txt` |
+| Voice parts → joined voice | `kahani-reels/voiceover/gita-10min-v2/part1-4.wav` → `gita-10min-voice.wav` |
+| Paragraph alignment / timeline | `align.json` → `gita-10min-timeline.json` (same folder) |
+| Subtitles | `gita-10min.srt` (Hindi), `gita-10min-en.srt` (English); translation source: `gita-10min-en-sentences.txt` |
+| Music bed events | `soft-bed-events.json` (same folder) |
+| Thumbnails | `kahani-reels/out/thumbnails/` (sources: `kahani-reels/tools/thumbnails/final/`) |
+
+**Final MP4s over 100 MB are not in git** (GitHub's limit; see `kahani-reels/.gitignore`). Rebuild them with the steps below. Samples and reels under 100 MB are in `kahani-reels/out/`.
+
+## 10-minute Gita video: rebuild steps (run inside `kahani-reels/`)
+1. **Align a new voice.**
+   - `python3 tools/align/gaps.py` finds the silences in each part.
+   - `python3 tools/align/dp.py` writes `align.json`: each script paragraph is matched to the pauses.
+   - `python3 tools/long_timeline.py voiceover/gita-10min-v2/align.json voiceover/gita-10min-v2 gita-10min` writes the voice wav, the timeline JSON and the Hindi SRT.
+2. **Music:** `bash tools/mix_gita_long.sh /tmp/gita-mix.wav` builds the soft synth bed (string pad, bansuri, bells) and ducks it under the voice.
+3. **Check stills:** `node render.js gita-3d-full.html /tmp/s.mp4 --size 960x540 --stills 10,80,140`. Output is 2× (1920×1080).
+4. **Full render:** `MIX=/tmp/gita-mix.wav bash tools/render_full_parallel.sh`.
+   - Renders 4 pieces in parallel (about 45 min), joins them, adds the 1.5 s fade at the end, and encodes about 263 MB to `out/gita-3d-full-youtube.mp4`.
+   - To redo only part of the video, render it with `--from A --to B` and splice it in with frame-accurate trims.
+   - Don't use several `[0:v]` trims in one ffmpeg graph: it runs out of memory. Cut each segment to its own file, then concat.
+5. **Page URL options:**
+   - `clean=1` hides the overlays.
+   - `green=1` renders on green for cutouts.
+   - `tshot=<json>` renders one custom shot (set, `who` positions, faces, poses, `divine`, camera `c: {t, az, d, h, lh, fov}`). This is how the thumbnail scenes were made; see `tools/thumbnails/hero.sh` and `tools/thumbnails/cut.sh`.
+6. **English subtitles from a translation:** `python3 tools/build_en_srt.py <hindi.srt> <english-sentences.txt> <out.srt>`. The text file has one English line per Hindi sentence.
+
+## Sharing
+- SendUserFile limit is 400 MB, so keep the final video around 3.4 Mb/s (about 263 MB for 9:41).
+- Don't name the model in commits or files.

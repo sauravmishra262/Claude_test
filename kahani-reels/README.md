@@ -16,6 +16,10 @@ Animated short story reels (Hindi and English): vertical 1080×1920 MP4s, ready 
 | `out/upi-free-money-vo.mp4` (+ `.srt`) | The same reel with the voiceover | 54 s |
 | `out/gita-100-seconds.mp4` | पूरी भगवद गीता 100 सेकंड में (Hindi): hook, all 18 chapters with a chapter counter and countdown timer, outro | 100 s |
 | `out/gita-100-seconds-vo.mp4` (+ `.srt`) | The same reel with the Hindi voiceover | 95 s |
+| `out/gita-3d-sample-v4.mp4` | 3D toon sample for the long Gita video (approved style) | 60 s |
+| `out/gita-3d-full-youtube.mp4` (not in git, over 100 MB: rebuild with `tools/render_full_parallel.sh`) | पूरी भगवद गीता 10 मिनट में: 16:9 YouTube video, 3D toon, all 18 chapters, Hindi + English subtitles in `voiceover/gita-10min-v2/` | 9:41 |
+
+The 3D pipeline, the owner's preferences and the rebuild steps are in `../CLAUDE.md`.
 
 ## How it works
 - `pyaasa-kauwa.html`, `monkey-crocodile.html`, `squirrel-ram-setu.html`: each reel is an SVG scene animated by `render(t)`. Open it in a browser for a live, looping preview.
