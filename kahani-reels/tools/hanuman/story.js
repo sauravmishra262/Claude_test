@@ -147,7 +147,7 @@ function palm(x, z, s = 1, lean = 0.2) { const g = new THREE.Group(); g.position
 const SHORE = defSet("shore", "dusk");
 { sea(SHORE, -0.3); const sand = new THREE.Mesh(new THREE.CircleGeometry(60, 64), toon(0xf4d49a)); sand.rotation.x = -Math.PI / 2; sand.position.set(0, 0, 34); sand.receiveShadow = true; SHORE.add(sand);
   const foam = new THREE.Mesh(new THREE.RingGeometry(59.2, 61, 64), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 })); foam.rotation.x = -Math.PI / 2; foam.position.set(0, -0.15, 34); SHORE.add(foam);
-  const rock = mesh(new THREE.DodecahedronGeometry(1.1, 1), toon(0x8a7a8a), 0.04); rock.scale.set(1.4, 0.6, 1.1); rock.position.set(0, 0.35, -1.2); SHORE.add(shadowy(rock));
+  const rock = mesh(new THREE.DodecahedronGeometry(1.1, 1), toon(0x8a7a8a), 0.04); rock.scale.set(1.4, 0.6, 1.1); rock.position.set(0, 0.35, -1.2); SHORE.add(shadowy(rock)); SHORE.userData.silObjs = [rock];
   for (let i = 0; i < 8; i++) { const r = mesh(new THREE.DodecahedronGeometry(0.8 + rnd() * 1.4, 0), toon(0x9a8a9a), 0.04); r.position.set(-24 + rnd() * 48, 0.2, -10 - rnd() * 6); r.scale.y = 0.6; SHORE.add(r); }
   [[-9, 8, 1.3, -0.15], [-12, 14, 1.5, -0.25], [10, 6, 1.2, 0.25], [13, 13, 1.6, 0.15], [-16, 22, 1.7, -0.1], [17, 20, 1.6, 0.1]].forEach(([x, z, s, l]) => SHORE.add(palm(x, z, s, l)));
   for (let i = 0; i < 14; i++) SHORE.add(tree(-30 + i * 4.6 + rnd() * 2, 34 + rnd() * 6, 1.8 + rnd() * 0.6)); }
@@ -437,7 +437,7 @@ async function render(t) {
   key.target.position.copy(lp); key.position.copy(lp).add(v(14, 22, 16));
   halo.visible = haloGlow.visible = spark.visible = kLight.visible = false;
   // ---- overlays
-  drawCaption(t);
+  drawCaption(t); capEl.style.visibility = x.hook ? "hidden" : "visible";   // the hook speaks its own text: no caption on top of it
   const hk = x.hook ? 1 - seg(t, 3.4, 3.8) : 0; hookEl.style.opacity = hk.toFixed(3); hookEl.style.transform = "translateX(-50%)";
   hookEl.querySelector(".l0").style.transform = `scale(${(0.6 + 0.4 * backOut(seg(t, 0, 0.25))).toFixed(3)})`;
   hookEl.querySelector(".l2").style.transform = `scale(${(1 + 0.04 * Math.sin(t * 6)).toFixed(3)}) rotate(-2deg)`;
@@ -449,8 +449,22 @@ async function render(t) {
   const ek = x.end && ENDS[PART] ? seg(lt, 1.2, 1.5) : 0; endEl.style.opacity = ek; endEl.style.transform = `translateX(-50%) scale(${(0.6 + 0.4 * backOut(ek) + 0.04 * Math.sin(t * 6)).toFixed(3)})`;
   vigEl.style.opacity = x.vig ? (0.5 + 0.12 * Math.sin(t * 6)).toFixed(3) : 0;
   flashEl.style.opacity = x.hook ? 0 : ((x.flash ? 0.95 : 0.3) * (1 - seg(lt, 0, x.flash ? 0.5 : 0.14))).toFixed(3);
+  silhouette(!!x.sil);
+  bigSun.visible = !!x.bigSun; if (bigSun.visible) { const [bx, by, bz, br] = x.bigSun; bigSun.position.set(bx, by, bz); bigSun.scale.setScalar(br); bigSun.quaternion.copy(camera.quaternion); bigSun.children[2].rotation.z = t * 0.05; }
   renderer.render(scene, camera);
 }
+// silhouette mode: every character (and props flagged sil) turns into a flat dark shape against the sky
+const SILM = new THREE.MeshBasicMaterial({ color: 0x14060f }), SILHIDE = [];
+let silOn = false;
+function silhouette(on) {
+  if (on === silOn) return; silOn = on;
+  const all = [...Object.values(PEOPLE), SURASA, ...(SHORE.userData.silObjs || [])];
+  for (const root of all) root.traverse(m => { if (!m.isMesh) return; if (on) { m.userData.mat0 = m.material; if (m.material === inkMat) { m.userData.vis0 = m.visible; m.visible = false; } else m.material = SILM; } else if (m.userData.mat0) { m.material = m.userData.mat0; if (m.userData.vis0 !== undefined) m.visible = m.userData.vis0; } });
+}
+const bigSun = new THREE.Group(); { bigSun.add(new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshBasicMaterial({ color: 0xffd25a, fog: false })));
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), additive(GLOW_W, 0xffb050, 0.9)); g.position.z = -0.01; bigSun.add(g);
+  const rays = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), additive(canvasTex(512, 512, (c, w) => { c.translate(w / 2, w / 2); for (let i = 0; i < 18; i++) { c.rotate(Math.PI / 9); c.fillStyle = "rgba(255,210,120,0.22)"; c.beginPath(); c.moveTo(-10, 0); c.lineTo(0, 250); c.lineTo(10, 0); c.fill(); } }), 0xffffff, 0.8)); rays.position.z = -0.02; bigSun.add(rays);
+  bigSun.visible = false; scene.add(bigSun); }
 window.render = render;
 if (new URLSearchParams(location.search).has("clean")) { const st = document.createElement("style"); st.textContent = ".ov{display:none!important}"; document.head.appendChild(st); }
 window.READY = Promise.all([document.fonts.load("800 50px 'Baloo 2'"), READY_TL]).then(() => document.fonts.ready);
