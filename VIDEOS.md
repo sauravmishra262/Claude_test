@@ -1,0 +1,43 @@
+# All videos: one list, sorted by topic
+
+Every session reads this file first, and adds its own video here when done.
+All files are inside `kahani-reels/`. "Page" is the animation source; "Video" is the rendered MP4 in `out/`.
+
+Status: **FINAL** = delivered to the owner · sample = test or preview · rejected = owner didn't like it (keep only as a lesson).
+
+## Topic: Bhagavad Gita
+| Video | Format | Page | Video file | Script / voice | Status |
+|---|---|---|---|---|---|
+| Gita in 100 seconds | Short reel 9:16 | `gita-100-seconds.html` | `out/gita-100-seconds-vo.mp4` (+ `.srt`) | `scripts/gita-100-seconds-voiceover.md`, `voiceover/gita-100-seconds-vo.wav` | FINAL |
+| Full Gita in 10 minutes (3D toon) | Long YouTube 16:9, 9:41 | `gita-3d-full.html` | `out/gita-3d-full-youtube.mp4` (263 MB, not in git: rebuild, see `CLAUDE.md`) | `scripts/gita-10-min-youtube.md`, `voiceover/gita-10min-v2/` (Hindi + English SRT) | FINAL |
+| 10-min thumbnails (Hindi + English) | 1280×720 | `tools/thumbnails/final/` | `out/thumbnails/` | — | FINAL |
+| 3D toon opening sample | 16:9 sample | `gita-3d.html` | `out/gita-3d-sample-v4.mp4` | — | sample (approved look) |
+| 10-min, flat 2D versions | 16:9 | `gita-10min.html`, `gita-10min-v3.html` | `out/gita-10min-youtube.mp4` | `voiceover/gita-10min/` (old voice) | rejected: dull, small characters |
+| 10-min, paintings + footage | 16:9 | `gita-10min-art.html` | `out/gita-10min-art-youtube.mp4` | — | rejected: painted look |
+
+## Topic: Ramayana / Hanuman
+| Video | Format | Page | Video file | Script / voice | Status |
+|---|---|---|---|---|---|
+| Hanuman's Journey to Lanka, parts 1–3 | Short reels | `hanuman-part1/2/3.html` | `out/hanuman-part1/2/3.mp4` | — | FINAL |
+| How fast did Hanuman fly? (Ramayana × Science) | Short reel | `hanuman-leap-science.html` | `out/hanuman-leap-science-vo.mp4` (+ `.srt`) | `scripts/hanuman-leap-science-voiceover.md` | FINAL |
+| The little squirrel of Ram Setu | Short reel | `squirrel-ram-setu.html` | `out/squirrel-ram-setu-reel.mp4` | — | FINAL |
+
+## Topic: Panchatantra / kids' stories
+| Video | Format | Page | Video file | Status |
+|---|---|---|---|---|
+| The Monkey & the Crocodile | Short reel | `monkey-crocodile.html` | `out/monkey-crocodile-reel.mp4` | FINAL |
+| प्यासा कौआ (Thirsty Crow) | Short reel | `pyaasa-kauwa.html` | `out/pyaasa-kauwa-reel.mp4` | FINAL |
+
+## Topic: Money Secrets
+| Video | Format | Page | Video file | Script / voice | Status |
+|---|---|---|---|---|---|
+| UPI is free, so how do UPI apps make money? | Short reel | `upi-free-money.html` | `out/upi-free-money-vo.mp4` (+ `.srt`) | `scripts/upi-free-money-voiceover.md` | FINAL |
+
+## Style tests (not for upload)
+| Test | Page | Video file | Result |
+|---|---|---|---|
+| Upgraded 2D style | `2d-plus-test-squirrel.html` | `out/2d-plus-style-test.mp4` | test |
+| 3D style | `3d-test-squirrel.html` | `out/3d-style-test.mp4` | led to the approved 3D toon look |
+
+## How to add a new video here
+Add one row under its topic (make a new `## Topic:` heading if needed) with page, video file, script/voice and status. Keep file names starting with the topic, e.g. `hanuman-...`, `gita-...`, `upi-...`.

@@ -4,6 +4,13 @@ All the work lives in `kahani-reels/`. Read `kahani-reels/README.md` for the sho
 
 Most of this work was done on the branch `claude/epic-rubin-ibaw2y`. If you're on a different branch, merge or check out that branch first (`git fetch origin claude/epic-rubin-ibaw2y`).
 
+## One topic per session (read this first)
+The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanuman, one for Money Secrets), and every session must know what the others made.
+1. **Read `VIDEOS.md`** (repo root) first. It lists every video by topic with its page, MP4, script, voice and status. When the owner says "like the XYZ video", find it there.
+2. **Stay on your topic.** Name new files with the topic prefix (`gita-…`, `hanuman-…`, `upi-…`).
+3. **When a video is delivered, add or update its row in `VIDEOS.md`**, plus any new lesson about the owner's taste in this file. Then commit and push, so the next session sees it.
+4. Reuse the approved styles and tools from older videos rather than starting from scratch.
+
 ## How the owner likes to work
 - **Show a short sample first** (a few stills or a 30–60 s clip) and get approval before any long render.
 - **Visuals:** vibrant, big characters, lots of motion. Flat or dull scenes and small characters get rejected. A painted style and real footage were tried and rejected. The approved look is the **3D toon style** in `gita-3d-full.html`.
