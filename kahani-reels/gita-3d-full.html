@@ -1137,12 +1137,14 @@ function rig(c, k, set) {
 // ================================================================== render
 const shake = (t, a) => v(Math.sin(t * 1.3) * 0.04 + Math.sin(t * 7.1) * a, Math.sin(t * 1.7) * 0.03 + Math.sin(t * 8.3) * a, 0);
 let curSet = null;
+const TQ = new URLSearchParams(location.search), TSHOT = TQ.has("tshot") ? JSON.parse(TQ.get("tshot")) : null, GREEN = TQ.has("green");
 async function render(t) {
   await READY_TL;
-  const S = SHOTS_T.find(s => t < s.t1) || SHOTS_T[SHOTS_T.length - 1];
+  const S = TSHOT ? { t0: 0, t1: 100, x: { set: "bf", bow: "hidden", ...TSHOT } } : (SHOTS_T.find(s => t < s.t1) || SHOTS_T[SHOTS_T.length - 1]);
   const { t0, t1, x } = S, lt = t - t0, k = ease(seg(t, t0, t1)), setName = x.set, SET = SETS[setName];
   if (curSet !== setName) { for (const [n, s] of Object.entries(SETS)) s.group.visible = n === setName; curSet = setName; }
   applyMood(x.mood || SET.mood);
+  if (GREEN) { sky.visible = false; scene.background = new THREE.Color(0x00ff00); scene.fog.near = 5000; scene.fog.far = 6000; const ppl = Object.values(PEOPLE); SET.group.children.forEach(o => { o.visible = ppl.includes(o); }); }
   const showProps = x.props ?? (setName === "cosmos" ? ["ped"] : []);
   for (const [n, o] of Object.entries(PROPS)) o.visible = showProps.includes(n);
   // characters
@@ -1265,7 +1267,7 @@ async function render(t) {
   flashEl.style.opacity = ((x.flash ? 0.95 : 0.3) * (1 - seg(lt, 0, x.flash ? 0.45 : 0.14))).toFixed(3);
   // ---- divine light
   halo.visible = haloGlow.visible = spark.visible = KRISHNA.visible; kLight.visible = KRISHNA.visible;
-  scene.updateMatrixWorld(); drawDivine(t, x.divine || 1, KRISHNA.scale.x);
+  scene.updateMatrixWorld(); drawDivine(t, x.divine || 1, KRISHNA.scale.x); if (GREEN) { halo.visible = false; haloGlow.visible = false; spark.visible = false; }
   renderer.render(scene, camera);
 }
 const easeInOutQ = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;

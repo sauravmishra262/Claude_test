@@ -1,9 +1,0 @@
-@font-face { font-family: B; src: url(Baloo2.ttf); font-weight: 400 800; }
-* { margin: 0; box-sizing: border-box; }
-body { width: 1280px; height: 720px; overflow: hidden; font-family: B; }
-.bg { position: absolute; inset: 0; background-repeat: no-repeat; }
-.t { position: absolute; font-weight: 800; line-height: .95; white-space: nowrap; text-shadow: 6px 0px 0 #1a0612, -6px 0px 0 #1a0612, 0px 6px 0 #1a0612, 0px -6px 0 #1a0612, 4px 4px 0 #1a0612, -4px 4px 0 #1a0612, 4px -4px 0 #1a0612, -4px -4px 0 #1a0612, 0px 11px 0 #1a0612, 0 16px 24px rgba(0,0,0,.55); }
-.y { color: #ffd84a; } .w { color: #fff; } .r { color: #ff4a3a; }
-.shadow {}
-.tag { position: absolute; font-weight: 800; color: #fff; background: #d8262e; border: 5px solid #fff; border-radius: 14px; padding: 6px 22px 0; box-shadow: 0 7px 0 #1a0612; }
-.vig { position: absolute; inset: 0; }

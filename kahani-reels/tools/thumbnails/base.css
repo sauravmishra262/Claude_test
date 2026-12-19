@@ -1,0 +1,10 @@
+@font-face { font-family: B; src: url(Baloo2.ttf); font-weight: 400 800; }
+* { margin: 0; box-sizing: border-box; }
+body { width: 1280px; height: 720px; overflow: hidden; font-family: B; position: relative; }
+.abs { position: absolute; }
+.t { position: absolute; font-weight: 800; line-height: .9; white-space: nowrap;
+  text-shadow: 7px 0 0 #14040c, -7px 0 0 #14040c, 0 7px 0 #14040c, 0 -7px 0 #14040c, 5px 5px 0 #14040c, -5px 5px 0 #14040c, 5px -5px 0 #14040c, -5px -5px 0 #14040c, 0 13px 0 #14040c, 0 20px 30px rgba(0,0,0,.6); }
+.y { color: #ffe033; } .w { color: #fff; }
+.tag { position: absolute; font-weight: 800; color: #fff; background: #e0202a; border: 5px solid #fff; border-radius: 16px; padding: 8px 26px 0; box-shadow: 0 8px 0 #14040c, 0 12px 26px rgba(0,0,0,.5); white-space: nowrap; }
+.rays { position: absolute; border-radius: 50%; }
+.cut { position: absolute; filter: drop-shadow(0 0 0 #fff) drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
