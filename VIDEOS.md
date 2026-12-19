@@ -38,8 +38,8 @@ Lesser-known myth stories as vertical reels. Ideas list (10 stories): `scripts/m
 
 | Video | Format | Page | Video file | Script / voice | Status |
 |---|---|---|---|---|---|
-| Barbarika | Short reel, ~60–65 s (one part) | — | — | `scripts/myth-barbarika-script.md` | script ready, waiting for voice |
-| Kacha | Short reel, ~45 s | — | — | `scripts/myth-kacha-script.md` | script ready, waiting for voice |
+| Barbarika | Short reel 9:16, 70 s, 3D toon | `myth-barbarika.html` | `out/myth-barbarika.mp4` | `scripts/myth-barbarika-script.md`, `voiceover/myth-barbarika/` (voice, timeline, Hindi SRT) | first version sent, waiting for feedback |
+| Kacha | Short reel, ~47 s | — | — | `scripts/myth-kacha-script.md`, `voiceover/myth-kacha/` (voice aligned) | voice received, video next |
 
 ## Style tests (not for upload)
 | Test | Page | Video file | Result |

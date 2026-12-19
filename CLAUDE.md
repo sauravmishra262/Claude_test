@@ -65,3 +65,9 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
 ## Sharing
 - SendUserFile limit is 400 MB, so keep the final video around 3.4 Mb/s (about 263 MB for 9:41).
 - Don't name the model in commits or files.
+
+## Vertical 3D reels (mythological short reels)
+- `kahani-reels/myth-barbarika.html` is the vertical (540×960 page → 1080×1920) version of the 3D toon engine; copy it for new myth reels.
+- Align a one-file voice: `python3 tools/align/reel_align.py <voice.wav> <lines.txt> <align.json>`, then `python3 tools/long_timeline.py <align.json> <dir> <name>`.
+- Render: 4 pieces in parallel with `node render.js <page> <piece.mp4> --size 540x960 --from A --to B` (about 5 min for 70 s), concat, then add the mix (`tools/make_soft_bed.py` + the sidechain mix from `tools/mix_gita_long.sh`).
+- Captions sit at top 612px (inside the Shorts safe zone); hook / titles at the top around 140px.
