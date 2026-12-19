@@ -15,9 +15,10 @@
          text-shadow: 0 3px 0 #2a1238, 0 -2px 0 #2a1238, 3px 0 0 #2a1238, -3px 0 0 #2a1238, 2px 2px 0 #2a1238, -2px 2px 0 #2a1238, 2px -2px 0 #2a1238, -2px -2px 0 #2a1238, 0 6px 14px rgba(0,0,0,.45); }
   #cap .on { color: #ffd84a; }
   /* frame-1 hook */
-  #hook { left: 50%; top: 138px; text-align: center; opacity: 0; transform-origin: 50% 0; white-space: nowrap; }
-  #hook .l1 { font-weight: 800; font-size: 62px; line-height: 1; color: #ffd84a; text-shadow: 0 4px 0 #5a0a12, 4px 0 0 #5a0a12, -4px 0 0 #5a0a12, 0 -3px 0 #5a0a12, 3px 3px 0 #5a0a12, -3px 3px 0 #5a0a12, 0 8px 20px rgba(0,0,0,.5); }
-  #hook .l2 { display: inline-block; margin-top: 10px; padding: 6px 22px 2px; background: linear-gradient(#e8343a, #a00a1a); color: #fff; font-weight: 800; font-size: 44px; border-radius: 12px; border: 3px solid #ffd84a; box-shadow: 0 5px 0 #2a1238, 0 0 24px rgba(255,80,40,.6); }
+  #hook { left: 50%; top: 122px; text-align: center; opacity: 0; transform-origin: 50% 0; white-space: nowrap; }
+  #hook .l0 { display: inline-block; margin-bottom: 6px; padding: 2px 20px 0; background: linear-gradient(#ffe680, #ffc21a); color: #8a0a1a; font-weight: 800; font-size: 34px; border-radius: 22px; border: 3px solid #2a1238; box-shadow: 0 4px 0 #2a1238; }
+  #hook .l1 { font-weight: 800; font-size: 50px; line-height: 1; color: #ffd84a; text-shadow: 0 4px 0 #5a0a12, 4px 0 0 #5a0a12, -4px 0 0 #5a0a12, 0 -3px 0 #5a0a12, 3px 3px 0 #5a0a12, -3px 3px 0 #5a0a12, 0 8px 20px rgba(0,0,0,.5); }
+  #hook .l2 { display: inline-block; margin-top: 8px; padding: 6px 20px 2px; background: linear-gradient(#e8343a, #a00a1a); color: #fff; font-weight: 800; font-size: 46px; border-radius: 12px; border: 3px solid #ffd84a; box-shadow: 0 5px 0 #2a1238, 0 0 24px rgba(255,80,40,.6); }
   #plate { left: 50%; top: 150px; opacity: 0; text-align: center; white-space: nowrap; background: #fff8e6; border: 4px solid #2a1238; border-radius: 12px; padding: 4px 20px 2px; box-shadow: 0 4px 0 #2a1238; transform-origin: 50% 0; }
   #plate .n { font-weight: 800; font-size: 44px; color: #2a1238; line-height: 1.05; }
   #plate .d { font-weight: 800; font-size: 21px; color: #b0201e; line-height: 1.15; }
@@ -36,7 +37,7 @@
   <div class="ov" id="vig"></div>
   <div class="ov" id="flash"></div>
   <div class="ov" id="chips"></div>
-  <div class="ov" id="hook"><div class="l1">3 तीर • 1 मिनट</div><div class="l2">युद्ध ख़त्म!</div></div>
+  <div class="ov" id="hook"><div class="l0">बर्बरीक</div><div class="l1">कृष्ण ने इसका</div><div class="l2">सिर क्यों माँगा? 😳</div></div>
   <div class="ov" id="plate"><div class="n"></div><div class="d"></div></div>
   <div class="ov" id="days">दिन <span class="n">1</span> / 18</div>
   <div class="ov" id="title"><div class="t1">खाटू श्याम जी</div><div class="t2">हारे का सहारा 🙏</div></div>
@@ -642,8 +643,8 @@ const FLANK = { P: [-5, 0, -22, Math.PI / 2], K: [5, 0, -22, -Math.PI / 2] };
 const DUEL = { P: [0, 0, 9, Math.PI], K: [0, 0, -9, 0] };
 const PLAN = [
   [0, [
-    { set: "bf", who: { B: [0, 0, 0, 0] }, armies: FLANK, c: R("B", [-14, 10], [6.6, 4.9], [-0.7, -0.3], [0.2, -0.15], 50), b: "stern", bpose: "draw", arrows: "orbit", hook: 1 },
-    { s: 0.72, set: "bf", who: { B: [0, 0, 0, 0] }, armies: FLANK, c: R("B", 4, [5.4, 9], [-0.4, 1.4], [0.5, -0.5], 52), b: "stern", bpose: "draw", arrows: "fire", flash: 1, shock: 1, hook: 1, shake: 0.06 }]],
+    { set: "bf", who: { B: [-0.7, 0, 0, 0.15], K: [2.3, 0, -6, -0.3, 1.8] }, armies: FLANK, c: R([-0.2, 2.35, 0], [-6, -2], [6.0, 5.3], 0.05, [0.1, 0.2], 54), b: "stern", bpose: "draw", arrows: "orbit", hook: 1, k: "smile", divine: 2, vig: 1 },
+    { s: 0.72, set: "bf", who: { B: [-0.7, 0, 0, 0.15], K: [2.3, 0, -6, -0.3, 1.8] }, k: "smile", divine: 2, armies: FLANK, c: R([0.6, 2.6, -2], 4, [8.5, 12], [0.2, 1.6], [0.6, 0.2], 54), b: "stern", bpose: "draw", arrows: "fire", flash: 1, shock: 1, hook: 1, shake: 0.06 }]],
   [1, [
     { set: "bf", who: { B: [0, 0, 0, 0] }, armies: FLANK, c: R("B", [35, 5], [6.4, 5.4], 0.1, -0.3, 48), b: "smile", plate: ["बर्बरीक", "भीम का पोता · घटोत्कच का बेटा"] }]],
   [2, [
@@ -866,9 +867,9 @@ async function render(t) {
   if (KRISHNA.visible) drawDivine(t, x.divine || 1, KRISHNA.scale.x);
   // ---- overlays
   drawCaption(t);
-  const hk = x.hook ? seg(t, 0.05, 0.35) : 0, hout = seg(t, 3.7, 4.1);
+  const hk = x.hook ? 1 : 0, hout = seg(t, 3.7, 4.1);
   hookEl.style.opacity = (hk * (1 - hout)).toFixed(3); hookEl.style.transform = `translateX(-50%) scale(${(0.6 + 0.4 * backOut(hk)).toFixed(3)})`;
-  hookEl.querySelector(".l2").style.transform = `scale(${(t > 2.9 ? 1 + 0.25 * (1 - seg(t, 2.9, 3.3)) : seg(t, 0.4, 0.8) * 0.999 + 0.001).toFixed(3)})`;
+  hookEl.querySelector(".l2").style.transform = `scale(${(t > 2.9 ? 1 + 0.18 * (1 - seg(t, 2.9, 3.3)) : 1 + 0.05 * Math.sin(t * 7)).toFixed(3)}) rotate(-2deg)`;
   if (x.plate && lt > 0.2) { plateEl.querySelector(".n").textContent = x.plate[0]; plateEl.querySelector(".d").textContent = x.plate[1]; const kk = seg(lt, 0.2, 0.5); plateEl.style.opacity = kk; plateEl.style.transform = `translateX(-50%) scale(${(0.7 + 0.3 * backOut(kk)).toFixed(3)})`; } else plateEl.style.opacity = 0;
   drawChips(x.chips || [], t, t0, t1);
   if (x.days) { const n = Math.min(18, 1 + Math.floor(seg(lt, 0.3, (t1 - t0) - 0.4) * 17.99)); daysEl.querySelector(".n").textContent = n; daysEl.style.opacity = seg(lt, 0.1, 0.4); daysEl.style.transform = `translateX(-50%) scale(${(1 + 0.08 * (1 - ((lt * 6) % 1))).toFixed(3)})`; } else daysEl.style.opacity = 0;
