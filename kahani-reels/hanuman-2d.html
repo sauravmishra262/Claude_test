@@ -95,10 +95,10 @@ const PLANS = {
     [10, [{ bg: "sea", cam: [[0.52, 0.66, 1.6], [0.52, 0.66, 1.9]], grade: "dark", eyes: [0.52, 0.66], fx: ["swirl"], vig: 1, end: 1 }]],
   ],
   2: [
-    [0, [{ bg: "sea", cam: [[0.52, 0.62, 1.35], [0.52, 0.58, 1.12]], hook: 1, rays: [0.3, 0.25, "#ffd8a0", 0.35], spr: [SH("surasa-open", 0.52, 1.04, 0.6, { breathe: 1, rise: 1 }), SH("tiny-fly", [0.92, 0.66], [0.62, 0.47], 0.08, { bob: 1, flip: 1, linear: 1 })], fx: ["spray"] }]],
+    [0, [{ bg: "sea", cam: [[0.52, 0.62, 1.35], [0.52, 0.58, 1.12]], hook: 1, rays: [0.3, 0.25, "#ffd8a0", 0.35], spr: [SH("surasa-open", 0.52, 1.08, 0.6, { breathe: 1, rise: 1 }), SH("tiny-fly", [0.92, 0.66], [0.62, 0.47], 0.08, { bob: 1, flip: 1, linear: 1 })], fx: ["spray"] }]],
     [1, [{ bg: "sea", cam: [[0.3, 0.3, 1.5], [0.7, 0.3, 1.5]], speed: 1, spr: [SH("hanuman-fly", [0.3, 0.68], [0.45, 0.4], 0.3, { bob: 1 })] }]],
     [2, [{ bg: "sea", cam: [[0.52, 0.62, 1.0], [0.52, 0.58, 1.15]], shake: 4, spr: [SH("surasa-glare", 0.52, 1.0, 0.62, { breathe: 1, rise: 1, talk: 1 }), SH("hanuman-fly", 0.2, 0.36, 0.18, { bob: 1 })], fx: ["spray"] }]],
-    [3, [{ bg: "sea", cam: [[0.5, 0.6, 1.1], [0.5, 0.5, 1.0]], spr: [SH("hanuman-gada", 0.28, 0.92, [0.24, 0.5], { breathe: 1, glow: "#ffcc4a", growT: [0.2, 2.8] }), SH("surasa-open", 0.74, 1.0, [0.5, 0.72], { breathe: 1, growT: [0.6, 3.0] })], fx: ["spray"] }]],
+    [3, [{ bg: "sea", cam: [[0.5, 0.6, 1.1], [0.5, 0.5, 1.0]], spr: [SH("hanuman-gada", 0.22, 0.92, [0.24, 0.5], { breathe: 1, glow: "#ffcc4a", growT: [0.2, 2.8] }), SH("surasa-open", 0.77, 1.0, [0.5, 0.72], { breathe: 1, growT: [0.6, 3.0] })], fx: ["spray"] }]],
     [4, [{ bg: "sea", cam: [0.52, 0.55, 1.2], spr: [SH("surasa-open", 0.52, 1.0, 0.72, { breathe: 1 }), SH("tiny-fly", [0.9, 0.5], [0.15, 0.4], 0.07, { zip: 1, bob: 1, flip: 1 })], chips: [["फुर्र! 💨", 400, 330, 0.65]] }]],
     [5, [{ bg: "sea", cam: [[0.52, 0.55, 1.1], [0.52, 0.55, 1.18]], grade: "warm", rays: [0.3, 0.25, "#ffe0a0", 0.5], spr: [SH("surasa-bless", 0.62, 1.0, 0.6, { breathe: 1 }), SH("hanuman-namaste", 0.24, 0.66, 0.3, { bob: 1 })], fx: ["sparkle"] }]],
     [6, [{ bg: "lanka", cam: [[0.5, 0.45, 1.0], [0.5, 0.6, 1.25]], plate: ["लंका", "सोने की नगरी"], spr: [SH("hanuman-gada", 0.5, 0.88, 0.2, { breathe: 1 })], fx: ["stars"] }]],
@@ -108,21 +108,22 @@ const PLANS = {
     [10, [{ bg: "court", cam: [[0.5, 0.5, 1.0], [0.5, 0.5, 1.15]], grade: "dark", vig: 1, end: 1, spr: [SH("ravana-laugh", 0.5, 0.72, 0.32, { breathe: 1, talk: 1 })] }]],
   ],
   3: [
-    [0, [{ bg: "lanka-fire", cam: [[0.5, 0.7, 1.3], [0.5, 0.64, 1.12]], hook: 1, spr: [SH("hanuman-tailfire", 0.48, 0.95, 0.48, { breathe: 1, glow: "#ff8a3a", pop: 1 })], fx: ["embers", "fireflick"] }]],
-    [1, [{ bg: "court", cam: [[0.5, 0.7, 1.2], [0.5, 0.7, 1.3]], spr: [SH("guards", 0.5, 0.97, 0.42, { breathe: 1 }), SH("hanuman-namaste", 0.5, 0.9, 0.26, { breathe: 1 })] }]],
+    [0, [{ bg: "lanka-fire", cam: [[0.5, 0.7, 1.3], [0.5, 0.64, 1.12]], hook: 1, spr: [SH("hanuman-tailfire", 0.48, 1.0, 0.46, { breathe: 1, glow: "#ff8a3a", pop: 1 })], fx: ["embers", "fireflick"] }]],
+    [1, [{ bg: "court", cam: [[0.5, 0.7, 1.2], [0.5, 0.7, 1.3]], spr: [SH("guards", 0.5, 0.88, 0.38, { breathe: 1 }), SH("hanuman-namaste", 0.5, 0.99, 0.3, { breathe: 1 })] }]],
     [2, [{ bg: "court", cam: [[0.5, 0.55, 1.15], [0.5, 0.55, 1.25]], plate: ["रावण", "लंका का राजा"], spr: [SH("ravana-laugh", 0.5, 0.78, 0.4, { breathe: 1, talk: 1 })] }]],
     [3, [{ bg: "court", cam: [[0.5, 0.66, 1.12], [0.5, 0.6, 1.18]], coil: [0.3, 0.98, 0.66], spr: [SH("ravana-laugh", 0.72, 0.86, 0.3, { breathe: 1 }), SH("hanuman-namaste", 0.3, "coil", 0.24, { breathe: 1 })] }]],
-    [4, [{ bg: "court", cam: [[0.5, 0.6, 1.3], [0.5, 0.6, 1.45]], shake: 8, vig: 1, spr: [SH("ravana-roar", 0.5, 0.95, 0.52, { breathe: 1, talk: 1 })] }]],
+    [4, [{ bg: "court", cam: [[0.5, 0.66, 1.1], [0.5, 0.66, 1.2]], shake: 8, vig: 1, spr: [SH("ravana-roar", 0.6, 0.88, 0.4, { breathe: 1, talk: 1 }), SH("hanuman-namaste", 0.17, 0.97, 0.27, { breathe: 1 })] }]],
     [5, [{ bg: "court", cam: [[0.5, 0.7, 1.05], [0.5, 0.7, 1.12]], spr: [SH("guards", 0.3, 0.97, 0.3, { breathe: 1 }), SH("hanuman-tailfire", 0.68, 0.95, 0.36, { breathe: 1, glow: "#ff8a3a" })], fx: ["embers"] }]],
     [6, [{ bg: "lanka-fire", cam: [[0.3, 0.55, 1.25], [0.7, 0.5, 1.25]], spr: [SH("hanuman-fly", [0.15, 0.62], [0.85, 0.62], 0.24, { hopArc: 3 })], fx: ["embers", "fireflick"], shake: 3 }]],
     [7, [{ bg: "shore", cam: [[0.5, 0.66, 1.2], [0.5, 0.66, 1.3]], spr: [SH("hanuman-tailfire", 0.5, 0.9, 0.36, { breathe: 1, fireOut: 1 })], fx: ["steam"] }]],
-    [8, [{ bg: "shore", cam: [[0.5, 0.62, 1.15], [0.5, 0.62, 1.22]], grade: "warm", rays: [0.505, 0.455, "#ffe08a", 0.5], plate: ["प्रभु श्री राम", ""], spr: [SH("rama", 0.32, 0.92, 0.44, { breathe: 1, glow: "#ffe08a" }), SH("hanuman-namaste", 0.72, 0.9, 0.32, { breathe: 1 })], fx: ["sparkle"] }]],
+    [8, [{ bg: "shore", cam: [[0.5, 0.62, 1.15], [0.5, 0.62, 1.22]], grade: "warm", rays: [0.505, 0.455, "#ffe08a", 0.5], plate: ["प्रभु श्री राम", ""], spr: [SH("rama", 0.28, 0.92, 0.44, { breathe: 1, glow: "#ffe08a" }), SH("hanuman-namaste", 0.78, 0.92, 0.3, { breathe: 1 })], fx: ["sparkle"] }]],
     [9, [{ bg: "shore", cam: [[0.5, 0.6, 1.15], [0.5, 0.6, 1.25]], rays: [0.505, 0.455, "#ffd060", 0.8], title: 1, spr: [SH("hanuman-gada", 0.5, 0.95, 0.5, { breathe: 1, glow: "#ffcc4a" })], fx: ["sparkle"] }]],
   ],
 };
 const PLAN = PLANS[PART];
-const HOOKS = { 1: ["हनुमान", "अपनी शक्ति", "कैसे भूले? 🤔"], 2: ["हनुमान", "राक्षसी के मुँह से", "कैसे बचे? 😳"], 3: ["हनुमान", "पूँछ में", "आग लगा दी! 🔥"] };
+const HOOKS = { 1: ["हनुमान", "अपनी शक्ति", "कैसे भूले? 🤔"], 2: ["हनुमान", "राक्षसी के मुँह से", "कैसे बचे? 😳"], 3: ["हनुमान", "पूँछ की आग से", "लंका कैसे जली? 🔥"] };
 const ENDS = { 1: "पार्ट 2 देखें ➜", 2: "पार्ट 3 देखें ➜", 3: "" };
+const HOOKFX = Q.get("hookfx") || "a";
 const TSHOT = Q.has("tshot") ? JSON.parse(Q.get("tshot")) : null;
 
 // ---------------------------------------------------------------- timeline -> shots, captions
@@ -254,11 +255,20 @@ async function render(t) {
   // overlays
   drawCaption(t); if (lastCap) place(capEl, lastCap.start, [612, 700, 780, 520, 430, 340], Math.min(520, [...capEl.children].reduce((a, e) => a + e.offsetWidth + 10, 20)), 44); capEl.style.visibility = x.hook ? "hidden" : "visible";
   const hk = x.hook ? 1 - seg(lt, dur - 0.25, dur) : 0; hookEl.style.opacity = hk.toFixed(3); $("hookbg").style.opacity = hk.toFixed(3);
-  if (x.hook) { const k0 = seg(t, 0, 0.3); hookEl.querySelector(".l0").style.transform = `translateY(${(-120 * (1 - easeOut(k0))).toFixed(1)}px) scale(${(0.7 + 0.3 * backOut(k0) + 0.03 * Math.sin(t * 5)).toFixed(3)})`;
-    hookEl.querySelector(".l0 i").style.left = (((t * 0.8) % 1.6) * 260 - 60).toFixed(0) + "px";
-    HOOK_WORDS.forEach((e, i) => { const last = i === HOOK_WORDS.length - 1, a = 0.25 + i * 0.16 + (e.parentNode.classList.contains("q2") ? 0.15 : 0), kw = seg(t, a, a + 0.22);
-      const big = e.parentNode.classList.contains("q2"), sc = kw === 0 ? 0 : (big ? 1.6 - 0.6 * easeOut(kw) : 0.5 + 0.5 * backOut(kw));
-      e.style.opacity = kw > 0 ? 1 : 0; e.style.transform = `scale(${(sc * (big ? 1 + 0.04 * Math.sin(t * 7) : 1)).toFixed(3)}) rotate(${(last ? 8 * Math.sin(t * 5) : big ? -2 : 0).toFixed(1)}deg)`; }); }
+  if (x.hook) { hookEl.querySelector(".l0 i").style.left = (((t * 0.8) % 1.6) * 260 - 60).toFixed(0) + "px";
+    const l0 = hookEl.querySelector(".l0"), q1 = hookEl.querySelector(".q1"), q2 = hookEl.querySelector(".q2");
+    if (HOOKFX === "a") {          // steady: all text there from frame 1, only a soft glow breathing on the question
+      l0.style.transform = ""; q1.style.transform = ""; q2.style.transform = `scale(${(1 + 0.015 * Math.sin(t * 4)).toFixed(3)})`;
+      HOOK_WORDS.forEach(e => { e.style.opacity = 1; e.style.transform = ""; });
+    } else if (HOOKFX === "b") {   // slide: the two lines glide in from the sides, then stay still
+      const k1 = easeOut(seg(t, 0, 0.35)), k2 = easeOut(seg(t, 0.12, 0.47));
+      l0.style.opacity = 1; l0.style.transform = "";
+      q1.style.transform = `translateX(${(-560 * (1 - k1)).toFixed(1)}px)`; q2.style.transform = `translateX(${(560 * (1 - k2)).toFixed(1)}px)`;
+      HOOK_WORDS.forEach(e => { e.style.opacity = 1; e.style.transform = ""; });
+    } else {                       // c: words fade up softly, one after another
+      l0.style.transform = "";
+      HOOK_WORDS.forEach((e, i) => { const kw = easeOut(seg(t, 0.05 + i * 0.09, 0.3 + i * 0.09)); e.style.opacity = kw.toFixed(3); e.style.transform = `translateY(${(18 * (1 - kw)).toFixed(1)}px)`; });
+    } }
   if (x.plate && lt > 0.2) { plateEl.querySelector(".n").textContent = x.plate[0]; plateEl.querySelector(".d").textContent = x.plate[1]; plateEl.querySelector(".d").style.display = x.plate[1] ? "" : "none"; const kk = seg(lt, 0.2, 0.5); plateEl.style.opacity = kk * (1 - seg(lt, 2.6, 3.0)); place(plateEl, t0, [110, 30, 200, 300, 400], plateEl.offsetWidth, plateEl.offsetHeight); plateEl.style.transform = `translateX(-50%) scale(${(0.7 + 0.3 * backOut(kk)).toFixed(3)})`; } else plateEl.style.opacity = 0;
   drawChips(x.chips || [], t, t0, t1);
   if (x.title) { const k1 = seg(lt, 0.4, 0.8), k2 = seg(lt, 1.6, 2.0); titleEl.querySelector(".t1").style.opacity = k1; titleEl.querySelector(".t2").style.opacity = k2; titleEl.style.opacity = 1; } else titleEl.style.opacity = 0;
