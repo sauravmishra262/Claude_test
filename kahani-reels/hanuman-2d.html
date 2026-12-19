@@ -14,8 +14,14 @@
          text-shadow: 0 3px 0 #2a1238, 0 -2px 0 #2a1238, 3px 0 0 #2a1238, -3px 0 0 #2a1238, 2px 2px 0 #2a1238, -2px 2px 0 #2a1238, 2px -2px 0 #2a1238, -2px -2px 0 #2a1238, 0 6px 14px rgba(0,0,0,.45); }
   #cap .on { color: #ffd84a; }
   #hook { left: 50%; top: 84px; text-align: center; opacity: 0; white-space: nowrap; transform: translateX(-50%); }
-  #hook .l0 { display: inline-block; margin-bottom: 12px; padding: 4px 30px 0; background: linear-gradient(#ffe680, #ffc21a); color: #8a0a1a; font-weight: 800; font-size: 46px; border-radius: 30px; border: 3px solid #2a1238; box-shadow: 0 4px 0 #2a1238; }
-  #hook .l2 { display: inline-block; padding: 8px 22px 2px; background: linear-gradient(#e8343a, #a00a1a); color: #fff; font-weight: 800; font-size: 40px; border-radius: 12px; border: 3px solid #ffd84a; box-shadow: 0 5px 0 #2a1238, 0 0 24px rgba(255,80,40,.5); }
+  #hook .l0 { position: relative; overflow: hidden; display: inline-block; margin-bottom: 6px; padding: 6px 34px 0; background: linear-gradient(#fff2a8, #ffc21a 55%, #f0a000); color: #8a0a1a; font-weight: 800; font-size: 50px; line-height: 1.15; border-radius: 34px; border: 4px solid #2a1238; box-shadow: 0 5px 0 #2a1238, 0 0 30px rgba(255,210,80,.8); }
+  #hook .l0 i { position: absolute; top: -20px; bottom: -20px; width: 40px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); transform: skewX(-20deg); }
+  #hook .l0 b { position: relative; z-index: 1; }
+  #hook .q { font-weight: 800; font-size: 66px; line-height: 1.12; white-space: nowrap; }
+  #hook .q span { display: inline-block; margin: 0 6px; text-shadow: 0 5px 0 #2a1238, 0 -4px 0 #2a1238, 5px 0 0 #2a1238, -5px 0 0 #2a1238, 4px 4px 0 #2a1238, -4px 4px 0 #2a1238, 4px -4px 0 #2a1238, -4px -4px 0 #2a1238, 0 10px 24px rgba(0,0,0,.6); }
+  #hook .q1 { color: #fff; } #hook .q2 { color: #ffd84a; }
+  #hook .q2 span { text-shadow: 0 5px 0 #8a0a1a, 0 -4px 0 #8a0a1a, 5px 0 0 #8a0a1a, -5px 0 0 #8a0a1a, 4px 4px 0 #8a0a1a, -4px 4px 0 #8a0a1a, 4px -4px 0 #8a0a1a, -4px -4px 0 #8a0a1a, 0 10px 24px rgba(0,0,0,.6), 0 0 34px rgba(255,200,60,.7); }
+  #hookbg { left: 0; right: 0; top: 0; height: 420px; opacity: 0; background: linear-gradient(rgba(20,5,30,.55), rgba(20,5,30,.25) 60%, rgba(20,5,30,0)); }
   #plate { left: 50%; top: 110px; opacity: 0; text-align: center; white-space: nowrap; background: #fff8e6; border: 4px solid #2a1238; border-radius: 12px; padding: 4px 20px 2px; box-shadow: 0 4px 0 #2a1238; transform-origin: 50% 0; }
   #plate .n { font-weight: 800; font-size: 40px; color: #2a1238; line-height: 1.05; }
   #plate .d { font-weight: 800; font-size: 20px; color: #b0201e; line-height: 1.15; }
@@ -35,7 +41,8 @@
   <div class="ov" id="vig"></div>
   <div class="ov" id="flash"></div>
   <div class="ov" id="chips"></div>
-  <div class="ov" id="hook"><div class="l0"></div><br><div class="l2"></div></div>
+  <div class="ov" id="hookbg"></div>
+  <div class="ov" id="hook"><div class="l0"><b></b><i></i></div><div class="q q1"></div><div class="q q2"></div></div>
   <div class="ov" id="plate"><div class="n"></div><div class="d"></div></div>
   <div class="ov" id="title"><div class="t1">शक्ति आपके अंदर है 💪</div><div class="t2">जय श्री राम! 🙏</div></div>
   <div class="ov" id="endtag"></div>
@@ -55,6 +62,18 @@ const IMG = {};
 const load = (k, src) => new Promise(ok => { const i = new Image(); i.onload = () => { IMG[k] = i; ok(); }; i.src = src; });
 const READY_IMG = Promise.all([...BGS.map(b => load("bg:" + b, `assets/hanuman/bg/${b}.jpg`)), ...SPR.map(s => load(s, `assets/hanuman/sprites/${s}.png`))]);
 // where the flame sits in hanuman-tailfire.png (fraction of the sprite), for the flicker glow
+// face boxes [x0, y0, x1, y1] as fractions of each sprite (unflipped): text must never sit on these
+const FACES = { "baby-leap": [[0.32, 0.03, 0.75, 0.38]], "baby-wow": [[0.3, 0.02, 0.85, 0.33]], "guards": [[0.05, 0, 0.45, 0.24], [0.5, 0, 0.92, 0.24]], "hanuman-fly": [[0.33, 0, 0.82, 0.42]],
+  "hanuman-gada": [[0.25, 0, 0.75, 0.3]], "hanuman-namaste": [[0.25, 0, 0.75, 0.3]], "hanuman-roar": [[0.25, 0.15, 0.85, 0.47]], "hanuman-tailfire": [[0.08, 0, 0.6, 0.3]], "hanuman-think": [[0.25, 0, 0.75, 0.34]],
+  "jambavan": [[0.35, 0.02, 0.85, 0.34]], "rama": [[0.15, 0.02, 0.6, 0.28]], "ravana-laugh": [[0, 0, 1, 0.42]], "ravana-roar": [[0, 0, 1, 0.42]], "sage-angry": [[0.3, 0, 0.8, 0.34]], "sage-curse": [[0.08, 0, 0.6, 0.26]],
+  "sita-ring": [[0.2, 0, 0.75, 0.42]], "sita-sad": [[0.3, 0, 0.75, 0.34]], "surasa-bless": [[0.15, 0, 0.85, 0.34]], "surasa-glare": [[0.15, 0, 0.85, 0.34]], "surasa-open": [[0.15, 0, 0.85, 0.36]], "tiny-fly": [[0.15, 0, 0.75, 0.65]] };
+let FACE_RECTS = [];   // this frame's faces on the 540x960 page
+const hits = (a) => FACE_RECTS.some(f => a[0] < f[2] && a[2] > f[0] && a[1] < f[3] && a[3] > f[1]);
+// keep a text box where it is unless it lands on a face; then take the first free spot from the list
+function place(el, key, cands, w, h, cx = 270) {
+  const box = y => [cx - w / 2, y - 6, cx + w / 2, y + h + 6];
+  if (el._key !== key || hits(box(el._y))) { el._key = key; el._y = cands.find(y => !hits(box(y))) ?? cands[0]; el.style.top = el._y + "px"; }
+}
 const FLAME = { "hanuman-tailfire": [0.88, 0.2] };
 
 // ---------------------------------------------------------------- the plan: [paragraph, [shots]]; a shot's s = sub-line index where it starts
@@ -62,26 +81,26 @@ const FLAME = { "hanuman-tailfire": [0.88, 0.2] };
 const SH = (k, u, v, h, o = {}) => ({ k, u, v, h, ...o });
 const PLANS = {
   1: [
-    [0, [{ bg: "shore", cam: [[0.5, 0.6, 1.18], [0.5, 0.62, 1.26]], hook: 1, rays: [0.505, 0.455, "#ffd27a", 0.35], spr: [SH("hanuman-think", 0.5, 0.84, 0.36, { breathe: 1, glow: "#ffb84a" })], fx: ["sparkle"] }]],
+    [0, [{ bg: "shore", cam: [[0.5, 0.64, 1.45], [0.5, 0.6, 1.2]], hook: 1, rays: [0.505, 0.455, "#ffd27a", 0.35], spr: [SH("hanuman-think", 0.5, 0.86, 0.36, { breathe: 1, glow: "#ffb84a", pop: 1 })], fx: ["sparkle"] }]],
     [1, [{ bg: "shore", cam: [[0.5, 0.55, 1.0], [0.5, 0.56, 1.06]], spr: [SH("jambavan", 0.2, 0.86, 0.3, { breathe: 1 }), SH("hanuman-think", 0.62, 0.84, 0.24, { breathe: 1 })], fx: ["waves"] }]],
     [2, [{ bg: "shore", cam: [[0.5, 0.7, 1.5], [0.5, 0.7, 1.6]], plate: ["हनुमान", "पवन पुत्र"], spr: [SH("hanuman-think", 0.5, 0.84, 0.36, { breathe: 1 })] }]],
     [3, [{ bg: "shore", cam: [[0.505, 0.47, 1.7], [0.505, 0.44, 2.1]], rays: [0.505, 0.455, "#ffe08a", 0.6], grade: "warm", chips: [["☀️ = 🍎?", 400, 300, 0.4]], spr: [SH("baby-leap", [0.4, 0.5], [0.62, 0.5], 0.16, { pathEase: 1, bob: 1 })] }]],
-    [4, [{ bg: "shore", cam: [[0.5, 0.72, 1.2], [0.5, 0.72, 1.3]], grade: "flashback", spr: [SH("sage-angry", 0.22, 0.88, 0.32, { breathe: 1, flip: 1 }), SH("baby-wow", 0.55, 0.88, 0.2, { breathe: 1, hop: 1 }), SH("sage-curse", 0.84, 0.88, 0.32, { breathe: 1, enter: [120, 0] })] },
-        { s: 1, bg: "shore", cam: [[0.6, 0.75, 1.5], [0.6, 0.75, 1.62]], grade: "flashback", spr: [SH("baby-wow", 0.55, 0.88, 0.22, { breathe: 1, shakeK: 1 }), SH("sage-curse", 0.84, 0.88, 0.34, { breathe: 1 })], fx: ["curse"], chips: [["भूल जाओगे! 😶", 270, 300, 0.4, "#ffffff"]] }]],
-    [5, [{ bg: "shore", cam: [[0.45, 0.72, 1.25], [0.45, 0.72, 1.35]], plate: ["जामवंत", "रीछों के राजा"], spr: [SH("jambavan", 0.32, 0.9, 0.38, { breathe: 1, talk: 1 }), SH("hanuman-think", 0.78, 0.86, 0.3, { breathe: 1 })] }]],
+    [4, [{ bg: "shore", cam: [[0.5, 0.72, 1.12], [0.5, 0.72, 1.2]], grade: "flashback", spr: [SH("sage-angry", 0.3, 0.9, 0.34, { breathe: 1, enter: [-120, 0] }), SH("baby-wow", 0.72, 0.9, 0.2, { breathe: 1, hop: 1 })] },
+        { s: 1, bg: "shore", cam: [[0.5, 0.75, 1.25], [0.5, 0.75, 1.32]], grade: "flashback", spr: [SH("sage-angry", 0.3, 0.92, 0.36, { breathe: 1, talk: 1 }), SH("baby-wow", 0.72, 0.92, 0.22, { breathe: 1, shakeK: 1 })], fx: ["curse"], chips: [["भूल जाओगे! 😶", 270, 230, 0.4, "#ffffff"]] }]],
+    [5, [{ bg: "shore", cam: [[0.5, 0.72, 1.0], [0.5, 0.72, 1.07]], plate: ["जामवंत", "रीछों के राजा"], spr: [SH("jambavan", 0.28, 0.9, 0.33, { breathe: 1, talk: 1 }), SH("hanuman-think", 0.73, 0.88, 0.25, { breathe: 1 })] }]],
     [6, [{ bg: "shore", cam: [[0.5, 0.62, 1.1], [0.5, 0.5, 1.0]], rays: [0.5, 0.45, "#ffd060", 0.8], flash: 1, spr: [SH("hanuman-gada", 0.5, 0.9, [0.3, 0.72], { breathe: 1, glow: "#ffcc4a", growT: [0.2, 2.6] })], fx: ["sparkle", "shake"] }]],
     [7, [{ bg: "shore", cam: [0.5, 0.55, 1.15], rays: [0.5, 0.45, "#ffd060", 1], flash: 1, shake: 9, spr: [SH("hanuman-roar", 0.5, 0.98, 0.68, { breathe: 1, glow: "#ffcc4a", pop: 1 })], fx: ["sparkle"] }]],
-    [8, [{ bg: "shore", cam: [[0.3, 0.42, 1.6], [0.7, 0.42, 1.6]], speed: 1, spr: [SH("hanuman-fly", [0.25, 0.62], [0.5, 0.42], 0.17, { bob: 1, follow: 1 })] }]],
-    [9, [{ bg: "sea", cam: [[0.5, 0.5, 1.0], [0.52, 0.62, 1.25]], grade: "dark", spr: [SH("hanuman-fly", [0.2, 0.8], [0.3, 0.22], 0.12, { bob: 1 })], fx: ["swirl"], vig: 1 }]],
+    [8, [{ bg: "shore", cam: [[0.3, 0.42, 1.6], [0.7, 0.42, 1.6]], speed: 1, spr: [SH("hanuman-fly", [0.3, 0.68], [0.48, 0.42], 0.3, { bob: 1 })] }]],
+    [9, [{ bg: "sea", cam: [[0.5, 0.5, 1.0], [0.52, 0.62, 1.25]], grade: "dark", spr: [SH("hanuman-fly", [0.25, 0.75], [0.42, 0.36], 0.24, { bob: 1 })], fx: ["swirl"], vig: 1 }]],
     [10, [{ bg: "sea", cam: [[0.52, 0.66, 1.6], [0.52, 0.66, 1.9]], grade: "dark", eyes: [0.52, 0.66], fx: ["swirl"], vig: 1, end: 1 }]],
   ],
   2: [
-    [0, [{ bg: "sea", cam: [[0.52, 0.58, 1.12], [0.52, 0.58, 1.2]], hook: 1, rays: [0.3, 0.25, "#ffd8a0", 0.35], spr: [SH("surasa-open", 0.52, 1.0, 0.62, { breathe: 1, rise: 1 }), SH("tiny-fly", [0.92, 0.66], [0.62, 0.47], 0.08, { bob: 1, flip: 1, linear: 1 })], fx: ["spray"] }]],
-    [1, [{ bg: "sea", cam: [[0.3, 0.3, 1.5], [0.7, 0.3, 1.5]], speed: 1, spr: [SH("hanuman-fly", [0.25, 0.42], [0.45, 0.33], 0.17, { bob: 1 })] }]],
-    [2, [{ bg: "sea", cam: [[0.52, 0.62, 1.0], [0.52, 0.58, 1.15]], shake: 4, spr: [SH("surasa-glare", 0.52, 1.0, 0.62, { breathe: 1, rise: 1, talk: 1 }), SH("hanuman-fly", 0.2, 0.32, 0.12, { bob: 1 })], fx: ["spray"] }]],
+    [0, [{ bg: "sea", cam: [[0.52, 0.62, 1.35], [0.52, 0.58, 1.12]], hook: 1, rays: [0.3, 0.25, "#ffd8a0", 0.35], spr: [SH("surasa-open", 0.52, 1.04, 0.6, { breathe: 1, rise: 1 }), SH("tiny-fly", [0.92, 0.66], [0.62, 0.47], 0.08, { bob: 1, flip: 1, linear: 1 })], fx: ["spray"] }]],
+    [1, [{ bg: "sea", cam: [[0.3, 0.3, 1.5], [0.7, 0.3, 1.5]], speed: 1, spr: [SH("hanuman-fly", [0.3, 0.68], [0.45, 0.4], 0.3, { bob: 1 })] }]],
+    [2, [{ bg: "sea", cam: [[0.52, 0.62, 1.0], [0.52, 0.58, 1.15]], shake: 4, spr: [SH("surasa-glare", 0.52, 1.0, 0.62, { breathe: 1, rise: 1, talk: 1 }), SH("hanuman-fly", 0.2, 0.36, 0.18, { bob: 1 })], fx: ["spray"] }]],
     [3, [{ bg: "sea", cam: [[0.5, 0.6, 1.1], [0.5, 0.5, 1.0]], spr: [SH("hanuman-gada", 0.28, 0.92, [0.24, 0.5], { breathe: 1, glow: "#ffcc4a", growT: [0.2, 2.8] }), SH("surasa-open", 0.74, 1.0, [0.5, 0.72], { breathe: 1, growT: [0.6, 3.0] })], fx: ["spray"] }]],
     [4, [{ bg: "sea", cam: [0.52, 0.55, 1.2], spr: [SH("surasa-open", 0.52, 1.0, 0.72, { breathe: 1 }), SH("tiny-fly", [0.9, 0.5], [0.15, 0.4], 0.07, { zip: 1, bob: 1, flip: 1 })], chips: [["फुर्र! 💨", 400, 330, 0.65]] }]],
-    [5, [{ bg: "sea", cam: [[0.52, 0.55, 1.1], [0.52, 0.55, 1.18]], grade: "warm", rays: [0.3, 0.25, "#ffe0a0", 0.5], spr: [SH("surasa-bless", 0.62, 1.0, 0.6, { breathe: 1 }), SH("hanuman-namaste", 0.2, 0.62, 0.22, { bob: 1 })], fx: ["sparkle"] }]],
+    [5, [{ bg: "sea", cam: [[0.52, 0.55, 1.1], [0.52, 0.55, 1.18]], grade: "warm", rays: [0.3, 0.25, "#ffe0a0", 0.5], spr: [SH("surasa-bless", 0.62, 1.0, 0.6, { breathe: 1 }), SH("hanuman-namaste", 0.24, 0.66, 0.3, { bob: 1 })], fx: ["sparkle"] }]],
     [6, [{ bg: "lanka", cam: [[0.5, 0.45, 1.0], [0.5, 0.6, 1.25]], plate: ["लंका", "सोने की नगरी"], spr: [SH("hanuman-gada", 0.5, 0.88, 0.2, { breathe: 1 })], fx: ["stars"] }]],
     [7, [{ bg: "vatika", cam: [[0.5, 0.62, 1.15], [0.5, 0.64, 1.3]], plate: ["सीता माता", "अशोक वाटिका"], spr: [SH("sita-sad", 0.5, 0.74, 0.24, { breathe: 1 })], fx: ["fireflies"] }]],
     [8, [{ bg: "vatika", cam: [[0.5, 0.66, 1.3], [0.5, 0.66, 1.4]], spr: [SH("sita-ring", 0.34, 0.86, 0.36, { breathe: 1 }), SH("hanuman-namaste", 0.76, 0.86, 0.3, { breathe: 1 })], ring: [[0.7, 0.66], [0.45, 0.58]], fx: ["fireflies", "sparkle"] }]],
@@ -89,20 +108,20 @@ const PLANS = {
     [10, [{ bg: "court", cam: [[0.5, 0.5, 1.0], [0.5, 0.5, 1.15]], grade: "dark", vig: 1, end: 1, spr: [SH("ravana-laugh", 0.5, 0.72, 0.32, { breathe: 1, talk: 1 })] }]],
   ],
   3: [
-    [0, [{ bg: "lanka-fire", cam: [[0.5, 0.62, 1.12], [0.5, 0.64, 1.2]], hook: 1, spr: [SH("hanuman-tailfire", 0.48, 0.92, 0.5, { breathe: 1, glow: "#ff8a3a" })], fx: ["embers", "fireflick"] }]],
+    [0, [{ bg: "lanka-fire", cam: [[0.5, 0.7, 1.3], [0.5, 0.64, 1.12]], hook: 1, spr: [SH("hanuman-tailfire", 0.48, 0.95, 0.48, { breathe: 1, glow: "#ff8a3a", pop: 1 })], fx: ["embers", "fireflick"] }]],
     [1, [{ bg: "court", cam: [[0.5, 0.7, 1.2], [0.5, 0.7, 1.3]], spr: [SH("guards", 0.5, 0.97, 0.42, { breathe: 1 }), SH("hanuman-namaste", 0.5, 0.9, 0.26, { breathe: 1 })] }]],
     [2, [{ bg: "court", cam: [[0.5, 0.55, 1.15], [0.5, 0.55, 1.25]], plate: ["रावण", "लंका का राजा"], spr: [SH("ravana-laugh", 0.5, 0.78, 0.4, { breathe: 1, talk: 1 })] }]],
-    [3, [{ bg: "court", cam: [[0.5, 0.62, 1.0], [0.5, 0.5, 1.05]], coil: [0.3, 0.98, 0.5], spr: [SH("ravana-laugh", 0.68, 0.7, 0.22, { breathe: 1 }), SH("hanuman-namaste", 0.3, "coil", 0.2, { breathe: 1 })] }]],
+    [3, [{ bg: "court", cam: [[0.5, 0.66, 1.12], [0.5, 0.6, 1.18]], coil: [0.3, 0.98, 0.66], spr: [SH("ravana-laugh", 0.72, 0.86, 0.3, { breathe: 1 }), SH("hanuman-namaste", 0.3, "coil", 0.24, { breathe: 1 })] }]],
     [4, [{ bg: "court", cam: [[0.5, 0.6, 1.3], [0.5, 0.6, 1.45]], shake: 8, vig: 1, spr: [SH("ravana-roar", 0.5, 0.95, 0.52, { breathe: 1, talk: 1 })] }]],
-    [5, [{ bg: "court", cam: [[0.5, 0.7, 1.2], [0.5, 0.7, 1.3]], spr: [SH("guards", 0.28, 0.97, 0.36, { breathe: 1 }), SH("hanuman-tailfire", 0.66, 0.95, 0.4, { breathe: 1, glow: "#ff8a3a" })], fx: ["embers"] }]],
-    [6, [{ bg: "lanka-fire", cam: [[0.3, 0.55, 1.25], [0.7, 0.5, 1.25]], spr: [SH("hanuman-fly", [0.1, 0.62], [0.9, 0.62], 0.14, { hopArc: 3 })], fx: ["embers", "fireflick"], shake: 3 }]],
+    [5, [{ bg: "court", cam: [[0.5, 0.7, 1.05], [0.5, 0.7, 1.12]], spr: [SH("guards", 0.3, 0.97, 0.3, { breathe: 1 }), SH("hanuman-tailfire", 0.68, 0.95, 0.36, { breathe: 1, glow: "#ff8a3a" })], fx: ["embers"] }]],
+    [6, [{ bg: "lanka-fire", cam: [[0.3, 0.55, 1.25], [0.7, 0.5, 1.25]], spr: [SH("hanuman-fly", [0.15, 0.62], [0.85, 0.62], 0.24, { hopArc: 3 })], fx: ["embers", "fireflick"], shake: 3 }]],
     [7, [{ bg: "shore", cam: [[0.5, 0.66, 1.2], [0.5, 0.66, 1.3]], spr: [SH("hanuman-tailfire", 0.5, 0.9, 0.36, { breathe: 1, fireOut: 1 })], fx: ["steam"] }]],
     [8, [{ bg: "shore", cam: [[0.5, 0.62, 1.15], [0.5, 0.62, 1.22]], grade: "warm", rays: [0.505, 0.455, "#ffe08a", 0.5], plate: ["प्रभु श्री राम", ""], spr: [SH("rama", 0.32, 0.92, 0.44, { breathe: 1, glow: "#ffe08a" }), SH("hanuman-namaste", 0.72, 0.9, 0.32, { breathe: 1 })], fx: ["sparkle"] }]],
     [9, [{ bg: "shore", cam: [[0.5, 0.6, 1.15], [0.5, 0.6, 1.25]], rays: [0.505, 0.455, "#ffd060", 0.8], title: 1, spr: [SH("hanuman-gada", 0.5, 0.95, 0.5, { breathe: 1, glow: "#ffcc4a" })], fx: ["sparkle"] }]],
   ],
 };
 const PLAN = PLANS[PART];
-const HOOKS = { 1: ["हनुमान", "अपनी शक्ति कैसे भूले? 🤔"], 2: ["हनुमान", "राक्षसी के मुँह से कैसे बचे? 😳"], 3: ["हनुमान", "पूँछ में आग लगा दी! 🔥"] };
+const HOOKS = { 1: ["हनुमान", "अपनी शक्ति", "कैसे भूले? 🤔"], 2: ["हनुमान", "राक्षसी के मुँह से", "कैसे बचे? 😳"], 3: ["हनुमान", "पूँछ में", "आग लगा दी! 🔥"] };
 const ENDS = { 1: "पार्ट 2 देखें ➜", 2: "पार्ट 3 देखें ➜", 3: "" };
 const TSHOT = Q.has("tshot") ? JSON.parse(Q.get("tshot")) : null;
 
@@ -119,14 +138,17 @@ const READY_TL = fetch(`voiceover/hanuman-lanka/hanuman-p${PART}-timeline.json`)
   for (const [pi, shots] of PLAN) {
     const p = d.paras[pi];
     const at = s => { const k = Math.floor(s), f = s - k, sub = p.subs[Math.min(k, p.subs.length - 1)]; if (!f) return sub.start; return sub.words[Math.min(sub.words.length - 1, Math.round(f * sub.words.length))]; };
-    shots.forEach((sh, j) => SHOTS_T.push({ t0: j === 0 ? Math.max(0, p.start - 0.2) : at(sh.s) - 0.08, x: sh }));
+    shots.forEach((sh, j) => SHOTS_T.push({ t0: j === 0 ? Math.max(0, p.start - 0.2, pi === 1 ? 4.0 : 0) : at(sh.s) - 0.08, x: sh }));
   }
   SHOTS_T[0].t0 = 0;
   for (let i = 0; i < SHOTS_T.length; i++) SHOTS_T[i].t1 = i + 1 < SHOTS_T.length ? SHOTS_T[i + 1].t0 : window.DURATION;
 });
 const $ = id => document.getElementById(id);
 const capEl = $("cap"), plateEl = $("plate"), flashEl = $("flash"), chipsEl = $("chips"), hookEl = $("hook"), titleEl = $("title"), vigEl = $("vig"), endEl = $("endtag");
-hookEl.querySelector(".l0").textContent = HOOKS[PART][0]; hookEl.querySelector(".l2").textContent = HOOKS[PART][1]; endEl.textContent = ENDS[PART];
+hookEl.querySelector(".l0 b").textContent = HOOKS[PART][0];
+hookEl.querySelector(".q1").innerHTML = HOOKS[PART][1].split(" ").map(w => `<span>${w}</span>`).join("");
+hookEl.querySelector(".q2").innerHTML = HOOKS[PART][2].split(" ").map(w => `<span>${w}</span>`).join("");
+const HOOK_WORDS = [...hookEl.querySelectorAll(".q span")]; endEl.textContent = ENDS[PART];
 let lastCap = null;
 function drawCaption(t) {
   const c = CHUNKS.find(x => t >= x.start - 0.05 && t < x.end);
@@ -139,6 +161,7 @@ function drawChips(list, t, t0, t1) {
   const key = list.map(c => c[0]).join("|") + t0;
   if (key !== chipKey) { chipsEl.innerHTML = ""; chipNodes = list.map(c => { const e = document.createElement("div"); e.className = "chip"; e.textContent = c[0]; e.style.left = c[1] + "px"; e.style.top = c[2] + "px"; e.style.background = c[4] || "#ffd84a"; chipsEl.appendChild(e); return e; }); chipKey = key; }
   list.forEach((c, i) => { const a = t0 + c[3] * (t1 - t0), k = seg(t, a, a + 0.28), e = chipNodes[i];
+    const bw = e.offsetWidth, bh = e.offsetHeight, ys = [c[2], c[2] - 90, c[2] + 90, c[2] - 170, c[2] + 170].map(y => y - bh / 2); place(e, key + i, ys, bw, bh, c[1]); e.style.top = (e._y + bh / 2) + "px";
     e.style.opacity = k > 0 ? 1 : 0; e.style.transform = `translate(-50%,-50%) scale(${(0.3 + 0.7 * backOut(k)).toFixed(3)}) rotate(-3deg)`; });
 }
 
@@ -171,10 +194,12 @@ function sprite(sp, t, lt, k, dur) {
   if (sp.hop) dy = -Math.abs(Math.sin(t * 6)) * 30;
   if (sp.shakeK) dx = Math.sin(t * 40) * 6 * (1 - seg(lt, 0, 0.8));
   if (sp.enter) { const e = easeOut(seg(lt, 0, 0.5)); dx += sp.enter[0] * (1 - e); dy += sp.enter[1] * (1 - e); alpha = seg(lt, 0, 0.25); }
-  if (sp.rise) { const e = easeOut(seg(lt, 0, 1.2)); dy += 900 * (1 - e); }
+  if (sp.rise) { const e = easeOut(seg(lt, 0, 0.7)); dy += 380 * (1 - e); }
   if (sp.pop) { const e = backOut(seg(lt, 0, 0.4)); sx *= 0.7 + 0.3 * e; sy *= 0.7 + 0.3 * e; }
   if (sp.glow) radial(x + dx, y + dy - H * 0.55, H * 0.75, sp.glow, 0.55 + 0.1 * Math.sin(t * 3));
   if (!sp.noShadow && !sp.bob && !sp.zip && !sp.hopArc) { g.save(); g.globalAlpha = 0.35 * alpha; g.fillStyle = "#1a0a10"; g.beginPath(); g.ellipse(x + dx, y + dy - 4, W * 0.36, H * 0.035, 0, 0, 7); g.fill(); g.restore(); }
+  if (alpha > 0.3 && H * sy > 30) for (const f of FACES[sp.k] || []) { const fx0 = sp.flip ? 1 - f[2] : f[0], fx1 = sp.flip ? 1 - f[0] : f[2];
+    FACE_RECTS.push([(x + dx - W / 2 + fx0 * W) / 2, (y + dy - H * sy + f[1] * H * sy) / 2, (x + dx - W / 2 + fx1 * W) / 2, (y + dy - H * sy + f[3] * H * sy) / 2]); }
   g.save(); g.globalAlpha = alpha; g.translate(x + dx, y + dy); g.rotate(rot); g.scale(sp.flip ? -sx : sx, sy); g.drawImage(im, -W / 2, -H, W, H); g.restore();
   const fl = FLAME[sp.k]; if (fl && !(sp.fireOut && lt > 1.0)) { const fx = x + dx + (sp.flip ? -1 : 1) * (fl[0] - 0.5) * W, fy = y + dy - H + fl[1] * H; g.save(); g.globalCompositeOperation = "lighter"; radial(fx, fy, H * 0.22, "rgba(255,170,60,0.9)", 0.5 + 0.25 * Math.sin(t * 17) + 0.15 * Math.sin(t * 29)); g.restore(); }
   if (fl && sp.fireOut && lt > 1.0) { const fx = x + dx + (fl[0] - 0.5) * W, fy = y + dy - H + fl[1] * H; g.save(); g.globalAlpha = 0.9; radial(fx, fy, H * 0.16, "rgba(120,110,120,1)", 0.9); g.restore(); }
@@ -193,7 +218,7 @@ function particles(kind, t, box) {
   if (kind === "spray") for (let i = 0; i < 50; i++) { const [a, b, c] = R[i + 200], q = (t * 0.5 + a) % 1; const x = CW * (0.25 + b * 0.5), y = CH * (0.82 - q * 0.25 - c * 0.05); radial(x, y, 8, "rgba(220,240,255,1)", 0.5 * Math.sin(q * Math.PI)); }
   if (kind === "steam") for (let i = 0; i < 40; i++) { const [a, b, c] = R[i + 260], q = (t * 0.35 + a) % 1; g.globalCompositeOperation = "source-over"; const x = CW * (0.62 + (b - 0.5) * 0.15) + Math.sin(q * 6 + i) * 30, y = CH * (0.62 - q * 0.35); radial(x, y, 40 + q * 90, "rgba(240,240,250,1)", 0.35 * Math.sin(q * Math.PI)); }
   if (kind === "stars") for (let i = 0; i < 40; i++) { const [a, b, c] = R[i + 300]; radial(CW * b, CH * a * 0.4, 8, "rgba(255,255,255,1)", 0.5 + 0.5 * Math.sin(t * 4 + i)); }
-  if (kind === "curse") for (let i = 0; i < 24; i++) { const [a, b] = R[i + 340], q = (t * 0.8 + a) % 1; const x = lerp(CW * 0.78, CW * 0.55, q) + Math.sin(q * 9 + i) * 40, y = lerp(CH * 0.55, CH * 0.7, q) + (b - 0.5) * 60; radial(x, y, 22, "rgba(170,120,255,1)", 0.8 * Math.sin(q * Math.PI)); }
+  if (kind === "curse") for (let i = 0; i < 24; i++) { const [a, b] = R[i + 340], q = (t * 0.8 + a) % 1; const x = lerp(CW * 0.45, CW * 0.7, q) + Math.sin(q * 9 + i) * 40, y = lerp(CH * 0.55, CH * 0.68, q) + (b - 0.5) * 60; radial(x, y, 22, "rgba(170,120,255,1)", 0.8 * Math.sin(q * Math.PI)); }
   if (kind === "fireflick") { radial(CW * 0.5, CH * 1.0, CW * 0.9, "rgba(255,110,30,1)", 0.22 + 0.08 * Math.sin(t * 11) + 0.05 * Math.sin(t * 23)); }
   g.restore();
   if (kind === "swirl") { const [x, y] = toScreen(0.52, 0.66); g.save(); g.translate(x, y); g.rotate(t * 0.6); g.globalAlpha = 0.25; g.strokeStyle = "#cfefff"; g.lineWidth = 6; for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(0, 0, 80 + i * 70, i, i + 2.2); g.stroke(); } g.restore(); }
@@ -210,8 +235,8 @@ async function render(t) {
   await READY;
   const S = TSHOT ? { t0: 0, t1: 4, x: TSHOT } : (SHOTS_T.find(s => t < s.t1) || SHOTS_T[SHOTS_T.length - 1]);
   const { t0, t1, x } = S, lt = t - t0, dur = t1 - t0, k = ease(seg(t, t0, t1));
-  setView(x.cam, k);
-  const sh = (x.shake || 0) * (x.flash ? 1 - seg(lt, 0, 1.2) * 0.6 : 1); const ox = Math.sin(t * 37) * sh * 2, oy = Math.cos(t * 31) * sh * 2;
+  setView(x.cam, k); FACE_RECTS = [];
+  const sh = x.hook ? 7 * Math.max(0, 1 - Math.abs(t - 1.05) / 0.25) : (x.shake || 0) * (x.flash ? 1 - seg(lt, 0, 1.2) * 0.6 : 1); const ox = Math.sin(t * 37) * sh * 2, oy = Math.cos(t * 31) * sh * 2;
   g.setTransform(1, 0, 0, 1, ox, oy); g.clearRect(-50, -50, CW + 100, CH + 100);
   g.filter = GRADES[x.grade] || "none";
   const bg = IMG["bg:" + x.bg]; g.drawImage(bg, VIEW.left, VIEW.top, CW / VIEW.z, CH / VIEW.z, -20, -20, CW + 40, CH + 40);
@@ -227,11 +252,14 @@ async function render(t) {
   if (x.ring) ring(x.ring, lt);
   for (const f of x.fx || []) if (!["swirl", "stars", "fireflick", "shake"].includes(f)) particles(f, t);
   // overlays
-  drawCaption(t); capEl.style.visibility = x.hook ? "hidden" : "visible";
-  hookEl.style.opacity = x.hook ? (1 - seg(t, 3.4, 3.8)).toFixed(3) : 0;
-  hookEl.querySelector(".l0").style.transform = `scale(${(0.6 + 0.4 * backOut(seg(t, 0, 0.25))).toFixed(3)})`;
-  hookEl.querySelector(".l2").style.transform = `scale(${(1 + 0.035 * Math.sin(t * 6)).toFixed(3)}) rotate(-2deg)`;
-  if (x.plate && lt > 0.2) { plateEl.querySelector(".n").textContent = x.plate[0]; plateEl.querySelector(".d").textContent = x.plate[1]; plateEl.querySelector(".d").style.display = x.plate[1] ? "" : "none"; const kk = seg(lt, 0.2, 0.5); plateEl.style.opacity = kk * (1 - seg(lt, 2.6, 3.0)); plateEl.style.transform = `translateX(-50%) scale(${(0.7 + 0.3 * backOut(kk)).toFixed(3)})`; } else plateEl.style.opacity = 0;
+  drawCaption(t); if (lastCap) place(capEl, lastCap.start, [612, 700, 780, 520, 430, 340], Math.min(520, [...capEl.children].reduce((a, e) => a + e.offsetWidth + 10, 20)), 44); capEl.style.visibility = x.hook ? "hidden" : "visible";
+  const hk = x.hook ? 1 - seg(lt, dur - 0.25, dur) : 0; hookEl.style.opacity = hk.toFixed(3); $("hookbg").style.opacity = hk.toFixed(3);
+  if (x.hook) { const k0 = seg(t, 0, 0.3); hookEl.querySelector(".l0").style.transform = `translateY(${(-120 * (1 - easeOut(k0))).toFixed(1)}px) scale(${(0.7 + 0.3 * backOut(k0) + 0.03 * Math.sin(t * 5)).toFixed(3)})`;
+    hookEl.querySelector(".l0 i").style.left = (((t * 0.8) % 1.6) * 260 - 60).toFixed(0) + "px";
+    HOOK_WORDS.forEach((e, i) => { const last = i === HOOK_WORDS.length - 1, a = 0.25 + i * 0.16 + (e.parentNode.classList.contains("q2") ? 0.15 : 0), kw = seg(t, a, a + 0.22);
+      const big = e.parentNode.classList.contains("q2"), sc = kw === 0 ? 0 : (big ? 1.6 - 0.6 * easeOut(kw) : 0.5 + 0.5 * backOut(kw));
+      e.style.opacity = kw > 0 ? 1 : 0; e.style.transform = `scale(${(sc * (big ? 1 + 0.04 * Math.sin(t * 7) : 1)).toFixed(3)}) rotate(${(last ? 8 * Math.sin(t * 5) : big ? -2 : 0).toFixed(1)}deg)`; }); }
+  if (x.plate && lt > 0.2) { plateEl.querySelector(".n").textContent = x.plate[0]; plateEl.querySelector(".d").textContent = x.plate[1]; plateEl.querySelector(".d").style.display = x.plate[1] ? "" : "none"; const kk = seg(lt, 0.2, 0.5); plateEl.style.opacity = kk * (1 - seg(lt, 2.6, 3.0)); place(plateEl, t0, [110, 30, 200, 300, 400], plateEl.offsetWidth, plateEl.offsetHeight); plateEl.style.transform = `translateX(-50%) scale(${(0.7 + 0.3 * backOut(kk)).toFixed(3)})`; } else plateEl.style.opacity = 0;
   drawChips(x.chips || [], t, t0, t1);
   if (x.title) { const k1 = seg(lt, 0.4, 0.8), k2 = seg(lt, 1.6, 2.0); titleEl.querySelector(".t1").style.opacity = k1; titleEl.querySelector(".t2").style.opacity = k2; titleEl.style.opacity = 1; } else titleEl.style.opacity = 0;
   const ek = x.end && ENDS[PART] ? seg(lt, 1.2, 1.5) : 0; endEl.style.opacity = ek; endEl.style.transform = `translateX(-50%) scale(${(0.6 + 0.4 * backOut(ek) + 0.04 * Math.sin(t * 6)).toFixed(3)})`;
