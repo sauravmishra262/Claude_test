@@ -35,13 +35,13 @@ const STORIES = {
 1: { hook: ["भीम भी ये पूँछ", "नहीं उठा पाए! 😳"], speak: { 3: "bhima", 4: "oldmonkey", 7: "bhima" },
  shots: () => { const H = (lt, t) => { hookBG("forest", 0.6, 0.72, 1.6);                       // clean hook: Bhima alone, straining at the tail
     longTail(1180, 1900, 880 + Math.sin(t * 30) * 4, 1470, t);
-    pp("bhima", { x: 420, y: 2180, s: 1.15, armL: [-0.9, 0.2], armR: [1.0, 0.9], turn: 0.5, look: [1, 0.3], brows: -1, blink: 0.4, mouth: 0.25, smile: -0.6, flush: 0.5, tilt: -0.06 }); topShade(); };
+    pp("bhima", { x: 420, y: 2180, s: 1.15, armL: [-0.9, 0.2], armR: [1.0, 0.9], turn: 0.5, look: [1, 0.3], brows: -1, blink: 0.4, mouth: 0.25, smile: -0.6, tilt: -0.06 }); topShade(); };
   return [
   [0, H],
   [2.5, (lt, t) => { drawBG("forest", 0.5, 0.62, 1.2); const pull = Math.sin(t * 26) * 6;       // the wide shot: a calm old monkey
     longTail(860, 1640, 420 + pull, 1500, t);
     pp("oldmonkey", { x: 860, y: 1700, s: 0.5, sit: 1, flip: 1, notail: 1, armL: [0.5, 1.9], armR: [0.4, 1.6], turn: 0.5, look: [1, 0], smile: 0.8, blink: 0.5 });
-    pp("bhima", { x: 260 + pull, y: 1760, s: 0.78, armL: [-1.2, 0.4], armR: [1.0, 0.9], turn: 0.5, look: [1, 0.4], brows: -1, flush: 0.7, smile: -0.5 }); sweat(260, 1050, t, 5); }],
+    pp("bhima", { x: 260 + pull, y: 1760, s: 0.78, armL: [-1.2, 0.4], armR: [1.0, 0.9], turn: 0.5, look: [1, 0.4], brows: -1, smile: -0.5 }); sweat(260, 1050, t, 5); }],
   [B(1), (lt, t) => { drawBG("forest", 0.3 + lt * 0.05, 0.6, 1.15); const step = Math.abs(Math.sin(lt * 6)) * 25;   // Bhima of the Mahabharata
     pp("bhima", { x: lerp(260, 520, lt / 2.4), y: 1780 - step, s: 0.9, hold: "gada", armL: [0.4, 0.3], armR: [0.5, 0.2], turn: 0.5, look: [1, 0], brows: 1, smile: 0.8 }); }],
   [B(2), (lt, t) => { drawBG("forest", 0.5, 0.64, 1.2);                                          // an old monkey, tail across the path
@@ -63,12 +63,12 @@ const STORIES = {
     pp("bhima", { x: 470, y: 2250, s: 1.35, armL: [0.4, 0.3], armR: [0.9, 1.6], turn: 0.4, look: [1, 0.5], brows: 1, mouth: 0.6 + 0.3 * Math.abs(Math.sin(t * 9)), smile: 1, tilt: -0.05 * Math.sin(t * 9) }); }],
   [T(5, 0.42), (lt, t) => { drawBG("forest", 0.55, 0.7, 1.6, 6); const tug = Math.sin(t * 22) * 8;  // one hand... nothing
     longTail(1180, 1450, 800 + tug, 1360, t);
-    pp("bhima", { x: 300 + tug, y: 2000, s: 1.05, armL: [0.4, 0.3], armR: [1.0, 0.9], turn: 0.5, look: [1, 0.4], brows: 2, flush: 0.4, smile: -0.2 }); qmark(560, 760, 0.9, t); }],
+    pp("bhima", { x: 300 + tug, y: 2000, s: 1.05, armL: [0.4, 0.3], armR: [1.0, 0.9], turn: 0.5, look: [1, 0.4], brows: 2, smile: -0.2 }); qmark(560, 760, 0.9, t); }],
   [B(6), (lt, t) => { H(lt, t); }],                                                              // both hands, sweating
   [T(6, 0.62), (lt, t) => { drawBG("forest", 0.5, 0.62, 1.2); const k = easeOut(seg(lt, 0, 0.5));  // falls on his back
     longTail(860, 1640, 420, 1560, t);
     pp("oldmonkey", { x: 860, y: 1700, s: 0.5, sit: 1, flip: 1, notail: 1, armL: [0.5, 1.9], armR: [0.4, 1.6], turn: 0.5, look: [1, 0.3], smile: 0.9, blink: 0.4 });
-    pp("bhima", { x: 300, y: 1800 + 30 * k, s: 0.78, sit: 1, armL: [0.9, 0.3], armR: [0.9, 0.3], turn: 0.3, look: [Math.sin(t * 6), Math.cos(t * 6)], eyes: 1.3, brows: 2, mouth: 0.5, smile: -0.3, flush: 0.5, tilt: 0.1 * Math.sin(t * 4) }); sweat(300, 1180, t, 5);
+    pp("bhima", { x: 300, y: 1800 + 30 * k, s: 0.78, sit: 1, armL: [0.9, 0.3], armR: [0.9, 0.3], turn: 0.3, look: [Math.sin(t * 6), Math.cos(t * 6)], eyes: 1.3, brows: 2, mouth: 0.5, smile: -0.3, tilt: 0.1 * Math.sin(t * 4) }); sweat(300, 1180, t, 5);
     for (let i = 0; i < 4; i++) sparkle(300 + Math.cos(t * 5 + i * 1.57) * 120, 1050 + Math.sin(t * 5 + i * 1.57) * 30, 22, "#ffe45a"); }],
   [B(7), (lt, t) => { drawBG("forest", 0.5, 0.64, 1.3);                                          // "Who are you, Lord?"
     pp("bhima", { x: 280, y: 1780, s: 0.82, sit: 1, armL: [1.0, 1.9], armR: [1.0, 1.9], turn: 0.5, look: [1, -0.2], brows: 2, smile: 0.2 });
