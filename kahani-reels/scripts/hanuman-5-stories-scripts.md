@@ -77,3 +77,10 @@ Every reel: action at second 0, a twist about every 10 s, one complete story, an
 8. राम जी बोले: "हनुमान, तुम्हारे जैसा भक्त कोई नहीं!"
 9. और वरदान दिया: "जो मंगलवार को तुम्हें सिंदूर चढ़ाएगा, उसके सारे कष्ट दूर होंगे।"
 10. इसीलिए आज भी हनुमान जी को सिंदूर चढ़ता है। कमेंट में लिखें: जय बजरंगबली!
+
+## Short SEO descriptions (Hindi + English, for all 5 reels)
+1. Bhima: भीम भी हनुमान जी की पूँछ क्यों नहीं उठा पाए? 😳 महाभारत की यह कम सुनी कहानी सिखाती है कि ताक़त पर घमंड कभी मत करो। पूरी कहानी 45 सेकंड में! 🙏 / Why couldn't mighty Bhima lift an old monkey's tail? A lesser-known Mahabharata story about pride and true strength. #हनुमान #भीम #महाभारत #HanumanJi #Bhima #Mahabharata #HindiStories #Shorts #JaiShreeRam
+2. Makardhwaj: ब्रह्मचारी हनुमान जी का बेटा? 😱 और वो भी दुश्मन की तरफ़! जानिए मकरध्वज के जन्म और पिता-पुत्र के युद्ध की अनसुनी कहानी। 🙏 / Did Hanuman have a son? The untold story of Makardhwaj, born from a fish, who fought his own father in Patala. #हनुमान #मकरध्वज #रामायण #HanumanJi #Makardhwaj #Ramayana #Ahiravan #Shorts #JaiShreeRam
+3. Panchmukhi: हनुमान जी ने 5 मुख वाला रूप क्यों लिया? 🔥 अहिरावण की जान पाँच दीयों में थी, और उन्हें एक साथ बुझाना था! पंचमुखी हनुमान की पूरी कहानी। 🙏 / Why does Hanuman have five faces? How Panchmukhi Hanuman defeated Ahiravan and saved Rama and Lakshmana. #पंचमुखीहनुमान #हनुमान #अहिरावण #PanchmukhiHanuman #HanumanJi #Ramayana #Shorts #JaiShreeRam
+4. Ramayana: हनुमान जी ने अपनी लिखी रामायण समुद्र में क्यों फेंक दी? 🌊 वाल्मीकि जी के आँसू और हनुमान जी के त्याग की अनसुनी कहानी। 🙏 / Hanuman wrote his own Ramayana, then threw it into the sea. Why? A rare story of humility and devotion. #हनुमान #रामायण #वाल्मीकि #HanumanJi #Ramayana #Valmiki #HindiStories #Shorts #JaiShreeRam
+5. Sindoor: हनुमान जी पूरे शरीर पर सिंदूर क्यों लगाते हैं? 🧡 माता सीता की एक बात और हनुमान जी की अनोखी भक्ति, जिसे देखकर श्री राम भी भावुक हो गए। 🙏 / Why is Hanuman covered in sindoor? The sweet story of Sita's answer and Hanuman's unmatched devotion to Rama. #हनुमान #सिंदूर #सीताराम #HanumanJi #Sindoor #Ramayana #Bhakti #Shorts #JaiShreeRam
