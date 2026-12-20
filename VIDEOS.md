@@ -55,6 +55,13 @@ Lesser-known myth stories as vertical reels. Ideas list (10 stories): `scripts/m
 | Barbarika | Short reel 9:16, 70 s, 3D toon | `myth-barbarika.html` | `out/myth-barbarika.mp4` | `scripts/myth-barbarika-script.md`, `voiceover/myth-barbarika/` (voice, timeline, Hindi SRT) | FINAL (new hook: name + "कृष्ण ने इसका सिर क्यों माँगा?"); cover `out/thumbnails/myth-barbarika-cover.png` |
 | Kacha | Short reel 9:16, 48 s, 3D toon | `myth-kacha.html` | `out/myth-kacha.mp4` | `scripts/myth-kacha-script.md`, `voiceover/myth-kacha/` | first version sent; cover `out/thumbnails/myth-kacha-cover.png` |
 
+## Topic: Kisse Kahani short reels
+Lesser-known Panchatantra-style fables (**not mythological**) for an **adult** audience, each ending with a "real life" line. Vertical 9:16, **about 30 s** (the owner's choice for this topic: longer videos get a lower hit rate). Ideas list (10 stories), format and 30-s structure: `kahani-reels/scripts/kissa-reels-ideas.md`. File prefix: `kissa-`. The old kids' reels are under "Panchatantra / kids' stories" above.
+
+| Video | Format | Page | Video file | Script / voice | Status |
+|---|---|---|---|---|---|
+| (none yet) | | | | | |
+
 ## Style tests (not for upload)
 | Test | Page | Video file | Result |
 |---|---|---|---|
