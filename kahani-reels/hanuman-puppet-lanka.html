@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>हनुमान लंका: puppet style (9:16)</title>
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; font-family: "Baloo 2", sans-serif; background: #000; }
+  #cv { position: absolute; inset: 0; width: 540px; height: 960px; }
+  .ov { position: absolute; pointer-events: none; }
+  #cap { left: 0; right: 0; top: 612px; text-align: center; font-weight: 800; font-size: 38px; line-height: 1.1; color: #fff; padding: 0 20px;
+         text-shadow: 0 3px 0 #2a1238, 0 -2px 0 #2a1238, 3px 0 0 #2a1238, -3px 0 0 #2a1238, 2px 2px 0 #2a1238, -2px 2px 0 #2a1238, 2px -2px 0 #2a1238, -2px -2px 0 #2a1238, 0 6px 14px rgba(0,0,0,.45); }
+  #cap .on { color: #ffd84a; }
+  #hookbg { left: 0; right: 0; top: 0; height: 400px; background: linear-gradient(rgba(20,5,30,.5), rgba(20,5,30,.2) 60%, rgba(20,5,30,0)); }
+  #hook { left: 0; right: 0; top: 70px; text-align: center; white-space: nowrap; }
+  #hook .l0 { position: relative; overflow: hidden; display: inline-block; margin-bottom: 6px; padding: 6px 34px 0; background: linear-gradient(#fff2a8, #ffc21a 55%, #f0a000); color: #8a0a1a; font-weight: 800; font-size: 46px; line-height: 1.15; border-radius: 34px; border: 4px solid #2a1238; box-shadow: 0 5px 0 #2a1238, 0 0 30px rgba(255,210,80,.8); }
+  #hook .l0 b { position: relative; z-index: 1; }
+  #hook .l0 i { position: absolute; top: -20px; bottom: -20px; width: 40px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); transform: skewX(-20deg); }
+  #hook .q { font-weight: 800; font-size: 56px; line-height: 1.12; }
+  #hook .q1 { color: #fff; text-shadow: 0 5px 0 #2a1238, 0 -4px 0 #2a1238, 5px 0 0 #2a1238, -5px 0 0 #2a1238, 4px 4px 0 #2a1238, -4px 4px 0 #2a1238, 4px -4px 0 #2a1238, -4px -4px 0 #2a1238, 0 10px 24px rgba(0,0,0,.6); }
+  #hook .q2 { color: #ffd84a; text-shadow: 0 5px 0 #8a0a1a, 0 -4px 0 #8a0a1a, 5px 0 0 #8a0a1a, -5px 0 0 #8a0a1a, 4px 4px 0 #8a0a1a, -4px 4px 0 #8a0a1a, 4px -4px 0 #8a0a1a, -4px -4px 0 #8a0a1a, 0 10px 24px rgba(0,0,0,.6), 0 0 34px rgba(255,200,60,.7); }
+  #endtag { left: 0; right: 0; top: 150px; text-align: center; opacity: 0; }
+  #endtag span { display: inline-block; padding: 8px 34px 2px; background: linear-gradient(#ff5a4a, #c8102e); color: #fff; font-weight: 800; font-size: 44px; border-radius: 30px; border: 4px solid #2a1238; box-shadow: 0 5px 0 #2a1238, 0 0 26px rgba(255,90,70,.7); transform: rotate(-3deg); }
+  #title { left: 0; right: 0; top: 120px; text-align: center; opacity: 0; font-weight: 800; font-size: 50px; line-height: 1.15; }
+  #title .a { color: #fff; text-shadow: 0 5px 0 #2a1238, 0 -4px 0 #2a1238, 5px 0 0 #2a1238, -5px 0 0 #2a1238, 4px 4px 0 #2a1238, -4px 4px 0 #2a1238, 4px -4px 0 #2a1238, -4px -4px 0 #2a1238; }
+  #title .b { color: #ffd84a; text-shadow: 0 5px 0 #8a0a1a, 0 -4px 0 #8a0a1a, 5px 0 0 #8a0a1a, -5px 0 0 #8a0a1a, 4px 4px 0 #8a0a1a, -4px 4px 0 #8a0a1a, 4px -4px 0 #8a0a1a, -4px -4px 0 #8a0a1a, 0 0 30px rgba(255,200,60,.7); }
+  #chip { position: absolute; font-weight: 800; font-size: 52px; color: #fff; opacity: 0; text-shadow: 0 4px 0 #2a1238, 0 -3px 0 #2a1238, 4px 0 0 #2a1238, -4px 0 0 #2a1238; }
+  #flash { inset: 0; background: #fff8e0; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="ov" id="flash"></div>
+  <div class="ov" id="hookbg"></div>
+  <div class="ov" id="hook"><div class="l0"><b>हनुमान</b><i></i></div><div class="q q1"></div><div class="q q2"></div></div>
+  <div class="ov" id="endtag"><span></span></div>
+  <div class="ov" id="title"><div class="a">शक्ति आपके अंदर है 💪</div><div class="b">जय श्री राम! 🙏</div></div>
+  <div class="ov" id="chip"></div>
+  <div class="ov" id="cap"></div>
+</div>
+<script src="lib/puppet.js"></script>
+<script src="lib/puppet-lanka-shots.js"></script>
+</body>
+</html>
