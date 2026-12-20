@@ -20,14 +20,22 @@ const tint = (col) => { g.fillStyle = col; g.fillRect(-40, -40, CW + 80, CH + 80
 // Rama and Lakshmana riding on Hanuman's shoulders (x, y = Hanuman's feet; s = Hanuman's scale)
 function riders(x, y, s, flip) { const d = flip ? -1 : 1; pp("rama", { x: x - 150 * s * d, y: y - 690 * s, s: 0.33 * s, sit: 1, flip, armL: [0.6, 0.4], armR: [1.2, 0.6], turn: 0.4, smile: 0.8 }); pp("lakshman", { x: x + 150 * s * d, y: y - 690 * s, s: 0.33 * s, sit: 1, flip, armL: [0.6, 0.4], armR: [1.2, 0.6], turn: 0.4, smile: 0.8 }); }
 
+// ------------------------------------------------------- CLEAN look (owner: "very cluttered, text not readable")
+// no rays / sparks / sweat / VS / shock lines / speed lines / question marks; every background slightly blurred so characters pop
+for (const f of ["shock", "sweat", "speedLines", "windLines", "vs", "clashSparks", "qmark", "bang", "rays", "sparkle"]) window[f] = () => {};
+const _drawBG = drawBG; window.drawBG = (n, u, v, z, b = 0) => _drawBG(n, u, v, z, Math.max(b, 4));
+// hook background: the scene, heavily blurred and darkened, so only the one character stands out
+function hookBG(n, u, v, z) { _drawBG(n, u, v, z, 16); g.fillStyle = "rgba(10,4,20,.25)"; g.fillRect(-40, -40, CW + 80, CH + 80); }
+// plain dark band over the top third so the hook text is always readable
+function topShade() { if (NOW > 4.3 && NOW < TL.duration - 1.7) return; const gr = g.createLinearGradient(0, 0, 0, 760); gr.addColorStop(0, "rgba(12,4,22,.85)"); gr.addColorStop(0.6, "rgba(12,4,22,.55)"); gr.addColorStop(1, "rgba(12,4,22,0)"); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = gr; g.fillRect(0, 0, CW, 760); g.restore(); }
+
 // ------------------------------------------------------- story configs: hook text, speakers (para -> who), shots, sound hits
 const STORIES = {
 // 1. Bhima and the old monkey's tail ------------------------------------------------------------------------
 1: { hook: ["भीम भी ये पूँछ", "नहीं उठा पाए! 😳"], speak: { 3: "bhima", 4: "oldmonkey", 7: "bhima" },
- shots: () => { const H = (lt, t) => { drawBG("forest", 0.6, 0.72, 1.9, 10);            // cold open: the strongest man can't lift a tail
-    longTail(1220, 1330 + Math.sin(t * 30) * 6, 540, 1590, t);
-    pp("bhima", { x: 330, y: 2200, s: 1.3, armL: [-1.2, 0.4], armR: [1.0, 0.9], turn: 0.5, look: [1, 0.3], brows: -1, blink: 0.55, mouth: 0.25, smile: -0.6, flush: 0.6 + 0.3 * Math.sin(t * 9), tilt: -0.08 + 0.03 * Math.sin(t * 25) });
-    sweat(330, 1000, t, 7); shock(1000, 1380, 110, t); };
+ shots: () => { const H = (lt, t) => { hookBG("forest", 0.6, 0.72, 1.6);                       // clean hook: Bhima alone, straining at the tail
+    longTail(1180, 1900, 880 + Math.sin(t * 30) * 4, 1470, t);
+    pp("bhima", { x: 420, y: 2180, s: 1.15, armL: [-0.9, 0.2], armR: [1.0, 0.9], turn: 0.5, look: [1, 0.3], brows: -1, blink: 0.4, mouth: 0.25, smile: -0.6, flush: 0.5, tilt: -0.06 }); topShade(); };
   return [
   [0, H],
   [2.5, (lt, t) => { drawBG("forest", 0.5, 0.62, 1.2); const pull = Math.sin(t * 26) * 6;       // the wide shot: a calm old monkey
@@ -83,10 +91,11 @@ const STORIES = {
 
 // 2. Makardhwaj, Hanuman's son ------------------------------------------------------------------------------
 2: { hook: ["हनुमान जी का बेटा?", "और वो भी दुश्मन! 😱"], speak: { 6: "makar", 7: "hanuman" },
- shots: () => { const H = (lt, t) => { drawBG("gate", 0.5, 0.62, 1.4, 6); const k = Math.sin(t * 7);   // cold open: father vs son
+ shots: () => { const H = (lt, t) => { hookBG("gate", 0.5, 0.62, 1.5);                         // clean hook: Makardhwaj alone, proud, with his spear
+    pp("makar", { x: 560, y: 2230, s: 1.3, flip: 1, hold: "spear", armL: [1.0, 1.4], armR: [0.5, 0.8], turn: 0.3, look: [0.5, 0], brows: 1, smile: 0.6, blink: 0, eyes: 1.1 }); topShade(); };
+  const H2 = (lt, t) => { drawBG("gate", 0.5, 0.62, 1.4, 6); const k = Math.sin(t * 7);              // father vs son (story middle)
     pp("hanuman", { x: 260 + k * 10, y: 1900, s: 0.92, hold: "gadaUp", armL: [0.6, 0.4], armR: [2.5, 0.3], turn: 0.5, look: [1, 0], brows: -1, smile: -0.2 });
-    pp("makar", { x: 820 - k * 10, y: 1900, s: 0.92, flip: 1, hold: "gadaUp", armL: [0.6, 0.4], armR: [2.5, 0.3], turn: 0.5, look: [1, 0], brows: -1, smile: -0.2 });
-    clashSparks(540, 870, t); vs(540, 1150, t); };
+    pp("makar", { x: 820 - k * 10, y: 1900, s: 0.92, flip: 1, hold: "gadaUp", armL: [0.6, 0.4], armR: [2.5, 0.3], turn: 0.5, look: [1, 0], brows: -1, smile: -0.2 }); };
   return [
   [0, H],
   [B(1), (lt, t) => { drawBG("fire", 0.5, 0.5, 1.1); cityFire(t, 1320); embers(t, 50);           // after burning Lanka
@@ -119,7 +128,7 @@ const STORIES = {
     pp("makar", { x: 600, y: 2330, s: 1.42, flip: 1, hold: "spear", armL: [1.0, 1.4], armR: [0.5, 0.8], turn: 0.5, look: [1, 0], brows: -1, smile: 0.2 }); }],
   [B(7), (lt, t) => { drawBG("gate", 0.3, 0.6, 2.2, 12);                                           // "My son?!"
     pp("hanuman", { x: 470, y: 2330, s: 1.45, armL: [0.4, 0.3], armR: [0.4, 0.3], turn: 0.4, look: [1, 0], eyes: 1.4, brows: 1, smile: -0.2 }); bang(860, 760, 0.8, t); }],
-  [T(7, 0.4), H],                                                                                   // father and son fight
+  [T(7, 0.4), H2],                                                                                  // father and son fight
   [T(7, 0.72), (lt, t) => { drawBG("gate", 0.5, 0.62, 1.3, 4); const k = Math.sin(t * 9);
     pp("makar", { x: 760, y: 1880 - Math.abs(k) * 40, s: 0.85, flip: 1, armL: [2.0, 0.6], armR: [2.4, 0.4], turn: 0.4, look: [1, 0], brows: -1, mouth: 0.5, rot: 0.1 * k });
     pp("hanuman", { x: 260, y: 1880, s: 0.85, hold: "gada", armL: [0.6, 0.3], armR: [1.9, 0.2], turn: 0.5, look: [1, 0], brows: -1, smile: 0 }); clashSparks(560, 1250, t); }],
@@ -138,9 +147,9 @@ const STORIES = {
 
 // 3. Panchmukhi Hanuman -------------------------------------------------------------------------------------
 3: { hook: ["हनुमान जी के", "5 मुख क्यों? 🔥"], speak: { 8: "ahiravan" },
- shots: () => { const H = (lt, t, hi = -1, blow = 0) => { drawBG("patala", 0.5, 0.5, 1.25, 4);   // cold open: five faces blazing
+ shots: () => { const H = (lt, t, hi = -1, blow = 0) => { hookBG("patala", 0.5, 0.5, 1.25);   // cold open: five faces blazing
     panchmukhi(540, 2050, 1.0, t, 4, hi, blow);
-    pp("hanuman", { x: 540, y: 2050, s: 1.0, armL: [1.2, 0.5], armR: [1.2, 0.5], turn: 0, look: [0, 0], brows: -1, smile: 0.3, eyes: 1.15, mouth: blow }); };
+    pp("hanuman", { x: 540, y: 2050, s: 1.0, armL: [1.2, 0.5], armR: [1.2, 0.5], turn: 0, look: [0, 0], brows: -1, smile: 0.3, eyes: 1.15, mouth: blow }); topShade(); };
   const lamps = (lit, t) => [[160, 1250], [920, 1250], [270, 1650], [810, 1650], [540, 1080]].forEach(([x, y], i) => { const l = typeof lit === "function" ? lit(i) : lit; diya(x, y, 0.9, t, l, i); if (l < 0.95 && l > 0) smoke(x, y - 80, 1 - l); });
   return [
   [0, H],
@@ -185,9 +194,12 @@ const STORIES = {
 
 // 4. Hanuman's own Ramayana, thrown into the sea --------------------------------------------------------------
 4: { hook: ["अपनी रामायण", "समुद्र में फेंकी? 🌊"], speak: { 4: "hanuman", 5: "sage", 8: "hanuman" },
- shots: () => { const H = (lt, t) => { drawBG("cliff", 0.35, 0.62, 1.35); const k = ((t * 0.55) % 1);   // cold open: hurling the rocks
+ shots: () => { const H = (lt, t) => { hookBG("cliff", 0.4, 0.6, 1.4);                          // clean hook: Hanuman lifts his Ramayana to throw it
+    slab(540, 1010 + Math.sin(t * 3) * 8, 1.05, 0, 1, t);
+    pp("hanuman", { x: 540, y: 2200, s: 1.2, armL: [2.8, 0.2], armR: [2.8, 0.2], turn: 0, look: [0, -0.1], brows: 1, smile: 0.7 }); topShade(); };
+  const H2 = (lt, t) => { drawBG("cliff", 0.35, 0.62, 1.35, 4); const k = ((t * 0.55) % 1);        // hurling the rocks (story middle)
     pp("hanuman", { x: 330, y: 1960, s: 1.12, armL: [0.8, 0.4], armR: [2.9 - k * 1.2, 0.2], turn: 0.5, look: [1, -0.2], brows: -1, smile: 0.4, mouth: 0.3 });
-    slab(lerp(620, 960, k), 900 - Math.sin(k * Math.PI) * 300 + k * 450, 1.0, k * 4, 1, t); splash(900, 1500, (t * 0.55 + 0.4) % 1); };
+    slab(lerp(620, 960, k), 900 - Math.sin(k * Math.PI) * 300 + k * 450, 1.0, k * 4, 1, t); };
   return [
   [0, H],
   [B(1), (lt, t) => { drawBG("himalaya", 0.6, 0.62, 1.15); const k = seg(lt, 0.3, 2.6);           // writing with his nails on the rocks
@@ -215,7 +227,7 @@ const STORIES = {
   [T(6, 0.55), (lt, t) => { drawBG("cliff", 0.3 + lt * 0.08, 0.55, 1.15); const run = Math.abs(Math.sin(lt * 8)) * 30;   // runs to the edge
     const x = lerp(100, 320, lt / 2.2); slab(x + 30, 760 - run, 0.8, 0, 1, t);
     pp("hanuman", { x, y: 1520 - run, s: 0.8, armL: [2.8, 0.2], armR: [2.8, 0.2], turn: 0.4, look: [1, -0.2], brows: -1, smile: 0.6 }); }],
-  [B(7), H],                                                                                         // and throws them into the sea!
+  [B(7), H2],                                                                                        // and throws them into the sea!
   [T(7, 0.55), (lt, t) => { drawBG("underwater", 0.5, 0.5, 1.1); const k = seg(lt, 0, 1.6);       // the Ramayana sinks forever
     slab(540, lerp(300, 1500, k), 1.3, k * 0.6, 1 - k * 0.7, t); slab(300, lerp(100, 1300, k), 0.8, -k * 0.5, 1 - k * 0.8, t); }],
   [B(8), (lt, t) => { drawBG("cliff", 0.4, 0.4, 2.0, 12); g.save(); g.globalAlpha = 0.35; pp("rama", { x: 540, y: 2050, s: 2.1, armL: [0.3, 0.3], armR: [1.4, 0.8], smile: 0.9 }); g.restore(); FACES.pop();   // "I only want Rama"
@@ -228,9 +240,8 @@ const STORIES = {
 
 // 5. Why Hanuman wears sindoor ------------------------------------------------------------------------------
 5: { hook: ["पूरे शरीर पर", "सिंदूर क्यों? 🧡"], speak: { 2: "hanuman", 3: "sita", 7: "rama", 8: "rama" },
- shots: () => { const H = (lt, t) => { drawBG("palace", 0.5, 0.55, 1.9, 10);                    // cold open: a sindoor explosion
-    powder(540, 1150, ((t + 0.1) % 1.3) / 1.3); powder(540, 1250, ((t + 0.75) % 1.3) / 1.3, "#ff8a1a"); glow(540, 1150, 500, "rgba(255,150,40,1)", 0.5);
-    pp("hanumanS", { x: 540, y: 2300, s: 1.4, armL: [2.6, 0.4], armR: [2.6, 0.4], turn: 0, look: [0, -0.1], eyes: 1.2, brows: 1, smile: 1, mouth: 0.5 }); };
+ shots: () => { const H = (lt, t) => { hookBG("palace", 0.5, 0.55, 1.6);                       // clean hook: orange Hanuman, big grin
+    pp("hanumanS", { x: 540, y: 2300, s: 1.4, armL: [1.0, 1.9], armR: [1.0, 1.9], turn: 0, look: [0, -0.1], eyes: 1.1, brows: 1, smile: 1 }); topShade(); };
   return [
   [0, H],
   [B(1), (lt, t) => { drawBG("palace", 0.5, 0.62, 1.2);                                           // one morning, Hanuman sees Sita
@@ -293,12 +304,12 @@ READY_TL.then(() => { for (const p of TL.paras) for (const s of p.subs) { const 
   for (let i = 1; i < CHUNKS.length; i++) if (CHUNKS[i - 1].end > CHUNKS[i].start) CHUNKS[i - 1].end = CHUNKS[i].start; });
 const capEl = document.getElementById("cap"), hookEl = document.getElementById("hook"), hookBg = document.getElementById("hookbg"), flashEl = document.getElementById("flash");
 let lastCap = null;
-const hits = b => FACES.some(f => b[0] < f[2] && b[2] > f[0] && b[1] < f[3] && b[3] > f[1]);
+const hits = b => FACES.some(f => b[0] < f[2] + 14 && b[2] > f[0] - 14 && b[1] < f[3] + 24 && b[3] > f[1] - 14);
 function caption(t) {
   const c = CHUNKS.find(x => t >= x.start - 0.05 && t < x.end);
-  if (c !== lastCap) { capEl.innerHTML = c ? c.words.map(w => `<span>${w}</span>`).join(" ") : ""; lastCap = c; capEl._y = null; }
+  if (c !== lastCap) { capEl.innerHTML = c ? c.words.map(w => `<span>${w}</span>`).join(" ") : ""; capEl.style.display = c ? "block" : "none"; lastCap = c; capEl._y = null; }
   if (!c) return; capEl.querySelectorAll("span").forEach((e, i) => e.className = t >= c.times[i] - 0.02 && (i + 1 >= c.times.length || t < c.times[i + 1]) ? "on" : "");
-  const w = [...capEl.children].reduce((a, e) => a + e.offsetWidth + 10, 20), box = y => [270 - w / 2, y - 6, 270 + w / 2, y + 50];
+  const w = capEl.offsetWidth, box = y => [270 - w / 2, y - 6, 270 + w / 2, y + 50];
   if (capEl._y == null || hits(box(capEl._y))) { capEl._y = [612, 700, 520, 780, 430, 850].find(y => !hits(box(y))) ?? 612; capEl.style.top = capEl._y + "px"; }
 }
 
@@ -308,14 +319,14 @@ async function render(t) {
   FACES = []; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW, CH);
   const si = SHOTS.findIndex((s, i) => i + 1 === SHOTS.length || t < SHOTS[i + 1][0]), S = SHOTS[si], lt = t - S[0];
   const punch = 0.06 * (1 - easeOut(seg(lt, 0, 0.35))), push = 1 + 0.03 * lt + punch;
-  const hit = HITS.find(a => t >= a && t < a + 0.45), sh = hit != null ? 16 * (1 - (t - hit) / 0.45) : (si === 0 || S[1] === SHOTS[0][1]) ? 4 : 0;
+  const hit = HITS.find(a => t >= a && t < a + 0.45), sh = hit != null ? 10 * (1 - (t - hit) / 0.45) : 0;
   g.setTransform(push, 0, 0, push, CW / 2 * (1 - push) + Math.sin(t * 50) * sh, CH / 2 * (1 - push) + Math.cos(t * 43) * sh);
   S[1](lt, t);
   g.setTransform(1, 0, 0, 1, 0, 0);
   const vg = g.createRadialGradient(CW / 2, CH / 2, CH * 0.35, CW / 2, CH / 2, CH * 0.75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(30,10,20,.35)"); g.fillStyle = vg; g.fillRect(0, 0, CW, CH);
   const hk = 1 - seg(t, 3.9, 4.25); hookEl.style.opacity = hk; hookBg.style.opacity = hk; hookEl.querySelector("i").style.left = (((t * 0.8) % 1.6) * 260 - 60).toFixed(0) + "px";
   hookEl.querySelector(".q2").style.filter = `brightness(${(1 + 0.12 * Math.sin(t * 4)).toFixed(3)})`;
-  const f = Math.max(0, ...FLASH.map(a => t >= a ? 0.28 * (1 - seg(t, a, a + 0.1)) : 0), ...HITS.map(a => t >= a && a > 0.1 ? 0.7 * (1 - seg(t, a, a + 0.3)) : 0));
+  const f = Math.max(0, ...HITS.map(a => t >= a && a > 0.1 ? 0.35 * (1 - seg(t, a, a + 0.25)) : 0));
   flashEl.style.opacity = f.toFixed(3);
   caption(t);
 }
