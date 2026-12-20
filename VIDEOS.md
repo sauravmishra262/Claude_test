@@ -46,6 +46,8 @@ Status: **FINAL** = delivered to the owner · sample = test or preview · reject
 | Video | Format | Page | Video file | Script / voice | Status |
 |---|---|---|---|---|---|
 | UPI is free, so how do UPI apps make money? | Short reel | `upi-free-money.html` | `out/upi-free-money-vo.mp4` (+ `.srt`) | `scripts/upi-free-money-voiceover.md` | FINAL |
+| How do IPL teams make money? (auction, TV rights, sponsors, tickets, merch, prize money, team value) | Short reel 9:16, 47.6 s; v4 = calm 2D cartoon: one or two slow camera moves per scene, cross-fades, one fixed caption card | `ipl-money/reel4.html` (scenes `ipl-money/scenes4.js`, characters `ipl-money/rig.js`; own folder, made outside the `lib/` kit) | `ipl-money/out/ipl_teams_money_reel_v4.mp4` (Kokoro female voice); `_v4_no_vo.mp4` (music + SFX only, for the owner's own voice); `_v4_silent.mp4` | `ipl-money/SCRIPT.md` (script, shot list, line times, facts, rebuild steps) | sent; owner adding their own voice |
+| IPL money, older versions | Short reel 9:16 | `ipl-money/reel.html`, `reel2.html`, `reel3.html` | `ipl-money/out/ipl_franchise_money_reel.mp4` (v1), `_v2.mp4`, `_v3.mp4`, `_v4_male.mp4` | same | rejected: v1 had no people; v2 static, basic scenes; v3 too busy, messy text; male Hindi Kokoro voice worse than the female one |
 
 ## Topic: Mythological short reels
 Lesser-known myth stories as vertical reels. Ideas list (10 stories): `scripts/myth-reels-ideas.md`. File prefix: `myth-`.
