@@ -84,3 +84,41 @@ Every reel: action at second 0, a twist about every 10 s, one complete story, an
 3. Panchmukhi: हनुमान जी ने 5 मुख वाला रूप क्यों लिया? 🔥 अहिरावण की जान पाँच दीयों में थी, और उन्हें एक साथ बुझाना था! पंचमुखी हनुमान की पूरी कहानी। 🙏 / Why does Hanuman have five faces? How Panchmukhi Hanuman defeated Ahiravan and saved Rama and Lakshmana. #पंचमुखीहनुमान #हनुमान #अहिरावण #PanchmukhiHanuman #HanumanJi #Ramayana #Shorts #JaiShreeRam
 4. Ramayana: हनुमान जी ने अपनी लिखी रामायण समुद्र में क्यों फेंक दी? 🌊 वाल्मीकि जी के आँसू और हनुमान जी के त्याग की अनसुनी कहानी। 🙏 / Hanuman wrote his own Ramayana, then threw it into the sea. Why? A rare story of humility and devotion. #हनुमान #रामायण #वाल्मीकि #HanumanJi #Ramayana #Valmiki #HindiStories #Shorts #JaiShreeRam
 5. Sindoor: हनुमान जी पूरे शरीर पर सिंदूर क्यों लगाते हैं? 🧡 माता सीता की एक बात और हनुमान जी की अनोखी भक्ति, जिसे देखकर श्री राम भी भावुक हो गए। 🙏 / Why is Hanuman covered in sindoor? The sweet story of Sita's answer and Hanuman's unmatched devotion to Rama. #हनुमान #सिंदूर #सीताराम #HanumanJi #Sindoor #Ramayana #Bhakti #Shorts #JaiShreeRam
+
+
+## SEO descriptions, set 2 (for the 3D toon versions)
+
+**1. Bhima & the old monkey's tail**
+```
+दुनिया का सबसे ताक़तवर योद्धा एक बूढ़े बंदर की पूँछ के आगे हार गया! 💪😳 वो बंदर कौन था? भीम और हनुमान जी की यह कहानी घमंड तोड़ देगी।
+The strongest warrior of the Mahabharata was beaten by an old monkey's tail. Who was that monkey? Watch till the end!
+#BhimaAndHanuman #HanumanKatha #MahabharataStory #भीमहनुमान #हनुमानकथा #3DAnimation #Shorts #BajrangBali
+```
+
+**2. Makardhwaj, Hanuman's son**
+```
+पसीने की एक बूँद, एक मछली... और जन्मा हनुमान जी का बेटा! 😱 पाताल में जब पिता और पुत्र आमने-सामने आए, तब क्या हुआ?
+One drop of sweat, a giant fish, and Hanuman's son was born. What happened when father and son met in battle?
+#MakardhwajStory #HanumanSon #PatalLok #मकरध्वजकथा #हनुमानपुत्र #3DAnimation #Shorts #BajrangBali
+```
+
+**3. Panchmukhi Hanuman**
+```
+पाँच दिशाओं में पाँच दीये, और एक ही साँस में सबको बुझाना था! 🔥 इसीलिए हनुमान जी बने पंचमुखी। नरसिंह, गरुड़, वराह और हयग्रीव का रहस्य।
+Five lamps in five directions, all to be blown out in one breath. The secret behind Panchmukhi Hanuman's five faces.
+#PanchmukhiHanuman #AhiravanVadh #HanumanSecrets #पंचमुखी #अहिरावणवध #3DAnimation #Shorts #BajrangBali
+```
+
+**4. Hanuman's own Ramayana**
+```
+वाल्मीकि से भी सुंदर रामायण हनुमान जी ने लिखी थी! 📜 फिर एक पल में उसे समुद्र में क्यों डुबो दिया? सच्ची भक्ति की सबसे बड़ी मिसाल।
+Hanuman wrote a Ramayana more beautiful than Valmiki's, then sank it in the sea. The greatest lesson in humility.
+#HanumadRamayana #ValmikiRamayana #HanumanBhakti #हनुमदरामायण #रामकथा #3DAnimation #Shorts #BajrangBali
+```
+
+**5. Why Hanuman wears sindoor**
+```
+एक चुटकी सिंदूर से श्री राम की उम्र बढ़ती है? तो हनुमान जी ने पूरा शरीर रंग लिया! 🧡😄 मंगलवार को सिंदूर चढ़ाने का असली कारण।
+If a pinch of sindoor blesses Rama, Hanuman decided to wear the whole pot! The real reason Hanuman is offered sindoor on Tuesdays.
+#HanumanSindoor #TuesdayHanuman #RamBhakt #हनुमानसिंदूर #मंगलवार #3DAnimation #Shorts #BajrangBali
+```
