@@ -94,3 +94,18 @@ Then they set his tail on fire… and the golden Lanka burned! 🔥🏰
 Lesson: your strength is always within you 💪
 Comment: Jai Bajrangbali 🙏
 #Hanuman #LankaDahan #Bajrangbali #JaiShreeRam #Ravana #Ramayana #Sundarkand #HinduMythology #IndianMythology #SanatanDharma #reels #reelsindia #mythology #kahani
+
+---
+# Short descriptions for the original flat series (`out/hanuman-part1/2/3-vo.mp4`)
+
+## Part 1
+हिंदी: सूरज को फल समझने वाले बजरंगबली अपनी ही ताकत कैसे भूल बैठे? 🤔 एक श्राप, जामवंत की एक बात, और समुद्र पार की उड़ान! लंका यात्रा, पार्ट 1। #हनुमान #रामायण #shorts
+English: The hero who once tried to swallow the sun… forgot his own strength? 🤔 One curse, one reminder from Jambavan, and a flight across the ocean! Journey to Lanka, Part 1. #Hanuman #Ramayana #shorts
+
+## Part 2
+हिंदी: बीच समुद्र में सुरसा ने रास्ता रोका, शर्त थी उसके मुँह में जाना! 😳 हनुमान जी की एक चतुराई और फिर अशोक वाटिका में सीता माता से भेंट। लंका यात्रा, पार्ट 2। #हनुमान #सुरसा #shorts
+English: A sea serpent blocks the way, and the only way past is through her mouth! 😳 One clever trick, then a secret meeting with Sita in Ashok Vatika. Journey to Lanka, Part 2. #Hanuman #Surasa #shorts
+
+## Part 3
+हिंदी: रावण ने आसन नहीं दिया, तो पूँछ से सिंहासन बना लिया! 😎 फिर पूँछ में लगी आग और धधक उठी सोने की लंका। 🔥 लंका यात्रा, आख़िरी पार्ट। #हनुमान #लंकादहन #shorts
+English: No seat in Ravana's court? Hanuman built his own, out of his tail! 😎 Then came the fire, and the golden city burned. 🔥 Journey to Lanka, final part. #Hanuman #LankaDahan #shorts
