@@ -46,3 +46,51 @@ Tip: post them 1 day apart, in order. Pin a comment on each: "पार्ट 2 
 सीख: शक्ति हमेशा आपके अंदर है 💪
 कमेंट में लिखें: जय बजरंगबली 🙏
 #हनुमान #लंकादहन #बजरंगबली #जयश्रीराम #रावण #रामायण #सुंदरकांड #Hanuman #LankaDahan #Bajrangbali #Ramayan #hindumythology #sanatandharma #reels #reelsindia #kahani
+
+---
+# English SEO
+
+## Part 1
+**YouTube title:** How Did Hanuman Forget His Own Powers? 🤔 | Journey to Lanka Part 1 #shorts
+**YouTube description:**
+As a child, Hanuman leapt at the sun, thinking it was a fruit! So why was the mightiest of all sitting silently by the sea, unaware of his own strength? A sage's curse, Jambavan's reminder, and the legendary leap across the ocean. Hanuman's Journey to Lanka, Part 1.
+👉 Subscribe for Part 2 and Part 3. Jai Shri Ram 🙏
+#Hanuman #JaiShreeRam #Ramayana #Bajrangbali #shorts #HinduMythology #IndianMythology #Ramayan #kahani
+**YouTube tags:** Hanuman, Hanuman story, Hanuman forgot his powers, Hanuman curse, Hanuman sun story, baby Hanuman, Jambavan, Hanuman leap to Lanka, Ramayana, Ramayana story, Sundarkand, Bajrangbali, Jai Shri Ram, Hindu mythology shorts, Indian mythology, mythology stories, Ramayan shorts
+**Instagram caption:**
+How did Hanuman forget his own powers? 🤔
+The one who leapt at the sun as a child… why was he sitting silently by the sea? 🌊
+Then Jambavan reminded him of one thing… and everything changed! 💪
+Comment: Jai Shri Ram 🙏
+Follow for Part 2 ✨
+#Hanuman #JaiShreeRam #Bajrangbali #Ramayana #Sundarkand #HinduMythology #IndianMythology #SanatanDharma #reels #reelsindia #mythology #kahani
+
+## Part 2
+**YouTube title:** How Did Hanuman Escape the Demon Surasa's Mouth? 😳 | Journey to Lanka Part 2 #shorts
+**YouTube description:**
+Mid-ocean, the serpent mother Surasa rose from the waves: "You must enter my mouth!" Hanuman grew bigger, and so did her mouth. Then one clever move changed everything! Next: the golden city of Lanka, Mother Sita in Ashok Vatika, and Lord Rama's ring. Hanuman's Journey to Lanka, Part 2.
+👉 Subscribe for Part 3. Jai Shri Ram 🙏
+#Hanuman #Surasa #Sita #Ramayana #shorts #HinduMythology #IndianMythology #JaiShreeRam #kahani
+**YouTube tags:** Hanuman, Hanuman and Surasa, Surasa story, Hanuman Surasa mouth, Ashok Vatika, Sita, Hanuman meets Sita, Rama's ring, golden Lanka, Sundarkand, Ramayana, Ramayana story, Jai Shri Ram, Hindu mythology shorts, Indian mythology, mythology stories, Ramayan shorts
+**Instagram caption:**
+How did Hanuman escape the demon's mouth? 😳
+Surasa said: "You must enter my mouth!" 🐍
+Hanuman grew bigger… her mouth grew even bigger… then one clever trick and game over! 🧠✨
+What would you have done? Comment below 👇
+Follow for Part 3 ✨
+#Hanuman #Surasa #Sita #AshokVatika #Ramayana #Sundarkand #JaiShreeRam #HinduMythology #IndianMythology #SanatanDharma #reels #reelsindia #mythology #kahani
+
+## Part 3
+**YouTube title:** Hanuman's Tail on Fire… and the Golden Lanka Burned! 🔥 | Journey to Lanka Part 3 #shorts
+**YouTube description:**
+In Ravana's court, Hanuman wasn't even offered a seat, so he coiled his tail into a seat taller than Ravana's throne! Furious, Ravana ordered his tail set on fire… and the whole golden city of Lanka went up in flames. And the lesson at the end: your strength is always within you. Hanuman's Journey to Lanka, the final part.
+👉 Subscribe for more untold mythology stories. Jai Shri Ram 🙏
+#Hanuman #LankaDahan #Ravana #Ramayana #shorts #HinduMythology #IndianMythology #JaiShreeRam #kahani
+**YouTube tags:** Hanuman, Lanka Dahan, Hanuman burns Lanka, Hanuman tail fire, Hanuman and Ravana, Ravana court, Hanuman tail seat, golden Lanka, Sundarkand, Ramayana, Ramayana story, Bajrangbali, Jai Shri Ram, Hindu mythology shorts, Indian mythology, mythology stories, Ramayan shorts
+**Instagram caption:**
+How did Hanuman's burning tail set Lanka on fire? 🔥
+Ravana didn't offer him a seat… so Hanuman built one with his tail, taller than the throne! 😎
+Then they set his tail on fire… and the golden Lanka burned! 🔥🏰
+Lesson: your strength is always within you 💪
+Comment: Jai Bajrangbali 🙏
+#Hanuman #LankaDahan #Bajrangbali #JaiShreeRam #Ravana #Ramayana #Sundarkand #HinduMythology #IndianMythology #SanatanDharma #reels #reelsindia #mythology #kahani
