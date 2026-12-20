@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>How IPL Franchises Make Money</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// ---------------------------------------------------------------------------
+// "How IPL franchises make money" – 1080x1920 reel, rendered frame-by-frame.
+// render(t) draws the frame at time t (seconds). Content is kept inside the
+// Instagram-safe centre band (roughly y 340-1420, x 120-950).
+// ---------------------------------------------------------------------------
+const W = 1080, H = 1920;
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let SHOW_SAFE = false;
+
+const GOLD = '#FFC83D', ORANGE = '#FF7A1A', PINK = '#FF3D81', CYAN = '#25E2D2',
+      BLUE = '#3D7BFF', GREEN = '#34E089', PURPLE = '#9B5CFF', NAVY = '#0B0F2E';
+const MUTED = 'rgba(255,255,255,0.78)';
+const TC = ['#FF3D81', '#FFC83D', '#3D7BFF', '#25E2D2', '#FF7A1A', '#9B5CFF', '#34E089', '#FF4B4B', '#F2F2F2', '#00A3FF'];
+
+// ---------- maths / easing ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, a, d) => clamp((t - a) / d);
+const eOut = t => 1 - Math.pow(1 - clamp(t), 3);
+const eIn = t => Math.pow(clamp(t), 3);
+const eIO = t => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const eBack = t => { t = clamp(t); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const eBackS = t => { t = clamp(t); const c1 = 1.3, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const eElastic = t => { t = clamp(t); if (t === 0 || t === 1) return t; return Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1; };
+const qb = (a, b, c, t) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * b + t * t * c;
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; }
+function mixC(h1, h2, t) {
+  const a = parseInt(h1.slice(1), 16), b = parseInt(h2.slice(1), 16);
+  const r = Math.round(lerp(a >> 16, b >> 16, t)), g = Math.round(lerp(a >> 8 & 255, b >> 8 & 255, t)), bl = Math.round(lerp(a & 255, b & 255, t));
+  return `rgb(${r},${g},${bl})`;
+}
+
+// ---------- seeded particle tables ----------
+const R = mulberry32(7);
+const PARTS = [...Array(46)].map(() => ({ x: R() * W, y: R() * H, s: 2 + R() * 4, v: 25 + R() * 50, a: .08 + R() * .25, ph: R() * 6.28 }));
+const BILLS = [...Array(16)].map(() => ({ vx: (R() - .5) * 1700, vy: -250 - R() * 550, r0: R() * 6, w: (R() - .5) * 10, d: R() * 0.5, sz: 90 + R() * 40 }));
+const RAIN = [...Array(26)].map(() => ({ x: 150 + R() * 780, d: R() * 1.6, v: 650 + R() * 600, r: 20 + R() * 18, sp: R() * 6, w: 3 + R() * 6 }));
+const CONF = [...Array(90)].map(() => ({ vx: (R() - .5) * 1700, vy: -500 - R() * 1400, c: TC[Math.floor(R() * TC.length)], r0: R() * 6, w: (R() - .5) * 16, sz: 10 + R() * 10 }));
+const TICKS = [...Array(12)].map((_, i) => ({ side: i % 2 ? 1 : -1, y0: 560 + R() * 760, d: 0.45 + i * 0.16, rot: R() * 6 }));
+const CROWD = [];
+(() => { const r = mulberry32(11); for (let k = 0; k < 6; k++) { const rx = 385 - k * 25, ry = 165 - k * 11; const n = Math.round(74 - k * 6); for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + k * 0.21; CROWD.push({ x: Math.cos(a) * rx, y: Math.sin(a) * ry, th: r(), c: TC[Math.floor(r() * TC.length)], ph: a }); } } })();
+
+// ---------- drawing primitives ----------
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function withT(x, y, s, rot, fn, alpha = 1) {
+  if (s <= 0.001 || alpha <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.scale(s, s); ctx.globalAlpha *= alpha; fn(); ctx.restore();
+}
+function star(x, y, r, n = 5) { ctx.beginPath(); for (let i = 0; i < n * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / n; const q = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } ctx.closePath(); }
+
+function txt(s, x, y, o = {}) {
+  const size = o.size || 60, weight = o.weight || 900;
+  const al = o.alpha ?? 1; if (al <= 0) return;
+  ctx.save(); ctx.globalAlpha *= al; ctx.translate(x, y); if (o.rot) ctx.rotate(o.rot);
+  let sc = o.scale ?? 1;
+  ctx.font = `${weight} ${size}px Inter`; ctx.letterSpacing = (o.ls || 0) + 'px';
+  if (o.maxW) { const w = ctx.measureText(s).width; if (w > o.maxW) sc *= o.maxW / w; }
+  ctx.scale(sc, sc); ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'middle';
+  if (o.shadow !== false) { ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fillText(s, 0, size * 0.075); if (o.stroke) { ctx.lineJoin = 'round'; ctx.lineWidth = o.strokeW || 8; ctx.strokeStyle = 'rgba(0,0,0,0.38)'; ctx.strokeText(s, 0, size * 0.075); } }
+  if (o.stroke) { ctx.lineJoin = 'round'; ctx.lineWidth = o.strokeW || 8; ctx.strokeStyle = o.stroke; ctx.strokeText(s, 0, 0); }
+  ctx.fillStyle = o.color || '#fff'; ctx.fillText(s, 0, 0); ctx.restore();
+}
+
+// Kinetic caption: words pop in one by one. Prefix a word with * (gold), ~ (cyan) or ! (pink).
+function popWords(str, cx, y, lt, t0, o = {}) {
+  const size = o.size || 72, gap = o.gap ?? 0.08, maxW = o.maxW || 840, lh = o.lh || 1.14, weight = o.weight || 900, base = o.color || '#fff';
+  ctx.font = `${weight} ${size}px Inter`; ctx.letterSpacing = '0px';
+  const words = str.split(' ').map(w => {
+    let c = base;
+    if (w[0] === '*') { c = GOLD; w = w.slice(1); } else if (w[0] === '~') { c = CYAN; w = w.slice(1); } else if (w[0] === '!') { c = PINK; w = w.slice(1); }
+    return { w, c, wd: ctx.measureText(w).width };
+  });
+  const sp = size * 0.27, lines = []; let cur = [], cw = 0;
+  for (const wd of words) { if (cur.length && cw + sp + wd.wd > maxW) { lines.push({ ws: cur, w: cw }); cur = []; cw = 0; } cw += (cur.length ? sp : 0) + wd.wd; cur.push(wd); }
+  if (cur.length) lines.push({ ws: cur, w: cw });
+  let i = 0;
+  lines.forEach((ln, li) => {
+    let x = cx - ln.w / 2; const ly = y + (li - (lines.length - 1) / 2) * size * lh;
+    ln.ws.forEach(wd => {
+      const st = o.times ? o.times[i] : t0 + i * gap; const p = prog(lt, st, 0.38);
+      if (p > 0) txt(wd.w, x + wd.wd / 2, ly + (1 - eOut(p)) * 34, { size, weight, color: wd.c, scale: size < 50 ? eOut(p) : eBackS(p), alpha: clamp(p * 3) * (o.alpha ?? 1) });
+      x += wd.wd + sp; i++;
+    });
+  });
+}
+
+function coin(x, y, r, spin = 0, a = 1) {
+  if (a <= 0) return;
+  const sx = Math.cos(spin); ctx.save(); ctx.translate(x, y); ctx.globalAlpha *= a; ctx.scale(Math.max(Math.abs(sx), 0.1), 1);
+  ctx.fillStyle = '#C98A0B'; ctx.beginPath(); ctx.arc(0, r * 0.1, r, 0, 7); ctx.fill();
+  ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#E8A817'; ctx.lineWidth = r * 0.12; ctx.beginPath(); ctx.arc(0, 0, r * 0.74, 0, 7); ctx.stroke();
+  ctx.fillStyle = '#B8780A'; ctx.font = `900 ${r * 1.05}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('₹', 0, r * 0.04);
+  ctx.restore();
+}
+function note(x, y, w, rot, a = 1) {
+  if (a <= 0) return; const h = w * 0.5; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha *= a;
+  ctx.fillStyle = '#18914F'; rr(-w / 2, -h / 2 + 4, w, h, w * 0.05); ctx.fill();
+  ctx.fillStyle = '#22B865'; rr(-w / 2, -h / 2, w, h, w * 0.05); ctx.fill();
+  ctx.strokeStyle = '#8BF5B8'; ctx.lineWidth = w * 0.03; rr(-w / 2 + w * 0.06, -h / 2 + w * 0.06, w - w * 0.12, h - w * 0.12, w * 0.03); ctx.stroke();
+  ctx.fillStyle = '#8BF5B8'; ctx.beginPath(); ctx.arc(0, 0, h * 0.28, 0, 7); ctx.fill();
+  ctx.fillStyle = '#18914F'; ctx.font = `900 ${h * 0.38}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('₹', 0, 1);
+  ctx.restore();
+}
+function coinBurst(x, y, lt, t0, n = 8, spread = 130) {
+  const p = lt - t0; if (p < 0 || p > 0.75) return; const q = eOut(p / 0.75);
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + t0 * 3; const d = 30 + q * spread; coin(x + Math.cos(a) * d, y + Math.sin(a) * d + q * q * 60, 15 * (1 - q * 0.4), p * 12 + i, 1 - eIn(q)); }
+}
+function sparkle(x, y, lt, t0, col = '#fff', len = 60, n = 10) {
+  const p = lt - t0; if (p < 0 || p > 0.45) return; const q = eOut(p / 0.45);
+  ctx.save(); ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.lineWidth = 7 * (1 - q); ctx.globalAlpha *= 1 - q;
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; const r0 = len * 0.6 + q * len, r1 = r0 + len * 0.5 * (1 - q); ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); ctx.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); ctx.stroke(); }
+  ctx.restore();
+}
+function plusMoney(x, y, lt, t0, label = '+₹', col = GOLD, size = 46) {
+  const p = lt - t0; if (p < 0 || p > 0.9) return; const q = p / 0.9;
+  txt(label, x, y - eOut(q) * 110, { size, color: col, alpha: 1 - eIn(q), scale: eBack(clamp(q * 3)) });
+}
+
+// ---------- icons (unit space ≈ 120 px) ----------
+function liveBadge(x, y) { ctx.fillStyle = '#FF3B3B'; rr(x, y, 34, 14, 4); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '900 10px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('LIVE', x + 17, y + 7.5); }
+function iconTV(col = BLUE) {
+  ctx.lineCap = 'round'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(0, -38); ctx.lineTo(-22, -62); ctx.moveTo(0, -38); ctx.lineTo(22, -62); ctx.stroke();
+  ctx.fillStyle = '#fff'; rr(-30, 38, 10, 14, 3); ctx.fill(); rr(20, 38, 10, 14, 3); ctx.fill();
+  ctx.fillStyle = '#D9DEFF'; rr(-60, -36, 120, 82, 12); ctx.fill();
+  ctx.fillStyle = '#fff'; rr(-60, -40, 120, 82, 12); ctx.fill();
+  ctx.fillStyle = col; rr(-52, -32, 104, 66, 7); ctx.fill();
+  ctx.fillStyle = '#2FAE55'; ctx.beginPath(); ctx.ellipse(0, 14, 44, 16, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#D9C38A'; rr(-4, 6, 8, 16, 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.beginPath(); ctx.moveTo(-9, -22); ctx.lineTo(13, -9); ctx.lineTo(-9, 4); ctx.closePath(); ctx.fill();
+  liveBadge(-48, -28);
+}
+function iconPhone(col = PINK) {
+  ctx.fillStyle = '#D9DEFF'; rr(-30, -51, 60, 110, 12); ctx.fill();
+  ctx.fillStyle = '#fff'; rr(-30, -55, 60, 110, 12); ctx.fill();
+  ctx.fillStyle = col; rr(-24, -45, 48, 84, 5); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.beginPath(); ctx.moveTo(-8, -12); ctx.lineTo(12, 0); ctx.lineTo(-8, 12); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = NAVY; ctx.beginPath(); ctx.arc(0, 47, 4, 0, 7); ctx.fill();
+  ctx.save(); ctx.scale(0.8, 0.8); liveBadge(-26, -52); ctx.restore();
+}
+function jerseyPath() {
+  ctx.beginPath(); ctx.moveTo(-18, -46); ctx.quadraticCurveTo(0, -30, 18, -46); ctx.lineTo(40, -40); ctx.lineTo(60, -14); ctx.lineTo(42, -2); ctx.lineTo(35, -12);
+  ctx.lineTo(35, 48); ctx.quadraticCurveTo(0, 52, -35, 48); ctx.lineTo(-35, -12); ctx.lineTo(-42, -2); ctx.lineTo(-60, -14); ctx.lineTo(-40, -40); ctx.closePath();
+}
+function iconJersey(col = '#1E4FD8', trim = GOLD, back = false) {
+  ctx.save(); jerseyPath(); ctx.fillStyle = col; ctx.fill(); ctx.clip();
+  const g = ctx.createLinearGradient(-60, 0, 60, 0); g.addColorStop(0, 'rgba(0,0,0,0.28)'); g.addColorStop(0.3, 'rgba(255,255,255,0.08)'); g.addColorStop(0.7, 'rgba(255,255,255,0.0)'); g.addColorStop(1, 'rgba(0,0,0,0.28)');
+  ctx.fillStyle = g; ctx.fillRect(-70, -60, 140, 120);
+  ctx.strokeStyle = trim; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(56, -20); ctx.lineTo(38, -8); ctx.moveTo(-56, -20); ctx.lineTo(-38, -8); ctx.stroke();
+  ctx.fillStyle = hexA(trim, 0.9); ctx.fillRect(31, -14, 4, 64); ctx.fillRect(-35, -14, 4, 64);
+  ctx.restore();
+  jerseyPath(); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.stroke();
+  ctx.strokeStyle = trim; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-18, -46); ctx.quadraticCurveTo(0, back ? -40 : -28, 18, -46); ctx.stroke();
+}
+function iconTicket(col = CYAN) {
+  ctx.save(); ctx.translate(0, 4); ctx.fillStyle = 'rgba(0,0,0,0.25)'; ticketPath(); ctx.fill(); ctx.restore();
+  ctx.fillStyle = col; ticketPath(); ctx.fill();
+  ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(25, -26); ctx.lineTo(25, 26); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = NAVY; ctx.font = '900 17px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('ADMIT', -15, -6); ctx.font = '900 12px Inter'; ctx.fillText('ONE', -15, 12);
+  star(41, 0, 9); ctx.fill();
+}
+function ticketPath() { ctx.beginPath(); ctx.moveTo(-55, -30); ctx.lineTo(55, -30); ctx.lineTo(55, -10); ctx.arc(55, 0, 10, -Math.PI / 2, Math.PI / 2, true); ctx.lineTo(55, 30); ctx.lineTo(-55, 30); ctx.lineTo(-55, 10); ctx.arc(-55, 0, 10, Math.PI / 2, -Math.PI / 2, true); ctx.closePath(); }
+function iconCap(col = ORANGE) {
+  ctx.fillStyle = mixC(col, '#000000', 0.35); ctx.beginPath(); ctx.ellipse(28, 12, 42, 11, 0.12, 0, 7); ctx.fill();
+  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-46, 12); ctx.bezierCurveTo(-46, -48, 46, -48, 46, 12); ctx.quadraticCurveTo(0, 20, -46, 12); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.beginPath(); ctx.moveTo(-40, 6); ctx.bezierCurveTo(-40, -38, -5, -40, -5, -34); ctx.bezierCurveTo(-20, -20, -24, 0, -22, 10); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, -33); ctx.quadraticCurveTo(10, -10, 8, 14); ctx.stroke();
+  ctx.fillStyle = mixC(col, '#000000', 0.2); ctx.beginPath(); ctx.arc(0, -34, 5, 0, 7); ctx.fill();
+  ctx.fillStyle = GOLD; star(-18, -10, 11); ctx.fill();
+}
+function iconTrophy() {
+  ctx.lineWidth = 7; ctx.strokeStyle = '#E0A214';
+  ctx.beginPath(); ctx.arc(-35, -24, 16, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
+  ctx.beginPath(); ctx.arc(35, -24, 16, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
+  const g = ctx.createLinearGradient(-36, 0, 36, 0); g.addColorStop(0, '#E09A10'); g.addColorStop(.38, '#FFE58A'); g.addColorStop(1, '#D88A06');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-37, -48); ctx.lineTo(37, -48); ctx.quadraticCurveTo(37, 8, 0, 14); ctx.quadraticCurveTo(-37, 8, -37, -48); ctx.fill();
+  ctx.fillRect(-6, 12, 12, 16); rr(-24, 26, 48, 10, 3); ctx.fill();
+  ctx.fillStyle = '#7A4A12'; rr(-31, 35, 62, 15, 4); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.75)'; star(0, -22, 12); ctx.fill();
+}
+function iconFlag(col = PINK, t = 0) {
+  ctx.strokeStyle = '#E6E6F0'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-42, -52); ctx.lineTo(-42, 56); ctx.stroke();
+  ctx.fillStyle = col; ctx.beginPath();
+  for (let i = 0; i <= 20; i++) { const x = -42 + i * 4.6; ctx.lineTo(x, -50 + Math.sin(t * 6 - i * 0.45) * 6 * (i / 20)); }
+  for (let i = 20; i >= 0; i--) { const x = -42 + i * 4.6; ctx.lineTo(x, 0 + Math.sin(t * 6 - i * 0.45) * 6 * (i / 20)); }
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = GOLD; star(6, -25 + Math.sin(t * 6 - 10 * 0.45) * 3, 12); ctx.fill();
+}
+function iconBat() {
+  ctx.save(); ctx.rotate(0.6);
+  ctx.fillStyle = '#2A2A3A'; rr(-6, -64, 12, 38, 5); ctx.fill();
+  ctx.strokeStyle = PINK; ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-6, -58 + i * 8); ctx.lineTo(6, -54 + i * 8); ctx.stroke(); }
+  ctx.fillStyle = '#C9A262'; ctx.beginPath(); ctx.moveTo(-9, -28); ctx.lineTo(9, -28); ctx.lineTo(16, -18); ctx.lineTo(16, 60); ctx.quadraticCurveTo(0, 66, -16, 60); ctx.lineTo(-16, -18); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#EBCB8B'; ctx.beginPath(); ctx.moveTo(-9, -28); ctx.lineTo(4, -28); ctx.lineTo(8, -18); ctx.lineTo(8, 62); ctx.quadraticCurveTo(-4, 64, -16, 60); ctx.lineTo(-16, -18); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#1E4FD8'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-10, 18); ctx.bezierCurveTo(-4, 4, 2, 30, 6, 12); ctx.bezierCurveTo(8, 4, 10, 26, 12, 20); ctx.stroke();
+  ctx.restore();
+}
+function shield(col) {
+  ctx.beginPath(); ctx.moveTo(0, -50); ctx.quadraticCurveTo(25, -38, 45, -40); ctx.quadraticCurveTo(48, 20, 0, 52); ctx.quadraticCurveTo(-48, 20, -45, -40); ctx.quadraticCurveTo(-25, -38, 0, -50); ctx.closePath();
+  ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#fff'; ctx.stroke();
+  ctx.fillStyle = col === '#F2F2F2' ? NAVY : '#fff'; star(0, -2, 18); ctx.fill();
+}
+
+// ---------- background / chrome ----------
+function bg(t, acc) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#080B22'); g.addColorStop(.5, '#151045'); g.addColorStop(1, '#080B22');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(540, 880); ctx.rotate(t * 0.07); ctx.globalAlpha = 0.045; ctx.fillStyle = '#fff';
+  for (let i = 0; i < 16; i++) { ctx.rotate(Math.PI * 2 / 16); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-95, 1500); ctx.lineTo(95, 1500); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+  const rg = ctx.createRadialGradient(540, 880, 0, 540, 880, 760); rg.addColorStop(0, hexA(acc, .36)); rg.addColorStop(1, hexA(acc, 0));
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#fff';
+  for (const p of PARTS) { const y = ((p.y - t * p.v) % H + H) % H; ctx.globalAlpha = p.a * (0.6 + 0.4 * Math.sin(t * 2 + p.ph)); ctx.beginPath(); ctx.arc(p.x + Math.sin(t + p.ph) * 20, y, p.s, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  const vg = ctx.createRadialGradient(540, 900, 450, 540, 900, 1250); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+}
+function chip(num, label, lt, col) {
+  const p = eBack(prog(lt, 0.05, 0.4)); if (p <= 0) return;
+  ctx.save(); ctx.translate(540, 372); ctx.scale(p, p);
+  ctx.font = '900 42px Inter'; ctx.letterSpacing = '3px'; const tw = ctx.measureText(label).width; ctx.letterSpacing = '0px';
+  const w = tw + 140, h = 84;
+  ctx.fillStyle = 'rgba(255,255,255,0.1)'; rr(-w / 2, -h / 2, w, h, 42); ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = hexA(col, 0.9); ctx.stroke();
+  ctx.fillStyle = col; ctx.beginPath(); ctx.arc(-w / 2 + 42, 0, 31, 0, 7); ctx.fill();
+  txt(num, -w / 2 + 42, 2, { size: 36, color: NAVY, shadow: false });
+  txt(label, -w / 2 + 88, 2, { size: 42, align: 'left', ls: 3, shadow: false });
+  ctx.restore();
+}
+
+// ======================= SCENES (lt = local time) =======================
+function S0(lt) { // Hook
+  const ex = eIn(prog(lt, 2.6, 0.32));
+  if (ex < 1) {
+    ctx.save(); ctx.globalAlpha = 1 - ex; ctx.translate(540, 880); ctx.scale(1 - ex * 0.35, 1 - ex * 0.35); ctx.translate(-540, -880);
+    for (const b of BILLS) { const p = lt - 1.3 - b.d; if (p < 0) continue; note(540 + b.vx * p, 880 + b.vy * p + 1300 * p * p, b.sz, b.r0 + b.w * p, 1 - clamp((p - 0.8) * 3)); }
+    popWords('IPL TEAMS SPEND', 540, 500, lt, 0.05, { size: 80, gap: 0.09 });
+    popWords('UP TO', 540, 592, lt, 0.32, { size: 48, color: MUTED });
+    const tp = eBack(prog(lt, 0.3, 0.5)); const rot = -0.05 + Math.sin(lt * 4) * 0.035 * (lt > 0.5 ? 1 : 0);
+    const val = Math.round(120 * eOut(prog(lt, 0.35, 0.9)));
+    withT(540, 880, tp, rot, () => {
+      ctx.strokeStyle = '#E6E6F0'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-245, 0); ctx.quadraticCurveTo(-330, -120, -270, -200); ctx.stroke();
+      ctx.save(); ctx.translate(0, 10); tagPath(); ctx.fillStyle = '#B77A06'; ctx.fill(); ctx.restore();
+      tagPath(); const g = ctx.createLinearGradient(0, -135, 0, 135); g.addColorStop(0, '#FFD966'); g.addColorStop(1, '#FFB61E'); ctx.fillStyle = g; ctx.fill();
+      ctx.fillStyle = '#151045'; ctx.beginPath(); ctx.arc(-245, 0, 20, 0, 7); ctx.fill();
+      txt(`₹${val} CR`, 45, -18, { size: 128, color: '#1A1240', shadow: false, maxW: 500 });
+      txt('PLAYER AUCTION PURSE', 45, 78, { size: 32, color: 'rgba(26,18,64,0.7)', shadow: false, ls: 2 });
+    });
+    sparkle(540, 880, lt, 1.25, GOLD, 330, 14);
+    popWords('ON PLAYERS. EVERY SEASON.', 540, 1130, lt, 1.2, { size: 60, gap: 0.12 });
+    ctx.restore();
+  }
+  if (lt > 2.85) {
+    coinRain(lt, 3.0);
+    popWords('SO HOW DO THEY', 540, 600, lt, 2.92, { size: 82, gap: 0.07 });
+    popWords('STILL MAKE', 540, 700, lt, 3.18, { size: 82, gap: 0.1 });
+    const s = eElastic(prog(lt, 3.4, 0.9)) * (1 + 0.035 * Math.sin(lt * 9));
+    txt('MONEY?', 540, 860, { size: 190, color: GOLD, scale: s, stroke: '#6A3300', strokeW: 12, maxW: 860, rot: -0.03 });
+    popWords("LET'S FOLLOW THE MONEY", 540, 1060, lt, 4.0, { size: 54, gap: 0.07, color: CYAN });
+    const a = prog(lt, 4.4, 0.3); if (a > 0) { const y = 1160 + Math.sin(lt * 10) * 12; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = CYAN; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(505, y - 20); ctx.lineTo(540, y + 15); ctx.lineTo(575, y - 20); ctx.stroke(); ctx.restore(); }
+  }
+}
+function tagPath() { ctx.beginPath(); ctx.moveTo(-310, 0); ctx.lineTo(-210, -135); ctx.arcTo(310, -135, 310, 135, 28); ctx.arcTo(310, 135, -210, 135, 28); ctx.lineTo(-210, 135); ctx.closePath(); }
+function coinRain(lt, t0, alpha = 1) {
+  for (const c of RAIN) { const p = lt - t0 - c.d; if (p < 0) continue; const y = 300 + p * c.v; if (y > 1600) continue; const a = clamp((1560 - y) / 250) * clamp(p * 5) * alpha * 0.85; coin(c.x + Math.sin(p * 2 + c.sp) * 30, y, c.r, p * c.w + c.sp, a); }
+}
+
+function S1(lt) { // 5 money machines
+  const s5 = eElastic(prog(lt, 0.0, 0.7));
+  txt('5', 540, 480, { size: 210, color: GOLD, scale: s5, stroke: '#6A3300', strokeW: 12, rot: Math.sin(lt * 5) * 0.05 });
+  popWords('MONEY MACHINES', 540, 645, lt, 0.12, { size: 84, gap: 0.1 });
+  const items = [[iconTV, BLUE, 'MEDIA', 1.15], [() => iconJersey('#1E4FD8', GOLD), PINK, 'SPONSORS', 1.25], [iconTicket, CYAN, 'TICKETS', 1.3], [iconCap, ORANGE, 'MERCH', 1.45], [iconTrophy, GOLD, 'WINNING', 1.45]];
+  const pos = [[250, 860], [540, 860], [830, 860], [395, 1120], [685, 1120]];
+  items.forEach((it, i) => {
+    const p = eBack(prog(lt, 0.35 + i * 0.13, 0.42)); if (p <= 0) return;
+    const [x, y0] = pos[i]; const y = y0 + Math.sin(lt * 3 + i) * 6;
+    withT(x, y, p, 0, () => {
+      ctx.fillStyle = hexA(it[1], 0.2); ctx.beginPath(); ctx.arc(0, 0, 108, 0, 7); ctx.fill();
+      ctx.lineWidth = 6; ctx.strokeStyle = it[1]; ctx.stroke();
+      withT(0, -4, it[3], 0, () => it[0](i === 3 ? ORANGE : it[1]));
+      ctx.fillStyle = it[1]; ctx.beginPath(); ctx.arc(78, -78, 28, 0, 7); ctx.fill();
+      txt(String(i + 1), 78, -76, { size: 34, color: NAVY, shadow: false });
+      txt(it[2], 0, 145, { size: 34, ls: 2 });
+    });
+  });
+}
+
+function S2(lt) { // Media rights
+  chip('1', 'MEDIA RIGHTS', lt, BLUE);
+  // Phase A – the big deal
+  const aOut = eIn(prog(lt, 2.95, 0.35));
+  if (aOut < 1) {
+    ctx.save(); ctx.globalAlpha = 1 - aOut;
+    for (const [dx, dy] of [[370, 600], [720, 600]]) {
+      for (let k = 0; k < 3; k++) { const r = ((lt * 1.1 + k / 3) % 1); if (lt < 0.3) continue; ctx.strokeStyle = hexA(CYAN, (1 - r) * 0.7); ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(dx, dy, 70 + r * 120, -2.4, -0.74); ctx.stroke(); }
+    }
+    withT(370, 650, 1.9 * eBack(prog(lt, 0.1, 0.45)), Math.sin(lt * 2) * 0.03, () => iconTV(BLUE));
+    withT(720, 655, 1.55 * eBack(prog(lt, 0.25, 0.45)), Math.sin(lt * 2 + 1) * 0.04, () => iconPhone(PINK));
+    for (let i = 0; i < 16; i++) { const st = 0.7 + i * 0.075, p = prog(lt, st, 0.45); if (p <= 0 || p >= 1) continue; const from = i % 2 ? [720, 700] : [370, 700]; coin(qb(from[0], 540, 540, p), qb(from[1], 720, 950, p), 22, p * 9 + i, 1 - eIn(p)); }
+    popWords('BROADCASTERS PAID BCCI', 540, 832, lt, 0.45, { size: 56, gap: 0.07 });
+    const c = eOut(prog(lt, 0.7, 1.3)); const v = Math.round(48390 * c).toLocaleString('en-IN');
+    const bump = lt > 2.0 ? 1 + 0.14 * Math.exp(-(lt - 2.0) * 7) : 1;
+    if (lt > 0.7) txt(`₹${v} CR`, 540, 962, { size: 136, color: GOLD, scale: bump * eBack(prog(lt, 0.7, 0.3)), maxW: 860, stroke: '#5A2D00', strokeW: 10 });
+    sparkle(540, 962, lt, 2.0, GOLD, 300, 14);
+    popWords('for 5 years of IPL (2023–27)', 540, 1085, lt, 1.6, { size: 46, weight: 700, color: MUTED, gap: 0.05 });
+    ctx.restore();
+  }
+  // Phase B – the split
+  const bOut = eIn(prog(lt, 5.45, 0.3));
+  if (lt > 3.1 && bOut < 1) {
+    ctx.save(); ctx.globalAlpha = 1 - bOut;
+    const ps = eBack(prog(lt, 3.1, 0.45)); const split = eOut(prog(lt, 3.75, 0.45));
+    withT(540, 640, ps, 0, () => {
+      ctx.fillStyle = hexA(GOLD, 0.25 * split); ctx.beginPath(); ctx.arc(28 * split, 0, 175, 0, 7); ctx.fill();
+      for (const side of [-1, 1]) {
+        ctx.save(); ctx.translate(side * split * 28, 0);
+        ctx.beginPath(); ctx.arc(0, 0, 155, side < 0 ? Math.PI / 2 : -Math.PI / 2, side < 0 ? Math.PI * 1.5 : Math.PI / 2); ctx.closePath();
+        ctx.fillStyle = side < 0 ? mixC('#3D7BFF', '#3A3F78', split) : mixC('#3D7BFF', '#FFC83D', split); ctx.fill();
+        ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.stroke();
+        ctx.restore();
+      }
+      txt('CENTRAL', 0, -36, { size: 34, alpha: 1 - split, ls: 3 });
+      txt('POOL', 0, 18, { size: 70, alpha: 1 - split });
+      txt('50%', -28 - 72, 0, { size: 60, alpha: split });
+      txt('50%', 28 + 72, 0, { size: 60, color: '#2A1400', alpha: split, shadow: false });
+    });
+    popWords('BCCI KEEPS', 400, 852, lt, 3.95, { size: 40, color: MUTED });
+    popWords('*TEAMS *GET', 690, 852, lt, 4.05, { size: 40 });
+    const bp = [200, 370, 540, 710, 880];
+    for (let i = 0; i < 10; i++) {
+      const x = bp[i % 5], y = i < 5 ? 1005 : 1145;
+      const arr = 4.25 + i * 0.09 + 0.5; const bump = lt > arr ? 1 + 0.25 * Math.exp(-(lt - arr) * 9) : 1;
+      withT(x, y, 0.88 * eBack(prog(lt, 3.55 + i * 0.04, 0.4)) * bump, 0, () => shield(TC[i]));
+      const p = prog(lt, 4.25 + i * 0.09, 0.5); if (p > 0 && p < 1) coin(qb(640, (640 + x) / 2, x, p), qb(660, 620, y, p), 20, p * 10, 1);
+      sparkle(x, y, lt, arr, '#fff', 50, 8);
+    }
+    popWords('HALF IS SHARED AMONG *ALL *10 *TEAMS', 540, 1300, lt, 4.4, { size: 58, gap: 0.07 });
+    ctx.restore();
+  }
+  // Phase C – biggest slice
+  if (lt > 5.7) {
+    const p = eOut(prog(lt, 5.8, 1.0)), sp = eBack(prog(lt, 5.75, 0.4));
+    withT(540, 720, sp, 0, () => {
+      ctx.lineWidth = 82; ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.arc(0, 0, 200, 0, 7); ctx.stroke();
+      ctx.strokeStyle = GOLD; ctx.beginPath(); ctx.arc(0, 0, 200, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 0.6 * p); ctx.stroke();
+      txt('~' + Math.round(60 * p) + '%', 0, 0, { size: 120, color: GOLD, stroke: '#5A2D00', strokeW: 8 });
+    });
+    popWords('THE *BIGGEST SLICE', 540, 1030, lt, 6.2, { size: 78, gap: 0.1 });
+    popWords("OF A TEAM'S INCOME", 540, 1125, lt, 6.5, { size: 60, gap: 0.07 });
+    popWords('(The central pool also gets title-sponsor money)', 540, 1240, lt, 7.0, { size: 36, weight: 700, color: MUTED, gap: 0.02, maxW: 840 });
+  }
+}
+
+function patch(x, y, w, h, label, p, col = PINK, rot = 0) {
+  if (p <= 0) return; const s = eBack(p);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ctx.fillStyle = 'rgba(0,0,0,0.25)'; rr(-w / 2, -h / 2 + 1.2, w, h, h * 0.22); ctx.fill();
+  ctx.fillStyle = '#fff'; rr(-w / 2, -h / 2, w, h, h * 0.22); ctx.fill();
+  txt(label, 0, h * 0.04, { size: h * 0.62, color: col, shadow: false, maxW: w * 0.86 });
+  ctx.restore();
+}
+function S3(lt) { // Sponsors
+  chip('2', 'SPONSORS', lt, PINK);
+  const flip = eIO(prog(lt, 2.2, 0.6)); const sx = Math.cos(flip * Math.PI); const back = sx < 0;
+  const js = 5.0 * eBack(prog(lt, 0.1, 0.5)); const bob = Math.sin(lt * 2.5) * 8; const cy = 790 + bob;
+  if (js > 0.01) {
+    ctx.save(); ctx.translate(540, cy); ctx.scale(js * Math.max(Math.abs(sx), 0.02), js);
+    iconJersey('#1E4FD8', GOLD, back);
+    if (!back) {
+      patch(0, 6, 54, 20, 'YOUR BRAND', prog(lt, 0.6, 0.35), PINK);
+      patch(-47, -24, 17, 10, 'AD', prog(lt, 1.1, 0.3), ORANGE, -0.6);
+      patch(47, -24, 17, 10, 'AD', prog(lt, 1.25, 0.3), ORANGE, 0.6);
+      patch(18, -31, 15, 7, 'KIT', prog(lt, 1.5, 0.3), BLUE);
+    } else {
+      patch(0, -31, 42, 9, 'BACK SPONSOR', prog(lt, 2.95, 0.3), PINK);
+      txt('MONEY', 0, -12, { size: 11, shadow: false, ls: 1 });
+      txt('₹', 0, 20, { size: 40, color: GOLD, shadow: false });
+    }
+    ctx.restore();
+  }
+  for (const [x, y, t0] of [[540, cy + 30, 0.6], [305, cy - 120, 1.1], [775, cy - 120, 1.25], [630, cy - 155, 1.5], [540, cy - 155, 2.95]]) { coinBurst(x, y, lt, t0, 8, 140); plusMoney(x, y - 50, lt, t0 + 0.05, '+₹'); }
+  const capA = 1 - prog(lt, 3.35, 0.2);
+  if (capA > 0) popWords('FRONT. SLEEVES. BACK.', 540, 1225, lt, 0, { size: 70, times: [0.6, 1.1, 2.95], alpha: capA });
+  if (lt > 3.4) {
+    popWords('EVERY INCH IS *SOLD', 540, 1225, lt, 3.45, { size: 82, gap: 0.1 });
+    popWords('to brands, for crores', 540, 1322, lt, 3.9, { size: 46, weight: 700, color: MUTED, gap: 0.06 });
+  }
+  const st = prog(lt, 4.35, 0.25);
+  if (st > 0) {
+    const s = lerp(2.6, 1, eOut(st)); ctx.save(); ctx.translate(540, 800); ctx.rotate(-0.2); ctx.scale(s, s); ctx.globalAlpha = clamp(st * 2);
+    ctx.lineWidth = 14; ctx.strokeStyle = '#FF3B3B'; rr(-230, -85, 460, 170, 26); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,59,59,0.18)'; ctx.fill();
+    txt('SOLD!', 0, 4, { size: 130, color: '#FF3B3B', shadow: false, ls: 6 });
+    ctx.restore();
+  }
+}
+
+function stadium(lt) {
+  const on = lt > 0.35 && !(lt < 0.62 && Math.sin(lt * 90) > 0.2);
+  for (const fx of [-370, 370]) {
+    ctx.strokeStyle = '#5B638F'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(fx, -40); ctx.lineTo(fx, -255); ctx.stroke();
+    ctx.fillStyle = '#5B638F'; rr(fx - 40, -300, 80, 48, 6); ctx.fill();
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { ctx.fillStyle = on ? '#FFF6C8' : '#2B3160'; ctx.beginPath(); ctx.arc(fx - 27 + i * 18, -287 + j * 22, 7, 0, 7); ctx.fill(); }
+    if (on) { const g = ctx.createRadialGradient(fx, -276, 0, fx, -276, 200); g.addColorStop(0, 'rgba(255,246,200,0.55)'); g.addColorStop(1, 'rgba(255,246,200,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(fx, -276, 200, 0, 7); ctx.fill(); }
+  }
+  ctx.fillStyle = '#121741'; ctx.beginPath(); ctx.ellipse(0, 55, 410, 185, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#1B2156'; ctx.fillRect(-410, 0, 820, 55);
+  ctx.fillStyle = '#2A3275'; ctx.beginPath(); ctx.ellipse(0, 0, 410, 185, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.fillStyle = '#1D235C'; ctx.beginPath(); ctx.ellipse(0, 0, 398, 176, 0, 0, 7); ctx.fill();
+  const f = prog(lt, 0.3, 1.8);
+  for (const d of CROWD) { if (d.th > f) continue; const wave = Math.max(0, Math.sin(lt * 5 - d.ph * 2)); ctx.fillStyle = d.c; ctx.beginPath(); ctx.arc(d.x, d.y - wave * 6 * (lt > 2 ? 1 : 0), 6.5, 0, 7); ctx.fill(); }
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, 235, 95, 0, 0, 7); ctx.fillStyle = '#2FAE55'; ctx.fill(); ctx.clip();
+  ctx.fillStyle = '#39C062'; for (let i = -6; i < 6; i += 2) ctx.fillRect(i * 40, -100, 40, 200);
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 0, 222, 88, 0, 0, 7); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(0, 0, 125, 50, 0, 0, 7); ctx.stroke();
+  ctx.fillStyle = '#D9C38A'; rr(-13, -36, 26, 72, 3); ctx.fill();
+}
+function S4(lt) { // Tickets
+  chip('3', 'TICKETS', lt, CYAN);
+  withT(540, 770, eBack(prog(lt, 0.05, 0.5)), 0, () => stadium(lt));
+  for (const tk of TICKS) {
+    const p = prog(lt, tk.d, 0.75); if (p <= 0 || p >= 1) continue; const q = eIO(p);
+    const x0 = tk.side < 0 ? -120 : 1200; const x = qb(x0, 540 + tk.side * -60, 540, q), y = qb(tk.y0, tk.y0 - 300, 770, q);
+    withT(x, y, lerp(1.1, 0.3, q), tk.rot + p * 6 * tk.side, () => iconTicket(CYAN), 1 - eIn(clamp((p - 0.7) / 0.3)));
+    sparkle(540, 770, lt, tk.d + 0.75, GOLD, 40, 6);
+  }
+  const hs = eElastic(prog(lt, 2.1, 0.8));
+  if (hs > 0) withT(540, 770, hs, -0.08, () => { ctx.fillStyle = 'rgba(0,0,0,0.35)'; rr(-235, -52, 470, 112, 24); ctx.fill(); ctx.fillStyle = PINK; rr(-235, -58, 470, 112, 24); ctx.fill(); txt('HOUSEFULL!', 0, -2, { size: 66, shadow: false, ls: 2 }); });
+  for (let i = 0; i < 7; i++) {
+    const x = 540 + (i - 3) * 100, y = 1090, st = 0.9 + i * 0.18; const p = prog(lt, st, 0.3);
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.beginPath(); ctx.arc(x, y, 36, 0, 7); ctx.stroke();
+    if (p > 0) withT(x, y, eBack(p), 0, () => { ctx.fillStyle = CYAN; ctx.beginPath(); ctx.arc(0, 0, 36, 0, 7); ctx.fill(); txt(String(i + 1), 0, 2, { size: 38, color: NAVY, shadow: false }); });
+  }
+  popWords('*7 HOME MATCHES EVERY SEASON', 540, 1180, lt, 1.0, { size: 50, gap: 0.08, maxW: 900 });
+  popWords('HOME TEAM KEEPS ~MOST OF THE GATE MONEY', 540, 1315, lt, 3.0, { size: 54, gap: 0.07, maxW: 800 });
+}
+
+function S5(lt) { // Merchandise
+  chip('4', 'MERCHANDISE', lt, ORANGE);
+  const cards = [[345, 680, 'JERSEYS', () => iconJersey(PINK, '#fff'), 1.65], [735, 680, 'CAPS', () => iconCap(ORANGE), 1.9], [345, 965, 'FLAGS', () => iconFlag(CYAN, lt), 1.5], [735, 965, 'SIGNED BATS', iconBat, 1.45]];
+  cards.forEach(([x, y, label, fn, s], i) => {
+    const p = eBack(prog(lt, 0.15 + i * 0.15, 0.42)); if (p <= 0) return;
+    const fy = Math.sin(lt * 3 + i * 1.3) * 7;
+    withT(x, y, p, 0, () => {
+      ctx.fillStyle = 'rgba(255,255,255,0.08)'; rr(-170, -125, 340, 250, 30); ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.stroke();
+      withT(0, -18 + fy, s, 0, fn);
+      txt(label, 0, 95, { size: 32, ls: 2 });
+      if (i === 0) {
+        const so = prog(lt, 2.9, 0.3);
+        if (so > 0) { ctx.save(); rr(-170, -125, 340, 250, 30); ctx.clip(); ctx.translate(95, -65); ctx.rotate(0.62); ctx.scale(1, eBack(so)); ctx.fillStyle = '#FF3B3B'; ctx.fillRect(-170, -26, 340, 52); txt('SOLD OUT', 0, 2, { size: 30, shadow: false, ls: 2 }); ctx.restore(); }
+      }
+    });
+    const tg = eBack(prog(lt, 0.55 + i * 0.15, 0.35));
+    withT(x + 128, y - 100, tg, 0.18, () => { ctx.fillStyle = GOLD; rr(-48, -26, 96, 52, 26); ctx.fill(); txt('₹₹', 0, 2, { size: 32, color: NAVY, shadow: false }); });
+    for (let k = 0; k < 4; k++) plusMoney(x - 60, y - 60, lt, 1.0 + i * 0.22 + k * 0.95, '+₹', GOLD, 40);
+  });
+  popWords('FANS *PAY TO WEAR THEIR LOYALTY', 540, 1250, lt, 1.25, { size: 66, gap: 0.09, maxW: 740 });
+}
+
+function S6(lt) { // Winning + growth
+  chip('5', 'WINNING + GROWTH', lt, GOLD);
+  const aOut = eIn(prog(lt, 3.1, 0.3));
+  if (aOut < 1) {
+    ctx.save(); ctx.globalAlpha = 1 - aOut;
+    const rp = eOut(prog(lt, 0.1, 0.5));
+    ctx.save(); ctx.translate(540, 700); ctx.rotate(lt * 0.5); ctx.globalAlpha *= 0.22 * rp; ctx.fillStyle = GOLD;
+    for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-40, 330); ctx.lineTo(40, 330); ctx.closePath(); ctx.fill(); }
+    ctx.restore();
+    const ty = lerp(1150, 700, eOut(prog(lt, 0.1, 0.6)));
+    const gl = ctx.createRadialGradient(540, ty, 0, 540, ty, 260); gl.addColorStop(0, hexA(GOLD, 0.45 * rp)); gl.addColorStop(1, hexA(GOLD, 0)); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(540, ty, 260, 0, 7); ctx.fill();
+    withT(540, ty, 3.2 * (lt > 0.7 ? 1 + 0.08 * Math.exp(-(lt - 0.7) * 6) : 1), Math.sin(lt * 2) * 0.03, iconTrophy);
+    for (const c of CONF) { const p = lt - 0.65; if (p < 0) break; const x = 540 + c.vx * p * 0.8, y = 640 + c.vy * p * 0.8 + 900 * p * p; if (y > 1500) continue; ctx.save(); ctx.translate(x, y); ctx.rotate(c.r0 + c.w * p); ctx.scale(1, Math.cos(p * 8 + c.r0)); ctx.fillStyle = c.c; ctx.globalAlpha *= 1 - clamp((p - 2) * 2); ctx.fillRect(-c.sz / 2, -c.sz / 4, c.sz, c.sz / 2); ctx.restore(); }
+    popWords('CHAMPIONS TAKE HOME', 540, 1035, lt, 0.8, { size: 60, gap: 0.08 });
+    const v = Math.round(20 * eOut(prog(lt, 1.0, 0.8)));
+    if (lt > 1.0) txt(`₹${v} CRORE`, 540, 1150, { size: 128, color: GOLD, stroke: '#5A2D00', strokeW: 10, scale: eBack(prog(lt, 1.0, 0.3)) * (lt > 1.8 ? 1 + 0.12 * Math.exp(-(lt - 1.8) * 7) : 1), maxW: 860 });
+    popWords('Runner-up gets ₹12.5 Cr', 540, 1265, lt, 1.95, { size: 40, weight: 700, color: MUTED, gap: 0.05 });
+    ctx.restore();
+  }
+  if (lt > 3.3) {
+    popWords('TEAM VALUES KEEP', 540, 482, lt, 3.4, { size: 62, gap: 0.08 });
+    popWords('!EXPLODING', 540, 570, lt, 3.62, { size: 92 });
+    const ox = 190, oy = 1090, cw = 700, ch = 400; const ap = eOut(prog(lt, 3.5, 0.4));
+    ctx.save(); ctx.globalAlpha = ap;
+    ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.lineWidth = 2; for (let i = 1; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(ox, oy - i * ch / 4); ctx.lineTo(ox + cw, oy - i * ch / 4); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(ox, oy - ch - 20); ctx.lineTo(ox, oy); ctx.lineTo(ox + cw + 10, oy); ctx.stroke();
+    txt('2008', ox + 10, oy + 38, { size: 32, color: MUTED, shadow: false, weight: 800 });
+    txt('TODAY', ox + cw - 30, oy + 38, { size: 32, color: MUTED, shadow: false, weight: 800 });
+    ctx.restore();
+    const q = eIO(prog(lt, 3.8, 1.5)); const N = 70; const pts = [];
+    for (let i = 0; i <= N * q; i++) { const u = i / N; const f = 0.04 + 0.92 * Math.pow(u, 2.5) + Math.sin(u * 23) * 0.018 * u; pts.push([ox + u * cw, oy - f * ch]); }
+    if (pts.length > 1) {
+      const last = pts[pts.length - 1];
+      const ag = ctx.createLinearGradient(0, oy - ch, 0, oy); ag.addColorStop(0, hexA(GOLD, 0.45)); ag.addColorStop(1, hexA(GOLD, 0));
+      ctx.fillStyle = ag; ctx.beginPath(); ctx.moveTo(ox, oy); pts.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(last[0], oy); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 12; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+      const prev = pts[Math.max(0, pts.length - 4)]; const ang = Math.atan2(last[1] - prev[1], last[0] - prev[0]);
+      const pulse = 1 + 0.25 * Math.sin(lt * 10);
+      ctx.fillStyle = hexA(GOLD, 0.35); ctx.beginPath(); ctx.arc(last[0], last[1], 30 * pulse, 0, 7); ctx.fill();
+      ctx.save(); ctx.translate(last[0], last[1]); ctx.rotate(ang); ctx.fillStyle = GOLD; ctx.beginPath(); ctx.moveTo(34, 0); ctx.lineTo(-12, -26); ctx.lineTo(-12, 26); ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+    const cp = eBack(prog(lt, 5.35, 0.45));
+    withT(540, 1270, cp, 0, () => {
+      ctx.fillStyle = 'rgba(0,0,0,0.3)'; rr(-410, -92, 820, 196, 30); ctx.fill();
+      ctx.fillStyle = '#221A5C'; rr(-410, -98, 820, 196, 30); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = hexA(GOLD, 0.8); ctx.stroke();
+      txt('Gujarat Titans was bought for', 0, -40, { size: 40, weight: 700, color: MUTED, shadow: false });
+      txt('₹5,625 CR in 2021', 0, 30, { size: 74, color: GOLD, maxW: 760 });
+    });
+  }
+}
+
+const SEG = [['MEDIA RIGHTS', 0.60, GOLD], ['SPONSORS', 0.25, PINK], ['TICKETS', 0.10, CYAN], ['MERCH & MORE', 0.05, ORANGE]];
+function S7(lt) { // Recap donut
+  popWords('WHERE THE MONEY', 540, 430, lt, 0.05, { size: 72, gap: 0.08 });
+  popWords('*COMES *FROM', 540, 515, lt, 0.3, { size: 72, gap: 0.08 });
+  const cx = 540, cy = 815, r = 215; let a0 = -Math.PI / 2;
+  const sp = eBack(prog(lt, 0.2, 0.4));
+  withT(cx, cy, sp, 0, () => { ctx.lineWidth = 96; ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke(); txt('TEAM', 0, -30, { size: 42, color: MUTED }); txt('INCOME', 0, 25, { size: 54 }); });
+  SEG.forEach(([name, f, col], i) => {
+    const st = 0.45 + i * 0.4; const p = eOut(prog(lt, st, 0.5)); const span = Math.PI * 2 * f;
+    if (p > 0) {
+      const gap = 0.025; ctx.lineWidth = 96; ctx.strokeStyle = col; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.arc(cx, cy, r, a0 + gap, a0 + gap + Math.max(0, span - gap * 2) * p); ctx.stroke();
+      const mid = a0 + span / 2;
+      if (f >= 0.1) txt(Math.round(f * 100) + '%', cx + Math.cos(mid) * r, cy + Math.sin(mid) * r, { size: f > 0.2 ? 44 : 32, color: NAVY, shadow: false, alpha: prog(lt, st + 0.35, 0.2) });
+    }
+    const rp = prog(lt, st + 0.1, 0.35);
+    if (rp > 0) {
+      const y = 1130 + i * 66, x0 = 225, dx = (1 - eOut(rp)) * -40;
+      ctx.save(); ctx.globalAlpha = clamp(rp * 2); ctx.fillStyle = col; rr(x0 + dx, y - 17, 34, 34, 8); ctx.fill(); ctx.restore();
+      txt(name, x0 + 54 + dx, y + 1, { size: 40, align: 'left', alpha: clamp(rp * 2) });
+      txt('~' + Math.round(f * 100) + '%', 855 + dx, y + 1, { size: 40, align: 'right', color: col, alpha: clamp(rp * 2) });
+    }
+    a0 += span;
+  });
+  popWords('Approx. split. Varies by team & season.', 540, 1405, lt, 2.4, { size: 30, weight: 600, color: 'rgba(255,255,255,0.6)', gap: 0.02 });
+}
+
+function S8(lt) { // Outro
+  coinRain(lt, 0.9, 0.7);
+  popWords("IPL ISN'T JUST", 540, 600, lt, 0.05, { size: 92, gap: 0.09 });
+  popWords('CRICKET.', 540, 715, lt, 0.32, { size: 124 });
+  popWords("IT'S A", 540, 880, lt, 0.85, { size: 60, color: MUTED });
+  const bs = eElastic(prog(lt, 1.0, 0.9));
+  txt('BILLION-DOLLAR', 540, 985, { size: 104, color: GOLD, stroke: '#5A2D00', strokeW: 10, maxW: 850, scale: bs });
+  popWords('BUSINESS.', 540, 1098, lt, 1.25, { size: 104 });
+  const fp = eBack(prog(lt, 1.85, 0.45));
+  withT(540, 1270, fp * (1 + 0.04 * Math.sin(lt * 8)), 0, () => {
+    ctx.fillStyle = 'rgba(0,0,0,0.35)'; rr(-330, -52, 660, 116, 58); ctx.fill();
+    const g = ctx.createLinearGradient(-330, 0, 330, 0); g.addColorStop(0, PINK); g.addColorStop(1, ORANGE); ctx.fillStyle = g; rr(-330, -58, 660, 116, 58); ctx.fill();
+    txt('FOLLOW FOR MORE', 0, 0, { size: 50, shadow: false, ls: 2 });
+  });
+  popWords('money breakdowns like this', 540, 1370, lt, 2.2, { size: 38, weight: 700, color: MUTED, gap: 0.05 });
+}
+
+// ======================= timeline =======================
+const SC = [
+  { e: 5.2, f: S0, acc: ORANGE }, { e: 7.4, f: S1, acc: PURPLE }, { e: 15.6, f: S2, acc: BLUE },
+  { e: 21.6, f: S3, acc: PINK }, { e: 27.4, f: S4, acc: CYAN }, { e: 32.2, f: S5, acc: ORANGE },
+  { e: 39.4, f: S6, acc: GOLD }, { e: 44.0, f: S7, acc: BLUE }, { e: 47.5, f: S8, acc: PINK }];
+SC.forEach((s, i) => s.s = i ? SC[i - 1].e : 0);
+const DURATION = 47.5;
+const IMPACTS = [[2.95, 24], [19.95, 20], [32.85, 16]];
+
+function bandX(p) { // cover (0-0.4), hold, uncover (0.6-1)
+  if (p < 0.4) return [-500, lerp(-500, W + 500, eIO(p / 0.4))];
+  if (p < 0.6) return [-500, W + 500];
+  return [lerp(-500, W + 500, eIO((p - 0.6) / 0.4)), W + 500];
+}
+function drawBand(p, col) {
+  if (p <= 0 || p >= 1) return; const [x0, x1] = bandX(p); const sk = 380;
+  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x0 + sk, 0); ctx.lineTo(x1 + sk, 0); ctx.lineTo(x1 - sk, H); ctx.lineTo(x0 - sk, H); ctx.closePath(); ctx.fill();
+}
+function wipes(t) {
+  for (let k = 0; k < SC.length - 1; k++) {
+    const c = SC[k].e, p = (t - (c - 0.25)) / 0.5; if (p <= 0 || p >= 1) continue;
+    const pa = p + 0.06, pb = p - 0.06, acc = SC[k + 1].acc;
+    if (p < 0.5) { drawBand(pa, acc); drawBand(pb, '#100C33'); } else { drawBand(pb, '#100C33'); drawBand(pa, acc); }
+  }
+}
+function safe() {
+  ctx.fillStyle = 'rgba(255,0,0,0.25)'; ctx.fillRect(0, 0, W, 250); ctx.fillRect(0, H - 420, W, 420); ctx.fillRect(W - 130, 900, 130, H - 1320);
+}
+function render(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px'; ctx.lineCap = 'butt'; ctx.lineJoin = 'miter'; ctx.setLineDash([]);
+  let k = SC.findIndex(s => t < s.e); if (k < 0) k = SC.length - 1; const sc = SC[k];
+  bg(t, sc.acc);
+  let sx = 0, sy = 0; for (const [ti, a] of IMPACTS) if (t >= ti) { const d = t - ti, m = a * Math.exp(-d * 9); sx += m * Math.sin(d * 70); sy += m * Math.cos(d * 55); }
+  ctx.save(); ctx.translate(sx, sy); sc.f(t - sc.s); ctx.restore();
+  wipes(t);
+  if (SHOW_SAFE) safe();
+}
+window.render = render; window.DURATION = DURATION;
+window.setSafe = v => SHOW_SAFE = v;
+// live preview when opened directly in a browser
+if (!location.search.includes('capture')) { const t0 = performance.now(); (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })(); }
+</script></body></html>
