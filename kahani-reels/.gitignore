@@ -4,3 +4,12 @@ assets/gita-art/clips/
 out/gita-10min-art-youtube.mp4
 out/gita-10min-art-youtube-hd.mp4
 out/gita-3d-full-youtube.mp4
+# IPL money reel: keep only the delivered MP4s and the voice timelines
+ipl-money/out/*
+!ipl-money/out/ipl_*.mp4
+!ipl-money/out/vo/
+ipl-money/out/vo/*
+!ipl-money/out/vo/timeline.json
+!ipl-money/out/vo_male/
+ipl-money/out/vo_male/*
+!ipl-money/out/vo_male/timeline.json
