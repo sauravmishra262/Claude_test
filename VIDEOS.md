@@ -22,6 +22,7 @@ Status: **FINAL** = delivered to the owner · sample = test or preview · reject
 | Hanuman's Journey to Lanka, 3D toon, parts 1–3 | Short reels 9:16, ~42 s each | `hanuman-lanka.html?part=1/2/3` (source `tools/hanuman/story.js`) | hook sample `out/hanuman-3d-hooks-sample.mp4` | `scripts/hanuman-lanka-3parts-script.md`, `voiceover/hanuman-lanka/` | superseded by the illustrated version below |
 | How fast did Hanuman fly? (Ramayana × Science) | Short reel | `hanuman-leap-science.html` | `out/hanuman-leap-science-vo.mp4` (+ `.srt`) | `scripts/hanuman-leap-science-voiceover.md` | FINAL |
 | Hanuman's Journey to Lanka, illustrated 2.5D (owner's AI images animated), parts 1–3 | `kahani-reels/hanuman-2d.html?part=N` | `out/hanuman-2d-part1.mp4`, `-part2.mp4`, `-part3.mp4` | `scripts/hanuman-lanka-3parts-script.md`, image prompts `scripts/hanuman-lanka-image-prompts.md` | `voiceover/hanuman-lanka/` | all 3 delivered, with covers (`out/thumbnails/hanuman-part1-3-cover.png`) and SEO (`scripts/hanuman-lanka-seo.md`) |
+| Hanuman puppet-style sample (2D cut-out, jointed characters, lip sync from the voice) | 15-s sample 9:16 | `kahani-reels/hanuman-puppet.html` | `out/hanuman-puppet-sample.mp4` | voice: lines 4–6 of Part 1 (`voiceover/hanuman-lanka/puppet-sample-*`) | sample sent, waiting for the owner's feedback |
 | The little squirrel of Ram Setu | Short reel | `squirrel-ram-setu.html` | `out/squirrel-ram-setu-reel.mp4` | — | FINAL |
 
 ## Topic: Panchatantra / kids' stories
