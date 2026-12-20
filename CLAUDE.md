@@ -63,6 +63,12 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
    - `tshot=<json>` renders one custom shot (set, `who` positions, faces, poses, `divine`, camera `c: {t, az, d, h, lh, fov}`). This is how the thumbnail scenes were made; see `tools/thumbnails/hero.sh` and `tools/thumbnails/cut.sh`.
 6. **English subtitles from a translation:** `python3 tools/build_en_srt.py <hindi.srt> <english-sentences.txt> <out.srt>`. The text file has one English line per Hindi sentence.
 
+## Finance long videos (Paisa Badhao)
+- Lives in `investing-video/` (repo root). Long videos: `investing-video/youtube/`. List of videos: the "Finance long videos" section of `VIDEOS.md`.
+- Style: flat 2D motion graphics on a 1920×1080 canvas (dark navy, gold/green accents, tricolour wipes between scenes, chapter cards, big numbers, charts). Engine `youtube/engine16.js`: a page defines `SCENES=[{at, acc, fn(u,t)}]` and the engine's `render(t)` draws the scene active at time t.
+- Stills: from `investing-video/`, `HTML=youtube/<page>.html VW=1920 VH=1080 OUT=<dir> node render.js preview 15 120 225`. A still on a scene's exact `at` time shows only the wipe. Video: `HTML=… VW=1920 VH=1080 D=<seconds> node render.js video <audio.wav|-> <out.mp4>`.
+- Audience and rules: Hinglish, first-jobbers; education, not advice; no product names; every return figure says "illustrative, @12% p.a., actual returns vary".
+
 ## Sharing
 - SendUserFile limit is 400 MB, so keep the final video around 3.4 Mb/s (about 263 MB for 9:41).
 - Don't name the model in commits or files.

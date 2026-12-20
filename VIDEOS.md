@@ -50,6 +50,15 @@ Status: **FINAL** = delivered to the owner · sample = test or preview · reject
 | How do IPL owners make money? **Puppet Style** (cold open on the ₹27 Cr SOLD, 5 secrets + the team-value jackpot, loop ending; modern puppets: owner, auctioneer, players, fans, vendor) | Short reel 9:16, ~45 s | `ipl-puppet.html` (shots `lib/puppet-ipl.js`, modern characters + places + money props `lib/puppet-people.js`) | draft without voice: `out/ipl-puppet-draft.mp4` (provisional timing, music `tools/money_bed.py` + cut SFX) | `scripts/ipl-puppet-script.md` (English + Hinglish, one-line voice style, facts), lines `voiceover/ipl-puppet/ipl-lines.txt` | draft sent with the script; waiting for the owner's voice |
 | IPL money, older versions | Short reel 9:16 | `ipl-money/reel.html`, `reel2.html`, `reel3.html` | `ipl-money/out/ipl_franchise_money_reel.mp4` (v1), `_v2.mp4`, `_v3.mp4`, `_v4_male.mp4` | same | rejected: v1 had no people; v2 static, basic scenes; v3 too busy, messy text; male Hindi Kokoro voice worse than the female one |
 
+## Topic: Finance long videos (Paisa Badhao)
+Long 16:9 YouTube videos on money for first-jobbers (22–28, ₹25k–₹60k/month), in Hinglish. Education, not advice: no fund names or stock tips, and every money claim carries "Illustrative maths, actual returns vary". One chat session handles this topic. Files live in `investing-video/` at the repo root (not in `kahani-reels/`); long videos go in `investing-video/youtube/`, named `finance-…` from now on. The 30-day content plan (reels + weekly long video) is `investing-video/CONTENT_PLAN.md`.
+
+| Video | Format | Page | Video file | Script / voice | Status |
+|---|---|---|---|---|---|
+| First Salary Money System (order problem, 50-30-20, emergency fund, protection, compounding, 3 traps) | Long YouTube 16:9, 5:00 | `investing-video/youtube/first_salary_system.html` (engine `engine16.js`) | `investing-video/youtube/First_Salary_Money_System_16x9.mp4` (music only), `…_VO_Female.mp4`, `…_VO_Male.mp4` (generated English voices, `voiceover_long.py`) | script, title options, description, chapters and Shorts cuts in `investing-video/youtube/VOICEOVER_AND_YOUTUBE.md` | made in an earlier chat (branch `claude/trusting-gauss-5n7h6o`), copied here Dec 2026 |
+
+The ~23 Paisa Badhao short reels (`investing-video/series/`) are still only on branch `claude/trusting-gauss-5n7h6o`.
+
 ## Topic: Mythological short reels
 Lesser-known myth stories as vertical reels. Ideas list (10 stories): `scripts/myth-reels-ideas.md`. File prefix: `myth-`.
 

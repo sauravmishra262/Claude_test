@@ -1,0 +1,219 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas><script src="engine16.js"></script><script>
+// "First Salary Money System" — 5:00 YouTube long video, 16:9.
+const CH=[[30,1,'Why salary disappears'],[65,2,'The 50·30·20 split'],[115,3,'Step 1: Emergency fund'],[160,4,'Step 2: Protection'],[200,5,'Step 3: Let compounding work'],[255,6,'3 first-job traps'],[285,7,'Your system']];
+function curCh(t){let c=null;for(const x of CH)if(t>=x[0])c=x;return c}
+const CFG={DUR:300,progress:false,
+  IMP:[[0.02,10],[17.5,18],[47.5,12],[149,10],[220,20],[281,10]],FLASH:[17.5,220],
+  overlay:(t)=>{if(t<30)return;const c=curCh(t);const a=P(t,30.6,31.2);
+    layer(a,()=>{ctx.font=`800 24px ${F}`;ctx.letterSpacing='4px';const s=(c[1]<7?'CH '+c[1]+' · ':'')+c[2].toUpperCase();const w=ctx.measureText(s).width+44;
+      ctx.fillStyle='rgba(255,255,255,0.07)';ctx.strokeStyle='rgba(255,255,255,0.15)';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(40,30,w,52,26);ctx.fill();ctx.stroke();
+      ctx.fillStyle=C.saf;ctx.textBaseline='middle';ctx.fillText(s,62,57);
+      txt('PAISA BADHAO',W-50,57,{size:24,weight:800,color:C.dim,spacing:6,align:'right'});
+      const x0=40,ww=W-80,y=H-14;for(let i=0;i<CH.length;i++){const s0=CH[i][0],s1=i+1<CH.length?CH[i+1][0]:300,xa=x0+ww*(s0-30)/270,xb=x0+ww*(s1-30)/270-6;
+        ctx.fillStyle='rgba(255,255,255,0.12)';ctx.fillRect(xa,y,xb-xa,6);const f=clamp((t-s0)/(s1-s0));ctx.fillStyle=[C.saf,'#F4F6FF',C.grn][i%3];ctx.fillRect(xa,y,(xb-xa)*f,6)}})}};
+function chapterCard(n,title,sub){return (u,t)=>{
+  const a=P(u,0.1,0.5);txt(String(n).padStart(2,'0'),400,540,{size:420,color:'rgba(255,153,51,0.9)',stroke:6,scale:lerp(1.3,1,eo3(a)),alpha:a});
+  txt('CHAPTER '+n,760,420,{size:34,weight:800,color:C.saf,spacing:10,alpha:P(u,0.3,0.6),align:'left'});
+  txt(title,760,520,{size:84,alpha:P(u,0.4,0.8),maxW:1080,align:'left'});
+  rise(sub,760,620,u,0.8,{size:38,weight:600,color:C.dim,maxW:1080,align:'left'});
+  const lw=600*eo3(P(u,0.6,1.2));const cols=['#FF9933','#F4F6FF','#138808'];for(let i=0;i<3;i++){ctx.fillStyle=cols[i];ctx.fillRect(760+i*lw/3,690,lw/3,8)}}}
+function flowBox(x,y,w,s,col,a,sub){layer(a,()=>{card(x,y,w,130,{stroke:col,lw:3,glow:25,glowColor:col});txt(s,x,y-(sub?14:0),{size:46,color:col,maxW:w-40});if(sub)txt(sub,x,y+34,{size:26,weight:600,color:C.dim,maxW:w-40})})}
+function arrow(x1,x2,y,a){layer(a,()=>{ctx.strokeStyle='rgba(255,255,255,0.7)';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.moveTo(x2-18,y-16);ctx.lineTo(x2,y);ctx.lineTo(x2-18,y+16);ctx.stroke()})}
+function check(x,y,s,col,p){if(p<=0)return;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=s*0.18;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+  const pts=[[x-s*0.45,y],[x-s*0.1,y+s*0.35],[x+s*0.5,y-s*0.4]];ctx.moveTo(...pts[0]);const q=p*2;if(q<1)ctx.lineTo(lerp(pts[0][0],pts[1][0],q),lerp(pts[0][1],pts[1][1],q));else{ctx.lineTo(...pts[1]);ctx.lineTo(lerp(pts[1][0],pts[2][0],q-1),lerp(pts[1][1],pts[2][1],q-1))}ctx.stroke();ctx.restore()}
+function cross(x,y,s,col,p){if(p<=0)return;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=s*0.18;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-s/2,y-s/2);ctx.lineTo(lerp(x-s/2,x+s/2,clamp(p*2)),lerp(y-s/2,y+s/2,clamp(p*2)));
+  if(p>0.5){ctx.moveTo(x+s/2,y-s/2);ctx.lineTo(lerp(x+s/2,x-s/2,clamp(p*2-1)),lerp(y-s/2,y+s/2,clamp(p*2-1)))}ctx.stroke();ctx.restore()}
+
+const SCENES=[
+// ---------------- HOOK A (0-9) ----------------
+{at:0,acc:[255,200,61],fn:(u,t)=>{
+  const p=P(u,0,0.3);
+  txt('Pehli salary',560,330,{size:64,weight:800,color:C.dim});
+  txt('₹35,000',560,470,{size:200,scale:lerp(1.12,1,eo3(p)),color:goldGrad(lerp(-0.2,1.2,(u*0.4)%1.6)),glow:40,glowColor:'rgba(255,170,0,0.6)'});
+  // wallet meter draining 1st -> 20th
+  const ma=P(u,1.2,1.6);layer(ma,()=>{const x=1180,y=230,w=560,h=600;card(x+w/2,y+h/2,w,h,{});
+    const day=Math.round(lerp(1,20,eio(P(u,2.5,6.5))));txt('Day '+day,x+w/2,y+70,{size:56,color:day>=20?C.red:C.wh});
+    const lvl=1-eio(P(u,2.5,6.5));const bh=420*lvl;const g=ctx.createLinearGradient(0,y+120,0,y+560);g.addColorStop(0,lvl>0.3?C.grn:C.red);g.addColorStop(1,'rgba(255,255,255,0.05)');
+    ctx.fillStyle='rgba(255,255,255,0.06)';ctx.beginPath();ctx.roundRect(x+150,y+130,w-300,420,24);ctx.fill();
+    ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(x+150,y+130+420-bh,w-300,Math.max(bh,1),24);ctx.fill();
+    txt(inr(35000*lvl),x+w/2,y+340,{size:52})});
+  rise('Salary 1st ko aati hai…',560,700,u,1.5,{size:58,weight:800});
+  rise('…20th tak khatam?',560,790,u,4.0,{size:72,color:C.red,glow:20});
+}},
+// ---------------- HOOK B (9-20) ----------------
+{at:9,acc:[255,153,51],fn:(u,t)=>{
+  txt('In the next 5 minutes:',960,170,{size:62,alpha:P(u,0.2,0.6)});
+  ['Fix the ORDER','Split with 50·30·20','Build an emergency fund','Get protected','Let compounding work'].forEach((s,i)=>{const a=P(u,1.0+i*1.1,1.4+i*1.1);const y=300+i*105;
+    layer(a,()=>{ctx.save();ctx.translate(lerp(-80,0,eo3(a)),0);card(960,y,900,84,{stroke:'rgba(255,153,51,0.5)'});
+      txt(String(i+1),570,y,{size:46,color:C.saf});txt(s,630,y,{size:44,weight:800,align:'left'});ctx.restore()})});
+  slam('→ a system that can grow to ₹2.47 CRORE*',960,880,u,8.5,{size:66,color:C.gold,glow:30,from:1.6});coins(t,17.5,960,880,40,5);
+  disclaimer(['*Illustrative maths @12% p.a. Actual returns vary.'],P(u,8.6,9));
+}},
+// ---------------- TITLE (20-30) ----------------
+{at:20,acc:[255,200,61],fn:(u,t)=>{
+  upArrows(u,900,0.8);
+  txt('PAISA BADHAO',960,250,{size:34,weight:800,color:C.dim,spacing:12,alpha:P(u,0.2,0.6)});
+  slam('FIRST SALARY',960,430,u,0.3,{size:170,color:goldGrad(lerp(-0.2,1.2,(u*0.4)%1.6)),glow:40,glowColor:'rgba(255,170,0,0.6)',from:1.6});
+  slam('MONEY SYSTEM',960,600,u,0.7,{size:170,from:1.6});
+  const lw=900*eo3(P(u,1.2,1.8));const cols=['#FF9933','#F4F6FF','#138808'];for(let i=0;i<3;i++){ctx.fillStyle=cols[i];ctx.fillRect(960-450+i*lw/3,700,lw/3,10)}
+  rise('₹35,000 · step by step · for your first job',960,790,u,1.8,{size:48,weight:700,color:C.dim});
+}},
+// ---------------- CH1 ----------------
+{at:30,acc:[255,153,51],fn:chapterCard(1,'Why salary disappears','It’s not the amount. It’s the ORDER.')},
+{at:33,acc:[255,77,94],wipe:false,fn:(u,t)=>{
+  const b1=win(u,0,17.5);layer(b1,()=>{
+    txt('MOST PEOPLE',360,250,{size:36,weight:800,color:C.red,spacing:6,alpha:P(u,0.3,0.6)});
+    flowBox(480,350,360,'Salary',C.wh,P(u,0.6,1.0));arrow(690,800,350,P(u,1.2,1.5));
+    flowBox(1010,350,360,'Spend',C.saf,P(u,1.6,2.0),'rent · food · fun');arrow(1220,1330,350,P(u,2.2,2.5));
+    flowBox(1540,350,360,'Save?',C.red,P(u,2.6,3.0),'whatever is left');
+    rise('Left by month-end:  ₹0',1540,480,u,3.6,{size:40,color:C.red});
+    txt('SMART ORDER',360,610,{size:36,weight:800,color:C.grn,spacing:6,alpha:P(u,7,7.3)});
+    flowBox(480,710,360,'Salary',C.wh,P(u,7.3,7.7));arrow(690,800,710,P(u,7.9,8.2));
+    flowBox(1010,710,360,'Save FIRST',C.grn,P(u,8.3,8.7),'on salary day');arrow(1220,1330,710,P(u,8.9,9.2));
+    flowBox(1540,710,360,'Spend the rest',C.saf,P(u,9.3,9.7),'guilt-free');
+    slam('Same salary. Different ORDER.',960,900,u,12.5,{size:76,color:C.gold,glow:25,from:1.5});
+  });
+  const b2=win(u,17.5,33);layer(b2,()=>{
+    txt('Make it automatic',960,190,{size:72});
+    const pa=P(u,18.5,19.2);layer(pa,()=>{ctx.save();ctx.translate(960,500);ctx.scale(eoBack(pa),eoBack(pa));
+      ctx.fillStyle='#1B1F2E';ctx.strokeStyle='#6C7390';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(-430,-170,860,340,40);ctx.fill();ctx.stroke();
+      ctx.restore();
+      txt('SALARY DAY · 1st',650,400,{size:28,weight:800,color:C.dim,spacing:4,align:'left'});
+      txt('Auto-transfer to savings',650,470,{size:46,weight:800,align:'left'});
+      txt('₹7,000 every month',650,535,{size:40,weight:700,color:C.grn,align:'left'});
+      const on=P(u,21,21.4);ctx.fillStyle=on>0.5?C.grn:'rgba(255,255,255,0.2)';ctx.beginPath();ctx.roundRect(1170,465,140,74,37);ctx.fill();
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(lerp(1207,1273,eo3(on)),502,29,0,7);ctx.fill();
+      txt(on>0.5?'ON':'OFF',1240,580,{size:26,weight:800,color:on>0.5?C.grn:C.dim})});
+    rise('Set it once. Forget it.',960,770,u,23,{size:62,weight:800});
+    rise('What you don’t see, you don’t spend.',960,870,u,26,{size:56,weight:800,color:C.gold});
+  });
+}},
+// ---------------- CH2 ----------------
+{at:65,acc:[90,184,255],fn:chapterCard(2,'The 50·30·20 split','A simple rule for where every rupee goes')},
+{at:68,acc:[90,184,255],wipe:false,fn:(u,t)=>{
+  const SEG=[[0.5,C.blue,'50%','NEEDS','₹17,500','rent · groceries · travel · bills'],[0.3,C.saf,'30%','WANTS','₹10,500','eating out · movies · shopping'],[0.2,C.grn,'20%','FUTURE','₹7,000','emergency fund → investing']];
+  const b1=win(u,0,16);layer(b1,()=>{
+    let st=-Math.PI/2;SEG.forEach(([f,col],i)=>{const a=P(u,0.6+i*1.4,1.6+i*1.4);if(a>0){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=120;ctx.shadowColor=col;ctx.shadowBlur=25;
+      ctx.beginPath();ctx.arc(520,560,250,st,st+Math.PI*2*f*eo3(a)-0.03);ctx.stroke();ctx.restore()}st+=Math.PI*2*f});
+    txt('₹35,000',520,545,{size:80,alpha:P(u,0.4,0.8)});txt('take-home',520,610,{size:32,weight:600,color:C.dim,alpha:P(u,0.4,0.8)});
+    SEG.forEach(([f,col,pc,nm,amt,ex],i)=>{const a=P(u,0.8+i*1.4,1.3+i*1.4);const y=330+i*200;
+      layer(a,()=>{ctx.save();ctx.translate(lerp(80,0,eo3(a)),0);card(1340,y,960,170,{stroke:col,lw:3});
+        txt(pc,920,y,{size:72,color:col,align:'left'});txt(nm,1110,y-28,{size:50,align:'left'});txt(ex,1110,y+30,{size:30,weight:600,color:C.dim,align:'left',maxW:480});
+        txt(amt,1790,y,{size:66,color:col,align:'right'});ctx.restore()})});
+    rise('Needs 50%  ·  Wants 30%  ·  Future 20%',960,960,u,6.5,{size:46,weight:800,color:C.gold});
+  });
+  const b2=win(u,16,47);layer(b2,()=>{
+    txt('Works for any first salary',960,170,{size:66});
+    const cols=[['Take-home',C.dim],['₹25,000',C.wh],['₹35,000',C.wh],['₹50,000',C.wh],['₹60,000',C.wh]],xs=[400,760,1060,1360,1660];
+    const rows=[['Needs 50%',C.blue,0.5],['Wants 30%',C.saf,0.3],['Future 20%',C.grn,0.2]];const hi=P(u,24,24.6);
+    layer(P(u,17,17.5),()=>{card(1000,520,1560,500,{});cols.forEach(([s,c],i)=>txt(s,xs[i],340,{size:40,color:c,align:i?'center':'left'}))});
+    rows.forEach(([nm,col,f],r)=>{const a=P(u,18+r*1.2,18.6+r*1.2),y=450+r*120;layer(a,()=>{
+      if(r===2&&hi>0){card(1000,y,1520,100,{fill:'rgba(25,195,125,0.12)',stroke:C.grn,lw:3,glow:30*hi,glowColor:'rgba(25,195,125,0.6)',alpha:hi})}
+      txt(nm,280,y,{size:42,color:col,align:'left'});[25000,35000,50000,60000].forEach((s,i)=>txt(inr(s*f),xs[i+1],y,{size:46,color:r===2?C.grn:C.wh}))})});
+    rise('Rent eats more than 50%? Start with 10% for the future — then grow it.',960,850,u,28,{size:40,weight:700,color:C.dim});
+    slam('The % matters less than the HABIT.',960,950,u,33,{size:66,color:C.gold,glow:25,from:1.5});
+  });
+}},
+// ---------------- CH3 ----------------
+{at:115,acc:[255,200,61],fn:chapterCard(3,'Step 1: Emergency fund','Before investing a single rupee')},
+{at:118,acc:[255,200,61],wipe:false,fn:(u,t)=>{
+  const b1=win(u,0,15.5);layer(b1,()=>{
+    txt('How much?',960,180,{size:66,color:C.dim,alpha:P(u,0.2,0.6)});
+    rise('6 × monthly NEEDS',960,330,u,1.0,{size:96});
+    slam('6 × ₹17,500 = ₹1,05,000',960,500,u,3.0,{size:110,color:goldGrad(lerp(-0.2,1.2,P(u,3.4,4.2))),glow:35,glowColor:'rgba(255,170,0,0.6)',from:1.6});
+    txt('Why? Because life happens:',960,680,{size:44,weight:700,color:C.dim,alpha:P(u,7,7.4)});
+    [['Job loss','between jobs, bills don’t stop'],['Medical bill','even with insurance, there are gaps'],['Family need','parents, travel, repairs']].forEach(([h,s],i)=>{const a=P(u,8+i*1.2,8.5+i*1.2),x=420+i*540;
+      layer(a,()=>{ctx.save();ctx.translate(0,lerp(40,0,eo3(a)));card(x,840,480,170,{stroke:'rgba(255,200,61,0.5)'});txt(h,x,805,{size:46,color:C.gold});txt(s,x,865,{size:28,weight:600,color:C.dim,maxW:430});ctx.restore()})});
+  });
+  const b2=win(u,15.5,30);layer(b2,()=>{
+    txt('How long to build it?',960,200,{size:66});
+    const p=eio(P(u,17.5,23)),m=Math.round(15*p);
+    txt('Putting your “Future 20%” — ₹7,000/month — here first:',960,330,{size:42,weight:700,color:C.dim});
+    ctx.fillStyle='rgba(255,255,255,0.08)';ctx.beginPath();ctx.roundRect(260,440,1400,90,45);ctx.fill();
+    const g=ctx.createLinearGradient(260,0,1660,0);g.addColorStop(0,C.saf);g.addColorStop(1,C.grn);ctx.fillStyle=g;ctx.shadowColor=C.grn;ctx.shadowBlur=25;
+    ctx.beginPath();ctx.roundRect(260,440,Math.max(90,1400*p),90,45);ctx.fill();ctx.shadowBlur=0;
+    for(let i=0;i<=15;i+=3)txt('M'+i,260+1400*i/15,580,{size:28,weight:600,color:C.dim});
+    txt(inr(7000*m),960,700,{size:110,color:C.gold});txt('after '+m+' months',960,800,{size:46,weight:700});
+    slam('Ready in ~15 months',960,930,u,24,{size:72,color:C.grn,glow:25,from:1.5});
+  });
+  const b3=win(u,30,42,0.5);layer(b3,()=>{
+    txt('Where to keep it?',960,200,{size:66});
+    const a1=P(u,31,31.5),a2=P(u,33,33.5);
+    layer(a1,()=>{card(540,520,760,360,{stroke:C.grn,lw:4,glow:30,glowColor:'rgba(25,195,125,0.5)'});check(250,420,60,C.grn,P(u,31.3,31.9));
+      txt('Safe + easy to withdraw',580,420,{size:44,color:C.grn});txt('Savings account, FD',540,520,{size:46,weight:800});txt('money you can reach in a day or two',540,590,{size:30,weight:600,color:C.dim})});
+    layer(a2,()=>{card(1380,520,760,360,{stroke:C.red,lw:4});cross(1090,420,50,C.red,P(u,33.3,33.9));
+      txt('Not in the stock market',1420,420,{size:44,color:C.red});txt('Emergencies don’t wait',1380,520,{size:46,weight:800});txt('for markets to recover',1380,590,{size:30,weight:600,color:C.dim})});
+    slam('Pehle suraksha, phir growth.',960,870,u,36,{size:76,color:C.gold,glow:25,from:1.5});
+  });
+}},
+// ---------------- CH4 ----------------
+{at:160,acc:[255,126,182],fn:chapterCard(4,'Step 2: Protection','Insurance basics, explained simply')},
+{at:163,acc:[255,126,182],wipe:false,fn:(u,t)=>{
+  const cols=[[520,'HEALTH COVER',C.pink,0.5,['Office cover ends when the job ends','Often only ₹3–5 lakh','Buying later can cost more']],
+              [1400,'TERM INSURANCE',C.blue,11,['Protects family if you’re not there','Pure protection — no “returns”','Matters once someone depends on you']]];
+  cols.forEach(([x,h,col,at,pts])=>{const a=P(u,at,at+0.5);layer(a,()=>{card(x,500,800,600,{stroke:col,lw:3,glow:25,glowColor:col});
+    txt(h,x,260,{size:56,color:col,spacing:4});pts.forEach((s,i)=>{const b=P(u,at+1.5+i*2.2,at+2+i*2.2);layer(b,()=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x-340,400+i*130,12,0,7);ctx.fill();
+      txt(s,x-310,400+i*130,{size:38,weight:700,align:'left',maxW:660})})})})});
+  slam('Insurance = PROTECTION.  Investing = GROWTH.',960,900,u,26,{size:60,color:C.gold,glow:25,from:1.4});
+  rise('Keep them separate, and each does its job better.',960,975,u,30,{size:36,weight:700,color:C.dim});
+  disclaimer(['Concepts only — not a recommendation of any product.'],P(u,1,1.5));
+}},
+// ---------------- CH5 ----------------
+{at:200,acc:[25,195,125],fn:chapterCard(5,'Step 3: Let compounding work','Your “Future 20%”, after the emergency fund')},
+{at:203,acc:[25,195,125],wipe:false,fn:(u,t)=>{
+  const b1=win(u,0,25);layer(b1,()=>{
+    const L=180,R=1150,T=220,B=880,MAX=2.6e7,X=y=>L+(R-L)*y/30,Yp=v=>B-(B-T)*v/MAX;
+    layer(P(u,0.3,0.8),()=>{ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.lineWidth=2;
+      for(const[v,l]of[[5e6,'50L'],[1e7,'1Cr'],[1.5e7,'1.5Cr'],[2e7,'2Cr'],[2.5e7,'2.5Cr']]){ctx.beginPath();ctx.moveTo(L,Yp(v));ctx.lineTo(R,Yp(v));ctx.stroke();txt(l,L-16,Yp(v),{size:26,weight:600,color:C.dim,align:'right'})}
+      ctx.strokeStyle='rgba(255,255,255,0.3)';ctx.beginPath();ctx.moveTo(L,T-10);ctx.lineTo(L,B);ctx.lineTo(R+10,B);ctx.stroke();
+      for(const y of[0,10,20,30])txt('Yr '+y,X(y),B+34,{size:26,weight:600,color:C.dim})});
+    const Y=30*eio(P(u,1,16));
+    if(Y>0.02){const pts=[];for(let y=0;y<=Y;y+=Math.min(0.1,Y/60))pts.push([X(y),Yp(sip(7000,y))]);pts.push([X(Y),Yp(sip(7000,Y))]);
+      ctx.beginPath();ctx.moveTo(X(0),B);pts.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.lineTo(X(Y),B);ctx.closePath();const ga=ctx.createLinearGradient(0,T,0,B);ga.addColorStop(0,'rgba(25,195,125,0.4)');ga.addColorStop(1,'rgba(25,195,125,0)');ctx.fillStyle=ga;ctx.fill();
+      ctx.setLineDash([12,10]);ctx.strokeStyle='rgba(255,255,255,0.55)';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(X(0),B);ctx.lineTo(X(Y),Yp(84000*Y));ctx.stroke();ctx.setLineDash([]);
+      ctx.save();ctx.shadowColor=C.grn;ctx.shadowBlur=25;const gl=ctx.createLinearGradient(L,0,R,0);gl.addColorStop(0,C.grn);gl.addColorStop(1,C.gold);ctx.strokeStyle=gl;ctx.lineWidth=9;ctx.lineJoin='round';
+      ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.restore();const[tx,ty]=pts[pts.length-1];ctx.fillStyle=C.gold;ctx.beginPath();ctx.arc(tx,ty,13,0,7);ctx.fill();
+      if(Y<29.5)txt('Yr '+Math.floor(Y),tx,ty-40,{size:30,color:C.gold})}
+    const ra=P(u,0.8,1.2);layer(ra,()=>{card(1530,520,620,640,{});
+      txt('₹7,000 / month',1530,290,{size:48,color:C.grn});txt('12% p.a.* · 30 years',1530,345,{size:30,weight:600,color:C.dim});
+      txt('YOU INVEST',1530,450,{size:30,weight:800,color:C.dim,spacing:6});txt(lk(84000*Y),1530,510,{size:66});
+      txt('IT BECOMES',1530,620,{size:30,weight:800,color:C.dim,spacing:6});
+      const pop=P(u,17,17.3);txt(inr(sip(7000,Y)),1530,700,{size:72,color:goldGrad(lerp(-0.2,1.2,P(u,17,18))),glow:30,glowColor:'rgba(255,170,0,0.6)',scale:1+0.15*Math.sin(Math.PI*pop),maxW:560})});
+    coins(t,220,1530,700,40,9);pill('≈ 10× WHAT YOU PUT IN',1530,800,{bg:C.grn,fg:'#03200F',size:30,scale:eoBack(P(u,18.5,18.8)),alpha:P(u,18.5,18.6)});
+    disclaimer(['*Illustrative maths @12% p.a. Actual returns vary and are not guaranteed.'],P(u,1,1.5));
+  });
+  const b2=win(u,25,52);layer(b2,()=>{
+    txt('The milestones (₹7,000/month)',960,170,{size:62});
+    const ms=[['₹1 LAKH','14 months',C.wh],['₹10 LAKH','~7.4 years',C.blue],['₹25 LAKH','~12.7 years',C.saf],['₹1 CRORE','~22.8 years',C.gold]];
+    ms.forEach(([v,tm,col],i)=>{const a=P(u,26.5+i*1.8,27+i*1.8);const x=330+i*420,y=780-i*130;layer(a,()=>{
+      ctx.fillStyle='rgba(255,255,255,0.06)';ctx.beginPath();ctx.roundRect(x-190,y,380,900-y,[20,20,0,0]);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-190,y);ctx.lineTo(x+190,y);ctx.stroke();
+      txt(v,x,y-90,{size:60,color:col,glow:i===3?30:0});txt(tm,x,y-35,{size:34,weight:700,color:C.dim})})});
+    rise('₹25 L → ₹1 Cr takes ~10 years. That’s money making money.',960,960,u,35,{size:44,weight:800,color:C.grn});
+    layer(P(u,41,41.5),()=>{card(520,330,700,170,{stroke:C.gold,lw:3,glow:25,glowColor:'rgba(255,200,61,0.5)'});
+      txt('BOOST: invest HALF of every raise',520,295,{size:34,color:C.gold,maxW:640});txt('+₹3,500/month ≈ +₹1.24 Cr*',520,360,{size:42,weight:800,maxW:640})});
+  });
+}},
+// ---------------- CH6 ----------------
+{at:255,acc:[255,77,94],fn:chapterCard(6,'3 first-job traps','Avoid these and you’re ahead of most')},
+{at:258,acc:[255,77,94],wipe:false,fn:(u,t)=>{
+  [['EMI STACK','32%','of a ₹35k salary gone to','bike + phone EMIs',C.red,0.5],['MINIMUM DUE','15 yrs','to clear a ₹50k card bill —','paying ~₹1.49 L in total',C.saf,6.5],['LIFESTYLE CREEP','+20%','salary hike… but','0% more savings',C.pink,12.5]].forEach(([h,big,s1,s2,col,at],i)=>{
+    const a=P(u,at,at+0.5),x=360+i*600;layer(a,()=>{ctx.save();ctx.translate(x,520);ctx.scale(eoBack(a),eoBack(a));ctx.translate(-x,-520);
+      card(x,520,540,560,{stroke:col,lw:4,glow:30,glowColor:col});txt(h,x,300,{size:40,color:col,spacing:4});
+      txt(big,x,470,{size:140,color:col,glow:25});txt(s1,x,610,{size:32,weight:700,color:C.dim,maxW:480});txt(s2,x,660,{size:36,weight:800,maxW:480});ctx.restore()})});
+  slam('Affordable ≠ cheap. Pay full bills. Save half of every raise.',960,930,u,20,{size:50,color:C.gold,glow:20,from:1.4});
+  disclaimer(['Illustrative: bike ₹1.2 L @13%/3 yrs, phone ₹80k @15%/1 yr; card ~3.5%/month, 5% minimum. Rates vary.'],P(u,1,1.5));
+}},
+// ---------------- RECAP (285-300) ----------------
+{at:285,acc:[255,200,61],fn:(u,t)=>{
+  txt('YOUR FIRST SALARY SYSTEM',560,170,{size:50,color:C.gold,spacing:4,alpha:P(u,0.1,0.5)});
+  ['Save FIRST, on salary day','Split 50 · 30 · 20','Emergency fund: 6 × needs','Protection: health + term','Invest the rest. Step up yearly.'].forEach((s,i)=>{const a=P(u,0.6+i*0.6,1.0+i*0.6),y=290+i*120;
+    layer(a,()=>{card(560,y,860,96,{});check(190,y,44,C.grn,P(u,0.9+i*0.6,1.4+i*0.6));txt(s,240,y,{size:40,weight:800,align:'left',maxW:700})})});
+  rise('Time is your biggest asset.',560,920,u,4.5,{size:58,color:C.grn,glow:25});
+  layer(P(u,6,6.6),()=>{card(1440,400,680,383,{stroke:'rgba(255,255,255,0.35)',lw:3});txt('WATCH NEXT',1440,330,{size:32,weight:800,color:C.dim,spacing:6});
+    txt('EMI & credit card maths',1440,400,{size:44});txt('they don’t show in big letters',1440,455,{size:32,weight:600,color:C.dim});
+    ctx.strokeStyle='rgba(255,255,255,0.35)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(1440,760,90,0,7);ctx.stroke();txt('SUBSCRIBE',1440,760,{size:26,weight:800,color:C.dim,spacing:3})});
+  disclaimer(['Illustrative maths. Actual returns vary. Education only, not financial advice.'],P(u,1,1.5));
+}}];
+render(0);
+</script></body></html>
