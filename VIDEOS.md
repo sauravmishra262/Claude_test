@@ -3,6 +3,15 @@
 Every session reads this file first, and adds its own video here when done.
 All files are inside `kahani-reels/`. "Page" is the animation source; "Video" is the rendered MP4 in `out/`.
 
+## Style names (the owner uses these names in every chat)
+| Name | What it is | Made by | Examples |
+|---|---|---|---|
+| **3D Toon Style** | 3D cartoon characters and sets built in code (Three.js toon engine) | me, end to end | Full Gita in 10 minutes (`gita-3d-full.html`), Barbarika, Kacha, Hanuman Lanka 3D toon parts (`hanuman-lanka.html`) |
+| **AI Image Style** | the owner's AI images (character sheets + backgrounds) cut out and animated in 2.5D | owner makes images, I animate | Hanuman Lanka illustrated parts 1–3 (`hanuman-2d.html`) |
+| **Puppet Style** | 2D cut-out puppet cartoon: jointed characters drawn in code, lip sync, fast cuts | me, end to end | Hanuman Lanka puppet parts 1–3 (`hanuman-puppet-lanka.html`, engine `lib/puppet.js`) |
+
+When the owner says "make it in Puppet Style" (or 3D Toon / AI Image Style), use the matching engine above.
+
 Status: **FINAL** = delivered to the owner · sample = test or preview · rejected = owner didn't like it (keep only as a lesson).
 
 ## Topic: Bhagavad Gita
