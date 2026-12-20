@@ -42,7 +42,7 @@ function puppet(kind, P, t) {
   const skinG = (x0, x1) => { const gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, K.skin); gr.addColorStop(0.62, K.skin); gr.addColorStop(0.64, K.shade); gr.addColorStop(1, K.shade); return gr; };
   // behind: tail, hair, bow, extra heads
   let tip = null;
-  if (monkey) { const w = Math.sin(t * 2.2 + (P.tail || 0)) * 40; g.lineCap = "round";
+  if (monkey && !P.notail) { const w = Math.sin(t * 2.2 + (P.tail || 0)) * 40; g.lineCap = "round";
     const tp = new Path2D(); tp.moveTo(-50, hipY - 20); tp.bezierCurveTo(-280, hipY + 40, -340 + w, hipY - 300, -210 + w, hipY - 430);
     g.strokeStyle = OL; g.lineWidth = 44; g.stroke(tp); g.strokeStyle = K.skin; g.lineWidth = 32; g.stroke(tp); ell(-205 + w, hipY - 440, 22, 22, K.skin, 5); tip = [-205 + w, hipY - 450]; }
   if (K.hair === "long") { const hp = new Path2D(); hp.moveTo(-headR * 0.95, headY - headR * 0.2); hp.quadraticCurveTo(-headR * 1.15, headY + headR * 1.6, -headR * 0.55, shY + (K.female ? 320 : 120)); hp.lineTo(headR * 0.55, shY + (K.female ? 320 : 120)); hp.quadraticCurveTo(headR * 1.15, headY + headR * 1.6, headR * 0.95, headY - headR * 0.2); hp.closePath(); blob(hp, "#1c1010", 6); }
@@ -74,6 +74,7 @@ function puppet(kind, P, t) {
   g.fillStyle = K.robe ? K.dhoti : skinG(-cw, cw); g.fill(torso);
   if (K.bear) { g.save(); g.clip(torso); ell(0, shY + 70, 105 * tw, 70, K.muzzle, 0); g.restore(); }
   if (K.robe) { g.save(); g.clip(torso); ell(-110, shY + 60, 80, 110, K.skin, 0); g.restore(); }
+  if (K.armor) { g.save(); g.clip(torso); g.strokeStyle = K.armor; g.lineWidth = 6; for (let r = 0; r < 8; r++) for (let c = -4; c <= 4; c++) { g.beginPath(); g.arc(c * 44 + (r % 2) * 22, shY + 40 + r * 40, 24, 0.2, Math.PI - 0.2); g.stroke(); } g.restore(); }
   if (K.female) { g.save(); g.clip(torso); g.fillStyle = K.serpent ? "#3f8a52" : "#e0303a"; g.fillRect(-cw - 10, shY + 60, 2 * cw + 20, 120); g.restore(); }
   if (!K.robe && !K.female) { g.strokeStyle = "rgba(60,20,10,.3)"; g.lineWidth = 6; g.lineCap = "round"; g.beginPath(); g.moveTo(-cw * 0.7, shY + 120); g.quadraticCurveTo(-cw * 0.3, shY + 160, -8, shY + 120); g.moveTo(8, shY + 120); g.quadraticCurveTo(cw * 0.3, shY + 160, cw * 0.7, shY + 120); g.stroke(); ell(0, hipY - 70, 6, 8, "rgba(60,20,10,.4)", 0); }
   g.save(); g.clip(torso); g.strokeStyle = K.sash; g.lineWidth = K.female ? 60 : 30; g.beginPath(); g.moveTo(-cw - 10, shY); g.lineTo(ww + 30, hipY + 10); g.stroke(); g.strokeStyle = "rgba(0,0,0,.15)"; g.lineWidth = 6; g.stroke(); g.restore();
@@ -98,6 +99,8 @@ function puppet(kind, P, t) {
   if (H === "staff") { const [hx, hy] = hands[-1]; limb(hx, hy - 380, hx, Math.min(-10, hy + 460), 22, "#8a5a2b"); ell(hx, hy - 395, 30, 30, "#8a5a2b", 5); }
   if (H === "spear") { const [hx, hy] = hands[1]; limb(hx, hy - 560, hx, Math.min(-10, hy + 380), 18, "#6a4a2a"); poly([[hx - 28, hy - 560], [hx, hy - 700], [hx + 28, hy - 560]], "#cfd6e0", 5); }
   if (H === "gada" || H === "gadaUp") { const [hx, hy] = hands[1]; const up = H === "gadaUp"; const ex = hx + (up ? 30 : 40), ey = hy - (up ? 300 : 330); limb(hx, hy, ex, ey, 26, "#e0a422"); const gg = g.createRadialGradient(ex - 20, ey - 90, 10, ex, ey - 70, 110); gg.addColorStop(0, "#fff3a8"); gg.addColorStop(1, "#d8961a"); ell(ex + 4, ey - 70, 74, 90, gg, 7); g.strokeStyle = "#b8791a"; g.lineWidth = 6; for (const k of [-30, 0, 30]) { g.beginPath(); g.moveTo(ex - 70, ey - 70 + k); g.quadraticCurveTo(ex + 4, ey - 60 + k, ex + 76, ey - 70 + k); g.stroke(); } }
+  if (H === "book") { const [hx, hy] = hands[1]; g.save(); g.translate(hx, hy - 20); g.rotate(-0.2); poly([[-80, -30], [80, -30], [80, 30], [-80, 30]], "#d9b26a", 5); g.strokeStyle = "#8a5a2b"; g.lineWidth = 5; for (const k of [-12, 0, 12]) { g.beginPath(); g.moveTo(-75, k); g.lineTo(75, k); g.stroke(); } g.restore(); }
+  if (H === "pot") { const [hx, hy] = hands[1]; ell(hx, hy - 40, 70, 60, "#c8501a", 6); ell(hx, hy - 95, 52, 16, "#ff6a1a", 4); }
   if (H === "torch") { const [hx, hy] = hands[1]; limb(hx, hy + 60, hx + 20, hy - 220, 20, "#7a4a24"); flame(hx + 22, hy - 220, 0.8, t, 2); }
   for (const side of [-1, 1]) { const [hx, hy, b] = hands[side];
     g.save(); g.translate(hx, hy); g.rotate(-side * b);
@@ -132,7 +135,9 @@ function puppet(kind, P, t) {
     if (bl < 0.7) { ell(x + lk[0] * 10 + tn * 0.2, ey0 + lk[1] * 10 + 5, 16 * eS, 20 * eS * (1 - bl), "#24120a", 0); ell(x + lk[0] * 10 + tn * 0.2 + 6, ey0 + lk[1] * 10 - 3, 6 * eS, 6 * eS, "#ffffff", 0); }
     if (K.female && !K.serpent) { g.strokeStyle = OL; g.lineWidth = 5; g.beginPath(); g.moveTo(x - 30 * eS, ey0 - 30 * eS); g.lineTo(x - 40 * eS, ey0 - 40 * eS); g.moveTo(x + 30 * eS, ey0 - 30 * eS); g.lineTo(x + 40 * eS, ey0 - 40 * eS); g.stroke(); } }
   // brows
-  const bw = K.sage ? 18 : 12, bc = K.sage ? "#f4f1ea" : K.bear ? "#f3ead8" : "#1c1010", bv = P.brows || 0;
+  if (K.old) { g.strokeStyle = "rgba(60,30,10,.45)"; g.lineWidth = 5; for (const k of [0, 1]) { g.beginPath(); g.moveTo(fx - R * 0.35, -R * (0.62 + k * 0.1)); g.quadraticCurveTo(fx, -R * (0.68 + k * 0.1), fx + R * 0.35, -R * (0.62 + k * 0.1)); g.stroke(); } ell(fx, R * 0.86, R * 0.22, R * 0.16, "#f4f1ea", 4); }
+  if (P.flush) { g.save(); g.globalAlpha = clamp(P.flush) * 0.55; ell(fx, -R * 0.1, R * 0.95, R * 0.75, "#ff2a1a", 0); g.restore(); }
+  const bw = K.sage ? 18 : 12, bc = K.sage || K.old ? "#f4f1ea" : K.bear ? "#f3ead8" : "#1c1010", bv = P.brows || 0;
   for (const s of [-1, 1]) { const x = s * ex0 + fx, y = ey0 - 54 * eS - (bv === 1 ? 16 : 0), inner = bv === -1 ? 18 : bv === 2 ? -14 : 0;
     g.lineCap = "round"; g.strokeStyle = bc; g.lineWidth = K.big ? 16 : bw; g.beginPath(); g.moveTo(x - s * 30, y + inner); g.quadraticCurveTo(x, y - 8 + inner * 0.3, x + s * 30, y - inner * 0.3); g.stroke(); }
   // mouth
@@ -154,6 +159,7 @@ function puppet(kind, P, t) {
   if (monkey && !K.plain) { g.fillStyle = "#d62828"; g.beginPath(); g.moveTo(fx - 10, -R * 0.38); g.quadraticCurveTo(fx, -R * 0.33, fx + 10, -R * 0.38); g.lineTo(fx, -R * 0.72); g.closePath(); g.fill(); }
   if (K.rama !== undefined || kind === "rama") { g.fillStyle = "#f6f0e0"; g.fillRect(fx - 4, -R * 0.62, 8, R * 0.2); g.fillStyle = "#d62828"; g.fillRect(fx - 3, -R * 0.55, 6, R * 0.12); }
   if (K.female && !K.serpent) ell(fx, -R * 0.42, 10, 10, "#d62828", 0);
+  if (P.sindoor) { g.strokeStyle = "#e8101a"; g.lineWidth = 12; g.lineCap = "round"; g.beginPath(); g.moveTo(fx * 0.4, -R * 0.68); g.lineTo(fx * 0.4 - 4, -R * (0.68 + 0.35 * clamp(P.sindoor))); g.stroke(); }
   if (K.sage) { g.strokeStyle = "#f6f0e0"; g.lineWidth = 7; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(fx - 44, -R * (0.5 + i * 0.1)); g.lineTo(fx + 44, -R * (0.5 + i * 0.1)); g.stroke(); } ell(fx, -R * 0.62, 7, 7, "#d62828", 0); }
   const m = g.getTransform(), c = m.transformPoint(new DOMPoint(0, 0)), r = R * Math.hypot(m.a, m.b) * (K.tenHeads ? 1.25 : 1.25);
   g.restore();
