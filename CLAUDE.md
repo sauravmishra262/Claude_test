@@ -96,6 +96,32 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
 - **Hooks v3 (Dec 2026, owner: "your hooks are not working"):** open cold on the story's most dramatic moment (not its beginning), with an impact sound + shake at second 0, a whoosh on every cut (`tools/sfx_track.py`), a punch-in zoom at each cut, a short 2-line question, and end on the opening shot again so the reel loops. Keep the face clear of effects in the hook (powder/particles go behind the character). Built in `hanuman-puppet-stories.html` (5 Hanuman stories); more characters in `lib/puppet-more.js` (Bhima, old monkey, Makardhwaj, Ahiravan, Lakshmana, sindoor Hanuman, giant fish, five-faced Panchmukhi heads, diyas, rock slabs, powder bursts).
 - **Clean look v4 (Dec 2026, owner: "very unclean, very cluttered, texts not easy to read"):** the v3 effects (rays, sparks, sweat drops, "VS", powder, shock/speed/wind lines, question marks, white flash on every cut, constant shake) made every frame busy. Now: the hook is ONE big character on a heavily blurred background with a plain dark top third for the text; captions sit on a dark rounded strip; every background is slightly blurred; no decorative effects (`lib/puppet-stories.js` turns them off at the top). Keep the cuts, whooshes and punch-in zoom. No red/flushed faces (the owner found Bhima's red face odd). Always check stills for clutter before rendering.
 - Dramatic recordings with many pauses: align with `tools/align/reel_align_speech.py` (matches lines by speaking time), not `reel_align.py`, which put the first line at 7.5 s instead of 5 s.
+- **3D toon story reels (vertical):** `hanuman-stories-3d.html` is built by `tools/hanuman/build_stories3d.py` (engine + `story.js` characters + `stories3d.js`, which holds new characters, sets, props and the shot list per story). The vertical camera is narrow (visible width ≈ 0.48 × distance): put two talking characters 2–3 units apart and frame them with `TWO()`, or they fall out of frame. Hair caps can wrap past the cheek and read as an eye patch on close-ups; check close-ups. Each 45 s reel renders in about 4 min (4 pieces in parallel).
+
+- **Reference reel the owner called clean and easy to read (Dec 2026, competitor "100-second series #5: Hanuman never dies", 99 s, English):**
+  - **Look:** flat 2D cartoon with thick black outlines, warm saturated colours, and a soft paper texture and glow on the backgrounds. Characters are simple pin-shaped bodies with stick legs and big heads, but with rich costume detail (patterned dhotis, jewellery, tall crowns). Expressions are big (laughing with eyes shut, a crying Rama).
+  - **Text, only three kinds:**
+    1. The opening title sits top-left for about 3 s: a small yellow series line, then 4 short lines in white bold caps with a dark outline.
+    2. Captions are 1–2 words in big white bold with a thin dark outline and **no box**, with the spoken word in yellow. They always sit at the same spot, about 75% down, over the body, never on a face.
+    3. The first time a character appears, a small cream paper name card with a dark-red edge shows top-left (e.g. "ANJANA / his mother").
+    - At the end there is one dark call-to-action card ("Send this to someone who needs Hanuman's strength / follow for more stories").
+  - **Calm frames:** 1–3 characters, centred, with lots of space. Each background shows the place at a glance (one landmark: the sun, a cave, Lanka, a snowy mountain). No bursts, flashes or effects over faces; only gentle drifting leaves or petals in the background. The motion is soft camera drift and small bounces.
+  - **Pace:** a new picture about every 2 s, using soft cuts. A narrator character opens and closes the reel, so it loops.
+
+- **Reference reel 2, praised for its storytelling and maps (Dec 2026, competitor "12 Jyotirlingas, not one alike", 115 s, English, dark 3D with gold lighting):**
+  - **Story structure:**
+    1. **Open loop at second 0:** a close-up of an empty hollow ("You're looking at a Jyotirlinga. Can't see it? Hold that thought."). It is only paid off at item 8 ("Remember the one you couldn't see? Trimbakeshwar").
+    2. **One-line promise at 5 s:** "There are twelve… and not one looks the same", with a stamped "NOT ONE ALIKE".
+    3. **Countdown list:** a top-left tag "3 OF 12 · MAHAKAL" with a small source line under it ("3D model · from darshan photos"), so the viewer always knows how far there is to go.
+    4. **Each item is about 8 s:** fly on the map, then the place, then one surprising fact, then proof. The proof is a real 1960 photo, a 1910 British record quote card, a painting, or a "no camera allowed" icon, each with a small red "REAL PHOTO / LEGEND / TRADITION" tag.
+    5. **A teaser before the mid-video follow ask:** "And number nine… is BROKEN" + "FOLLOW so you see all twelve".
+    6. **The end repeats the promise** ("Twelve lingas. Not one alike") and asks a question that brings comments ("How many have YOU seen? Comment your NUMBER", "?/12").
+  - **Map movement:** a dark 3D relief map of India, tilted like a globe in space with a vignette.
+    - Every place is a vertical beam of light with a small serif label (name + state).
+    - A gold line draws from the last place to the next, so the route builds up as the story goes.
+    - The camera glides and tilts to the new beam, then dives down into it; a bright flash through the beam is the cut into the place.
+    - Between items it pulls back out to the map, so the viewer feels the journey.
+  - **Captions:** the whole sentence (2 lines) shows at once, dimmed. Words light up white as they are spoken, and key words are in orange-gold caps. They sit lower-middle on a soft dark band, never on the subject. Visuals are one object per shot, centred, with slow push-ins and warm light on black.
 
 ## Money Secrets (finance short reels)
 - This topic has its own chat. Reels so far: UPI (`upi-free-money.html`, built with `lib/reel-kit.js` + `lib/people.js`) and IPL teams (`kahani-reels/ipl-money/`, its own canvas engine).

@@ -19,7 +19,6 @@ const HANS = makeMonkey({ skin: 0xff5a14, css: "#ff5a14", hair: 0xd8380a, dhoti:
 const BHIMA = plain({ faces: { ...plainFaces, strain: { brow: "sad", mouth: "grin" } }, skin: 0xc8804a, skinCss: "#c8804a", hair: 0x1a1018, dhoti: "#2a5ac8", trim: "#ffc83a", sash: "#ffd84a", faceBase: { mustache: true, iris: "#2a1408" }, h: 1.95 });
 crown(BHIMA, 0.6, gold, 0x2a8ad8);
 // hair cap wraps past the cheeks and reads as an eye patch on the vertical close-ups: trim it to the back
-for (const P of [BHIMA]) P.userData.head.traverse(m => { const g = m.geometry; if (g && g.type === "SphereGeometry" && Math.abs(g.parameters.phiLength - 3.6) < 1e-6) { m.geometry = new THREE.SphereGeometry(g.parameters.radius, 40, 20, Math.PI * 1.5 - 1.3, 2.6, 0, 1.55); } });
 { const gd = gada(); gd.position.set(-0.05, -0.92, 0.1); gd.rotation.set(0.1, 0, 0.42); BHIMA.userData.arms[0].add(gd); BHIMA.userData.gada = gd; }
 const OLDM = makeMonkey({ skin: 0x9a8a84, css: "#9a8a84", hair: 0xeeeeee, dhoti: "#c8702a", muz: "#e8d8c8", tailScale: 0 });
 { const tf = mesh(new THREE.SphereGeometry(0.2, 14, 10), toon(0xf6f6f6), 0.012); tf.scale.set(1, 1.2, 0.7); tf.position.set(0, -0.55, 0.38); OLDM.userData.head.add(tf); }
@@ -30,6 +29,7 @@ const MAKAR = makeMonkey({ skin: 0xd8782a, css: "#d8782a", hair: 0x8a3a1a, dhoti
 const AHI = plain({ skin: 0x7a3ab8, skinCss: "#7a3ab8", hair: 0x10081a, horns: true, shirt: "#2a1238", dhoti: "#8a0a2a", trim: "#ffc83a", sash: "#ffc83a", faceBase: { mustache: true, iris: "#ffd84a" }, h: 1.9 });
 crown(AHI, 0.7, gold, 0x2ab84a);
 const LAK = plain({ skin: 0xf0b088, skinCss: "#f0b088", dhoti: "#ffc21a", trim: "#d8262e", sash: "#ffd84a", faceBase: { iris: "#2a1a10" } }); crown(LAK, 0.62);
+for (const P of [BHIMA, RAMA, LAK, AHI]) P.userData.head.traverse(m => { const g = m.geometry; if (g && g.type === "SphereGeometry" && Math.abs(g.parameters.phiLength - 3.6) < 1e-6) { m.geometry = new THREE.SphereGeometry(g.parameters.radius, 40, 20, Math.PI * 1.5 - 1.3, 2.6, 0, 1.55); } });
 const PEO = { H: HANUMAN, HS: HANS, BH: BHIMA, OM: OLDM, MK: MAKAR, AH: AHI, R: RAMA, L: LAK, SI: SITA, VA: SAGE1, V1: VAN1, V2: VAN2 };
 Object.values(PEOPLE).forEach(p => p.visible = false);
 for (const p of [HANS, BHIMA, OLDM, MAKAR, AHI, LAK]) { p.visible = false; scene.add(shadowy(p)); }
@@ -254,7 +254,7 @@ const STORIES = {
 2: { hook: ["हनुमान जी का बेटा?", "और वो भी दुश्मन! 😱"], speak: { 6: "MK", 7: "H" },
  shots: () => {
   const mk = (t, f = "fierce", x = 0, z = -8, ry = 0, pose = "hips") => { put("MK", [x, 0, z, ry, 1.05]); setPose(MAKAR, pose, t); face("MK", f, t); };
-  const hn = (t, f, pose, x, z, ry, s = 1) => { put("H", [x, 0, z, ry, s]); setPose(HANUMAN, pose, t); face("H", f, t); };
+  const hn = (t, f, pose, x, z, ry, s = 1) => { put("H", [x, 0, z, ry, s]); setPose(HANUMAN, pose, t); face("H", f, t); HANUMAN.userData.gada.visible = pose !== "hips"; };
   const H = { set: "patala", run: (lt, t) => mk(t, "fierce", 0, -8, 0.15), c: R3("MK", [-8, -2], [5.8, 5.4], 0.0, 0.9, 46), hook: 1 };
   const fight = (lt, t) => { const k = Math.sin(t * 7) * 0.2; hn(t, "fierce", "fight", -1.3 + k, -7, 1.3); mk(t + 0.6, "fierce", 1.3 - k, -7, -1.3, "fight"); };
   return [
@@ -278,7 +278,7 @@ const STORIES = {
   [B(6), { set: "patala", run: (lt, t) => { hn(t, "wow", null, -1.4, -7, 1.25); mk(t, "fierce", 1.4, -7.2, -1.15, "pointR"); }, c: R3("MK", [-60, -50], [4.4, 4.0], 0.1, -0.3, 44) }],
   [B(7), { set: "patala", run: (lt, t) => { hn(t, "shock", "open", -1.4, -7, 1.15); mk(t, "fierce", 1.4, -7.2, -1.25); }, c: R3("H", [50, 40], [4.2, 3.9], 0.1, -0.3, 44) }],
   [T(7, 0.38), { set: "patala", run: fight, c: TWO("H", "MK", [-8, 6], 0.5, -0.5) }],
-  [T(7, 0.7), { set: "patala", run: fight, c: TWO("H", "MK", [-40, -30], 0.9, -0.5) }],
+  [T(7, 0.7), { set: "patala", run: fight, c: TWO("H", "MK", [34, 26], 0.9, -0.5) }],
   [B(8), { set: "patala", run: (lt, t) => { hn(t, "smile", "hips", -1.3, -7, 1.2); mk(t, "shock", 1.3, -7.2, -1.2, "tied"); MAKAR.userData.spear.visible = false;
       COILS.visible = true; COILS.position.copy(MAKAR.position); COILS.scale.setScalar(easeOut(seg(lt, 0, 0.6)) || 0.001); }, c: TWO("H", "MK", [-10, -2]) }],
   [T(8, 0.5), { set: "patala", run: (lt, t) => { hn(t, "smile", "fly", 0, -4, 0, 1.0); HANUMAN.position.y = lerp(0, 2, seg(lt, 0, 2)); riders(HANUMAN); }, c: R3([0, 3.0, -4], [-10, 6], [9, 8.4], 0.4, 0.3, 48) }],
