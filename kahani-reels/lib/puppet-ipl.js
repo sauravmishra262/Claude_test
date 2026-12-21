@@ -33,15 +33,19 @@ function chart(x, y, w, h, k, t) { const bp = new Path2D(); bp.roundRect(x - w /
   const e = pts[pts.length - 1]; return e; }
 
 // ------------------------------------------------------- shots (B(i) = start of voice line i, T(i, f) = a point inside it)
-const ownerHook = (lt, t) => { hookBG("auction", 0.5, 0.55, 1.5); const up = 0.5 + 0.5 * Math.sin(t * 5);
-  pp("owner", { x: 450, y: 2480, s: 1.45, hold: "paddle", armL: [0.3, 0.2], armR: [2.2 + 0.06 * up, 1.1], turn: 0.2, look: [0.2, -0.2], brows: 1, smile: 1, eyes: 1.05 }); topShade(); };
+function note(x, y, rot, k = 1) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); const np = new Path2D(); np.roundRect(-75, -38, 150, 76, 10); blob(np, "#7ed07a", 4); ell(0, 0, 20, 20, "#4aa04a", 0); outlinedText("₹", 0, 2, 30, "#e8fbe0", "#e8fbe0", 0); g.restore(); }
+// hook = the contradiction in one picture: he throws money away... and laughs, because more is coming back
+const ownerHook = (lt, t) => { hookBG("auction", 0.5, 0.55, 1.5); const sh = Math.abs(Math.sin(t * 8));
+  const o = pp("owner", { x: 430, y: 2420, s: 1.45, hold: "cash", armL: [0.4, 0.3], armR: [2.3, 0.4], turn: 0.15, look: [0.3, -0.2], brows: 1, laugh: 1, mouth: 0.3 + 0.5 * sh, tilt: -0.05 * sh });
+  for (let i = 0; i < 8; i++) { const p = (t * 0.7 + i / 8) % 1; note(960 - 200 * p - (i % 4) * 55 + Math.sin(t * 3 + i) * 30, 600 - 260 * p + 1250 * p * p, p * 6 + i, 0.95); }  // notes rain down beside him, away from his face
+  topShade(); };
 function buildShots() { return [
   [0, ownerHook],
-  [T(0, 0.3), (lt, t) => { bg("auction", 0.5, 0.6, 1.25); const k = pop(lt, 0.05);                                   // SOLD: hammer down, the board, the owner
-    board(560, 720, 600, 330, "SOLD!", "₹27 Cr", k);
+  [T(0, 0.3), (lt, t) => { bg("auction", 0.5, 0.6, 1.25); const k = pop(lt, 0.05);                                   // the auction: ₹120 Cr spent on players
+    board(560, 720, 640, 330, "PLAYERS BOUGHT", "₹120 Cr", k);
     pp("auctioneer", { x: 250, y: 1900, s: 0.82, hold: "gavel", gavelRot: lt < 0.15 ? -0.9 : 0.15, armL: [0.3, 0.2], armR: [lt < 0.15 ? 2.6 : 1.6, 0.6], turn: 0.5, look: [1, 0], brows: 1, smile: 0.5 }, "auctioneer");
     pp("owner", { x: 830, y: 1980, s: 0.72, flip: 1, hold: "paddle", armL: [0.3, 0.2], armR: [1.5, 0.3], turn: 0.4, look: [1, -0.3], brows: 1, smile: 1 }); }],
-  [T(0, 0.62), (lt, t) => { bg("auction", 0.6, 0.55, 2.2, 12);                                                          // ...and he's smiling. Why?
+  [T(0, 0.62), (lt, t) => { bg("auction", 0.6, 0.55, 2.2, 12);                                                          // ...and he's getting RICHER. How?
     pp("owner", { x: 560, y: 2330, s: 1.45, armL: [0.3, 0.2], armR: [1.2, 1.9], turn: 0.3, look: [1, -0.1], brows: 1, smile: 0.95, tilt: 0.05 * Math.sin(t * 3) }); }],
   [B(1), (lt, t) => { bg("living", 0.5, 0.6, 1.15); const six = lt > 0.6;                                              // secret 1: TV rights
     tvSet(560, 900, 560, 340, (w, h) => { const gr = g.createLinearGradient(0, -h / 2, 0, h / 2); gr.addColorStop(0, "#2b2466"); gr.addColorStop(1, "#2fa855"); g.fillStyle = gr; g.fillRect(-w / 2, -h / 2, w, h);
@@ -111,7 +115,7 @@ function buildShots() { return [
   [TL.duration - 1.4, ownerHook]]; }
 const HITS_AT = () => [0.02, T(0, 0.3) + 0.05, T(1, 0.45) + 0.1, T(7, 0.3) + 0.2];
 const TITLES = () => [[B(1), "SECRET #1", "TV RIGHTS 📺"], [B(3), "SECRET #2", "SPONSORS"], [B(4), "SECRET #3", "TICKETS 🎟️"], [B(5), "SECRET #4", "MERCH"], [B(6), "SECRET #5", "PRIZE MONEY 🏆"], [B(7), "THE REAL", "JACKPOT 💰"]];
-const SPEAK_PARAS = { 0: "auctioneer", 8: "owner" };
+const SPEAK_PARAS = { 8: "owner" };
 
 // ------------------------------------------------------- speech windows from quotes in the script
 function speakWindows() { const out = [];
@@ -122,7 +126,7 @@ function speakWindows() { const out = [];
 
 let SHOTS = [], FLASH = [], HITS = [], TTL = [];
 READY_TL.then(() => { SHOTS = buildShots(); FLASH = SHOTS.map(s => s[0]).filter(a => a > 0); HITS = HITS_AT(); SPEAK = speakWindows(); TTL = TITLES();
-  document.querySelector("#hook .q1").textContent = "₹120 Cr on players…"; document.querySelector("#hook .q2").textContent = "still in PROFIT? 🤑";
+  document.querySelector("#hook .q1").textContent = "He spent ₹120 Cr…"; document.querySelector("#hook .q2").textContent = "and got RICHER 🤑";
   window.SFX = { cuts: FLASH, hits: HITS }; });
 
 // ------------------------------------------------------- captions: 2-3 words, spoken word gold, never on a face
@@ -134,7 +138,8 @@ const capEl = document.getElementById("cap"), hookEl = document.getElementById("
 let lastCap = null, lastTitle = null;
 const hits = b => FACES.some(f => b[0] < f[2] + 14 && b[2] > f[0] - 14 && b[1] < f[3] + 24 && b[3] > f[1] - 14);
 function caption(t) {
-  const c = CHUNKS.find(x => t >= x.start - 0.05 && t < x.end);
+  const hookUp = t < 4.1 || t > TL.duration - 1.45;
+  const c = hookUp ? null : CHUNKS.find(x => t >= x.start - 0.05 && t < x.end);
   if (c !== lastCap) { capEl.innerHTML = c ? c.words.map(w => `<span>${w}</span>`).join(" ") : ""; capEl.style.display = c ? "block" : "none"; lastCap = c; capEl._y = null; }
   if (!c) return; capEl.querySelectorAll("span").forEach((e, i) => e.className = t >= c.times[i] - 0.02 && (i + 1 >= c.times.length || t < c.times[i + 1]) ? "on" : "");
   const w = capEl.offsetWidth, box = y => [270 - w / 2, y - 6, 270 + w / 2, y + 50];

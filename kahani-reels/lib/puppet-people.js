@@ -18,10 +18,12 @@ const PEOPLE = {
 };
 const IPL_SEED = { fanJ: 9, owner: 1, auctioneer: 2, player: 3, captain: 4, rival: 5, dad: 6, kid: 7, woman: 8, fan: 9, vendor: 10, clerk: 11 };
 function tag(x, y, w, h, txt, k, bg = "#ffffff", fg = "#2a1640", rot = 0) { if (k <= 0) return; g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k);
-  const p = new Path2D(); p.roundRect(-w / 2, -h / 2, w, h, h * 0.3); blob(p, bg, 4); g.fillStyle = fg; g.font = `800 ${h * 0.62}px 'Baloo 2'`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 0, h * 0.06); g.restore(); }
-function outlinedText(txt, x, y, size, fill, stroke = OL, lw = 0.16) { g.font = `800 ${size}px 'Baloo 2'`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = size * lw; g.strokeStyle = stroke; g.strokeText(txt, x, y); g.fillStyle = fill; g.fillText(txt, x, y); }
+  const p = new Path2D(); p.roundRect(-w / 2, -h / 2, w, h, h * 0.3); blob(p, bg, 4); if (MIRROR) g.scale(-1, 1); g.fillStyle = fg; g.font = `800 ${h * 0.62}px 'Baloo 2'`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 0, h * 0.06); g.restore(); }
+let MIRROR = false;
+function outlinedText(txt, x, y, size, fill, stroke = OL, lw = 0.16) { if (MIRROR) { g.save(); g.translate(x, y); g.scale(-1, 1); MIRROR = false; outlinedText(txt, 0, 0, size, fill, stroke, lw); MIRROR = true; g.restore(); return; } g.font = `800 ${size}px 'Baloo 2'`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; if (lw > 0) { g.lineWidth = size * lw; g.strokeStyle = stroke; g.strokeText(txt, x, y); } g.fillStyle = fill; g.fillText(txt, x, y); }
 
 function person(kind, P, t) {
+  const prevM = MIRROR; MIRROR = !!P.flip !== prevM;
   const K = PEOPLE[kind], kid = !!K.kid, tw = (kid ? 0.84 : K.female ? 0.88 : 1) * (K.wide || 1);
   g.save(); g.translate(P.x, P.y); g.scale(P.flip ? -P.s : P.s, P.s); g.rotate(P.rot || 0); if (P.alpha != null) g.globalAlpha = P.alpha;
   const br = 1 + 0.012 * Math.sin(t * 2.4 + P.x), sitD = P.sit ? 250 : 0;
@@ -77,7 +79,7 @@ function person(kind, P, t) {
     if (side > 0 && P.point) { ell(0, 6, 36 * tw, 30 * tw, K.skin, 5); limb(0, 20, 0, 110 * tw, 20, K.skin); ell(side * 26, -10, 14, 18, K.skin, 4); }
     else { ell(0, 14, 36 * tw, 40 * tw, K.skin, 5); ell(-side * 30 * tw, 0, 13, 20, K.skin, 4); }
     g.restore(); }
-  if (H === "paddle") { const [hx, hy] = R; limb(hx, hy + 20, hx, hy - 230, 16, "#7a4a24"); ell(hx, hy - 300, 92, 92, "#ffffff", 7); g.font = "800 92px 'Baloo 2'"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#0e7c73"; g.fillText(P.paddleNum || "07", hx, hy - 292); }
+  if (H === "paddle") { const [hx, hy] = R; limb(hx, hy + 20, hx, hy - 230, 16, "#7a4a24"); ell(hx, hy - 300, 92, 92, "#ffffff", 7); outlinedText(P.paddleNum || "07", hx, hy - 292, 92, "#0e7c73", "#0e7c73", 0); }
   if (H === "gavel") { const [hx, hy] = R; g.save(); g.translate(hx, hy); g.rotate(P.gavelRot || 0); limb(0, 20, 0, -170, 18, "#8a5a2b"); const gp = new Path2D(); gp.roundRect(-75, -240, 150, 70, 18); blob(gp, "#6a3a1a", 5); g.restore(); }
   if (H === "phone") { const [hx, hy] = R; const pp2 = new Path2D(); pp2.roundRect(hx - 34, hy - 110, 68, 120, 12); blob(pp2, "#1a1a2a", 5); g.fillStyle = "#6ad0ff"; g.fillRect(hx - 24, hy - 98, 48, 86); }
   if (H === "flag") { const [hx, hy] = R; limb(hx, hy + 40, hx, hy - 400, 12, "#7a4a24"); const w = Math.sin(t * 7) * 18, fp = new Path2D(); fp.moveTo(hx, hy - 400); fp.quadraticCurveTo(hx + 110, hy - 420 + w, hx + 230, hy - 395); fp.lineTo(hx + 230, hy - 255); fp.quadraticCurveTo(hx + 110, hy - 285 + w, hx, hy - 260); fp.closePath(); blob(fp, "#16b5a8", 5); outlinedText("★", hx + 115, hy - 330 + w * 0.5, 70, "#ffd23f", OL, 0.1); }
@@ -113,14 +115,16 @@ function person(kind, P, t) {
   // mouth
   const my = Rh * 0.5, mo = clamp(P.mouth || 0), sm = P.smile ?? 0.4;
   if (K.mustache) { g.strokeStyle = K.mustacheCol || "#1c1010"; g.lineWidth = 20; g.lineCap = "round"; g.beginPath(); g.moveTo(fx - 62, my - 4); g.quadraticCurveTo(fx, my - 38, fx + 62, my - 4); g.stroke(); }
-  if (mo > 0.06) { ell(fx * 1.1, my + mo * 8, 30 + mo * 6, 6 + mo * 32, "#7a1010", 5); ell(fx * 1.1, my + mo * 22, 16, 3 + mo * 11, "#e0605a", 0); }
+  if (P.laugh) { const d = 40 + 46 * mo, mp = new Path2D(); mp.moveTo(fx * 1.1 - 58, my - 10); mp.quadraticCurveTo(fx * 1.1, my - 2, fx * 1.1 + 58, my - 10); mp.quadraticCurveTo(fx * 1.1 + 40, my + d, fx * 1.1, my + d); mp.quadraticCurveTo(fx * 1.1 - 40, my + d, fx * 1.1 - 58, my - 10); blob(mp, "#7a1010", 5);
+    g.save(); g.clip(mp); g.fillStyle = "#ffffff"; g.fillRect(fx * 1.1 - 60, my - 14, 120, 18); ell(fx * 1.1, my + d, 34, 22, "#e0605a", 0); g.restore(); }
+  else if (mo > 0.06) { ell(fx * 1.1, my + mo * 8, 30 + mo * 6, 6 + mo * 32, "#7a1010", 5); ell(fx * 1.1, my + mo * 22, 16, 3 + mo * 11, "#e0605a", 0); }
   else if (sm > 0.75) { const mp = new Path2D(); mp.moveTo(fx * 1.1 - 40, my - 4); mp.quadraticCurveTo(fx * 1.1, my + 50, fx * 1.1 + 40, my - 4); mp.closePath(); blob(mp, "#7a1010", 5); g.fillStyle = "#ffffff"; g.fillRect(fx * 1.1 - 28, my - 2, 56, 10); }
   else { g.strokeStyle = OL; g.lineWidth = 6; g.lineCap = "round"; g.beginPath(); g.moveTo(fx * 1.1 - 30, my); g.quadraticCurveTo(fx * 1.1, my + 24 * sm, fx * 1.1 + 30, my); g.stroke(); }
   if (K.female && mo <= 0.06 && sm <= 0.75) ell(fx * 1.1, my + 4, 18, 7, "#d0405a", 0);
   if (K.female) ell(fx, -Rh * 0.42, 9, 9, "#d62828", 0);
   const m = g.getTransform(), c = m.transformPoint(new DOMPoint(0, 0)), r = Rh * Math.hypot(m.a, m.b) * 1.25;
   g.restore();
-  g.restore();
+  g.restore(); MIRROR = prevM;
   FACES.push([c.x / 2 - r / 2, c.y / 2 - r / 2, c.x / 2 + r / 2, c.y / 2 + r / 2]);
   return { hx: c.x, hy: c.y, r };
 }

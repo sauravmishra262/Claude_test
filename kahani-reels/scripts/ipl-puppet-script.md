@@ -3,18 +3,23 @@
 For **Puppet Style** (`lib/puppet.js` engine, new modern characters in `lib/puppet-people.js`). Page: `ipl-puppet.html`.
 Short reel 9:16, about 45 s. Each numbered line is one voice paragraph: record with a short pause between lines.
 Lines in "quotes" are spoken by a character on screen (lip sync).
-Cold open on the most dramatic moment (the ₹27 Cr SOLD), a new money secret every ~5 s, a big twist at ~30 s, and the
-last shot is the opening shot again so the reel loops.
+Cold open on the contradiction (he throws money away and laughs), a new money secret every ~5 s, a big twist at ~34 s, and the
+last shot is the opening shot again so the reel loops. The ending ("I'm not spending… I'm investing!") answers the hook.
 
 **Voice style (one line):** Excited Indian English accent, fast-paced, revealing a secret.
 
-**Hook text (on screen from frame 1):** gold tag "IPL OWNERS" + "₹120 Cr on players… / still in PROFIT? 🤑"
+**Hook text (on screen from frame 1):** gold tag "IPL OWNER" + "He spent ₹120 Cr… / and got RICHER 🤑"
+
+**Why this hook (checked before sending):** one number only (₹120 Cr, the same in the text, the voice and the auction board);
+the text says what the voice says, so there's nothing to work out; a contradiction (spent money, got richer) the viewer can't
+answer on their own; the picture shows it too (notes flying out of his hand while he laughs); only 2 text pieces on the first
+frame (no caption under the hook while it's up). Alternative to test later: "You pay for IPL… / without knowing 🤯".
 
 ## Script (English)
 
 | # | Voice line | On screen (puppet shots, a cut every ~2 s) |
 |---|---|---|
-| 1 | "Sold!" Twenty-seven crore… for ONE player! And the owner is smiling. Why? | Auction hall. The auctioneer bangs the hammer, "SOLD ₹27 Cr" on the board; the owner lifts his paddle and grins. Close-up of his grin. |
+| 1 | This man just spent one hundred and twenty crore on players… and he's getting RICHER! How? | Hook: the owner laughs while cash flies out of his hand (his money bag beside him). Then the auction hall: hammer down, board "PLAYERS BOUGHT ₹120 Cr". Close-up of his grin. |
 | 2 | Secret one: TV rights. Broadcasters paid BCCI forty-eight thousand crore… for just five years! | A family on the sofa cheers a SIX on TV; coins pour out of the TV into a giant BCCI money jar with a rolling counter. |
 | 3 | Half goes to the ten teams: over four hundred crore each, every year… even if they lose! | The jar pours into 10 team money bags; the owner hugs his bag. A sad losing captain still gets a bag. |
 | 4 | Secret two: sponsors. Chest, back, sleeves, even the helmet… every inch is rented! | A player stands still while logos slap onto his chest, sleeves and helmet; he looks down, shocked. |
@@ -22,12 +27,12 @@ last shot is the opening shot again so the reel loops.
 | 6 | Secret four: merch. Jerseys, caps, flags… fans happily pay for all of it. | A fan at a stall gets a jersey, cap and flag, each with a pop. |
 | 7 | Secret five: win the trophy, and that's twenty crore more. | Captain lifts the trophy, confetti; the owner holds a giant ₹20 Cr cheque. |
 | 8 | But the real jackpot? The team itself. Gujarat Titans cost five thousand six hundred crore in 2021… today it's worth even more! | The owner sits on the bag; the "team value" chart line rockets up through the roof. |
-| 9 | The owner smiles: "I'm not spending… I'm investing!" Follow for more money secrets! | Owner close-up, talking to camera (lip sync), winks; cut back to the opening SOLD shot (loop). |
+| 9 | The owner smiles: "I'm not spending… I'm investing!" Follow for more money secrets! | Owner close-up, talking to camera (lip sync), winks; cut back to the opening shot (loop). |
 
 ## Paste into AI Studio (only the spoken words, one speech block)
 
 ```
-"Sold!" Twenty-seven crore… for ONE player! And the owner is smiling. Why?
+This man just spent one hundred and twenty crore on players… and he's getting RICHER! How?
 
 Secret one: TV rights. Broadcasters paid BCCI forty-eight thousand crore… for just five years!
 
@@ -49,7 +54,7 @@ The owner smiles: "I'm not spending… I'm investing!" Follow for more money sec
 ## Hinglish version (Devanagari, so the voice pronounces it right)
 
 ```
-"सोल्ड!" सत्ताईस करोड़… सिर्फ एक प्लेयर के लिए! और ओनर मुस्कुरा रहा है। क्यों?
+इस आदमी ने प्लेयर्स पर एक सौ बीस करोड़ खर्च किए… और ये और अमीर हो रहा है! कैसे?
 
 सीक्रेट नंबर वन: टीवी राइट्स। ब्रॉडकास्टर्स ने BCCI को अड़तालीस हज़ार करोड़ दिए… सिर्फ पाँच साल के लिए!
 
@@ -69,7 +74,6 @@ The owner smiles: "I'm not spending… I'm investing!" Follow for more money sec
 ```
 
 ## Facts (please double-check before posting)
-- **₹27 Cr:** Rishabh Pant, bought by Lucknow Super Giants at the 2025 mega auction: the record IPL bid.
 - **₹120 Cr:** each team's player purse for the 2025 auction.
 - **₹48,390 Cr:** IPL media rights for 2023–27 (TV + digital), sold by BCCI in June 2022.
 - **"Over ₹400 Cr per team, every year":** ₹48,390 Cr ÷ 5 years ≈ ₹9,700 Cr a year; about half goes to the central pool, split among 10 teams ≈ ₹480 Cr each (plus a share of central sponsorships). An estimate: BCCI doesn't publish the exact split.

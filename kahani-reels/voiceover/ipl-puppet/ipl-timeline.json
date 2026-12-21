@@ -1,474 +1,471 @@
 {
- "duration": 47.3,
+ "duration": 48.0,
  "paras": [
   {
    "part": 1,
    "start": 0.0,
-   "end": 4.7,
-   "text": "\"Sold!\" Twenty-seven crore… for ONE player! And the owner is smiling. Why?",
+   "end": 5.4,
+   "text": "This man just spent one hundred and twenty crore on players… and he's getting RICHER! How?",
    "subs": [
     {
-     "text": "\"Sold!\" Twenty-seven crore…",
+     "text": "This man just spent one hundred and twenty crore on players…",
      "start": 0.15,
-     "end": 1.584,
+     "end": 3.401,
      "words": [
       0.15,
-      0.59,
-      1.274
+      0.428,
+      0.659,
+      0.936,
+      1.26,
+      1.492,
+      1.908,
+      2.139,
+      2.509,
+      2.833,
+      3.018
      ]
     },
     {
-     "text": "for ONE player!",
-     "start": 1.664,
-     "end": 2.513,
+     "text": "and he's getting RICHER!",
+     "start": 3.481,
+     "end": 4.742,
      "words": [
-      1.664,
-      1.909,
-      2.153
+      3.481,
+      3.712,
+      3.99,
+      4.406
      ]
     },
     {
-     "text": "And the owner is smiling.",
-     "start": 2.593,
-     "end": 4.027,
+     "text": "How?",
+     "start": 4.822,
+     "end": 5.02,
      "words": [
-      2.593,
-      2.837,
-      3.081,
-      3.423,
-      3.618
-     ]
-    },
-    {
-     "text": "Why?",
-     "start": 4.107,
-     "end": 4.32,
-     "words": [
-      4.107
+      4.822
      ]
     }
    ]
   },
   {
    "part": 1,
-   "start": 4.7,
-   "end": 10.0,
+   "start": 5.4,
+   "end": 10.7,
    "text": "Secret one: TV rights. Broadcasters paid BCCI forty-eight thousand crore… for just five years!",
    "subs": [
     {
      "text": "Secret one:",
-     "start": 4.85,
-     "end": 5.393,
+     "start": 5.55,
+     "end": 6.093,
      "words": [
-      4.85,
-      5.206
+      5.55,
+      5.906
      ]
     },
     {
      "text": "TV rights.",
-     "start": 5.473,
-     "end": 5.971,
+     "start": 6.173,
+     "end": 6.671,
      "words": [
-      5.473,
-      5.651
+      6.173,
+      6.351
      ]
     },
     {
      "text": "Broadcasters paid BCCI forty-eight thousand crore…",
-     "start": 6.051,
-     "end": 8.508,
+     "start": 6.751,
+     "end": 9.208,
      "words": [
-      6.051,
-      6.674,
-      6.941,
-      7.208,
-      7.787,
-      8.232
+      6.751,
+      7.374,
+      7.641,
+      7.908,
+      8.487,
+      8.932
      ]
     },
     {
      "text": "for just five years!",
-     "start": 8.588,
-     "end": 9.62,
+     "start": 9.288,
+     "end": 10.32,
      "words": [
-      8.588,
-      8.81,
-      9.077,
-      9.344
+      9.288,
+      9.51,
+      9.777,
+      10.044
      ]
     }
    ]
   },
   {
    "part": 1,
-   "start": 10.0,
-   "end": 16.1,
+   "start": 10.7,
+   "end": 16.8,
    "text": "Half goes to the ten teams: over four hundred crore each, every year… even if they lose!",
    "subs": [
     {
      "text": "Half goes to the ten teams:",
-     "start": 10.15,
-     "end": 11.882,
+     "start": 10.85,
+     "end": 12.582,
      "words": [
-      10.15,
-      10.47,
-      10.79,
-      11.003,
-      11.269,
-      11.536
+      10.85,
+      11.17,
+      11.49,
+      11.703,
+      11.969,
+      12.236
      ]
     },
     {
      "text": "over four hundred crore each,",
-     "start": 11.962,
-     "end": 13.748,
+     "start": 12.662,
+     "end": 14.448,
      "words": [
-      11.962,
-      12.282,
-      12.602,
-      13.082,
-      13.455
+      12.662,
+      12.982,
+      13.302,
+      13.782,
+      14.155
      ]
     },
     {
      "text": "every year…",
-     "start": 13.828,
-     "end": 14.494,
+     "start": 14.528,
+     "end": 15.194,
      "words": [
-      13.828,
-      14.201
+      14.528,
+      14.901
      ]
     },
     {
      "text": "even if they lose!",
-     "start": 14.574,
-     "end": 15.72,
+     "start": 15.274,
+     "end": 16.42,
      "words": [
-      14.574,
-      14.894,
-      15.107,
-      15.427
+      15.274,
+      15.594,
+      15.807,
+      16.127
      ]
     }
    ]
   },
   {
    "part": 1,
-   "start": 16.1,
-   "end": 20.9,
+   "start": 16.8,
+   "end": 21.6,
    "text": "Secret two: sponsors. Chest, back, sleeves, even the helmet… every inch is rented!",
    "subs": [
     {
      "text": "Secret two:",
-     "start": 16.25,
-     "end": 16.804,
+     "start": 16.95,
+     "end": 17.504,
      "words": [
-      16.25,
-      16.613
+      16.95,
+      17.312
      ]
     },
     {
      "text": "sponsors.",
-     "start": 16.884,
-     "end": 17.303,
+     "start": 17.584,
+     "end": 18.003,
      "words": [
-      16.884
+      17.584
      ]
     },
     {
      "text": "Chest,",
-     "start": 17.383,
-     "end": 17.665,
+     "start": 18.083,
+     "end": 18.365,
      "words": [
-      17.383
+      18.083
      ]
     },
     {
      "text": "back,",
-     "start": 17.745,
-     "end": 17.983,
+     "start": 18.445,
+     "end": 18.682,
      "words": [
-      17.745
+      18.445
      ]
     },
     {
      "text": "sleeves,",
-     "start": 18.062,
-     "end": 18.436,
+     "start": 18.762,
+     "end": 19.136,
      "words": [
-      18.062
+      18.762
      ]
     },
     {
      "text": "even the helmet…",
-     "start": 18.516,
-     "end": 19.342,
+     "start": 19.216,
+     "end": 20.042,
      "words": [
-      18.516,
-      18.788,
-      19.014
+      19.216,
+      19.487,
+      19.714
      ]
     },
     {
      "text": "every inch is rented!",
-     "start": 19.422,
-     "end": 20.52,
+     "start": 20.122,
+     "end": 21.22,
      "words": [
-      19.422,
-      19.739,
-      20.011,
-      20.192
+      20.122,
+      20.439,
+      20.711,
+      20.892
      ]
     }
    ]
   },
   {
    "part": 1,
-   "start": 20.9,
-   "end": 25.7,
+   "start": 21.6,
+   "end": 26.4,
    "text": "Secret three: tickets. Seven packed home games… and the gate money stays home.",
    "subs": [
     {
      "text": "Secret three:",
-     "start": 21.05,
-     "end": 21.727,
+     "start": 21.75,
+     "end": 22.427,
      "words": [
-      21.05,
-      21.428
+      21.75,
+      22.128
      ]
     },
     {
      "text": "tickets.",
-     "start": 21.807,
-     "end": 22.199,
+     "start": 22.507,
+     "end": 22.899,
      "words": [
-      21.807
+      22.507
      ]
     },
     {
      "text": "Seven packed home games…",
-     "start": 22.279,
-     "end": 23.571,
+     "start": 22.979,
+     "end": 24.271,
      "words": [
-      22.279,
-      22.61,
-      22.989,
-      23.272
+      22.979,
+      23.31,
+      23.689,
+      23.972
      ]
     },
     {
      "text": "and the gate money stays home.",
-     "start": 23.651,
-     "end": 25.32,
+     "start": 24.351,
+     "end": 26.02,
      "words": [
-      23.651,
-      23.887,
-      24.123,
-      24.407,
-      24.738,
-      25.069
+      24.351,
+      24.587,
+      24.823,
+      25.107,
+      25.438,
+      25.769
      ]
     }
    ]
   },
   {
    "part": 1,
-   "start": 25.7,
-   "end": 30.5,
+   "start": 26.4,
+   "end": 31.2,
    "text": "Secret four: merch. Jerseys, caps, flags… fans happily pay for all of it.",
    "subs": [
     {
      "text": "Secret four:",
-     "start": 25.85,
-     "end": 26.52,
+     "start": 26.55,
+     "end": 27.22,
      "words": [
-      25.85,
-      26.25
+      26.55,
+      26.95
      ]
     },
     {
      "text": "merch.",
-     "start": 26.6,
-     "end": 26.92,
+     "start": 27.3,
+     "end": 27.62,
      "words": [
-      26.6
+      27.3
      ]
     },
     {
      "text": "Jerseys,",
-     "start": 27.0,
-     "end": 27.42,
+     "start": 27.7,
+     "end": 28.12,
      "words": [
-      27.0
+      27.7
      ]
     },
     {
      "text": "caps,",
-     "start": 27.5,
-     "end": 27.77,
+     "start": 28.2,
+     "end": 28.47,
      "words": [
-      27.5
+      28.2
      ]
     },
     {
      "text": "flags…",
-     "start": 27.85,
-     "end": 28.17,
+     "start": 28.55,
+     "end": 28.87,
      "words": [
-      27.85
+      28.55
      ]
     },
     {
      "text": "fans happily pay for all of it.",
-     "start": 28.25,
-     "end": 30.12,
+     "start": 28.95,
+     "end": 30.82,
      "words": [
-      28.25,
-      28.55,
-      29.0,
+      28.95,
       29.25,
-      29.5,
-      29.75,
-      29.95
+      29.7,
+      29.95,
+      30.2,
+      30.45,
+      30.65
      ]
     }
    ]
   },
   {
    "part": 1,
-   "start": 30.5,
-   "end": 34.3,
+   "start": 31.2,
+   "end": 35.0,
    "text": "Secret five: win the trophy, and that's twenty crore more.",
    "subs": [
     {
      "text": "Secret five:",
-     "start": 30.65,
-     "end": 31.298,
+     "start": 31.35,
+     "end": 31.998,
      "words": [
-      30.65,
-      31.038
+      31.35,
+      31.738
      ]
     },
     {
      "text": "win the trophy,",
-     "start": 31.378,
-     "end": 32.221,
+     "start": 32.078,
+     "end": 32.921,
      "words": [
-      31.378,
-      31.621,
-      31.864
+      32.078,
+      32.321,
+      32.564
      ]
     },
     {
      "text": "and that's twenty crore more.",
-     "start": 32.301,
-     "end": 33.92,
+     "start": 33.001,
+     "end": 34.62,
      "words": [
-      32.301,
-      32.543,
-      32.932,
-      33.32,
-      33.66
+      33.001,
+      33.243,
+      33.632,
+      34.02,
+      34.36
      ]
     }
    ]
   },
   {
    "part": 1,
-   "start": 34.3,
-   "end": 42.1,
+   "start": 35.0,
+   "end": 42.8,
    "text": "But the real jackpot? The team itself. Gujarat Titans cost five thousand six hundred crore in 2021… today it's worth even more!",
    "subs": [
     {
      "text": "But the real jackpot?",
-     "start": 34.45,
-     "end": 35.644,
+     "start": 35.15,
+     "end": 36.344,
      "words": [
-      34.45,
-      34.695,
-      34.94,
-      35.234
+      35.15,
+      35.395,
+      35.64,
+      35.934
      ]
     },
     {
      "text": "The team itself.",
-     "start": 35.724,
-     "end": 36.624,
+     "start": 36.424,
+     "end": 37.324,
      "words": [
-      35.724,
-      35.969,
-      36.263
+      36.424,
+      36.669,
+      36.963
      ]
     },
     {
      "text": "Gujarat Titans cost five thousand six hundred crore in 2021…",
-     "start": 36.704,
-     "end": 40.103,
+     "start": 37.404,
+     "end": 40.803,
      "words": [
-      36.704,
-      37.145,
-      37.537,
-      37.831,
-      38.125,
-      38.615,
-      38.86,
-      39.301,
-      39.644,
-      39.84
+      37.404,
+      37.845,
+      38.237,
+      38.531,
+      38.825,
+      39.315,
+      39.56,
+      40.001,
+      40.344,
+      40.54
      ]
     },
     {
      "text": "today it's worth even more!",
-     "start": 40.183,
-     "end": 41.72,
+     "start": 40.883,
+     "end": 42.42,
      "words": [
-      40.183,
-      40.526,
-      40.82,
-      41.163,
-      41.457
+      40.883,
+      41.226,
+      41.52,
+      41.863,
+      42.157
      ]
     }
    ]
   },
   {
    "part": 1,
-   "start": 42.1,
-   "end": 47.3,
+   "start": 42.8,
+   "end": 48.0,
    "text": "The owner smiles: \"I'm not spending… I'm investing!\" Follow for more money secrets!",
    "subs": [
     {
      "text": "The owner smiles:",
-     "start": 42.25,
-     "end": 43.198,
+     "start": 42.95,
+     "end": 43.898,
      "words": [
-      42.25,
-      42.495,
-      42.838
+      42.95,
+      43.195,
+      43.538
      ]
     },
     {
      "text": "\"I'm not spending…",
-     "start": 43.278,
-     "end": 44.276,
+     "start": 43.978,
+     "end": 44.976,
      "words": [
-      43.278,
-      43.572,
-      43.817
+      43.978,
+      44.272,
+      44.517
      ]
     },
     {
      "text": "I'm investing!\" Follow for more money secrets!",
-     "start": 44.356,
-     "end": 46.92,
+     "start": 45.056,
+     "end": 47.62,
      "words": [
-      44.356,
-      44.601,
-      45.237,
-      45.629,
-      45.874,
-      46.168,
-      46.51
+      45.056,
+      45.301,
+      45.937,
+      46.329,
+      46.574,
+      46.868,
+      47.21
      ]
     }
    ]
