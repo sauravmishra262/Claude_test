@@ -2,11 +2,26 @@
 
 Built on the new formula (see CLAUDE.md, "Instagram results for the 5 Hanuman story reels"): the same words on screen and in the voice at second 0, a promise + counter by 5 s, a new fact every 6–8 s, a question opened at the start and answered at the end, a loop.
 
-**Voice style (one line):** Curious Hindi storyteller, quick and clear, like sharing a secret, very short pauses.
+**Voice style (one line):** Calm, mysterious Hindi storyteller, soft and warm voice, speaking slowly like revealing an old secret, gentle pauses before each new place.
 
 **Screen text at second 0 (same as line 1):** "हनुमान जी अमर हैं… / तो आज कहाँ हैं?"
 
-## Script (record as one file, a short pause between lines)
+## Short version (v2, for the calm voice)
+
+The calm voice ran to 1 minute with the script below, so this version cuts it to about 80 words (~40 s). Lines 4–5 and 7–8 are merged, the Gandhamadan line is dropped, and the last line is shorter.
+
+1. हनुमान जी अमर हैं… तो आज वो कहाँ हैं?
+2. पाँच जगहों पर, उनके निशान आज भी हैं।
+3. एक: अंजनाद्रि। मान्यता है, यहीं जन्मे थे।
+4. दो: चित्रकूट। जलते शरीर पर, राम जी ने जलधारा बहाई… वो आज भी बहती है।
+5. तीन: शिमला का जाखू। संजीवनी लाते हुए, यहीं रुके थे।
+6. चार: रामेश्वरम। इनका लाया शिवलिंग, आज भी पहले पूजा जाता है।
+7. और पाँच… सबसे हैरान करने वाली।
+8. बद्रीनाथ। महाभारत में, भीम ने उन्हें यहीं देखा!
+9. और जहाँ राम-कथा होती है… वो आज भी वहाँ आते हैं।
+10. आप इनमें से कितनी जगह गए हैं? कमेंट करें!
+
+## Script v1 (first draft, ran to 1 minute with the calm voice; record as one file, a short pause between lines)
 
 1. हनुमान जी अमर हैं… तो आज वो कहाँ हैं?
 2. उनके निशान, आज भी पाँच जगहों पर हैं।
