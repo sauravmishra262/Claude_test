@@ -10,7 +10,8 @@ function heightAt(lo, la) { if (!HGT) return 0; const u = (lo - LO0) / (LO1 - LO
 const curv = (x, z) => (x * x + z * z) / (2 * RC);
 export function geo(lo, la, lift = 0) { const x = lo - CLO, z = CLA - la; return v(x, heightAt(lo, la) * HS - curv(x, z) + lift, z); }
 export const PL = (i, lift = 0) => geo(PLACES[i].lo, PLACES[i].la, lift);
-const BEAMS = [], ROUTES = [];
+const BEAMS = [], ROUTES = [], XB = [];
+export const EXTRA = [{ n: "औंढा नागनाथ", st: "महाराष्ट्र", lo: 77.04, la: 19.54 }, { n: "जागेश्वर", st: "उत्तराखंड", lo: 79.85, la: 29.64 }, { n: "कैलाश", st: "तिब्बत", lo: 81.31, la: 31.07 }, { n: "लंका", st: "", lo: 80.7, la: 7.9 }];
 const beamMat = (op, col = "#ffd98a") => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
   uniforms: { op: { value: op }, col: { value: new THREE.Color(col) } },
   vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
@@ -43,6 +44,10 @@ export const READY = (async () => {
     const glow = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 11, 24, 1, true).translate(0, 5.5, 0), beamMat(0.35));
     const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })); spr.scale.set(2.6, 2.6, 1); spr.position.y = 0.25;
     g0.add(core, glow, spr); g0.userData = { core, glow, spr }; S2.add(g0); BEAMS.push(g0); });
+  EXTRA.forEach(p => { const g0 = new THREE.Group(); g0.position.copy(geo(p.lo, p.la, 0.02));
+    const core = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 11, 20, 1, true).translate(0, 5.5, 0), beamMat(1, "#ff8a6a"));
+    const glow = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 11, 24, 1, true).translate(0, 5.5, 0), beamMat(0.35, "#ff8a6a"));
+    g0.add(core, glow); g0.userData = { core, glow }; S2.add(g0); XB.push(g0); });
   for (let i = 0; i < PLACES.length - 1; i++) { const A = geo(PLACES[i].lo, PLACES[i].la, 0.1), B = geo(PLACES[i + 1].lo, PLACES[i + 1].la, 0.1), d = A.distanceTo(B), pts = [];
     for (let k = 0; k <= 40; k++) { const u = k / 40; pts.push(A.clone().lerp(B, u).add(v(0, Math.sin(Math.PI * u) * (0.8 + d * 0.22), 0))); }
     const curve = new THREE.CatmullRomCurve3(pts);
@@ -51,12 +56,15 @@ export const READY = (async () => {
     S2.add(t1, t2); ROUTES.push([t1, t2, curve]); }
 })();
 const STRIKE = addSprite(S2, glowTex("255,255,240", "255,200,90"), 8, v(0, 0, 0), 0);
+const TOKS = [0, 1].map(() => [addSprite(S2, glowTex("255,255,255", "255,80,40"), 3, v(0, 0, 0), 0), addSprite(S2, glowTex("255,90,50"), 9, v(0, 0, 0), 0)]);
 const HEAD = addSprite(S2, glowTex("255,250,220", "255,190,60"), 1.6, v(0, 0, 0), 0);   // a bright spark at the tip of the route being drawn
 let labelEls = [];
 export function initLabels(stage, before) {
   labelEls = PLACES.map(p => { const e = document.createElement("div"); e.className = "ov pl"; e.innerHTML = `<span>${p.n}</span><small>${p.st}</small>`; stage.insertBefore(e, before); return e; });
+  xEls = EXTRA.map(p => { const e = document.createElement("div"); e.className = "ov pl big"; e.innerHTML = `<span>${p.n}</span><small>${p.st}</small>`; stage.insertBefore(e, before); return e; });
 }
-export const hideLabels = () => labelEls.forEach(e => e.style.opacity = 0);
+let xEls = [];
+export const hideLabels = () => { labelEls.forEach(e => e.style.opacity = 0); xEls.forEach(e => e.style.opacity = 0); };
 // o: { cam: [pos, look, fov], beams: [12 x 0..1], routes: [11 x 0..1], routeOp, strike: [i, d], labels: { i: { op, big, text, left } }, mystery: i, t }
 export function renderMap(o, t) {
   const [pos, look, fov] = o.cam; C2.fov = fov; C2.updateProjectionMatrix(); C2.position.copy(pos); C2.lookAt(look); C2.updateMatrixWorld();
@@ -69,7 +77,10 @@ export function renderMap(o, t) {
     t1.material.opacity = o.routeOp ?? 1; t2.material.opacity = 0.28 * (o.routeOp ?? 1); if (u > 0.01 && u < 0.999) head = curve.getPoint(u); });
   HEAD.material.opacity = head ? 1 : 0; if (head) { HEAD.position.copy(head); HEAD.scale.setScalar(1.4 + 0.3 * Math.sin(t * 20)); }
   if (o.strike) { const [i, d] = o.strike; STRIKE.position.copy(PL(i, 0.4)); STRIKE.scale.setScalar(3 + d * 18); STRIKE.material.opacity = Math.exp(-d * 6); } else STRIKE.material.opacity = 0;
+  XB.forEach((b, i) => { const a = (o.extra || [])[i] || 0; b.visible = a > 0.01; b.userData.core.material.uniforms.op.value = a; b.userData.glow.material.uniforms.op.value = 0.35 * a; b.scale.set(1, 0.05 + 0.95 * easeOut(Math.min(1, a * 1.5)), 1); });
+  TOKS.forEach(([h, g], i) => { const tk = (o.tokens || [])[i]; h.material.opacity = g.material.opacity = tk ? tk.op ?? 1 : 0; if (tk) { h.position.copy(tk.p); g.position.copy(tk.p); h.scale.setScalar(3 * (1 + 0.15 * Math.sin(t * 18))); g.material.color.set(tk.col || 0xffffff); h.material.depthTest = g.material.depthTest = false; h.renderOrder = g.renderOrder = 20; } });
   renderer.render(S2, C2);
+  xEls.forEach((e, i) => { const a = (o.extra || [])[i] || 0; const pp = geo(EXTRA[i].lo, EXTRA[i].la, 0.3).project(C2); e.style.left = ((pp.x + 1) / 2 * W + 10).toFixed(0) + "px"; e.style.top = ((1 - pp.y) / 2 * H - 12).toFixed(0) + "px"; e.style.transform = "translateY(-50%)"; e.style.opacity = a; });
   labelEls.forEach((e, i) => { const L = (o.labels || {})[i]; if (!L || !(L.op > 0)) { e.style.opacity = 0; return; }
     const pp = PL(i, 0.3).project(C2), x = (pp.x + 1) / 2 * W, y = (1 - pp.y) / 2 * H - 12, left = !!L.left;
     e.style.left = (x + (left ? -10 : 10)).toFixed(0) + "px"; e.style.top = y.toFixed(0) + "px"; e.style.transform = left ? "translate(-100%,-50%)" : "translateY(-50%)"; e.style.textAlign = left ? "right" : "left";

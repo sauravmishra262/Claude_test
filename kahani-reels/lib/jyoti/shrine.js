@@ -57,10 +57,21 @@ const OPEN = { lg: [] };
   OPEN.holeGlow = addSprite(S1, glowTex("190,220,255", "120,170,255"), 1.6, v(0, 0.8, 0), 0); OPEN.hole.forEach(m => m.visible = false); OPEN.ash.forEach(sp => sp.visible = false);
   OPEN.smallGlow = [[-0.2, 0.05, "255,220,120"], [0, -0.12, "140,190,255"], [0.2, 0.05, "255,255,255"]].map(([x, z, c]) => addSprite(S1, glowTex(c, c), 0.4, v(x, 0.9, z), 0));
 }
-// mood: "ash" | "hole" | "calm"; cam: [pos, look, fov]; extra: { smallGlow: 0..1 }
+// Omkareshwar's night chaupar board (a cross of squares with dice) and Kedarnath's triangular rock linga
+{ const ct = canvasTex(1024, 1024, (g, w, h) => { g.fillStyle = "rgba(0,0,0,0)"; g.clearRect(0, 0, w, h); const sq = 1024 / 8;
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const arm = (i >= 3 && i < 5) || (j >= 3 && j < 5); if (!arm) continue; g.fillStyle = (i + j) % 2 ? "#c8202a" : "#f2c23a"; g.fillRect(i * sq + 3, j * sq + 3, sq - 6, sq - 6); g.strokeStyle = "#3a1a08"; g.lineWidth = 6; g.strokeRect(i * sq + 3, j * sq + 3, sq - 6, sq - 6); }
+    g.fillStyle = "#2a6a3a"; g.fillRect(3 * sq + 3, 3 * sq + 3, 2 * sq - 6, 2 * sq - 6); }, 1, 1); ct.wrapS = ct.wrapT = THREE.ClampToEdgeWrapping;
+  OPEN.chaupar = new THREE.Group(); const cloth = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: ct, transparent: true, roughness: 0.9 })); cloth.position.set(0, 0.02, 2.4); OPEN.chaupar.add(cloth);
+  for (const [x, z] of [[-0.3, 2.9], [0.15, 3.1], [0.4, 2.8]]) { const d = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.14), new THREE.MeshStandardMaterial({ color: 0xfff4e0, roughness: 0.5 })); d.position.set(x, 0.09, z); d.rotation.y = x * 2; OPEN.chaupar.add(d); }
+  for (let i = 0; i < 8; i++) { const pc = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.2, 12), new THREE.MeshStandardMaterial({ color: [0xd81a1a, 0x1a5ad8, 0x1a9a3a, 0xf2c23a][i % 4], roughness: 0.4 })); pc.position.set(-0.9 + (i % 4) * 0.6, 0.12, 1.6 + Math.floor(i / 4) * 1.6); OPEN.chaupar.add(pc); }
+  S1.add(OPEN.chaupar); OPEN.chaupar.visible = false;
+  const kg = new THREE.DodecahedronGeometry(1, 1); const P = kg.attributes.position; for (let i = 0; i < P.count; i++) { const y = P.getY(i); P.setY(i, Math.max(-0.2, y) * 0.9 + 0.2); P.setX(i, P.getX(i) * (1.25 - 0.35 * Math.max(0, y))); P.setZ(i, P.getZ(i) * 0.8); } kg.computeVertexNormals();
+  OPEN.kedar = new THREE.Mesh(kg, new THREE.MeshStandardMaterial({ color: 0x3a3834, roughness: 0.35, metalness: 0.2, flatShading: true })); OPEN.kedar.position.set(0, 0.72, 0); OPEN.kedar.scale.set(0.75, 0.95, 0.6); S1.add(OPEN.kedar); OPEN.kedar.visible = false;
+  OPEN.kedarFl = []; for (let i = 0; i < 14; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 5), new THREE.MeshStandardMaterial({ color: [0xffa010, 0xffffff, 0xe01830][i % 3] })); f.position.set(Math.sin(i * 1.7) * 0.55, 0.98 + Math.cos(i * 2.3) * 0.06, 0.25 + Math.cos(i * 1.7) * 0.3); OPEN.kedar.add(f); } }
+// mood: "ash" | "hole" | "calm" | "chaupar" | "kedar"; cam: [pos, look, fov]; extra: { smallGlow: 0..1 }
 export function renderShrine(mood, u, t, cam, extra = {}) {
-  const ash = mood === "ash", hole = mood === "hole";
-  OPEN.lg.forEach(m => m.visible = !hole); OPEN.hole.forEach(m => m.visible = hole); OPEN.holeGlow.material.opacity = hole ? 0.55 + 0.2 * Math.sin(t * 5) : 0;
+  const ash = mood === "ash", hole = mood === "hole", ked = mood === "kedar";
+  OPEN.lg.forEach(m => m.visible = !hole && !ked); OPEN.kedar.visible = ked; OPEN.chaupar.visible = mood === "chaupar"; OPEN.hole.forEach(m => m.visible = hole); OPEN.holeGlow.material.opacity = hole ? 0.55 + 0.2 * Math.sin(t * 5) : 0;
   OPEN.smallGlow.forEach((s, i) => { s.material.opacity = (extra.smallGlow || 0) * (0.8 + 0.2 * Math.sin(t * 4 + i)); s.scale.setScalar(0.35 + 0.15 * (extra.smallGlow || 0)); });
   OPEN.aura.material.opacity = ash ? 0.35 : hole ? 0.2 : 0.7 + 0.1 * Math.sin(t * 2);
   OPEN.ash.forEach(sp => { const [x, y, z, s, ph] = sp.userData, k = (u * 0.9 + ph) % 1; sp.visible = ash; sp.position.set(x * (1 + k), y - k * 3.2, z); sp.scale.setScalar(s * (0.6 + k * 1.6)); sp.material.opacity = ash ? 0.5 * Math.sin(k * Math.PI) : 0; });

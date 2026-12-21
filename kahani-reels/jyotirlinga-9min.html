@@ -45,6 +45,16 @@
   #proof .tag { position: absolute; left: -10px; top: -12px; background: #c0201e; color: #fff; font-weight: 800; font-size: 19px; padding: 2px 12px 0; border-radius: 3px; box-shadow: 0 2px 0 #5a0a0a; transform: rotate(-4deg); }
   #proof .cap { font-weight: 800; font-size: 21px; color: #2a1a10; margin-top: 6px; line-height: 1.1; }
   #proof .cr { font-size: 10.5px; color: #6a5a48; margin-top: 2px; }
+  #fade { inset: 0; background: #000; opacity: 0; }
+  #sub { left: 0; right: 0; top: 300px; text-align: center; }
+  #sub b { display: inline-block; font-weight: 800; font-size: 40px; color: #fff; background: #5a5a5a; padding: 6px 26px 0; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.6); transition: none; }
+  #sub b.on { background: linear-gradient(#ff2a2a, #c00000); }
+  #sub i { display: block; font-style: normal; font-weight: 800; font-size: 26px; color: #ffe8a0; margin-top: 8px; text-shadow: 0 3px 0 #2a1238; }
+  #ask { left: 0; right: 0; top: 70px; text-align: center; }
+  #ask .q { display: inline-block; font-family: "Rozha"; font-size: 120px; line-height: 1; color: #ffd84a; background: rgba(20,8,30,.75); border: 5px solid #ffd84a; border-radius: 22px; padding: 14px 34px 0; text-shadow: 0 0 24px rgba(255,190,60,.6); }
+  #ask .q small { font-size: 52px; color: #fff3c0; }
+  #ask .tx { margin-top: 12px; font-weight: 800; font-size: 30px; color: #fff; line-height: 1.25; text-shadow: 0 3px 0 #2a1238, 0 0 12px rgba(0,0,0,.9); }
+  #ask .tx b { color: #ffd84a; }
 </style>
 </head>
 <body>
@@ -57,7 +67,10 @@
   <div class="ov" id="mlab"><div class="tg"></div><div class="fx"></div></div>
   <div class="ov" id="stamp"><div></div></div>
   <div class="ov" id="proof"><span class="tag"></span><img><div class="cap"></div><div class="cr"></div></div>
+  <div class="ov" id="sub"><b>▶ SUBSCRIBE</b><i>आधा सफ़र बाकी है</i></div>
+  <div class="ov" id="ask"><div class="q">?<small>/12</small></div><div class="tx">आपने कितने ज्योतिर्लिंग देखे?<br><b>कमेंट में अपना नंबर लिखिए</b></div></div>
   <div class="ov" id="flash"></div>
+  <div class="ov" id="fade"></div>
 </div>
 <script src="lib/jyoti-ui.js"></script>
 <script type="importmap">
@@ -67,7 +80,7 @@
 import { THREE, initRenderer, seg, lerp, ease, easeIn, easeOut, pulse, v } from "./lib/jyoti/common.js";
 const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id), stage = $("stage");
 JUI.init(stage); initRenderer($("gl"));
-const [{ renderPillar }, SH, MAP, SOM, TL] = await Promise.all([import("./lib/jyoti/pillar.js"), import("./lib/jyoti/shrine.js"), import("./lib/jyoti/map.js"), import("./lib/jyoti/somnath.js"),
+const [{ renderPillar }, SH, MAP, SOM, TM, TL] = await Promise.all([import("./lib/jyoti/pillar.js"), import("./lib/jyoti/shrine.js"), import("./lib/jyoti/map.js"), import("./lib/jyoti/somnath.js"), import("./lib/jyoti/temple.js"),
   fetch("voiceover/jyotirlinga-9min/jyotirlinga-9min-timeline.json").then(r => r.json())]);
 MAP.initLabels(stage, $("hook"));
 const P = i => TL.paras[i], S = i => TL.paras[i].start, E = i => TL.paras[i].end, SUB = (i, k) => TL.paras[i].subs[k].start;
@@ -167,6 +180,180 @@ function somnath(t) {
   return COUNT(0, ui);
 }
 
+// ------------------------------------------------------------------ temples 2-12, the mid-video teaser and the ending
+const num = TL.paras.map((p, i) => p.text.startsWith("नंबर") ? i : -1).filter(i => i >= 0);   // paragraph of "number N" for each temple
+for (let n = 2; n <= 12; n++) { const pi = num[n - 1]; TRAVEL[n - 1] = [E(pi - 1) + 0.3, E(pi) + 0.35]; }
+const TS = n => TRAVEL[n - 1][1];                                   // temple n's own scenes start
+const cardIf = (t, list) => { let c = null; for (const [a, txt] of list) if (t >= a) c = txt; return c; };
+const tv = (k, cam, t, fx, shake) => TM.renderTemple(k, cam, t, { fx, shake });
+const LT = { kart: TM.light("120,170,255", 0x8ab8ff, 1.6), gold: TM.light("255,200,90", 0xffc860, 1.6), pink: TM.light("255,120,170", 0xff8ab8, 1.6), red: TM.light("255,80,40", 0xff5030, 1.8),
+  blue: TM.light("120,170,255", 0x8ab8ff, 1.2), saff: TM.light("255,150,40", 0xffa040, 1.6), white: TM.light("240,248,255", 0xe8f0ff, 2.2), son: TM.light("255,220,120", 0xffd070, 1.2) };
+const P3 = (x, y, z) => v(x, y, z);
+const along = (a, b, h = 0) => q => a.clone().lerp(b, q).add(v(0, Math.sin(Math.PI * Math.min(1, Math.max(0, q))) * h, 0));
+const SEGS = [];   // [start, draw(t) -> ui]
+const add = (a, fn) => SEGS.push([a, fn]);
+const T = TM.T;
+// 2. Mallikarjun
+{ const n = 2; add(TS(n), t => { tv(2, TM.orbit(T[2].top, t - TS(n), 4, { d0: 70, d1: 60, y0: 10, y1: 12, ly: 0.5 }), t); return { card: ["कथा", "गणेश और कार्तिकेय की दौड़"] }; });
+  add(SUB(14, 2) - 0.2, t => { const a = SUB(14, 2) - 0.2; TM.renderRace(t - a, t, seg(t, a + 0.3, SUB(14, 4)), pulse(t, SUB(14, 4), S(15), 0.3)); showStamp("जीत गए!", SUB(14, 4), S(15) - 0.1, t, true);
+    return { card: t < SUB(14, 3) ? ["कथा", "कार्तिकेय: पूरी पृथ्वी का चक्कर"] : ["कथा", "गणेश: माता-पिता की परिक्रमा"] }; });
+  add(S(15) - 0.1, t => { const a = S(15) - 0.1; tv(2, [P3(lerp(-60, -40, ease(seg(t, a, a + 4))), 22, 70), P3(0, 10, -20), 40], t, t => {
+      TM.lightAt(LT.kart, along(P3(-70, 28, 30), P3(0, T[2].top + 3, -8), 4), ease(seg(t, a, a + 2.8)), t); }); return { card: ["कथा", "नाराज़ कार्तिकेय श्रीशैलम पर्वत पर"] }; });
+  add(SUB(15, 1) - 0.1, t => { const a = SUB(15, 1) - 0.1, k = ease(seg(t, a + 0.3, SUB(15, 3)));
+    tv(2, TM.orbit(T[2].top, t - a, 7, { az0: 0.4, az1: 0.1, d0: 64, d1: 52, y0: 8, y1: 10 }), t, t => {
+      TM.lightAt(LT.gold, along(P3(80, 90, -60), P3(-3, T[2].top + 4, -8), 10), k, t); TM.lightAt(LT.pink, along(P3(100, 80, -40), P3(3, T[2].top + 4, -8), 12), k, t);
+      TM.lightAt(LT.kart, () => P3(0, T[2].top + 7 + Math.sin(t * 2), -8), 0, t, 0.9); });
+    showStamp("पार्वती = मल्लिका", SUB(15, 3), SUB(15, 4), t, true) || showStamp("शिव = अर्जुन", SUB(15, 4), S(16) + 0.2, t, true);
+    return { card: ["नाम का अर्थ", "मल्लिका (पार्वती) + अर्जुन (शिव)"] }; });
+  add(S(16) - 0.1, t => { const u = t - S(16); SH.renderShrine("calm", u, t, [v(Math.sin(0.3 - u * 0.05) * 7, 1.6, Math.cos(0.3 - u * 0.05) * 7), v(0, 1.6, 0), 30]);
+    return { card: t < SUB(16, 2) ? ["खास बात", "ये ज्योतिर्लिंग भी है…"] : ["खास बात", "…और शक्तिपीठ भी"] }; }); }
+// 3. Mahakal
+{ const n = 3; add(TS(n), t => { const u = t - TS(n); tv(3, u < 2 ? TM.orbit(T[3].top, u, 6, { d0: 62, d1: 56, y0: 8, y1: 10 }) : [v(lerp(0, 4, seg(u, 2, 5)), lerp(30, 40, ease(seg(u, 2, 5))), lerp(70, 60, ease(seg(u, 2, 5)))), v(0, 4, 8), 40], t);
+    return { card: t > SUB(18, 1) ? ["अनोखा", "बारहों में अकेला · मुख दक्षिण की ओर"] : null }; });
+  add(SUB(18, 2) - 0.2, t => { const u = t - SUB(18, 2); SH.renderShrine("calm", u, t, [v(0.3, 1.2 + u * 0.05, 5.6 - u * 0.25), v(0, 1.7, 0), 30]); showStamp("काल के भी काल", SUB(18, 3), S(19), t, true); return {}; });
+  add(S(19) - 0.1, t => { const u = t - S(19); SH.renderShrine("ash", u, t, SH.shrineCam.ash(Math.min(2.5, u * 0.3))); showStamp("सुबह 4 बजे", S(19) + 0.3, SUB(19, 2), t, true);
+    return { card: t < SUB(19, 4) ? ["परंपरा", "भस्म आरती · रोज़ सुबह"] : ["आज", "गाय के गोबर के कंडों की भस्म"] }; });
+  add(S(20) - 0.1, t => { const u = t - S(20); tv(3, TM.orbit(T[3].top, u, 8, { az0: 0.5, az1: 0.15, d0: 56, d1: 46, y0: 4, y1: 6 }), t); showStamp("राजाधिराज महाकाल", SUB(20, 1), SUB(20, 2) + 0.3, t, true);
+    return { card: t < SUB(20, 2) ? ["मान्यता", "उज्जैन के राजा · सिर्फ़ महाकाल"] : ["मान्यता", "कोई राजा या मंत्री यहाँ रात नहीं रुकता"] }; }); }
+// 4. Omkareshwar
+{ const n = 4; add(TS(n), t => { tv(4, TM.orbit(T[4].top, t - TS(n), 4, { az0: -0.6, az1: -0.3, d0: 72, d1: 62, y0: 9, y1: 11, cz: 20 }), t); return { card: ["नर्मदा", "नदी के बीच मांधाता द्वीप"] }; });
+  add(SUB(22, 1) - 0.1, t => { const u = t - SUB(22, 1); SH.renderOm(u, t, [v(Math.sin(0.2 + u * 0.05) * 10, lerp(60, 34, ease(seg(u, 0, 2.5))), Math.cos(0.2 + u * 0.05) * 10 + 12), v(0, 0, 1), 40]); return { card: ["मान्यता", "ऊपर से देखो तो ॐ के आकार का"] }; });
+  add(S(23) - 0.1, t => { const u = t - S(23); SH.renderShrine("chaupar", u, t, [v(Math.sin(0.5 - u * 0.04) * 7, 2.4 + u * 0.05, Math.cos(0.5 - u * 0.04) * 7 + 1.5), v(0, 0.9, 1.4), 32]);
+    return { card: t < SUB(23, 3) ? ["परंपरा", "शयन आरती के बाद चौसर बिछती है"] : ["मान्यता", "महादेव रोज़ रात यहाँ विश्राम करते हैं"] }; }); }
+// 5. Vaidyanath
+{ const n = 5, L0 = () => v(0, 0.1, 24), lg = new THREE.Group();
+  add(TS(n), t => { tv(5, TM.orbit(T[5].top, t - TS(n), 4.4, { d0: 66, d1: 56, y0: 7, y1: 9 }), t); return { card: ["कथा", "रावण और वैद्यनाथ"] }; });
+  add(SUB(25, 2) - 0.1, t => { const a = SUB(25, 2) - 0.1, b = S(27) - 0.2, K = MAP.geo(81.31, 31.07, 0.6), D = MAP.PL(4, 0.6), Lk = MAP.geo(80.7, 7.9, 0.6);
+    const k = ease(seg(t, S(26) - 0.4, b - 0.2)), p = K.clone().lerp(D, k).add(v(0, Math.sin(Math.PI * k) * 3, 0));
+    const C = K.clone().lerp(D, 0.5); const cam = [C.clone().add(v(-2, 22, 18)), C.clone().add(v(0, 0, 1)), 40];
+    MAP.renderMap({ cam, beams: [0, 0, 0, 0, 0.35 * seg(t, a, a + 1), 0, 0, 0, 0, 0, 0, 0], routes: [], extra: [0, 0, seg(t, a, a + 0.5), seg(t, a + 0.5, a + 1)], tokens: [{ p, col: 0xff5030 }], labels: { 4: { op: seg(t, S(26), S(26) + 0.5), big: true } } }, t);
+    return { card: t < S(26) ? ["कथा", "रावण ने शिवलिंग माँगा, लंका के लिए"] : ["शर्त", "रास्ते में ज़मीन पर मत रखना"] }; });
+  add(S(27) - 0.2, t => { const a = S(27) - 0.2, put = SUB(27, 4) + 0.6;
+    tv(5, [v(lerp(-16, -12, seg(t, a, a + 10)), 4.5, 54), v(0, 3, 22), 34], t, t => {
+      const held = t < SUB(27, 2) ? 0 : 1, dn = easeIn(seg(t, SUB(27, 4) - 0.2, put));
+      if (held) T.vlinga.position.set(1.2 * (1 - dn), lerp(1.6, 0, dn), 24); else T.vlinga.position.set(-2.4, 3.6 + Math.sin(t * 2) * 0.4, 22);
+      TM.lightAt(LT.red, () => v(held ? -14 - (t - SUB(27, 2)) * 3 : -2, 5 + Math.sin(t * 2) * 0.4, 22), 0, t, t < SUB(27, 2) + 1.5 ? 1 : 0.5);
+      TM.lightAt(LT.blue, along(v(30, 30, 0), v(1.2, 2.6, 24), 0), ease(seg(t, SUB(27, 2) - 0.6, SUB(27, 2) + 0.4)), t, seg(t, SUB(27, 2) - 0.6, SUB(27, 2) - 0.3));
+      TM.fxL.position.set(0, 3, 26); TM.fxL.intensity = 150 * pulse(t, put - 0.1, put + 1.2, 0.2); });
+    showStamp("स्वयं विष्णु", SUB(27, 3) + 0.5, SUB(27, 4), t, true); return { card: t < SUB(27, 2) ? ["कथा", "रावण को रास्ते में लघुशंका लगी"] : ["कथा", "ग्वाले को थमाया · ग्वाला थे विष्णु"] }; });
+  add(S(28) - 0.1, t => { const u = t - S(28); tv(5, [v(-6, 3, 36), v(0, 2.4, 22), 32], t, t => { TM.lightAt(LT.red, () => v(Math.sin(t * 9) * 0.6, 3.6 + Math.abs(Math.sin(t * 5)) * 1.4, 23), 0, t, 1);
+      TM.fxL.position.set(0, 4, 27); TM.fxL.intensity = 40; }, 0.25 * pulse(u, 0, 3.6, 0.3)); showStamp("हिला तक नहीं!", SUB(28, 1), S(29), t, true); return {}; });
+  add(S(29) - 0.1, t => { const u = t - S(29); tv(5, [v(lerp(14, 8, ease(seg(u, 0, 7))), lerp(26, 18, ease(seg(u, 0, 7))), lerp(170, 120, ease(seg(u, 0, 7)))), v(0, 4, 20), 40], t, t => {
+      T.kanwar.pts.visible = true; T.kanwar.step(t, ([a, b], t) => [(b - 0.5) * 4.5, 0.9, 30 + ((a * 560 - t * 3) % 560 + 560) % 560]); }); return { card: ["सावन में", "लाखों कांवड़िए · ~100 किमी पैदल, गंगाजल लेकर"] }; }); }
+// 6. Bhimashankar
+{ const n = 6; add(TS(n), t => { const u = t - TS(n); tv(6, TM.orbit(T[6].top, u, 12, { d0: 52, d1: 44, y0: 6, y1: 9 }), t, t => {
+      const k = seg(t, S(31), SUB(31, 1) + 0.4); TM.lightAt(LT.red, q => v(Math.cos(q * 9) * 8, 26 + Math.sin(q * 7) * 3, -8 + Math.sin(q * 9) * 8), t * 0.1, t, 1 - seg(t, SUB(31, 1) + 0.3, SUB(31, 1) + 0.6), 0.004);
+      TM.lightAt(LT.gold, q => v(Math.cos(q * 9 + 3) * 9, 28 + Math.cos(q * 6) * 3, -8 + Math.sin(q * 9 + 3) * 9), t * 0.1, t, seg(t, S(31) - 0.4, S(31)), 0.004);
+      TM.fxL.position.set(0, 26, -8); TM.fxL.intensity = 1600 * pulse(t, SUB(31, 1) + 0.2, SUB(31, 1) + 1.4, 0.15); });
+    flash(0.6 * pulse(t, SUB(31, 1) + 0.25, SUB(31, 1) + 0.9, 0.1)); return { card: ["कथा", "शिव ने भीम नाम के राक्षस का वध किया"] }; });
+  add(SUB(31, 2) - 0.1, t => { const u = t - SUB(31, 2); tv(6, [v(lerp(46, 40, ease(seg(u, 0, 7))), lerp(42, 34, ease(seg(u, 0, 7))), lerp(30, 6, ease(seg(u, 0, 7)))), v(24, 0, lerp(-70, -110, ease(seg(u, 0, 7)))), 42], t);
+    return { card: t < SUB(31, 4) ? ["कथा", "शिव के पसीने से बनी भीमा नदी"] : ["सच", "भीमा नदी यहीं से निकलती है"] }; });
+  add(S(32) - 0.1, t => { const u = t - S(32); tv(6, [v(-30 + u * 2, 28 - u, 40), v(0, 6, -10), 40], t); return { card: ["शेकरू", "बड़ी, रंग-बिरंगी गिलहरी · महाराष्ट्र का राज्य पशु"] }; }); }
+// mid-video teaser + subscribe
+{ add(E(32) + 0.3, t => { const u = t - (E(32) + 0.3), C = MAP.geo(80, 21.5);
+    MAP.renderMap({ cam: [C.clone().add(v(Math.sin(u * 0.05) * 4, 40, 26)), C.clone(), 38], beams: Array.from({ length: 12 }, (_, i) => i < 6 ? 0.8 : 0.3), routes: Array.from({ length: 11 }, (_, i) => i < 5 ? 1 : 0),
+      labels: Object.fromEntries(Array.from({ length: 12 }, (_, i) => [i, { op: 1, left: [7, 5, 9, 2].includes(i) }])) }, t); flash(0.7 * (1 - seg(u, 0, 0.4)));
+    showStamp("6 / 12", S(33) + 0.2, SUB(33, 1), t); return { hide: { count: 1 } }; });
+  add(SUB(33, 1) + 0.6, t => { const u = t - SUB(33, 1) - 0.6; tv(11, [v(-34, 14, 30), v(0, 4, -20), 40], t, t => floodFx(t, 1)); flash(0.5 * (1 - seg(u, 0, 0.2))); return { hide: { count: 1 } }; });
+  add(SUB(33, 3), t => { const u = t - SUB(33, 3); SH.renderShrine("hole", u, t, SH.shrineCam.hole(u)); flash(0.5 * (1 - seg(u, 0, 0.2))); return { hide: { count: 1 } }; });
+  add(S(34) - 0.3, t => { const u = t - S(34) + 0.3, C = MAP.geo(80, 21.5);
+    MAP.renderMap({ cam: [C.clone().add(v(4 - u * 0.3, 40, 26)), C.clone(), 38], beams: Array.from({ length: 12 }, (_, i) => i < 6 ? 0.8 : 0.3), routes: Array.from({ length: 11 }, (_, i) => i < 5 ? 1 : 0) }, t);
+    const k = easeOut(seg(u, 0.3, 0.7)); $("sub").style.opacity = k; $("sub").style.transform = `scale(${0.8 + 0.2 * k})`; $("sub").querySelector("b").classList.toggle("on", t > SUB(34, 1) + 0.6); return { hide: { count: 1 } }; }); }
+// 7. Rameswaram
+{ const n = 7, beach = v(-7, 0, 40);
+  add(TS(n), t => { T.sandL.scale.setScalar(0.001); T.hanL.scale.setScalar(0.001); tv(7, TM.orbit(T[7].top, t - TS(n), 4, { d0: 90, d1: 76, y0: 10, y1: 12, cz: 30, ly: 0.45 }), t); return { card: ["कथा", "लंका से लौटते श्रीराम"] }; });
+  add(SUB(36, 2) - 0.1, t => { const a = SUB(36, 2) - 0.1; T.sandL.scale.setScalar(0.001); T.hanL.scale.setScalar(0.001); tv(7, [v(-20, 4, 70), v(-10, 14, 20), 40], t, t => TM.lightAt(LT.saff, along(v(-6, 2, 44), v(40, 80, -200), 10), easeIn(seg(t, a + 0.3, a + 3)), t, 1 - seg(t, a + 3, a + 3.3)));
+    return { card: ["कथा", "हनुमान जी कैलाश से शिवलिंग लाने गए"] }; });
+  add(S(37) - 0.1, t => { const a = S(37) - 0.1, k = ease(seg(t, a + 0.3, SUB(37, 2))), k2 = ease(seg(t, SUB(37, 3) - 0.5, SUB(37, 4)));
+    T.sandL.scale.setScalar(1.3 * Math.max(0.001, k)); T.hanL.scale.setScalar(1.3 * Math.max(0.001, k2));
+    tv(7, [v(lerp(-6, -8, seg(t, a, a + 8)), 3.4, 52), v(-7, 1.6, 40), 34], t, t => { T.sand.pts.visible = k < 1; T.sand.step(t, ([p, q, r], t) => { const f = 1 - k; return [-10 + (p - 0.5) * 16 * f + Math.sin(t * 3 + r * 9) * 0.3 * f, 0.4 + q * 3 * f + k * q * 2.5, 40 + (r - 0.5) * 10 * f]; });
+      TM.lightAt(LT.saff, along(v(30, 60, -150), v(-4, 4, 40), 6), easeOut(seg(t, SUB(37, 3) - 1.2, SUB(37, 3) + 0.3)), t, 1 - seg(t, SUB(37, 4), SUB(37, 4) + 0.5));
+      TM.fxL.position.set(-7, 4, 42); TM.fxL.intensity = 300 * Math.max(pulse(t, SUB(37, 1), SUB(37, 2) + 1, 0.3), pulse(t, SUB(37, 4) - 0.3, SUB(37, 5), 0.3)); });
+    showStamp("रामलिंगम", SUB(37, 2), SUB(37, 3), t, true) || showStamp("विश्वलिंगम", SUB(37, 4), SUB(37, 5), t, true);
+    return { card: t < SUB(37, 5) ? ["कथा", "माता सीता ने रेत से शिवलिंग बनाया"] : ["परंपरा", "पूजा पहले विश्वलिंगम की"] }; });
+  add(S(38) - 0.1, t => { const u = t - S(38); T.sandL.scale.setScalar(1.3); T.hanL.scale.setScalar(1.3); const o = TM.G.corr.position; tv("corr", [v(o.x, 3.4, 14 - u * 9), v(o.x, 3.2, -200), 50], t);
+    return { card: t < SUB(38, 3) ? ["गलियारा", "दुनिया के सबसे लंबे मंदिर गलियारों में · ~1200 खंभे"] : ["22 कुंड", "हर कुंड का पानी अलग"] }; }); }
+// 8. Nageshwar
+{ const n = 8;
+  add(TS(n), t => { const u = t - TS(n), o = TM.G.sea.position; T.sealinga.visible = t > SUB(40, 5);
+    T.cage.scale.set(1 + 2 * easeOut(seg(t, SUB(40, 5), SUB(40, 5) + 0.6)), 1, 1 + 2 * easeOut(seg(t, SUB(40, 5), SUB(40, 5) + 0.6))); T.cage.visible = t < SUB(40, 5) + 0.6;
+    tv("sea", [v(o.x + Math.sin(u * 0.08) * 22, lerp(9, 6, seg(u, 0, 12)), lerp(30, 20, ease(seg(u, 0, 12)))), v(o.x, 3, 0), 44], t, t => {
+      T.bubbles.step(t, ([a, b, c], t) => [o.x + (a - 0.5) * 60, ((b * 30 + t * 2) % 30), (c - 0.5) * 50]);
+      TM.lightAt(LT.son, () => v(o.x, 3 + Math.sin(t * 2) * 0.3, 0), 0, t, 0.6 + 0.4 * seg(t, SUB(40, 3), SUB(40, 4)));
+      TM.fxL.position.set(o.x, 5, 3); TM.fxL.intensity = 100 + 2000 * pulse(t, SUB(40, 5) - 0.1, S(41), 0.3); });
+    flash(0.6 * pulse(t, SUB(40, 5), SUB(40, 5) + 0.7, 0.1));
+    return { card: t < SUB(40, 3) ? ["कथा", "दारुक ने भक्त सुप्रिय को समुद्र में कैद किया"] : t < SUB(40, 5) ? ["कथा", "कैद में भी शिव का नाम"] : ["कथा", "शिव वहीं प्रकट हुए"] }; });
+  add(S(41) - 0.1, t => { const u = t - S(41); tv(8, [v(lerp(60, 52, ease(seg(u, 0, 5))), lerp(6, 12, seg(u, 0, 5)), lerp(40, 30, ease(seg(u, 0, 5)))), v(22, 14, -14), 40], t); return { card: ["आज", "शिव की ध्यानमग्न मूर्ति · करीब 25 मीटर"] }; });
+  add(S(42) - 0.1, t => { const u = t - S(42) + 0.1, C = MAP.geo(75, 24);
+    MAP.renderMap({ cam: [C.clone().add(v(-2, lerp(34, 30, ease(seg(u, 0, 8))), 24)), C.clone(), 40], beams: Array.from({ length: 12 }, (_, i) => i === 7 ? seg(t, SUB(42, 1), SUB(42, 1) + 0.4) : 0.15), routes: Array.from({ length: 11 }, (_, i) => i < 6 ? 0.999 : 0),
+      extra: [seg(t, SUB(42, 2), SUB(42, 2) + 0.4), seg(t, SUB(42, 3), SUB(42, 3) + 0.4), 0, 0], labels: { 7: { op: seg(t, SUB(42, 1), SUB(42, 1) + 0.4), big: true, left: true } } }, t);
+    flash(0.6 * (1 - seg(u, 0, 0.3))); return { card: ["राज़", "नागेश्वर होने का दावा · तीन जगहें"] }; }); }
+// 9. Kashi
+{ const n = 9;
+  add(TS(n), t => { const u = t - TS(n); T.trident.position.y = lerp(-170, -14, easeOut(seg(t, SUB(44, 1) - 0.3, SUB(44, 2) + 0.4))); T.tridentGlow.material.opacity = 0.6 * seg(t, SUB(44, 1), SUB(44, 2));
+    tv(9, [v(lerp(-20, -10, seg(u, 0, 5)), lerp(16, 26, ease(seg(u, 0, 5))), lerp(140, 120, ease(seg(u, 0, 5)))), v(0, 18, -10), 40], t, null, 0.3 * pulse(t, SUB(44, 1) - 0.3, SUB(44, 2) + 0.4, 0.2));
+    return { card: ["मान्यता", "काशी शिव के त्रिशूल पर टिकी है"] }; });
+  add(S(45) - 0.1, t => { const u = t - S(45); T.trident.position.y = -200; const close = t > SUB(45, 2) - 0.1;
+    tv(9, close ? [v(10 - u * 0.3, T[9].top * 0.7, 26), v(0, T[9].top * 0.85, -9), 30] : TM.orbit(T[9].top, u, 5, { d0: 70, d1: 60, y0: 8, y1: 10, cz: 20 }), t, t => { TM.fxL.position.set(4, T[9].top, 6); TM.fxL.intensity = close ? 500 : 0; });
+    showStamp("~1 टन सोना", SUB(45, 4), S(46), t, true);
+    return { card: t < SUB(45, 2) ? ["इतिहास", "1780 · रानी अहिल्याबाई होल्कर ने बनवाया"] : ["इतिहास", "शिखर का सोना · महाराजा रणजीत सिंह"] }; });
+  add(S(46) - 0.1, t => { const u = t - S(46); tv(9, [v(-10 + u, 6, 110), v(0, 10, 20), 40], t, t => { T.floatDiyas.pts.visible = true; T.floatDiyas.step(t, ([a, b], t) => [-120 + ((a * 240 + t * 2) % 240), 0.3, 50 + b * 50]); });
+    return { card: ["मान्यता", "काशी में शिव देते हैं तारक मंत्र"] }; }); }
+// 10. Trimbakeshwar: the payoff
+{ const n = 10;
+  add(TS(n), t => { tv(10, TM.orbit(T[10].top, t - TS(n), 3.5, { d0: 70, d1: 58, y0: 8, y1: 10 }), t); showStamp("यहीं है!", SUB(48, 2), S(49), t, true); return { card: ["याद है?", "वो शिवलिंग जो दिखता ही नहीं"] }; });
+  add(S(49) - 0.1, t => { const u = t - S(49); SH.renderShrine("hole", u, t, [v(0, lerp(5.4, 2.4, ease(seg(u, 0, 6))), lerp(3.4, 1.4, ease(seg(u, 0, 6)))), v(0, 0.75, 0), lerp(30, 34, seg(u, 0, 6))], { smallGlow: seg(t, SUB(49, 2), SUB(49, 3)) });
+    showStamp("ब्रह्मा · विष्णु · महेश", SUB(49, 3) - 0.6, S(50), t, true);
+    return { card: t < SUB(49, 2) ? ["परंपरा", "गर्भगृह में ऊँचा लिंग नहीं, एक छोटा गड्ढा"] : t < S(50) ? ["परंपरा", "गड्ढे में तीन छोटे लिंग"] : ["परंपरा", "गड्ढे में हमेशा पानी"] }; });
+  add(SUB(50, 1) - 0.2, t => { const u = t - SUB(50, 1); tv(10, [v(lerp(10, -10, ease(seg(u, 0, 5))), lerp(20, 34, ease(seg(u, 0, 5))), lerp(60, 40, ease(seg(u, 0, 5)))), v(-20, 40, -110), 40], t);
+    return { card: ["गोदावरी", "ब्रह्मगिरि पर्वत से निकलती है"] }; }); }
+// 11. Kedarnath
+function floodFx(t, lvl) { T.flood.visible = true; T.flood.position.y = 0.4 + 1.6 * lvl; T.foam.pts.visible = true;
+  T.foam.step(t, ([a, b, c], t) => { const z = -110 + ((a * 160 + t * 22) % 160), side = b < 0.5 ? -1 : 1, behind = z > -40 && z < 14, spread = behind ? Math.min(1, (z + 40) / 12) : 0;
+    const x = (c - 0.5) * 70 * (behind ? 0.4 : 1) + side * spread * (16 + c * 14); return [x, 0.6 + 1.6 * lvl + Math.sin(t * 5 + a * 20) * 0.3, z]; }); }
+{ const n = 11;
+  add(TS(n), t => { const u = t - TS(n); SH.renderShrine("kedar", u, t, [v(Math.sin(0.4 - u * 0.06) * 6.2, 1.8, Math.cos(0.4 - u * 0.06) * 6.2), v(0, 1.1, 0), 30]); return { card: ["अनोखा", "बैल की पीठ जैसा, तिकोना शिवलिंग"] }; });
+  add(S(53) - 0.1, t => { const u = t - S(53), dive = SUB(53, 3) + 0.4;
+    tv(11, TM.orbit(T[11].top, u, 11, { d0: 80, d1: 64, y0: 10, y1: 12, az0: -0.7, az1: -0.3 }), t, t => {
+      TM.lightAt(LT.white, q => v(lerp(-70, 14, q), Math.max(0.5, 3 + 1.4 * Math.abs(Math.sin(q * 20)) - 60 * Math.max(0, q - 0.85) ** 2 * 10), lerp(30, 20, q)), ease(seg(t, SUB(53, 1) - 0.3, dive)), t, 1 - seg(t, dive, dive + 0.2), 0.004);
+      TM.fxL.position.set(14, 2, 20); TM.fxL.intensity = 1200 * pulse(t, dive, dive + 2, 0.1); });
+    flash(0.5 * pulse(t, dive, dive + 0.5, 0.05));
+    return { card: t < SUB(53, 1) ? ["कथा", "पांडव शिव से क्षमा माँगने आए"] : t < SUB(53, 2) ? ["कथा", "शिव बैल बनकर छिप गए"] : t < SUB(53, 3) ? ["कथा", "भीम ने बैल को पकड़ लिया"] : ["कथा", "धरती में समाते बैल का कूबड़ यहीं रहा"] }; });
+  add(S(54) - 0.1, t => { const u = t - S(54), lvl = ease(seg(t, S(54), SUB(54, 2))); T.shila.position.z = lerp(-110, -36, easeOut(seg(t, SUB(54, 2), SUB(54, 3) + 0.4))); T.shila.rotation.x = (1 - seg(t, SUB(54, 2), SUB(54, 3) + 0.4)) * t * 2;
+    const high = t > SUB(54, 3); tv(11, high ? [v(-30, 46, 40), v(0, 0, -30), 44] : [v(-40, 12, 52), v(0, 4, -20), 40], t, t => floodFx(t, lvl), 0.25 * seg(t, S(54), S(54) + 1) * (1 - seg(t, SUB(54, 5), SUB(54, 5) + 1)));
+    showStamp("2013", S(54), SUB(54, 1) + 0.6, t) || showStamp("भीम शिला", SUB(54, 6), S(55), t, true);
+    return { card: t < SUB(54, 2) ? ["2013 की बाढ़", "पूरा केदार बह गया"] : t < SUB(54, 4) ? ["2013 की बाढ़", "एक विशाल चट्टान मंदिर के पीछे अटकी"] : ["2013 की बाढ़", "पानी दो हिस्सों में बँटा · मंदिर बच गया"] }; });
+  add(S(55) - 0.1, t => { const u = t - S(55); T.shila.position.z = -36; T.flood.visible = false; T.foam.pts.visible = false; T.snowCap.material.opacity = 0.9 * ease(seg(u, 0, 2));
+    tv(11, TM.orbit(T[11].top, u, 6, { d0: 62, d1: 52, y0: 8, y1: 10 }), t, t => { T.snow.pts.visible = true; T.snow.step(t, ([a, b, c], t) => [(a - 0.5) * 90, 40 - ((b * 40 + t * 4) % 40), (c - 0.5) * 90]); });
+    return { card: ["सर्दियों में", "6 महीने बर्फ़ · पूजा नीचे उखीमठ में"] }; }); }
+// 12. Grishneshwar
+{ const n = 12;
+  add(TS(n), t => { T.snowCap.material.opacity = 0; tv(12, TM.orbit(T[12].top, t - TS(n), 4, { d0: 64, d1: 54, y0: 7, y1: 9 }), t); return { card: ["अनोखा", "बारहों में सबसे छोटा मंदिर"] }; });
+  add(SUB(57, 2) - 0.1, t => { const u = t - SUB(57, 2); tv(12, [v(34 + Math.sin(u * 0.1) * 30, 6, 18 + Math.cos(u * 0.1) * 30 + 6), v(34, 0, 16), 40], t); return { card: ["कथा", "घुश्मा रोज़ 101 पार्थिव शिवलिंग बनाती"] }; });
+  add(S(58) - 0.1, t => { const u = t - S(58); tv(12, [v(34 - 22, 5, 44), v(34, 2, 18), 38], t, t => { TM.lightAt(LT.son, q => v(34, lerp(-2, 5, q), 18), easeOut(seg(t, SUB(58, 3), SUB(58, 3) + 1.4)), t, seg(t, SUB(58, 3), SUB(58, 3) + 0.3));
+      TM.fxL.position.set(34, 4, 18); TM.fxL.intensity = 500 * seg(t, SUB(58, 3), SUB(58, 3) + 1); });
+    return { card: t < SUB(58, 2) ? ["कथा", "ईर्ष्या में बहन ने बेटे को मार डाला"] : t < SUB(58, 3) ? ["कथा", "पर घुश्मा ने पूजा नहीं छोड़ी"] : ["कथा", "तालाब से बेटा जीवित लौट आया"] }; });
+  add(S(59) - 0.1, t => { tv(12, TM.orbit(T[12].top, t - S(59), 6, { az0: 0.4, az1: 0.1, d0: 56, d1: 46, y0: 5, y1: 7 }), t); return { card: t < SUB(59, 2) ? ["इतिहास", "लाल पत्थर का मंदिर · अहिल्याबाई होल्कर"] : ["परंपरा", "गर्भगृह में पुरुष बिना कुर्ते के जाते हैं"] }; }); }
+// ending
+const allMap = (t, u, nolab) => { const C = MAP.geo(80, 21.5); MAP.renderMap({ cam: [C.clone().add(v(Math.sin(u * 0.08) * 6, 44 - u * 0.6, 28)), C.clone(), 38], beams: Array(12).fill(0.9), routes: Array(11).fill(0.999),
+  labels: nolab ? {} : Object.fromEntries(Array.from({ length: 12 }, (_, i) => [i, { op: 1, left: [7, 5, 9, 2].includes(i) }])) }, t); };
+{ add(E(59) + 0.3, t => { allMap(t, t - E(59)); flash(0.6 * (1 - seg(t, E(59) + 0.3, E(59) + 0.7))); return { hide: { count: 1 } }; });
+  const quick = [[SUB(60, 1), t => SOM.renderSomnath("est", 3 + t - SUB(60, 1), t)], [SUB(60, 2), t => tv(11, TM.orbit(T[11].top, 3, 6, { d0: 60, d1: 52 }), t, () => { T.snow.pts.visible = true; T.snow.step(t, ([a, b, c], t) => [(a - 0.5) * 90, 40 - ((b * 40 + t * 4) % 40), (c - 0.5) * 90]); })],
+    [SUB(60, 3), t => SOM.renderSomnath("ruin", 1, t, { mood: 1, fire: 1, ruin: 0.8, orbit: 4, d0: 46, d1: 34, az0: -0.1, az1: -0.55, D: 10 })], [SUB(60, 4), t => tv(11, [v(-30, 46, 40), v(0, 0, -30), 44], t, t => floodFx(t, 1))],
+    [SUB(60, 5) - 0.2, t => SH.renderShrine("hole", 1, t, SH.shrineCam.hole(1), { smallGlow: 1 })]];
+  for (const [a, fn] of quick) add(a - 0.1, t => { T.snowCap.material.opacity = 0; T.flood.visible = false; T.foam.pts.visible = false; fn(t); flash(0.45 * (1 - seg(t, a - 0.1, a + 0.1))); return { hide: { count: 1 } }; });
+  add(S(61) - 0.2, t => { allMap(t, t - S(61) + 4, true); const hook = $("hook"); hook.style.opacity = seg(t, S(61), S(61) + 0.2); hook.querySelector(".t2").innerHTML = "…और एक भी <b>एक जैसा नहीं!</b>"; hook.querySelector(".t2").style.opacity = seg(t, SUB(61, 1), SUB(61, 1) + 0.2);
+    hook.querySelector(".t1").style.backgroundPosition = `${lerp(115, -15, seg(t, S(61) + 0.2, S(61) + 1.5))}% 0, 0 0`; flash(0.6 * (1 - seg(t, S(61) - 0.2, S(61) + 0.2))); return { hide: { count: 1 }, cap: null, nocap: 1 }; });
+  add(SUB(61, 2) - 0.1, t => { const u = t - SUB(61, 2) + 0.1; renderPillar(u, t, 4.5, 8.1, "end"); flash(0.5 * (1 - seg(u, 0, 0.4)));
+    const ask = $("ask"), k = easeOut(seg(t, S(62), S(62) + 0.5)); ask.style.opacity = k * (1 - seg(t, S(63) - 0.3, S(63))); ask.style.transform = `scale(${0.85 + 0.15 * k})`;
+    const hook = $("hook"); if (t >= S(63)) { hook.style.opacity = seg(t, S(63), S(63) + 0.3); hook.querySelector(".t1").textContent = "हर हर महादेव"; hook.querySelector(".t2").style.opacity = 0; }
+    $("fade").style.opacity = seg(t, window.DURATION - 1.6, window.DURATION - 0.1); return { hide: { count: 1 } }; }); }
+SEGS.sort((a, b) => a[0] - b[0]);
+function resetFx() { T.vlinga.position.set(0, 0, 24); T.flood.visible = false; T.foam.pts.visible = false; T.snow.pts.visible = false; T.snowCap.material.opacity = 0; T.sand.pts.visible = false; T.kanwar.pts.visible = false; T.floatDiyas.pts.visible = false;
+  T.trident.position.y = -200; T.shila.position.z = -36; T.shila.rotation.x = 0; T.sandL.scale.setScalar(1.3); T.hanL.scale.setScalar(1.3); T.cage.visible = true; T.cage.scale.set(1, 1, 1); T.sealinga.visible = false; }
+function rest(t) { resetFx(); let i = -1; for (let k = 0; k < SEGS.length; k++) if (t >= SEGS[k][0]) i = k; const ui = SEGS[i][1](t) || {}; return ui; }
+const tempAt = t => { let n = 1; for (let k = 2; k <= 12; k++) if (t >= TRAVEL[k - 1][0]) n = k; return n; };
+
 // ------------------------------------------------------------------ the frame
 window.DURATION = TL.duration + 2.5;
 window.READY = Promise.all([MAP.READY, JUI.READY, document.fonts.ready]);
@@ -176,7 +363,8 @@ function grainFrame(t) { const c = $("grain"), g = c.getContext("2d"), im = g.cr
 window.render = async t => { await window.READY;
   grainFrame(t);
   const hook = $("hook"), ml = $("mlab");
-  for (const e of [hook, ml, proof, stamp, $("flash"), $("dim")]) e.style.opacity = 0; MAP.hideLabels();
+  for (const e of [hook, ml, proof, stamp, $("flash"), $("dim"), $("sub"), $("ask"), $("fade")]) e.style.opacity = 0; MAP.hideLabels();
+  hook.querySelector(".t1").textContent = "12 ज्योतिर्लिंग"; hook.querySelector(".t2").innerHTML = "…और हर एक का <b>राज़ अलग!</b>"; hook.querySelector(".t2").style.opacity = 1;
   let ui = NOCOUNT, capOn = true;
   if (t < OP.m0) { renderPillar(t, t, OP.b1, OP.b2);
     ui = { ...NOCOUNT, card: t >= OP.b1 && t < OP.b2 ? ["ब्रह्मा", "हंस बनकर ऊपर उड़े"] : t >= OP.b2 ? ["विष्णु", "वराह बनकर नीचे गए"] : null };
@@ -191,8 +379,9 @@ window.render = async t => { await window.READY;
     if (title > 0) capOn = false;
     ui = t >= S(7) ? COUNT(0, { mini: null }) : NOCOUNT; }
   else if (t < SOMS.end) ui = somnath(t);
-  else if (t < TRAVEL[1][1]) { mapTravel(1, t); ui = t >= S(13) ? COUNT(1, { mini: null }) : COUNT(0, { mini: null }); }
-  else { MAP.renderMap({ cam: MAP.hoverAbove(1, 30, 20), beams: [], routes: [] }, t); }
+  else { const n = tempAt(t), tr = TRAVEL[n - 1];
+    if (n <= 12 && t >= tr[0] && t < tr[1]) { mapTravel(n - 1, t); ui = t >= S(num[n - 1]) ? COUNT(n - 1, { mini: null }) : COUNT(n - 2, { mini: null }); }
+    else { const r = rest(t); ui = r.hide && r.hide.count ? { ...NOCOUNT, ...r } : { ...COUNT(n - 1), ...r }; if (r.nocap) capOn = false; if (t < tr[1] + 0.6) flash(0.8 * (1 - seg(t, tr[1], tr[1] + 0.6))); } }
   JUI.set({ ...ui, ...(capOn ? capAt(t) : {}) }, t);
 };
 render(Number(Q.get("t") || 2));
