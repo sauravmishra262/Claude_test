@@ -284,7 +284,7 @@ function shikhara(x, y, s, o = {}) { const st = o.stone || "#e8d6b0", dk = o.dar
   const H0 = o.h || 300, bw = 78, tw = 26;
   c.beginPath(); c.moveTo(-bw, -60); c.bezierCurveTo(-bw - 6, -60 - H0 * 0.5, -tw - 20, -60 - H0 * 0.85, -tw, -60 - H0); c.lineTo(tw, -60 - H0); c.bezierCurveTo(tw + 20, -60 - H0 * 0.85, bw + 6, -60 - H0 * 0.5, bw, -60); c.closePath();
   c.fillStyle = st; c.fill(); c.lineWidth = 3; c.strokeStyle = "rgba(40,20,10,.75)"; c.stroke(); c.save(); c.clip();
-  c.fillStyle = "rgba(0,0,0,.18)"; c.fillRect(10, -70 - H0, 120, H0 + 20); c.strokeStyle = dk; c.lineWidth = 2; for (let i = 1; i < 9; i++) { const yy = -60 - H0 * i / 9; c.beginPath(); c.moveTo(-bw, yy); c.lineTo(bw, yy); c.stroke(); }
+  { const g = c.createLinearGradient(-bw, 0, bw, 0); g.addColorStop(0, "rgba(255,240,200,.35)"); g.addColorStop(0.45, "rgba(255,255,255,.05)"); g.addColorStop(0.55, "rgba(0,0,0,.12)"); g.addColorStop(1, "rgba(30,10,0,.45)"); c.fillStyle = g; c.fillRect(-bw - 10, -70 - H0, 2 * bw + 20, H0 + 20); } c.strokeStyle = dk; c.lineWidth = 2; for (let i = 1; i < 9; i++) { const yy = -60 - H0 * i / 9; c.beginPath(); c.moveTo(-bw, yy); c.lineTo(bw, yy); c.stroke(); }
   for (const xx of [-40, -14, 14, 40]) { c.beginPath(); c.moveTo(xx * 1.5, -60); c.quadraticCurveTo(xx * 1.1, -60 - H0 * 0.6, xx * 0.45, -60 - H0); c.stroke(); }
   c.fillStyle = band; for (const f of [0.22, 0.5, 0.75]) c.fillRect(-bw, -60 - H0 * f - 4, 2 * bw, 8); c.restore();
   c.beginPath(); c.ellipse(0, -66 - H0, tw + 12, 11, 0, 0, 7); c.fillStyle = dk; c.fill(); c.stroke();
