@@ -468,6 +468,20 @@ PIL.boarTex = [1, -1].map(k => silTex(g => boarPath(g, k), ["#d8e6ff", "#3a6aff"
 for (const grp of [PIL.swan, PIL.boar]) grp.children.slice().forEach(c => grp.remove(c));
 PIL.swanS = new THREE.Sprite(new THREE.SpriteMaterial({ map: PIL.swanTex[0], transparent: true, depthWrite: false })); PIL.swanS.scale.set(11, 11, 1); PIL.swan.add(PIL.swanS);
 PIL.boarS = new THREE.Sprite(new THREE.SpriteMaterial({ map: PIL.boarTex[0], transparent: true, depthWrite: false })); PIL.boarS.scale.set(12, 12, 1); PIL.boar.add(PIL.boarS);
+// Brahma and Vishnu as two streaks of divine light spiralling round the pillar (drawn animals looked clumsy)
+function comet(col, core) { const g0 = new THREE.Group(); S4.add(g0);
+  const head = addSprite(g0, glowTex("255,255,255", col), 12, v(0, 0, 0), 1), halo = addSprite(g0, glowTex(col, col), 34, v(0, 0, 0), 0.55);
+  const N = 140, pos = new Float32Array(N * 3), cl = new Float32Array(N * 3), c = new THREE.Color(core);
+  for (let i = 0; i < N; i++) { const f = 1 - i / N; cl.set([c.r * f, c.g * f, c.b * f], i * 3); }
+  const geo = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(pos, 3)).setAttribute("color", new THREE.BufferAttribute(cl, 3));
+  const trail = new THREE.Points(geo, new THREE.PointsMaterial({ map: GLOW, size: 3.2, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); S4.add(trail);
+  const M = 160, sp = new Float32Array(M * 3), dust = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(sp, 3)), new THREE.PointsMaterial({ map: GLOW, color: core, size: 1.1, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); S4.add(dust);
+  return { g0, head, halo, trail, dust }; }
+PIL.cg = comet("255,190,60", 0xffc860); PIL.cb = comet("90,150,255", 0x7aa8ff);
+function cometAt(C, path, k, t, on) { C.g0.visible = C.trail.visible = C.dust.visible = on; if (!on) return;
+  C.g0.position.copy(path(k)); C.head.scale.setScalar(12 + Math.sin(t * 20) * 1.2);
+  const P = C.trail.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const q = path(k - i * 0.009); P.setXYZ(i, q.x, q.y, q.z); } P.needsUpdate = true;
+  const D = C.dust.geometry.attributes.position; for (let i = 0; i < D.count; i++) { const age = (i / D.count) * 0.8, q = path(k - age); D.setXYZ(i, q.x + Math.sin(i * 7.1) * age * 9, q.y + Math.cos(i * 3.3) * age * 6, q.z + Math.sin(i * 5.7) * age * 9); } D.needsUpdate = true; }
 function renderPillar(u, t) {   // u = 0..7.2 s
   const er = 0.35, grow = easeOut(seg(u, er, er + 0.9));
   PIL.mats.forEach(m => { m.uniforms.t.value = t; m.uniforms.op.value = grow; }); PIL.core.material.opacity = 0.3 * grow;
@@ -481,21 +495,23 @@ function renderPillar(u, t) {   // u = 0..7.2 s
   PIL.light.intensity = 4000 * (0.2 + grow);
   const P = PIL.sparks.geometry.attributes.position; PIL.sp0.forEach(([x, y, z, s], i) => { const base = u < 2.4 ? 0 : u < 4.8 ? 40 : -300; P.setXYZ(i, x * (0.5 + grow), base + ((y * 160 + u * s) % 160) * (grow > 0.05), z * (0.5 + grow)); }); P.needsUpdate = true;
   PIL.ground.visible = PIL.crack.visible = u < 4.8;
-  PIL.swan.visible = u >= 2.4 && u < 4.8; PIL.boar.visible = u >= 4.8; PIL.clouds.forEach(c => c.visible = u >= 2.4 && u < 4.8); PIL.rocks.forEach(r => r.visible = u >= 4.8);
+  PIL.swan.visible = PIL.boar.visible = false; if (u < 2.4 || u >= 4.8) cometAt(PIL.cg, null, 0, t, false); if (u < 4.8) cometAt(PIL.cb, null, 0, t, false); PIL.clouds.forEach(c => c.visible = u >= 2.4 && u < 4.8); PIL.rocks.forEach(r => r.visible = u >= 4.8);
   let shake = 0;
   if (u < 2.4) {   // shot 1: wide, low, the pillar erupts
     shake = 0.9 * Math.exp(-(u - er) * 3) * (u > er); const k = seg(u, 0, 2.4);
     C4.fov = 42; C4.position.set(lerp(-6, 4, k) + Math.sin(t * 61) * shake, 4 + Math.cos(t * 53) * shake, lerp(70, 60, k)); C4.lookAt(0, lerp(10, 24, ease(seg(u, er, 2.4))), 0);
   } else if (u < 4.8) {   // shot 2: fly up beside the pillar with the swan; the top never comes
     const k = u - 2.4, y = 60 + k * 70, sw = v(10, y + k * 6, 6);
-    PIL.swan.position.copy(sw); PIL.swan.scale.setScalar(1); PIL.swanS.material.map = PIL.swanTex[Math.floor(t * 7) % 2]; PIL.swanS.material.rotation = 0.55;
-    C4.fov = 50; C4.position.set(sw.x + 6, sw.y - 4 + k * 1.5, sw.z + 13); C4.lookAt(sw.x - 4.5, sw.y + 3, sw.z - 2);
+    const yc = 60 + k * 90;
+    C4.fov = 50; C4.position.set(20, yc - 6, 30); C4.lookAt(0, yc + 6, 0);
+    cometAt(PIL.cg, q => { const a = q * 1.5 + 0.2; return v(Math.cos(a) * 15, 60 + q * 90 + 7 + 4 * Math.sin(q * 3), Math.sin(a) * 15); }, k, t, true);
     
     PIL.clouds.forEach(c => { const [x, yy, z] = c.userData; c.position.set(x, yy - k * 40, z); });
   } else {   // shot 3: dive down beside the pillar with the boar; the bottom never comes
     const k = u - 4.8, y = -40 - k * 70, bo = v(-11, y - k * 6, 6);
-    PIL.boar.position.copy(bo); PIL.boar.scale.setScalar(1); PIL.boarS.material.map = PIL.boarTex[Math.floor(t * 8) % 2]; PIL.boarS.material.rotation = -1.4 + 0.06 * Math.sin(t * 9);
-    C4.fov = 50; C4.position.set(bo.x - 6, bo.y + 5 - k * 1.5, bo.z + 13); C4.lookAt(bo.x + 4.5, bo.y - 3, bo.z - 2);
+    const yc = -40 - k * 90;
+    C4.fov = 50; C4.position.set(-20, yc + 6, 30); C4.lookAt(0, yc - 6, 0);
+    cometAt(PIL.cb, q => { const a = -q * 1.5 + 2.6; return v(Math.cos(a) * 15, -40 - q * 90 - 7 - 4 * Math.sin(q * 3), Math.sin(a) * 15); }, k, t, true);
     PIL.rocks.forEach(r => { const [x, yy, z, ph] = r.userData; r.position.set(x, yy + k * 90, z); r.scale.setScalar(0.5); r.rotation.set(t * 0.5 + ph, t * 0.3, ph); });
   }
   C4.updateProjectionMatrix(); renderer.render(S4, C4);
@@ -559,7 +575,7 @@ window.render = async t => { await window.READY;
   hook.style.opacity = 0; ml.style.opacity = 0; proof.style.opacity = 0; $("flash").style.opacity = 0; hideLabels();
   if (t < 7.2) { renderPillar(t, t);
     const c = t < 2.4 ? capAt([["एक", "आग का", "खंभा…"], ["न आदि,", "न अंत"]], 0.3, 2.4, t) : t < 4.8 ? capAt([["ब्रह्मा", "ऊपर गए…"], ["अंत", "नहीं मिला"]], 2.4, 4.8, t) : capAt([["विष्णु", "नीचे गए…"], ["आदि", "नहीं मिला"]], 4.8, 7.2, t);
-    JUI.set({ ...NOCOUNT, ...c }, t); $("flash").style.opacity = Math.max(0.8 * Math.exp(-(t - 0.35) * 6) * (t > 0.35), seg(t, 6.9, 7.2) * 0.8); }
+    JUI.set({ ...NOCOUNT, ...c, card: t >= 2.4 && t < 4.8 ? ["ब्रह्मा", "हंस बनकर ऊपर उड़े"] : t >= 4.8 ? ["विष्णु", "वराह बनकर नीचे गए"] : null }, t); $("flash").style.opacity = Math.max(0.8 * Math.exp(-(t - 0.35) * 6) * (t > 0.35), seg(t, 6.9, 7.2) * 0.8); }
   else if (t < 13.2) { const ci = CUTS.findLastIndex(c => t >= c[0]), [a, kind, name, fact] = CUTS[ci], u = t - a;
     renderMontage(kind, u, t); ml.style.opacity = 1; ml.querySelector(".tg").textContent = name; ml.querySelector(".fx").textContent = fact;
     const pop = easeOut(seg(u, 0, 0.18)); ml.style.transform = `scale(${1.25 - 0.25 * pop})`;
