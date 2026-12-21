@@ -247,6 +247,15 @@ const BG = {
     for (let s = 0; s < 2; s++) { c.strokeStyle = "rgba(0,0,0,.3)"; c.lineWidth = 1; for (let i = 0; i < 26; i++) { const x = 20 + i * 20, y = 430 + s * 40 + Math.sin(i / 25 * Math.PI) * 40; c.beginPath(); c.arc(x, y, 7, 0, 7); c.fillStyle = i % 2 ? "#ff9a1a" : "#ffcf2a"; c.fill(); } }
     c.fillStyle = lin(680, 960, ["#5a3a3a", "#3a2626"]); c.fillRect(0, 680, W, 280); glow(270, 640, 300, "rgba(255,170,80,A)", 0.35); },
 };
+const stc = document.createElement("canvas"); stc.width = 1080; stc.height = 1920; const sg2 = stc.getContext("2d");
+function statue(x, y, s, t) {   // the big Jakhu statue: Hanuman in copper-orange on a stone plinth
+  sg2.setTransform(1, 0, 0, 1, 0, 0); sg2.clearRect(0, 0, 1080, 1920); sg2.setTransform(2, 0, 0, 2, 0, 0);
+  CUT.draw(sg2, "hanuman", x, y, s, { t: 0, face: "calm", pose: "bless", gada: true });
+  sg2.globalCompositeOperation = "source-atop"; sg2.fillStyle = "rgba(230,110,40,.5)"; sg2.fillRect(0, 0, W, H);
+  const gl = sg2.createLinearGradient(x - 80, 0, x + 90, 0); gl.addColorStop(0, "rgba(255,240,200,.35)"); gl.addColorStop(0.5, "rgba(255,255,255,0)"); gl.addColorStop(1, "rgba(80,30,10,.3)"); sg2.fillStyle = gl; sg2.fillRect(0, 0, W, H); sg2.globalCompositeOperation = "source-over";
+  c.drawImage(stc, 0, 0, W, H);
+  c.lineWidth = 3; c.strokeStyle = "rgba(60,50,50,.8)"; c.fillStyle = "#b8aea0"; c.beginPath(); c.rect(x - 95, y - 4, 190, 44); c.fill(); c.stroke(); c.fillStyle = "#cfc6b8"; c.beginPath(); c.rect(x - 120, y + 40, 240, 40); c.fill(); c.stroke();
+  c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(x - 92, y, 184, 6); }
 function paperOver(a = 0.42) { c.save(); c.globalCompositeOperation = "overlay"; c.globalAlpha = a; c.drawImage(paper, 0, 0, W, H); c.restore(); }
 let FACEBOX = [];
 function who(kind, x, y, s, o) { const r = CUT.draw(c, kind, x, y, s, Object.assign({ t: NOWT }, o)); FACEBOX.push([x - r.headR * 1.25, r.headY - r.headR * 1.3, x + r.headR * 1.25, r.headY + r.headR * 1.35]); return r; }
@@ -276,11 +285,11 @@ const SHOTDEFS = () => [
   // 3: Jakhu
   [B(4), { map: 1, run: (lt, t) => { mapState([1, 1, 1, 0.5, 0.5], [1, seg(lt, 0, 0.7)], t); TAG = 2; LABELS = [0.7, 0.7, 1, 0, 0]; FLASH = seg(lt, 0.95, 1.15); }, cam: lt => glideDive(1, 2, lt, 1.15, 0.7) }],
   [B(4) + 1.15, { art: (lt, t) => { BG.sky(t); const y = 800 + Math.sin(t * 2) * 10; let hp = null; who("hanuman", 230, y, 140, { face: "smile", pose: "carry", gada: false, rot: -0.12, look: 0.5, hands: h => hp = h }); mountainProp(hp[1][0] + 10, hp[1][1] + 8, 1.05, t); FLASH = 0.7 * (1 - seg(lt, 0, 0.3)); TAG = 2; }, zoom: [1.0, 1.04] }],
-  [T(4, 0.62), { art: (lt, t) => { BG.jakhu(t); glow(270, 360, 220, "rgba(255,200,120,A)", 0.4); CUT.draw(c, "hanuman", 270, 620, 118, { t, face: "calm", pose: "bless", gada: true }); TAG = 2; CARD = ["आज", "यहाँ 108 फीट ऊँची मूर्ति है"]; }, zoom: [1.08, 1.0] }],
+  [T(4, 0.62), { art: (lt, t) => { BG.jakhu(t); glow(270, 330, 240, "rgba(255,200,120,A)", 0.45); statue(270, 560, 112, t); TAG = 2; CARD = ["आज", "यहाँ 108 फीट ऊँची मूर्ति है"]; }, zoom: [1.08, 1.0] }],
   // 4: Rameswaram
   [B(5), { map: 1, run: (lt, t) => { mapState([1, 1, 1, 1, 0.5], [1, 1, seg(lt, 0, 0.75)], t); TAG = 3; LABELS = [0.7, 0.7, 0.7, 1, 0]; FLASH = seg(lt, 0.95, 1.15); }, cam: lt => glideDive(2, 3, lt, 1.15, 0.7) }],
   [B(5) + 1.15, { art: (lt, t) => { BG.shore(t); lingam(262, 840, 1.0, 0.5); shadow(120, 860, 70); who("rama", 120, 860, 130, { face: "smile", pose: "point", look: 1, bow: false });
-      shadow(405, 860, 70); who("hanuman", 405, 860, 130, { face: "smile", pose: "namaste", look: -1 }); FLASH = 0.7 * (1 - seg(lt, 0, 0.3)); TAG = 3; }, zoom: [1.0, 1.05] }],
+      shadow(362, 860, 70); who("hanuman", 362, 860, 122, { face: "smile", pose: "namaste", look: -1 }); FLASH = 0.7 * (1 - seg(lt, 0, 0.3)); TAG = 3; }, zoom: [1.0, 1.05] }],
   [T(5, 0.6), { art: (lt, t) => { BG.shore(t); c.save(); c.translate(270, 620); c.scale(1.6, 1.6); c.translate(-270, -620); lingam(270, 760, 1.2, 0.8); for (let i = 0; i < 4; i++) diya(150 + i * 80 + (i > 1 ? 0 : 0), 790, 1.1, t, i); c.restore(); TAG = 3; CARD = ["आज भी", "पहली पूजा इसी शिवलिंग की"]; }, zoom: [1.0, 1.06] }],
   // and five... the most surprising (the last beam waits, label hidden)
   [B(6), { map: 1, run: (lt, t) => { mapState([1, 1, 1, 1, 0.5 + 0.5 * Math.abs(Math.sin(t * 3))], [1, 1, 1], t); TAG = 4; LABELS = [0.7, 0.7, 0.7, 0.7, 0]; },

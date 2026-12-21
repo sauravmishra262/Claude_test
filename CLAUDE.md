@@ -140,6 +140,12 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
     6. End by repeating the promise plus a question people want to answer, so the reel loops.
 
 - **Always ask which style before building a new video (owner, Dec 2026: "Which style are you making this video in? Did you ask me?").** I built the 5-places map reel in 3D Toon Style without asking; the owner wanted the **"Hanuman Never Dies" reference style** (flat 2D paper cut-out cartoon, pin bodies with stick legs, thick outlines, rich patterned costumes, paper-texture backgrounds). The map must be like the **Jyotirlinga reference**: realistic satellite-like relief from real elevation, globe curve in dark space, coast glow, beams, gold route and a camera dive. My toon map (`hanuman-places-3d.html`, `tools/hanuman/places3d.js`, draft `out/hanuman-5places-3d.mp4`) is NOT approved; the voice and timeline (`voiceover/hanuman-5places/`) and the official India outline (`assets/hanuman/india-map.json`, Natural Earth India view) can be reused.
+- **The approved replacement (Dec 2026): `kahani-reels/hanuman-places-2d.html`**, one standalone page (no build step).
+  - **Characters:** `lib/cutout.js`, called as `CUT.draw(ctx, kind, x, y, scale, {face, pose, look, lookY, sit, rot, fire, gada, flip, hands})`. Kinds: hanuman, baby, oldm, rama, bhima, sage, man, woman. Poses: idle, open, namaste, point, bless, lift, chin, read, hold, carry, fly. `look` turns the face sideways so two characters can face each other.
+  - **Places:** painted in code with a paper-texture overlay (`BG.*`).
+  - **Map:** Three.js with `assets/hanuman/map/color.jpg` + `height.png`, made from Mapzen terrarium tiles by a scratch script. It is displaced, curved like a globe and sits in starry space. India has a glowing outline, beams, gold route tubes, `glideDive()` into each beam and a flash cut.
+  - **Text:** reference-1 captions (2–3 big white words, the spoken word yellow, no box), a "N / 5" tag top-left, cream proof cards ("आज भी …"), and the hook on the first and last frame so the reel loops.
+  - **Render:** about 2 minutes for 37 s in 4 pieces. Use this page as the template for new map or countdown reels.
 
 ## Money Secrets (finance short reels)
 - This topic has its own chat. Reels so far: UPI (`upi-free-money.html`, built with `lib/reel-kit.js` + `lib/people.js`) and IPL teams (`kahani-reels/ipl-money/`, its own canvas engine).
