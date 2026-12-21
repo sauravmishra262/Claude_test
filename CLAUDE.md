@@ -123,6 +123,22 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
     - Between items it pulls back out to the map, so the viewer feels the journey.
   - **Captions:** the whole sentence (2 lines) shows at once, dimmed. Words light up white as they are spoken, and key words are in orange-gold caps. They sit lower-middle on a soft dark band, never on the subject. Visuals are one object per shot, centred, with slow push-ins and warm light on black.
 
+- **Instagram results for the 5 Hanuman story reels (Dec 2026) and what they mean:** every reel got 1,000–1,400 views but none got past 1.4k. The skip rate was about 43%, and the average watch time was under 20 s (some in single digits) on 42–49 s reels. Instagram stops pushing a reel past its first test audience when people skip it and leave early.
+  - **My diagnosis from the scripts:**
+    1. The gold "हनुमान" tag gives away story 1's twist (the old monkey *is* Hanuman).
+    2. The hook text and the first spoken line say different things, so people read one line and hear another.
+    3. Line 2 always goes back to a slow start ("Bhima was walking through the forest") right when people decide whether to stay.
+    4. These are well-known stories with no counter or structure, so viewers can't tell how long it lasts or what is still coming.
+    5. The lines are long and dramatic, with pauses.
+    6. A moral and "comment karein" at the end signal that it's over.
+  - **Formula to test next (from reference reel 2):**
+    1. Second 0: one intriguing picture plus the same 5–7 words spoken and on screen.
+    2. By 5 s: a one-line promise with a countdown ("1 OF 5").
+    3. Every 6–8 s: a new, specific, lesser-known fact (a name, place, number or proof).
+    4. A mystery opened at the start and paid off near the end.
+    5. 30–40 s total, with short spoken lines (about 6–8 words).
+    6. End by repeating the promise plus a question people want to answer, so the reel loops.
+
 ## Money Secrets (finance short reels)
 - This topic has its own chat. Reels so far: UPI (`upi-free-money.html`, built with `lib/reel-kit.js` + `lib/people.js`) and IPL teams (`kahani-reels/ipl-money/`, its own canvas engine).
 - Lessons from the IPL reel (Dec 2026): it needs **people**: cartoon characters acting out each money source, like the UPI reel, not only motion graphics. Static scenes were called "very basic". The fix with snap zooms, whip pans, shakes, extra characters and pop-up labels was "too busy, texts haywire". What was delivered: one or two slow camera moves per scene, soft cross-fades, few props, and one fixed caption card in the centre safe zone with yellow keywords.
