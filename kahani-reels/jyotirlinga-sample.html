@@ -567,7 +567,7 @@ window.DURATION = 32;
 window.READY = Promise.all([READY_MAP, JUI.READY, document.fonts.ready, new Promise(ok => { const i = $("proof").querySelector("img"); i.complete ? ok() : i.onload = ok; })]);
 // captions: chunks of 2-3 words spread evenly over [a, b), the spoken word in gold
 function capAt(chunks, a, b, t) { const n = chunks.length, k = Math.min(n - 1, Math.floor(seg(t, a, b) * n)), c = chunks[k], w = (b - a) / n, on = Math.min(c.length - 1, Math.floor((t - a - k * w) / w * c.length)); return { cap: c, on }; }
-const CUTS = [[7.2, "ash", "महाकाल", "चिता की राख से आरती"], [8.7, "som", "सोमनाथ", "बार-बार तोड़ा गया"], [10.2, "om", "ओंकारेश्वर", "ॐ के आकार का द्वीप"], [11.7, "hole", "त्र्यंबकेश्वर", "शिवलिंग दिखता ही नहीं!"]];
+const CUTS = [[7.2, "ash", "महाकाल", "भस्म से होती है आरती"], [8.7, "som", "सोमनाथ", "बार-बार तोड़ा गया"], [10.2, "om", "ओंकारेश्वर", "ॐ के आकार का द्वीप"], [11.7, "hole", "त्र्यंबकेश्वर", "शिवलिंग दिखता ही नहीं!"]];
 const NOCOUNT = { n: "", name: "", place: "", hide: { count: 1 } };
 window.render = async t => { await window.READY;
   grainFrame(t);
