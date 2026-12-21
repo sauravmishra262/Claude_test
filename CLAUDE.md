@@ -156,6 +156,8 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
   - My diagnosis: simple shapes drawn in code can't match artist-made or real imagery, however much colour I add.
   - Options I offered: real free-licence temple photos (Wikimedia) with a gold grade and motion; the owner's AI images, animated by me; or pushing the code style further (won't reach the reference).
   - I recommended real photos for place videos and AI images for character stories, with 3 sample frames shown first.
+  - **Never draw a face on a Shivling or a deity murti** (owner: "the shivling that you have made with a smile… looking so weird"). Draw the Shivling as polished black stone with an ash tripund, a kumkum dot, bel leaves and flowers on a brass jaladhari (`lingam()` in `jyotirlinga-12.html`). Draw Shakti as a sindoor pindi under a red chunri with a gold mukut.
+  - The owner dropped the photo idea (Wikimedia returned 429 and Pixabay blocks bots) and kept option 3, improving the code-drawn look: shading on the characters, livelier eyes and brows (`lib/cutout.js`).
 
 ## Money Secrets (finance short reels)
 - This topic has its own chat. Reels so far: UPI (`upi-free-money.html`, built with `lib/reel-kit.js` + `lib/people.js`) and IPL teams (`kahani-reels/ipl-money/`, its own canvas engine).

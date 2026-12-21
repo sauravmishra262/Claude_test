@@ -187,14 +187,37 @@ function temple(x, y, s, wall = "#fbf1de", roof = "#e8742a") {   // small white 
   c.beginPath(); c.rect(-30, -38, 60, 38); c.fillStyle = wall; c.fill(); c.stroke(); c.beginPath(); c.moveTo(-24, -38); c.quadraticCurveTo(-18, -78, 0, -96); c.quadraticCurveTo(18, -78, 24, -38); c.closePath(); c.fillStyle = wall; c.fill(); c.stroke();
   c.fillStyle = roof; for (let i = 0; i < 4; i++) c.fillRect(-20 + i * 2.5, -48 - i * 11, 40 - i * 5, 4); c.beginPath(); c.moveTo(0, -96); c.lineTo(0, -122); c.stroke(); c.beginPath(); c.moveTo(0, -122); c.lineTo(22, -115); c.lineTo(0, -108); c.closePath(); c.fillStyle = roof; c.fill();
   c.beginPath(); c.moveTo(-9, 0); c.lineTo(-9, -18); c.arc(0, -18, 9, Math.PI, 0); c.lineTo(9, 0); c.fillStyle = "#6a3a22"; c.fill(); c.restore(); }
-function lingam(x, y, s, glowA = 0) {
-  if (glowA) glow(x, y - 30 * s, 110 * s, "rgba(255,220,140,A)", glowA);
-  c.save(); c.translate(x, y); c.scale(s, s); c.lineWidth = 3; c.strokeStyle = INK;
-  c.beginPath(); c.ellipse(0, -14, 58, 15, 0, 0, 7); c.fillStyle = "#3c3a44"; c.fill(); c.stroke(); c.beginPath(); c.rect(-58, -14, 116, 14); c.fill(); c.stroke(); c.beginPath(); c.ellipse(0, 0, 58, 12, 0, 0, Math.PI); c.fill(); c.stroke();
-  c.beginPath(); c.moveTo(56, -14); c.lineTo(84, -10); c.lineTo(56, -4); c.fill(); c.stroke();
-  c.beginPath(); c.moveTo(-26, -22); c.lineTo(-26, -70); c.arc(0, -70, 26, Math.PI, 0); c.lineTo(26, -22); c.fillStyle = "#4a4854"; c.fill(); c.stroke();
-  c.strokeStyle = "#f4efe6"; c.lineWidth = 3.4; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-18, -64 + i * 8); c.lineTo(18, -64 + i * 8); c.stroke(); } c.beginPath(); c.arc(0, -56, 4, 0, 7); c.fillStyle = "#d8262e"; c.fill();
-  c.fillStyle = "#ff9a1a"; for (let i = 0; i < 7; i++) { c.beginPath(); c.arc(-48 + i * 16, -16, 5, 0, 7); c.fill(); } c.restore(); }
+function lingam(x, y, s, glowA = 0, o = {}) {   // a Shivling: brass jaladhari, polished black stone, ash tripund, kumkum, bel leaves, flowers (no face)
+  const t = NOWT; if (glowA) glow(x, y - 60 * s, 150 * s, "rgba(255,210,130,A)", glowA);
+  c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = "round";
+  const metal = (x0, x1) => { const g = c.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "#5a3410"); g.addColorStop(0.3, "#e8b04a"); g.addColorStop(0.45, "#fff0b0"); g.addColorStop(0.65, "#c88a2a"); g.addColorStop(1, "#4a2808"); return g; };
+  // spout
+  c.beginPath(); c.moveTo(50, -16); c.quadraticCurveTo(95, -18, 118, -8); c.quadraticCurveTo(122, -2, 116, 2); c.quadraticCurveTo(90, 4, 50, 2); c.closePath(); c.fillStyle = metal(50, 122); c.fill(); c.lineWidth = 1.5; c.strokeStyle = "rgba(40,20,0,.8)"; c.stroke();
+  c.beginPath(); c.moveTo(56, -10); c.quadraticCurveTo(92, -11, 114, -5); c.strokeStyle = "rgba(60,30,0,.6)"; c.lineWidth = 2; c.stroke();
+  // base drum
+  c.beginPath(); c.moveTo(-70, -12); c.lineTo(-70, 16); c.ellipse(0, 16, 70, 16, 0, Math.PI, 0, true); c.lineTo(70, -12); c.closePath(); c.fillStyle = metal(-70, 70); c.fill(); c.stroke();
+  c.strokeStyle = "rgba(255,240,180,.5)"; c.lineWidth = 1.5; c.beginPath(); c.ellipse(0, 4, 70, 16, 0, 0.05, Math.PI - 0.05); c.stroke();
+  // rim + basin
+  c.beginPath(); c.ellipse(0, -13, 72, 18, 0, 0, 7); c.fillStyle = metal(-72, 72); c.fill(); c.strokeStyle = "rgba(40,20,0,.8)"; c.lineWidth = 1.5; c.stroke();
+  c.beginPath(); c.ellipse(0, -14, 56, 12, 0, 0, 7); c.fillStyle = o.ash ? "#8a8078" : "#3a2410"; c.fill();
+  if (o.milk) { c.beginPath(); c.ellipse(0, -14, 54, 11, 0, 0, 7); c.fillStyle = "rgba(250,248,240,.85)"; c.fill(); }
+  // the linga stone
+  const stone = c.createLinearGradient(-30, 0, 30, 0);
+  if (o.ash) { stone.addColorStop(0, "#6a645e"); stone.addColorStop(0.28, "#d8d2ca"); stone.addColorStop(0.5, "#a8a098"); stone.addColorStop(1, "#4a4440"); }
+  else { stone.addColorStop(0, "#08080c"); stone.addColorStop(0.24, "#5a5664"); stone.addColorStop(0.36, "#2a2830"); stone.addColorStop(0.7, "#121116"); stone.addColorStop(1, "#040406"); }
+  c.beginPath(); c.moveTo(-30, -14); c.lineTo(-30, -96); c.bezierCurveTo(-30, -134, 30, -134, 30, -96); c.lineTo(30, -14); c.ellipse(0, -14, 30, 7, 0, 0, Math.PI); c.closePath(); c.fillStyle = stone; c.fill(); c.lineWidth = 1.5; c.strokeStyle = "rgba(0,0,0,.9)"; c.stroke();
+  c.save(); c.clip(); const sp = c.createRadialGradient(-12, -108, 1, -12, -108, 22); sp.addColorStop(0, "rgba(255,250,235,.55)"); sp.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = sp; c.fillRect(-40, -140, 80, 60);
+  // ash tripund following the curve, kumkum dot, sandal dot
+  for (let i = 0; i < 3; i++) { const yy = -86 + i * 9; c.beginPath(); c.moveTo(-31, yy + 3); c.quadraticCurveTo(0, yy - 3, 31, yy + 3); c.strokeStyle = o.ash ? "rgba(255,255,255,.9)" : "rgba(240,236,228,.92)"; c.lineWidth = 4.5; c.lineCap = "round"; c.stroke(); }
+  c.beginPath(); c.ellipse(0, -77, 5.5, 7, 0, 0, 7); c.fillStyle = "#d8102a"; c.fill(); c.beginPath(); c.arc(0, -64, 4, 0, 7); c.fillStyle = "#f2b632"; c.fill();
+  c.restore();
+  // bel leaves and flowers on top, flowers on the rim
+  for (const [lx, ly, r] of [[-14, -124, -0.7], [0, -128, 0], [14, -124, 0.7]]) { c.save(); c.translate(lx, ly); c.rotate(r); for (const q of [-0.6, 0, 0.6]) { c.save(); c.rotate(q); c.beginPath(); c.ellipse(0, -9, 4.5, 10, 0, 0, 7); c.fillStyle = "#3a9a3a"; c.fill(); c.lineWidth = 1; c.strokeStyle = "#1a4a1a"; c.stroke(); c.restore(); } c.restore(); }
+  for (let i = 0; i < 9; i++) { const a = Math.PI * (0.05 + 0.9 * i / 8), fx = Math.cos(a) * 58, fy = -12 + Math.sin(a) * 13; c.beginPath(); c.arc(fx, fy, 6, 0, 7); c.fillStyle = i % 3 === 1 ? "#fff6e8" : "#ff9a1a"; c.fill(); c.beginPath(); c.arc(fx, fy, 2.6, 0, 7); c.fillStyle = i % 3 === 1 ? "#f2c23a" : "#ffd23a"; c.fill(); }
+  c.beginPath(); c.arc(-6, -128, 5, 0, 7); c.fillStyle = "#e8203a"; c.fill();
+  if (o.milk) { c.save(); c.translate(-52, -186); c.rotate(0.9); const lg = c.createLinearGradient(-22, 0, 22, 0); lg.addColorStop(0, "#5a2a10"); lg.addColorStop(0.4, "#e8904a"); lg.addColorStop(1, "#6a3010"); c.beginPath(); c.moveTo(-10, -26); c.lineTo(10, -26); c.lineTo(8, -18); c.bezierCurveTo(26, -12, 26, 14, 0, 16); c.bezierCurveTo(-26, 14, -26, -12, -8, -18); c.closePath(); c.fillStyle = lg; c.fill(); c.lineWidth = 1.5; c.strokeStyle = "rgba(40,10,0,.9)"; c.stroke(); c.beginPath(); c.ellipse(0, -26, 12, 3.5, 0, 0, 7); c.fillStyle = "#e8a060"; c.fill(); c.stroke(); c.restore();
+    c.beginPath(); c.moveTo(-40, -175); c.quadraticCurveTo(-30, -150, -4, -128); c.strokeStyle = "rgba(252,250,244,.9)"; c.lineWidth = 5; c.stroke(); for (let i = 0; i < 4; i++) { const q = (t * 2 + i / 4) % 1; c.beginPath(); c.arc(-4 + Math.cos(i * 2) * 10 * q, -130 - q * 12, 2.5, 0, 7); c.fillStyle = `rgba(255,255,255,${1 - q})`; c.fill(); } }
+  c.restore(); }
 function diya(x, y, s, t, i = 0) { c.save(); c.translate(x, y); c.scale(s, s); glow(0, -12, 34, "rgba(255,190,80,A)", 0.55); c.beginPath(); c.moveTo(-14, -4); c.quadraticCurveTo(0, 8, 14, -4); c.closePath(); c.fillStyle = "#c8682a"; c.fill(); c.lineWidth = 2; c.strokeStyle = INK; c.stroke();
   const f = 1 + 0.15 * Math.sin(t * 12 + i * 2); c.beginPath(); c.moveTo(-4, -6); c.quadraticCurveTo(-4, -14, 0, -20 * f); c.quadraticCurveTo(4, -14, 4, -6); c.closePath(); c.fillStyle = "#ffcf3a"; c.fill(); c.restore(); }
 function mountainProp(x, y, s, t) {   // the Sanjeevani mountain: a green hill with glowing herbs
@@ -321,19 +344,19 @@ function kedarTemple(x, y, s) {   // grey stone temple with a stepped stone roof
   c.beginPath(); c.ellipse(0, -236, 40, 9, 0, 0, 7); c.fillStyle = "#6a6470"; c.fill(); c.stroke(); c.beginPath(); c.moveTo(-9, -244); c.quadraticCurveTo(-12, -262, 0, -276); c.quadraticCurveTo(12, -262, 9, -244); c.closePath(); c.fillStyle = "#ffcf4a"; c.fill(); c.stroke();
   c.beginPath(); c.rect(-100, -80, 200, 80); c.fillStyle = "#9a94a0"; c.fill(); c.stroke(); c.beginPath(); c.moveTo(-60, -80); c.lineTo(0, -140); c.lineTo(60, -80); c.closePath(); c.fillStyle = "#8a8490"; c.fill(); c.stroke();
   c.beginPath(); c.moveTo(-18, 0); c.lineTo(-18, -38); c.arc(0, -38, 18, Math.PI, 0); c.lineTo(18, 0); c.fillStyle = "#ffcf6a"; c.fill(); c.stroke(); c.restore(); glow(x, y - 20 * s, 70 * s, "rgba(255,200,100,A)", 0.5); }
-function devi(x, y, s) {   // a small Shakti shrine: red-draped goddess with a gold crown
-  c.save(); c.translate(x, y); c.scale(s, s); c.lineWidth = 3; c.strokeStyle = INK;
-  c.beginPath(); c.moveTo(-50, 0); c.quadraticCurveTo(-56, -90, 0, -110); c.quadraticCurveTo(56, -90, 50, 0); c.closePath(); c.fillStyle = "#c81a2a"; c.fill(); c.stroke();
-  c.fillStyle = "#ffcf4a"; for (let i = 0; i < 6; i++) c.fillRect(-46 + i * 17, -12, 8, 8);
-  c.beginPath(); c.arc(0, -120, 26, 0, 7); c.fillStyle = "#2a2a3a"; c.fill(); c.stroke(); c.fillStyle = "#fff"; for (const e of [-1, 1]) { c.beginPath(); c.ellipse(e * 10, -122, 7, 4, 0, 0, 7); c.fill(); } c.fillStyle = INK; for (const e of [-1, 1]) { c.beginPath(); c.arc(e * 10, -122, 2.5, 0, 7); c.fill(); }
-  c.fillStyle = "#d8262e"; c.beginPath(); c.arc(0, -132, 3, 0, 7); c.fill();
-  c.beginPath(); c.moveTo(-26, -138); for (let i = 0; i <= 4; i++) c.lineTo(-26 + i * 13, -138 - (i % 2 ? 14 : 30)); c.lineTo(26, -138); c.closePath(); c.fillStyle = "#ffcf4a"; c.fill(); c.stroke(); c.restore(); }
-function mahakalLinga(x, y, s, t) {   // the linga with its silver face (shringar), tripund and a garland
-  lingam(x, y, s, 0.8); c.save(); c.translate(x, y); c.scale(s, s);
-  c.beginPath(); c.ellipse(0, -66, 22, 26, 0, 0, 7); c.fillStyle = "#d8dce6"; c.fill(); c.lineWidth = 2; c.strokeStyle = INK; c.stroke();
-  c.fillStyle = "#fff"; for (const e of [-1, 1]) { c.beginPath(); c.ellipse(e * 9, -70, 6, 4, 0, 0, 7); c.fill(); c.stroke(); } c.fillStyle = INK; for (const e of [-1, 1]) { c.beginPath(); c.arc(e * 9, -70, 2.2, 0, 7); c.fill(); }
-  c.beginPath(); c.arc(0, -56, 8, 0.2, Math.PI - 0.2); c.stroke(); c.fillStyle = "#d8262e"; c.beginPath(); c.arc(0, -84, 3, 0, 7); c.fill();
-  c.strokeStyle = "#ff9a1a"; c.lineWidth = 7; c.setLineDash([1, 8]); c.lineCap = "round"; c.beginPath(); c.arc(0, -60, 30, 0.3, Math.PI - 0.3); c.stroke(); c.setLineDash([]); c.restore(); }
+function devi(x, y, s) {   // Shakti as a sindoor-covered pindi under a red chunri, gold mukut and necklace (no face)
+  c.save(); c.translate(x, y); c.scale(s, s); c.lineWidth = 2; c.strokeStyle = "rgba(40,10,0,.85)";
+  c.beginPath(); c.ellipse(0, 0, 62, 14, 0, 0, 7); const m = c.createLinearGradient(-62, 0, 62, 0); m.addColorStop(0, "#5a3410"); m.addColorStop(0.4, "#f2c050"); m.addColorStop(1, "#4a2808"); c.fillStyle = m; c.fill(); c.stroke();
+  const g = c.createRadialGradient(-14, -70, 4, 0, -50, 70); g.addColorStop(0, "#ff8a3a"); g.addColorStop(0.6, "#d8401a"); g.addColorStop(1, "#8a1a08");
+  c.beginPath(); c.moveTo(-40, -4); c.bezierCurveTo(-46, -80, 46, -80, 40, -4); c.closePath(); c.fillStyle = g; c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(-52, -2); c.quadraticCurveTo(-58, -70, -12, -100); c.quadraticCurveTo(0, -106, 12, -100); c.quadraticCurveTo(58, -70, 52, -2); c.quadraticCurveTo(30, -40, 0, -46); c.quadraticCurveTo(-30, -40, -52, -2); c.closePath();
+  c.fillStyle = "#c8102a"; c.fill(); c.stroke(); c.strokeStyle = "#ffcf4a"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-50, -4); c.quadraticCurveTo(-30, -40, 0, -46); c.quadraticCurveTo(30, -40, 50, -4); c.stroke();
+  c.fillStyle = "#ffcf4a"; for (let i = -3; i <= 3; i++) { c.beginPath(); c.arc(i * 12, -70 - Math.abs(i) * -2 + (i * i) * 1.2, 2.2, 0, 7); c.fill(); }
+  c.beginPath(); c.moveTo(-22, -96); for (let i = 0; i <= 4; i++) c.lineTo(-22 + i * 11, -96 - (i % 2 ? 14 : 30)); c.lineTo(22, -96); c.closePath(); c.fillStyle = "#ffcf4a"; c.fill(); c.lineWidth = 1.5; c.strokeStyle = "rgba(60,30,0,.9)"; c.stroke();
+  c.beginPath(); c.arc(0, -118, 4, 0, 7); c.fillStyle = "#d8102a"; c.fill();
+  for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(-30 + i * 7.5, -20 + Math.abs(i - 4) * -2, 3.2, 0, 7); c.fillStyle = i % 2 ? "#fff6e8" : "#ffd23a"; c.fill(); }
+  c.beginPath(); c.ellipse(0, -32, 5, 7, 0, 0, 7); c.fillStyle = "#ffe8a0"; c.fill(); c.restore(); }
+function mahakalLinga(x, y, s, t, o = {}) { lingam(x, y, s, 0.8, o); }
 function ash(t, x, y, a = 1) { for (let i = 0; i < 26; i++) { const q = (t * 0.6 + i / 26) % 1, px = x + Math.sin(i * 2.3) * 30 * (1 + q * 3), py = y - 140 + q * 170; c.beginPath(); c.arc(px, py, 6 + q * 22, 0, 7); c.fillStyle = `rgba(235,228,220,${0.32 * a * (1 - q)})`; c.fill(); } }
 function compass(x, y, r, t) { c.save(); c.translate(x, y); c.lineWidth = 3; c.strokeStyle = "#ffcf4a"; c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke();
   c.font = "800 22px 'Baloo 2'"; c.textAlign = "center"; c.fillStyle = "rgba(255,230,180,.7)"; c.fillText("उ", 0, -r + 22); c.fillStyle = "#ffcf4a"; c.fillText("द", 0, r - 6);
@@ -366,6 +389,7 @@ function goldShikhar(t) { night("#0a0610", "#24140a", 0); rim(270, 420, 340, 0.6
 function threeLingas(t) { night("#08060c", "#1a1008", 0); rim(270, 520, 280, 0.6);
   c.save(); c.translate(270, 540); c.lineWidth = 4; c.strokeStyle = INK; c.beginPath(); c.ellipse(0, 0, 190, 120, 0, 0, 7); c.fillStyle = "#6a6070"; c.fill(); c.stroke();
   c.beginPath(); c.ellipse(0, 0, 150, 92, 0, 0, 7); c.fillStyle = "#c8a85a"; c.fill(); c.stroke(); c.beginPath(); c.ellipse(0, 8, 96, 56, 0, 0, 7); c.fillStyle = "#1a1418"; c.fill(); c.stroke();
+  { const wg = c.createRadialGradient(-20, -6, 4, 0, 8, 96); wg.addColorStop(0, "rgba(120,180,220,.35)"); wg.addColorStop(1, "rgba(20,30,40,0)"); c.fillStyle = wg; c.beginPath(); c.ellipse(0, 8, 94, 54, 0, 0, 7); c.fill(); }
   for (const [x, y] of [[-46, 10], [0, -6], [46, 10]]) { glow(x, y, 40, "rgba(255,210,120,A)", 0.7); c.beginPath(); c.ellipse(x, y, 17, 13, 0, 0, 7); c.fillStyle = "#e8c878"; c.fill(); c.lineWidth = 2.5; c.stroke(); c.beginPath(); c.ellipse(x - 5, y - 4, 6, 3, 0, 0, 7); c.fillStyle = "rgba(255,255,255,.6)"; c.fill(); }
   c.fillStyle = "#ff9a1a"; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; c.beginPath(); c.arc(Math.cos(a) * 170, Math.sin(a) * 106, 6, 0, 7); c.fill(); } c.restore(); }
 function ellora(t) { night("#0c0814", "#2a1408"); shape([[-20, 300], [560, 280], [560, 700], [-20, 700]], "#5a3020", "rgba(255,180,90,.3)", 3);
@@ -388,13 +412,16 @@ function jyotiHook(t) {
   for (let i = 0; i < 16; i++) { c.save(); c.translate(270, 600); c.rotate(i / 16 * Math.PI * 2 + t * 0.08); c.beginPath(); c.moveTo(0, 0); c.lineTo(-30, -700); c.lineTo(30, -700); c.closePath(); c.fillStyle = "rgba(255,220,140,.08)"; c.fill(); c.restore(); }
   glow(270, 600, 360, "rgba(255,230,150,A)", 0.85);
   for (let s2 = 0; s2 < 2; s2++) for (let i = 0; i < 22; i++) { const x = -10 + i * 27, y = 330 + s2 * 34 + Math.sin(i / 21 * Math.PI) * 70; marigold(x, y, 10); }
-  c.save(); c.beginPath(); c.rect(0, 0, W, 790); c.clip(); trishul(270, 770, 1.0, 1); c.restore();
-  mahakalLinga(270, 820, 3.0, t);
-  for (let i = 0; i < 5; i++) belLeaf(190 + i * 40, 552 - Math.sin(i / 4 * Math.PI) * 18, 0.9, (i - 2) * 0.35);
+  lingam(270, 830, 2.6, 0.9, { milk: 1 });
   for (let i = 0; i < 9; i++) marigold(110 + i * 40, 860 + (i % 2) * 8, 13);
   diya(70, 900, 1.6, t, 0); diya(470, 900, 1.6, t, 1);
   for (let i = 0; i < 18; i++) { const q = (t * 0.25 + i / 18) % 1; c.fillStyle = `rgba(255,240,180,${0.9 * Math.sin(q * Math.PI)})`; c.beginPath(); c.arc((i * 83) % 540, 900 - q * 620, 2.5, 0, 7); c.fill(); }
   subj(150, 420, 390, 720); }
+function shivaStatue(x, y, sc, t) {   // the big seated statue as a bronze silhouette with gold rim light (no face detail)
+  sg2.setTransform(1, 0, 0, 1, 0, 0); sg2.clearRect(0, 0, 1080, 1920); sg2.setTransform(2, 0, 0, 2, 0, 0);
+  CUT.draw(sg2, "shiva", x, y, sc, { t: 0, face: "closed", pose: "idle", sit: 1 });
+  sg2.globalCompositeOperation = "source-atop"; const g = sg2.createLinearGradient(x - 150, 0, x + 150, 0); g.addColorStop(0, "#c88a4a"); g.addColorStop(0.18, "#4a3446"); g.addColorStop(0.7, "#241a30"); g.addColorStop(1, "#140e1c"); sg2.fillStyle = g; sg2.fillRect(0, 0, W, H); sg2.globalCompositeOperation = "source-over";
+  c.save(); c.shadowColor = "rgba(255,190,90,.9)"; c.shadowBlur = 18; c.drawImage(stc, 0, 0, W, H); c.restore(); c.drawImage(stc, 0, 0, W, H); }
 function mudBand(pts, w, t, a = 1) {   // flood water as a flowing ribbon: wavy edges, ripples and foam moving down, white splash at the start
   const P = []; for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 8); for (let k = 0; k < n; k++) P.push([lerp(x0, x1, k / n), lerp(y0, y1, k / n)]); } P.push(pts[pts.length - 1]);
   let s0 = 0; const L = [], Rr = [], S = [];
@@ -447,7 +474,7 @@ const SHOTDEFS = () => [
   // 3: Mahakal: south-facing, then the bhasma aarti
   [B(5), MAPSHOT(1, 2)],
   [B(5) + 1.3, ART((lt, t) => { night("#0a0610", "#24100a", 0); rim(270, 560, 300, 0.6); mahakalLinga(270, 700, 1.9, t); compass(440, 330, 46, t); subj(130, 450, 410, 720); TAG = 2; CARD = ["तथ्य", "बारह में अकेला दक्षिणमुखी"]; }, [1.06, 1.0])],
-  [T(5, 0.6), ART((lt, t) => { night("#0a0610", "#24100a", 0); rim(270, 560, 300, 0.7); mahakalLinga(270, 720, 2.0, t); ash(t, 270, 560, seg(lt, 0, 0.6)); subj(130, 420, 410, 740); TAG = 2; CARD = ["परंपरा", "भस्म आरती, रोज़ सुबह"]; })],
+  [T(5, 0.6), ART((lt, t) => { night("#0a0610", "#24100a", 0); rim(270, 560, 300, 0.7); mahakalLinga(270, 720, 2.0, t, { ash: 1 }); ash(t, 270, 520, seg(lt, 0, 0.6)); subj(130, 420, 410, 740); TAG = 2; CARD = ["परंपरा", "भस्म आरती, रोज़ सुबह"]; })],
   // 4: Omkareshwar: the ॐ island from above
   [B(6), MAPSHOT(2, 3)],
   [B(6) + 1.3, ART((lt, t) => { omIsland(t); subj(110, 300, 430, 700); TAG = 3; if (lt > 0.6) CARD = ["ऊपर से देखो", "नर्मदा में ॐ के आकार का द्वीप"]; }, [1.1, 1.0])],
@@ -471,7 +498,7 @@ const SHOTDEFS = () => [
   [B(11), MAPSHOT(6, 7, 1.4)],
   [B(11) + 1.4, ART((lt, t) => { night("#0c1028", "#3a2010"); rim(270, 420, 320, 0.55); c.fillStyle = "#2a1810"; c.fillRect(0, 820, W, 140);
     c.lineWidth = 3; c.strokeStyle = INK; c.fillStyle = "#9a8a78"; c.fillRect(90, 760, 360, 70); c.strokeRect(90, 760, 360, 70);
-    who("shiva", 270, 770, 175, { face: "calm", pose: "idle", sit: 1 }); for (let i = 0; i < 3; i++) CUT.draw(c, i % 2 ? "woman" : "man", 60 + i * 30 + (i > 1 ? 380 : 0), 900, 34, { t, face: "smile", pose: "namaste", look: i > 1 ? -1 : 1 });
+    shivaStatue(270, 770, 175, t); subj(150, 200, 390, 560); for (let i = 0; i < 3; i++) CUT.draw(c, i % 2 ? "woman" : "man", 60 + i * 30 + (i > 1 ? 380 : 0), 900, 34, { t, face: "smile", pose: "namaste", look: i > 1 ? -1 : 1 });
     TAG = 7; CARD = ["तथ्य", "25 मीटर ऊँची शिव मूर्ति"]; }, [1.0, 1.05])],
   // 9: Kashi: the city on Shiva's trishul, then the gold shikhar
   [B(12), MAPSHOT(7, 8, 1.4)],
