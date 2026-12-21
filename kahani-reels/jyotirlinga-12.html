@@ -412,7 +412,9 @@ function jyotiHook(t) {
   for (let i = 0; i < 16; i++) { c.save(); c.translate(270, 600); c.rotate(i / 16 * Math.PI * 2 + t * 0.08); c.beginPath(); c.moveTo(0, 0); c.lineTo(-30, -700); c.lineTo(30, -700); c.closePath(); c.fillStyle = "rgba(255,220,140,.08)"; c.fill(); c.restore(); }
   glow(270, 600, 360, "rgba(255,230,150,A)", 0.85);
   for (let s2 = 0; s2 < 2; s2++) for (let i = 0; i < 22; i++) { const x = -10 + i * 27, y = 330 + s2 * 34 + Math.sin(i / 21 * Math.PI) * 70; marigold(x, y, 10); }
-  lingam(270, 830, 2.6, 0.9, { milk: 1 });
+  { const r = 150 + 6 * Math.sin(t * 2); c.save(); c.lineWidth = 6; c.strokeStyle = "rgba(255,226,140,.55)"; c.shadowColor = "rgba(255,210,120,.9)"; c.shadowBlur = 30; c.beginPath(); c.arc(270, 640, r, 0, 7); c.stroke(); c.lineWidth = 2; c.strokeStyle = "rgba(255,240,190,.45)"; c.beginPath(); c.arc(270, 640, r + 22, 0, 7); c.stroke(); c.restore(); }
+  lingam(270, 830, 2.6, 0.9, {});
+  for (let i = 0; i < 12; i++) { const q = (t * 0.18 + i / 12) % 1, x = 40 + (i * 157) % 460 + 18 * Math.sin(t * 1.5 + i), y = 250 + q * 700; c.save(); c.globalAlpha = Math.sin(q * Math.PI); c.translate(x, y); c.rotate(t * 2 + i); c.fillStyle = i % 3 ? "#ffa51e" : "#ffd040"; c.beginPath(); c.ellipse(0, 0, 7, 4, 0, 0, 7); c.fill(); c.restore(); }
   for (let i = 0; i < 9; i++) marigold(110 + i * 40, 860 + (i % 2) * 8, 13);
   diya(70, 900, 1.6, t, 0); diya(470, 900, 1.6, t, 1);
   for (let i = 0; i < 18; i++) { const q = (t * 0.25 + i / 18) % 1; c.fillStyle = `rgba(255,240,180,${0.9 * Math.sin(q * Math.PI)})`; c.beginPath(); c.arc((i * 83) % 540, 900 - q * 620, 2.5, 0, 7); c.fill(); }
