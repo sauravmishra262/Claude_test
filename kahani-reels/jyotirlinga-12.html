@@ -53,7 +53,7 @@
   <canvas id="art" width="1080" height="1920"></canvas>
   <div class="ov" id="vig"></div>
   <div class="ov" id="hookbg"></div>
-  <div class="ov" id="hook"><div class="l0"><b>12 ज्योतिर्लिंग</b><i></i></div><div class="q q1">एक पत्थर ने…</div><div class="q q2">मंदिर बचा लिया! 😳</div></div>
+  <div class="ov" id="hook"><div class="l0"><b>केदारनाथ ज्योतिर्लिंग</b><i></i></div><div class="q q1">एक पत्थर ने…</div><div class="q q2">मंदिर बचा लिया! 😳</div></div>
   <div class="ov" id="tag"></div>
   <div class="ov" id="card"></div>
   <div class="ov" id="stamp"></div>
@@ -329,8 +329,12 @@ function seaNight(y, t, moonX = 400) { c.fillStyle = lin(y, 960, ["#14243c", "#0
 function moon(x, y, r = 26) { glow(x, y, r * 4, "rgba(255,230,170,A)", 0.4); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = "#fff4d0"; c.fill(); }
 function rock(x, y, r, gold = 0) { if (gold) glow(x, y, r * 2.2, "rgba(255,200,80,A)", 0.55 * gold);
   c.beginPath(); c.moveTo(x - r, y + r * 0.5); c.quadraticCurveTo(x - r * 1.15, y - r * 0.5, x - r * 0.3, y - r * 0.85); c.quadraticCurveTo(x + r * 0.6, y - r * 1.05, x + r * 1.05, y - r * 0.2); c.quadraticCurveTo(x + r * 1.15, y + r * 0.55, x + r * 0.3, y + r * 0.65); c.closePath();
-  c.fillStyle = "#857870"; c.fill(); c.lineWidth = 3.5; c.strokeStyle = gold ? `rgba(255,${200 + 40 * gold},120,.95)` : INK; c.stroke();
-  c.beginPath(); c.moveTo(x - r * 0.5, y - r * 0.55); c.quadraticCurveTo(x + r * 0.2, y - r * 0.85, x + r * 0.75, y - r * 0.2); c.lineWidth = r * 0.12; c.strokeStyle = gold ? "rgba(255,220,140,.6)" : "rgba(255,255,255,.15)"; c.stroke(); }
+  { const g = c.createRadialGradient(x - r * 0.4, y - r * 0.55, r * 0.1, x, y, r * 1.25); g.addColorStop(0, "#b8aa98"); g.addColorStop(0.45, "#7a6c60"); g.addColorStop(1, "#2e2622"); c.fillStyle = g; } c.fill();
+  c.save(); c.clip(); c.strokeStyle = "rgba(20,14,10,.55)"; c.lineWidth = 3; c.lineCap = "round";   // cracks and facets
+  for (const [a0, b0, a1, b1, a2, b2] of [[-0.6, -0.7, -0.2, -0.1, -0.35, 0.4], [0.2, -0.9, 0.35, -0.35, 0.8, -0.05], [-0.05, 0.05, 0.4, 0.2, 0.6, 0.55], [-0.9, 0.0, -0.55, 0.1, -0.7, 0.45]]) { c.beginPath(); c.moveTo(x + a0 * r, y + b0 * r); c.lineTo(x + a1 * r, y + b1 * r); c.lineTo(x + a2 * r, y + b2 * r); c.stroke(); }
+  c.fillStyle = "rgba(255,240,220,.18)"; for (let i = 0; i < 40; i++) { c.beginPath(); c.arc(x + Math.sin(i * 12.9) * r, y + Math.cos(i * 7.3) * r * 0.8, 2 + (i % 3), 0, 7); c.fill(); }
+  { const sg = c.createLinearGradient(0, y - r * 0.1, 0, y + r * 0.7); sg.addColorStop(0, "rgba(0,0,0,0)"); sg.addColorStop(1, "rgba(0,0,0,.45)"); c.fillStyle = sg; c.fillRect(x - r * 1.3, y - r * 0.1, r * 2.6, r); } c.restore();
+  c.lineWidth = 4; c.strokeStyle = gold ? `rgba(255,${200 + 40 * gold},120,.95)` : INK; c.stroke(); }
 function flood(t, y0, a = 1, split = 0) {   // muddy water rushing down the slopes; with split, it bends round the rock on both sides
   c.save(); c.globalAlpha = a; const col = "rgba(120,96,70,.92)";
   if (!split) { c.beginPath(); c.moveTo(-20, y0); c.lineTo(560, y0 - 20); c.lineTo(560, 960); c.lineTo(-20, 960); c.closePath(); c.fillStyle = col; c.fill(); }
@@ -451,13 +455,13 @@ function kedarScene(t, lt, mode) {   // mode: hook | flood | roll | split
   else { const k = mode === "roll" ? ease(seg(lt, 0, 1.7)) : 1, x = lerp(80, RX, k), y = lerp(250, RY, k);
     if (mode === "roll") { mudBand(LEFT, 120, t); mudBand(RIGHT, 130, t); }
     else { mudBand([[300, 150], [288, 280], [275, RY - RR + 40]], 90, t); for (const sd of [-1, 1]) mudBand([[RX + sd * 70, RY - RR + 60], [RX + sd * 170, RY + 20], [RX + sd * 215, 700], [RX + sd * 250, 900]], 120, t); }
-    c.save(); c.translate(x, y); c.rotate((1 - k) * -2.6); c.translate(-x, -y); rock(x, y, RR, mode === "roll" ? 0.3 * k : 1); c.restore(); }
-  waterSheet(sheetY, t); kedarTemple(270, 800, 1.15); if (mode !== "flood") rim(270, 520, 240, mode === "roll" ? 0.15 : 0.3); subj(130, 340, 410, 800); }
+    c.save(); c.translate(x, y); c.rotate((1 - k) * -2.6); c.translate(-x, -y); rock(x, y, RR, mode === "roll" ? 0.3 * k : 0.8); c.restore(); }
+  waterSheet(sheetY, t); kedarTemple(270, 800, 1.15); subj(130, 340, 410, 800); }
 const MAPSHOT = (from, to, dur = 1.3) => ({ map: 1, run: (lt, t) => { mapState(N12(to + 1).map((a, i) => i === to ? 1 : a * 0.6), N12(to).map((a, i) => i === to - 1 ? seg(lt, 0, dur * 0.65) : a), t); TAG = to; LABELS = PLACES.map((_, i) => i === to ? 1 : 0); FLASH = seg(lt, dur - 0.2, dur); }, cam: lt => glideDive(from, to, lt, dur, 0.62) });
 const ART = (fn, z = [1, 1.06]) => ({ art: (lt, t) => { fn(lt, t); FLASH = Math.max(FLASH, 0.7 * (1 - seg(lt, 0, 0.3)) * (FIRSTCUT ? 1 : 0)); }, zoom: z });
 let FIRSTCUT = 0;
 const SHOTDEFS = () => [
-  [0, ART((lt, t) => jyotiHook(t), [1.0, 1.05])],
+  [0, ART((lt, t) => kedarScene(t, lt, "hook"), [1.0, 1.05])],
   // the promise: twelve beams switch on, one after another
   [B(1), { map: 1, run: (lt, t) => { mapState(PLACES.map((_, i) => seg(t, T(1, 0.05 + i * 0.05), T(1, 0.05 + i * 0.05) + 0.3)), [], t); STAMP = t > T(1, 0.68) ? ["12 रहस्य", seg(t, T(1, 0.68), T(1, 0.68) + 0.3)] : null; },
     cam: lt => { const [p, l] = OVER(); return [p.add(v(0, -lt * 1.0, -lt * 0.5)), l]; } }],
@@ -519,7 +523,7 @@ const SHOTDEFS = () => [
   [B(17) + 1.4, ART((lt, t) => { ellora(t); rim(270, 560, 260, 0.6); shikhara(270, 780, 0.95, { stone: "#c0603a", dark: "#8a3a22", band: "#e89a5a" }); subj(160, 300, 380, 780); TAG = 11; CARD = ["तथ्य", "एलोरा की गुफाओं के पास"]; })],
   // ending: all twelve, the route complete, "? / 12"
   [B(18), { map: 1, run: (lt, t) => { mapState(N12(12), N12(11), t); STAMP = ["? / 12", seg(lt, 0.3, 0.6)]; }, cam: lt => { const [p, l] = OVER(); return [p.add(v(0, 3 - lt * 0.6, 3)), l]; } }],
-  [TL.duration - 0.55, ART((lt, t) => jyotiHook(t), [1.0, 1.0])],
+  [TL.duration - 0.55, ART((lt, t) => kedarScene(t, lt, "hook"), [1.0, 1.0])],
 ];
 const KEY = /^(एक|दो|तीन|चार|पाँच|छह|सात|आठ|नौ|दस|ग्यारह|बारह|2013|पत्थर|चट्टान|भीम|शिला|ॐ|रावण|त्रिशूल|सोने|भस्म|दक्षिण|ध्रुव|शक्तिपीठ|पच्चीस|फॉलो|सोमनाथ|मल्लिकार्जुन|महाकाल|ओंकारेश्वर|वैद्यनाथ|भीमाशंकर|रामेश्वरम|नागेश्वर|काशी|विश्वनाथ|त्र्यंबकेश्वर|केदारनाथ|घृष्णेश्वर|ज्योतिर्लिंग|ज्योतिर्लिंगों|रहस्य)/;
 const isKey = w => KEY.test(w.replace(/^[^\u0900-\u097F0-9ॐ]+/, ""));

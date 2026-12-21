@@ -86,7 +86,7 @@
       c.beginPath(); c.ellipse(0, -2.16, 0.05, 0.03, 0, 0, 7); c.fillStyle = INK; c.fill(); }
     c.restore();
     k = Object.assign({}, k, { lookX: o.look || 0, lookY: o.lookY || 0 }); c.save(); c.translate((o.look || 0) * 0.07, 0);
-    eyes(c, k, f, t, monkey ? -2.32 : -2.3, monkey ? 0.17 : 0.19); mouth(c, f, t, monkey ? -2.02 : -2.04); cheeks(c, monkey ? -2.12 : -2.12, monkey ? 0.27 : 0.3);
+    if (f !== "none") { eyes(c, k, f, t, monkey ? -2.32 : -2.3, monkey ? 0.17 : 0.19); mouth(c, f, t, monkey ? -2.02 : -2.04); cheeks(c, monkey ? -2.12 : -2.12, monkey ? 0.27 : 0.3); }   // face "none": statues and murtis
     if (k.tilak) { c.fillStyle = P.red; c.fillRect(-0.02, -2.6, 0.04, 0.1); }
     if (k.tripund) { c.strokeStyle = "#fffbe8"; c.lineWidth = 0.035; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-0.2, -2.6 + i * 0.05); c.lineTo(0.2, -2.6 + i * 0.05); c.stroke(); } c.beginPath(); c.ellipse(0, -2.5, 0.03, 0.055, 0, 0, 7); c.fillStyle = "#d8262e"; c.fill(); }
     if (k.must) { c.beginPath(); c.moveTo(0, -2.12); c.quadraticCurveTo(-0.16, -2.2, -0.24, -2.06); c.quadraticCurveTo(-0.12, -2.13, 0, -2.08); c.quadraticCurveTo(0.12, -2.13, 0.24, -2.06); c.quadraticCurveTo(0.16, -2.2, 0, -2.12); c.fillStyle = INK; c.fill(); }
@@ -106,9 +106,10 @@
     const bob = o.pose === "fly" || o.pose === "carry" ? 0 : Math.abs(Math.sin(t * 2.2)) * 0.02; c.translate(0, -bob);
     if (o.rot) { c.translate(0, -1.5); c.rotate(o.rot); c.translate(0, 1.5); }
     const sitting = o.pose === "sit" || o.sit; if (sitting) { c.translate(0, 0.3); c.beginPath(); c.ellipse(0, -0.36, 0.78 * w, 0.2, 0, 0, 7); outlineFill(c, k.dhoti, lw); c.fillStyle = k.dhotiP; for (let i = -3; i <= 3; i++) { c.beginPath(); c.arc(i * 0.2 * w, -0.36, 0.03, 0, 7); c.fill(); } }
+    const LEG = sitting ? 0 : (o.legs || 0); c.translate(0, -LEG);   // o.legs: extra stick-leg length (reference look)
     tail(c, k, t, lw, o.fire);
-    if (!sitting) { c.lineCap = "round"; for (const s2 of [-1, 1]) { c.strokeStyle = INK; c.lineWidth = 0.1 + lw; c.beginPath(); c.moveTo(s2 * 0.17, -0.4); c.lineTo(s2 * 0.2, -0.04); c.stroke(); c.strokeStyle = skin; c.lineWidth = 0.08; c.beginPath(); c.moveTo(s2 * 0.17, -0.4); c.lineTo(s2 * 0.2, -0.04); c.stroke();
-      c.beginPath(); c.ellipse(s2 * 0.26, -0.02, 0.13, 0.06, 0, 0, 7); outlineFill(c, skin, lw * 0.8); } }
+    if (!sitting) { c.lineCap = "round"; for (const s2 of [-1, 1]) { c.strokeStyle = INK; c.lineWidth = 0.1 + lw; c.beginPath(); c.moveTo(s2 * 0.17, -0.4); c.lineTo(s2 * 0.2, -0.04 + LEG); c.stroke(); c.strokeStyle = skin; c.lineWidth = 0.08; c.beginPath(); c.moveTo(s2 * 0.17, -0.4); c.lineTo(s2 * 0.2, -0.04 + LEG); c.stroke();
+      c.beginPath(); c.ellipse(s2 * 0.26, -0.02 + LEG, 0.13, 0.06, 0, 0, 7); outlineFill(c, skin, lw * 0.8); } }
     // arms behind the body for some poses come after; body first
     bodyPath(c, w); c.fillStyle = k.dhoti; c.fill(); c.save(); bodyPath(c, w); c.clip();
     c.fillStyle = k.top || skin; c.fillRect(-1, -2.1, 2, 0.9); if (k.top) { c.fillStyle = "rgba(255,255,255,0.18)"; c.fillRect(-1, -2.1, 2, 0.12); }
@@ -141,7 +142,7 @@
     if (p === "read") { c.beginPath(); c.rect(-0.36, -1.42, 0.72, 0.36); outlineFill(c, "#c8302a", lw); c.fillStyle = "#fff4d8"; c.fillRect(-0.32, -1.4, 0.3, 0.3); c.fillRect(0.02, -1.4, 0.3, 0.3); }
     head(c, k, kind, o, lw);
     c.restore();
-    if (o.hands) o.hands(hands.map(([hx, hy]) => [x + hx * sc * (o.flip ? -1 : 1), y + (hy - bob) * sc]));
-    return { headY: y - 2.25 * sc, headR: (k.crown === "tall" ? 0.55 : 0.5) * sc, topY: y - (k.crown === "tall" ? 3.9 : 2.9) * sc }; }
+    if (o.hands) o.hands(hands.map(([hx, hy]) => [x + hx * sc * (o.flip ? -1 : 1), y + (hy - bob - LEG) * sc]));
+    return { headY: y - (2.25 + LEG) * sc, headR: (k.crown === "tall" ? 0.55 : 0.5) * sc, topY: y - ((k.crown === "tall" ? 3.9 : 2.9) + LEG) * sc }; }
   window.CUT = { draw, KINDS, INK, P, gada };
 })();
