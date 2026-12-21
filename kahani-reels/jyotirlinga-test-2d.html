@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>12 ज्योतिर्लिंग: style test (2D, 16:9)</title>
+<!-- Style comparison still for the 12 Jyotirlinga long video (16:9).
+     ?style=cutout  : flat paper cut-out characters (lib/cutout.js, "Cut-out Map Style")
+     ?style=puppet  : jointed puppet characters (lib/puppet.js, "Puppet Style")
+     Same moment in both: on Kailash, Shiva gives his glowing linga to Ravana (the Vaidyanath story, no. 5 of 12).
+     Overlays: lib/jyoti-ui.js (counter top-right, info card top-left, captions low centre, mini-map bottom-right). -->
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 960px; height: 540px; position: relative; overflow: hidden; background: #0a0c20; font-family: "Baloo 2", sans-serif; }
+  #stage canvas#cv { position: absolute; inset: 0; width: 960px; height: 540px; }
+  #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 75% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,.45)); }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv" width="1920" height="1080"></canvas><div id="vig"></div></div>
+<script src="lib/cutout.js"></script>
+<script src="lib/puppet.js"></script>
+<script src="lib/jyoti-ui.js"></script>
+<script>
+const Q2 = new URLSearchParams(location.search), STYLE = Q2.get("style") || "cutout", X = cv.getContext("2d");
+const VW = 1920, VH = 1080;
+let rs = 5; const rr = () => (rs = (rs * 16807) % 2147483647) / 2147483647;
+JUI.init(document.getElementById("stage"));
+
+// ------------------------------------------------------------ Kailash at dusk (canvas px, 1920x1080), drawn once
+function soft(c, x, y, r, col, a) { const gr = c.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col.replace("A", a)); gr.addColorStop(1, col.replace("A", 0)); c.fillStyle = gr; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+function smooth(c, pts, fill, edge, lw = 5) { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; c.quadraticCurveTo(pts[i][0], pts[i][1], mx, my); }
+  c.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]); c.closePath(); c.fillStyle = fill; c.fill(); if (edge) { c.lineWidth = lw; c.strokeStyle = edge; c.stroke(); } }
+const KAILASH = (() => { const k = document.createElement("canvas"); k.width = VW; k.height = VH; const c = k.getContext("2d");
+  const sky = c.createLinearGradient(0, 0, 0, VH); sky.addColorStop(0, "#151a48"); sky.addColorStop(0.45, "#3a3478"); sky.addColorStop(0.72, "#a8588a"); sky.addColorStop(1, "#f0a07a"); c.fillStyle = sky; c.fillRect(0, 0, VW, VH);
+  c.fillStyle = "#fff"; for (let i = 0; i < 160; i++) { c.globalAlpha = 0.3 + rr() * 0.6; c.beginPath(); c.arc(rr() * VW, rr() * 520, 1 + rr() * 2.2, 0, 7); c.fill(); } c.globalAlpha = 1;
+  // far ranges
+  smooth(c, [[-40, 760], [160, 600], [330, 680], [520, 560], [700, 690], [1250, 680], [1420, 560], [1600, 650], [1780, 540], [1960, 640], [1960, 1100], [-40, 1100]], "#6a5a9a", null);
+  smooth(c, [[-40, 800], [240, 700], [470, 760], [1500, 760], [1700, 690], [1960, 760], [1960, 1100], [-40, 1100]], "#8a74b0", null);
+  // Mount Kailash: the tall snow pyramid with its vertical ice bands
+  const kx = 960, ky = 170; c.beginPath(); c.moveTo(560, 860); c.lineTo(760, 430); c.quadraticCurveTo(870, 230, kx, ky); c.quadraticCurveTo(1050, 230, 1160, 430); c.lineTo(1360, 860); c.closePath();
+  const kg = c.createLinearGradient(700, 0, 1220, 0); kg.addColorStop(0, "#f4f2ff"); kg.addColorStop(0.5, "#e6e2f6"); kg.addColorStop(0.52, "#b6a8d8"); kg.addColorStop(1, "#9a8cc4"); c.fillStyle = kg; c.fill(); c.lineWidth = 5; c.strokeStyle = "rgba(70,50,120,.45)"; c.stroke();
+  c.save(); c.clip(); c.strokeStyle = "rgba(120,100,170,.35)"; c.lineWidth = 8; for (let i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(kx + i * 18, ky + 80); c.quadraticCurveTo(kx + i * 50, 500, kx + i * 70, 860); c.stroke(); }
+  c.strokeStyle = "rgba(255,255,255,.55)"; c.lineWidth = 6; for (let r = 0; r < 6; r++) { const y = 380 + r * 75; c.beginPath(); c.moveTo(600, y + 60); c.quadraticCurveTo(kx, y - 20, 1320, y + 60); c.stroke(); } c.restore();
+  soft(c, kx, ky + 60, 260, "rgba(255,230,190,A)", 0.35);
+  // near snow plateau where they stand
+  smooth(c, [[-40, 900], [300, 840], [700, 870], [1100, 850], [1500, 830], [1960, 870], [1960, 1100], [-40, 1100]], "#dfe4f6", "rgba(90,90,150,.4)");
+  smooth(c, [[-40, 980], [400, 950], [900, 975], [1400, 950], [1960, 985], [1960, 1100], [-40, 1100]], "#f2f4fc", null);
+  for (const [x, y, w] of [[180, 905, 120], [1640, 890, 150], [420, 1000, 80], [1500, 1010, 90]]) { smooth(c, [[x - w, y + 20], [x - w * 0.6, y - w * 0.45], [x, y - w * 0.6], [x + w * 0.7, y - w * 0.3], [x + w, y + 20]], "#7a6a8a", "rgba(50,40,70,.5)", 4);
+    smooth(c, [[x - w * 0.7, y - w * 0.3], [x - w * 0.3, y - w * 0.55], [x, y - w * 0.6], [x + w * 0.4, y - w * 0.42], [x + w * 0.1, y - w * 0.3]], "#f4f4fc", null); }
+  return k; })();
+const PAPER = (() => { const p = document.createElement("canvas"); p.width = 960; p.height = 540; const g2 = p.getContext("2d"), im = g2.createImageData(960, 540);
+  for (let i = 0; i < im.data.length; i += 4) { const n = 128 + (rr() - 0.5) * 46; im.data[i] = im.data[i + 1] = im.data[i + 2] = n; im.data[i + 3] = 255; } g2.putImageData(im, 0, 0); return p; })();
+
+// ------------------------------------------------------------ shared props (canvas px)
+function halo(c, x, y, r, t) {   // Shiva's divine light: soft glow, slow turning rays, a gold ring
+  soft(c, x, y, r * 2.6, "rgba(255,220,150,A)", 0.55);
+  c.save(); c.translate(x, y); c.rotate(t * 0.15); c.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 24; i++) { c.rotate(Math.PI / 12); c.fillStyle = i % 2 ? "rgba(255,230,160,.16)" : "rgba(255,200,110,.10)"; c.beginPath(); c.moveTo(-r * 0.08, r * 0.5); c.lineTo(0, r * 2.1); c.lineTo(r * 0.08, r * 0.5); c.fill(); }
+  c.globalCompositeOperation = "source-over"; c.strokeStyle = "rgba(255,236,170,.9)"; c.lineWidth = r * 0.06; c.beginPath(); c.arc(0, 0, r * 1.18, 0, 7); c.stroke(); c.restore(); }
+function sparkles(c, x, y, r, t, n = 14) { for (let i = 0; i < n; i++) { const a = i * 2.4 + t * 0.4, q = ((i * 0.37 + t * 0.2) % 1), xx = x + Math.cos(a) * r * (0.8 + (i % 3) * 0.25), yy = y + Math.sin(a) * r * 0.9 - q * r * 0.6;
+  c.save(); c.globalAlpha = 0.8 * Math.sin(q * Math.PI); c.translate(xx, yy); c.fillStyle = "#fff2b0"; c.beginPath(); for (let k = 0; k < 8; k++) { const rad = k % 2 ? 3 : 11; c.lineTo(Math.cos(k * Math.PI / 4) * rad, Math.sin(k * Math.PI / 4) * rad); } c.fill(); c.restore(); } }
+function linga(c, x, y, s, t, ol = "#22140f", lw = 6) {   // the glowing Jyotirlinga, floating
+  soft(c, x, y - 60 * s, 260 * s, "rgba(255,225,140,A)", 0.85); soft(c, x, y - 60 * s, 120 * s, "rgba(255,250,220,A)", 0.7);
+  c.save(); c.translate(x, y + Math.sin(t * 2) * 6); c.scale(s, s); c.lineWidth = lw; c.strokeStyle = ol; c.lineJoin = "round";
+  c.beginPath(); c.ellipse(0, 0, 92, 22, 0, 0, 7); c.fillStyle = "#4a4656"; c.fill(); c.stroke(); c.beginPath(); c.rect(-92, 0, 184, 22); c.fill(); c.stroke(); c.beginPath(); c.ellipse(0, 22, 92, 18, 0, 0, Math.PI); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(88, 2); c.lineTo(136, 10); c.lineTo(88, 18); c.fill(); c.stroke();
+  const lg = c.createLinearGradient(-44, 0, 44, 0); lg.addColorStop(0, "#6a6678"); lg.addColorStop(0.45, "#4a4656"); lg.addColorStop(1, "#2e2c38");
+  c.beginPath(); c.moveTo(-44, -6); c.lineTo(-44, -96); c.arc(0, -96, 44, Math.PI, 0); c.lineTo(44, -6); c.fillStyle = lg; c.fill(); c.stroke();
+  c.strokeStyle = "#f4efe6"; c.lineWidth = 6; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-30, -104 + i * 13); c.lineTo(30, -104 + i * 13); c.stroke(); } c.beginPath(); c.arc(0, -84, 6, 0, 7); c.fillStyle = "#d8262e"; c.fill();
+  c.restore(); }
+function trishul(c, x, y, h, ol = "#22140f", lw = 6, t = 0) {   // planted in the snow, with a damru tied on
+  c.save(); c.translate(x, y); c.lineJoin = "round"; c.lineCap = "round";
+  c.strokeStyle = ol; c.lineWidth = 22 + lw; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -h); c.stroke(); c.strokeStyle = "#c8a060"; c.lineWidth = 22; c.stroke();
+  const pr = new Path2D(); pr.moveTo(-70, -h + 10); pr.quadraticCurveTo(-74, -h - 80, -66, -h - 130); pr.lineTo(-48, -h - 80); pr.quadraticCurveTo(-46, -h - 10, -10, -h - 10);
+  pr.lineTo(-12, -h - 150); pr.lineTo(0, -h - 200); pr.lineTo(12, -h - 150); pr.lineTo(10, -h - 10); pr.quadraticCurveTo(46, -h - 10, 48, -h - 80); pr.lineTo(66, -h - 130); pr.quadraticCurveTo(74, -h - 80, 70, -h + 10); pr.quadraticCurveTo(0, -h + 40, -70, -h + 10); pr.closePath();
+  c.fillStyle = "#e8eef6"; c.fill(pr); c.lineWidth = lw; c.strokeStyle = ol; c.stroke(pr);
+  // damru
+  c.translate(0, -h + 70); c.rotate(Math.sin(t * 2) * 0.1); for (const s of [-1, 1]) { c.beginPath(); c.moveTo(-34, s * 46); c.lineTo(34, s * 46); c.lineTo(8, 0); c.lineTo(-8, 0); c.closePath(); c.fillStyle = "#c86a2a"; c.fill(); c.lineWidth = lw * 0.8; c.strokeStyle = ol; c.stroke(); }
+  c.fillStyle = "#d8262e"; c.fillRect(-12, -6, 24, 12); c.restore(); }
+function snake(c, x, y, w, ol, lw) {   // Vasuki around the neck: a green band with the hood raised on one side
+  c.save(); c.translate(x, y); c.lineCap = "round"; const bw = Math.max(9, w * 0.19); c.strokeStyle = ol; c.lineWidth = bw + lw; c.beginPath(); c.ellipse(0, 0, w, w * 0.32, 0, 0.1, Math.PI - 0.1); c.stroke();
+  c.strokeStyle = "#3a9a5a"; c.lineWidth = bw; c.stroke(); c.strokeStyle = "#a8e07a"; c.lineWidth = bw * 0.27; c.stroke();
+  const k = w / 117, hx = w * 1.04, hy = w * 0.3; c.beginPath(); c.moveTo(hx, hy + 30 * k); c.quadraticCurveTo(hx - 30 * k, hy - 10 * k, hx, hy - 54 * k); c.quadraticCurveTo(hx + 30 * k, hy - 10 * k, hx, hy + 30 * k); c.fillStyle = "#3a9a5a"; c.fill(); c.lineWidth = lw * 0.8; c.strokeStyle = ol; c.stroke();
+  c.fillStyle = "#fff"; c.beginPath(); c.arc(hx - 7 * k, hy - 28 * k, 4 * k, 0, 7); c.arc(hx + 7 * k, hy - 28 * k, 4 * k, 0, 7); c.fill(); c.restore(); }
+function moon(c, x, y, r, rot = -0.5) { c.save(); c.translate(x, y); c.rotate(rot); soft(c, 0, 0, r * 2, "rgba(255,250,210,A)", 0.6); c.beginPath(); c.arc(0, 0, r, 0.6, Math.PI * 2 - 0.6); c.arc(r * 0.55, 0, r * 0.82, Math.PI * 2 - 0.95, 0.95, true); c.closePath();
+  c.fillStyle = "#fff8d8"; c.fill(); c.lineWidth = 4; c.strokeStyle = "rgba(120,100,60,.6)"; c.stroke(); c.restore(); }
+function ganga(c, x, y, t) { c.save(); c.translate(x, y); c.strokeStyle = "rgba(150,220,255,.9)"; c.lineWidth = 10; c.lineCap = "round"; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(20, -30, -10, -60, 18, -95); c.stroke();
+  c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 3; c.stroke(); for (let i = 0; i < 4; i++) { const q = (t * 0.8 + i / 4) % 1; c.fillStyle = `rgba(220,245,255,${1 - q})`; c.beginPath(); c.arc(18 + q * 10, -95 - q * 20, 4, 0, 7); c.fill(); } c.restore(); }
+
+// ------------------------------------------------------------ cut-out style
+Object.assign(CUT.KINDS, {
+  shiva:  { skin: "#86b4ec", skinD: "#6290cc", hair: null, dhoti: "#f0a02a", dhotiP: "#5a2a10", crown: "none", sash: null, beads: 2, h: 1.06 },
+  ravana: { skin: "#b98258", skinD: "#9a6440", hair: "#1a1220", dhoti: "#6a2a9a", dhotiP: CUT.P.gold, crown: "band", sash: CUT.P.gold, beads: 2, must: 1, h: 1.08, wide: 1.2 },
+});
+function cutJata(c, x, y, sc, flip, t, front) {   // Shiva's matted hair in unit space of the figure (head centre at y -2.25, radius 0.48)
+  c.save(); c.translate(x, y); c.scale(sc * (flip ? -1 : 1), sc); c.lineJoin = "round"; const INK = CUT.INK, lw = 0.07;
+  const hair = "#3a2418";
+  if (!front) {   // locks falling behind the shoulders
+    for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * 0.3, -2.55); c.quadraticCurveTo(s * 0.85, -2.3, s * 0.72, -1.55); c.quadraticCurveTo(s * 0.6, -1.4, s * 0.45, -1.6); c.quadraticCurveTo(s * 0.55, -2.1, s * 0.2, -2.4); c.closePath(); c.fillStyle = hair; c.fill(); c.lineWidth = lw; c.strokeStyle = INK; c.stroke(); }
+    c.restore(); return; }
+  // hair cap across the top of the head
+  c.beginPath(); c.arc(0, -2.27, 0.5, Math.PI * 1.08, Math.PI * 1.92); c.quadraticCurveTo(0.25, -2.62, 0, -2.6); c.quadraticCurveTo(-0.25, -2.62, -0.47, -2.42); c.closePath(); c.fillStyle = hair; c.fill(); c.lineWidth = lw; c.strokeStyle = INK; c.stroke();
+  // tall jata bun with a rudraksha band
+  c.beginPath(); c.moveTo(-0.26, -2.68); c.quadraticCurveTo(-0.34, -3.1, -0.12, -3.3); c.quadraticCurveTo(0, -3.42, 0.12, -3.3); c.quadraticCurveTo(0.34, -3.1, 0.26, -2.68); c.closePath(); c.fillStyle = hair; c.fill(); c.stroke();
+  c.strokeStyle = "rgba(255,200,150,.25)"; c.lineWidth = 0.03; for (const k of [-0.12, 0, 0.12]) { c.beginPath(); c.moveTo(k, -2.72); c.quadraticCurveTo(k * 1.6, -3.0, k * 0.6, -3.28); c.stroke(); }
+  c.fillStyle = "#8a3a1a"; for (let i = -3; i <= 3; i++) { c.beginPath(); c.arc(i * 0.075, -2.74 - Math.abs(i) * 0.005, 0.04, 0, 7); c.fill(); }
+  // tripundra (three ash lines) and the third eye
+  c.strokeStyle = "#fbf6ec"; c.lineWidth = 0.035; c.lineCap = "round"; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-0.2, -2.56 + i * 0.045); c.lineTo(0.2, -2.56 + i * 0.045); c.stroke(); }
+  c.beginPath(); c.ellipse(0, -2.5, 0.028, 0.05, 0, 0, 7); c.fillStyle = "#d8262e"; c.fill(); c.lineWidth = 0.015; c.strokeStyle = INK; c.stroke();
+  c.restore(); }
+function cutTenHeads(c, x, y, sc) {   // Ravana's nine extra heads, smaller, fanned out behind the main one
+  const INK = CUT.INK; c.save(); c.translate(x, y); c.scale(sc, sc); c.lineJoin = "round";
+  for (let k = 4; k >= 1; k--) for (const s of [-1, 1]) { const hx = s * (0.38 + k * 0.36), hy = -2.25 + k * 0.05, r = 0.4 - k * 0.03; c.save(); c.translate(hx, hy);
+    c.beginPath(); c.arc(0, 0, r, 0, 7); c.fillStyle = "#b07850"; c.fill(); c.lineWidth = 0.06; c.strokeStyle = INK; c.stroke();
+    c.beginPath(); c.moveTo(-r * 0.85, -r * 0.6); for (let i = 0; i <= 6; i++) c.lineTo(-r * 0.85 + i * r * 0.283, -r * (i % 2 ? 0.85 : 1.15)); c.lineTo(r * 0.85, -r * 0.6); c.closePath(); c.fillStyle = CUT.P.gold; c.fill(); c.stroke();
+    for (const e of [-1, 1]) { c.beginPath(); c.arc(e * r * 0.38, -r * 0.08, r * 0.17, 0, 7); c.fillStyle = "#fff"; c.fill(); c.lineWidth = 0.025; c.stroke(); c.beginPath(); c.arc(e * r * 0.38 + s * 0.03, -r * 0.05, r * 0.09, 0, 7); c.fillStyle = INK; c.fill(); }
+    c.beginPath(); c.moveTo(-r * 0.45, r * 0.35); c.quadraticCurveTo(0, r * 0.18, r * 0.45, r * 0.35); c.lineWidth = 0.07; c.stroke(); c.restore(); }
+  c.restore(); }
+function drawCutout(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.drawImage(KAILASH, 0, 0);
+  X.setTransform(2, 0, 0, 2, 0, 0);   // logical 960x540
+  const sx = 640, sy = 510, ss = 98, ssc = ss * CUT.KINDS.shiva.h, rx = 300, ry = 505, rsz = 86, rsc = rsz * CUT.KINDS.ravana.h;
+  // shadows on the snow
+  for (const [x, y, w] of [[sx, sy, 70], [rx, ry, 80]]) { X.beginPath(); X.ellipse(x, y, w, w * 0.16, 0, 0, 7); X.fillStyle = "rgba(40,30,80,.25)"; X.fill(); }
+  // Shiva: halo, trishul, locks, body, jata, moon, Ganga
+  halo(X, sx, sy - 2.25 * ssc, 0.62 * ssc, t); sparkles(X, sx, sy - 2.0 * ssc, 1.2 * ssc, t);
+  trishul(X, sx + 95, sy + 4, 250, CUT.INK, 3, t);
+  cutJata(X, sx, sy, ssc, true, t, false);
+  let hands = null; CUT.draw(X, "shiva", sx, sy, ss, { t, face: "smile", pose: "bless", flip: true, look: 0.7, lookY: -0.4, hands: h => hands = h });
+  cutJata(X, sx, sy, ssc, true, t, true);
+  snake(X, sx, sy - 1.86 * ssc, 0.34 * ssc, CUT.INK, 3);
+  moon(X, sx + 0.3 * ssc * -1 + 0, sy - 3.12 * ssc, 13, 0.4); ganga(X, sx + 0.02 * ssc, sy - 3.32 * ssc, t);
+  // the linga floats just above Shiva's raised hand
+  const [hx, hy] = hands[1]; linga(X, hx - 8, hy - 24, 0.46, t, CUT.INK, 5);
+  // Ravana, hands joined, looking up at the linga
+  cutTenHeads(X, rx, ry, rsc);
+  CUT.draw(X, "ravana", rx, ry, rsz, { t, face: "wow", pose: "namaste", look: 0.8, lookY: -0.6 });
+  // paper texture over everything drawn
+  X.save(); X.globalCompositeOperation = "overlay"; X.globalAlpha = 0.38; X.drawImage(PAPER, 0, 0, 960, 540); X.restore();
+}
+
+// ------------------------------------------------------------ puppet style
+Object.assign(KINDS, { shiva: { skin: "#86b4ec", shade: "#6a98d4", dhoti: "#ee9a2a", sash: "#7a4a2a", hair: "long", human: 1 } });
+function drawPuppet(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.filter = "blur(2px)"; X.drawImage(KAILASH, -10, -10, VW + 20, VH + 20); X.filter = "none";
+  const sx = 1290, sy = 1015, ss = 0.78, rx = 610, ry = 1010, rsz = 0.68;
+  for (const [x, y, w] of [[sx, sy, 170], [rx, ry, 190]]) { X.beginPath(); X.ellipse(x, y, w, w * 0.15, 0, 0, 7); X.fillStyle = "rgba(40,30,80,.25)"; X.fill(); }
+  const shy = sy + ss * (-700 - 140 * 0.92);   // Shiva's head centre (puppet geometry)
+  halo(X, sx, shy, 175, t); sparkles(X, sx, shy + 60, 330, t);
+  trishul(X, sx + 230, sy + 6, 520, OL, 7, t);
+  // Shiva: right arm raised toward Ravana (flipped, so it reaches left), the linga above the palm
+  puppet("shiva", { x: sx, y: sy, s: ss, flip: 1, armR: [2.25, 0.35], armL: [0.25, 0.15], look: [1, -0.3], smile: 0.6 }, t);
+  const R = 140 * ss;
+  // tiger-skin stripes on the dhoti, snake, jata bun, moon, Ganga, tripundra and third eye
+  X.save(); X.translate(sx, sy); X.scale(-ss, ss); X.strokeStyle = "rgba(60,25,10,.75)"; X.lineWidth = 12; X.lineCap = "round";
+  for (const [x0, y0] of [[-90, -360], [-20, -300], [60, -350], [-110, -250], [100, -250], [10, -200]]) { X.beginPath(); X.moveTo(x0, y0); X.quadraticCurveTo(x0 + 20, y0 + 12, x0 + 44, y0 - 6); X.stroke(); } X.restore();
+  snake(X, sx, sy + ss * -660, 150 * ss, OL, 7);
+  X.save(); X.translate(sx, shy); X.lineJoin = "round";
+  const bun = new Path2D(); bun.moveTo(-R * 0.55, -R * 0.85); bun.quadraticCurveTo(-R * 0.72, -R * 1.75, -R * 0.2, -R * 2.05); bun.quadraticCurveTo(0, -R * 2.2, R * 0.2, -R * 2.05); bun.quadraticCurveTo(R * 0.72, -R * 1.75, R * 0.55, -R * 0.85); bun.closePath();
+  X.fillStyle = "#2a1a14"; X.fill(bun); X.lineWidth = 7; X.strokeStyle = OL; X.stroke(bun);
+  X.strokeStyle = "rgba(255,200,150,.22)"; X.lineWidth = 6; for (const k of [-0.25, 0, 0.25]) { X.beginPath(); X.moveTo(k * R, -R * 0.95); X.quadraticCurveTo(k * R * 1.5, -R * 1.5, k * R * 0.6, -R * 2.0); X.stroke(); }
+  X.fillStyle = "#8a3a1a"; for (let i = -4; i <= 4; i++) { X.beginPath(); X.arc(i * R * 0.13, -R * 0.98, R * 0.065, 0, 7); X.fill(); }
+  X.strokeStyle = "#fbf6ec"; X.lineWidth = 8; X.lineCap = "round"; for (let i = 0; i < 3; i++) { X.beginPath(); X.moveTo(-R * 0.42, -R * 0.62 + i * 15); X.lineTo(R * 0.42, -R * 0.62 + i * 15); X.stroke(); }
+  X.beginPath(); X.ellipse(0, -R * 0.5, 7, 14, 0, 0, 7); X.fillStyle = "#d8262e"; X.fill(); X.lineWidth = 3; X.strokeStyle = OL; X.stroke();
+  X.restore();
+  moon(X, sx + R * 0.62, shy - R * 1.55, 26, 0.4); ganga(X, sx - R * 0.1, shy - R * 2.1, t);
+  // the linga above Shiva's raised hand (hand sits up and to the left of the shoulder)
+  linga(X, sx - 360, sy - 760, 1.0, t, OL, 8);
+  // Ravana (ten heads), arms raised to receive
+  puppet("ravana", { x: rx, y: ry, s: rsz, armL: [2.4, 0.5], armR: [2.4, 0.5], look: [1, -0.6], brows: 1, mouth: 0.35 }, t);
+}
+
+window.DURATION = 4;
+window.READY = Promise.all([JUI.READY, document.fonts.ready]);
+window.render = async t => { await window.READY;
+  if (STYLE === "puppet") drawPuppet(t); else drawCutout(t);
+  JUI.set({ n: "5", name: "वैद्यनाथ", place: "देवघर, झारखंड", card: ["कथा", "रावण ने तप किया… शिव ने दे दिया अपना शिवलिंग"], cap: ["और", "शिवलिंग", "दे दिया"], on: 1, mini: 4 }, t); };
+render(Number(Q2.get("t") || 1));
+</script>
+</body>
+</html>

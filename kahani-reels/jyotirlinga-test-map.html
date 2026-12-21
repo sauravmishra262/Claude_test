@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>12 ज्योतिर्लिंग: map test (16:9)</title>
+<!-- Style test for the 12 Jyotirlinga long video: the relief map of India (same engine as hanuman-places-2d.html),
+     widened to 16:9, with 12 beams (stotram order), the gold route so far and the glide toward the next temple.
+     ?k=0..1 moves the camera along the glide from Omkareshwar (4) to Vaidyanath (5); ?dive=0..1 dives into the beam. -->
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 960px; height: 540px; position: relative; overflow: hidden; background: #04050c; font-family: "Baloo 2", sans-serif; }
+  #stage canvas#map { position: absolute; inset: 0; width: 960px !important; height: 540px !important; }
+  .ov { position: absolute; pointer-events: none; }
+  #vig { inset: 0; background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6)); }
+  .pl { color: #fff; font-weight: 800; font-size: 19px; line-height: 1; white-space: nowrap; text-shadow: 0 2px 0 rgba(0,0,0,.9), 0 0 8px rgba(0,0,0,.8); }
+  .pl small { display: block; font-size: 12px; font-weight: 600; color: #ffe0a0; margin-top: 2px; }
+  .pl.big { font-size: 26px; color: #ffe9a8; }
+  .pl.dim { opacity: .55; font-size: 15px; }
+  .clean .pl { visibility: hidden; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="map"></canvas><div class="ov" id="vig"></div></div>
+<script src="lib/jyoti-ui.js"></script>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+const W = 960, H = 540, Q = new URLSearchParams(location.search);
+const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => k * k * (3 - 2 * k), easeOut = k => 1 - (1 - k) * (1 - k), easeIn = k => k * k;
+const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const PLACES = JUI.PLACES.map(([n, st, lo, la]) => ({ n, st, lo, la }));
+JUI.init(document.getElementById("stage"));
+// ================================================================== the relief map (Three.js)
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("map"), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(2); renderer.setSize(W, H, false); renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#04050c");
+const camera = new THREE.PerspectiveCamera(46, W / H, 0.1, 500);
+const v = (x, y, z) => new THREE.Vector3(x, y, z);
+const LO0 = 64, LO1 = 100, LA0 = 2, LA1 = 40, CLO = 82, CLA = 21, HS = 1.15, RC = 58;
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+let HGT = null;
+function heightAt(lo, la) { if (!HGT) return 0; const u = (lo - LO0) / (LO1 - LO0), w = (LA1 - la) / (LA1 - LA0); const x = Math.min(1023, Math.max(0, Math.round(u * 1023))), y = Math.min(1023, Math.max(0, Math.round(w * 1023))); return HGT[(y * 1024 + x) * 4] / 255; }
+const curv = (x, z) => (x * x + z * z) / (2 * RC);
+function geo(lo, la, lift = 0) { const x = lo - CLO, z = CLA - la; return v(x, heightAt(lo, la) * HS - curv(x, z) + lift, z); }
+const MAP = new THREE.Group(); scene.add(MAP);
+const BEAMS = [], ROUTES = [];
+const beamMat = (r, op) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  uniforms: { op: { value: op }, col: { value: new THREE.Color("#ffd98a") } },
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+  fragmentShader: "uniform float op; uniform vec3 col; varying vec2 vUv; void main(){ float a = op * pow(1.0 - vUv.y, 1.6) * (0.55 + 0.45 * pow(1.0 - abs(vUv.x * 2.0 - 1.0) , 0.3)); gl_FragColor = vec4(col * 1.2, a); }" });
+function glowTex(c0 = "255,226,150") { const cv = document.createElement("canvas"); cv.width = cv.height = 128; const g = cv.getContext("2d"); const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, `rgba(${c0},1)`); r.addColorStop(0.25, `rgba(${c0},.55)`); r.addColorStop(1, `rgba(${c0},0)`); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(cv); }
+const READY_MAP = (async () => {
+  const [col, hgt, IND] = await Promise.all([loadImg("assets/hanuman/map/color.jpg"), loadImg("assets/hanuman/map/height.png"), fetch("assets/hanuman/india-map.json").then(r => r.json())]);
+  const hc = document.createElement("canvas"); hc.width = hc.height = 1024; const hg = hc.getContext("2d"); hg.drawImage(hgt, 0, 0, 1024, 1024); HGT = hg.getImageData(0, 0, 1024, 1024).data;
+  // colour texture + a warm glowing outline of India
+  const cc = document.createElement("canvas"); cc.width = cc.height = 2048; const g = cc.getContext("2d"); g.drawImage(col, 0, 0, 2048, 2048);
+  const px = (lo, la) => [(lo - LO0) / (LO1 - LO0) * 2048, (LA1 - la) / (LA1 - LA0) * 2048];
+  for (const [lw, blur, st] of [[7, 26, "rgba(255,190,90,.55)"], [3, 8, "rgba(255,224,150,.95)"]]) { g.lineWidth = lw; g.shadowBlur = blur; g.shadowColor = "rgba(255,180,60,1)"; g.strokeStyle = st; g.lineJoin = "round";
+    for (const ring of IND.IN) { g.beginPath(); ring.forEach(([lo, la], i) => { const [x, y] = px(lo, la); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.stroke(); } }
+  const tex = new THREE.CanvasTexture(cc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  // soft round fade so the map sits like a lit patch of globe in dark space
+  const ac = document.createElement("canvas"); ac.width = ac.height = 256; const a = ac.getContext("2d"); const rg = a.createRadialGradient(128, 128 * 1.0, 40, 128, 128, 132);
+  rg.addColorStop(0, "#fff"); rg.addColorStop(0.72, "#fff"); rg.addColorStop(1, "#000"); a.fillStyle = rg; a.fillRect(0, 0, 256, 256);
+  const geom = new THREE.PlaneGeometry(LO1 - LO0, LA1 - LA0, 288, 304); geom.rotateX(-Math.PI / 2); geom.translate((LO0 + LO1) / 2 - CLO, 0, CLA - (LA0 + LA1) / 2);
+  const P = geom.attributes.position, UV = geom.attributes.uv;
+  for (let i = 0; i < P.count; i++) { const lo = LO0 + UV.getX(i) * (LO1 - LO0), la = LA0 + UV.getY(i) * (LA1 - LA0); P.setY(i, heightAt(lo, la) * HS - curv(P.getX(i), P.getZ(i))); }
+  geom.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({ map: tex, alphaMap: new THREE.CanvasTexture(ac), transparent: true, roughness: 1, metalness: 0 });
+  MAP.add(new THREE.Mesh(geom, mat));
+  scene.add(new THREE.HemisphereLight("#fff4e0", "#20263a", 1.9));
+  const sun = new THREE.DirectionalLight("#ffe2b8", 1.5); sun.position.set(-20, 14, -12); scene.add(sun);
+  // stars
+  const sg = new THREE.BufferGeometry(), sp = []; for (let i = 0; i < 1400; i++) { const th = rnd() * Math.PI * 2, ph = Math.acos(rnd() * 2 - 1), r = 160; sp.push(r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) - 40, r * Math.sin(ph) * Math.sin(th)); }
+  sg.setAttribute("position", new THREE.Float32BufferAttribute(sp, 3)); scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: "#c8d4ff", size: 0.5, sizeAttenuation: true, transparent: true, opacity: 0.8 })));
+  // a faint blue atmosphere rim behind the curved map
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex("90,140,255"), transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending })); halo.scale.set(95, 95, 1); halo.position.set(0, -14, -4); scene.add(halo);
+  // beams, base glows
+  const gt = glowTex();
+  PLACES.forEach((p, i) => { const g0 = new THREE.Group(), base = geo(p.lo, p.la, 0.02); g0.position.copy(base);
+    const core = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 11, 20, 1, true).translate(0, 5.5, 0), beamMat(0.1, 1));
+    const glow = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 11, 24, 1, true).translate(0, 5.5, 0), beamMat(0.42, 0.35));
+    const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); spr.scale.set(3.2, 3.2, 1); spr.position.y = 0.25;
+    g0.add(core, glow, spr); g0.userData = { core, glow, spr }; MAP.add(g0); BEAMS.push(g0); });
+  // gold route arcs between the places in story order
+  for (let i = 0; i < PLACES.length - 1; i++) { const A = geo(PLACES[i].lo, PLACES[i].la, 0.1), B = geo(PLACES[i + 1].lo, PLACES[i + 1].la, 0.1), d = A.distanceTo(B), pts = [];
+    for (let k = 0; k <= 40; k++) { const u = k / 40; pts.push(A.clone().lerp(B, u).add(v(0, Math.sin(Math.PI * u) * (0.8 + d * 0.22), 0))); }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const t1 = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.07, 6), new THREE.MeshBasicMaterial({ color: "#ffd66a" }));
+    const t2 = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.24, 8), new THREE.MeshBasicMaterial({ color: "#ffb030", transparent: true, opacity: 0.28, depthWrite: false, blending: THREE.AdditiveBlending }));
+    MAP.add(t1, t2); ROUTES.push([t1, t2]); }
+})();
+function mapState(beams, routes, t) {
+  BEAMS.forEach((b, i) => { const a = beams[i] || 0; b.visible = a > 0.01; const fl = 0.9 + 0.1 * Math.sin(t * 6 + i);
+    b.userData.core.material.uniforms.op.value = a * fl; b.userData.glow.material.uniforms.op.value = 0.35 * a * fl; b.userData.spr.material.opacity = a; b.scale.set(1, 0.2 + 0.8 * easeOut(Math.min(1, a * 1.5)), 1); });
+  ROUTES.forEach(([t1, t2], i) => { const u = routes[i] || 0; for (const m of [t1, t2]) { m.visible = u > 0.01; const n = m.geometry.parameters.radialSegments * 6; m.geometry.setDrawRange(0, Math.floor(u * 80) * n); } });
+}
+const PL = i => geo(PLACES[i].lo, PLACES[i].la);
+const ABOVE = i => { const P = PL(i); const o = Q.get("off") ? Q.get("off").split(",").map(Number) : [-2, 17, 13]; return [P.clone().add(v(o[0], o[1], o[2])), P.clone().add(v(0, 0, -1.5))]; };
+const labelEls = PLACES.map(p => { const e = document.createElement("div"); e.className = "ov pl"; e.innerHTML = `<b>${p.n}</b><small>${p.st}</small>`; document.getElementById("stage").appendChild(e); return e; });
+const CUR = 4;
+window.DURATION = 4; window.READY = Promise.all([READY_MAP, JUI.READY, document.fonts.ready]);
+window.render = async t => { await window.READY;
+  const k = Number(Q.get("k") ?? 0.75), dv = Number(Q.get("dive") ?? 0);
+  const [p0, l0] = ABOVE(CUR - 1), [p1, l1] = ABOVE(CUR), P = PL(CUR), g = ease(k);
+  const pos = p0.clone().lerp(p1, g).lerp(P.clone().add(v(0, 1.4, 1.2)), easeIn(dv) * 0.92), look = l0.clone().lerp(l1, g).lerp(P.clone().add(v(0, 0.6, 0)), easeIn(dv));
+  camera.fov = 40 - 6 * dv; camera.updateProjectionMatrix(); camera.position.copy(pos); camera.lookAt(look); camera.updateMatrixWorld();
+  mapState(PLACES.map((p, i) => i < CUR ? 1 : i === CUR ? 0.4 + 0.6 * seg(k, 0.5, 1) : 0.32), PLACES.map((p, i) => i < CUR - 1 ? 1 : i === CUR - 1 ? seg(k, 0, 0.9) : 0), t);
+  renderer.render(scene, camera);
+  labelEls.forEach((e, i) => { const pp = geo(PLACES[i].lo, PLACES[i].la, 0.3).project(camera), x = (pp.x + 1) / 2 * W, y = (1 - pp.y) / 2 * H - 20;
+    const left = [0, 7, 5, 9, 2].includes(i);
+    e.style.left = (x + (left ? -12 : 12)).toFixed(0) + "px"; e.style.top = y.toFixed(0) + "px"; e.style.transform = left ? "translateX(-100%)" : ""; e.style.textAlign = left ? "right" : "left";
+    e.className = "ov pl" + (i === CUR ? " big" : i > CUR ? " dim" : ""); e.style.opacity = (x < (left ? 190 : 20) || x > 940 || y < 20 || y > 520) ? 0 : 1;
+    if (i > CUR) e.innerHTML = `<b>${PLACES[i].n}</b>`; });
+  JUI.set({ n: "5", name: "वैद्यनाथ", place: "देवघर, झारखंड", cap: ["पाँच:", "वैद्यनाथ,", "देवघर"], on: 1 }, t);
+};
+render(Number(Q.get("t") || 1));
+</script>
+</body>
+</html>
