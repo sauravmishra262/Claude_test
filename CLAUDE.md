@@ -98,6 +98,16 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
 - Dramatic recordings with many pauses: align with `tools/align/reel_align_speech.py` (matches lines by speaking time), not `reel_align.py`, which put the first line at 7.5 s instead of 5 s.
 - **3D toon story reels (vertical):** `hanuman-stories-3d.html` is built by `tools/hanuman/build_stories3d.py` (engine + `story.js` characters + `stories3d.js`, which holds new characters, sets, props and the shot list per story). The vertical camera is narrow (visible width ≈ 0.48 × distance): put two talking characters 2–3 units apart and frame them with `TWO()`, or they fall out of frame. Hair caps can wrap past the cheek and read as an eye patch on close-ups; check close-ups. Each 45 s reel renders in about 4 min (4 pieces in parallel).
 
+- **Reference reel the owner called clean and easy to read (Dec 2026, competitor "100-second series #5: Hanuman never dies", 99 s, English):**
+  - **Look:** flat 2D cartoon with thick black outlines, warm saturated colours, and a soft paper texture and glow on the backgrounds. Characters are simple pin-shaped bodies with stick legs and big heads, but with rich costume detail (patterned dhotis, jewellery, tall crowns). Expressions are big (laughing with eyes shut, a crying Rama).
+  - **Text, only three kinds:**
+    1. The opening title sits top-left for about 3 s: a small yellow series line, then 4 short lines in white bold caps with a dark outline.
+    2. Captions are 1–2 words in big white bold with a thin dark outline and **no box**, with the spoken word in yellow. They always sit at the same spot, about 75% down, over the body, never on a face.
+    3. The first time a character appears, a small cream paper name card with a dark-red edge shows top-left (e.g. "ANJANA / his mother").
+    - At the end there is one dark call-to-action card ("Send this to someone who needs Hanuman's strength / follow for more stories").
+  - **Calm frames:** 1–3 characters, centred, with lots of space. Each background shows the place at a glance (one landmark: the sun, a cave, Lanka, a snowy mountain). No bursts, flashes or effects over faces; only gentle drifting leaves or petals in the background. The motion is soft camera drift and small bounces.
+  - **Pace:** a new picture about every 2 s, using soft cuts. A narrator character opens and closes the reel, so it loops.
+
 ## Money Secrets (finance short reels)
 - This topic has its own chat. Reels so far: UPI (`upi-free-money.html`, built with `lib/reel-kit.js` + `lib/people.js`) and IPL teams (`kahani-reels/ipl-money/`, its own canvas engine).
 - Lessons from the IPL reel (Dec 2026): it needs **people**: cartoon characters acting out each money source, like the UPI reel, not only motion graphics. Static scenes were called "very basic". The fix with snap zooms, whip pans, shakes, extra characters and pop-up labels was "too busy, texts haywire". What was delivered: one or two slow camera moves per scene, soft cross-fades, few props, and one fixed caption card in the centre safe zone with yellow keywords.
