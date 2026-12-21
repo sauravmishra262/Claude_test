@@ -146,6 +146,16 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
   - **Map:** Three.js with `assets/hanuman/map/color.jpg` + `height.png`, made from Mapzen terrarium tiles by a scratch script. It is displaced, curved like a globe and sits in starry space. India has a glowing outline, beams, gold route tubes, `glideDive()` into each beam and a flash cut.
   - **Text:** reference-1 captions (2–3 big white words, the spoken word yellow, no box), a "N / 5" tag top-left, cream proof cards ("आज भी …"), and the hook on the first and last frame so the reel loops.
   - **Render:** about 2 minutes for 37 s in 4 pieces. Use this page as the template for new map or countdown reels.
+- **12 Jyotirlinga reel (Dec 2026), `kahani-reels/jyotirlinga-12.html`:**
+  - **Style:** the owner chose a "mix": the dark, gold-lit look of the reference (relief map dimmed, temples painted in code on black with warm rim light), plus cut-out characters only where a story needs them. `lib/cutout.js` gained `ravana` (ten heads) and `shiva`.
+  - **Length:** the owner wanted the same length as the reference (115 s) "to test it". Their energetic take of part 1 alone ran 1:02, so I cut the script by a third; the final voice is 104 s.
+  - **Voice:** the owner cannot split one script into parts themselves. Give long scripts already split into Part 1 / Part 2 blocks. The calm voice style was "too slow" and the energetic one "too fast"; the one that worked is "brisk natural pace like telling an exciting secret to a friend".
+- **Owner verdict on both code-drawn map reels (Dec 2026):** "very dull", "not attractive", "I don't understand what you're doing".
+  - The Jyotirlinga reel opened on a dim flooded temple, so viewers couldn't tell what it was about. The reference opens on a close-up of a Jyotirlinga with "Jyotirlinga" written on it. **The first frame must show the topic itself, with the topic word on screen.**
+  - The cut-out Hanuman reel was less vibrant and less expressive than the reference.
+  - My diagnosis: simple shapes drawn in code can't match artist-made or real imagery, however much colour I add.
+  - Options I offered: real free-licence temple photos (Wikimedia) with a gold grade and motion; the owner's AI images, animated by me; or pushing the code style further (won't reach the reference).
+  - I recommended real photos for place videos and AI images for character stories, with 3 sample frames shown first.
 
 ## Money Secrets (finance short reels)
 - This topic has its own chat. Reels so far: UPI (`upi-free-money.html`, built with `lib/reel-kit.js` + `lib/people.js`) and IPL teams (`kahani-reels/ipl-money/`, its own canvas engine).
