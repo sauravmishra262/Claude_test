@@ -22,7 +22,8 @@
   #flash { inset: 0; background: radial-gradient(circle at 50% 50%, #fffbe8, #ffd98a 55%, #ffb347); opacity: 0; }
   #hook { left: 0; right: 0; top: 34px; text-align: center; }
   #hook .t1 { font-family: "Rozha"; font-size: 76px; line-height: 1.05; color: #ffd84a; letter-spacing: 1px;
-    background: linear-gradient(180deg, #fff3b0 10%, #ffd040 50%, #e89a1a 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    background: linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 58%) no-repeat, linear-gradient(180deg, #fff3b0 10%, #ffd040 50%, #e89a1a 90%);
+    background-size: 300% 100%, 100% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 3px 0 #3a1a00) drop-shadow(0 0 18px rgba(255,190,60,.55)); }
   #hook .t2 { margin-top: 2px; font-weight: 800; font-size: 31px; color: #fff; text-shadow: 0 3px 0 #2a1238, 0 0 12px rgba(0,0,0,.8); }
   #hook .t2 b { color: #ff5a4a; }
@@ -52,6 +53,7 @@
 </script>
 <script type="module">
 import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 const W = 960, H = 540, Q = new URLSearchParams(location.search);
 const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), lerp = (a, b, k) => a + (b - a) * k;
 const ease = k => k * k * (3 - 2 * k), easeOut = k => 1 - (1 - k) * (1 - k), easeIn = k => k * k;
@@ -85,22 +87,24 @@ function stoneTex(base, dark, light, rows = 8, carve = false) { return canvasTex
   grainIt(g, w, h, 0.1); }); }
 
 // ================================================================== 1. OPEN: the glowing Jyotirlinga
-const S1 = new THREE.Scene(); S1.background = new THREE.Color(0x0a0604); S1.fog = new THREE.Fog(0x0a0604, 9, 22);
+const S1 = new THREE.Scene(); S1.background = new THREE.Color(0x0c0822); S1.fog = new THREE.Fog(0x140a2a, 10, 24);
+{ const pm = new THREE.PMREMGenerator(renderer); S1.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; S1.environmentIntensity = 0.55; }
 const C1 = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
 const OPEN = {};
 {
-  const floorT = canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#3a2c22"; g.fillRect(0, 0, w, h); strokes(g, w, h, ["#4a382a", "#2a2018", "#5a4632"], 400, 60, 12);
+  const floorT = canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#2a1e3a"; g.fillRect(0, 0, w, h); strokes(g, w, h, ["#3a2a4e", "#1a1228", "#4a3660"], 400, 60, 12);
     g.strokeStyle = "rgba(0,0,0,.5)"; g.lineWidth = 4; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, h); g.moveTo(0, i * 128); g.lineTo(w, i * 128); g.stroke(); } grainIt(g, w, h); }, 6, 6);
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.55, metalness: 0.15 })); fl.receiveShadow = true; S1.add(fl);
   // the back wall: a dark carved niche
-  const wallT = stoneTex("#4a3426", "#24160e", "#6a5038", 10, true); wallT.repeat.set(4, 2);
-  const wall = new THREE.Mesh(new THREE.PlaneGeometry(26, 12), new THREE.MeshStandardMaterial({ map: wallT, roughness: 1 })); wall.position.set(0, 6, -5); S1.add(wall);
+  const wallT = stoneTex("#4a1a30", "#1e0a1a", "#7a3048", 10, true); wallT.repeat.set(4, 2);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(26, 12), new THREE.MeshStandardMaterial({ map: wallT, roughness: 1, color: 0x6a4a78, envMapIntensity: 0 })); wall.position.set(0, 6, -5); S1.add(wall);
   // yoni (the base) with its spout
   const stone = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.32, metalness: 0.2 });
   const yp = [[0, 0], [1.75, 0], [1.75, 0.18], [1.6, 0.24], [1.45, 0.42], [1.58, 0.5], [1.62, 0.66], [1.5, 0.72], [0.8, 0.74], [0.8, 0.68], [0, 0.68]].map(([x, y]) => new THREE.Vector2(x, y));
-  const yoni = new THREE.Mesh(new THREE.LatheGeometry(yp, 64), stone(0x2a2624)); yoni.castShadow = yoni.receiveShadow = true; S1.add(yoni);
+  const brass = new THREE.MeshStandardMaterial({ color: 0xe0a83a, roughness: 0.22, metalness: 0.95 });
+  const yoni = new THREE.Mesh(new THREE.LatheGeometry(yp, 64), brass); yoni.castShadow = yoni.receiveShadow = true; S1.add(yoni);
   const spSh = new THREE.Shape(); spSh.moveTo(-0.45, 0); spSh.lineTo(0.45, 0); spSh.lineTo(0.2, 0.95); spSh.quadraticCurveTo(0, 1.15, -0.2, 0.95); spSh.lineTo(-0.45, 0);
-  const spout = new THREE.Mesh(new THREE.ExtrudeGeometry(spSh, { depth: 0.16, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 2 }), stone(0x2a2624));
+  const spout = new THREE.Mesh(new THREE.ExtrudeGeometry(spSh, { depth: 0.16, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 2 }), brass);
   spout.rotation.set(-Math.PI / 2, 0, -Math.PI / 2 - 0.55); spout.position.set(1.3, 0.52, 0.85); spout.castShadow = true; S1.add(spout);
   // the linga, with the tripund (three ash lines and a red dot) facing us
   const lt = canvasTex(1024, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, "#1e1c20"); gr.addColorStop(0.5, "#2e2b30"); gr.addColorStop(1, "#1e1c20"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
@@ -108,7 +112,7 @@ const OPEN = {};
     g.fillStyle = "#f4ecdc"; for (let i = 0; i < 3; i++) { g.beginPath(); g.roundRect(w / 2 - 150, 170 + i * 34, 300, 18, 9); g.fill(); }
     g.fillStyle = "#d4141a"; g.beginPath(); g.arc(w / 2, 205, 15, 0, 7); g.fill(); g.fillStyle = "#ffb020"; g.beginPath(); g.ellipse(w / 2, 150, 9, 15, 0, 0, 7); g.fill(); grainIt(g, w, h, 0.06); }, 1, 1);
   const lp = []; for (let i = 0; i <= 10; i++) lp.push(new THREE.Vector2(0.62, 0.7 + i * 0.12)); for (let i = 1; i <= 14; i++) { const a = i / 14 * Math.PI / 2; lp.push(new THREE.Vector2(0.62 * Math.cos(a), 1.9 + 0.66 * Math.sin(a))); }
-  const linga = new THREE.Mesh(new THREE.LatheGeometry(lp, 64), new THREE.MeshStandardMaterial({ map: lt, roughness: 0.25, metalness: 0.25 })); linga.rotation.y = Math.PI; linga.castShadow = true; S1.add(linga);
+  const linga = new THREE.Mesh(new THREE.LatheGeometry(lp, 64), new THREE.MeshStandardMaterial({ map: lt, roughness: 0.18, metalness: 0.35 })); linga.rotation.y = Math.PI; linga.castShadow = true; S1.add(linga);
   // marigold garland round the linga, plus one hanging loop in front
   const mg = new THREE.SphereGeometry(0.075, 8, 6), cols = [0xffa010, 0xffd020, 0xff7a10];
   for (let i = 0; i < 46; i++) { const a = i / 46 * Math.PI * 2; const m = new THREE.Mesh(mg, new THREE.MeshStandardMaterial({ color: cols[i % 3], roughness: 0.8, emissive: cols[i % 3], emissiveIntensity: 0.15 }));
@@ -124,28 +128,39 @@ const OPEN = {};
   // brass diyas in an arc in front, each with a flame
   const dp = [[0, 0], [0.22, 0], [0.3, 0.1], [0.26, 0.16], [0.08, 0.12], [0, 0.12]].map(([x, y]) => new THREE.Vector2(x, y));
   OPEN.flames = [];
-  for (const [x, z] of [[-2.3, 0.9], [-1.4, 1.9], [0, 2.3], [1.4, 1.9], [2.3, 0.9], [-3.2, -0.6], [3.2, -0.6]]) {
+  for (const [x, z] of Array.from({ length: 12 }, (_, i) => { const a = (i + 0.5) / 12 * Math.PI * 2; return [Math.sin(a) * 2.7, Math.cos(a) * 2.2 - 0.2]; })) {
     const d = new THREE.Mesh(new THREE.LatheGeometry(dp, 24), new THREE.MeshStandardMaterial({ color: 0xc89030, roughness: 0.3, metalness: 0.8 })); d.position.set(x, 0, z); d.castShadow = true; S1.add(d);
-    const f = addSprite(S1, FLAME, 0.42, v(x, 0.34, z), 1); const h = addSprite(S1, GLOW, 1.6, v(x, 0.36, z), 0.35, 0xffa040); OPEN.flames.push([f, h]); }
+    const f = addSprite(S1, FLAME, 0.42, v(x, 0.4, z), 1); const h = addSprite(S1, GLOW, 1.4, v(x, 0.42, z), 0.5, 0xff8a20); OPEN.flames.push([f, h]); }
   // light: warm key from the diyas and a strong gold rim/back light, plus the aura and rays behind
-  S1.add(new THREE.HemisphereLight(0x806048, 0x100804, 0.7));
-  const key = new THREE.SpotLight(0xffc070, 60, 20, 0.55, 0.6, 1.4); key.position.set(-2.5, 5, 5); key.target.position.set(0, 1.4, 0); key.castShadow = true; S1.add(key, key.target);
+  S1.add(new THREE.HemisphereLight(0x8a70c0, 0x200a10, 0.8));
+  const blueRim = new THREE.DirectionalLight(0x7a9aff, 2.2); blueRim.position.set(-3, 3, -6); S1.add(blueRim);
+  const key = new THREE.SpotLight(0xffc070, 90, 20, 0.55, 0.6, 1.4); key.position.set(-2.5, 5, 5); key.target.position.set(0, 1.4, 0); key.castShadow = true; S1.add(key, key.target);
   const rim = new THREE.DirectionalLight(0xffd890, 3.5); rim.position.set(1.5, 4, -5); S1.add(rim);
   const fill = new THREE.PointLight(0xff9a40, 8, 8, 1.5); fill.position.set(0, 0.8, 2.6); S1.add(fill); OPEN.fill = fill;
   const raysT = (() => { const c = document.createElement("canvas"); c.width = c.height = 1024; const g = c.getContext("2d"); g.translate(512, 512);
     for (let i = 0; i < 36; i++) { g.rotate(Math.PI * 2 / 36); const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "rgba(255,220,140,.9)"); gr.addColorStop(1, "rgba(255,180,60,0)");
       g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0); g.lineTo(-20 - (i % 3) * 10, 512); g.lineTo(20 + (i % 3) * 10, 512); g.fill(); } return new THREE.CanvasTexture(c); })();
-  OPEN.rays = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshBasicMaterial({ map: raysT, transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending })); OPEN.rays.position.set(0, 1.9, -3); S1.add(OPEN.rays);
+  OPEN.rays = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshBasicMaterial({ map: raysT, color: 0xffb040, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending })); OPEN.rays.position.set(0, 1.9, -3); S1.add(OPEN.rays);
   OPEN.aura = addSprite(S1, glowTex("255,236,170", "255,170,50"), 6.5, v(0, 1.7, -1.2), 0.85);
+  OPEN.rays2 = OPEN.rays.clone(); OPEN.rays2.material = OPEN.rays.material.clone(); OPEN.rays2.material.color.set(0xff6a90); OPEN.rays2.material.opacity = 0.28; OPEN.rays2.scale.setScalar(1.25); OPEN.rays2.position.z = -3.2; S1.add(OPEN.rays2);
+  OPEN.rings = []; for (let i = 0; i < 4; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.025, 8, 96), new THREE.MeshBasicMaterial({ color: 0xffd36a, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    r.rotation.x = Math.PI / 2; S1.add(r); const h = addSprite(S1, GLOW, 1, v(0, 0, 0), 0); OPEN.rings.push(r); }
+  OPEN.petals = []; const petG = new THREE.CircleGeometry(0.05, 10); petG.scale(1, 1.5, 1);
+  for (let i = 0; i < 70; i++) { const c = [0xff2a4a, 0xffa010, 0xffd020, 0xff5a8a, 0xffffff][i % 5];
+    const m = new THREE.Mesh(petG, new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.35, side: THREE.DoubleSide, roughness: 0.6 })); S1.add(m);
+    OPEN.petals.push([m, (rnd() < 0.5 ? -1 : 1) * (1.6 + rnd() * 4), rnd() * 7, -3 + rnd() * 6, 0.35 + rnd() * 0.45, rnd() * 6, rnd() * 3]); }
   // rising gold dust
   const n = 260, p = new Float32Array(n * 3); OPEN.dust0 = []; for (let i = 0; i < n; i++) OPEN.dust0.push([(rnd() - 0.5) * 9, rnd() * 6, -2 + rnd() * 4, 0.2 + rnd() * 0.4]);
   OPEN.dust = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(p, 3)), new THREE.PointsMaterial({ map: GLOW, color: 0xffd070, size: 0.09, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); S1.add(OPEN.dust);
 }
 function renderOpen(t) {
   const k = seg(t, 0, 5.2);
-  C1.position.set(lerp(-0.25, 0.15, k), lerp(1.35, 1.25, k), lerp(9.4, 7.8, ease(k))); C1.lookAt(0, lerp(1.95, 1.75, k), 0);
-  OPEN.rays.rotation.z = t * 0.06; OPEN.aura.material.opacity = 0.75 + 0.12 * Math.sin(t * 2.2);
-  OPEN.flames.forEach(([f, h], i) => { const fl = 1 + 0.12 * Math.sin(t * 13 + i * 2) + 0.06 * Math.sin(t * 29 + i); f.scale.set(0.3 * fl, 0.46 * fl, 1); h.material.opacity = 0.3 * fl; });
+  const az = lerp(-0.32, 0.22, k), dist = lerp(9.6, 7.9, ease(k));
+  C1.position.set(Math.sin(az) * dist, lerp(1.05, 1.45, k), Math.cos(az) * dist); C1.lookAt(0, lerp(1.95, 1.8, k), 0);
+  OPEN.rays.rotation.z = t * 0.09; OPEN.rays2.rotation.z = -t * 0.05; OPEN.rays.lookAt(C1.position); OPEN.rays.rotation.z = t * 0.09; OPEN.rays2.quaternion.copy(OPEN.rays.quaternion); OPEN.rays2.rotateZ(-t * 0.14);
+  OPEN.rings.forEach((r, i) => { const u = ((t * 0.42 + i / 4) % 1); r.position.y = 0.8 + u * 1.9; r.scale.setScalar(0.75 + 0.15 * Math.sin(u * Math.PI) + u * 0.35); r.material.opacity = Math.sin(u * Math.PI) * 0.9; });
+  OPEN.petals.forEach(([m, x, y, z, sp, ph, rs]) => { const yy = 6.5 - ((y + t * sp) % 7); m.position.set(x + 0.35 * Math.sin(t * 1.3 + ph), yy, z + 0.2 * Math.cos(t + ph)); m.rotation.set(t * rs + ph, t * rs * 0.7, ph); }); OPEN.aura.material.opacity = 0.75 + 0.12 * Math.sin(t * 2.2);
+  OPEN.flames.forEach(([f, h], i) => { const fl = 1 + 0.12 * Math.sin(t * 13 + i * 2) + 0.06 * Math.sin(t * 29 + i); f.scale.set(0.42 * fl, 0.66 * fl, 1); h.material.opacity = 0.5 * fl; });
   OPEN.fill.intensity = 8 * (1 + 0.08 * Math.sin(t * 11));
   const P = OPEN.dust.geometry.attributes.position; OPEN.dust0.forEach(([x, y, z, s], i) => P.setXYZ(i, x + 0.2 * Math.sin(t * 0.7 + i), (y + t * s) % 6, z)); P.needsUpdate = true;
   renderer.render(S1, C1);
@@ -339,7 +354,7 @@ window.READY = Promise.all([READY_MAP, JUI.READY, document.fonts.ready, new Prom
 window.render = async t => { await window.READY;
   grainFrame(t);
   const hook = $("hook"), proof = $("proof");
-  hook.style.opacity = t < 5 ? 1 : 0; proof.style.opacity = 0; $("flash").style.opacity = 0;
+  hook.style.opacity = t < 5 ? 1 : 0; hook.querySelector(".t1").style.backgroundPosition = `${lerp(115, -15, (t % 2.5) / 2.5)}% 0, 0 0`; proof.style.opacity = 0; $("flash").style.opacity = 0;
   if (t < 5) { hideLabels(); renderOpen(t); JUI.set({ n: "", name: "", place: "", hide: { count: 1 } }, t);
     $("flash").style.opacity = seg(t, 4.6, 5.0) * 0.9; }
   else if (t < 14) { const u = t - 5; renderMap(u, t); if (u < 0.4) $("flash").style.opacity = Math.max($("flash").style.opacity, 0.9 * (1 - u / 0.4));
