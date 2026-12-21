@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>12 ज्योतिर्लिंग: 9-minute video (16:9)</title>
+<!-- The 12 Jyotirlinga long video (16:9, 960x540 page -> 1920x1080). Everything on screen is made in code, plus only
+     out-of-copyright proof photos (over 100 years old), so it is safe to monetize.
+     Every shot is timed from the voice timeline (voiceover/jyotirlinga-9min/jyotirlinga-9min-timeline.json): P(i) is paragraph i.
+     Scenes live in lib/jyoti/*.js (pillar, shrine + Om island, map, one module per temple). -->
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  @font-face { font-family: "Rozha"; src: url("assets/fonts/RozhaOne-Regular.ttf"); }
+  @font-face { font-family: "Tiro"; src: url("assets/fonts/TiroDevanagariHindi-Regular.ttf"); }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 960px; height: 540px; position: relative; overflow: hidden; background: #000; font-family: "Baloo 2", sans-serif; }
+  #stage canvas#gl { position: absolute; inset: 0; width: 960px !important; height: 540px !important; }
+  .ov { position: absolute; pointer-events: none; }
+  #grain { inset: 0; mix-blend-mode: overlay; opacity: .16; }
+  #vig { inset: 0; background: radial-gradient(ellipse 72% 72% at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,.55)); }
+  #dim { inset: 0; background: rgba(6,4,12,.62); opacity: 0; }
+  #flash { inset: 0; background: radial-gradient(circle at 50% 50%, #fffbe8, #ffd98a 55%, #ffb347); opacity: 0; }
+  #hook { left: 0; right: 0; top: 150px; text-align: center; }
+  #hook .t1 { font-family: "Rozha"; font-size: 76px; line-height: 1.05; color: #ffd84a; letter-spacing: 1px;
+    background: linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 58%) no-repeat, linear-gradient(180deg, #fff3b0 10%, #ffd040 50%, #e89a1a 90%);
+    background-size: 300% 100%, 100% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 0 #3a1a00) drop-shadow(0 0 18px rgba(255,190,60,.55)); }
+  #hook .t2 { margin-top: 2px; font-weight: 800; font-size: 31px; color: #fff; text-shadow: 0 3px 0 #2a1238, 0 0 12px rgba(0,0,0,.8); }
+  #hook .t2 b { color: #ff5a4a; }
+  .pl { font-family: "Tiro"; color: #fff3d6; font-size: 17px; line-height: 1; white-space: nowrap; text-shadow: 0 2px 3px #000, 0 0 10px rgba(0,0,0,.9); }
+  .pl small { display: block; font-size: 12px; color: #e8c890; margin-top: 3px; letter-spacing: .3px; }
+  .pl.big { font-size: 30px; color: #ffe29a; }
+  .pl.big small { font-size: 16px; }
+  .pl.myst span { font-family: "Baloo 2"; font-weight: 800; font-size: 46px; color: #bfe0ff; text-shadow: 0 0 14px rgba(120,180,255,.9), 0 3px 0 #10203a; }
+  #mlab { left: 0; right: 0; top: 352px; text-align: center; }
+  #mlab .tg { display: inline-block; background: linear-gradient(#c8202a, #8a0a1a); border: 2px solid #ffd84a; color: #fff; font-weight: 800; font-size: 24px; padding: 2px 16px 0; border-radius: 6px; transform: rotate(-3deg); box-shadow: 0 3px 0 #2a0a10; }
+  #mlab .fx { margin-top: 4px; font-weight: 800; font-size: 50px; line-height: 1.05; color: #ffe14a; white-space: nowrap;
+    text-shadow: 0 4px 0 #3a0a10, 0 -2px 0 #3a0a10, 3px 0 0 #3a0a10, -3px 0 0 #3a0a10, 3px 3px 0 #3a0a10, -3px 3px 0 #3a0a10, 0 0 24px rgba(0,0,0,.8); }
+  #stamp { left: 0; right: 0; top: 118px; text-align: center; }
+  #stamp div { display: inline-block; font-family: "Rozha"; font-size: 84px; line-height: 1; padding: 6px 26px 0; color: #ffe8a0; border: 5px solid #ffd84a; border-radius: 10px; background: rgba(90,8,16,.72);
+    text-shadow: 0 4px 0 #3a0a10, 0 0 20px rgba(255,180,60,.6); box-shadow: 0 0 30px rgba(0,0,0,.6); }
+  #stamp div.sm { font-size: 46px; padding: 4px 18px 0; border-width: 3px; }
+  #proof { left: 280px; top: 24px; width: 400px; padding: 12px 12px 9px; background: #f6ead0; border-radius: 3px; box-shadow: 0 10px 34px rgba(0,0,0,.7); transform-origin: 50% 0; }
+  #proof img { display: block; width: 100%; filter: sepia(.25) contrast(1.05); }
+  #proof .tag { position: absolute; left: -10px; top: -12px; background: #c0201e; color: #fff; font-weight: 800; font-size: 19px; padding: 2px 12px 0; border-radius: 3px; box-shadow: 0 2px 0 #5a0a0a; transform: rotate(-4deg); }
+  #proof .cap { font-weight: 800; font-size: 21px; color: #2a1a10; margin-top: 6px; line-height: 1.1; }
+  #proof .cr { font-size: 10.5px; color: #6a5a48; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <div class="ov" id="vig"></div>
+  <canvas class="ov" id="grain" width="480" height="270"></canvas>
+  <div class="ov" id="dim"></div>
+  <div class="ov" id="hook"><div class="t1">12 ज्योतिर्लिंग</div><div class="t2">…और हर एक का <b>राज़ अलग!</b></div></div>
+  <div class="ov" id="mlab"><div class="tg"></div><div class="fx"></div></div>
+  <div class="ov" id="stamp"><div></div></div>
+  <div class="ov" id="proof"><span class="tag"></span><img><div class="cap"></div><div class="cr"></div></div>
+  <div class="ov" id="flash"></div>
+</div>
+<script src="lib/jyoti-ui.js"></script>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import { THREE, initRenderer, seg, lerp, ease, easeIn, easeOut, pulse, v } from "./lib/jyoti/common.js";
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id), stage = $("stage");
+JUI.init(stage); initRenderer($("gl"));
+const [{ renderPillar }, SH, MAP, SOM, TL] = await Promise.all([import("./lib/jyoti/pillar.js"), import("./lib/jyoti/shrine.js"), import("./lib/jyoti/map.js"), import("./lib/jyoti/somnath.js"),
+  fetch("voiceover/jyotirlinga-9min/jyotirlinga-9min-timeline.json").then(r => r.json())]);
+MAP.initLabels(stage, $("hook"));
+const P = i => TL.paras[i], S = i => TL.paras[i].start, E = i => TL.paras[i].end, SUB = (i, k) => TL.paras[i].subs[k].start;
+const PROOFS = { somnath: { src: "assets/jyotirlinga/proof/somnath-1869.jpg", tag: "असली फोटो · 1869", cap: "खंडहर बना सोमनाथ, 1869", cr: "फोटो: D. H. Sykes, 1869 · Public domain" } };
+const TEMPLE = [["सोमनाथ", "प्रभास पाटन, गुजरात"], ["मल्लिकार्जुन", "श्रीशैलम, आंध्र प्रदेश"], ["महाकालेश्वर", "उज्जैन, मध्य प्रदेश"], ["ओंकारेश्वर", "नर्मदा, मध्य प्रदेश"], ["वैद्यनाथ", "देवघर, झारखंड"], ["भीमाशंकर", "सह्याद्रि, महाराष्ट्र"],
+  ["रामेश्वरम", "तमिलनाडु"], ["नागेश्वर", "द्वारका, गुजरात"], ["काशी विश्वनाथ", "वाराणसी, उत्तर प्रदेश"], ["त्र्यंबकेश्वर", "नासिक, महाराष्ट्र"], ["केदारनाथ", "उत्तराखंड"], ["घृष्णेश्वर", "एलोरा, महाराष्ट्र"]];
+const COUNT = (i, extra = {}) => ({ n: String(i + 1), name: TEMPLE[i][0], place: TEMPLE[i][1], mini: i, ...extra });
+const NOCOUNT = { n: "", name: "", place: "", hide: { count: 1 } };
+
+// ------------------------------------------------------------------ captions: 2-3 words at a time from the timeline, the spoken word in gold
+const CAPS = [];
+TL.paras.forEach(p => p.subs.forEach(s => { const w = s.text.split(/\s+/), tm = s.words; let g = [];
+  const flush = () => { if (g.length) CAPS.push({ w: g.map(i => w[i]), t: g.map(i => tm[i]) }); g = []; };
+  w.forEach((x, i) => { g.push(i); const left = w.length - 1 - i; if (g.length === 3 && left !== 1 || g.length === 2 && left === 2 || /[…,।?!]$/.test(x) && g.length >= 2 && left !== 1 || left === 0) flush(); });
+  flush(); }));
+CAPS.forEach((c, i) => { const nx = CAPS[i + 1]; const last = c.t[c.t.length - 1]; c.a = c.t[0]; c.b = nx && nx.a - last < 1.2 ? nx.a : last + 0.75; });
+function capAt(t) { const c = CAPS.find(c => t >= c.a - 0.05 && t < c.b); if (!c) return {}; let on = 0; c.t.forEach((x, i) => { if (t >= x - 0.02) on = i; }); return { cap: c.w.map(w => w.replace(/[।,]$/, "")), on }; }
+
+// ------------------------------------------------------------------ the schedule (all times from the voice)
+const OP = { b1: S(1) - 0.3, b2: S(2) - 0.3, m0: S(3) - 0.25 };
+const CUTS = [[OP.m0, "ash", "महाकाल", "भस्म से होती है आरती"], [SUB(3, 1) - 0.12, "som", "सोमनाथ", "बार-बार तोड़ा गया"], [SUB(3, 2) - 0.12, "om", "ओंकारेश्वर", "ॐ के आकार का द्वीप"], [SUB(3, 3) - 0.12, "hole", "त्र्यंबकेश्वर", "शिवलिंग दिखता ही नहीं!"]];
+const MI = S(4) - 0.3;                         // the map intro starts
+const SB = i => S(4) + 1.2 + i * 0.17;         // bolt i strikes India
+const TITLE = [S(5), E(5) + 0.3], PREV = [S(6) + 0.5, SUB(6, 2) - 0.2], MYST = [SUB(6, 2), E(6)];
+const T1 = SUB(7, 1) - 0.4;                    // cut into Somnath
+const SOMS = { moon: S(8) - 0.1, ruin: S(9) - 0.2, photo: S(10) - 0.1, rebuild: E(10) + 0.2, stambh: S(12) - 0.1, arrow: SUB(12, 1), end: E(12) + 0.3 };
+// travel i (temple i-1 -> temple i) runs from the end of temple i-1's last paragraph to the end of the "number N" paragraph
+const TRAVEL = { 1: [SOMS.end, E(13) + 0.35] };
+
+const stamp = $("stamp"), proof = $("proof");
+function showStamp(txt, a, b, t, sm = false) { if (t < a || t > b) return false; const k = easeOut(seg(t, a, a + 0.2)); stamp.style.opacity = k * (1 - seg(t, b - 0.2, b)); stamp.firstChild.textContent = txt; stamp.firstChild.className = sm ? "sm" : "";
+  stamp.style.transform = `scale(${1.6 - 0.6 * k}) rotate(${-4 * k}deg)`; return true; }
+function showProof(key, a, b, t) { const p = PROOFS[key], img = proof.querySelector("img"); if (!img.src.endsWith(p.src)) { img.src = p.src; } proof.querySelector(".tag").textContent = p.tag; proof.querySelector(".cap").textContent = p.cap; proof.querySelector(".cr").textContent = p.cr;
+  const pin = easeOut(seg(t, a, a + 0.6)) * (1 - seg(t, b - 0.3, b)); proof.style.opacity = pin; proof.style.transform = `translateY(${(1 - pin) * -30}px) rotate(${-2 + (1 - pin) * -6}deg) scale(${(0.92 + 0.08 * pin) * (1 + 0.03 * seg(t, a, b))})`; }
+const flash = (k) => { $("flash").style.opacity = Math.max(Number($("flash").style.opacity) || 0, k); };
+
+// ------------------------------------------------------------------ the map: intro (bolts, title, preview, the mystery beam) and each journey
+function mapIntro(t) {
+  const u = t - MI, C = MAP.geo(81, 22), k0 = ease(seg(u, 0, 4.6));
+  const az = 0.28 * ease(seg(t, TITLE[0] - 1, PREV[1]));
+  const off = v(lerp(-14, 0, k0), lerp(70, 37, k0), lerp(30, 25, k0)).applyAxisAngle(v(0, 1, 0), az);
+  let cam = [C.clone().add(off), C.clone().add(v(0, -1.5, -1)), 38];
+  cam = MAP.mixCam(cam, MAP.hoverAbove(9, 13, 12, 3), ease(seg(t, MYST[0], MYST[0] + 2.6)));
+  cam = MAP.mixCam(cam, MAP.hoverAbove(0, 9, 7), ease(seg(t, MYST[1] - 0.8, T1 - 1.4)));
+  cam = MAP.mixCam(cam, MAP.diveInto(0), easeIn(seg(t, T1 - 1.4, T1)) * 0.94);
+  let shake = 0; for (let i = 0; i < 12; i++) { const d = t - SB(i); if (d > 0) shake += 0.35 * Math.exp(-d * 9); }
+  cam[0].x += Math.sin(t * 57) * shake; cam[0].y += Math.cos(t * 49) * shake;
+  const burst = i => t >= SB(i) ? 1.6 * Math.exp(-(t - SB(i)) * 4) : 0, hit = i => t >= SB(i) ? 1 : 0;
+  const prev = i => seg(t, PREV[0] + (i - 0.5) * 0.33, PREV[0] + (i + 0.5) * 0.33);
+  const myst = seg(t, MYST[0], MYST[0] + 0.4) * (1 - seg(t, MYST[1] - 0.6, MYST[1]));
+  const beams = Array.from({ length: 12 }, (_, i) => hit(i) * (0.55 + burst(i) + 0.4 * prev(i) * (1 - seg(t, MYST[0], MYST[0] + 1)))
+    * (i === 9 ? 1 + myst * (0.5 + 0.5 * Math.sin(t * 9)) : 1 - 0.4 * myst) + (i === 0 ? 0.5 * seg(t, MYST[1] - 0.5, T1 - 1.4) : 0));
+  const routes = Array.from({ length: 11 }, (_, i) => seg(t, PREV[0] + i * 0.33, PREV[0] + (i + 1) * 0.33) * (1 - seg(t, MYST[0] + (10 - i) * 0.08, MYST[0] + (10 - i) * 0.08 + 0.25)));
+  let last = -1; for (let i = 0; i < 12; i++) if (t >= SB(i)) last = i;
+  const labels = {}; for (let i = 0; i < 12; i++) { const show = seg(t, SB(i), SB(i) + 0.3) * (1 - seg(t, TITLE[0] - 0.3, TITLE[0])) + seg(t, PREV[0] + (i - 0.5) * 0.33, PREV[0] + (i - 0.5) * 0.33 + 0.3) * (1 - seg(t, MYST[0], MYST[0] + 0.4));
+    labels[i] = { op: Math.min(1, show), left: [7, 5, 9, 2].includes(i) }; }
+  labels[9] = myst > 0.01 ? { op: myst, big: true, text: "?" } : labels[9];
+  if (t > MYST[1] - 0.6) labels[0] = { op: seg(t, MYST[1] - 0.6, MYST[1]) * (1 - seg(t, T1 - 0.9, T1 - 0.6)), big: true };
+  MAP.renderMap({ cam, beams, routes, strike: last >= 0 && t - SB(last) < 0.5 ? [last, t - SB(last)] : null, labels, mystery: myst > 0.01 ? 9 : -1 }, t);
+  flash(seg(t, T1 - 0.7, T1));
+}
+function mapTravel(i, t) {
+  const [a, b] = TRAVEL[i], u = t - a, D = b - a, tr = MAP.travelCam(i, u, D);
+  const beams = Array.from({ length: 12 }, (_, j) => j < i ? 0.75 : j === i ? 0.5 + 0.5 * seg(u, D * 0.5, D * 0.75) + 0.3 * Math.sin(t * 6) * seg(u, D * 0.5, D) : 0.3);
+  const routes = Array.from({ length: 11 }, (_, j) => j < i - 1 ? 1 : j === i - 1 ? tr.route : 0);
+  const labels = { [i - 1]: { op: 1 - seg(u, D * 0.3, D * 0.45) }, [i]: { op: seg(u, D * 0.35, D * 0.5) * (1 - seg(tr.kd, 0.5, 0.7)), big: true } };
+  MAP.renderMap({ cam: tr.cam, beams, routes, labels }, t);
+  flash(Math.max(0.8 * (1 - seg(u, 0, 0.45)), seg(u, D - 0.6, D)));
+}
+
+// ------------------------------------------------------------------ 1. Somnath
+function somnath(t) {
+  const s = SOMS; let ui = {};
+  if (t < s.moon) { SOM.renderSomnath("est", t - T1, t); flash(0.9 * (1 - seg(t, T1, T1 + 0.6))); }
+  else if (t < s.ruin) { const ph = t < SUB(8, 1) ? -1 : t < SUB(8, 3) ? lerp(-1, 0.84, ease(seg(t, SUB(8, 1), SUB(8, 3)))) : lerp(0.84, -1, ease(seg(t, SUB(8, 4) - 0.1, SUB(8, 4) + 1.0)));
+    const burst = pulse(t, SUB(8, 4) - 0.1, SUB(8, 5) + 0.6, 0.4), tapas = pulse(t, SUB(8, 3) + 0.3, SUB(8, 4) + 0.6, 0.4);
+    SOM.renderSomnath("moon", t - s.moon, t, { phase: ph, burst, tapas, D: s.ruin - s.moon });
+    ui.card = t > SUB(8, 1) && t < SUB(8, 4) ? ["कथा", "दक्ष के श्राप से चंद्रमा की रोशनी घटने लगी"] : t >= SUB(8, 4) && t < SUB(8, 5) ? ["कथा", "शिव की तपस्या से चमक लौट आई"] : t >= SUB(8, 5) ? ["नाम का अर्थ", "सोम = चंद्रमा · नाथ = स्वामी"] : null;
+    flash(0.35 * pulse(t, SUB(8, 4) - 0.1, SUB(8, 4) + 0.7, 0.2)); }
+  else if (t < s.photo || t < s.rebuild) {   // the temple broken again and again
+    const H = [SUB(9, 2) + 0.1, SUB(9, 4) + 0.1, SUB(9, 4) + 0.9, SUB(9, 4) + 1.7];
+    const rk = Math.min(1, H.reduce((a, h, i) => a + (t >= h ? [0.4, 0.25, 0.2, 0.15][i] * easeOut(seg(t, h, h + 0.9)) : 0), 0));
+    const shake = H.reduce((a, h) => a + (t > h ? 0.9 * Math.exp(-(t - h) * 5) : 0), 0);
+    const photo = t >= s.photo;
+    SOM.renderSomnath("ruin", t - s.ruin, t, { mood: Math.min(1, ease(seg(t, s.ruin + 0.6, H[0]))), fire: photo ? 0.35 : seg(t, H[0] - 0.2, H[0] + 0.4), ruin: rk, shake, orbit: t - s.ruin, d0: 46, d1: 34, az0: -0.1, az1: -0.55, D: s.photo - s.ruin });
+    if (!photo) { showStamp("1026", H[0], H[0] + 1.6, t) || showStamp("1299", H[1], H[1] + 0.75, t, true) || showStamp("1395", H[2], H[2] + 0.75, t, true) || showStamp("1706", H[3], H[3] + 1.0, t, true);
+      ui.card = t > H[0] - 0.2 && t < H[1] ? ["इतिहास", "1026 · महमूद गजनवी ने लूटा"] : t >= H[1] ? ["इतिहास", "फिर 1299, 1395, 1706… बार-बार हमले"] : null; }
+    else { $("dim").style.opacity = easeOut(seg(t, s.photo, s.photo + 0.5)); showProof("somnath", s.photo + 0.1, s.rebuild + 0.1, t); ui.hide = { mini: 1 }; } }
+  else if (t < s.stambh) { const k = seg(t, SUB(11, 1) - 0.4, SUB(11, 2)), d = 1 - seg(t, s.rebuild, s.rebuild + 0.4);
+    $("dim").style.opacity = d;
+    SOM.renderSomnath("rebuild", t - s.rebuild, t, { mood: 1 + ease(seg(t, SUB(11, 0), SUB(11, 2) + 0.5)), fire: 0.35 * (1 - seg(t, SUB(11, 0), SUB(11, 1))), ruin: 1 - ease(k), sparkle: pulse(t, SUB(11, 1) - 0.5, s.stambh, 0.5), orbit: t - s.rebuild, d0: 34, d1: 44, az0: -0.6, az1: 0.05, D: s.stambh - s.rebuild });
+    showStamp("1951", SUB(11, 4), s.stambh, t);
+    ui.card = t > SUB(11, 2) ? ["इतिहास", "1951 · सरदार पटेल के संकल्प से नया मंदिर"] : null; }
+  else if (t < s.arrow) { SOM.renderSomnath("stambh", t - s.stambh, t, { mood: 2, D: s.arrow - s.stambh }); ui.card = ["बाण स्तंभ", "समुद्र की दीवार पर, तीर दक्षिण की ओर"]; }
+  else { SOM.renderSomnath("arrow", t - s.arrow, t, { mood: 2, D: s.end - s.arrow }); ui.card = ["बाण स्तंभ पर लिखा है", "यहाँ से दक्षिण ध्रुव तक कोई ज़मीन नहीं"];
+    showStamp("अंटार्कटिका ❄", SUB(12, 3) + 0.6, s.end, t, true); }
+  return COUNT(0, ui);
+}
+
+// ------------------------------------------------------------------ the frame
+window.DURATION = TL.duration + 2.5;
+window.READY = Promise.all([MAP.READY, JUI.READY, document.fonts.ready]);
+let gsd = 1; const grng = () => (gsd = (gsd * 16807) % 2147483647) / 2147483647;
+function grainFrame(t) { const c = $("grain"), g = c.getContext("2d"), im = g.createImageData(480, 270); gsd = 1 + (Math.floor(t * 12) % 97) * 131;
+  for (let i = 0; i < im.data.length; i += 4) { const n = 128 + (grng() - 0.5) * 120; im.data[i] = im.data[i + 1] = im.data[i + 2] = n; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }
+window.render = async t => { await window.READY;
+  grainFrame(t);
+  const hook = $("hook"), ml = $("mlab");
+  for (const e of [hook, ml, proof, stamp, $("flash"), $("dim")]) e.style.opacity = 0; MAP.hideLabels();
+  let ui = NOCOUNT, capOn = true;
+  if (t < OP.m0) { renderPillar(t, t, OP.b1, OP.b2);
+    ui = { ...NOCOUNT, card: t >= OP.b1 && t < OP.b2 ? ["ब्रह्मा", "हंस बनकर ऊपर उड़े"] : t >= OP.b2 ? ["विष्णु", "वराह बनकर नीचे गए"] : null };
+    flash(Math.max(0.8 * Math.exp(-(t - 0.35) * 6) * (t > 0.35), seg(t, OP.m0 - 0.3, OP.m0) * 0.8)); }
+  else if (t < MI) { const ci = CUTS.findLastIndex(c => t >= c[0]), [a, kind, name, fact] = CUTS[ci], u = t - a;
+    if (kind === "som") SOM.renderSomnath("montage", u, t, { orbit: 4 + u }); else if (kind === "om") SH.renderOm(u, t); else SH.renderShrine(kind, u, t, SH.shrineCam[kind](u));
+    ml.style.opacity = 1; ml.querySelector(".tg").textContent = name; ml.querySelector(".fx").textContent = fact;
+    ml.style.transform = `scale(${1.25 - 0.25 * easeOut(seg(u, 0, 0.18))})`; flash(0.55 * (1 - seg(u, 0, 0.15))); capOn = false; }
+  else if (t < T1) { mapIntro(t); flash(0.7 * (1 - seg(t, MI, MI + 0.3)));
+    const title = seg(t, TITLE[0], TITLE[0] + 0.15) * (1 - seg(t, TITLE[1] - 0.3, TITLE[1])); hook.style.opacity = title; hook.style.transform = `scale(${1 + 0.3 * (1 - easeOut(seg(t, TITLE[0], TITLE[0] + 0.25)))})`;
+    hook.querySelector(".t1").style.backgroundPosition = `${lerp(115, -15, seg(t, TITLE[0] + 0.2, TITLE[0] + 1.5))}% 0, 0 0`; hook.querySelector(".t2").style.opacity = seg(t, SUB(5, 1) - 0.1, SUB(5, 1) + 0.1);
+    if (title > 0) capOn = false;
+    ui = t >= S(7) ? COUNT(0, { mini: null }) : NOCOUNT; }
+  else if (t < SOMS.end) ui = somnath(t);
+  else if (t < TRAVEL[1][1]) { mapTravel(1, t); ui = t >= S(13) ? COUNT(1, { mini: null }) : COUNT(0, { mini: null }); }
+  else { MAP.renderMap({ cam: MAP.hoverAbove(1, 30, 20), beams: [], routes: [] }, t); }
+  JUI.set({ ...ui, ...(capOn ? capAt(t) : {}) }, t);
+};
+render(Number(Q.get("t") || 2));
+</script>
+</body>
+</html>

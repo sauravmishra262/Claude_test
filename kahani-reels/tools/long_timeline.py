@@ -67,9 +67,20 @@ for p in parts:
             subs.append({"text": ph, "start": round(wt[i][0], 3), "end": round(wt[i + n - 1][1], 3), "words": [round(x[0], 3) for x in wt[i:i + n]]})
             i += n
         paras.append({"part": p["part"], "start": round(offset + s0, 3), "end": round(offset + s1, 3), "text": para["text"], "subs": subs})
+    # optional "pad": seconds of silence inserted just before a paragraph (room for a visual beat; makes the video longer)
+    pads = sorted(((pp["span"][0], pp["pad"]) for pp in p["paras"] if pp.get("pad")), reverse=True)
+    mine = [q for q in paras if q is not None][-len(p["paras"]):]
+    for at, pad in pads:
+        cut = int(max(0, at - 0.12) * SR); a = np.concatenate([a[:cut], np.zeros(int(pad * SR), dtype=np.int16), a[cut:]])
+        for q in mine:
+            if q["start"] >= offset + at - 0.01:
+                q["start"] = round(q["start"] + pad, 3); q["end"] = round(q["end"] + pad, 3)
+                for sb in q["subs"]: sb["start"] = round(sb["start"] + pad, 3); sb["end"] = round(sb["end"] + pad, 3); sb["words"] = [round(x + pad, 3) for x in sb["words"]]
+    dur = len(a) / SR
     audio.append(a); audio.append(np.zeros(int(GAP * SR), dtype=np.int16)); offset += dur + GAP
 
-voice = np.concatenate(audio[:-1])
+TAIL = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0   # silence after the last line (for an ending)
+voice = np.concatenate(audio[:-1] + [np.zeros(int(TAIL * SR), dtype=np.int16)])
 with wave.open(f"{out_dir}/{name}-voice.wav", "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(voice.tobytes())
 json.dump({"duration": round(len(voice) / SR, 3), "paras": paras}, open(f"{out_dir}/{name}-timeline.json", "w"), ensure_ascii=False, indent=1)
