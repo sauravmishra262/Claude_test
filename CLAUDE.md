@@ -150,6 +150,12 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
   - **Style:** the owner chose a "mix": the dark, gold-lit look of the reference (relief map dimmed, temples painted in code on black with warm rim light), plus cut-out characters only where a story needs them. `lib/cutout.js` gained `ravana` (ten heads) and `shiva`.
   - **Length:** the owner wanted the same length as the reference (115 s) "to test it". Their energetic take of part 1 alone ran 1:02, so I cut the script by a third; the final voice is 104 s.
   - **Voice:** the owner cannot split one script into parts themselves. Give long scripts already split into Part 1 / Part 2 blocks. The calm voice style was "too slow" and the energetic one "too fast"; the one that worked is "brisk natural pace like telling an exciting secret to a friend".
+- **Owner verdict on both code-drawn map reels (Dec 2026):** "very dull", "not attractive", "I don't understand what you're doing".
+  - The Jyotirlinga reel opened on a dim flooded temple, so viewers couldn't tell what it was about. The reference opens on a close-up of a Jyotirlinga with "Jyotirlinga" written on it. **The first frame must show the topic itself, with the topic word on screen.**
+  - The cut-out Hanuman reel was less vibrant and less expressive than the reference.
+  - My diagnosis: simple shapes drawn in code can't match artist-made or real imagery, however much colour I add.
+  - Options I offered: real free-licence temple photos (Wikimedia) with a gold grade and motion; the owner's AI images, animated by me; or pushing the code style further (won't reach the reference).
+  - I recommended real photos for place videos and AI images for character stories, with 3 sample frames shown first.
 
 ## Money Secrets (finance short reels)
 - This topic has its own chat. Reels so far: UPI (`upi-free-money.html`, built with `lib/reel-kit.js` + `lib/people.js`) and IPL teams (`kahani-reels/ipl-money/`, its own canvas engine).

@@ -53,7 +53,7 @@
   <canvas id="art" width="1080" height="1920"></canvas>
   <div class="ov" id="vig"></div>
   <div class="ov" id="hookbg"></div>
-  <div class="ov" id="hook"><div class="l0"><b>2013 की बाढ़</b><i></i></div><div class="q q1">एक पत्थर ने…</div><div class="q q2">मंदिर बचा लिया! 😳</div></div>
+  <div class="ov" id="hook"><div class="l0"><b>12 ज्योतिर्लिंग</b><i></i></div><div class="q q1">एक पत्थर ने…</div><div class="q q2">मंदिर बचा लिया! 😳</div></div>
   <div class="ov" id="tag"></div>
   <div class="ov" id="card"></div>
   <div class="ov" id="stamp"></div>
@@ -271,9 +271,12 @@ let FACEBOX = [];
 function who(kind, x, y, s, o) { const r = CUT.draw(c, kind, x, y, s, Object.assign({ t: NOWT }, o)); FACEBOX.push([x - r.headR * 1.25, r.headY - r.headR * 1.3, x + r.headR * 1.25, r.headY + r.headR * 1.35]); return r; }
 function shadow(x, y, w) { c.beginPath(); c.ellipse(x, y, w, w * 0.16, 0, 0, 7); c.fillStyle = "rgba(40,20,10,.22)"; c.fill(); }
 // ================================================================== dark, gold-lit places (logical 540x960)
-function night(top = "#0a0818", bot = "#2a160c", stars = 1) { c.fillStyle = lin(0, 960, [top, bot]); c.fillRect(0, 0, W, H);
+function night(top = "#0a0818", bot = "#2a160c", stars = 1) { c.fillStyle = lin(0, 960, [vivid(top, 0), vivid(bot, 1)]); c.fillRect(0, 0, W, H);
   if (stars) { c.fillStyle = "rgba(255,240,210,.7)"; for (let i = 0; i < 45; i++) { c.beginPath(); c.arc((i * 131.7) % 540, (i * 71.3) % 420, 0.8 + (i % 3) * 0.5, 0, 7); c.fill(); } } }
-function rim(x, y, r, a = 0.55) { glow(x, y, r, "rgba(255,190,90,A)", a); }
+function rim(x, y, r, a = 0.55) { glow(x, y, r * 1.25, "rgba(255,170,60,A)", Math.min(1, a * 1.5)); }
+function vivid(hex, bottom) {   // lift the dark scene colours: more saturated, brighter, warm at the bottom
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; const k = bottom ? 2.6 : 2.2;
+  return `rgb(${Math.min(255, Math.round(r * k + (bottom ? 40 : 10)))},${Math.min(255, Math.round(g * k * (bottom ? 0.9 : 1)))},${Math.min(255, Math.round(b * k + (bottom ? 0 : 30)))})`; }
 function stoneTex(x0, y0, w, h, col) { c.save(); c.globalAlpha = 0.12; c.fillStyle = col; for (let i = 0; i < 40; i++) c.fillRect(x0 + ((i * 53) % w), y0 + ((i * 97) % h), 8 + (i % 4) * 4, 2); c.restore(); }
 // a north-Indian (nagara) temple: curved tower with bands and ribs, amalaka, gold kalash, flag; porch with a glowing door
 function shikhara(x, y, s, o = {}) { const st = o.stone || "#e8d6b0", dk = o.dark || "#b89a70", band = o.band || "#c88a40", gold = o.gold || "#ffcf4a";
@@ -374,25 +377,58 @@ let TL = null, SUBS = [], SHOTS = [], NOWT = 0, NOWLT = 0, TAG = null, CARD = nu
 const B = i => TL.paras[i].start, T = (i, f) => TL.paras[i].start + f * (TL.paras[i].end - TL.paras[i].start);
 const N12 = n => Array.from({ length: 12 }, (_, i) => i < n ? 1 : 0);
 const subj = (x0, y0, x1, y1) => FACEBOX.push([x0, y0, x1, y1]);   // keep captions off the main subject too
-function mudBand(pts, w, t, a = 1) {   // a soft stream of muddy flood water along a path, foam streaks moving down it
-  c.save(); c.globalAlpha = a; c.lineCap = "round"; c.lineJoin = "round"; const path = (dx = 0) => { c.beginPath(); c.moveTo(pts[0][0] + dx, pts[0][1]); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0] + dx, pts[i][1]); };
-  path(); c.strokeStyle = "rgba(90,66,44,.55)"; c.lineWidth = w * 1.35; c.stroke(); path(); c.strokeStyle = "rgba(126,98,70,.92)"; c.lineWidth = w; c.stroke();
-  for (const [dx, sp, al] of [[-w * 0.28, 1, 0.55], [0, 1.25, 0.75], [w * 0.28, 0.9, 0.5]]) { path(dx); c.setLineDash([6 + sp * 4, 18 + sp * 10]); c.lineDashOffset = -t * 220 * sp; c.strokeStyle = `rgba(245,232,210,${al})`; c.lineWidth = 2.5; c.stroke(); }
-  c.setLineDash([]); c.restore(); }
+function belLeaf(x, y, s, a) { c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s); for (const r of [-0.7, 0, 0.7]) { c.save(); c.rotate(r); c.beginPath(); c.ellipse(0, -22, 9, 22, 0, 0, 7); c.fillStyle = "#3aa04a"; c.fill(); c.lineWidth = 2; c.strokeStyle = "#1a4a1a"; c.stroke(); c.beginPath(); c.moveTo(0, -2); c.lineTo(0, -40); c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 1.2; c.stroke(); c.restore(); } c.restore(); }
+function marigold(x, y, r) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = "#ff9a1a"; c.fill(); c.beginPath(); c.arc(x, y, r * 0.55, 0, 7); c.fillStyle = "#ffcf2a"; c.fill(); }
+function naga(x, y, s, t) {   // five-hooded snake rising behind the linga
+  c.save(); c.translate(x, y); c.scale(s, s); for (let i = -2; i <= 2; i++) { c.save(); c.rotate(i * 0.32); c.beginPath(); c.moveTo(-14, 0); c.quadraticCurveTo(-30, -120, 0, -150); c.quadraticCurveTo(30, -120, 14, 0); c.closePath(); c.fillStyle = "#2f8a4a"; c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
+    c.beginPath(); c.ellipse(0, -138, 22, 18, 0, 0, 7); c.fillStyle = "#3aa05a"; c.fill(); c.stroke(); c.fillStyle = "#ffe14a"; for (const e of [-1, 1]) { c.beginPath(); c.arc(e * 8, -142, 3.5, 0, 7); c.fill(); }
+    c.beginPath(); c.moveTo(0, -122); c.lineTo(0, -112 + 3 * Math.sin(t * 9 + i)); c.strokeStyle = "#d8262e"; c.lineWidth = 2; c.stroke(); c.restore(); } c.restore(); }
+function jyotiHook(t) {
+  c.fillStyle = lin(0, 960, ["#3a0c30", "#a8240e", "#ff8a1a"]); c.fillRect(0, 0, W, H);
+  for (let i = 0; i < 16; i++) { c.save(); c.translate(270, 600); c.rotate(i / 16 * Math.PI * 2 + t * 0.08); c.beginPath(); c.moveTo(0, 0); c.lineTo(-30, -700); c.lineTo(30, -700); c.closePath(); c.fillStyle = "rgba(255,220,140,.08)"; c.fill(); c.restore(); }
+  glow(270, 600, 360, "rgba(255,230,150,A)", 0.85);
+  for (let s2 = 0; s2 < 2; s2++) for (let i = 0; i < 22; i++) { const x = -10 + i * 27, y = 330 + s2 * 34 + Math.sin(i / 21 * Math.PI) * 70; marigold(x, y, 10); }
+  c.save(); c.beginPath(); c.rect(0, 0, W, 790); c.clip(); trishul(270, 770, 1.0, 1); c.restore();
+  mahakalLinga(270, 820, 3.0, t);
+  for (let i = 0; i < 5; i++) belLeaf(190 + i * 40, 552 - Math.sin(i / 4 * Math.PI) * 18, 0.9, (i - 2) * 0.35);
+  for (let i = 0; i < 9; i++) marigold(110 + i * 40, 860 + (i % 2) * 8, 13);
+  diya(70, 900, 1.6, t, 0); diya(470, 900, 1.6, t, 1);
+  for (let i = 0; i < 18; i++) { const q = (t * 0.25 + i / 18) % 1; c.fillStyle = `rgba(255,240,180,${0.9 * Math.sin(q * Math.PI)})`; c.beginPath(); c.arc((i * 83) % 540, 900 - q * 620, 2.5, 0, 7); c.fill(); }
+  subj(150, 420, 390, 720); }
+function mudBand(pts, w, t, a = 1) {   // flood water as a flowing ribbon: wavy edges, ripples and foam moving down, white splash at the start
+  const P = []; for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 8); for (let k = 0; k < n; k++) P.push([lerp(x0, x1, k / n), lerp(y0, y1, k / n)]); } P.push(pts[pts.length - 1]);
+  let s0 = 0; const L = [], Rr = [], S = [];
+  P.forEach(([x, y], i) => { const [xa, ya] = P[Math.max(0, i - 1)], [xb, yb] = P[Math.min(P.length - 1, i + 1)], dx = xb - xa, dy = yb - ya, d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d; if (i) s0 += Math.hypot(x - P[i - 1][0], y - P[i - 1][1]); S.push(s0);
+    const tp = 0.22 + 0.78 * Math.min(1, s0 / 520), hw = w / 2 * tp * (1 + 0.1 * Math.sin(s0 * 0.07 - t * 9)), hw2 = w / 2 * tp * (1 + 0.1 * Math.sin(s0 * 0.06 - t * 8 + 2)); L.push([x + nx * hw, y + ny * hw]); Rr.push([x - nx * hw2, y - ny * hw2]); });
+  c.save(); c.globalAlpha = a; c.beginPath(); L.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); for (let i = Rr.length - 1; i >= 0; i--) c.lineTo(Rr[i][0], Rr[i][1]); c.closePath();
+  const g = c.createLinearGradient(0, pts[0][1], 0, pts[pts.length - 1][1]); g.addColorStop(0, "rgba(150,124,92,.95)"); g.addColorStop(1, "rgba(104,82,60,.95)"); c.fillStyle = g; c.fill(); c.save(); c.clip();
+  // ripples: short curved light strokes riding down the stream
+  for (let k = 0; k < 40; k++) { const q = ((k * 0.137 + t * 0.55) % 1), idx = Math.floor(q * (P.length - 1)), [x, y] = P[idx], off = Math.sin(k * 2.7) * w * 0.32;
+    const [xa, ya] = P[Math.max(0, idx - 1)], [xb, yb] = P[Math.min(P.length - 1, idx + 1)], dx = xb - xa, dy = yb - ya, d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d, px = x + nx * off, py = y + ny * off;
+    c.beginPath(); c.moveTo(px - nx * 9, py - ny * 9); c.quadraticCurveTo(px + dx / d * 6, py + dy / d * 6, px + nx * 9, py + ny * 9); c.strokeStyle = `rgba(235,222,198,${0.55 * Math.sin(q * Math.PI)})`; c.lineWidth = 2.5; c.lineCap = "round"; c.stroke(); }
+  c.restore();
+  // foam along both edges
+  for (const E of [L, Rr]) { c.beginPath(); E.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.setLineDash([10, 14]); c.lineDashOffset = -t * 140; c.strokeStyle = "rgba(245,238,225,.75)"; c.lineWidth = 3.5; c.lineCap = "round"; c.stroke(); c.setLineDash([]); }
+  c.restore(); }
+function waterSheet(y, t) {   // the flood across the valley floor, flowing sideways
+  c.beginPath(); c.moveTo(-10, 970); for (let x = -10; x <= 560; x += 10) c.lineTo(x, y + 6 * Math.sin(x * 0.04 + t * 5)); c.lineTo(560, 970); c.closePath();
+  c.fillStyle = lin(y, 960, ["rgba(140,114,84,.96)", "rgba(96,76,56,.98)"]); c.fill(); c.strokeStyle = "rgba(245,238,225,.8)"; c.lineWidth = 3; c.stroke();
+  c.strokeStyle = "rgba(235,222,198,.5)"; c.lineWidth = 2.5; c.lineCap = "round"; for (let i = 0; i < 22; i++) { const yy = y + 16 + (i * 37) % (960 - y), x = ((i * 97 + t * 90 * (1 + (i % 3) * 0.3)) % 640) - 50; c.beginPath(); c.moveTo(x, yy); c.quadraticCurveTo(x + 14, yy - 5, x + 30, yy); c.stroke(); } }
 function kedarScene(t, lt, mode) {   // mode: hook | flood | roll | split
   night("#060a18", "#1a1420"); moon(440, 110, 22); snowPeaks();
-  const RX = 270, RY = 500, RR = 132;
-  if (mode === "flood") { const u = ease(seg(lt, 0, 1.2)); for (const [x0, x1, w] of [[90, 60, 80], [450, 500, 84], [300, 420, 60]]) mudBand([[x0, 230], [lerp(x0, x1, 0.5) + 20, 520], [x1, lerp(520, 980, u)]], w, t); }
+  const RX = 270, RY = 500, RR = 132, LEFT = [[150, 250], [120, 420], [70, 600], [20, 820]], RIGHT = [[385, 175], [420, 380], [470, 600], [530, 820]];
+  let sheetY = 760;
+  if (mode === "flood") { const u = ease(seg(lt, 0, 1.4)); mudBand(LEFT, 120, t, u); mudBand(RIGHT, 130, t, u); sheetY = lerp(930, 740, u); }
   else { const k = mode === "roll" ? ease(seg(lt, 0, 1.7)) : 1, x = lerp(80, RX, k), y = lerp(250, RY, k);
-    if (mode === "roll") { for (const [x0, x1, w] of [[40, 30, 70], [490, 520, 76]]) mudBand([[x0, 240], [x0 + 10, 600], [x1, 980]], w, t); }
-    else { mudBand([[RX + 10, 190], [RX + 5, RY - RR + 30]], 90, t); for (const sd of [-1, 1]) mudBand([[RX + sd * 40, RY - RR + 40], [RX + sd * (RR + 40), RY - 10], [RX + sd * 200, 760], [RX + sd * 240, 990]], 90, t); }
+    if (mode === "roll") { mudBand(LEFT, 120, t); mudBand(RIGHT, 130, t); }
+    else { mudBand([[300, 150], [288, 280], [275, RY - RR + 40]], 90, t); for (const sd of [-1, 1]) mudBand([[RX + sd * 70, RY - RR + 60], [RX + sd * 170, RY + 20], [RX + sd * 215, 700], [RX + sd * 250, 900]], 120, t); }
     c.save(); c.translate(x, y); c.rotate((1 - k) * -2.6); c.translate(-x, -y); rock(x, y, RR, mode === "roll" ? 0.3 * k : 1); c.restore(); }
-  c.fillStyle = "#3a3038"; c.fillRect(0, 760, W, 200); kedarTemple(270, 790, 1.15); if (mode !== "flood") rim(270, 520, 240, mode === "roll" ? 0.15 : 0.3); subj(130, 340, 410, 790); }
+  waterSheet(sheetY, t); kedarTemple(270, 800, 1.15); if (mode !== "flood") rim(270, 520, 240, mode === "roll" ? 0.15 : 0.3); subj(130, 340, 410, 800); }
 const MAPSHOT = (from, to, dur = 1.3) => ({ map: 1, run: (lt, t) => { mapState(N12(to + 1).map((a, i) => i === to ? 1 : a * 0.6), N12(to).map((a, i) => i === to - 1 ? seg(lt, 0, dur * 0.65) : a), t); TAG = to; LABELS = PLACES.map((_, i) => i === to ? 1 : 0); FLASH = seg(lt, dur - 0.2, dur); }, cam: lt => glideDive(from, to, lt, dur, 0.62) });
 const ART = (fn, z = [1, 1.06]) => ({ art: (lt, t) => { fn(lt, t); FLASH = Math.max(FLASH, 0.7 * (1 - seg(lt, 0, 0.3)) * (FIRSTCUT ? 1 : 0)); }, zoom: z });
 let FIRSTCUT = 0;
 const SHOTDEFS = () => [
-  [0, ART((lt, t) => kedarScene(t, lt, "hook"), [1.0, 1.04])],
+  [0, ART((lt, t) => jyotiHook(t), [1.0, 1.05])],
   // the promise: twelve beams switch on, one after another
   [B(1), { map: 1, run: (lt, t) => { mapState(PLACES.map((_, i) => seg(t, T(1, 0.05 + i * 0.05), T(1, 0.05 + i * 0.05) + 0.3)), [], t); STAMP = t > T(1, 0.68) ? ["12 रहस्य", seg(t, T(1, 0.68), T(1, 0.68) + 0.3)] : null; },
     cam: lt => { const [p, l] = OVER(); return [p.add(v(0, -lt * 1.0, -lt * 0.5)), l]; } }],
@@ -407,7 +443,7 @@ const SHOTDEFS = () => [
     subj(90, 200, 220, 650); TAG = 0; CARD = ["बाण स्तंभ पर लिखा है", "यहाँ से दक्षिण ध्रुव तक कोई ज़मीन नहीं"]; })],
   // 2: Mallikarjuna: linga + Shakti together
   [B(4), MAPSHOT(0, 1)],
-  [B(4) + 1.3, ART((lt, t) => { night("#0a0814", "#22120a"); gopuram(270, 600, 1.25); forest(t, "#0b1a10"); rim(270, 640, 260, 0.6); lingam(160, 820, 1.5, 0.7); devi(390, 820, 1.45); subj(80, 520, 470, 800); TAG = 1; if (lt > 0.6) CARD = ["तथ्य", "ज्योतिर्लिंग + शक्तिपीठ, एक साथ"]; })],
+  [B(4) + 1.3, ART((lt, t) => { night("#0a0814", "#22120a"); gopuram(270, 470, 1.1); forest(t, "#0b1a10"); c.fillStyle = "#0b1a10"; c.fillRect(0, 640, W, 320); rim(270, 560, 260, 0.6); lingam(160, 665, 1.45, 0.7); devi(390, 665, 1.4); subj(60, 440, 480, 670); TAG = 1; if (lt > 0.6) CARD = ["तथ्य", "ज्योतिर्लिंग + शक्तिपीठ, एक साथ"]; })],
   // 3: Mahakal: south-facing, then the bhasma aarti
   [B(5), MAPSHOT(1, 2)],
   [B(5) + 1.3, ART((lt, t) => { night("#0a0610", "#24100a", 0); rim(270, 560, 300, 0.6); mahakalLinga(270, 700, 1.9, t); compass(440, 330, 46, t); subj(130, 450, 410, 720); TAG = 2; CARD = ["तथ्य", "बारह में अकेला दक्षिणमुखी"]; }, [1.06, 1.0])],
@@ -418,7 +454,7 @@ const SHOTDEFS = () => [
   // 5: Vaidyanath: Ravana carries the linga… and has to set it down
   [B(7), MAPSHOT(3, 4)],
   [B(7) + 1.3, ART((lt, t) => { night("#140a1c", "#3a1a10"); ridge(640, 60, 6, "#2a1a20", null, 2); c.fillStyle = "#2a1810"; c.fillRect(0, 760, W, 200); rim(270, 560, 260, 0.4);
-    let hp; who("ravana", 270, 900, 135, { face: "smile", pose: "hold", look: 0.3, hands: h => hp = h }); lingam((hp[0][0] + hp[1][0]) / 2, hp[0][1] + 30, 0.7, 0.6); TAG = 4; CARD = ["कथा", "रावण इसे लंका ले जा रहा था"]; })],
+    let hp; who("ravana", 270, 900, 135, { face: "smile", pose: "hold", look: 0.3, hands: h => hp = h }); const lx = (hp[0][0] + hp[1][0]) / 2, ly = hp[0][1] + 30; lingam(lx, ly, 0.7, 0.6); subj(lx - 60, ly - 90, lx + 60, ly + 10); TAG = 4; CARD = ["कथा", "रावण इसे लंका ले जा रहा था"]; })],
   [T(7, 0.6), ART((lt, t) => { night("#140a1c", "#3a1a10"); ridge(640, 60, 6, "#2a1a20", null, 2); c.fillStyle = "#2a1810"; c.fillRect(0, 760, W, 200); rim(120, 760, 200, 0.6);
     lingam(120, 820, 1.0, 0.9); subj(50, 680, 200, 820); who("ravana", 340, 900, 112, { face: "shock", pose: "open", look: -1 }); TAG = 4; CARD = ["कथा", "ज़मीन पर रखा… तो यहीं रह गया"]; })],
   // 6: Bhimashankar: forest, the river's source
@@ -454,7 +490,7 @@ const SHOTDEFS = () => [
   [B(17) + 1.4, ART((lt, t) => { ellora(t); rim(270, 560, 260, 0.6); shikhara(270, 780, 0.95, { stone: "#c0603a", dark: "#8a3a22", band: "#e89a5a" }); subj(160, 300, 380, 780); TAG = 11; CARD = ["तथ्य", "एलोरा की गुफाओं के पास"]; })],
   // ending: all twelve, the route complete, "? / 12"
   [B(18), { map: 1, run: (lt, t) => { mapState(N12(12), N12(11), t); STAMP = ["? / 12", seg(lt, 0.3, 0.6)]; }, cam: lt => { const [p, l] = OVER(); return [p.add(v(0, 3 - lt * 0.6, 3)), l]; } }],
-  [TL.duration - 0.55, ART((lt, t) => kedarScene(t, lt, "hook"), [1.0, 1.0])],
+  [TL.duration - 0.55, ART((lt, t) => jyotiHook(t), [1.0, 1.0])],
 ];
 const KEY = /^(एक|दो|तीन|चार|पाँच|छह|सात|आठ|नौ|दस|ग्यारह|बारह|2013|पत्थर|चट्टान|भीम|शिला|ॐ|रावण|त्रिशूल|सोने|भस्म|दक्षिण|ध्रुव|शक्तिपीठ|पच्चीस|फॉलो|सोमनाथ|मल्लिकार्जुन|महाकाल|ओंकारेश्वर|वैद्यनाथ|भीमाशंकर|रामेश्वरम|नागेश्वर|काशी|विश्वनाथ|त्र्यंबकेश्वर|केदारनाथ|घृष्णेश्वर|ज्योतिर्लिंग|ज्योतिर्लिंगों|रहस्य)/;
 const isKey = w => KEY.test(w.replace(/^[^\u0900-\u097F0-9ॐ]+/, ""));
