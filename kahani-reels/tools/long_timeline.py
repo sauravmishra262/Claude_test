@@ -50,7 +50,7 @@ for p in parts:
     chunks = speech_chunks(p["file"], dur)
     for para in p["paras"]:
         s0, s1 = para["span"]
-        sp = [(max(a0, s0), min(a1, s1)) for a0, a1 in chunks if a1 > s0 and a0 < s1]
+        sp = [(max(a0, s0), min(a1, s1)) for a0, a1 in chunks if a1 > s0 and a0 < s1] or [(s0, s1)]   # quiet speech: spread evenly
         total = sum(b - a_ for a_, b in sp) or (s1 - s0)
         def at(frac):                                # fraction of the spoken time -> real time in the part
             need = frac * total
