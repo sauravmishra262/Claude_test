@@ -108,6 +108,21 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
   - **Calm frames:** 1–3 characters, centred, with lots of space. Each background shows the place at a glance (one landmark: the sun, a cave, Lanka, a snowy mountain). No bursts, flashes or effects over faces; only gentle drifting leaves or petals in the background. The motion is soft camera drift and small bounces.
   - **Pace:** a new picture about every 2 s, using soft cuts. A narrator character opens and closes the reel, so it loops.
 
+- **Reference reel 2, praised for its storytelling and maps (Dec 2026, competitor "12 Jyotirlingas, not one alike", 115 s, English, dark 3D with gold lighting):**
+  - **Story structure:**
+    1. **Open loop at second 0:** a close-up of an empty hollow ("You're looking at a Jyotirlinga. Can't see it? Hold that thought."). It is only paid off at item 8 ("Remember the one you couldn't see? Trimbakeshwar").
+    2. **One-line promise at 5 s:** "There are twelve… and not one looks the same", with a stamped "NOT ONE ALIKE".
+    3. **Countdown list:** a top-left tag "3 OF 12 · MAHAKAL" with a small source line under it ("3D model · from darshan photos"), so the viewer always knows how far there is to go.
+    4. **Each item is about 8 s:** fly on the map, then the place, then one surprising fact, then proof. The proof is a real 1960 photo, a 1910 British record quote card, a painting, or a "no camera allowed" icon, each with a small red "REAL PHOTO / LEGEND / TRADITION" tag.
+    5. **A teaser before the mid-video follow ask:** "And number nine… is BROKEN" + "FOLLOW so you see all twelve".
+    6. **The end repeats the promise** ("Twelve lingas. Not one alike") and asks a question that brings comments ("How many have YOU seen? Comment your NUMBER", "?/12").
+  - **Map movement:** a dark 3D relief map of India, tilted like a globe in space with a vignette.
+    - Every place is a vertical beam of light with a small serif label (name + state).
+    - A gold line draws from the last place to the next, so the route builds up as the story goes.
+    - The camera glides and tilts to the new beam, then dives down into it; a bright flash through the beam is the cut into the place.
+    - Between items it pulls back out to the map, so the viewer feels the journey.
+  - **Captions:** the whole sentence (2 lines) shows at once, dimmed. Words light up white as they are spoken, and key words are in orange-gold caps. They sit lower-middle on a soft dark band, never on the subject. Visuals are one object per shot, centred, with slow push-ins and warm light on black.
+
 ## Money Secrets (finance short reels)
 - This topic has its own chat. Reels so far: UPI (`upi-free-money.html`, built with `lib/reel-kit.js` + `lib/people.js`) and IPL teams (`kahani-reels/ipl-money/`, its own canvas engine).
 - Lessons from the IPL reel (Dec 2026): it needs **people**: cartoon characters acting out each money source, like the UPI reel, not only motion graphics. Static scenes were called "very basic". The fix with snap zooms, whip pans, shakes, extra characters and pop-up labels was "too busy, texts haywire". What was delivered: one or two slow camera moves per scene, soft cross-fades, few props, and one fixed caption card in the centre safe zone with yellow keywords.
