@@ -5,9 +5,11 @@
 <title>12 ज्योतिर्लिंग: sample (16:9)</title>
 <!-- Sample for the 12 Jyotirlinga long video (16:9, 960x540 page -> 1920x1080).
      Everything on screen is made in code, plus only out-of-copyright proof photos (over 100 years old), so it is safe to monetize.
-     0-5 s   OPEN:    a glowing stone Jyotirlinga in a dark sanctum, title "12 ज्योतिर्लिंग" (topic shown with its word on frame 1).
-     5-14 s  MAP:     dark relief map of India on a globe in space (Jyotirlinga reference): 12 beams rise, glide to Somnath, dive, flash.
-     14-22 s SOMNATH: the temple built in 3D at dusk by the sea, counter 1/12, then the 1869 photo of the ruins as a proof card. -->
+     0-7.2 s   PILLAR:  the earth cracks and an endless pillar of fire bursts out (Lingodbhava); Brahma flies up as a swan, Vishnu digs down as a boar.
+     7.2-13.2  MONTAGE: 4 fast cuts with one strange fact each (Mahakal ash aarti, Somnath broken again and again, the Om island, Trimbak's hidden linga).
+     13.2-24   MAP:     12 bolts of light strike India on a dark globe, the title lands, then glide to Somnath, dive, flash (Jyotirlinga reference).
+     24-32     SOMNATH: the temple built in 3D at dusk by the sea, counter 1/12, then the 1869 photo of the ruins as a proof card.
+     The old calm opening (linga + diyas) is still in the page and is reused for the montage cuts. Sound: tools/jyoti_sfx.py. -->
 <style>
   @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
   @font-face { font-family: "Rozha"; src: url("assets/fonts/RozhaOne-Regular.ttf"); }
@@ -31,6 +33,10 @@
   .pl small { display: block; font-size: 12px; color: #e8c890; margin-top: 3px; letter-spacing: .3px; }
   .pl.big { font-size: 30px; color: #ffe29a; }
   .pl.big small { font-size: 16px; }
+  #mlab { left: 0; right: 0; top: 352px; text-align: center; }
+  #mlab .tg { display: inline-block; background: linear-gradient(#c8202a, #8a0a1a); border: 2px solid #ffd84a; color: #fff; font-weight: 800; font-size: 24px; padding: 2px 16px 0; border-radius: 6px; transform: rotate(-3deg); box-shadow: 0 3px 0 #2a0a10; }
+  #mlab .fx { margin-top: 4px; font-weight: 800; font-size: 50px; line-height: 1.05; color: #ffe14a; white-space: nowrap;
+    text-shadow: 0 4px 0 #3a0a10, 0 -2px 0 #3a0a10, 3px 0 0 #3a0a10, -3px 0 0 #3a0a10, 3px 3px 0 #3a0a10, -3px 3px 0 #3a0a10, 0 0 24px rgba(0,0,0,.8); }
   #proof { left: 22px; top: 18px; width: 300px; padding: 10px 10px 8px; background: #f6ead0; border-radius: 3px; box-shadow: 0 8px 24px rgba(0,0,0,.55); transform-origin: 30% 0; }
   #proof img { display: block; width: 100%; filter: sepia(.25) contrast(1.05); }
   #proof .tag { position: absolute; left: -8px; top: -10px; background: #c0201e; color: #fff; font-weight: 800; font-size: 15px; padding: 2px 10px 0; border-radius: 3px; box-shadow: 0 2px 0 #5a0a0a; transform: rotate(-4deg); }
@@ -43,7 +49,8 @@
   <canvas id="gl"></canvas>
   <div class="ov" id="vig"></div>
   <canvas class="ov" id="grain" width="480" height="270"></canvas>
-  <div class="ov" id="hook"><div class="t1">12 ज्योतिर्लिंग</div><div class="t2">…और एक भी <b>एक जैसा नहीं!</b></div></div>
+  <div class="ov" id="hook"><div class="t1">12 ज्योतिर्लिंग</div><div class="t2">…और हर एक का <b>राज़ अलग!</b></div></div>
+  <div class="ov" id="mlab"><div class="tg"></div><div class="fx"></div></div>
   <div class="ov" id="proof"><span class="tag">असली फोटो · 1869</span><img src="assets/jyotirlinga/proof/somnath-1869.jpg"><div class="cap">खंडहर बना सोमनाथ, 1869</div><div class="cr">फोटो: D. H. Sykes, 1869 · Public domain</div></div>
   <div class="ov" id="flash"></div>
 </div>
@@ -90,7 +97,7 @@ function stoneTex(base, dark, light, rows = 8, carve = false) { return canvasTex
 const S1 = new THREE.Scene(); S1.background = new THREE.Color(0x0c0822); S1.fog = new THREE.Fog(0x140a2a, 10, 24);
 { const pm = new THREE.PMREMGenerator(renderer); S1.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; S1.environmentIntensity = 0.55; }
 const C1 = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
-const OPEN = {};
+const OPEN = { lg: [] };
 {
   const floorT = canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#2a1e3a"; g.fillRect(0, 0, w, h); strokes(g, w, h, ["#3a2a4e", "#1a1228", "#4a3660"], 400, 60, 12);
     g.strokeStyle = "rgba(0,0,0,.5)"; g.lineWidth = 4; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, h); g.moveTo(0, i * 128); g.lineTo(w, i * 128); g.stroke(); } grainIt(g, w, h); }, 6, 6);
@@ -112,17 +119,17 @@ const OPEN = {};
     g.fillStyle = "#f4ecdc"; for (let i = 0; i < 3; i++) { g.beginPath(); g.roundRect(w / 2 - 150, 170 + i * 34, 300, 18, 9); g.fill(); }
     g.fillStyle = "#d4141a"; g.beginPath(); g.arc(w / 2, 205, 15, 0, 7); g.fill(); g.fillStyle = "#ffb020"; g.beginPath(); g.ellipse(w / 2, 150, 9, 15, 0, 0, 7); g.fill(); grainIt(g, w, h, 0.06); }, 1, 1);
   const lp = []; for (let i = 0; i <= 10; i++) lp.push(new THREE.Vector2(0.62, 0.7 + i * 0.12)); for (let i = 1; i <= 14; i++) { const a = i / 14 * Math.PI / 2; lp.push(new THREE.Vector2(0.62 * Math.cos(a), 1.9 + 0.66 * Math.sin(a))); }
-  const linga = new THREE.Mesh(new THREE.LatheGeometry(lp, 64), new THREE.MeshStandardMaterial({ map: lt, roughness: 0.18, metalness: 0.35 })); linga.rotation.y = Math.PI; linga.castShadow = true; S1.add(linga);
+  const linga = new THREE.Mesh(new THREE.LatheGeometry(lp, 64), new THREE.MeshStandardMaterial({ map: lt, roughness: 0.18, metalness: 0.35 })); linga.rotation.y = Math.PI; linga.castShadow = true; S1.add(linga); OPEN.lg.push(linga);
   // marigold garland round the linga, plus one hanging loop in front
   const mg = new THREE.SphereGeometry(0.075, 8, 6), cols = [0xffa010, 0xffd020, 0xff7a10];
   for (let i = 0; i < 46; i++) { const a = i / 46 * Math.PI * 2; const m = new THREE.Mesh(mg, new THREE.MeshStandardMaterial({ color: cols[i % 3], roughness: 0.8, emissive: cols[i % 3], emissiveIntensity: 0.15 }));
-    m.position.set(Math.sin(a) * 0.68, 1.02 + 0.03 * Math.sin(a * 5), Math.cos(a) * 0.68); S1.add(m); }
+    m.position.set(Math.sin(a) * 0.68, 1.02 + 0.03 * Math.sin(a * 5), Math.cos(a) * 0.68); S1.add(m); OPEN.lg.push(m); }
   for (let i = 0; i <= 26; i++) { const u = i / 26, a = lerp(-1.1, 1.1, u); const m = new THREE.Mesh(mg, new THREE.MeshStandardMaterial({ color: cols[i % 3], roughness: 0.8, emissive: cols[i % 3], emissiveIntensity: 0.15 }));
-    m.position.set(Math.sin(a) * 0.72, 1.0 - 0.42 * Math.sin(Math.PI * u), Math.cos(a) * 0.72 + 0.05); S1.add(m); }
+    m.position.set(Math.sin(a) * 0.72, 1.0 - 0.42 * Math.sin(Math.PI * u), Math.cos(a) * 0.72 + 0.05); S1.add(m); OPEN.lg.push(m); }
   // bilva leaves (three-part) on top and flowers on the base
   const leafSh = new THREE.Shape(); leafSh.moveTo(0, 0); leafSh.quadraticCurveTo(0.12, 0.16, 0, 0.36); leafSh.quadraticCurveTo(-0.12, 0.16, 0, 0);
   const leafG = new THREE.ShapeGeometry(leafSh), leafM = new THREE.MeshStandardMaterial({ color: 0x3e9a3a, side: THREE.DoubleSide, roughness: 0.6 });
-  for (const r of [-0.7, 0, 0.7]) { const l = new THREE.Mesh(leafG, leafM); l.position.set(0, 2.53, 0.1); l.rotation.set(-1.1, 0, r); S1.add(l); }
+  for (const r of [-0.7, 0, 0.7]) { const l = new THREE.Mesh(leafG, leafM); l.position.set(0, 2.53, 0.1); l.rotation.set(-1.1, 0, r); S1.add(l); OPEN.lg.push(l); }
   for (let i = 0; i < 16; i++) { const a = rnd() * Math.PI * 2, r = 0.95 + rnd() * 0.5; const f = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 5), new THREE.MeshStandardMaterial({ color: [0xe01830, 0xffffff, 0xffa010][i % 3], roughness: 0.7 }));
     f.scale.y = 0.6; f.position.set(Math.sin(a) * r, 0.76, Math.cos(a) * r); S1.add(f); }
   // brass diyas in an arc in front, each with a flame
@@ -223,23 +230,30 @@ function mapState(beams, routes, t) {
 }
 const labelEls = PLACES.map(p => { const e = document.createElement("div"); e.className = "ov pl"; e.innerHTML = `${p.n}<small>${p.st}</small>`; stage.insertBefore(e, $("hook")); return e; });
 const PL = i => geo(PLACES[i].lo, PLACES[i].la);
-function renderMap(u, t) {   // u = seconds into the map scene (0..9)
+const STRIKE = addSprite(S2, glowTex("255,255,240", "255,200,90"), 8, v(0, 0, 0), 0);
+const SB = i => 0.5 + i * 0.3;   // when bolt i strikes (map-scene seconds)
+function renderMap(u, t) {   // u = seconds into the map scene (0..10.8)
   const C = geo(81, 22);
-  const wide = [C.clone().add(v(0, 37, 25)), C.clone().add(v(0, -1.5, -1))];
+  const k0 = ease(seg(u, 0, 5.3));
+  const wide = [C.clone().add(v(lerp(-14, 0, k0), lerp(70, 37, k0), lerp(30, 25, k0))), C.clone().add(v(0, -1.5, -1))];
   const P0 = PL(0), above = [P0.clone().add(v(-2, 15, 12)), P0.clone().add(v(0, 0, -1.5))], dive = [P0.clone().add(v(0, 1.3, 1.1)), P0.clone().add(v(0, 0.6, 0))];
-  const kz = seg(u, 0, 3.2), kg = ease(seg(u, 3.2, 6.4)), kd = easeIn(seg(u, 6.4, 8.8));
-  const pos = wide[0].clone().add(v(0, -3 * kz, -3 * kz)).lerp(above[0], kg).lerp(dive[0], kd * 0.94), look = wide[1].clone().lerp(above[1], kg).lerp(dive[1], kd);
+  const kg = ease(seg(u, 5.3, 8.3)), kd = easeIn(seg(u, 8.3, 10.7));
+  const pos = wide[0].clone().lerp(above[0], kg).lerp(dive[0], kd * 0.94), look = wide[1].clone().lerp(above[1], kg).lerp(dive[1], kd);
+  let shake = 0; PLACES.forEach((p, i) => { const d = u - SB(i); if (d > 0) shake += 0.35 * Math.exp(-d * 9); });
+  pos.x += Math.sin(t * 57) * shake; pos.y += Math.cos(t * 49) * shake;
   C2.fov = 38 - 6 * kd; C2.updateProjectionMatrix(); C2.position.copy(pos); C2.lookAt(look); C2.updateMatrixWorld();
-  const rise = i => seg(u, 0.3 + i * 0.16, 0.9 + i * 0.16);
-  mapState(PLACES.map((p, i) => i === 0 ? Math.max(rise(0) * 0.55, 0.55 + 0.45 * seg(u, 4.5, 5.5)) : rise(i) * lerp(0.55, 0.3, kg)), [], t);
+  const hit = i => u >= SB(i) ? 1 : 0, burst = i => u >= SB(i) ? 1.6 * Math.exp(-(u - SB(i)) * 4) : 0;
+  mapState(PLACES.map((p, i) => i === 0 ? hit(0) * Math.max(0.55 + burst(0), 0.55 + 0.45 * seg(u, 6.5, 7.5)) : hit(i) * (lerp(0.55, 0.3, kg) + burst(i))), [], t);
+  let last = -1; PLACES.forEach((p, i) => { if (u >= SB(i)) last = i; });
+  if (last >= 0 && u - SB(last) < 0.5) { const d = u - SB(last); STRIKE.position.copy(geo(PLACES[last].lo, PLACES[last].la, 0.4)); STRIKE.scale.setScalar(3 + d * 18); STRIKE.material.opacity = Math.exp(-d * 6); } else STRIKE.material.opacity = 0;
   renderer.render(S2, C2);
   labelEls.forEach((e, i) => { const pp = geo(PLACES[i].lo, PLACES[i].la, 0.3).project(C2), x = (pp.x + 1) / 2 * W, y = (1 - pp.y) / 2 * H - 12;
     const left = [7, 5, 9, 2].includes(i) && kg < 0.5, big = i === 0 && kg > 0.4;
     e.style.left = (x + (left ? -10 : 10)).toFixed(0) + "px"; e.style.top = y.toFixed(0) + "px"; e.style.transform = left ? "translateX(-100%)" : "translateY(-50%)"; e.style.textAlign = left ? "right" : "left";
-    e.className = "ov pl" + (big ? " big" : ""); e.querySelector("small").style.display = big || kg < 0.3 ? "block" : "none";
-    const show = i === 0 ? rise(0) : rise(i) * (1 - seg(u, 3.6, 4.6));
+    e.className = "ov pl" + (big ? " big" : ""); e.querySelector("small").style.display = big ? "block" : "none";
+    const show = seg(u, SB(i), SB(i) + 0.3) * (i === 0 ? 1 : 1 - seg(u, 5.6, 6.4)) * (1 - seg(u, 3.7, 3.9) * (1 - seg(u, 5.6, 6.0)));
     e.style.opacity = (x < 10 || x > 950 || y < 10 || y > 530 || kd > 0.55) ? 0 : show; });
-  $("flash").style.opacity = seg(u, 8.1, 8.9);
+  $("flash").style.opacity = seg(u, 10.0, 10.8);
 }
 const hideLabels = () => labelEls.forEach(e => e.style.opacity = 0);
 
@@ -345,23 +359,220 @@ function renderSomnath(u, t) {   // u = seconds into the scene
   renderer.render(S3, C3);
 }
 
+// ================================================================== 4. PILLAR: the endless pillar of fire (Lingodbhava)
+const S4 = new THREE.Scene(); S4.background = new THREE.Color(0x05030f);
+const C4 = new THREE.PerspectiveCamera(42, W / H, 0.1, 3000);
+const PIL = {};
+{
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+    uniforms: { top: { value: new THREE.Color(0x05030f) }, low: { value: new THREE.Color(0x2a0e3a) } },
+    vertexShader: "varying vec3 d; void main(){ d = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
+    fragmentShader: "uniform vec3 top, low; varying vec3 d; void main(){ vec3 c = mix(low, top, smoothstep(-0.1, 0.5, abs(d.y))); gl_FragColor = vec4(c, 1.0);\n#include <colorspace_fragment>\n}" }));
+  S4.add(sky);
+  { const n = 2500, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const th = rnd() * Math.PI * 2, ph = Math.acos(rnd() * 2 - 1), r = 1400; p.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)], i * 3); }
+    S4.add(new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(p, 3)), new THREE.PointsMaterial({ color: 0xd8dcff, size: 2, sizeAttenuation: false, transparent: true, opacity: 0.85 }))); }
+  // the ground: dark rock plain with far ridges
+  const rockT = canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#1c1424"; g.fillRect(0, 0, w, h); strokes(g, w, h, ["#2a2036", "#120c18", "#342844"], 500, 40, 14); grainIt(g, w, h, 0.12); }, 40, 40);
+  const gg = new THREE.PlaneGeometry(1200, 1200, 160, 160).rotateX(-Math.PI / 2); { const P = gg.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), r = Math.hypot(x, z);
+    P.setY(i, r < 30 ? 0 : (Math.sin(x * 0.03) * Math.cos(z * 0.025) * 6 + Math.sin(x * 0.011 + 2) * 14) * Math.min(1, (r - 30) / 120)); } gg.computeVertexNormals(); }
+  PIL.ground = new THREE.Mesh(gg, new THREE.MeshStandardMaterial({ map: rockT, roughness: 1 })); S4.add(PIL.ground);
+  // glowing cracks that race out from the centre
+  PIL.crackT = canvasTex(1024, 1024, (g, w, h) => { g.translate(512, 512); g.lineCap = "round";
+    for (let k = 0; k < 14; k++) { let a = k / 14 * Math.PI * 2 + rnd() * 0.3, x = 0, y = 0; g.beginPath(); g.moveTo(0, 0);
+      for (let s = 0; s < 22; s++) { a += (rnd() - 0.5) * 0.7; x += Math.cos(a) * 22; y += Math.sin(a) * 22; g.lineTo(x, y); }
+      for (const [lw, c] of [[16, "rgba(255,120,20,.35)"], [7, "rgba(255,190,60,.9)"], [2.5, "rgba(255,250,220,1)"]]) { g.lineWidth = lw; g.strokeStyle = c; g.stroke(); } } }, 1, 1);
+  PIL.crackT.wrapS = PIL.crackT.wrapT = THREE.ClampToEdgeWrapping;
+  PIL.crack = new THREE.Mesh(new THREE.PlaneGeometry(120, 120).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: PIL.crackT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); PIL.crack.position.y = 0.15; S4.add(PIL.crack);
+  // the pillar: a fire shader on a long open cylinder, a white-hot core, and a wide glow
+  const fireMat = (r0, inner) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    uniforms: { t: { value: 0 }, op: { value: 1 } },
+    vertexShader: "varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalMatrix * normal; vV = -mv.xyz; gl_Position = projectionMatrix * mv; }",
+    fragmentShader: `uniform float t, op; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+      void main(){ float fr = abs(dot(normalize(vN), normalize(vV))); vec2 p = vec2(vUv.x * 12.0, vUv.y * 400.0 - t * 9.0);
+        float q = n(p) * 0.55 + n(p * 2.3 + 7.0) * 0.3 + n(p * 5.1 + 3.0) * 0.15; float body = ${inner ? "pow(fr, 1.5)" : "pow(fr, 2.5) * 0.8"};
+        vec3 c = mix(vec3(1.0, 0.22, 0.02), vec3(1.0, 0.78, 0.3), q); c = mix(c, vec3(1.0, 0.95, 0.8), pow(fr, 10.0) * ${inner ? "0.8" : "0.2"});
+        gl_FragColor = vec4(c, op * body * (0.2 + 1.2 * q * q)); }` });
+  PIL.g = new THREE.Group(); S4.add(PIL.g);
+  PIL.mats = [fireMat(5, false), fireMat(2.6, true)];
+  PIL.g.add(new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 2400, 48, 1, true), PIL.mats[0]), new THREE.Mesh(new THREE.CylinderGeometry(2.8, 2.8, 2400, 48, 1, true), PIL.mats[1]));
+  PIL.core = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 2400, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe0a0, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false })); PIL.g.add(PIL.core);
+  PIL.base = addSprite(S4, glowTex("255,240,200", "255,120,30"), 70, v(0, 2, 0), 1);
+  PIL.ring = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 96).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffc060, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); PIL.ring.position.y = 0.4; S4.add(PIL.ring);
+  PIL.glows = []; for (let i = 0; i < 24; i++) PIL.glows.push(addSprite(S4, glowTex("255,200,120", "255,90,20"), 34, v(0, (i - 12) * 40, 0), 0.5));
+  // sparks rising around the pillar
+  const n = 700, p = new Float32Array(n * 3); PIL.sp0 = []; for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, r = 6 + rnd() * 22; PIL.sp0.push([Math.cos(a) * r, rnd(), Math.sin(a) * r, 8 + rnd() * 30]); }
+  PIL.sparks = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(p, 3)), new THREE.PointsMaterial({ map: GLOW, color: 0xffb050, size: 1.6, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); S4.add(PIL.sparks);
+  // clouds (seen while flying up) and rocks (seen while digging down)
+  const cloudT = glowTex("255,220,230", "180,120,200");
+  PIL.clouds = []; for (let i = 0; i < 40; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudT, transparent: true, opacity: 0.22, depthWrite: false })); sp.scale.set(60 + rnd() * 60, 30 + rnd() * 20, 1);
+    const a = rnd() * Math.PI * 2, r = 20 + rnd() * 90; sp.userData = [Math.cos(a) * r, 120 + rnd() * 700, Math.sin(a) * r]; S4.add(sp); PIL.clouds.push(sp); }
+  const rockM = new THREE.MeshStandardMaterial({ color: 0x3a2e48, roughness: 1, flatShading: true, emissive: 0x401800, emissiveIntensity: 0.4 });
+  PIL.rocks = []; for (let i = 0; i < 120; i++) { const m = new THREE.Mesh(new THREE.DodecahedronGeometry(1 + rnd() * 4, 0), rockM); const a = rnd() * Math.PI * 2, r = 10 + rnd() * 70;
+    m.userData = [Math.cos(a) * r, -40 - rnd() * 800, Math.sin(a) * r, rnd() * 6]; S4.add(m); PIL.rocks.push(m); }
+  // Brahma as the golden swan (hamsa)
+  const gold = new THREE.MeshStandardMaterial({ color: 0xfff2d8, roughness: 0.4, metalness: 0.2, emissive: 0xffb040, emissiveIntensity: 0.35 });
+  PIL.swan = new THREE.Group(); S4.add(PIL.swan);
+  { const body = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), gold); body.scale.set(1.6, 0.85, 0.9); PIL.swan.add(body);
+    const neck = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([v(1.2, 0.3, 0), v(2.0, 1.2, 0), v(2.1, 2.2, 0), v(2.6, 2.7, 0)]), 20, 0.22, 10), gold); PIL.swan.add(neck);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 12), gold); head.position.set(2.7, 2.75, 0); PIL.swan.add(head);
+    const beak = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.6, 10), new THREE.MeshStandardMaterial({ color: 0xff8a10, emissive: 0xff5a00, emissiveIntensity: 0.4 })); beak.rotation.z = -Math.PI / 2; beak.position.set(3.15, 2.72, 0); PIL.swan.add(beak);
+    for (const s of [-1, 1]) { const eye = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), new THREE.MeshBasicMaterial({ color: 0x101010 })); eye.position.set(2.85, 2.88, s * 0.3); PIL.swan.add(eye); }
+    const wsh = new THREE.Shape(); wsh.moveTo(0, 0); wsh.quadraticCurveTo(1.2, 1.6, 0.2, 4.2); wsh.quadraticCurveTo(-0.6, 3.0, -1.4, 3.6); wsh.quadraticCurveTo(-1.2, 1.6, -1.6, 0.4); wsh.lineTo(0, 0);
+    PIL.wings = [-1, 1].map(s => { const w = new THREE.Mesh(new THREE.ShapeGeometry(wsh, 12), new THREE.MeshStandardMaterial({ color: 0xfff6e8, side: THREE.DoubleSide, emissive: 0xffa030, emissiveIntensity: 0.3, roughness: 0.5 }));
+      const pv = new THREE.Group(); pv.position.set(0.2, 0.4, s * 0.5); w.rotation.x = s * Math.PI / 2; pv.add(w); PIL.swan.add(pv); return [pv, s]; });
+    PIL.swan.add(addSprite(PIL.swan, glowTex("255,230,160", "255,160,40"), 12, v(0, 0.5, 0), 0.55)); }
+  // Vishnu as the boar (Varaha), blue with a gold glow, digging down head first
+  const blue = new THREE.MeshStandardMaterial({ color: 0x3a70e8, roughness: 0.45, emissive: 0x1a3aa0, emissiveIntensity: 0.55 });
+  PIL.boar = new THREE.Group(); S4.add(PIL.boar);
+  { const body = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), blue); body.scale.set(2.0, 1.25, 1.2); PIL.boar.add(body);
+    const head = new THREE.Mesh(new THREE.ConeGeometry(0.95, 2.0, 20), blue); head.rotation.z = -Math.PI / 2; head.position.set(2.5, 0.2, 0); PIL.boar.add(head);
+    const snout = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.2, 16), new THREE.MeshStandardMaterial({ color: 0x7a90d0 })); snout.rotation.z = Math.PI / 2; snout.position.set(3.5, 0.2, 0); PIL.boar.add(snout);
+    const ivory = new THREE.MeshStandardMaterial({ color: 0xfff8e8, emissive: 0xffe0a0, emissiveIntensity: 0.4 });
+    for (const s of [-1, 1]) { const tk = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.9, 8), ivory); tk.position.set(3.0, -0.25, s * 0.4); tk.rotation.set(0, 0, -0.5); PIL.boar.add(tk);
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.6, 8), blue); ear.position.set(1.7, 1.0, s * 0.55); ear.rotation.z = -0.4; PIL.boar.add(ear);
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), new THREE.MeshBasicMaterial({ color: 0xfff0a0 })); eye.position.set(2.3, 0.6, s * 0.5); PIL.boar.add(eye);
+      for (const fx of [-1, 1]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.18, 1.4, 10), blue); leg.position.set(fx * 1.1, -1.2, s * 0.6); PIL.boar.add(leg); } }
+    const crown = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.8, 12), new THREE.MeshStandardMaterial({ color: 0xffc23a, metalness: 1, roughness: 0.3, emissive: 0x6a3a00 })); crown.position.set(1.9, 1.25, 0); PIL.boar.add(crown);
+    PIL.boar.add(addSprite(PIL.boar, glowTex("140,180,255", "60,90,255"), 12, v(0.5, 0, 0), 0.5)); }
+  S4.add(new THREE.HemisphereLight(0x8a7aff, 0x2a1020, 0.8));
+  const pl = new THREE.PointLight(0xffa040, 4000, 400, 1.6); pl.position.set(0, 8, 0); S4.add(pl); PIL.light = pl;
+  const sideL = new THREE.DirectionalLight(0xffd0a0, 1.5); sideL.position.set(-30, 20, 30); S4.add(sideL);
+}
+// Brahma's swan and Vishnu's boar as glowing silhouettes of light (simple 3D animals looked clumsy)
+function silTex(draw, cols, extra) { const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d");
+  const gr = g.createLinearGradient(0, 80, 0, 360); gr.addColorStop(0, cols[0]); gr.addColorStop(1, cols[1]);
+  g.shadowColor = cols[2]; for (const b of [70, 34, 12]) { g.shadowBlur = b; g.fillStyle = gr; draw(g); } g.shadowBlur = 0; if (extra) extra(g);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function swanPath(g, wing) {
+  g.beginPath(); g.moveTo(150, 300); g.bezierCurveTo(170, 230, 280, 215, 340, 250); g.bezierCurveTo(360, 262, 372, 276, 380, 286);
+  g.bezierCurveTo(400, 250, 395, 200, 380, 170); g.bezierCurveTo(365, 135, 372, 95, 400, 82); g.bezierCurveTo(420, 72, 440, 78, 448, 90); g.lineTo(482, 100); g.lineTo(446, 108);
+  g.bezierCurveTo(430, 110, 410, 112, 402, 128); g.bezierCurveTo(392, 150, 408, 190, 414, 230); g.bezierCurveTo(420, 280, 400, 320, 350, 336);
+  g.bezierCurveTo(290, 352, 210, 345, 160, 325); g.lineTo(90, 318); g.lineTo(120, 304); g.lineTo(80, 290); g.closePath(); g.fill();
+  g.beginPath(); if (wing > 0) { g.moveTo(200, 270); g.bezierCurveTo(220, 170, 250, 110, 230, 70); for (let i = 0; i < 6; i++) { const x = 230 - i * 22, y = 70 + i * 16; g.lineTo(x - 14, y + 10); g.lineTo(x - 22, y + 4); } g.bezierCurveTo(110, 240, 160, 280, 200, 290); }
+  else { g.moveTo(205, 300); g.bezierCurveTo(230, 360, 250, 420, 230, 470); for (let i = 0; i < 6; i++) { const x = 230 - i * 22, y = 470 - i * 16; g.lineTo(x - 14, y - 10); g.lineTo(x - 22, y - 4); } g.bezierCurveTo(110, 360, 160, 320, 205, 310); }
+  g.closePath(); g.fill(); }
+function boarPath(g, k) {
+  g.beginPath(); g.moveTo(120, 220); g.bezierCurveTo(130, 150, 220, 120, 300, 130); g.bezierCurveTo(350, 136, 380, 150, 400, 170);
+  g.lineTo(430, 146); g.lineTo(426, 184); g.bezierCurveTo(450, 196, 470, 214, 486, 230); g.lineTo(492, 252); g.lineTo(470, 258);
+  g.bezierCurveTo(450, 262, 430, 262, 410, 258); g.bezierCurveTo(400, 280, 380, 290, 360, 290);
+  const l = (x, d) => { g.lineTo(x + 6, 290); g.lineTo(x + 6 + d, 352); g.lineTo(x - 12 + d, 352); g.lineTo(x - 12, 292); };
+  l(352, 14 * k); l(318, -14 * k); g.lineTo(200, 294); l(184, -14 * k); l(150, 14 * k);
+  g.bezierCurveTo(118, 280, 108, 250, 120, 220); g.closePath(); g.fill();
+  g.beginPath(); for (let i = 0; i < 9; i++) { const x = 150 + i * 26, y = 150 - Math.sin(i / 8 * Math.PI) * 22; g.moveTo(x - 10, y + 16); g.lineTo(x, y - 14); g.lineTo(x + 10, y + 16); } g.fill(); }
+const boarExtra = g => { g.fillStyle = "#fffef0"; g.shadowColor = "#fff"; g.shadowBlur = 12; g.beginPath(); g.moveTo(455, 250); g.quadraticCurveTo(478, 222, 470, 196); g.quadraticCurveTo(462, 222, 445, 246); g.fill();
+  g.beginPath(); g.arc(424, 204, 6, 0, 7); g.fill(); g.shadowBlur = 0; };
+PIL.swanTex = [silTex(g => swanPath(g, 1), ["#fffbe8", "#ffc040", "rgba(255,170,40,1)"]), silTex(g => swanPath(g, -1), ["#fffbe8", "#ffc040", "rgba(255,170,40,1)"])];
+PIL.boarTex = [1, -1].map(k => silTex(g => boarPath(g, k), ["#d8e6ff", "#3a6aff", "rgba(80,140,255,1)"], boarExtra));
+for (const grp of [PIL.swan, PIL.boar]) grp.children.slice().forEach(c => grp.remove(c));
+PIL.swanS = new THREE.Sprite(new THREE.SpriteMaterial({ map: PIL.swanTex[0], transparent: true, depthWrite: false })); PIL.swanS.scale.set(11, 11, 1); PIL.swan.add(PIL.swanS);
+PIL.boarS = new THREE.Sprite(new THREE.SpriteMaterial({ map: PIL.boarTex[0], transparent: true, depthWrite: false })); PIL.boarS.scale.set(12, 12, 1); PIL.boar.add(PIL.boarS);
+function renderPillar(u, t) {   // u = 0..7.2 s
+  const er = 0.35, grow = easeOut(seg(u, er, er + 0.9));
+  PIL.mats.forEach(m => { m.uniforms.t.value = t; m.uniforms.op.value = grow; }); PIL.core.material.opacity = 0.3 * grow;
+  PIL.g.scale.set(1, Math.max(0.0001, grow), 1); PIL.g.position.y = 1200 * grow - 1200 + (u < 4.8 ? 1200 : 0) * 0;
+  // in shot 1 the pillar grows up from the ground; afterwards it runs both ways forever
+  PIL.g.position.y = u < 4.8 ? 1200 * grow : 0; PIL.g.scale.y = u < 4.8 ? Math.max(0.0001, grow) : 1;
+  PIL.glows.forEach((s, i) => { s.material.opacity = 0.45 * grow * (0.85 + 0.15 * Math.sin(t * 3 + i)); s.position.y = (i - 12) * 40 + ((t * 25) % 40); });
+  PIL.base.material.opacity = grow * (u < 4.8 ? 1 : 0); PIL.base.scale.setScalar(50 + 25 * Math.exp(-(u - er) * 2) * (u > er));
+  const cr = seg(u, 0.05, 0.6); PIL.crack.material.opacity = cr; PIL.crack.scale.setScalar(0.15 + 0.85 * easeOut(cr));
+  const rk = seg(u, er, er + 1.6); PIL.ring.scale.setScalar(4 + rk * 90); PIL.ring.material.opacity = (1 - rk) * (u > er);
+  PIL.light.intensity = 4000 * (0.2 + grow);
+  const P = PIL.sparks.geometry.attributes.position; PIL.sp0.forEach(([x, y, z, s], i) => { const base = u < 2.4 ? 0 : u < 4.8 ? 40 : -300; P.setXYZ(i, x * (0.5 + grow), base + ((y * 160 + u * s) % 160) * (grow > 0.05), z * (0.5 + grow)); }); P.needsUpdate = true;
+  PIL.ground.visible = PIL.crack.visible = u < 4.8;
+  PIL.swan.visible = u >= 2.4 && u < 4.8; PIL.boar.visible = u >= 4.8; PIL.clouds.forEach(c => c.visible = u >= 2.4 && u < 4.8); PIL.rocks.forEach(r => r.visible = u >= 4.8);
+  let shake = 0;
+  if (u < 2.4) {   // shot 1: wide, low, the pillar erupts
+    shake = 0.9 * Math.exp(-(u - er) * 3) * (u > er); const k = seg(u, 0, 2.4);
+    C4.fov = 42; C4.position.set(lerp(-6, 4, k) + Math.sin(t * 61) * shake, 4 + Math.cos(t * 53) * shake, lerp(70, 60, k)); C4.lookAt(0, lerp(10, 24, ease(seg(u, er, 2.4))), 0);
+  } else if (u < 4.8) {   // shot 2: fly up beside the pillar with the swan; the top never comes
+    const k = u - 2.4, y = 60 + k * 70, sw = v(10, y + k * 6, 6);
+    PIL.swan.position.copy(sw); PIL.swan.scale.setScalar(1); PIL.swanS.material.map = PIL.swanTex[Math.floor(t * 7) % 2]; PIL.swanS.material.rotation = 0.55;
+    C4.fov = 50; C4.position.set(sw.x + 6, sw.y - 4 + k * 1.5, sw.z + 13); C4.lookAt(sw.x - 4.5, sw.y + 3, sw.z - 2);
+    
+    PIL.clouds.forEach(c => { const [x, yy, z] = c.userData; c.position.set(x, yy - k * 40, z); });
+  } else {   // shot 3: dive down beside the pillar with the boar; the bottom never comes
+    const k = u - 4.8, y = -40 - k * 70, bo = v(-11, y - k * 6, 6);
+    PIL.boar.position.copy(bo); PIL.boar.scale.setScalar(1); PIL.boarS.material.map = PIL.boarTex[Math.floor(t * 8) % 2]; PIL.boarS.material.rotation = -1.4 + 0.06 * Math.sin(t * 9);
+    C4.fov = 50; C4.position.set(bo.x - 6, bo.y + 5 - k * 1.5, bo.z + 13); C4.lookAt(bo.x + 4.5, bo.y - 3, bo.z - 2);
+    PIL.rocks.forEach(r => { const [x, yy, z, ph] = r.userData; r.position.set(x, yy + k * 90, z); r.scale.setScalar(0.5); r.rotation.set(t * 0.5 + ph, t * 0.3, ph); });
+  }
+  C4.updateProjectionMatrix(); renderer.render(S4, C4);
+}
+
+// ================================================================== 5. the Om-shaped island (Omkareshwar), seen from above
+const S5 = new THREE.Scene(); S5.background = new THREE.Color(0x0a1a2a);
+const C5 = new THREE.PerspectiveCamera(40, W / H, 0.1, 500);
+const OM = {};
+{
+  OM.water = canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#1a6a8a"; g.fillRect(0, 0, w, h); strokes(g, w, h, ["#2a8aaa", "#145a7a", "#4ab0c8", "#0e4a6a"], 900, 40, 5, 0.2); grainIt(g, w, h, 0.06); }, 10, 10);
+  const wm = new THREE.Mesh(new THREE.PlaneGeometry(200, 200).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: OM.water, roughness: 0.3, metalness: 0.2 })); S5.add(wm);
+  const omTex = (fill, pad) => { const c = document.createElement("canvas"); c.width = c.height = 1024; const g = c.getContext("2d"); g.font = "900px Rozha"; g.textAlign = "center"; g.textBaseline = "middle";
+    if (pad) { g.lineWidth = pad; g.lineJoin = "round"; g.strokeStyle = fill; g.strokeText("ॐ", 512, 560); } g.fillStyle = fill; g.fillText("ॐ", 512, 560); return new THREE.CanvasTexture(c); };
+  const forest = canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#3a8a3a"; g.fillRect(0, 0, w, h); strokes(g, w, h, ["#4aa04a", "#2a6a2a", "#6ab84a", "#225a22"], 1200, 14, 10); grainIt(g, w, h, 0.1); });
+  OM.shore = new THREE.Mesh(new THREE.PlaneGeometry(40, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xe8cc90, alphaMap: omTex("#fff", 60), transparent: true, roughness: 1 })); OM.shore.position.y = 0.2; S5.add(OM.shore);
+  OM.land = new THREE.Mesh(new THREE.PlaneGeometry(40, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: forest, alphaMap: omTex("#fff", 0), transparent: true, roughness: 1 })); OM.land.position.y = 0.4; S5.add(OM.land);
+  OM.glow = addSprite(S5, glowTex("255,230,160", "255,170,60"), 46, v(0, 1, 0), 0.0);
+  S5.add(new THREE.HemisphereLight(0xffffff, 0x204060, 1.3)); const sun = new THREE.DirectionalLight(0xffe0b0, 1.6); sun.position.set(-20, 30, 10); S5.add(sun);
+}
+function renderOm(u, t) { OM.water.offset.set(t * 0.02, t * 0.01); const k = seg(u, 0, 1.5);
+  C5.position.set(Math.sin(0.2 + k * 0.25) * 10, lerp(40, 33, k), Math.cos(0.2 + k * 0.25) * 10 + 12); C5.lookAt(0, 0, 1);
+  OM.glow.material.opacity = 0.25 + 0.15 * Math.sin(t * 4); renderer.render(S5, C5); }
+
+// the montage reuses the opening scene in two moods: Mahakal's ash aarti, and Trimbak's hollow with no linga to be seen
+{ const ashT = glowTex("235,230,240", "160,150,170"); OPEN.ash = [];
+  for (let i = 0; i < 70; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: ashT, transparent: true, opacity: 0, depthWrite: false })); sp.userData = [(rnd() - 0.5) * 2.4, 3.8 + rnd() * 1.5, (rnd() - 0.5) * 1.6, 0.6 + rnd() * 1.6, rnd()]; S1.add(sp); OPEN.ash.push(sp); }
+  const hole = new THREE.Mesh(new THREE.CircleGeometry(0.62, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x0a0a10, roughness: 0.1, metalness: 0.6 })); hole.position.y = 0.745; S1.add(hole); OPEN.hole = [hole];
+  const tl = []; for (let i = 0; i <= 6; i++) { const a = i / 6 * Math.PI / 2; tl.push(new THREE.Vector2(0.07 * Math.cos(a) + (i === 0 ? 0.01 : 0), 0.09 * Math.sin(a))); } tl.unshift(new THREE.Vector2(0.08, -0.05));
+  for (const [x, z] of [[-0.2, 0.05], [0, -0.12], [0.2, 0.05]]) { const m = new THREE.Mesh(new THREE.LatheGeometry(tl, 16), new THREE.MeshStandardMaterial({ color: 0x2a2830, roughness: 0.2, metalness: 0.3 })); m.position.set(x, 0.75, z); S1.add(m); OPEN.hole.push(m); }
+  OPEN.holeGlow = addSprite(S1, glowTex("190,220,255", "120,170,255"), 1.6, v(0, 0.8, 0), 0); OPEN.hole.forEach(m => m.visible = false); OPEN.ash.forEach(sp => sp.visible = false); }
+function renderMontage(kind, u, t) {
+  if (kind === "som") { renderSomnath(4 + u, t); C3.fov = 34 - 4 * u; C3.updateProjectionMatrix(); renderer.render(S3, C3); return; }
+  if (kind === "om") { renderOm(u, t); return; }
+  const ash = kind === "ash";
+  OPEN.lg.forEach(m => m.visible = ash); OPEN.hole.forEach(m => m.visible = !ash); OPEN.holeGlow.material.opacity = ash ? 0 : 0.55 + 0.2 * Math.sin(t * 5);
+  OPEN.rings.forEach(r => r.visible = false); OPEN.petals.forEach(([m]) => m.visible = false); OPEN.rays.visible = OPEN.rays2.visible = false;
+  OPEN.aura.material.opacity = ash ? 0.35 : 0.2;
+  OPEN.ash.forEach(sp => { const [x, y, z, s, ph] = sp.userData, k = (u * 0.9 + ph) % 1; sp.visible = ash; sp.position.set(x * (1 + k), y - k * 3.2, z); sp.scale.setScalar(s * (0.6 + k * 1.6)); sp.material.opacity = ash ? 0.5 * Math.sin(k * Math.PI) : 0; });
+  OPEN.flames.forEach(([f, h], i) => { const fl = 1 + 0.12 * Math.sin(t * 13 + i * 2); f.scale.set(0.42 * fl, 0.66 * fl, 1); h.material.opacity = 0.5 * fl; });
+  if (ash) { C1.fov = 30 - 3 * u; C1.position.set(0.6, 1.3, 6.4 - u * 0.4); C1.lookAt(0, 1.7, 0); }
+  else { C1.fov = 30 - 3 * u; C1.position.set(0, 4.2 - u * 0.4, 2.6 - u * 0.3); C1.lookAt(0, 0.7, 0); }
+  C1.updateProjectionMatrix(); renderer.render(S1, C1);
+  OPEN.lg.forEach(m => m.visible = true); OPEN.hole.forEach(m => m.visible = false); OPEN.ash.forEach(sp => sp.visible = false);
+  OPEN.rings.forEach(r => r.visible = true); OPEN.petals.forEach(([m]) => m.visible = true); OPEN.rays.visible = OPEN.rays2.visible = true; C1.fov = 30; C1.updateProjectionMatrix();
+}
+
 // ================================================================== paper grain overlay (changes each frame, like film)
 function grainFrame(t) { const c = $("grain"), g = c.getContext("2d"), im = g.createImageData(480, 270); sd = 1 + (Math.floor(t * 12) % 97) * 131;
   for (let i = 0; i < im.data.length; i += 4) { const n = 128 + (rnd() - 0.5) * 120; im.data[i] = im.data[i + 1] = im.data[i + 2] = n; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }
 
-window.DURATION = 22;
+window.DURATION = 32;
 window.READY = Promise.all([READY_MAP, JUI.READY, document.fonts.ready, new Promise(ok => { const i = $("proof").querySelector("img"); i.complete ? ok() : i.onload = ok; })]);
+// captions: chunks of 2-3 words spread evenly over [a, b), the spoken word in gold
+function capAt(chunks, a, b, t) { const n = chunks.length, k = Math.min(n - 1, Math.floor(seg(t, a, b) * n)), c = chunks[k], w = (b - a) / n, on = Math.min(c.length - 1, Math.floor((t - a - k * w) / w * c.length)); return { cap: c, on }; }
+const CUTS = [[7.2, "ash", "महाकाल", "चिता की राख से आरती"], [8.7, "som", "सोमनाथ", "बार-बार तोड़ा गया"], [10.2, "om", "ओंकारेश्वर", "ॐ के आकार का द्वीप"], [11.7, "hole", "त्र्यंबकेश्वर", "शिवलिंग दिखता ही नहीं!"]];
+const NOCOUNT = { n: "", name: "", place: "", hide: { count: 1 } };
 window.render = async t => { await window.READY;
   grainFrame(t);
-  const hook = $("hook"), proof = $("proof");
-  hook.style.opacity = t < 5 ? 1 : 0; hook.querySelector(".t1").style.backgroundPosition = `${lerp(115, -15, (t % 2.5) / 2.5)}% 0, 0 0`; proof.style.opacity = 0; $("flash").style.opacity = 0;
-  if (t < 5) { hideLabels(); renderOpen(t); JUI.set({ n: "", name: "", place: "", hide: { count: 1 } }, t);
-    $("flash").style.opacity = seg(t, 4.6, 5.0) * 0.9; }
-  else if (t < 14) { const u = t - 5; renderMap(u, t); if (u < 0.4) $("flash").style.opacity = Math.max($("flash").style.opacity, 0.9 * (1 - u / 0.4));
-    const kg = seg(u, 3.2, 6.4);
-    JUI.set(kg < 0.3 ? { n: "", name: "", place: "", cap: ["बारह ज्योति,", "पूरे", "भारत में"], on: Math.min(2, Math.floor(u / 1.0)), hide: { count: 1 } }
-      : { n: "1", name: "सोमनाथ", place: "प्रभास पाटन, गुजरात", cap: ["पहला:", "सोमनाथ"], on: u < 5 ? 0 : 1 }, t); }
-  else { const u = t - 14; hideLabels(); renderSomnath(u, t); $("flash").style.opacity = 0.9 * (1 - seg(u, 0, 0.6));
+  const hook = $("hook"), proof = $("proof"), ml = $("mlab");
+  hook.style.opacity = 0; ml.style.opacity = 0; proof.style.opacity = 0; $("flash").style.opacity = 0; hideLabels();
+  if (t < 7.2) { renderPillar(t, t);
+    const c = t < 2.4 ? capAt([["एक", "आग का", "खंभा…"], ["न आदि,", "न अंत"]], 0.3, 2.4, t) : t < 4.8 ? capAt([["ब्रह्मा", "ऊपर गए…"], ["अंत", "नहीं मिला"]], 2.4, 4.8, t) : capAt([["विष्णु", "नीचे गए…"], ["आदि", "नहीं मिला"]], 4.8, 7.2, t);
+    JUI.set({ ...NOCOUNT, ...c }, t); $("flash").style.opacity = Math.max(0.8 * Math.exp(-(t - 0.35) * 6) * (t > 0.35), seg(t, 6.9, 7.2) * 0.8); }
+  else if (t < 13.2) { const ci = CUTS.findLastIndex(c => t >= c[0]), [a, kind, name, fact] = CUTS[ci], u = t - a;
+    renderMontage(kind, u, t); ml.style.opacity = 1; ml.querySelector(".tg").textContent = name; ml.querySelector(".fx").textContent = fact;
+    const pop = easeOut(seg(u, 0, 0.18)); ml.style.transform = `scale(${1.25 - 0.25 * pop})`;
+    $("flash").style.opacity = 0.55 * (1 - seg(u, 0, 0.15));
+    JUI.set(NOCOUNT, t); }
+  else if (t < 24) { const u = t - 13.2; renderMap(u, t);
+    if (u < 0.3) $("flash").style.opacity = 0.7 * (1 - u / 0.3);
+    const title = seg(u, 3.9, 4.05) * (1 - seg(u, 5.5, 5.8)); hook.style.top = "150px"; hook.style.opacity = title; hook.style.transform = `scale(${1 + 0.3 * (1 - easeOut(seg(u, 3.9, 4.15)))})`;
+    hook.querySelector(".t1").style.backgroundPosition = `${lerp(115, -15, seg(u, 4.1, 5.3))}% 0, 0 0`;
+    const kg = seg(u, 5.3, 8.3);
+    JUI.set(u < 3.9 ? { ...NOCOUNT, ...capAt([["भारत में", "12 जगह…"], ["शिव", "रोशनी बनकर"], ["उतरे"]], 0.3, 3.9, u) }
+      : u < 5.8 ? NOCOUNT : kg < 0.3 ? NOCOUNT : { n: "1", name: "सोमनाथ", place: "प्रभास पाटन, गुजरात", cap: ["पहला:", "सोमनाथ"], on: u < 8.3 ? 0 : 1 }, t); }
+  else { const u = t - 24; renderSomnath(u, t); $("flash").style.opacity = 0.9 * (1 - seg(u, 0, 0.6));
     const pin = easeOut(seg(u, 3.2, 3.8)); proof.style.opacity = pin; proof.style.transform = `translateY(${(1 - pin) * -30}px) rotate(${-3 + (1 - pin) * -6}deg) scale(${0.92 + 0.08 * pin})`;
     JUI.set({ n: "1", name: "सोमनाथ", place: "प्रभास पाटन, गुजरात", mini: 0, cap: u < 3.2 ? ["सबसे", "पहला", "ज्योतिर्लिंग"] : ["कई बार", "टूटा…"], on: u < 3.2 ? Math.min(2, Math.floor(u)) : (u < 5 ? 0 : 1) }, t); }
 };
