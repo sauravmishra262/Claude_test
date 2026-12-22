@@ -181,3 +181,10 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
 - **Music:** the owner wanted the bed louder twice; `tools/mix_jyoti_long.sh` now uses bed volume 1.1 with gentle ducking (ratio 2). Don't go lower.
 - **Check stills for these before a full render:** hills/mountains must not fill the camera (keep cones narrow and far), lights must be big enough to read in daylight, map sprites need `renderOrder` above the transparent map mesh, props must not appear before their story moment.
 - Render: 4 pieces in parallel (`node render.js jyotirlinga-9min.html pN.mp4 --size 960x540 --from A --to B`), about 50 min for 8:35; mix in about 1.5 min with `bash tools/mix_jyoti_long.sh <out.wav>`.
+- **Reference reel 3, praised for its storytelling (Dec 2026, "Vedas to Vikings" series, "The Brother Who Never Knew" Part 18 "The Bed of Arrows", 150 s, English, 9:16, near-realistic 3D):**
+  - Cold open on a dialogue line from the middle of the scene ("You're Arjuna's equal with a bow, Karna."), then a "MOMENTS EARLIER" card and a one-line recap of the conflict.
+  - Mostly dialogue. Each character speaks in their own voice; a narrator gives one short line of context between them. The caption shows the whole line in serif type, with quotes for dialogue and a small speaker tag under it ("BHISHMA", "KARNA", "THE KINGS").
+  - Source tags such as "BHISHMA PARVA" and "UDYOGA PARVA" add credibility. Short cutaways show what a line refers to (Krishna and Kunti asking, Duryodhana crowning him).
+  - The emotional arc closes inside the reel (insult, truth, forgiveness, leave to fight), then a "THE SAME MORNING" card turns to the next conflict.
+  - End card: series name, part number, title, next part's title, "FOLLOW FOR PART 19". It's serialized, with every part a complete scene.
+  - **Multi-voice workflow (my proposal):** the owner records one file per voice in Google AI Studio (narrator, then each character), with numbered lines and a pause between them. AI Studio's multi-speaker mode handles 2 speakers at most. I split each file at the pauses and place the lines on the timeline in script order.
