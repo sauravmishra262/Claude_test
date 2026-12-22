@@ -76,6 +76,8 @@ function drawSoldiers(list, t, dim = 0) {
 function figure(x, y, h, o = {}) {   // (x, y) = feet on the ground, h = height in px; o.dir = 1 faces right
   const d = o.dir || 1, u = h / 7; c.save(); c.translate(x, y); c.scale(d, 1); if (o.rot) c.rotate(o.rot); c.lineJoin = "round"; c.lineCap = "round"; c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09);
   const skin = o.skin || "#c8865a", dress = o.dress || "#2f8a8a", lower = o.lower || "#e8c870";
+  if (o.scarf) { const fl = Math.sin((o.t || 0) * 5) * u * 0.25; c.fillStyle = o.scarf; c.beginPath(); c.moveTo(-u * 0.45, -u * 5.5); c.quadraticCurveTo(-u * 1.3, -u * 5.2 + fl, -u * 1.9, -u * 4.3 + fl * 2);
+    c.lineTo(-u * 1.7, -u * 4.0 + fl * 2); c.quadraticCurveTo(-u * 1.1, -u * 4.7 + fl, -u * 0.4, -u * 5.0); c.closePath(); c.fill(); c.stroke(); }
   // legs + dhoti (o.kneel: folded legs, body lowered)
   if (o.kneel) { c.translate(0, u * 2.25); const G = -u * 2.25;   // sitting back on the heels: shin flat on the ground, thigh forward, knee in front
     c.fillStyle = skin; c.beginPath(); c.roundRect(-u * 0.9, G - u * 0.26, u * 2.2, u * 0.26, u * 0.12); c.fill(); c.stroke();
@@ -88,11 +90,15 @@ function figure(x, y, h, o = {}) {   // (x, y) = feet on the ground, h = height 
   if (o.lean) { c.translate(0, -u * 3.6); c.rotate(o.lean); c.translate(0, u * 3.6); }
   if (!o.kneel && !o.sari) {
   c.beginPath(); c.moveTo(-u * 0.55, -u * 3.6); c.lineTo(u * 0.6, -u * 3.6); c.lineTo(u * 0.75, -u * 1.3); c.quadraticCurveTo(0, -u * 1.05, -u * 0.7, -u * 1.3); c.closePath(); c.fillStyle = lower; c.fill(); c.stroke();
+  if (o.rich) { c.save(); c.clip(); c.strokeStyle = "rgba(90,40,10,.35)"; c.lineWidth = u * 0.06; for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(u * 0.08 * i, -u * 3.5); c.quadraticCurveTo(u * 0.2 * i + u * 0.05, -u * 2.4, u * 0.22 * i, -u * 1.2); c.stroke(); }
+    c.fillStyle = o.border || "#b0201e"; c.fillRect(-u * 0.8, -u * 1.5, u * 1.6, u * 0.14); c.restore(); c.lineWidth = Math.max(1, u * 0.09); c.strokeStyle = INK; }
   c.strokeStyle = "rgba(122,26,26,.8)"; c.lineWidth = u * 0.08; c.beginPath(); c.moveTo(-u * 0.68, -u * 1.42); c.quadraticCurveTo(0, -u * 1.18, u * 0.72, -u * 1.42); c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09); }
   // torso (armour / tunic) with a sash and necklace
   c.beginPath(); c.moveTo(-u * 0.5, -u * 3.7); c.lineTo(-u * 0.62, -u * 5.6); c.quadraticCurveTo(0, -u * 5.95, u * 0.62, -u * 5.6); c.lineTo(u * 0.55, -u * 3.6); c.closePath(); c.fillStyle = dress; c.fill(); c.stroke();
   c.strokeStyle = "#e8b440"; c.lineWidth = u * 0.14; c.beginPath(); c.moveTo(-u * 0.55, -u * 5.5); c.lineTo(u * 0.5, -u * 3.9); c.stroke(); c.beginPath(); c.arc(u * 0.05, -u * 5.55, u * 0.42, 0.3, Math.PI - 0.3); c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09);
   c.fillStyle = "#e8b440"; c.fillRect(-u * 0.56, -u * 3.85, u * 1.12, u * 0.22);
+  if (o.mala) { c.save(); c.lineWidth = u * 0.2; c.strokeStyle = o.mala; c.setLineDash([u * 0.12, u * 0.1]); c.beginPath(); c.moveTo(-u * 0.45, -u * 5.7); c.quadraticCurveTo(u * 0.1, -u * 2.6, u * 0.5, -u * 5.6); c.stroke(); c.restore();
+    c.fillStyle = "#e8b440"; c.beginPath(); c.arc(u * 0.05, -u * 4.35, u * 0.12, 0, 7); c.fill(); }
   if (o.kavach) { c.save(); c.beginPath(); c.moveTo(-u * 0.5, -u * 3.7); c.lineTo(-u * 0.62, -u * 5.6); c.quadraticCurveTo(0, -u * 5.95, u * 0.62, -u * 5.6); c.lineTo(u * 0.55, -u * 3.6); c.closePath(); c.clip(); c.strokeStyle = "rgba(255,236,160,.7)"; c.lineWidth = u * 0.05; for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) { c.beginPath(); c.arc(-u * 0.6 + j * u * 0.4 + (i % 2) * u * 0.2, -u * 3.8 - i * u * 0.26, u * 0.2, 0, Math.PI); c.stroke(); } c.restore(); c.fillStyle = "#f8e080"; c.beginPath(); c.arc(u * 0.05, -u * 4.8, u * 0.26, 0, 7); c.fill(); c.stroke(); }
   // arms
   const arm = (sx, sy, ang, len) => { c.save(); c.translate(sx, sy); c.rotate(ang); c.fillStyle = skin; c.beginPath(); c.roundRect(-u * 0.13, 0, u * 0.26, len, u * 0.12); c.fill(); c.stroke(); c.fillStyle = "#e8b440"; c.fillRect(-u * 0.15, len * 0.75, u * 0.3, u * 0.14); c.restore(); };

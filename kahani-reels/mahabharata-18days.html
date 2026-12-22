@@ -67,6 +67,7 @@
 <script>window.PW = 960; window.PH = 540;</script>
 <script src="lib/parchment.js"></script>
 <script src="lib/wartable.js"></script>
+<script src="lib/grand.js"></script>
 <script>
 // ---------------------------------------------------------------- formations of the sample (metres on the ground; Kauravas far, Pandavas near)
 const GARUDA = [[0,-4],[1.2,-5],[2.2,-6.5],[2,-8.5],[1.5,-10],[3.5,-11.5],[8,-11],[14,-10],[20,-8.5],[25,-7],[27,-8],[23,-10.5],[26,-12],[21.5,-13.5],[24,-16],[18,-16.5],[12,-17.5],[6,-19],[5,-24],[7,-30],[4.5,-29.5],[3.5,-32],[1.5,-30],[0,-33],[-1.5,-30],[-3.5,-32],[-4.5,-29.5],[-7,-30],[-5,-24],[-6,-19],[-12,-17.5],[-18,-16.5],[-24,-16],[-21.5,-13.5],[-26,-12],[-23,-10.5],[-27,-8],[-25,-7],[-20,-8.5],[-14,-10],[-8,-11],[-3.5,-11.5],[-1.5,-10],[-2,-8.5],[-2.2,-6.5],[-1.2,-5]];
@@ -110,34 +111,34 @@ const BHISHMA = { dress: "#f0ebe0", lower: "#e6dccb", crown: "bun", beard: "#f2e
 // ---------------------------------------------------------------- sample shots
 const SHOTS = [
   // intro: the two hosts at golden hour, sun on the horizon, hook title
-  [0, lt => { camera(0, 15 + lt * 2, 30, 0, 3, -40, 44); plain(lt);
-      const hz = proj(0, 0, -160), sy = hz.y - 4; glow(W * 0.5, sy, 260, "rgba(255,200,120,A)", 0.9); glow(W * 0.5, sy, 90, "rgba(255,240,200,A)", 0.9);
-      c.fillStyle = "#fff2cc"; c.beginPath(); c.arc(W * 0.5, sy, 34, Math.PI, 0); c.fill();
-      for (let i = 0; i < 9; i++) { const a = -Math.PI + (i + 0.5) * Math.PI / 9, g = c.createLinearGradient(W * 0.5, sy, W * 0.5 + Math.cos(a) * 600, sy + Math.sin(a) * 600); g.addColorStop(0, "rgba(255,230,170,.22)"); g.addColorStop(1, "rgba(255,230,170,0)");
-        c.fillStyle = g; c.beginPath(); c.moveTo(W * 0.5, sy); c.arc(W * 0.5, sy, 700, a - 0.05, a + 0.05); c.fill(); }
+  [0, lt => { camera(0, 15 + lt * 2, 30, 0, 3, -40, 44); plain(lt); const hy = proj(0, 0, -400).y;
+      GR.sky(lt, hy, { sx: W * 0.5, sy: hy - 6 }); GR.hills(hy, lt); GR.vultures(lt, 6, W * 0.24, 70, 70);
+      GR.farHost(hy, proj(0, 0, -92).y, K, { rows: 16, s0: 0.8, s1: 5, banners: 60, t: lt }); GR.dustCols(lt, hy, 5);
       scene(lt, [drawArmy(HOST_K, K, lt), drawArmy(HOST_P, PD, lt, { fadeNear: 10 }), BANNERS.map(([x, z, side]) => { const p = proj(x, 0, z); if (!p) return null; return { z: p.z - 0.02, f: () => banner(p.x, p.y, p.k, side, lt + x) }; })]);
-      tiltShift(0.2, 0.9, 2); dust(lt, 40); finish(0.6);
+      tiltShift(0.2, 0.9, 2); dust(lt, 40); GR.grade(); finish(0.6);
       ui({ title: `<span class="s">महाभारत · कुरुक्षेत्र</span><div class="q">18 दिन का युद्ध…<br><b>बचे सिर्फ़ 10</b></div>`, cap: "करीब <b>चालीस</b> लाख योद्धा" }); }],
   // day card over the blurred map of the day
   [1, lt => { camera(0, 70, 44, 0, 0, -6, 46); plain(lt); wash(GARUDA, K); wash(ARDHA, PD); scene(lt, [drawArmy(KAU3, K, lt), drawArmy(PAN3, PD, lt)]);
-      c.save(); c.filter = "blur(5px) brightness(.7)"; c.drawImage(cv, 0, 0, 1920, 1080, 0, 0, W, H); c.restore(); finish(0.8);
+      c.save(); c.filter = "blur(5px) brightness(.7)"; c.drawImage(cv, 0, 0, 1920, 1080, 0, 0, W, H); c.restore(); GR.grade(); finish(0.8);
       ui({ daycard: `<div class="d">कुरुक्षेत्र</div><div class="n">दिन 3</div><div class="vs"><div class="k">भीष्म<small>गरुड़ व्यूह</small></div><em>⚔</em><div class="p">धृष्टद्युम्न<small>अर्धचंद्र व्यूह</small></div></div>`, day: 3, sub: "गरुड़ बनाम अर्धचंद्र", miniOn: 1, t: lt }); }],
   // day 3 on the map: Garuda against the half moon
-  [2, lt => { camera(0, 66, 30, 0, 0, -6, 46); plain(lt); wash(GARUDA, K); wash(ARDHA, PD); scene(lt, [drawArmy(KAU3, K, lt), drawArmy(PAN3, PD, lt)]); tiltShift(0.12, 0.95, 2); dust(lt, 20); finish(0.65);
+  [2, lt => { camera(-6 + lt * 4, 34, 50, 0, 0, -18, 46); plain(lt); const hy = proj(0, 0, -400).y; GR.sky(lt, hy, { sx: W * 0.62, sy: hy - 4, sunR: 18 }); GR.hills(hy, lt); wash(GARUDA, K); wash(ARDHA, PD); scene(lt, [drawArmy(KAU3, K, lt), drawArmy(PAN3, PD, lt)]); tiltShift(0.12, 0.95, 2);
+      for (let i = 0; i < 3; i++) glow(((i * 400 + lt * 20) % (W + 400)) - 200, 120 + i * 150, 220, "rgba(40,20,30,A)", 0.18); dust(lt, 20); GR.grade(); finish(0.6);
       ui({ day: 3, sub: "गरुड़ बनाम अर्धचंद्र", card: `<i>सेनापति</i><br><span class="k">भीष्म</span> · <span class="p">धृष्टद्युम्न</span>`, miniOn: 1, t: lt,
         tags: tag(0, -34, 3, "गरुड़ व्यूह", "big") + tag(-21, 10, 1, "अर्धचंद्र व्यूह", "big"), cap: "भीष्म ने बनाया <b>गरुड़</b> व्यूह" }); }],
   // day 3: Krishna leaps down with the chakra, Bhishma folds his hands, Arjuna holds his feet
-  [3, lt => { camera(0, 5, 24, 0, 2, -20, 40); plain(lt); scene(lt, [drawArmy(KAU3, K, lt, { dz: 4 }), drawArmy(PAN3, PD, lt, { dz: -4 })]);
-      c.save(); c.filter = "blur(4px)"; c.drawImage(cv, 0, 0, 1920, 1080, 0, 0, W, H); c.restore();
-      const gy = 420; const sh = c.createLinearGradient(0, gy - 30, 0, H); sh.addColorStop(0, "rgba(120,70,30,0)"); sh.addColorStop(1, "rgba(80,40,14,.55)"); c.fillStyle = sh; c.fillRect(0, gy - 30, W, H);
-      // Bhishma on his chariot (right, facing left), hands joined
-      chariot(800, gy, 70, { dir: -1, t: lt, who: (cx, cy) => figure(cx, cy + 10, 150, Object.assign({ dir: 1, pose: "namaste" }, BHISHMA)) });
-      // Krishna running at him, chakra raised
-      const kx = 470 + Math.sin(lt * 2) * 4; halo(kx + 6, gy - 262, 30, lt); figure(kx, gy, 300, Object.assign({ dir: 1, pose: "raise", walk: lt * 6, lean: 0.12 }, KRISHNA));
+  [3, lt => { camera(0, 5, 24, 0, 2, -20, 40); const gy = 420, hy = 300;
+      GR.sky(lt, hy, { sx: W * 0.7, sy: hy - 40, sunR: 26 }); GR.hills(hy, lt); GR.vultures(lt, 4, W * 0.3, 60, 60);
+      const gg = c.createLinearGradient(0, hy, 0, H); gg.addColorStop(0, "#d8a870"); gg.addColorStop(1, "#8a5a30"); c.fillStyle = gg; c.fillRect(0, hy, W, H - hy);
+      GR.farHost(hy, gy - 40, K, { rows: 12, s0: 0.8, s1: 4.5, banners: 40, t: lt, x0: 520 }); GR.farHost(hy, gy - 40, PD, { rows: 12, s0: 0.8, s1: 4.5, banners: 24, t: lt, x1: 420 });
+      GR.dustCols(lt, hy, 4); c.save(); c.filter = "blur(2.5px)"; c.drawImage(cv, 0, 0, 1920, 1080, 0, 0, W, H); c.restore();
+      const sh = c.createLinearGradient(0, gy - 50, 0, H); sh.addColorStop(0, "rgba(120,70,30,0)"); sh.addColorStop(1, "rgba(70,34,12,.6)"); c.fillStyle = sh; c.fillRect(0, gy - 50, W, H);
+      chariot(800, gy, 70, { dir: -1, t: lt, who: (cx, cy) => figure(cx, cy + 10, 150, Object.assign({ dir: 1, pose: "namaste", rich: 1, scarf: "#e8dcc0", t: lt }, BHISHMA)) });
+      const kx = 480 + Math.sin(lt * 2) * 4; glow(kx + 20, gy - 200, 230, "rgba(120,170,255,A)", 0.25); halo(kx + 6, gy - 262, 30, lt);
+      figure(kx, gy, 300, Object.assign({ dir: 1, pose: "raise", walk: lt * 6, lean: 0.12, rich: 1, mala: "#e8f0d0", border: "#b0201e", t: lt }, KRISHNA));
       chakra(kx + 52, gy - 330, 24, lt, [[kx + 20, gy - 320], [kx + 34, gy - 326]]);
-      // Arjuna on his knees behind, holding Krishna's feet
-      figure(330, gy, 250, Object.assign({ dir: 1, kneel: 1, pose: "plead", lean: 0.2 }, ARJUNA));
-      dust(lt, 30); finish(0.7);
+      figure(320, gy, 250, Object.assign({ dir: 1, kneel: 1, pose: "plead", lean: 0.2, rich: 1, kavach: 1, t: lt }, ARJUNA));
+      dust(lt, 30); GR.grade({ bloom: 0.35 }); finish(0.7);
       ui({ day: 3, sub: "गरुड़ बनाम अर्धचंद्र", card: `<i>दिन 3</i><br>कृष्ण की कसम`, miniOn: 1, t: lt, cap: "हाथ में <b>सुदर्शन</b> चक्र" }); }],
 ];
 const BIRD_K = [[0, 0]];
