@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>अभिमन्यु: चक्रव्यूह (Parchment Miniature Style, 9:16) — samples</title>
+<!-- Parchment Miniature Style (owner's reference 3): warm ochre/rust/maroon/purple on paper texture, small slim figures
+     like Indian miniature art (no chibi heads), hundreds of soldiers in concentric rings seen by a tilted camera,
+     depth-of-field blur, shadow-puppet silhouettes for violent moments, one glowing accent.
+     2D canvas with a small 3D ground-plane projection (no Three.js). Sample shots: t = 0 hook, 3 wide, 6 face-off, 9 centre, 12 silhouette. -->
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; background: #2a1608; font-family: "Baloo 2", sans-serif; }
+  #stage canvas { position: absolute; inset: 0; width: 540px; height: 960px; }
+  .ov { position: absolute; pointer-events: none; }
+  #cap { left: 0; right: 0; top: 655px; text-align: center; font-weight: 800; font-size: 34px; color: #fff4e0; white-space: nowrap;
+         text-shadow: 0 2px 0 rgba(40,16,4,.9), 0 0 14px rgba(40,16,4,.8); }
+  #cap b { color: #f2c14a; }
+  #tagw { left: 0; right: 0; top: 150px; text-align: center; }
+  .tg { display: inline-block; padding: 4px 22px 0; background: linear-gradient(#fbecc4, #efd396); border: 3px solid #7a1a1a; outline: 2px solid #f6e2b0; outline-offset: 2px; border-radius: 6px;
+        color: #7a1a1a; font-weight: 800; font-size: 40px; line-height: 1.2; box-shadow: 0 6px 16px rgba(30,10,0,.5); }
+  #src { left: 22px; top: 96px; color: #fff4e0; font-weight: 700; font-size: 17px; border-bottom: 2px solid #f2c14a; padding-bottom: 2px; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+  #hook { left: 0; right: 0; top: 86px; text-align: center; }
+  #hook .q { font-weight: 800; font-size: 46px; line-height: 1.12; color: #fff4e0; margin-top: 12px;
+             text-shadow: 0 3px 0 #3a1404, 0 -2px 0 #3a1404, 3px 0 0 #3a1404, -3px 0 0 #3a1404, 0 8px 18px rgba(0,0,0,.6); }
+  #hook .q b { color: #f2c14a; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="ov" id="src"></div>
+  <div class="ov" id="hook"></div>
+  <div class="ov" id="tagw"></div>
+  <div class="ov" id="cap"></div>
+</div>
+<script>
+const W = 540, H = 960, cv = document.getElementById("cv"); let c = cv.getContext("2d");
+const lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = k => k * k * (3 - 2 * k);
+function RNG(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let q = Math.imul(a ^ a >>> 15, 1 | a); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; }; }
+const INK = "#2e1608";
+const PAL = { rust: "#b4462a", orange: "#d47a2c", gold: "#d6a63a", purple: "#5c3c6c", maroon: "#7a2a2a" };
+
+// ---------------- camera: ground plane y = 0, metres
+let CAM = null;
+function camera(px, py, pz, tx, ty, tz, fov = 50) {
+  let fx = tx - px, fy = ty - py, fz = tz - pz; const fl = Math.hypot(fx, fy, fz); fx /= fl; fy /= fl; fz /= fl;
+  let rx = -fz, rz = fx; const rl = Math.hypot(rx, rz); rx /= rl; rz /= rl;          // right = forward x up
+  const ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy;                          // up = right x forward
+  CAM = { p: [px, py, pz], f: [fx, fy, fz], r: [rx, 0, rz], u: [ux, uy, uz], foc: (H / 2) / Math.tan(fov * Math.PI / 360) };
+}
+function proj(x, y, z) { const dx = x - CAM.p[0], dy = y - CAM.p[1], dz = z - CAM.p[2];
+  const zc = dx * CAM.f[0] + dy * CAM.f[1] + dz * CAM.f[2]; if (zc < 0.3) return null;
+  const xc = dx * CAM.r[0] + dz * CAM.r[2], yc = dx * CAM.u[0] + dy * CAM.u[1] + dz * CAM.u[2];
+  return { x: W / 2 + CAM.foc * xc / zc, y: H / 2 - CAM.foc * yc / zc, k: CAM.foc / zc, z: zc }; }
+
+// ---------------- paper texture (shared)
+const paper = (() => { const p = document.createElement("canvas"); p.width = 540; p.height = 960; const g = p.getContext("2d"), r = RNG(5), im = g.createImageData(540, 960);
+  for (let i = 0; i < im.data.length; i += 4) { const n = 128 + (r() - 0.5) * 60; im.data[i] = im.data[i + 1] = im.data[i + 2] = n; im.data[i + 3] = 255; } g.putImageData(im, 0, 0);
+  g.globalAlpha = 0.1; for (let i = 0; i < 500; i++) { g.strokeStyle = r() < 0.5 ? "#fff" : "#000"; g.lineWidth = 0.7; g.beginPath(); const x = r() * 540, y = r() * 960; g.moveTo(x, y); g.quadraticCurveTo(x + r() * 30 - 15, y + r() * 30 - 15, x + r() * 50 - 25, y + r() * 50 - 25); g.stroke(); }
+  g.globalAlpha = 0.3; for (let i = 0; i < 60; i++) { const x = r() * 540, y = r() * 960, rr = 30 + r() * 120, gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, r() < 0.5 ? "rgba(255,255,255,.5)" : "rgba(0,0,0,.5)"); gr.addColorStop(1, "rgba(128,128,128,0)"); g.fillStyle = gr; g.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); }
+  return p; })();
+function finish(vig = 0.75) {
+  c.save(); c.globalCompositeOperation = "overlay"; c.globalAlpha = 0.55; c.drawImage(paper, 0, 0, W, H); c.restore();
+  const g = c.createRadialGradient(W / 2, H * 0.45, H * 0.2, W / 2, H * 0.5, H * 0.72); g.addColorStop(0, "rgba(40,16,4,0)"); g.addColorStop(1, `rgba(40,16,4,${vig})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+const tmp = document.createElement("canvas"); tmp.width = 1080; tmp.height = 1920; const tg = tmp.getContext("2d");
+function tiltShift(top, bot, px = 4) {   // blur the top and bottom bands of what is drawn so far (depth of field)
+  tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, 1080, 1920); tg.filter = `blur(${px * 2}px)`; tg.drawImage(cv, 0, 0); tg.filter = "none";
+  tg.globalCompositeOperation = "destination-in"; const g = tg.createLinearGradient(0, 0, 0, 1920);
+  g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(top, "rgba(0,0,0,0)"); g.addColorStop(bot, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)"); tg.fillStyle = g; tg.fillRect(0, 0, 1080, 1920); tg.globalCompositeOperation = "source-over";
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(tmp, 0, 0); c.restore(); }
+
+// ---------------- the ground (dusty ochre earth with streaks), drawn under the camera
+function groundFill(dark = 0) {
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, dark ? "#6a3418" : "#b8803e"); g.addColorStop(0.5, dark ? "#a05a26" : "#d0a05a"); g.addColorStop(1, dark ? "#7a4218" : "#b47c3a"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const r = RNG(9); c.strokeStyle = "rgba(90,40,10,.12)"; c.lineWidth = 2; for (let i = 0; i < 70; i++) { const x = r() * 80 - 40, z = r() * 80 - 40, a = proj(x, 0, z), b = proj(x + 2 + r() * 3, 0, z + r() - 0.5); if (a && b) { c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); } } }
+function hazeTop(h0, h1, col = "rgba(214,160,90,") { const g = c.createLinearGradient(0, h0, 0, h1); g.addColorStop(0, col + "1)"); g.addColorStop(1, col + "0)"); c.fillStyle = g; c.fillRect(0, 0, W, h1); }
+
+// ---------------- soldier sprites (shield toward the viewer, spear, helmet), one per colour
+const SPR = {};
+for (const [name, col] of Object.entries(PAL)) {
+  const s = document.createElement("canvas"); s.width = 64; s.height = 140; const g = s.getContext("2d"); g.lineJoin = "round";
+  g.strokeStyle = INK; g.lineWidth = 2.4;
+  g.fillStyle = "#5a2e14"; g.fillRect(24, 112, 6, 26); g.fillRect(34, 112, 6, 26);                       // legs
+  g.beginPath(); g.moveTo(50, 138); g.lineTo(50, 6); g.strokeStyle = "#6a4a2a"; g.lineWidth = 3; g.stroke();  // spear
+  g.beginPath(); g.moveTo(50, 0); g.lineTo(45, 14); g.lineTo(55, 14); g.closePath(); g.fillStyle = "#e8dcc0"; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke();
+  g.beginPath(); g.ellipse(32, 46, 10, 11, 0, 0, 7); g.fillStyle = "#8a5430"; g.fill(); g.lineWidth = 2; g.stroke();        // head
+  g.beginPath(); g.arc(32, 42, 10.5, Math.PI, 0); g.lineTo(42, 44); g.lineTo(22, 44); g.closePath(); g.fillStyle = "#c8a04a"; g.fill(); g.stroke(); // helmet
+  g.beginPath(); g.moveTo(32, 30); g.lineTo(32, 24); g.strokeStyle = "#c8a04a"; g.lineWidth = 3; g.stroke();
+  g.beginPath(); g.arc(32, 86, 27, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.6; g.stroke();     // shield
+  g.beginPath(); g.arc(32, 86, 19, 0, 7); g.strokeStyle = "rgba(255,230,170,.55)"; g.lineWidth = 2; g.stroke();
+  g.beginPath(); g.arc(32, 86, 6, 0, 7); g.fillStyle = "#f0c860"; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke();
+  const sh = g.createLinearGradient(5, 60, 60, 112); sh.addColorStop(0, "rgba(255,240,200,.28)"); sh.addColorStop(1, "rgba(30,10,0,.32)"); g.fillStyle = sh; g.beginPath(); g.arc(32, 86, 26, 0, 7); g.fill();
+  SPR[name] = s;
+}
+// the formation: rings around (0,0); each ring has its opening at its own angle so it reads like a maze
+const RINGS = [[5.5, "gold"], [7.5, "purple"], [9.5, "orange"], [11.5, "rust"], [13.5, "purple"], [15.5, "gold"], [17.5, "maroon"], [19.5, "rust"]];
+function formation(gapFront = 0, open = 1) {
+  const L = []; RINGS.forEach(([r, col], i) => { const gapA = Math.PI / 2 + (i % 2 ? 1 : -1) * i * 0.32 * open + (i === RINGS.length - 1 ? 0 : 0), gapW = 0.42 * 5.5 / r * (i === RINGS.length - 1 && gapFront ? 1.6 : 1);
+    for (const dr of [0, 0.85]) { const n = Math.floor(2 * Math.PI * (r + dr) / 0.95); for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2; let d = Math.abs(((a - gapA) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); if (d < gapW) continue; L.push([Math.cos(a) * (r + dr), Math.sin(a) * (r + dr), col]); } } });
+  return L; }
+function drawSoldiers(list, t, dim = 0) {
+  const P = []; for (const [x, z, col] of list) { const p = proj(x, 0, z); if (p && p.x > -60 && p.x < 600 && p.y > -40 && p.y < 1100) P.push([p, col, x + z]); }
+  P.sort((a, b) => b[0].z - a[0].z);
+  for (const [p, col, ph] of P) { const h = p.k * 1.95, w = h * 64 / 140, bob = Math.sin(t * 3 + ph) * h * 0.012; c.drawImage(SPR[col], p.x - w / 2, p.y - h + bob, w, h); }
+  if (dim) { c.fillStyle = `rgba(60,24,6,${dim})`; c.fillRect(0, 0, W, H); } }
+
+// ---------------- slim miniature figures (side view, profile face, one almond eye)
+function figure(x, y, h, o = {}) {   // (x, y) = feet on the ground, h = height in px; o.dir = 1 faces right
+  const d = o.dir || 1, u = h / 7; c.save(); c.translate(x, y); c.scale(d, 1); c.lineJoin = "round"; c.lineCap = "round"; c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09);
+  const skin = o.skin || "#c8865a", dress = o.dress || "#2f8a8a", lower = o.lower || "#e8c870";
+  // legs + dhoti
+  c.fillStyle = skin; c.fillRect(-u * 0.32, -u * 1.4, u * 0.22, u * 1.4); c.fillRect(u * 0.12, -u * 1.4, u * 0.22, u * 1.4);
+  c.beginPath(); c.moveTo(-u * 0.55, -u * 3.6); c.lineTo(u * 0.6, -u * 3.6); c.lineTo(u * 0.75, -u * 1.3); c.quadraticCurveTo(0, -u * 1.05, -u * 0.7, -u * 1.3); c.closePath(); c.fillStyle = lower; c.fill(); c.stroke();
+  c.strokeStyle = "rgba(122,26,26,.8)"; c.lineWidth = u * 0.08; c.beginPath(); c.moveTo(-u * 0.68, -u * 1.42); c.quadraticCurveTo(0, -u * 1.18, u * 0.72, -u * 1.42); c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09);
+  // torso (armour / tunic) with a sash and necklace
+  c.beginPath(); c.moveTo(-u * 0.5, -u * 3.7); c.lineTo(-u * 0.62, -u * 5.6); c.quadraticCurveTo(0, -u * 5.95, u * 0.62, -u * 5.6); c.lineTo(u * 0.55, -u * 3.6); c.closePath(); c.fillStyle = dress; c.fill(); c.stroke();
+  c.strokeStyle = "#e8b440"; c.lineWidth = u * 0.14; c.beginPath(); c.moveTo(-u * 0.55, -u * 5.5); c.lineTo(u * 0.5, -u * 3.9); c.stroke(); c.beginPath(); c.arc(u * 0.05, -u * 5.55, u * 0.42, 0.3, Math.PI - 0.3); c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09);
+  c.fillStyle = "#e8b440"; c.fillRect(-u * 0.56, -u * 3.85, u * 1.12, u * 0.22);
+  // arms
+  const arm = (sx, sy, ang, len) => { c.save(); c.translate(sx, sy); c.rotate(ang); c.fillStyle = skin; c.beginPath(); c.roundRect(-u * 0.13, 0, u * 0.26, len, u * 0.12); c.fill(); c.stroke(); c.fillStyle = "#e8b440"; c.fillRect(-u * 0.15, len * 0.75, u * 0.3, u * 0.14); c.restore(); };
+  const pose = o.pose || "stand";
+  if (pose === "bow") { arm(u * 0.1, -u * 5.4, -1.45, u * 1.9); arm(-u * 0.2, -u * 5.4, -1.75, u * 1.4); c.strokeStyle = "#6a3a1a"; c.lineWidth = u * 0.16; c.beginPath(); c.arc(u * 1.9, -u * 5.2, u * 1.6, -1.35, 1.35); c.stroke(); c.strokeStyle = "rgba(255,240,200,.9)"; c.lineWidth = u * 0.05; c.beginPath(); c.moveTo(u * 1.9 + Math.cos(-1.35) * u * 1.6, -u * 5.2 + Math.sin(-1.35) * u * 1.6); c.lineTo(u * 0.4, -u * 5.2); c.lineTo(u * 1.9 + Math.cos(1.35) * u * 1.6, -u * 5.2 + Math.sin(1.35) * u * 1.6); c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09); }
+  else if (pose === "lift") { arm(u * 0.3, -u * 5.4, -2.85, u * 2.0); arm(-u * 0.3, -u * 5.4, 2.85, u * 2.0); }
+  else if (pose === "raise") { arm(u * 0.25, -u * 5.4, -2.7, u * 2.0); arm(-u * 0.3, -u * 5.4, 0.15, u * 1.8); }
+  else if (pose === "point") { arm(u * 0.25, -u * 5.4, -1.35, u * 2.0); arm(-u * 0.3, -u * 5.4, 0.1, u * 1.8); }
+  else { arm(u * 0.35, -u * 5.4, -0.12, u * 1.9); arm(-u * 0.35, -u * 5.4, 0.15, u * 1.8); }
+  // head in profile: nose, one almond eye, beard or not, long hair, crown
+  const hx = u * 0.05, hy = -u * 6.35, hr = u * 0.5;
+  if (o.hair !== false) { c.fillStyle = o.hairCol || "#1e120c"; c.beginPath(); c.moveTo(hx - hr * 0.6, hy - hr * 0.6); c.quadraticCurveTo(hx - hr * 1.6, hy + hr * 0.6, hx - hr * 0.9, hy + hr * 2.0); c.lineTo(hx - hr * 0.2, hy + hr * 0.6); c.closePath(); c.fill(); }
+  c.fillStyle = skin; c.beginPath(); c.moveTo(hx - hr, hy); c.arc(hx, hy, hr, Math.PI, 0.2); c.lineTo(hx + hr * 1.12, hy + hr * 0.15); c.lineTo(hx + hr * 0.92, hy + hr * 0.35);
+  c.quadraticCurveTo(hx + hr * 0.95, hy + hr * 0.9, hx + hr * 0.2, hy + hr * 1.05); c.quadraticCurveTo(hx - hr * 0.8, hy + hr * 0.95, hx - hr, hy); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = "#fff6e6"; c.beginPath(); c.ellipse(hx + hr * 0.5, hy - hr * 0.08, hr * 0.26, hr * 0.12, 0, 0, 7); c.fill(); c.fillStyle = "#1a0e08"; c.beginPath(); c.arc(hx + hr * 0.6, hy - hr * 0.08, hr * 0.09, 0, 7); c.fill();
+  c.strokeStyle = "#1a0e08"; c.lineWidth = hr * 0.1; c.beginPath(); c.moveTo(hx + hr * 0.25, hy - hr * 0.32); c.quadraticCurveTo(hx + hr * 0.55, hy - hr * 0.45, hx + hr * 0.82, hy - hr * 0.3); c.stroke();
+  c.beginPath(); c.moveTo(hx + hr * 0.6, hy + hr * 0.62); c.lineTo(hx + hr * 0.85, hy + hr * 0.6); c.strokeStyle = "#7a2a1a"; c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09);
+  if (o.beard) { c.fillStyle = o.beard; c.beginPath(); c.moveTo(hx - hr * 0.2, hy + hr * 0.45); c.quadraticCurveTo(hx + hr * 0.3, hy + hr * 2.2, hx + hr * 0.9, hy + hr * 0.7); c.lineTo(hx + hr * 0.3, hy + hr * 0.95); c.closePath(); c.fill(); c.stroke(); }
+  c.fillStyle = "#e8b440"; c.beginPath(); c.arc(hx - hr * 0.1, hy + hr * 0.55, hr * 0.12, 0, 7); c.fill();   // earring
+  if (o.crown === "mukut") { c.beginPath(); c.moveTo(hx - hr * 0.85, hy - hr * 0.55); c.lineTo(hx - hr * 0.7, hy - hr * 1.9); c.lineTo(hx - hr * 0.25, hy - hr * 1.45); c.lineTo(hx + hr * 0.1, hy - hr * 2.3); c.lineTo(hx + hr * 0.45, hy - hr * 1.45); c.lineTo(hx + hr * 0.85, hy - hr * 1.9); c.lineTo(hx + hr * 0.85, hy - hr * 0.55); c.closePath(); c.fillStyle = "#e8b440"; c.fill(); c.stroke(); c.fillStyle = "#c8202a"; c.beginPath(); c.arc(hx, hy - hr * 1.0, hr * 0.15, 0, 7); c.fill(); if (o.plume) { c.fillStyle = o.plume; c.beginPath(); c.ellipse(hx - hr * 0.9, hy - hr * 2.2, hr * 0.22, hr * 0.7, -0.5, 0, 7); c.fill(); } }
+  else if (o.crown === "bun") { c.fillStyle = "#e6e0d4"; c.beginPath(); c.arc(hx - hr * 0.2, hy - hr * 1.05, hr * 0.42, 0, 7); c.fill(); c.stroke(); c.fillStyle = "#e6e0d4"; c.beginPath(); c.arc(hx, hy - hr * 0.2, hr * 0.98, Math.PI * 1.02, Math.PI * 1.85); c.lineTo(hx - hr * 0.2, hy - hr * 0.6); c.fill(); }
+  else if (o.crown === "turban") { c.beginPath(); c.ellipse(hx - hr * 0.05, hy - hr * 0.75, hr * 1.0, hr * 0.62, -0.1, 0, 7); c.fillStyle = o.tcol || "#d8a83a"; c.fill(); c.stroke(); }
+  c.restore(); }
+function chariot(x, y, k, o = {}) {   // side-view chariot + one white horse; (x, y) ground point under the axle; k = px per metre
+  const d = o.dir || 1; c.save(); c.translate(x, y); c.scale(d, 1); c.lineJoin = "round"; c.strokeStyle = INK; c.lineWidth = Math.max(1, k * 0.05);
+  // horse in front
+  if (!o.noHorse) { const hx = k * 2.3, ph = (o.t || 0) * 6, W2 = "#f4efe4", L = (x0, y0, x1, y1, x2, y2) => { for (const [lw, col] of [[k * 0.15, INK], [k * 0.09, W2]]) { c.lineWidth = lw; c.strokeStyle = col; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.lineTo(x2, y2); c.stroke(); } };
+    c.lineCap = "round"; L(hx - k * 0.5, -k * 1.0, hx - k * 0.62, -k * 0.5, hx - k * 0.55, 0); L(hx - k * 0.3, -k * 1.0, hx - k * 0.2, -k * 0.5, hx - k * 0.3, 0); L(hx + k * 0.42, -k * 1.0, hx + k * 0.55, -k * 0.5, hx + k * 0.48 + Math.sin(ph) * k * 0.05, 0); L(hx + k * 0.6, -k * 1.0, hx + k * 0.78, -k * 0.55, hx + k * 0.7, -k * 0.05);
+    c.lineWidth = Math.max(1, k * 0.05); c.strokeStyle = INK;
+    c.beginPath(); c.moveTo(hx - k * 0.78, -k * 1.2); c.quadraticCurveTo(hx - k * 1.15, -k * 1.0, hx - k * 1.0, -k * 0.55); c.lineWidth = k * 0.14; c.strokeStyle = "#e6dcc8"; c.stroke(); c.lineWidth = Math.max(1, k * 0.05); c.strokeStyle = INK;
+    c.fillStyle = W2; c.beginPath(); c.ellipse(hx, -k * 1.15, k * 0.82, k * 0.34, 0, 0, 7); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(hx + k * 0.45, -k * 1.38); c.quadraticCurveTo(hx + k * 0.75, -k * 1.8, hx + k * 0.95, -k * 2.08); c.lineTo(hx + k * 1.12, -k * 1.95); c.quadraticCurveTo(hx + k * 1.0, -k * 1.55, hx + k * 0.8, -k * 1.08); c.closePath(); c.fill(); c.stroke();
+    c.save(); c.translate(hx + k * 1.15, -k * 1.92); c.rotate(0.55); c.beginPath(); c.ellipse(0, 0, k * 0.34, k * 0.14, 0, 0, 7); c.fill(); c.stroke(); c.restore();
+    c.fillStyle = "#1a0e08"; c.beginPath(); c.arc(hx + k * 1.07, -k * 2.0, k * 0.04, 0, 7); c.fill();
+    c.beginPath(); c.moveTo(hx + k * 0.5, -k * 1.42); c.quadraticCurveTo(hx + k * 0.72, -k * 1.85, hx + k * 0.92, -k * 2.12); c.lineWidth = k * 0.1; c.strokeStyle = "#8a5a3a"; c.stroke(); c.lineWidth = Math.max(1, k * 0.05); c.strokeStyle = INK;
+    c.fillStyle = "#c8202a"; c.beginPath(); c.roundRect(hx - k * 0.42, -k * 1.46, k * 0.72, k * 0.5, k * 0.06); c.fill(); c.stroke(); c.fillStyle = "#e8b440"; c.fillRect(hx - k * 0.42, -k * 1.02, k * 0.72, k * 0.07);
+    c.beginPath(); c.moveTo(k * 0.6, -k * 0.95); c.lineTo(hx - k * 0.6, -k * 1.1); c.stroke(); }
+  // car + wheel + flag pole
+  c.fillStyle = "#a8642a"; c.beginPath(); c.moveTo(-k * 0.9, -k * 0.75); c.lineTo(k * 0.7, -k * 0.75); c.lineTo(k * 0.6, -k * 1.55); c.lineTo(-k * 0.9, -k * 1.4); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = "#e8b440"; c.fillRect(-k * 0.9, -k * 0.95, k * 1.6, k * 0.1);
+  if (o.flag) { c.beginPath(); c.moveTo(-k * 0.8, -k * 1.4); c.lineTo(-k * 0.8, -k * 3.8); c.lineWidth = k * 0.06; c.stroke(); c.fillStyle = o.flag; c.beginPath(); c.moveTo(-k * 0.8, -k * 3.8); c.quadraticCurveTo(-k * 0.2, -k * 3.6 + Math.sin((o.t || 0) * 5) * k * 0.1, k * 0.2, -k * 3.5); c.lineTo(-k * 0.8, -k * 3.2); c.closePath(); c.fill(); c.lineWidth = Math.max(1, k * 0.04); c.stroke(); }
+  if (o.who) o.who(-k * 0.1, -k * 0.95);
+  if (!o.noWheel) { c.fillStyle = "#8a4a1e"; c.beginPath(); c.arc(0, -k * 0.62, k * 0.62, 0, 7); c.fill(); c.stroke(); c.fillStyle = "#d8a050"; c.beginPath(); c.arc(0, -k * 0.62, k * 0.5, 0, 7); c.fill(); c.strokeStyle = "#5a2a10"; c.lineWidth = k * 0.05; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; c.beginPath(); c.moveTo(0, -k * 0.62); c.lineTo(Math.cos(a) * k * 0.5, -k * 0.62 + Math.sin(a) * k * 0.5); c.stroke(); } c.fillStyle = "#5a2a10"; c.beginPath(); c.arc(0, -k * 0.62, k * 0.1, 0, 7); c.fill(); }
+  c.restore(); }
+// heroes
+const ABHI = { dress: "#2f8a8a", lower: "#e8c870", crown: "mukut", plume: "#3aa0a0", skin: "#d0946a" };
+const DRONA = { dress: "#f0ebe0", lower: "#f0ebe0", crown: "bun", beard: "#ece6da", skin: "#b8784e", hair: false };
+const KARNA = { dress: "#d88a2a", lower: "#c8302a", crown: "mukut", skin: "#a86a40" };
+const JAYA = { dress: "#5c3c6c", lower: "#2a1a3a", crown: "turban", tcol: "#7a2a2a", skin: "#a8724a", beard: "#1e120c" };
+function heroOnChariot(X, Z, o, t, pose = "bow", dir = 1, flag = "#2f9a9a") { const p = proj(X, 0, Z); if (!p) return; chariot(p.x, p.y, p.k, { dir, flag, t, who: (cx, cy) => figure(cx, cy + p.k * 0.15, p.k * 1.9, Object.assign({ pose, dir: 1 }, o)) }); return p; }
+function glow(x, y, r, col, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col.replace("A", a)); g.addColorStop(1, col.replace("A", 0)); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+function dust(t, n = 40, col = "255,220,160") { const r = RNG(4); for (let i = 0; i < n; i++) { const x = (r() * 600 + t * (8 + r() * 14)) % 600 - 30, y = r() * 960 - (t * 5) % 40; c.fillStyle = `rgba(${col},${0.15 + 0.25 * r()})`; c.beginPath(); c.arc(x, y, 1 + r() * 2.5, 0, 7); c.fill(); } }
+
+// ---------------- sample shots
+const FORM = formation(1);
+const $ = id => document.getElementById(id);
+function texts(o) { $("cap").style.top = "655px"; $("hook").innerHTML = o.hook || ""; $("tagw").innerHTML = o.tag ? `<span class="tg">${o.tag}</span>` : ""; $("cap").innerHTML = o.cap || ""; $("src").textContent = o.src || ""; $("src").style.display = o.src ? "block" : "none"; }
+const SHOTS = [
+  // 0: hook — the young warrior on his chariot, big, the wall of shields rising behind him
+  [0, lt => { const a = lt * 0.4; camera(-1.0 + a * 0.5, 2.6, 31.0, 0.2, 1.5, 18.0, 44); c.fillStyle = "#c8904a"; c.fillRect(0, 0, W, H); hazeTop(0, 420);
+      groundFill(); hazeTop(0, 300); drawSoldiers(FORM, lt); tiltShift(0.38, 0.97, 3); glow(300, 520, 260, "rgba(255,210,130,A)", 0.35);
+      heroOnChariot(-0.6, 25.6, ABHI, lt, "bow", 1); dust(lt); finish(0.8);
+      texts({ hook: `<span class="tg">अभिमन्यु</span><div class="q">16 साल का योद्धा…<br><b>चक्रव्यूह में अकेला!</b></div>` }); }],
+  // 1: wide — the whole chakravyuh from above, a tiny chariot at its mouth
+  [3, lt => { const a = lt * 0.05; camera(Math.sin(a) * 6, 34 - lt, 36, 0, 0, 3, 50); groundFill(); drawSoldiers(FORM, lt);
+      heroOnChariot(0.3, 22.4, ABHI, lt, "bow", -1); tiltShift(0.22, 0.86, 5); dust(lt, 25); finish();
+      texts({ tag: "चक्रव्यूह", cap: "<b>चक्रव्यूह</b> रचा गया", src: "महाभारत · द्रोण पर्व" }); }],
+  // 2: face-off — Abhimanyu inside the rings, Drona facing him
+  [6, lt => { camera(0.6, 4.2, 18.5, 0.4, 0.9, 3.0, 44); groundFill(); hazeTop(0, 260); drawSoldiers(FORM, lt);
+      tiltShift(0.36, 0.95, 4); glow(270, 560, 240, "rgba(255,200,120,A)", 0.3);
+      heroOnChariot(2.0, 1.0, DRONA, lt, "point", -1, "#f0ebe0"); heroOnChariot(-1.2, 8.2, ABHI, lt, "bow", 1); dust(lt); finish(0.8);
+      texts({ cap: "<b>अभिमन्यु</b> द्रोण के सामने" }); }],
+  // 3: centre — alone in the middle, six maharathis close the ring
+  [9, lt => { camera(0, 19 - lt * 0.6, 16, 0, 0, -0.5, 44); groundFill(); drawSoldiers(FORM, lt, 0.12);
+      glow(270, 500, 200, "rgba(255,215,140,A)", 0.45);
+      const ring = [KARNA, DRONA, JAYA, KARNA, JAYA, DRONA, KARNA].map((o, i) => { const a = -Math.PI / 2 + (i + 0.5) / 7 * Math.PI * 2; return [Math.cos(a) * 4.6, Math.sin(a) * 4.2, o, Math.cos(a) > 0 ? -1 : 1]; });
+      const items = ring.concat([[0, 0.3, ABHI, 1]]).map(it => [it, proj(it[0], 0, it[1]).z]).sort((a, b) => b[1] - a[1]);
+      for (const [[x, z, o, d]] of items) { if (o === ABHI) heroOnChariot(x, z, o, lt, "raise", 1, "#2f9a9a"); else { const p = proj(x, 0, z); c.fillStyle = "rgba(40,16,4,.25)"; c.beginPath(); c.ellipse(p.x, p.y, p.k * 0.5, p.k * 0.14, 0, 0, 7); c.fill(); figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: "bow", dir: d }, o)); } }
+      tiltShift(0.25, 0.85, 4); dust(lt, 25); finish();
+      texts({ tag: "अकेला", cap: "अकेला एक <b>बच्चा</b>, सामने सात महारथी" }); }],
+  // 4: silhouette — the last fight, chariot wheel raised, shadow-puppet style
+  [12, lt => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#5a2410"); g.addColorStop(0.45, "#e08a3a"); g.addColorStop(0.62, "#f4c070"); g.addColorStop(1, "#4a1c0a"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      glow(270, 560, 300, "rgba(255,236,180,A)", 0.7);
+      c.save(); c.fillStyle = "#1a0a04"; c.strokeStyle = "#1a0a04";
+      c.beginPath(); c.moveTo(0, 780); for (let x = 0; x <= W; x += 6) c.lineTo(x, 780 - 6 * Math.sin(x * 0.05)); c.lineTo(W, H); c.lineTo(0, H); c.fill();
+      for (let i = 0; i < 26; i++) { const x = i * 22 - 6, y = 760 - 6 * Math.sin(x * 0.05); c.globalAlpha = 0.45; c.beginPath(); c.arc(x, y - 18, 11, 0, 7); c.fill(); c.fillRect(x - 2, y - 70, 3, 52); } c.globalAlpha = 1;
+      // the hero lifting a chariot wheel, and a fallen broken chariot
+      c.restore(); const main = c; tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, 1080, 1920); tg.setTransform(2, 0, 0, 2, 0, 0); c = tg; c.save();
+      c.save(); c.translate(70, 776); c.rotate(-0.45); chariot(0, 0, 46, { dir: 1, noHorse: 1, flag: "#000", t: 0 }); c.restore();       // his broken chariot behind him
+      figure(205, 790, 300, { pose: "raise", crown: "mukut", plume: "#000" });
+      c.save(); c.translate(268, 418); c.rotate(lt * 0.4); c.lineWidth = 10; c.strokeStyle = "#000"; c.beginPath(); c.arc(0, 0, 62, 0, 7); c.stroke(); c.lineWidth = 6; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * 60, Math.sin(a) * 60); c.stroke(); } c.beginPath(); c.arc(0, 0, 12, 0, 7); c.fillStyle = "#000"; c.fill(); c.restore();
+      for (const [x, h] of [[400, 190], [470, 160], [520, 210]]) figure(x, 784, h, { pose: "raise", dir: -1, crown: "turban" });   // attackers closing in
+      c.restore();
+      tg.setTransform(1, 0, 0, 1, 0, 0); tg.globalCompositeOperation = "source-in"; tg.fillStyle = "#1a0a04"; tg.fillRect(0, 0, 1080, 1920); tg.globalCompositeOperation = "source-over"; c = main;
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(tmp, 0, 0); c.restore();
+      dust(lt, 50, "255,230,180"); finish(0.7);
+      texts({ cap: "आख़िर में… रथ का <b>पहिया</b>" }); $("cap").style.top = "835px"; }],
+];
+function render(t) {
+  const i = SHOTS.reduce((k, s, j) => t >= s[0] ? j : k, 0), lt = t - SHOTS[i][0];
+  c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H); c.filter = "none"; SHOTS[i][1](lt);
+}
+window.render = render; window.DURATION = 15; window.READY = document.fonts.ready;
+render(Number(new URLSearchParams(location.search).get("t") || 0));
+</script>
+</body>
+</html>
