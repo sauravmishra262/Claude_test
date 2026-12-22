@@ -64,8 +64,8 @@ let FACES = [];   // screen boxes of every face drawn this frame (captions keep 
 function fig(x, y, h, who, o = {}) { const q = Object.assign({}, who, o), u = h / 7, d = q.dir || 1;
   let m = c.getTransform().translate(x, y).scale(d, 1).rotate(((q.rot || 0) * 180) / Math.PI);   // device px (2x the page)
   if (q.kneel) m = m.translate(0, u * 2.25); if (q.lean) m = m.translate(0, -u * 3.6).rotate(q.lean * 180 / Math.PI).translate(0, u * 3.6);
-  const hd = m.transformPoint(new DOMPoint(u * 0.05, -u * 6.35)), r = u * 0.75 * Math.hypot(m.a, m.b) / 2, X = hd.x / 2, Y = hd.y / 2;
-  FACES.push([X - r, Y - r * 1.2, X + r, Y + r * 1.3]);
+  const hd = m.transformPoint(new DOMPoint(u * 0.05, -u * 6.35)), r = u * 0.62 * Math.hypot(m.a, m.b) / 2, X = hd.x / 2, Y = hd.y / 2;
+  FACES.push([X - r, Y - r * 1.2, X + r, Y + r * 1.15]);
   figure(x, y, h, q); }
 // ---------------------------------------------------------------- voice timing and lip sync
 let TL = null, ENV = [];
@@ -197,10 +197,10 @@ function shots() { return [
   [S(21) - 0.1, { cam: [270, 600, 1.0, 1.08], sepia: 1, tag: "दुर्योधन", draw: (lt, t) => { court(t); fig(170, 800, 450, DURYO, { dir: 1, pose: "bless" }); fig(390, 810, 440, KARNA, { dir: -1, pose: "namaste" }); } }],
   [T(21, 0.55), { cam: [470, 470, 2.2, 2.3], draw: (lt, t) => { field(t, "late", 300); world(() => { karnaKneel(t, KA_HEAD, { pose: "plead", nod: 0.05 }); bed(t, { nod: 0.45 }); }); } }],
   // 22 "Give me leave to fight… and forgive my harsh words."
-  [S(22) - 0.15, { cam: [440, 600, 1.9, 2.0], draw: (lt, t) => { field(t, "late", 260); world(() => { karnaKneel(t, KA_HEAD, { pose: "namaste", nod: 0.15 }); bed(t, { nod: 0.45 }); }); } }],
+  [S(22) - 0.15, { cam: [440, 670, 1.8, 1.9], draw: (lt, t) => { field(t, "late", 260); world(() => { karnaKneel(t, KA_HEAD, { pose: "namaste", nod: 0.15 }); bed(t, { nod: 0.45 }); }); } }],
   // 23-24 "If this hatred will not go… then go, Karna. Fight for dharma, not in anger."
   [S(23) - 0.15, { cam: [360, 660, 2.3, 2.4], who: "भीष्म", draw: (lt, t) => { field(t, "late", 240); world(() => bed(t, { nod: 0.45 })); } }],
-  [S(24) - 0.1, { cam: [400, 630, 1.6, 1.75], draw: (lt, t) => { field(t, "late", 240); world(() => { karnaKneel(t, KA_HEAD, { pose: "namaste", nod: 0.25, down: 1 }); bed(t, { nod: 0.45, pose: "bless" }); }); } }],
+  [S(24) - 0.1, { cam: [400, 660, 1.6, 1.7], draw: (lt, t) => { field(t, "late", 240); world(() => { karnaKneel(t, KA_HEAD, { pose: "namaste", nod: 0.25, down: 1 }); bed(t, { nod: 0.45, pose: "bless" }); }); } }],
   // 25 forgiven, Karna bows and leaves
   [S(25) - 0.15, { cam: [300, 600, 0.8, 0.85], draw: (lt, t) => { field(t, "night", 0); const L = E(25) - S(25), go = seg(lt, L * 0.45, L + 0.6), x = 470 + go * 380;
       world(() => { lampPost(-130, 650, 130, t); lampPost(560, 650, 130, t); if (go <= 0) karnaKneel(t, KA_HEAD, { pose: "namaste", nod: 0.35, lean: 0.35 }); else fig(x, 650, 340, KARNA, { dir: 1, walk: t * 6 }); bed(t, { nod: 0.3 }); }); } }],
