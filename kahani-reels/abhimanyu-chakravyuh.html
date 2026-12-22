@@ -285,6 +285,7 @@ function world(t, st) { camera(...st.cam); c.fillStyle = "#c8904a"; c.fillRect(0
       c.fillStyle = "rgba(40,16,4,.28)"; c.beginPath(); c.ellipse(p.x, p.y, p.k * (kind === "car" ? 1.6 : 0.55), p.k * 0.16, 0, 0, 7); c.fill();
       if (o.glow) glow(p.x, p.y - p.k, p.k * 3, "rgba(255,230,160,A)", o.glow);
       if (kind === "car") chariot(p.x + (o.dir || 1) * -p.k * 0.6, p.y, p.k, { dir: o.dir || 1, flag: o.flag || "#2f9a9a", t: o.run ? t * 2.5 : 0, who: (cx, cy) => figure(cx, cy, p.k * 1.9, Object.assign({ pose: o.pose || "bow" }, o.who)) });
+      else if (o.fall != null) fallen(p.x, p.y, p.k * 1.9, Object.assign({ pose: "stand", dir: o.dir || 1 }, o.who), -o.fall * 1.45 * (o.dir || 1));
       else { figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: o.pose || "stand", dir: o.dir || 1 }, o.who)); if (o.gada) gada(p.x - p.k * 0.45 * (o.dir || 1), p.y, p.k * 1.1, -0.25 * (o.dir || 1)); } }]); }
   ops.sort((a, b) => b[0] - a[0]); for (const [, f] of ops) f();
   if (st.after) st.after();
@@ -294,6 +295,9 @@ const camL = (A, B, k) => A.map((v, i) => lerp(v, B[i], ease(clamp(k))));
 const WS = (a, b, A, Bc, stf) => [a, lt => { const k = lt / Math.max(0.01, b() - a); const st = stf(lt, k); st.cam = camL(A, Bc, k); world(lt + a, st); }];
 const FRONT = (x0 = 0, dz = 0) => [x0 + 1.2, 8.6, 43 + dz, x0, 0.6, 20, 44];
 const grp = (abhiPose = "stand", extra = {}) => [[-3.3, 27.6, "fig", { who: YUDH, pose: extra.yudh || "stand", dir: 1 }], [-2.0, 28.2, "fig", { who: BHIM, pose: extra.bhim || "stand", dir: 1, gada: 1 }], [1.0, 27.4, "car", { who: ABHI, pose: abhiPose, dir: -1, glow: 0.35 }]];
+const SIX = (rr, pose = "bow", spin = 0) => { const L = [[0, 0, "car", { who: ABHI, pose, dir: 1, glow: 0.8 }]]; [KARNA, DRONA, JAYA, KARNA, DRONA, JAYA].forEach((o, i) => { const an = -Math.PI / 2 + (i + 0.5) / 6 * Math.PI * 2 + spin * FT * 0.4, x = Math.cos(an) * rr, z = Math.sin(an) * rr;
+    L.push(i % 2 ? [x, z, "fig", { who: o, pose: "bow", dir: x > 0 ? -1 : 1 }] : [x, z, "car", { who: o, pose: "bow", dir: x > 0 ? -1 : 1, flag: "#c8302a", run: spin }]); }); return L; };
+const DK = (kp) => [[25.6, 15, "fig", { who: DRONA, pose: "point", dir: 1 }], [28.2, 14.6, "fig", { who: KARNA, pose: kp, dir: -1 }]];
 const JP = (z, bh) => [[0, 23.8, "fig", { who: JAYA, pose: "block", dir: 1, glow: 0.4 }], [-1.4, z, "fig", { who: YUDH, pose: "stand", dir: -1 }], [-0.2, z + 0.6, "fig", { who: BHIM, pose: bh, dir: -1, gada: 1 }]];
 // v2 FAST: one shot per spoken sentence (44), long sentences split once; every shot moves (global push-in + punch at each cut, see render())
 const ring6 = (lt, rr, pose = "raise", camT = 1) => { camera(Math.sin(lt * 0.35) * 2.2, 15 - camT * lt * 0.5, 13 + lt * 0.2, 0, 0, -1.8, 46); groundFill(); hazeTop(0, 110);
@@ -364,19 +368,22 @@ const SHOTDEFS = () => [
   WS(B(23), () => B(24), [9, 9, 14, 0, 0.5, 0, 46], [-9, 10, 13, 0, 0.5, 0, 46], (lt, k) => { TX = { tag: "सेना को चीर दिया" }; const sc = ease(seg(lt, 0.1, 1.2));
       return { gap: 0, ring0Push: sc, actors: [[0, 0, "car", { who: ABHI, pose: "bow", dir: 1, run: 1, glow: 0.5 }]],
         after: () => { const p = proj(0, 1.4, 0); if (p) { arrowsFly(lt, p.x, p.y, p.x + 220, p.y + 40, 6); arrowsFly(lt + 0.3, p.x, p.y, p.x - 220, p.y + 30, 6); } } }; }),
-  [B(24), lt => { fallShot(lt, LAKS); TX = { card: ["लक्ष्मण", "दुर्योधन का बेटा"] }; }],
-  [B(25), lt => { fallShot(lt, BRIH, 2.0); TX = { card: ["बृहद्बल", "कोशल के राजा"] }; }],
-  [B(26), lt => { ring6(lt, lerp(3.6, 6.2, ease(seg(lt, 0, 1.2))), "bow"); TX = { tag: "महारथी पीछे हटे" }; }],
-  [B(27), lt => { droKar(lt, 0); TX = { tag: "कवच नहीं टूटेगा", card: ["द्रोण", "कर्ण से"] }; }],
-  [B(28), lt => { droKar(lt, 1); TX = { tag: wordTag(28, lt, [[0, "पहले धनुष"], [3, "फिर घोड़े"]]) }; }],
-  [B(29), lt => { ring6(lt, 4.2); TX = { tag: "नियम किसने तोड़ा?" }; }],
-  [B(30), lt => { near(lt, [[0.4, 4.2, KARNA, "bow", -1]], [0.9, 1.9, 9.0, 0.5, 1.6, 0]); TX = { tag: "कर्ण", card: ["कर्ण", "द्रोण की सलाह पर"] }; }],
+  WS(B(24), () => B(25), [-9, 10, 13, 0, 0.5, 0, 46], [-3, 9.5, 14, 0.3, 0.4, 0.5, 46], (lt, k) => { TX = { card: ["लक्ष्मण", "दुर्योधन का बेटा"] }; const f = ease(seg(lt, 0.35, 0.95));
+      return { gap: 0, actors: [[-1.6, -0.4, "car", { who: ABHI, pose: "bow", dir: 1, glow: 0.5 }], [1.7, 1.6, "fig", { who: LAKS, pose: "stand", dir: -1, fall: f }]], after: () => { const a = proj(-1.2, 1.5, -0.4), b = proj(1.7, 1.2, 1.6); if (a && b && lt < 0.6) arrowsFly(lt, a.x, a.y, b.x, b.y, 3); } }; }),
+  WS(B(25), () => B(26), [-3, 9.5, 14, 0.3, 0.4, 0.5, 46], [3, 9.5, 14, -0.3, 0.4, 0.5, 46], (lt, k) => { TX = { card: ["बृहद्बल", "कोशल के राजा"] }; const f = ease(seg(lt, 0.35, 0.95));
+      return { gap: 0, actors: [[1.4, -0.4, "car", { who: ABHI, pose: "bow", dir: -1, glow: 0.5 }], [-1.7, 1.6, "fig", { who: BRIH, pose: "stand", dir: 1, fall: f }], [2.4, 2.4, "fig", { who: LAKS, pose: "stand", dir: -1, fall: 1 }]], after: () => { const a = proj(1.0, 1.5, -0.4), b = proj(-1.7, 1.2, 1.6); if (a && b && lt < 0.6) arrowsFly(lt, a.x, a.y, b.x, b.y, 3); } }; }),
+  WS(B(26), () => B(27), [3, 9.5, 14, -0.3, 0.4, 0.5, 46], [0, 22, 14, 0, 0, 0, 46], (lt, k) => { TX = { tag: "महारथी पीछे हटे" }; return { gap: 0, actors: SIX(lerp(3.2, 5.0, ease(seg(lt, 0, 1.2))), "bow") }; }),
+  WS(B(27), () => B(28), [33, 6, 27, 27, 1.2, 15, 44], [32, 5.5, 25.5, 27, 1.3, 15, 44], (lt, k) => { TX = { tag: "कवच नहीं टूटेगा", card: ["द्रोण", "कर्ण से"] }; return { gap: 0, actors: DK("stand") }; }),
+  WS(B(28), () => B(29), [32, 5.5, 25.5, 27, 1.3, 15, 44], [31, 5, 24.5, 27, 1.4, 15, 44], (lt, k) => { TX = { tag: wordTag(28, lt, [[0, "पहले धनुष"], [3, "धनुष · फिर घोड़े"]]) }; return { gap: 0, actors: DK("bow") }; }),
+  WS(B(29), () => B(30), [0, 30, 12, 0, 0, 0, 46], [0, 20, 13, 0, 0, 0, 46], (lt, k) => { TX = { tag: "नियम किसने तोड़ा?" }; return { gap: 0, actors: SIX(3.6, "raise") }; }),
+  WS(B(30), () => B(31), [-7, 7, 9, 0, 0.8, -0.5, 44], [-6, 6, 7.5, 0, 0.9, -0.5, 44], (lt, k) => { TX = { tag: "पीछे से · कर्ण", card: ["कर्ण", "द्रोण की सलाह पर"] };
+      return { gap: 0, actors: [[1.2, 0.2, "car", { who: ABHI, pose: "bow", dir: 1, glow: 0.5 }], [-2.6, -1.2, "car", { who: KARNA, pose: "bow", dir: 1, flag: "#c8302a", glow: 0.3 }]] }; }),
   [B(31), lt => { const k = seg(lt, 0.45, 0.8); silo(lt, () => { figure(170, 790, 290, { pose: "stand", crown: "mukut", plume: "#000" });
         c.lineWidth = 6; c.strokeStyle = "#000"; c.beginPath(); c.arc(250 - k * 30, 520 - k * 60, 90, -1.35, -0.1); c.stroke(); c.beginPath(); c.arc(250 + k * 10, 540 + k * 70, 90, 0.1, 1.35); c.stroke();
         figure(470, 790, 230, { pose: "bow", dir: -1, crown: "mukut" }); }); arrowsFly(lt * 0.5, 430, 560, 260, 560, 1, "#1a0a04"); TX = { tag: "पीछे से", capY: 835 }; }],
   [B(32), lt => { silo(lt, () => { c.save(); c.translate(300, 790); c.rotate(-0.25 * ease(seg(lt, 0, 0.6))); chariot(0, 0, 70, { dir: -1, t: 0, flag: "#000", noHorse: 1 }); c.restore();
         c.save(); c.translate(120, 795); c.scale(1.1, 1); c.rotate(0.06); c.fillStyle = "#000"; c.beginPath(); c.ellipse(60, -30, 70, 26, 0.05, 0, 7); c.fill(); c.beginPath(); c.ellipse(-10, -20, 26, 14, 0.5, 0, 7); c.fill(); c.lineWidth = 7; c.strokeStyle = "#000"; for (const lx of [20, 50, 90, 110]) { c.beginPath(); c.moveTo(lx, -20); c.lineTo(lx + 22, -4); c.stroke(); } c.restore(); }); TX = { tag: wordTag(32, lt, [[0, "घोड़े"], [3, "सारथी"]]), capY: 835 }; }],
-  [B(33), lt => { ring6(lt, lerp(4.6, 3.0, ease(seg(lt, 0, 1.0)))); TX = { tag: "6 बनाम 1" }; }],
+  WS(B(33), () => B(34), [0, 26, 12, 0, 0, 0, 46], [0, 15, 10, 0, 0, 0, 46], (lt, k) => { TX = { tag: "छह महारथी · एक लड़का" }; return { gap: 0, actors: SIX(lerp(4.6, 2.8, ease(seg(lt, 0, 1.0))), "raise", 1) }; }),
   [B(34), lt => { const k = seg(lt, 0.7, 1.1); silo(lt, () => { figure(200, 790, 290, { pose: "raise", crown: "mukut", plume: "#000" });
         c.save(); c.translate(258 + k * 90, 330 - k * 120); c.rotate(-0.4 + k * 4); c.fillStyle = "#000"; c.beginPath(); c.moveTo(-5, 40); c.lineTo(5, 40); c.lineTo(3, -70 * (1 - 0.5 * k)); c.lineTo(-3, -70 * (1 - 0.5 * k)); c.closePath(); c.fill(); c.restore();
         figure(450, 790, 220, { pose: "raise", dir: -1, crown: "turban" }); }); TX = { tag: "तलवार", capY: 835 }; }],
@@ -392,9 +399,8 @@ const SHOTDEFS = () => [
       moon(270, 440, 150 + lt * 12); layer(() => figure(270, 580, 230, { pose: "stand", crown: "mukut", plume: "#000" }), "light", 0.75 * seg(lt, 0.1, 0.8)); finish(0.7); TX = { tag: "वर्चस", card: ["वर्चस", "चंद्रदेव के पुत्र"], src: "महाभारत · आदि पर्व" }; }],
   [B(39), lt => { beam(lt, 0); TX = { tag: "शर्त: सिर्फ़ 16 साल" }; }],
   [B(40), lt => { beam(lt, 1); TX = { tag: "16 साल पूरे" }; }],
-  [B(41), lt => { wideRings(lt * 2, { gap: 0 }); const p = proj(0, 0, 0); glow(p.x, p.y - 10, 60, "rgba(255,230,160,A)", 0.9); chariot(p.x, p.y, p.k, { dir: 1, flag: "#2f9a9a", t: lt, who: (cx, cy) => figure(cx, cy, p.k * 1.9, Object.assign({ pose: "bow" }, ABHI)) }); tiltShift(0.22, 0.86, 5); finish();
-      TX = { tag: wordTag(41, lt, [[0, "16 साल"], [2, "7 दीवारें"], [4, "1 टूटा नियम"]]) }; }],
-  [B(42), lt => { ABHIshot(lt * 2); TX = { tag: "आप जाते?" }; }],
+  WS(B(41), () => B(42), [0, 52, 10, 0, 0, 0, 48], [10, 34, 30, 0, 0, 2, 46], (lt, k) => { TX = { tag: wordTag(41, lt, [[0, "16 साल"], [2, "7 घेरे"], [4, "1 टूटा नियम"]]) }; return { gap: 0, actors: [[0, 0, "car", { who: ABHI, pose: "bow", dir: 1, glow: 1 }]] }; }),
+  WS(B(42), () => TL.duration + 0.3, [10, 34, 30, 0, 0, 2, 46], FRONT(0), (lt, k) => { TX = { tag: "आप अंदर जाते?" }; return { gap: 0, pand: 1, actors: grp("raise") }; }),
   [null, lt => { ruleHook(4 + lt); TX = { hook: HOOK }; }],
 ];
 let SHOTS = [];
