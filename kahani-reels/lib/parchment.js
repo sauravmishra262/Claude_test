@@ -1,8 +1,8 @@
 // Parchment Miniature Style helpers (shared). Copied from abhimanyu-chakravyuh.html and extended for dialogue scenes:
 // figure(x, y, h, o) adds o.rot (whole body), o.kneel, o.lean, o.nod (head), o.shut / o.sad / o.down (eyes), o.tear, o.talk 0..1 (mouth),
 // o.must (mustache colour), o.kundal (glowing earrings), o.kavach (golden armour), poses plead / weep / bless / arms:[a1,a2].
-// Needs a 540x960 page with <canvas id="cv" width="1080" height="1920">.
-const W = 540, H = 960, cv = document.getElementById("cv"); let c = cv.getContext("2d");
+// Needs a 540x960 page with <canvas id="cv" width="1080" height="1920">. (or set window.PW / window.PH before loading for another page size, e.g. 960x540)
+const W = window.PW || 540, H = window.PH || 960, cv = document.getElementById("cv"); let c = cv.getContext("2d");
 const lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = k => k * k * (3 - 2 * k);
 function RNG(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let q = Math.imul(a ^ a >>> 15, 1 | a); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; }; }
 const INK = "#2e1608";
@@ -22,19 +22,19 @@ function proj(x, y, z) { const dx = x - CAM.p[0], dy = y - CAM.p[1], dz = z - CA
   return { x: W / 2 + CAM.foc * xc / zc, y: H / 2 - CAM.foc * yc / zc, k: CAM.foc / zc, z: zc }; }
 
 // ---------------- paper texture (shared)
-const paper = (() => { const p = document.createElement("canvas"); p.width = 540; p.height = 960; const g = p.getContext("2d"), r = RNG(5), im = g.createImageData(540, 960);
+const paper = (() => { const p = document.createElement("canvas"); p.width = W; p.height = H; const g = p.getContext("2d"), r = RNG(5), im = g.createImageData(W, H);
   for (let i = 0; i < im.data.length; i += 4) { const n = 128 + (r() - 0.5) * 60; im.data[i] = im.data[i + 1] = im.data[i + 2] = n; im.data[i + 3] = 255; } g.putImageData(im, 0, 0);
-  g.globalAlpha = 0.1; for (let i = 0; i < 500; i++) { g.strokeStyle = r() < 0.5 ? "#fff" : "#000"; g.lineWidth = 0.7; g.beginPath(); const x = r() * 540, y = r() * 960; g.moveTo(x, y); g.quadraticCurveTo(x + r() * 30 - 15, y + r() * 30 - 15, x + r() * 50 - 25, y + r() * 50 - 25); g.stroke(); }
-  g.globalAlpha = 0.3; for (let i = 0; i < 60; i++) { const x = r() * 540, y = r() * 960, rr = 30 + r() * 120, gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, r() < 0.5 ? "rgba(255,255,255,.5)" : "rgba(0,0,0,.5)"); gr.addColorStop(1, "rgba(128,128,128,0)"); g.fillStyle = gr; g.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); }
+  g.globalAlpha = 0.1; for (let i = 0; i < 500; i++) { g.strokeStyle = r() < 0.5 ? "#fff" : "#000"; g.lineWidth = 0.7; g.beginPath(); const x = r() * W, y = r() * H; g.moveTo(x, y); g.quadraticCurveTo(x + r() * 30 - 15, y + r() * 30 - 15, x + r() * 50 - 25, y + r() * 50 - 25); g.stroke(); }
+  g.globalAlpha = 0.3; for (let i = 0; i < 60; i++) { const x = r() * W, y = r() * H, rr = 30 + r() * 120, gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, r() < 0.5 ? "rgba(255,255,255,.5)" : "rgba(0,0,0,.5)"); gr.addColorStop(1, "rgba(128,128,128,0)"); g.fillStyle = gr; g.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); }
   return p; })();
 function finish(vig = 0.75) {
   c.save(); c.globalCompositeOperation = "overlay"; c.globalAlpha = 0.55; c.drawImage(paper, 0, 0, W, H); c.restore();
   const g = c.createRadialGradient(W / 2, H * 0.45, H * 0.2, W / 2, H * 0.5, H * 0.72); g.addColorStop(0, "rgba(40,16,4,0)"); g.addColorStop(1, `rgba(40,16,4,${vig})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }
-const tmp = document.createElement("canvas"); tmp.width = 1080; tmp.height = 1920; const tg = tmp.getContext("2d");
+const tmp = document.createElement("canvas"); tmp.width = W * 2; tmp.height = H * 2; const tg = tmp.getContext("2d");
 function tiltShift(top, bot, px = 4) {   // blur the top and bottom bands of what is drawn so far (depth of field)
-  tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, 1080, 1920); tg.filter = `blur(${px * 2}px)`; tg.drawImage(cv, 0, 0); tg.filter = "none";
-  tg.globalCompositeOperation = "destination-in"; const g = tg.createLinearGradient(0, 0, 0, 1920);
-  g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(top, "rgba(0,0,0,0)"); g.addColorStop(bot, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)"); tg.fillStyle = g; tg.fillRect(0, 0, 1080, 1920); tg.globalCompositeOperation = "source-over";
+  tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, W * 2, H * 2); tg.filter = `blur(${px * 2}px)`; tg.drawImage(cv, 0, 0); tg.filter = "none";
+  tg.globalCompositeOperation = "destination-in"; const g = tg.createLinearGradient(0, 0, 0, H * 2);
+  g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(top, "rgba(0,0,0,0)"); g.addColorStop(bot, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)"); tg.fillStyle = g; tg.fillRect(0, 0, W * 2, H * 2); tg.globalCompositeOperation = "source-over";
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(tmp, 0, 0); c.restore(); }
 
 // ---------------- the ground (dusty ochre earth with streaks), drawn under the camera
@@ -152,4 +152,4 @@ function chariot(x, y, k, o = {}) {   // side-view chariot + one white horse; (x
   c.restore(); }
 function glowAt(x, y, r) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, "rgba(255,220,120,.55)"); g.addColorStop(1, "rgba(255,220,120,0)"); c.save(); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); c.restore(); }
 function glow(x, y, r, col, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col.replace("A", a)); g.addColorStop(1, col.replace("A", 0)); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
-function dust(t, n = 40, col = "255,220,160") { const r = RNG(4); for (let i = 0; i < n; i++) { const x = (r() * 600 + t * (8 + r() * 14)) % 600 - 30, y = r() * 960 - (t * 5) % 40; c.fillStyle = `rgba(${col},${0.15 + 0.25 * r()})`; c.beginPath(); c.arc(x, y, 1 + r() * 2.5, 0, 7); c.fill(); } }
+function dust(t, n = 40, col = "255,220,160") { const r = RNG(4); for (let i = 0; i < n; i++) { const x = (r() * (W + 60) + t * (8 + r() * 14)) % (W + 60) - 30, y = r() * H - (t * 5) % 40; c.fillStyle = `rgba(${col},${0.15 + 0.25 * r()})`; c.beginPath(); c.arc(x, y, 1 + r() * 2.5, 0, 7); c.fill(); } }
