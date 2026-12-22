@@ -197,7 +197,7 @@ const B = i => TL.paras[i].start, T = (i, f) => TL.paras[i].start + f * (TL.para
 
 // --- the moving formation: each ring turns its own way, its gap can close, rings can appear one by one
 function rings(t, o = {}) { const rot = o.rot || 0, gap = o.gap ?? 1, app = o.appear ?? 1, L = [];
-  RINGS.forEach(([r, col], i) => { if (i >= app * RINGS.length) return; const gapA = Math.PI / 2 + (i % 2 ? 1 : -1) * i * 0.32 + rot * (i % 2 ? 1 : -1) * (1 - i * 0.06), gapW = 0.42 * 5.5 / r * gap * (i === RINGS.length - 1 ? (o.wide ?? 1.6) : 1);
+  RINGS.forEach(([r, col], i) => { if (i >= app * RINGS.length) return; const last = i === RINGS.length - 1, gate = last && o.gate != null; const gapA = gate ? Math.PI / 2 : Math.PI / 2 + (i % 2 ? 1 : -1) * i * 0.32 + rot * (i % 2 ? 1 : -1) * (1 - i * 0.06), gapW = gate ? 0.22 * o.gate : 0.42 * 5.5 / r * gap * (last ? (o.wide ?? 1.6) : 1);
     for (const dr of [0, 0.85]) { const n = Math.floor(2 * Math.PI * (r + dr) / 0.95); for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + rot * (i % 2 ? 1 : -1) * (1 - i * 0.06); const d = Math.abs(((a - gapA) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); if (d < gapW) continue; L.push([Math.cos(a) * (r + dr), Math.sin(a) * (r + dr), col]); } } });
   return L; }
 function lines(rows, z0, x0, x1, col) { const L = []; for (let r = 0; r < rows; r++) for (let x = x0; x <= x1; x += 0.95) L.push([x + (r % 2) * 0.45, z0 - r * 0.9, r % 2 ? col : "rust"]); return L; }
@@ -239,7 +239,16 @@ function palaceNight(lt) { const g = c.createLinearGradient(0, 0, 0, H); g.addCo
 function texts(o) { $("hook").innerHTML = o.hook || ""; $("tagw").innerHTML = o.tag ? `<span class="tg">${o.tag}</span>` : ""; $("src").textContent = o.src || ""; $("src").style.display = o.src ? "block" : "none";
   $("card").innerHTML = o.card ? `<b>${o.card[0]}</b><i>${o.card[1]}</i>` : ""; $("card").style.display = o.card ? "block" : "none"; $("cap").style.top = (o.capY || 655) + "px"; }
 let TX = {};
-const HOOK = `<span class="tg">अभिमन्यु</span><div class="q">सोलह साल का लड़का…<br><b>चक्रव्यूह में अकेला!</b></div>`;
+const HOOK = `<span class="tg">अभिमन्यु</span><div class="q">इसे रोकने के लिए<br><b>किसने तोड़ा नियम?</b></div>`;
+// clean hook: the camera glides down the solid rings to Abhimanyu alone in the centre; six maharathis step in around him (impact at `hit`)
+function ruleHook(lt, hit = 2.7) { const k = ease(clamp(lt / 3.0)), m = ease(seg(lt, 0.8, hit));
+  camera(0, lerp(34, 15, k), lerp(10, 13, k), 0, 0, lerp(-1, -1.8, k), 46); groundFill(); hazeTop(0, 110);
+  drawSoldiers(rings(lt, { gap: 0 }), lt); glow(proj(0, 0, 0).x, proj(0, 0, 0).y - 30, 190, "rgba(255,225,150,A)", 0.55);
+  const ring = [KARNA, DRONA, JAYA, KARNA, JAYA, DRONA].map((o, i) => { const an = -Math.PI / 2 + (i + 0.5) / 6 * Math.PI * 2, rr = lerp(4.9, 3.3, m); return [Math.cos(an) * rr, Math.sin(an) * rr, o, Math.cos(an) > 0 ? -1 : 1]; });
+  const items = ring.concat([[0, 0, ABHI, 1]]).map(it => [it, proj(it[0], 0, it[1]).z]).sort((x, y) => y[1] - x[1]);
+  for (const [[x, z, o, d]] of items) { const p = proj(x, 0, z); if (o === ABHI) chariot(p.x, p.y, p.k, { dir: 1, flag: "#2f9a9a", t: lt, who: (cx, cy) => figure(cx, cy, p.k * 1.9, Object.assign({ pose: lt < hit ? "bow" : "raise" }, ABHI)) });
+    else { c.fillStyle = "rgba(40,16,4,.25)"; c.beginPath(); c.ellipse(p.x, p.y, p.k * 0.5, p.k * 0.14, 0, 0, 7); c.fill(); figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: "bow", dir: d }, o)); } }
+  tiltShift(0.2, 0.9, 4); finish(0.8); }
 
 // ================================================================== shots
 const ABHIshot = (lt, sway = 0) => { const a = lt * 0.4; camera(-1.0 + a * 0.5 + sway, 2.6, 31.0, 0.2, 1.5, 18.0, 44); c.fillStyle = "#c8904a"; c.fillRect(0, 0, W, H);
@@ -254,7 +263,7 @@ const moonField = (lt, mx, my, mr, dusk = 1) => { camera(0, 6 + lt * 0.3, 44, 0,
   moon(mx, my, mr); drawSoldiers(rings(lt, { gap: 0 }), lt, 0.35); tiltShift(0.0, 0.7, 2); dust(lt, 20, "255,235,200"); finish(0.85); };
 
 const SHOTDEFS = () => [
-  [0, lt => { ABHIshot(lt); TX = { hook: HOOK }; }],
+  [0, lt => { ruleHook(lt); TX = { hook: HOOK }; }],
   [B(1), lt => { moonField(lt, 380, 230, 44); TX = {}; }],
   [B(2), lt => { camera(0, 3.2 + lt * 0.2, 30, 0, 2.2, 0, 46); const hy = skyGround(["#3a1a30", "#c85a3a", "#ffb060", "#ffe0a0"]); sun(270, hy + 10 - lt * 6, 34);
       drawSoldiers(lines(3, 8, -30, 30, "gold").concat(lines(3, -6, -30, 30, "purple")), lt); tiltShift(0.35, 0.92, 3); dust(lt); finish(0.8); TX = { tag: "युद्ध का 13वाँ दिन", src: "महाभारत · द्रोण पर्व" }; }],
@@ -317,7 +326,7 @@ const SHOTDEFS = () => [
   [B(32), lt => { wideRings(lt, { gap: 0 }); const p = proj(0, 0, 0); glow(p.x, p.y - 10, 60, "rgba(255,230,160,A)", 0.9); chariot(p.x, p.y, p.k, { dir: 1, flag: "#2f9a9a", t: lt, who: (cx, cy) => figure(cx, cy, p.k * 1.9, Object.assign({ pose: "bow" }, ABHI)) }); tiltShift(0.22, 0.86, 5); finish();
       const w = TL.paras[32].subs.flatMap(s => s.words), tt = lt + B(32); TX = { tag: tt < (w[2] || 1e9) ? "16 साल" : tt < (w[4] || 1e9) ? "7 दीवारें" : "1 योद्धा" }; }],
   [B(33), lt => { ABHIshot(lt + 2); TX = {}; }],
-  [null, lt => { ABHIshot(lt); TX = { hook: HOOK }; }],
+  [null, lt => { ruleHook(4); TX = { hook: HOOK }; }],
 ];
 let SHOTS = [];
 const READY_TL = fetch(VO + "-timeline.json").then(r => r.json()).then(d => {
