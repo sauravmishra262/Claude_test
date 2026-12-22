@@ -11,6 +11,7 @@ All files are inside `kahani-reels/`. "Page" is the animation source; "Video" is
 | **Puppet Style** | 2D cut-out puppet cartoon: jointed characters drawn in code, lip sync, fast cuts | me, end to end | Hanuman Lanka puppet parts 1–3 (`hanuman-puppet-lanka.html`, engine `lib/puppet.js`) |
 | **Cut-out Map Style** | flat 2D paper cut-out cartoon like the owner's "Hanuman Never Dies" reference (pin bodies, stick legs, thick outlines, patterned costumes, paper texture) + a realistic relief map like the Jyotirlinga reference | me, end to end | Hanuman 5 places (`hanuman-places-2d.html`, characters `lib/cutout.js`) |
 
+| **Parchment Style** (Parchment Miniature Style) | Indian-miniature look, not cartoonish: slim flat figures with profile faces, warm ochre/rust/maroon/purple on paper texture, hundreds of soldiers in formations seen by a tilted camera, depth blur, black shadow-puppet silhouettes for violent moments, cream tags with a maroon edge | me, end to end | Abhimanyu chakravyuh samples (`abhimanyu-chakravyuh.html`, `out/abhimanyu-samples.jpg`); based on the owner's reference reel 3 |
 When the owner says "make it in Puppet Style" (or 3D Toon / AI Image Style), use the matching engine above.
 
 Status: **FINAL** = delivered to the owner · sample = test or preview · rejected = owner didn't like it (keep only as a lesson).
