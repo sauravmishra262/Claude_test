@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<title>कुरुक्षेत्र: पहला दिन (formations reel, 9:16), sample frames</title>
+<title>कुरुक्षेत्र: पहला दिन (formations reel, 9:16), full reel</title>
 <!-- Our own take on the battle-formation reel: a tilted "war table" view of Kurukshetra (not a flat top-down map),
      each army on a painted ground wash with an ink border, miniature soldiers / elephants / horsemen as sprites,
      heroes as small miniature figures on chariots with their banners, cream tags, parchment palette (lib/parchment.js).
@@ -27,6 +27,7 @@
   #title .s { display: inline-block; padding: 3px 16px 0; background: #7a1a1a; color: #fbecc4; font-weight: 800; font-size: 20px; border-radius: 4px; letter-spacing: 1px; }
   #title .q { margin-top: 10px; font-weight: 800; font-size: 46px; line-height: 1.12; color: #fff4e0; text-shadow: 0 3px 0 #3a1404, 0 -2px 0 #3a1404, 3px 0 0 #3a1404, -3px 0 0 #3a1404, 0 8px 18px rgba(0,0,0,.6); }
   #title .q b { color: #f2c14a; }
+  #chip { left: 22px; top: 36px; padding: 3px 12px 0; background: rgba(40,16,4,.72); color: #fbecc4; border: 1.5px solid #d6a63a; border-radius: 4px; font-weight: 800; font-size: 17px; transition: none; }
 </style>
 </head>
 <body>
@@ -34,6 +35,7 @@
   <canvas id="cv" width="1080" height="1920"></canvas>
   <div class="ov" id="tags" style="inset:0"></div>
   <div class="ov" id="title"></div>
+  <div class="ov" id="chip"></div>
   <div class="ov" id="capw"><div id="cap"></div></div>
 </div>
 <script src="lib/parchment.js"></script>
@@ -74,92 +76,172 @@ function mkHorse(cloth) { const s = document.createElement("canvas"); s.width = 
 // Kauravas: maroon and gold; Pandavas: teal and ivory (our own colours, not the reference's red/green)
 const K = { foot: [mkSoldier("#8a2a2a", "#d6a63a"), mkSoldier("#b4462a", "#8a2a2a")], ele: mkElephant("#8a2a2a"), horse: mkHorse("#b4462a"), wash: "rgba(122,26,26,", ink: "#6a1414", line: "#f2b84a", glow: "rgba(255,170,90,A)" };
 const PD = { foot: [mkSoldier("#2f8a8a", "#f0e8d6"), mkSoldier("#e8dcc0", "#2f6a6a")], ele: mkElephant("#2f7a7a"), horse: mkHorse("#2f8a8a"), wash: "rgba(30,110,110,", ink: "#0e4a4a", line: "#e8f4ea", glow: "rgba(150,240,230,A)" };
-// ---------------------------------------------------------------- formations (ground plane, metres; Kauravas far at z < 0, Pandavas near)
+// ---------------------------------------------------------------- formations (ground plane, metres; Kauravas far at z < 0 facing +z, Pandavas near)
 const BIRD = [[0,-6],[2.2,-8.5],[2.4,-11.5],[6,-14.5],[16,-13.5],[25,-11],[23.5,-15.5],[15,-21],[7.5,-24],[6.5,-29],[9.5,-37],[4.5,-35],[0,-38.5],[-4.5,-35],[-9.5,-37],[-6.5,-29],[-7.5,-24],[-15,-21],[-23.5,-15.5],[-25,-11],[-16,-13.5],[-6,-14.5],[-2.4,-11.5],[-2.2,-8.5]];
 const VAJRA = [[0, 1], [4, 5], [8, 8], [3.5, 12.5], [8, 17], [5, 22], [0, 26], [-5, 22], [-8, 17], [-3.5, 12.5], [-8, 8], [-4, 5]];
 const inPoly = (x, z, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
 function fill(P, side, kind) { const L = [], r = RNG(side === K ? 3 : 7); for (let z = -40; z < 30; z += 1.15) for (let x = -26; x <= 26; x += 1.05) { const xx = x + (r() - 0.5) * 0.3, zz = z + (r() - 0.5) * 0.3; if (inPoly(xx, zz, P)) L.push([xx, zz, kind(xx, zz)]); } return L; }
-const CLEAR = [[-2.5, -16], [3.5, -21], [0, 2.2], [0.5, 13]];
-const clr = L => L.filter(([x, z]) => !CLEAR.some(([a, b]) => Math.hypot(x - a, z - b) < 3.4));
-const KAU = clr(fill(BIRD, K, (x, z) => z > -13 ? "foot" : Math.abs(x) < 7 ? "ele" : "horse"));
-const PAN = clr(fill(VAJRA, PD, (x, z) => z < 6 ? "foot" : Math.abs(x) < 2.2 && z > 9 && z < 20 ? "ele" : Math.abs(x) > 5 ? "horse" : "foot"));
-const SZ = { foot: [1.95, 64 / 140], ele: [3.1, 160 / 140], horse: [2.5, 120 / 140] };
-let HL = null;   // highlight: { kind } dims the other parts
-function drawArmy(list, side, t, o = {}) { const out = []; for (const [x, z, k] of list) { const p = proj(x + (o.dx || 0), 0, z + (o.dz || 0)); if (p && p.z > (o.near || 0) && p.x > -80 && p.x < 620 && p.y > -60 && p.y < 1100) out.push([p, k, x * 3 + z]); } return out.map(([p, k, ph]) => ({ z: p.z, f: () => {
-  const [hm, ar] = SZ[k], h = p.k * hm, w = h * ar, bob = Math.sin(t * 3 + ph) * h * 0.012, img = k === "foot" ? side.foot[Math.abs(Math.round(ph)) % 2] : side[k];
-  c.globalAlpha = o.hl && o.hl !== k ? 0.4 : 1; c.drawImage(img, p.x - w / 2, p.y - h + bob, w, h); c.globalAlpha = 1; } })); }
-function wash(P, side, a = 0.28, o = {}) {   // painted ground wash + dashed ink border under an army
-  c.beginPath(); P.forEach(([x, z], i) => { const p = proj(x * 1.08 + (o.dx || 0), 0, z + (o.dz || 0)); if (p) i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); }); c.closePath();
-  c.fillStyle = side.wash + a + ")"; c.fill(); c.save(); c.shadowColor = side.glow.replace("A", .9); c.shadowBlur = 14; c.lineWidth = 3.5; c.strokeStyle = side.line; c.stroke(); c.restore();
-  c.setLineDash([8, 6]); c.lineWidth = 1.6; c.strokeStyle = side.ink; c.stroke(); c.setLineDash([]); }
-// ---------------------------------------------------------------- the ground: a cloth war-table map of the plain, with a horizon haze
-function plain(t) {
-  const hz = proj(0, 0, -120), hy = hz ? hz.y : 120;
-  const s = c.createLinearGradient(0, 0, 0, hy + 30); s.addColorStop(0, "#6a3a3a"); s.addColorStop(0.6, "#c87a4a"); s.addColorStop(1, "#f0c890"); c.fillStyle = s; c.fillRect(0, 0, W, hy + 30);
-  const g = c.createLinearGradient(0, hy, 0, H); g.addColorStop(0, "#d8b078"); g.addColorStop(0.5, "#c89a5e"); g.addColorStop(1, "#a87a44"); c.fillStyle = g; c.fillRect(0, hy, W, H - hy);
-  // ink grid of the war table + a few terrain marks
-  c.strokeStyle = "rgba(90,50,20,.18)"; c.lineWidth = 1.2; for (let i = -60; i <= 60; i += 6) { const a = proj(i, 0, -110), b = proj(i, 0, 40); if (a && b) { c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); } }
-  for (let z = -108; z <= 40; z += 6) { const a = proj(-70, 0, z), b = proj(70, 0, z); if (a && b) { c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); } }
-  const r = RNG(12); c.strokeStyle = "rgba(90,50,20,.35)"; c.lineWidth = 1.5; for (let i = 0; i < 40; i++) { const p = proj((r() - 0.5) * 110, 0, -100 + r() * 140); if (p) { c.beginPath(); c.arc(p.x, p.y, 4 * p.k / 10, Math.PI, 0); c.stroke(); } }
-  c.save(); c.filter = "blur(6px)"; c.fillStyle = "rgba(255,230,190,.55)"; c.fillRect(0, hy - 20, W, 60); c.restore();
-}
-// heroes: a little chariot (or elephant) with the miniature figure and banner, a soft glow ring on the ground
+// ---------------------------------------------------------------- the warriors (miniature figures on chariots / elephants)
 const BHISHMA = { dress: "#f0ebe0", lower: "#e6dccb", crown: "bun", beard: "#f2ede4", skin: "#c88a5c", hair: false };
 const DURYO = { dress: "#5c3c8c", lower: "#2a1a4a", crown: "mukut", skin: "#c08a5a", must: "#1e120c" };
 const ARJUNA = { dress: "#e8dcc0", lower: "#2f6a8a", crown: "mukut", skin: "#a87048", plume: "#d6a63a" };
 const KRISHNA = { dress: "#f2c22a", lower: "#e8a020", crown: "mukut", plume: "#2a8a6a", skin: "#3f6eb8" };
 const BHIMA = { dress: "#8a2a2a", lower: "#e8c870", crown: "mukut", skin: "#9a6038", must: "#1e120c" };
-function palmFlag(x, y, s) { c.save(); c.translate(x, y); c.fillStyle = "#f4f0e6"; c.strokeStyle = INK; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, 0); c.lineTo(26 * s, 4 * s); c.lineTo(0, 20 * s); c.closePath(); c.fill(); c.stroke();
+const W8 = {
+  bhishma: { side: "K", x: 0, z: -9, who: BHISHMA, palm: 1, name: "भीष्म", sub: "सेनापति", at: 3 },
+  drona: { side: "K", x: -4.2, z: -15, who: { dress: "#e8dcc0", lower: "#d47a2c", crown: "bun", beard: "#e6e0d4", skin: "#c08a5a", hair: false }, name: "द्रोण", at: 5 },
+  kripa: { side: "K", x: 4.2, z: -15, who: { dress: "#d6a63a", lower: "#e8dcc0", crown: "bun", beard: "#8a8078", skin: "#b07a4a", hair: false }, name: "कृपाचार्य", at: 5 },
+  bhaga: { side: "K", x: 0, z: -20.5, ele: 1, who: { dress: "#7a2a2a", lower: "#d6a63a", crown: "turban", tcol: "#e8dcc0", beard: "#e6e0d4", skin: "#b07a4a" }, name: "भगदत्त", sub: "हाथी सुप्रतीक", at: 6 },
+  shakuni: { side: "K", x: -16, z: -15.5, who: { dress: "#3a6a3a", lower: "#2a1a4a", crown: "turban", tcol: "#5c3c6c", beard: "#1e120c", skin: "#c08a5a" }, name: "शकुनि", at: 7 },
+  shalya: { side: "K", x: 15, z: -15.5, who: { dress: "#d47a2c", lower: "#7a2a2a", crown: "mukut", must: "#1e120c", skin: "#b07a4a" }, name: "शल्य", at: 8 },
+  jayad: { side: "K", x: -5, z: -27, who: { dress: "#5c3c6c", lower: "#d6a63a", crown: "mukut", must: "#1e120c", skin: "#c08a5a" }, name: "जयद्रथ", at: 8 },
+  ashwa: { side: "K", x: 5, z: -27, who: { dress: "#f0ebe0", lower: "#b4462a", crown: "bun", skin: "#c08a5a" }, name: "अश्वत्थामा", at: 8 },
+  duryo: { side: "K", x: 0, z: -32, who: DURYO, flag: "#5c3c8c", name: "दुर्योधन", at: 9 },
+  bhima: { side: "P", x: 0, z: 3, who: BHIMA, pose: "raise", name: "भीम", at: 12 },
+  dhri: { side: "P", x: 0, z: 7.5, who: { dress: "#b4462a", lower: "#e8dcc0", crown: "mukut", must: "#1e120c", skin: "#9a6038" }, name: "धृष्टद्युम्न", sub: "सेनापति", at: 13 },
+  nakula: { side: "P", x: -6, z: 9.5, who: { dress: "#2f6a8a", lower: "#e8c870", crown: "mukut", skin: "#b07a4a" }, name: "नकुल", at: 14 },
+  sahadeva: { side: "P", x: 6, z: 9.5, who: { dress: "#3a7a5a", lower: "#e8c870", crown: "mukut", skin: "#b07a4a" }, name: "सहदेव", at: 14 },
+  arjuna: { side: "P", x: 0, z: 13.5, who: ARJUNA, krishna: 1, flag: "#e8b440", name: "अर्जुन", sub: "सारथी कृष्ण", at: 15 },
+  satyaki: { side: "P", x: -4.5, z: 18, who: { dress: "#c8a020", lower: "#2f6a6a", crown: "mukut", must: "#1e120c", skin: "#9a6038" }, name: "सात्यकि", at: 16 },
+  abhi: { side: "P", x: 4.5, z: 18, who: { dress: "#e8b440", lower: "#b4462a", crown: "mukut", plume: "#2a8a6a", skin: "#b07a4a" }, name: "अभिमन्यु", at: 16 },
+  yudhi: { side: "P", x: 0, z: 22.5, who: { dress: "#f0ebe0", lower: "#d6a63a", crown: "mukut", beard: "#1e120c", skin: "#b07a4a" }, flag: "#f0ebe0", name: "युधिष्ठिर", at: 17 },
+  uttar: { side: "P", x: 15, z: 0.5, ele: 1, battle: 1, who: { dress: "#2f8a8a", lower: "#e8dcc0", crown: "mukut", skin: "#b07a4a" }, name: "उत्तर", at: 22 },
+  shweta: { side: "P", x: 6, z: 11, battle: 1, who: { dress: "#f4f0e6", lower: "#2f6a8a", crown: "mukut", must: "#1e120c", skin: "#b07a4a" }, name: "श्वेत", at: 25 },
+};
+const CLEAR = Object.values(W8).filter(w => !w.battle).map(w => [w.x, w.z, w.ele ? 3 : 2.3]);
+const clr = L => L.filter(([x, z]) => !CLEAR.some(([a, b, r]) => Math.hypot(x - a, z - b) < r));
+const KAU = clr(fill(BIRD, K, (x, z) => z > -13 ? "foot" : (z < -17 && z > -24.5 && Math.abs(x) < 7) ? "ele" : Math.abs(x) > 7.5 ? "horse" : "foot"));
+const PAN = clr(fill(VAJRA, PD, (x, z) => { const d = Math.hypot(x, z - 22.5); return z < 6 ? "foot" : (d > 2.4 && d < 4.7) ? "ele" : Math.abs(x) > 5 ? "horse" : "foot"; }));
+const SZ = { foot: [1.95, 64 / 140], ele: [3.1, 160 / 140], horse: [2.5, 120 / 140] };
+function drawArmy(list, side, t, o = {}) { const out = []; for (const [x, z, k] of list) { const p = proj(x + (o.dx || 0), 0, z + (o.dz || 0)); if (p && p.z > (o.near || 0) && p.x > -80 && p.x < 620 && p.y > -60 && p.y < 1100) out.push([p, k, x * 3 + z]); } return out.map(([p, k, ph]) => ({ z: p.z, f: () => {
+  const [hm, ar] = SZ[k], h = p.k * hm, w = h * ar, bob = Math.sin(t * 3 + ph) * h * 0.012 + (o.march ? Math.abs(Math.sin(t * 7 + ph)) * h * 0.05 : 0), img = k === "foot" ? side.foot[Math.abs(Math.round(ph)) % 2] : side[k];
+  c.globalAlpha = (o.hl && o.hl !== k ? 0.4 : 1) * (o.fadeNear ? clamp((p.z - o.fadeNear) / 6) : 1); if (c.globalAlpha > 0.02) c.drawImage(img, p.x - w / 2, p.y - h + bob, w, h); c.globalAlpha = 1; } })); }
+function wash(P, side, a = 0.28, o = {}) {   // painted ground wash + glowing ink border under an army
+  c.beginPath(); P.forEach(([x, z], i) => { const p = proj(x * 1.08 + (o.dx || 0), 0, z + (o.dz || 0)); if (p) i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); }); c.closePath();
+  c.fillStyle = side.wash + a + ")"; c.fill(); c.save(); c.globalAlpha = o.line == null ? 1 : o.line; c.shadowColor = side.glow.replace("A", .9); c.shadowBlur = 14; c.lineWidth = 3.5; c.strokeStyle = side.line; c.stroke(); c.restore();
+  c.setLineDash([8, 6]); c.lineWidth = 1.6; c.strokeStyle = side.ink; c.stroke(); c.setLineDash([]); }
+function plain(t, sunset = 0) {
+  const hz = proj(0, 0, -160), hy = hz ? hz.y : 80;
+  const s = c.createLinearGradient(0, 0, 0, hy + 30); s.addColorStop(0, "#6a3a3a"); s.addColorStop(0.6, "#c87a4a"); s.addColorStop(1, "#f0c890"); c.fillStyle = s; c.fillRect(0, 0, W, hy + 30);
+  const g = c.createLinearGradient(0, hy, 0, H); g.addColorStop(0, "#d8b078"); g.addColorStop(0.5, "#c89a5e"); g.addColorStop(1, "#a87a44"); c.fillStyle = g; c.fillRect(0, hy, W, H - hy);
+  c.strokeStyle = "rgba(90,50,20,.16)"; c.lineWidth = 1.2; for (let i = -66; i <= 66; i += 6) { const a = proj(i, 0, -150), b = proj(i, 0, 60); if (a && b) { c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); } }
+  for (let z = -150; z <= 60; z += 6) { const a = proj(-80, 0, z), b = proj(80, 0, z); if (a && b) { c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); } }
+  const r = RNG(12); c.strokeStyle = "rgba(90,50,20,.3)"; c.lineWidth = 1.5; for (let i = 0; i < 50; i++) { const p = proj((r() - 0.5) * 120, 0, -130 + r() * 180); if (p) { c.beginPath(); c.arc(p.x, p.y, 4 * p.k / 10, Math.PI, 0); c.stroke(); } }
+  c.save(); c.filter = "blur(6px)"; c.fillStyle = "rgba(255,230,190,.55)"; c.fillRect(0, hy - 20, W, 60); c.restore();
+}
+function palmFlag(x, y, s, fall = 0) { c.save(); c.translate(x, y + 20 * s * 0); c.rotate(fall * 1.45); c.translate(0, -0); c.strokeStyle = INK; c.lineWidth = 1.5 * s; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 0); c.stroke();
+  c.fillStyle = "#f4f0e6"; c.beginPath(); c.moveTo(0, 0); c.lineTo(26 * s, 4 * s); c.lineTo(0, 20 * s); c.closePath(); c.fill(); c.lineWidth = 1.5; c.stroke();
   c.strokeStyle = "#2a6a2a"; c.lineWidth = 2 * s; c.beginPath(); c.moveTo(8 * s, 16 * s); c.lineTo(8 * s, 5 * s); c.stroke(); for (const a of [-0.9, -0.4, 0.2, 0.7]) { c.beginPath(); c.moveTo(8 * s, 5 * s); c.lineTo(8 * s + Math.cos(a - 1.57) * 7 * s, 5 * s + Math.sin(a - 1.57) * 7 * s); c.stroke(); } c.restore(); }
-function hero(x, z, side, t, o) { const p = proj(x, 0, z); if (!p) return; return { z: -1, f: () => {
-  glow(p.x, p.y - p.k * 1.2, p.k * 3.2, side.glow, 0.55 + 0.15 * Math.sin(t * 3));
-  c.fillStyle = "rgba(40,16,4,.3)"; c.beginPath(); c.ellipse(p.x, p.y, p.k * 2.2, p.k * 0.5, 0, 0, 7); c.fill();
-  const S = o.scale || 1, k = p.k * S;
-  if (o.ele) { const h = k * 3.4, w = h * 160 / 140; c.save(); if (o.dir < 0) { c.translate(p.x, 0); c.scale(-1, 1); c.translate(-p.x, 0); } c.drawImage(side.ele, p.x - w / 2, p.y - h, w, h); c.restore(); figure(p.x + (o.dir || 1) * k * 0.1, p.y - h * 0.68, k * 1.6, Object.assign({ dir: o.dir || 1, pose: "point" }, o.who)); }
-  else { chariot(p.x - (o.dir || 1) * k * 0.8, p.y, k, { dir: o.dir || 1, flag: o.flag || null, t, who: (cx, cy) => figure(cx, cy + k * 0.15, k * 1.9, Object.assign({ dir: 1, pose: o.pose || "bow" }, o.who)) });
-    if (o.palm) palmFlag(p.x - (o.dir || 1) * k * 1.6, p.y - k * 3.9, k / 14); } } }; }
-// ---------------------------------------------------------------- text helpers
+const HS = 1.5;   // hero size multiplier over the soldiers
+function warrior(key, st) {   // st: {x, z, pop, dead, broken, noHorse, flagFall}
+  const w = W8[key], side = w.side === "K" ? K : PD, dir = w.side === "K" ? 1 : -1, p = proj(st.x, 0, st.z); if (!p) return null;
+  return { z: -10 + p.z * 0.001, f: () => { const k = p.k * HS * (0.6 + 0.4 * ease(st.pop)); c.save(); c.globalAlpha = clamp(st.pop * 3);
+    if (st.dim) c.globalAlpha *= 0.45;
+    if (st.dead) { c.filter = "grayscale(1) brightness(.75)"; c.globalAlpha *= 0.6; } else glow(p.x, p.y - k * 1.3, k * 3, side.glow, 0.5 + 0.12 * Math.sin(T0 * 3) + 0.5 * (1 - st.pop));
+    c.fillStyle = "rgba(40,16,4,.3)"; c.beginPath(); c.ellipse(p.x, p.y, k * 1.8, k * 0.4, 0, 0, 7); c.fill();
+    const fig = (cx, cy, h, extra) => figure(cx, cy, h, Object.assign({ dir: 1, pose: w.pose || "bow" }, w.who, extra));
+    if (w.ele) { const h = k * 3.3, wd = h * 160 / 140; c.save(); c.translate(p.x, 0); c.scale(dir, 1); c.drawImage(side.ele, -wd / 2, p.y - h, wd, h); if (!st.dead) fig(k * 0.05, p.y - h * 0.7, k * 1.5, { pose: "point" }); c.restore(); }
+    else if (st.broken) { c.fillStyle = "#8a4a1e"; c.strokeStyle = INK; c.lineWidth = 1.5; c.beginPath(); c.ellipse(p.x - dir * k * 1.2, p.y - k * 0.05, k * 0.62, k * 0.2, 0, 0, 7); c.fill(); c.stroke();
+      c.fillStyle = "#a8642a"; c.save(); c.translate(p.x + dir * k * 1.3, p.y - k * 0.2); c.rotate(dir * 0.5); c.fillRect(-k * 0.7, -k * 0.15, k * 1.4, k * 0.3); c.strokeRect(-k * 0.7, -k * 0.15, k * 1.4, k * 0.3); c.restore();
+      c.save(); c.translate(p.x, 0); c.scale(dir, 1); fig(0, p.y, k * 1.9); c.restore(); }
+    else { chariot(p.x - dir * k * 0.8, p.y, k, { dir, flag: st.dead ? null : (w.flag || null), noHorse: st.noHorse, t: T0, who: (cx, cy) => { if (st.dead) return; if (w.krishna) figure(cx + k * 0.62, cy + k * 0.1, k * 1.6, Object.assign({ dir: 1, pose: "hold" }, KRISHNA)); fig(cx - (w.krishna ? k * 0.25 : 0), cy + k * 0.15, k * 1.9); } });
+      if (w.palm && st.flagFall < 1.02) { const fx = p.x - dir * k * 1.6, fy = p.y - k * 1.4; c.strokeStyle = INK; c.lineWidth = Math.max(1, k * 0.06); c.save(); c.translate(fx, fy); c.rotate(-st.flagFall * 1.5 * dir); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -k * 2.5); c.stroke(); palmFlag(0, -k * 2.5, k / 14); c.restore(); }
+      if (w.palm && st.flagFall >= 1) {} }
+    c.restore(); } }; }
+// ---------------------------------------------------------------- timeline
+let TL = null, T0 = 0;
+const P = i => TL.paras[i], S = i => TL.paras[i].start, E = i => TL.paras[i].end, L = TL_ => TL_;
+const CAMK = [[0,-6,112,47],[0,-6,104,48],[0,-21,84,60],[0,-9,30,60],[0,-9,24,60],[0,-14,36,60],[0,-20,46,56],[0,-16,92,62],[2,-21,76,60],[0,-31,30,60],
+  [0,13,66,56],[0,7,52,52],[0,3,24,60],[0,7.5,26,60],[0,9.5,40,60],[0,13.5,24,60],[0,18,36,60],[0,22.5,32,60],
+  [0,-4,104,48],[-1,0,56,52],[0,5,26,60],[0,5,22,60],[9.5,-0.3,28,60],[9.5,-0.3,24,60],[9.5,-0.3,28,60],[0,5,28,60],[0,5,24,60],[0,5,26,60],[0,-4,104,48],[0,-6,108,47]];
+function lineAt(T) { let k = 0; for (let i = 0; i < TL.paras.length; i++) if (T >= S(i) - 0.3) k = i; return k; }
+function camAt(T) { const i = lineAt(T), a = CAMK[Math.max(0, i - 1)], b = CAMK[i], u = i === 29 ? 1 : ease(seg(T, S(i) - 0.3, S(i) + 0.9)), q = a.map((v, j) => lerp(v, b[j], u));
+  const nx = i + 1 < TL.paras.length ? S(i + 1) : TL.duration + 1, drift = 1 - 0.05 * seg(T, S(i), nx);
+  const [x, z, d0, el] = q, d = d0 * drift, r = el * Math.PI / 180, ty = d < 45 ? 1.5 : 0; camera(x, d * Math.sin(r), z + d * Math.cos(r), x, ty, z, 44); return d; }
+const recap = T => T >= S(29) - 0.15;
+function armyOff(T) { if (recap(T)) return [0, 0]; const u = ease(seg(T, S(18), S(18) + 2.4)), v = ease(seg(T, S(28), S(28) + 2.5)); return [4 * u + 3 * v, -3 * u - 2.5 * v]; }
+const mv = (T, t0, t1, a, b) => { const u = ease(seg(T, t0, t1)); return [lerp(a[0], b[0], u), lerp(a[1], b[1], u)]; };
+function stateOf(key, T) { const w = W8[key], [kd, pd] = armyOff(T), base = [w.x, w.z + (w.side === "K" ? kd : pd)], R = recap(T);
+  const st = { x: base[0], z: base[1], pop: R ? 1 : seg(T, S(w.at) - 0.1, S(w.at) + 0.35), dead: false, broken: false, noHorse: false, flagFall: 0 };
+  if (R) { if (w.battle) st.pop = 0; return st; }
+  if (key === "bhishma") { let q = mv(T, S(19) - 0.1, S(19) + 1.6, [0, -9 + 4], [-2.4, 5]); [st.x, st.z] = T >= S(19) - 0.1 ? q : [st.x, st.z];
+    st.flagFall = ease(seg(T, S(21) + 0.75, S(21) + 1.35)); st.broken = T >= S(26) + 0.75; }
+  if (key === "abhi" && T >= S(20) - 0.2) { const q = T < S(22) ? mv(T, S(20) - 0.2, S(20) + 1.1, [4.5, 15], [2.6, 5.3]) : mv(T, S(22), S(22) + 1, [2.6, 5.3], [5.5, 11]); [st.x, st.z] = q; }
+  if (key === "shalya" && T >= S(19)) { [st.x, st.z] = mv(T, S(19), S(21), [15, -11.5], [7.6, -0.6]); st.noHorse = T >= S(23) + 0.25; }
+  if (key === "uttar") { [st.x, st.z] = mv(T, S(22), S(22) + 1.7, [15, 0], [11.4, -0.3]); st.dead = T >= S(24) + 1.45; }
+  if (key === "shweta") { [st.x, st.z] = mv(T, S(25), S(25) + 1.4, [6.5, 11], [2.2, 5.3]); st.dead = T >= S(27) + 1.5; }
+  return st; }
+// projectiles: arrow / spear / mace between two world points
+function shot(T, t0, t1, a, b, kind = "arrow") { if (T < t0 || T > t1 + 0.15) return; const u = seg(T, t0, t1), A = proj(a[0], a[2], a[1]), B = proj(b[0], b[2], b[1]); if (!A || !B) return;
+  const x = lerp(A.x, B.x, u), y = lerp(A.y, B.y, u) - Math.sin(u * Math.PI) * 30, ang = Math.atan2(B.y - A.y - Math.cos(u * Math.PI) * 30 * Math.PI * -0, B.x - A.x), Ln = kind === "spear" ? 46 : 30;
+  c.save(); c.translate(x, y); c.rotate(ang); const g = c.createLinearGradient(-Ln * 3, 0, 0, 0); g.addColorStop(0, "rgba(255,236,180,0)"); g.addColorStop(1, "rgba(255,236,180,.8)"); c.strokeStyle = g; c.lineWidth = 3; c.beginPath(); c.moveTo(-Ln * 3, 0); c.lineTo(0, 0); c.stroke();
+  if (kind === "mace") { c.fillStyle = "#c8a04a"; c.strokeStyle = INK; c.lineWidth = 2; c.rotate(T * 20); c.beginPath(); c.arc(0, 0, 9, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(-18, 0); c.stroke(); }
+  else { c.strokeStyle = INK; c.lineWidth = kind === "spear" ? 3 : 2; c.beginPath(); c.moveTo(-Ln, 0); c.lineTo(0, 0); c.stroke(); c.fillStyle = kind === "spear" ? "#f4e8c0" : "#e8dcc0"; c.beginPath(); c.moveTo(8, 0); c.lineTo(-4, -4); c.lineTo(-4, 4); c.closePath(); c.fill(); c.stroke();
+    if (kind === "spear") glow(0, 0, 26, "rgba(255,220,140,A)", 0.7); }
+  c.restore(); if (u >= 1) glow(B.x, B.y, 40, "rgba(255,240,200,A)", 0.9 * (1 - seg(T, t1, t1 + 0.15))); }
+function puff(T, t0, x, z, sz = 4) { const u = seg(T, t0, t0 + 1.2); if (u <= 0 || u >= 1) return; const p = proj(x, 0, z); if (!p) return; const r = p.k * sz * (0.5 + u);
+  const g = c.createRadialGradient(p.x, p.y - r * 0.3, 0, p.x, p.y - r * 0.3, r); g.addColorStop(0, `rgba(236,210,165,${0.85 * (1 - u)})`); g.addColorStop(1, "rgba(236,210,165,0)"); c.fillStyle = g; c.fillRect(p.x - r, p.y - r * 1.3, 2 * r, 2 * r); }
+function dustBand(T, z, a) { if (a <= 0) return; for (let i = 0; i < 16; i++) { const p = proj(-28 + i * 3.7 + Math.sin(T * 0.7 + i) * 1.2, 0, z + Math.sin(i * 2.3) * 2); if (!p) continue; const r = p.k * (5 + (i % 3) * 2); const g = c.createRadialGradient(p.x, p.y - r * 0.3, 0, p.x, p.y - r * 0.3, r); g.addColorStop(0, `rgba(236,206,160,${0.7 * a})`); g.addColorStop(1, "rgba(236,206,160,0)"); c.fillStyle = g; c.fillRect(p.x - r, p.y - r * 1.3, 2 * r, 2 * r); } }
+// ---------------------------------------------------------------- text
 const $ = id => document.getElementById(id);
-function tag(x, z, y, html, cls = "") { const p = proj(x, y || 0, z); if (!p) return ""; return `<div class="tg ${cls}" style="left:${p.x}px;top:${p.y}px">${html}</div>`; }
-function num(x, z, y, n, s) { const p = proj(x, y, z); if (!p) return ""; return `<div class="num" style="left:${p.x}px;top:${p.y}px"><b>${n}</b><span>${s}</span></div>`; }
+function tagAt(x, z, y, html, cls = "") { const p = proj(x, y || 0, z); if (!p || p.y < 60 || p.y > 720) return ""; return `<div class="tg ${cls}" style="left:${clamp(p.x, 70, 470)}px;top:${p.y}px">${html}</div>`; }
+function num(x, z, y, n, s, a) { const p = proj(x, y, z); if (!p) return ""; return `<div class="num" style="left:${p.x}px;top:${p.y}px;opacity:${a}"><b>${n}</b><span>${s}</span></div>`; }
+const TAGS = { 3: ["bhishma"], 4: ["bhishma"], 5: ["drona", "kripa"], 6: ["bhaga"], 7: ["shakuni"], 8: ["shalya", "jayad", "ashwa"], 9: ["duryo"], 12: ["bhima"], 13: ["dhri"], 14: ["nakula", "sahadeva"], 15: ["arjuna"], 16: ["satyaki", "abhi"], 17: ["yudhi"],
+  19: ["bhishma"], 20: ["bhishma", "abhi"], 22: ["uttar", "shalya"], 23: ["shalya"], 24: ["uttar"], 25: ["bhishma", "shweta"], 26: ["bhishma"], 27: ["shweta"] };
+const CHIP = i => i >= 2 && i <= 9 ? "कौरव · पक्षी व्यूह" : i >= 10 && i <= 17 ? "पांडव · वज्र व्यूह" : i >= 18 && i <= 28 ? "युद्ध · पहला दिन" : "";
+function captionHTML(T, i) { if (i === 0 || i === 29) return ""; const pa = P(i); let sb = pa.subs[0]; for (const s of pa.subs) if (T >= s.start - 0.05) sb = s; if (T > E(i) + 0.6) return "";
+  const ws = sb.text.split(/\s+/), wt = sb.words || []; let cur = 0; wt.forEach((t, j) => { if (T >= t - 0.03) cur = j; });
+  const n = ws.length, g = n <= 3 ? n : Math.ceil(n / Math.ceil(n / 3)), a = Math.floor(cur / g) * g;
+  return ws.slice(a, a + g).map((w, j) => a + j === cur ? `<b>${w}</b>` : w).join(" "); }
 function scene(t, items) { items.flat().filter(Boolean).sort((a, b) => b.z - a.z).forEach(i => i.f()); }
-// ---------------------------------------------------------------- sample shots
-const SHOTS = [
-  // hook: the whole field, both armies facing, low over the Pandava side
-  [0, lt => { camera(0, 78 - lt * 4, 66, 0, 0, -6, 44); plain(lt); wash(BIRD, K); wash(VAJRA, PD);
-      scene(lt, [drawArmy(KAU, K, lt), drawArmy(PAN, PD, lt)]); tiltShift(0.18, 0.92, 3); dust(lt, 20); finish(0.7);
-      $("title").innerHTML = `<span class="s">कुरुक्षेत्र · पहला दिन</span><div class="q">पांडवों का<br><b>सबसे बुरा दिन</b></div>`; $("tags").innerHTML = ""; $("cap").innerHTML = ""; }],
-  // 11 vs 7
-  [1, lt => { camera(0, 84, 62, 0, 0, -6, 44); plain(lt); wash(BIRD, K, 0.38); wash(VAJRA, PD, 0.38);
-      scene(lt, [drawArmy(KAU, K, lt), drawArmy(PAN, PD, lt)]); tiltShift(0.12, 0.95, 2); finish(0.7);
-      $("tags").innerHTML = num(0, -22, 9, "11", "अक्षौहिणी") + tag(0, -38, 2, "कौरव", "big") + num(0, 13, 7, "7", "अक्षौहिणी") + tag(13, 14, 0, "पांडव", "big");
-      $("title").innerHTML = ""; $("cap").innerHTML = "<b>ग्यारह</b> के सामने सिर्फ़ <b>सात</b>"; }],
-  // the bird: body, head and wings
-  [2, lt => { camera(0, 80, 18, 0, 0, -21, 48); plain(lt); wash(BIRD, K, 0.3);
-      scene(lt, [drawArmy(KAU, K, lt)]); tiltShift(0.1, 0.95, 2); finish(0.7);
-      $("tags").innerHTML = tag(0, -8, 3, "सिर<small>राजा</small>") + tag(0, -27, 4, "शरीर<small>हाथी</small>") + tag(-18, -17, 3, "पंख<small>घुड़सवार</small>") + tag(18, -17, 3, "पंख<small>घुड़सवार</small>");
-      $("title").innerHTML = ""; $("cap").innerHTML = "भीष्म का <b>पक्षी व्यूह</b>"; }],
-  // Bhishma on his white chariot under the palm banner; Duryodhana on an elephant
-  [3, lt => { camera(1, 30 - lt * 3, 4, 0.5, 0, -18.5, 40); plain(lt); wash(BIRD, K, 0.3);
-      scene(lt, [drawArmy(KAU, K, lt, { hl: "x" }), hero(-2.5, -16, K, lt, { scale: 1.9, who: BHISHMA, palm: 1, dir: 1, pose: "stand" }), hero(3.5, -21, K, lt, { scale: 1.7, who: DURYO, ele: 1, dir: -1 })]);
-      tiltShift(0.04, 0.99, 1); finish(0.75);
-      $("tags").innerHTML = tag(-4, -16, 9, "भीष्म", "big") + tag(3.5, -21, 10, "दुर्योधन");
-      $("title").innerHTML = ""; $("cap").innerHTML = "ताड़ के झंडे के नीचे… <b>भीष्म</b>"; }],
-  // the Vajra: Bhima at the tip, Arjuna with Krishna in the middle
-  [4, lt => { camera(-6, 44, 52, 0, 0, 13, 44); plain(lt); wash(VAJRA, PD, 0.32);
-      scene(lt, [drawArmy(PAN, PD, lt), hero(0, 2.2, PD, lt, { scale: 1.3, who: BHIMA, dir: -1, pose: "raise" }), hero(0.5, 13, PD, lt, { scale: 1.3, who: ARJUNA, flag: "#e8b440", dir: -1 })]);
-      tiltShift(0.12, 0.96, 2); finish(0.7);
-      $("tags").innerHTML = tag(0, 2.2, 4.8, "भीम") + tag(0.5, 13, 5.2, "अर्जुन · कृष्ण") + tag(0, 26, 2.5, "वज्र व्यूह", "big");
-      $("title").innerHTML = ""; $("cap").innerHTML = "अर्जुन का <b>वज्र व्यूह</b>"; }],
-  // the clash: the armies close in, dust rolls over the middle
-  [5, lt => { camera(0, 62, 46, 0, 0, -6, 44); plain(lt); wash(BIRD, K, 0.25, { dz: 5 }); wash(VAJRA, PD, 0.25, { dz: -5 });
-      scene(lt, [drawArmy(KAU, K, lt, { dz: 5 }), drawArmy(PAN, PD, lt, { dz: -5 })]); tiltShift(0.15, 0.95, 2);
-      for (let i = 0; i < 14; i++) { const p = proj(-24 + i * 3.7, 0, -3 + Math.sin(i * 2.3) * 2); if (p) { const r = p.k * (6 + (i % 3) * 2); const g = c.createRadialGradient(p.x, p.y - r * 0.3, 0, p.x, p.y - r * 0.3, r); g.addColorStop(0, "rgba(236,206,160,.85)"); g.addColorStop(1, "rgba(236,206,160,0)"); c.fillStyle = g; c.fillRect(p.x - r, p.y - r * 1.3, 2 * r, 2 * r); } }
-      dust(lt, 60, "240,215,170"); finish(0.7);
-      $("tags").innerHTML = ""; $("title").innerHTML = ""; $("cap").innerHTML = "शंख बजे… और सेनाएँ <b>भिड़ गईं</b>"; }],
-];
-function render(t) { const i = SHOTS.reduce((k, s, j) => t >= s[0] ? j : k, 0); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H); c.filter = "none"; SHOTS[i][1](t - SHOTS[i][0]); }
-window.render = render; window.DURATION = 6; window.READY = document.fonts.ready;
+// ---------------------------------------------------------------- render
+function render(T) { if (!TL) return; T0 = T; c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H); c.filter = "none";
+  const i = lineAt(T), d = camAt(T), [kd, pd] = armyOff(T), R = recap(T), fight = !R && T >= S(18);
+  const near = d < 45 ? { fadeNear: d * 0.72 } : {};
+  const hl = i === 6 || i === 17 ? "ele" : i === 7 ? "horse" : null;
+  plain(T);
+  const pulse = i === 11 ? 0.6 + 0.4 * Math.sin(T * 8) : 1;
+  wash(BIRD, K, fight ? 0.18 : 0.28, { dz: kd, line: fight ? 0.4 : 1 }); wash(VAJRA, PD, fight ? 0.18 : 0.28, { dz: pd, line: fight ? 0.4 : pulse });
+  const items = [drawArmy(KAU, K, T, Object.assign({ dz: kd, hl, march: fight && T < S(18) + 2.4 }, near)), drawArmy(PAN, PD, T, Object.assign({ dz: pd, hl, march: fight && T < S(18) + 2.4 }, near))];
+  const ACT = { 19: ["bhishma"], 20: ["bhishma", "abhi"], 21: ["bhishma", "abhi"], 22: ["shalya", "uttar"], 23: ["shalya", "uttar"], 24: ["shalya", "uttar"], 25: ["bhishma", "shweta"], 26: ["bhishma", "shweta"], 27: ["bhishma", "shweta"] };
+  for (const key in W8) { const st = stateOf(key, T); if (st.pop <= 0) continue;
+    if (fight && ACT[i] && !ACT[i].includes(key)) continue;
+    if (!fight && !R && d < 45 && TAGS[i] && !TAGS[i].includes(key)) st.dim = 1;
+    items.push(warrior(key, st)); }
+  scene(T, items);
+  if (fight) dustBand(T, -1 + 2 * ease(seg(T, S(28), S(28) + 2.5)), ease(seg(T, S(18) + 0.8, S(18) + 2.2)) * (i >= 20 && i <= 27 ? 0.35 : 1));
+  if (!R) {   // the battle beats
+    const bh = stateOf("bhishma", T), ab = stateOf("abhi", T), sh = stateOf("shalya", T), ut = stateOf("uttar", T), sw = stateOf("shweta", T);
+    if (i === 19) puff(T, S(19) + 0.2, bh.x, bh.z, 3);
+    shot(T, S(21) + 0.25, S(21) + 0.75, [ab.x, ab.z, 2.5], [bh.x + 0.8, bh.z, 5.2]);
+    puff(T, S(23) + 0.2, sh.x + 2.4, sh.z, 3.5);
+    shot(T, S(24) + 0.85, S(24) + 1.4, [sh.x, sh.z, 2.5], [ut.x, ut.z, 3.5], "spear");
+    shot(T, S(26) + 0.2, S(26) + 0.75, [sw.x, sw.z, 2.5], [bh.x, bh.z, 1.5], "mace"); puff(T, S(26) + 0.75, bh.x, bh.z, 3);
+    shot(T, S(27) + 0.95, S(27) + 1.45, [bh.x, bh.z, 2.5], [sw.x, sw.z, 2.5]);
+  }
+  tiltShift(d < 45 ? 0.05 : 0.14, 0.96, 2);
+  if (fight && i === 28 || (!R && T >= S(28))) { const a = 0.45 * ease(seg(T, S(28), S(28) + 2)); c.fillStyle = `rgba(150,40,20,${a})`; c.globalCompositeOperation = "multiply"; c.fillRect(0, 0, W, H); c.globalCompositeOperation = "source-over"; }
+  dust(T, fight ? 50 : 18, fight ? "240,215,170" : "255,220,160"); finish(0.7);
+  const dip = 1 - Math.abs(T - (S(29) - 0.15)) / 0.3; if (dip > 0) { c.fillStyle = `rgba(20,8,2,${clamp(dip)})`; c.fillRect(0, 0, W, H); }
+  // overlays
+  let tags = ""; const ex = CHIP(i);
+  if (i === 1) { const a = seg(T, S(1) + 0.2, S(1) + 0.6); tags += num(0, -22, 9, "11", "अक्षौहिणी", a) + num(0, 13, 7, "7", "अक्षौहिणी", seg(T, S(1) + 1.4, S(1) + 1.8)); }
+  if (i === 2) tags += tagAt(0, -38.5, 2, "पक्षी व्यूह", "big");
+  if (i === 6) tags += tagAt(-5, -22, 4, "हाथियों की दीवार");
+  if (i === 7) tags += tagAt(-20, -14, 3, "घुड़सवार") + tagAt(20, -14, 3, "घुड़सवार");
+  if (i === 10) tags += tagAt(0, 26, 2, "वज्र व्यूह", "big");
+  if (i === 11) tags += tagAt(0, 1, 2, "नुकीली नोक");
+  for (const key of TAGS[i] || []) { const st = stateOf(key, T), w = W8[key]; if (st.pop < 0.5) continue; const hy = (w.ele ? 5.6 : w.palm ? 5.6 : 4.4) * HS * 0.62 + 1.6;
+    tags += tagAt(st.x, st.z, hy, w.name + (w.sub && i < 18 ? `<small>${w.sub}</small>` : ""), (TAGS[i].length === 1 && d < 45) ? "big" : ""); }
+  $("tags").innerHTML = tags; $("chip").textContent = ex; $("chip").style.opacity = ex ? 1 : 0;
+  let title = "";
+  if (T < 4.3) title = `<span class="s">कुरुक्षेत्र · पहला दिन</span><div class="q">पक्षी<br><b>बनाम बिजली</b></div>`;
+  else if (R) title = `<span class="s">आप किस तरफ़ से लड़ते?</span><div class="q">पक्षी<br><b>या बिजली?</b></div>`;
+  $("title").innerHTML = title; $("title").style.opacity = T < 4.3 ? 1 - seg(T, 3.9, 4.3) : 1;
+  $("cap").innerHTML = captionHTML(T, i);
+}
+window.render = render;
+window.READY = Promise.all([document.fonts.ready, fetch("voiceover/day1-vyuh/day1-vyuh-timeline.json").then(r => r.json()).then(j => { TL = j; window.DURATION = j.duration + 1.0; })]);
 </script>
 </body>
 </html>
