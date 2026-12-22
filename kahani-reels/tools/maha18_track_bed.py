@@ -18,7 +18,7 @@ def load(name, rms_db):
     w = wave.open(DIR + name + ".wav"); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2) / 32768.0
     a = a[: len(a) - int(6 * SR)]                                  # drop the track's own fade-out tail
     return a * (10 ** (rms_db / 20) / np.sqrt((a ** 2).mean()))
-TR = {"war1": load("war1", -26), "war2": load("war2", -26), "sad": load("sad", -26), "divine": load("divine", -27)}
+TR = {"war1": load("war1", -27.5), "war2": load("war2", -27.5), "sad": load("sad", -27.5), "divine": load("divine", -28.5)}
 POS = {k: 0 for k in TR}
 
 # paragraph index -> mood (same story cues as the old score)
