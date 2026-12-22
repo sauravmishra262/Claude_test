@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>कर्ण और भीष्म: Parchment Miniature Style (9:16), style test</title>
+<!-- Karna & Bhishma at the bed of arrows, in the Parchment Miniature Style (lib/parchment.js, from abhimanyu-chakravyuh.html).
+     Style-test stills: t in [0,1) bed of arrows, [1,2) Karna weeps, [2,3) court insult (flashback). -->
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; background: #2a1608; font-family: "Baloo 2", sans-serif; }
+  #stage canvas { position: absolute; inset: 0; width: 540px; height: 960px; }
+  .ov { position: absolute; pointer-events: none; }
+  #capw { left: 0; right: 0; top: 690px; text-align: center; }
+  #cap { font-weight: 800; font-size: 32px; line-height: 1.2; color: #fff4e0; padding: 0 26px; text-shadow: 0 2px 0 rgba(40,16,4,.9), 0 0 14px rgba(40,16,4,.8); }
+  #cap b { color: #f2c14a; }
+  .tg { display: inline-block; padding: 3px 18px 0; background: linear-gradient(#fbecc4, #efd396); border: 3px solid #7a1a1a; outline: 2px solid #f6e2b0; outline-offset: 2px; border-radius: 6px;
+        color: #7a1a1a; font-weight: 800; line-height: 1.2; box-shadow: 0 6px 16px rgba(30,10,0,.5); }
+  #who .tg { font-size: 22px; margin-bottom: 12px; }
+  #tagw { left: 0; right: 0; top: 150px; text-align: center; }
+  #tagw .tg { font-size: 40px; }
+  #src { left: 22px; top: 44px; color: #fff4e0; font-weight: 700; font-size: 17px; border-bottom: 2px solid #f2c14a; padding-bottom: 2px; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+  #hook { left: 0; right: 0; top: 86px; text-align: center; }
+  #hook .q { font-weight: 800; font-size: 44px; line-height: 1.15; color: #fff4e0; margin-top: 12px; padding: 0 20px;
+             text-shadow: 0 3px 0 #3a1404, 0 -2px 0 #3a1404, 3px 0 0 #3a1404, -3px 0 0 #3a1404, 0 8px 18px rgba(0,0,0,.6); }
+  #hook .q b { color: #f2c14a; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="ov" id="src"></div>
+  <div class="ov" id="hook"></div>
+  <div class="ov" id="tagw"></div>
+  <div class="ov" id="capw"><div id="who"></div><div id="cap"></div></div>
+</div>
+<script src="lib/parchment.js"></script>
+<script>
+// ---------------- the people
+const BHISHMA = { dress: "#f0ebe0", lower: "#e6dccb", crown: "bun", beard: "#f2ede4", skin: "#c88a5c", hair: false };
+const KARNA = { dress: "#d88a2a", lower: "#b4302a", crown: "mukut", skin: "#a86a40", must: "#1e120c", kundal: 1, kavach: 1 };
+const KING1 = { dress: "#5c3c6c", lower: "#2a1a3a", crown: "turban", tcol: "#b4462a", skin: "#a8724a", must: "#1e120c" };
+const KING2 = { dress: "#2f6a6a", lower: "#e8c870", crown: "turban", tcol: "#d6a63a", skin: "#b07a4a", beard: "#1e120c" };
+// ---------------- places
+function sky(top, mid, low) { const g = c.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, top); g.addColorStop(0.6, mid); g.addColorStop(1, low); c.fillStyle = g; c.fillRect(0, 0, W, 660); }
+function hills(y, col, amp, seed) { const r = RNG(seed); c.fillStyle = col; c.beginPath(); c.moveTo(0, H); c.lineTo(0, y); for (let x = 0; x <= W + 30; x += 30) c.lineTo(x, y - amp * (0.5 + 0.5 * Math.sin(x * 0.013 + seed)) - r() * amp * 0.3); c.lineTo(W, H); c.fill(); }
+function farArmy(y, col, n = 60, seed = 3) {   // a row of tiny spears and helmets far away
+  const r = RNG(seed); c.fillStyle = col; c.strokeStyle = col; c.lineWidth = 1.2;
+  for (let i = 0; i < n; i++) { const x = r() * W, s = 0.7 + r() * 0.5; c.beginPath(); c.arc(x, y - 9 * s, 3.2 * s, 0, 7); c.fill(); c.fillRect(x - 3 * s, y - 7 * s, 6 * s, 7 * s); c.beginPath(); c.moveTo(x + 4 * s, y); c.lineTo(x + 4 * s, y - 22 * s); c.stroke(); } }
+function tent(x, y, s, col) { c.fillStyle = col; c.strokeStyle = INK; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - 40 * s, y); c.lineTo(x, y - 44 * s); c.lineTo(x + 40 * s, y); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x, y - 44 * s); c.lineTo(x, y - 62 * s); c.stroke(); c.fillStyle = "#c8202a"; c.beginPath(); c.moveTo(x, y - 62 * s); c.lineTo(x + 14 * s, y - 57 * s); c.lineTo(x, y - 52 * s); c.fill(); }
+function ground(y, a = "#b8803e", b = "#8a5226") { const g = c.createLinearGradient(0, y, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, y, W, H - y);
+  const r = RNG(11); c.strokeStyle = "rgba(70,30,8,.18)"; c.lineWidth = 1.5; for (let i = 0; i < 40; i++) { const yy = y + 10 + r() * (H - y), x = r() * W; c.beginPath(); c.moveTo(x, yy); c.lineTo(x + 20 + r() * 30, yy + r() * 2); c.stroke(); } }
+function arrow(x, y, len, ang, w = 2.2) {   // shaft from the ground point (x, y) upward, feathers at the bottom, iron tip on top
+  c.save(); c.translate(x, y); c.rotate(ang); c.lineCap = "round";
+  c.strokeStyle = INK; c.lineWidth = w + 1.6; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -len); c.stroke(); c.strokeStyle = "#d8b878"; c.lineWidth = w; c.stroke();
+  c.fillStyle = "#3a2a20"; c.beginPath(); c.moveTo(0, -len - 7 * w / 2.2); c.lineTo(-2.4 * w / 2.2, -len + 2); c.lineTo(2.4 * w / 2.2, -len + 2); c.closePath(); c.fill();
+  c.fillStyle = "#f4ecd8"; c.strokeStyle = INK; c.lineWidth = 0.8; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(0, -4); c.lineTo(s * 4 * w / 2.2, -1); c.lineTo(s * 4 * w / 2.2, -13 * w / 2.2); c.lineTo(0, -16 * w / 2.2); c.closePath(); c.fill(); c.stroke(); }
+  c.restore(); }
+function blurred(px, fn) { const main = c; tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, 1080, 1920); tg.setTransform(2, 0, 0, 2, 0, 0); c = tg; fn(); c = main;
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.filter = `blur(${px * 2}px)`; c.drawImage(tmp, 0, 0); c.filter = "none"; c.restore(); }
+function lampPost(x, y, h, t) { c.strokeStyle = INK; c.lineWidth = 1.5; c.fillStyle = "#8a5a2a"; c.fillRect(x - 3, y - h, 6, h); c.strokeRect(x - 3, y - h, 6, h); c.fillStyle = "#c89a3a"; c.beginPath(); c.ellipse(x, y - h, 14, 5, 0, 0, 7); c.fill(); c.stroke();
+  const f = 1 + 0.12 * Math.sin(t * 11 + x); c.fillStyle = "#ffcf6a"; c.beginPath(); c.moveTo(x - 6, y - h - 2); c.quadraticCurveTo(x, y - h - 24 * f, x + 6, y - h - 2); c.fill(); glow(x, y - h - 10, 70, "rgba(255,200,110,A)", 0.55); }
+// the battlefield at dusk, a lamp on each side, camp tents and the armies far away
+function kuru(t, sunX = 380) {
+  sky("#4a2440", "#b4462a", "#f0b060"); glow(sunX, 520, 300, "rgba(255,226,160,A)", 0.8); c.fillStyle = "#fff0c0"; c.beginPath(); c.arc(sunX, 520, 46, 0, 7); c.fill();
+  blurred(2.5, () => { hills(560, "#8a4a4a", 50, 2); hills(590, "#6a3040", 30, 5); for (const [x, s] of [[60, 0.8], [150, 0.6], [470, 0.75]]) tent(x, 600, s, "#d8c8a8"); farArmy(612, "#4a2030", 70); });
+  ground(605);
+}
+function court(t) {
+  const g = c.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, "#3a1420"); g.addColorStop(1, "#7a2a2a"); c.fillStyle = g; c.fillRect(0, 0, W, 660);
+  blurred(2, () => { c.strokeStyle = "#d6a63a"; c.lineWidth = 7; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(68 + i * 135, 420, 58, Math.PI, 0); c.stroke(); }
+    c.fillStyle = "#d6a63a"; c.strokeStyle = INK; c.lineWidth = 2; c.fillRect(205, 470, 130, 140); c.strokeRect(205, 470, 130, 140); c.fillStyle = "#b4302a"; c.fillRect(222, 400, 96, 74);
+    for (const x of [0, 135, 270, 405, 540]) { c.fillStyle = "#c8903a"; c.fillRect(x - 12, 300, 24, 330); } });
+  for (const x of [24, 516]) { const pg = c.createLinearGradient(x - 26, 0, x + 26, 0); pg.addColorStop(0, "#e8c070"); pg.addColorStop(1, "#a8701a"); c.fillStyle = pg; c.fillRect(x - 26, 0, 52, 660); c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(x - 26, -2, 52, 664); }
+  ground(630, "#7a2a2a", "#3a1010"); c.fillStyle = "#a81a26"; c.beginPath(); c.moveTo(220, 630); c.lineTo(320, 630); c.lineTo(470, H); c.lineTo(70, H); c.fill();
+}
+// ---------------- text
+const $ = id => document.getElementById(id);
+function texts(o) { $("hook").innerHTML = o.hook || ""; $("tagw").innerHTML = o.tag ? `<span class="tg">${o.tag}</span>` : ""; $("cap").innerHTML = o.cap || ""; $("who").innerHTML = o.who ? `<span class="tg">${o.who}</span>` : ""; $("src").textContent = o.src || ""; $("src").style.display = o.src ? "block" : "none"; }
+// ---------------- the three test shots
+const talk = t => 0.25 + 0.75 * Math.abs(Math.sin(t * 9) * Math.sin(t * 5.3));
+const SHOTS = [
+  // 1: Bhishma lies on the bed of arrows and speaks; Karna kneels by his head, facing him
+  [0, lt => { c.translate(235, 640); c.scale(1.32 + lt * 0.03, 1.32 + lt * 0.03); c.translate(-300, -640); kuru(lt, 150);
+      // Karna kneels behind the bed, near the head, facing left toward Bhishma's face
+      figure(478, 628, 330, Object.assign({ dir: -1, kneel: 1, lean: 0.22, nod: 0.25, pose: "plead", sad: 1 }, KARNA));
+      lampPost(30, 650, 130, lt);
+      // the bed: arrows standing in the ground, the body resting on their tips
+      { const r = RNG(21); for (let i = 0; i < 34; i++) { const x = 70 + i * 11 + r() * 6; arrow(x, 712 + r() * 8, 56 + r() * 14, (r() - 0.5) * 0.3, 2.2); } }
+      figure(40, 662, 410, Object.assign({ dir: -1, rot: -Math.PI / 2, nod: 0.3, talk: talk(lt) }, BHISHMA));
+      { const r = RNG(8); for (let i = 0; i < 9; i++) { const x = 90 + i * 30 + r() * 12; arrow(x, 672 - r() * 10, 34 + r() * 16, -0.25 + (r() - 0.5) * 0.4, 2.0); } }   // arrows through the body
+      dust(lt, 25); finish(0.8);
+      texts({ hook: `<div class="q">“धनुष में तुम <b>अर्जुन</b> के<br>बराबर हो, कर्ण।”</div>`, src: "महाभारत · भीष्म पर्व" }); }],
+  // 2: close: Karna weeps at his feet
+  [1, lt => { kuru(lt, 430);
+      blurred(3, () => { const r = RNG(21); for (let i = 0; i < 18; i++) arrow(-20 + i * 14 + r() * 6, 760 + r() * 8, 70 + r() * 16, (r() - 0.5) * 0.3, 3); figure(300, 700, 520, Object.assign({ dir: 1, rot: -Math.PI / 2, shut: 1 }, BHISHMA)); });
+      figure(320, 900, 760, Object.assign({ dir: -1, kneel: 1, lean: 0.18, nod: 0.2, pose: "weep", down: 1, sad: 1, tear: lt * 2 + 0.3 }, KARNA));
+      dust(lt, 20); finish(0.85);
+      texts({ who: "कर्ण", cap: "“पितामह… मैं <b>राधा</b> का पुत्र हूँ।”" }); }],
+  // 3: flashback: in the court, Bhishma points and calls Karna "half a warrior"; kings laugh
+  [2, lt => { court(lt);
+      blurred(1.6, () => { figure(80, 640, 250, Object.assign({ dir: 1, pose: "raise", talk: talk(lt + 1) }, KING1)); figure(470, 645, 260, Object.assign({ dir: -1, pose: "point", talk: talk(lt + 2) }, KING2)); });
+      figure(150, 800, 450, Object.assign({ dir: 1, pose: "point", talk: talk(lt) }, BHISHMA));
+      figure(400, 810, 460, Object.assign({ dir: -1, nod: 0.2, down: 1, sad: 1 }, KARNA));
+      finish(0.8); cv.style.filter = "sepia(.35)";
+      texts({ tag: "अर्धरथी", cap: "राजाओं के सामने भीष्म ने कर्ण को <b>अर्धरथी</b> कहा।", src: "महाभारत · उद्योग पर्व" }); }],
+];
+function render(t) {
+  const i = SHOTS.reduce((k, s, j) => t >= s[0] ? j : k, 0), lt = t - SHOTS[i][0];
+  c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H); c.filter = "none"; cv.style.filter = "none"; SHOTS[i][1](lt);
+}
+window.render = render; window.DURATION = 3; window.READY = document.fonts.ready;
+render(Number(new URLSearchParams(location.search).get("t") || 0));
+</script>
+</body>
+</html>
