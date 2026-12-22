@@ -64,6 +64,12 @@ Long 16:9 YouTube videos on money for first-jobbers (22–28, ₹25k–₹60k/mo
 
 The ~23 Paisa Badhao short reels (`investing-video/series/`) are still only on branch `claude/trusting-gauss-5n7h6o`.
 
+## Topic: Mythological long videos
+Long 16:9 YouTube videos on mythology (this topic has its own chat). File prefix: the subject (`jyotirlinga-…`).
+| Video | Format | Page | Video file | Script / voice | Status |
+|---|---|---|---|---|---|
+| 12 ज्योतिर्लिंग: पूरी यात्रा (opening on Shiva's pillar of light + Brahma/Vishnu race; relief map of India with beams and a gold route that grows from 1 to 12; every temple drawn in code with its story told by glowing light-forms, no faces on lingas; countdown 1/12…12/12, mini-map, info cards top-left; open loop "the linga you can't see" paid off at no. 10 Trimbakeshwar; mid teaser + subscribe ask; ending: all 12 on the map, "?/12" comment ask, हर हर महादेव) | Long YouTube 16:9, 8:35 (1920×1080) | `kahani-reels/jyotirlinga-9min.html` (scenes `lib/jyoti/*.js`: pillar, shrine, map, somnath, temple; UI `lib/jyoti-ui.js`) | `out/jyotirlinga-9min-youtube.mp4` (~220 MB, not in git: rebuild below); sample `out/jyotirlinga-sample/jyotirlinga-9min-first-95s.mp4` | `scripts/jyotirlinga-9min-youtube.md`; voice `voiceover/jyotirlinga-9min/` (J1–J4 → `align.json` with `pad` gaps → timeline, SRT); mix `tools/mix_jyoti_long.sh` (bed 1.1 + SFX `tools/jyoti_long_sfx.py`) | full video sent (8:35, 215 MB) |
+
 ## Topic: Mythological short reels
 Lesser-known myth stories as vertical reels. Ideas list (10 stories): `scripts/myth-reels-ideas.md`. File prefix: `myth-`.
 
@@ -71,6 +77,7 @@ Lesser-known myth stories as vertical reels. Ideas list (10 stories): `scripts/m
 |---|---|---|---|---|---|
 | Barbarika | Short reel 9:16, 70 s, 3D toon | `myth-barbarika.html` | `out/myth-barbarika.mp4` | `scripts/myth-barbarika-script.md`, `voiceover/myth-barbarika/` (voice, timeline, Hindi SRT) | FINAL (new hook: name + "कृष्ण ने इसका सिर क्यों माँगा?"); cover `out/thumbnails/myth-barbarika-cover.png` |
 | Kacha | Short reel 9:16, 48 s, 3D toon | `myth-kacha.html` | `out/myth-kacha.mp4` | `scripts/myth-kacha-script.md`, `voiceover/myth-kacha/` | first version sent; cover `out/thumbnails/myth-kacha-cover.png` |
+| Karna & Bhishma: the bed of arrows (multi-voice: narrator + Bhishma + Karna recorded as 3 files and stitched; cold open on a quote, "कुछ क्षण पहले" card, serif line captions with speaker tag, sepia flashback, SFX layer) | Short reel 9:16, full scene 2:20; 40-s sample of lines 1–7 | `mahabharata-karna-3d.html` (build: `tools/mahabharata/build_karna3d.py` from `karna3d.js`) | sample `out/mahabharata-karna-bhishma-sample.mp4` | `scripts/mahabharata-karna-bhishma-script.md`; voice `voiceover/karna-bhishma/` (`tools/mahabharata/assemble.py` stitches the 3 voices; SFX `tools/mahabharata/karna_sfx.py`) | sample sent |
 
 ## Topic: Kisse Kahani short reels
 Lesser-known Panchatantra-style fables (**not mythological**) for an **adult** audience, each ending with a "real life" line. Vertical 9:16, **about 30 s** (the owner's choice for this topic: longer videos get a lower hit rate). Ideas list (10 stories), format and 30-s structure: `kahani-reels/scripts/kissa-reels-ideas.md`. File prefix: `kissa-`. The old kids' reels are under "Panchatantra / kids' stories" above.
