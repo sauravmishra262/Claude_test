@@ -2,9 +2,11 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<title>कर्ण और भीष्म: Parchment Miniature Style (9:16), style test</title>
-<!-- Karna & Bhishma at the bed of arrows, in the Parchment Miniature Style (lib/parchment.js, from abhimanyu-chakravyuh.html).
-     Style-test stills: t in [0,1) bed of arrows, [1,2) Karna weeps, [2,3) court insult (flashback). -->
+<title>कर्ण और भीष्म: बाणों की शय्या (Parchment Miniature Style, 9:16)</title>
+<!-- Karna & Bhishma at the bed of arrows, full 2:20 scene, in the Parchment Miniature Style (lib/parchment.js).
+     Every shot starts at a line of the stitched 3-voice recording (voiceover/karna-bhishma/*-timeline.json): S(n) = start of script line n.
+     Mouths move with the voice loudness (karna-bhishma-env.json) while that speaker's line plays.
+     The world is drawn in page px (540x960); cam(fx, fy, z) puts world point (fx, fy) at screen (270, 560) with zoom z. -->
 <style>
   @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
   html, body { margin: 0; background: #111; }
@@ -12,19 +14,23 @@
   #stage { width: 540px; height: 960px; position: relative; overflow: hidden; background: #2a1608; font-family: "Baloo 2", sans-serif; }
   #stage canvas { position: absolute; inset: 0; width: 540px; height: 960px; }
   .ov { position: absolute; pointer-events: none; }
-  #capw { left: 0; right: 0; top: 690px; text-align: center; }
-  #cap { font-weight: 800; font-size: 32px; line-height: 1.2; color: #fff4e0; padding: 0 26px; text-shadow: 0 2px 0 rgba(40,16,4,.9), 0 0 14px rgba(40,16,4,.8); }
-  #cap b { color: #f2c14a; }
+  #capw { left: 0; right: 0; top: 700px; text-align: center; }
+  #cap { font-weight: 800; font-size: 30px; line-height: 1.22; color: rgba(255,244,224,.62); padding: 0 24px; text-shadow: 0 2px 0 rgba(40,16,4,.9), 0 0 14px rgba(40,16,4,.85); }
+  #cap .w.on { color: #f2c14a; } #cap .w.done { color: #fff4e0; }
   .tg { display: inline-block; padding: 3px 18px 0; background: linear-gradient(#fbecc4, #efd396); border: 3px solid #7a1a1a; outline: 2px solid #f6e2b0; outline-offset: 2px; border-radius: 6px;
         color: #7a1a1a; font-weight: 800; line-height: 1.2; box-shadow: 0 6px 16px rgba(30,10,0,.5); }
-  #who .tg { font-size: 22px; margin-bottom: 12px; }
+  #who .tg { font-size: 20px; margin-bottom: 10px; }
   #tagw { left: 0; right: 0; top: 150px; text-align: center; }
-  #tagw .tg { font-size: 40px; }
+  #tagw .tg { font-size: 38px; }
+  #card { left: 0; right: 0; top: 380px; text-align: center; opacity: 0; }
+  #card .tg { font-size: 44px; padding: 8px 30px 2px; }
   #src { left: 22px; top: 44px; color: #fff4e0; font-weight: 700; font-size: 17px; border-bottom: 2px solid #f2c14a; padding-bottom: 2px; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
   #hook { left: 0; right: 0; top: 86px; text-align: center; }
-  #hook .q { font-weight: 800; font-size: 44px; line-height: 1.15; color: #fff4e0; margin-top: 12px; padding: 0 20px;
+  #hook .q { font-weight: 800; font-size: 44px; line-height: 1.15; color: #fff4e0; padding: 0 20px;
              text-shadow: 0 3px 0 #3a1404, 0 -2px 0 #3a1404, 3px 0 0 #3a1404, -3px 0 0 #3a1404, 0 8px 18px rgba(0,0,0,.6); }
   #hook .q b { color: #f2c14a; }
+  #hook .who { margin-top: 10px; } #hook .who .tg { font-size: 20px; }
+  #fade { inset: 0; background: #1a0a04; opacity: 0; }
 </style>
 </head>
 <body>
@@ -33,85 +39,224 @@
   <div class="ov" id="src"></div>
   <div class="ov" id="hook"></div>
   <div class="ov" id="tagw"></div>
+  <div class="ov" id="card"><span class="tg">कुछ क्षण पहले…</span></div>
   <div class="ov" id="capw"><div id="who"></div><div id="cap"></div></div>
+  <div class="ov" id="fade"></div>
 </div>
 <script src="lib/parchment.js"></script>
 <script>
-// ---------------- the people
+const Q = new URLSearchParams(location.search), VO = "voiceover/karna-bhishma/karna-bhishma";
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+// ---------------------------------------------------------------- people
 const BHISHMA = { dress: "#f0ebe0", lower: "#e6dccb", crown: "bun", beard: "#f2ede4", skin: "#c88a5c", hair: false };
 const KARNA = { dress: "#d88a2a", lower: "#b4302a", crown: "mukut", skin: "#a86a40", must: "#1e120c", kundal: 1, kavach: 1 };
 const KING1 = { dress: "#5c3c6c", lower: "#2a1a3a", crown: "turban", tcol: "#b4462a", skin: "#a8724a", must: "#1e120c" };
 const KING2 = { dress: "#2f6a6a", lower: "#e8c870", crown: "turban", tcol: "#d6a63a", skin: "#b07a4a", beard: "#1e120c" };
-// ---------------- places
-function sky(top, mid, low) { const g = c.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, top); g.addColorStop(0.6, mid); g.addColorStop(1, low); c.fillStyle = g; c.fillRect(0, 0, W, 660); }
-function hills(y, col, amp, seed) { const r = RNG(seed); c.fillStyle = col; c.beginPath(); c.moveTo(0, H); c.lineTo(0, y); for (let x = 0; x <= W + 30; x += 30) c.lineTo(x, y - amp * (0.5 + 0.5 * Math.sin(x * 0.013 + seed)) - r() * amp * 0.3); c.lineTo(W, H); c.fill(); }
-function farArmy(y, col, n = 60, seed = 3) {   // a row of tiny spears and helmets far away
-  const r = RNG(seed); c.fillStyle = col; c.strokeStyle = col; c.lineWidth = 1.2;
-  for (let i = 0; i < n; i++) { const x = r() * W, s = 0.7 + r() * 0.5; c.beginPath(); c.arc(x, y - 9 * s, 3.2 * s, 0, 7); c.fill(); c.fillRect(x - 3 * s, y - 7 * s, 6 * s, 7 * s); c.beginPath(); c.moveTo(x + 4 * s, y); c.lineTo(x + 4 * s, y - 22 * s); c.stroke(); } }
+const KUNTI = { dress: "#d6a63a", sari: "#2f6a8a", veil: "#2f6a8a", border: "#e8b440", skin: "#d09468", bindi: 1 };
+const KRISHNA = { dress: "#f2c22a", lower: "#e8a020", crown: "mukut", plume: "#2a8a6a", skin: "#3f6eb8" };
+const NARADA = { dress: "#e88a2a", lower: "#e88a2a", crown: "bun", beard: "#f2ede4", skin: "#d09468", hair: false };
+const VYASA = { dress: "#c8a060", lower: "#c8a060", crown: "bun", beard: "#f4f0ea", skin: "#6a4428", hair: false };
+const ADHIRATHA = { dress: "#e8dcc0", lower: "#8a5a2a", crown: "turban", tcol: "#e8dcc0", skin: "#b07a4a", must: "#e8e0d0" };
+const DURYO = { dress: "#5c3c8c", lower: "#2a1a4a", crown: "mukut", skin: "#c08a5a", must: "#1e120c" };
+const GUARD = { dress: "#7a2a2a", lower: "#e8c870", crown: "turban", tcol: "#b4462a", skin: "#a8724a", must: "#1e120c", spear: 1 };
+const PANDU = [["#e8e0d0", "#d6a63a"], ["#7a2a2a", "#e8c870"], ["#2f8a8a", "#e8c870"], ["#5c3c6c", "#d6a63a"], ["#b4462a", "#e8dcc0"]].map(([d, l], i) => ({ dress: d, lower: l, crown: "mukut", skin: ["#c08a5a", "#a8724a", "#b47a4c", "#c8905e", "#b88050"][i], must: i === 1 ? "#1e120c" : null }));
+let FACES = [];   // screen boxes of every face drawn this frame (captions keep off them)
+function fig(x, y, h, who, o = {}) { const q = Object.assign({}, who, o), u = h / 7, d = q.dir || 1;
+  let m = c.getTransform().translate(x, y).scale(d, 1).rotate(((q.rot || 0) * 180) / Math.PI);   // device px (2x the page)
+  if (q.kneel) m = m.translate(0, u * 2.25); if (q.lean) m = m.translate(0, -u * 3.6).rotate(q.lean * 180 / Math.PI).translate(0, u * 3.6);
+  const hd = m.transformPoint(new DOMPoint(u * 0.05, -u * 6.35)), r = u * 0.75 * Math.hypot(m.a, m.b) / 2, X = hd.x / 2, Y = hd.y / 2;
+  FACES.push([X - r, Y - r * 1.2, X + r, Y + r * 1.3]);
+  figure(x, y, h, q); }
+// ---------------------------------------------------------------- voice timing and lip sync
+let TL = null, ENV = [];
+const P = n => TL.paras[n - 1], S = n => P(n).start, E = n => P(n).end, T = (n, f) => S(n) + f * (E(n) - S(n));
+const env = t => { const i = t * 30, a = Math.floor(i); return lerp(ENV[a] || 0, ENV[a + 1] || 0, i - a); };
+const SPK = { BHISHMA: "BI", KARNA: "KA" };
+const talk = (code, t) => { const p = TL.paras.find(q => t >= q.start && t <= q.end); return p && SPK[p.speaker] === code ? clamp(env(t) * 1.7) : 0; };
+// ---------------------------------------------------------------- camera and places
+let CAMX = { fx: 270, fy: 560, z: 1 };
+const scr = (x, y) => [270 + (x - CAMX.fx) * CAMX.z, 560 + (y - CAMX.fy) * CAMX.z];
+function world(fn) { c.save(); c.translate(270, 560); c.scale(CAMX.z, CAMX.z); c.translate(-CAMX.fx, -CAMX.fy); fn(); c.restore(); }
+function sky(h, top, mid, low) { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, top); g.addColorStop(0.6, mid); g.addColorStop(1, low); c.fillStyle = g; c.fillRect(0, 0, W, h + 2); }
+function hills(y, col, amp, seed, off = 0) { const r = RNG(seed); c.fillStyle = col; c.beginPath(); c.moveTo(0, H); c.lineTo(0, y); for (let x = -60; x <= W + 60; x += 30) c.lineTo(x, y - amp * (0.5 + 0.5 * Math.sin((x + off) * 0.013 + seed)) - r() * amp * 0.3); c.lineTo(W, H); c.fill(); }
+function farArmy(y, col, n = 60, seed = 3, off = 0) { const r = RNG(seed); c.fillStyle = col; c.strokeStyle = col; c.lineWidth = 1.2;
+  for (let i = 0; i < n; i++) { const x = ((r() * 700 + off) % 700 + 700) % 700 - 80, s = 0.7 + r() * 0.5; c.beginPath(); c.arc(x, y - 9 * s, 3.2 * s, 0, 7); c.fill(); c.fillRect(x - 3 * s, y - 7 * s, 6 * s, 7 * s); c.beginPath(); c.moveTo(x + 4 * s, y); c.lineTo(x + 4 * s, y - 22 * s); c.stroke(); } }
 function tent(x, y, s, col) { c.fillStyle = col; c.strokeStyle = INK; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - 40 * s, y); c.lineTo(x, y - 44 * s); c.lineTo(x + 40 * s, y); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x, y - 44 * s); c.lineTo(x, y - 62 * s); c.stroke(); c.fillStyle = "#c8202a"; c.beginPath(); c.moveTo(x, y - 62 * s); c.lineTo(x + 14 * s, y - 57 * s); c.lineTo(x, y - 52 * s); c.fill(); }
-function ground(y, a = "#b8803e", b = "#8a5226") { const g = c.createLinearGradient(0, y, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, y, W, H - y);
-  const r = RNG(11); c.strokeStyle = "rgba(70,30,8,.18)"; c.lineWidth = 1.5; for (let i = 0; i < 40; i++) { const yy = y + 10 + r() * (H - y), x = r() * W; c.beginPath(); c.moveTo(x, yy); c.lineTo(x + 20 + r() * 30, yy + r() * 2); c.stroke(); } }
-function arrow(x, y, len, ang, w = 2.2) {   // shaft from the ground point (x, y) upward, feathers at the bottom, iron tip on top
-  c.save(); c.translate(x, y); c.rotate(ang); c.lineCap = "round";
+function groundBand(y, a, b) { const g = c.createLinearGradient(0, y, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, y, W, H - y + 2); }
+function arrow(x, y, len, ang, w = 2.2) { c.save(); c.translate(x, y); c.rotate(ang); c.lineCap = "round";
   c.strokeStyle = INK; c.lineWidth = w + 1.6; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -len); c.stroke(); c.strokeStyle = "#d8b878"; c.lineWidth = w; c.stroke();
   c.fillStyle = "#3a2a20"; c.beginPath(); c.moveTo(0, -len - 7 * w / 2.2); c.lineTo(-2.4 * w / 2.2, -len + 2); c.lineTo(2.4 * w / 2.2, -len + 2); c.closePath(); c.fill();
   c.fillStyle = "#f4ecd8"; c.strokeStyle = INK; c.lineWidth = 0.8; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(0, -4); c.lineTo(s * 4 * w / 2.2, -1); c.lineTo(s * 4 * w / 2.2, -13 * w / 2.2); c.lineTo(0, -16 * w / 2.2); c.closePath(); c.fill(); c.stroke(); }
   c.restore(); }
-function blurred(px, fn) { const main = c; tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, 1080, 1920); tg.setTransform(2, 0, 0, 2, 0, 0); c = tg; fn(); c = main;
+function blurred(px, fn) { const main = c; tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, 1080, 1920); tg.setTransform(main.getTransform()); c = tg; fn(); c = main;
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.filter = `blur(${px * 2}px)`; c.drawImage(tmp, 0, 0); c.filter = "none"; c.restore(); }
 function lampPost(x, y, h, t) { c.strokeStyle = INK; c.lineWidth = 1.5; c.fillStyle = "#8a5a2a"; c.fillRect(x - 3, y - h, 6, h); c.strokeRect(x - 3, y - h, 6, h); c.fillStyle = "#c89a3a"; c.beginPath(); c.ellipse(x, y - h, 14, 5, 0, 0, 7); c.fill(); c.stroke();
   const f = 1 + 0.12 * Math.sin(t * 11 + x); c.fillStyle = "#ffcf6a"; c.beginPath(); c.moveTo(x - 6, y - h - 2); c.quadraticCurveTo(x, y - h - 24 * f, x + 6, y - h - 2); c.fill(); glow(x, y - h - 10, 70, "rgba(255,200,110,A)", 0.55); }
-// the battlefield at dusk, a lamp on each side, camp tents and the armies far away
-function kuru(t, sunX = 380) {
-  sky("#4a2440", "#b4462a", "#f0b060"); glow(sunX, 520, 300, "rgba(255,226,160,A)", 0.8); c.fillStyle = "#fff0c0"; c.beginPath(); c.arc(sunX, 520, 46, 0, 7); c.fill();
-  blurred(2.5, () => { hills(560, "#8a4a4a", 50, 2); hills(590, "#6a3040", 30, 5); for (const [x, s] of [[60, 0.8], [150, 0.6], [470, 0.75]]) tent(x, 600, s, "#d8c8a8"); farArmy(612, "#4a2030", 70); });
-  ground(605);
+// the battlefield (screen-space sky and far layers with a little parallax; the ground line follows the camera)
+const SKIES = { dusk: ["#4a2440", "#b4462a", "#f0b060", "#fff0c0"], late: ["#2a1838", "#8a3a3a", "#d88a50", "#ffe0a0"], night: ["#0e0c22", "#2a2040", "#4a3050", "#f0e8d0"], dawn: ["#5a4a7a", "#e08a6a", "#ffd890", "#fff6d8"] };
+function field(t, mood = "dusk", sunX = 150) {
+  const [a, b, d, sunC] = SKIES[mood], hy = scr(0, 605)[1], off = (CAMX.fx - 270) * 0.25;
+  sky(hy, a, b, d);
+  if (mood === "night") { const r = RNG(2); c.fillStyle = "rgba(255,240,210,.8)"; for (let i = 0; i < 70; i++) { c.beginPath(); c.arc(r() * W, r() * hy * 0.8, r() * 1.4 + 0.3, 0, 7); c.fill(); } c.fillStyle = sunC; c.beginPath(); c.arc(420, 140, 26, 0, 7); c.fill(); glow(420, 140, 120, "rgba(240,230,200,A)", 0.4); }
+  else { const sx = sunX - off * 0.5, sy = hy - 85; glow(sx, sy, 300, "rgba(255,226,160,A)", 0.8); c.fillStyle = sunC; c.beginPath(); c.arc(sx, sy, 46, 0, 7); c.fill(); }
+  const dark = mood === "night";
+  blurred(2.5, () => { c.save(); c.setTransform(2, 0, 0, 2, 0, 0); hills(hy - 45, dark ? "#2a2040" : "#8a4a4a", 50, 2, off); hills(hy - 15, dark ? "#1e1830" : "#6a3040", 30, 5, off * 1.3);
+    for (const [x, s] of [[60, 0.8], [150, 0.6], [470, 0.75]]) tent(x - off * 1.5, hy - 5, s, dark ? "#6a5a6a" : "#d8c8a8"); farArmy(hy + 7, dark ? "#120c1c" : "#4a2030", 70, 3, -off * 1.6);
+    if (dark) for (let i = 0; i < 8; i++) { const x = 30 + i * 70 - off; glow(x, hy - 4, 40, "rgba(255,150,60,A)", 0.5 + 0.2 * Math.sin(t * 7 + i)); } c.restore(); });
+  groundBand(hy, dark ? "#4a3428" : mood === "dawn" ? "#c89a5a" : "#b8803e", dark ? "#22160e" : "#8a5226");
+  const r = RNG(11); c.strokeStyle = "rgba(70,30,8,.18)"; c.lineWidth = 1.5; for (let i = 0; i < 40; i++) { const yy = hy + 10 + r() * (H - hy), x = r() * W; c.beginPath(); c.moveTo(x, yy); c.lineTo(x + 20 + r() * 30, yy + r() * 2); c.stroke(); }
 }
+// the bed of arrows in the world: Bhishma's feet at x=0, head at about x=372, on the ground line y=662
+function bed(t, o = {}) {
+  { const r = RNG(21); for (let i = 0; i < 36; i++) { const x = 10 + i * 11 + r() * 6; arrow(x, 712 + r() * 8, 56 + r() * 14, (r() - 0.5) * 0.3, 2.2); } }
+  fig(0, 662, 410, BHISHMA, Object.assign({ dir: -1, rot: -Math.PI / 2, nod: o.nod ?? 0.3, talk: talk("BI", t), shut: o.shut }, o.pose ? { pose: o.pose } : {}));
+  { const r = RNG(8); for (let i = 0; i < 9; i++) { const x = 50 + i * 30 + r() * 12; arrow(x, 672 - r() * 10, 34 + r() * 16, -0.25 + (r() - 0.5) * 0.4, 2.0); } }
+}
+const KA_HEAD = [455, 628, 330], KA_FEET = [-60, 690, 370];
+function karnaKneel(t, at, o = {}) { const [x, y, h] = at; fig(x, y, h, KARNA, Object.assign({ dir: at === KA_FEET ? 1 : -1, kneel: 1, lean: 0.18, nod: 0.22, pose: "plead", sad: 1, talk: talk("KA", t) }, o)); }
 function court(t) {
-  const g = c.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, "#3a1420"); g.addColorStop(1, "#7a2a2a"); c.fillStyle = g; c.fillRect(0, 0, W, 660);
+  const g = c.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, "#3a1420"); g.addColorStop(1, "#7a2a2a"); c.fillStyle = g; c.fillRect(-100, -100, W + 200, 760);
   blurred(2, () => { c.strokeStyle = "#d6a63a"; c.lineWidth = 7; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(68 + i * 135, 420, 58, Math.PI, 0); c.stroke(); }
     c.fillStyle = "#d6a63a"; c.strokeStyle = INK; c.lineWidth = 2; c.fillRect(205, 470, 130, 140); c.strokeRect(205, 470, 130, 140); c.fillStyle = "#b4302a"; c.fillRect(222, 400, 96, 74);
     for (const x of [0, 135, 270, 405, 540]) { c.fillStyle = "#c8903a"; c.fillRect(x - 12, 300, 24, 330); } });
-  for (const x of [24, 516]) { const pg = c.createLinearGradient(x - 26, 0, x + 26, 0); pg.addColorStop(0, "#e8c070"); pg.addColorStop(1, "#a8701a"); c.fillStyle = pg; c.fillRect(x - 26, 0, 52, 660); c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(x - 26, -2, 52, 664); }
-  ground(630, "#7a2a2a", "#3a1010"); c.fillStyle = "#a81a26"; c.beginPath(); c.moveTo(220, 630); c.lineTo(320, 630); c.lineTo(470, H); c.lineTo(70, H); c.fill();
+  for (const x of [24, 516]) { const pg = c.createLinearGradient(x - 26, 0, x + 26, 0); pg.addColorStop(0, "#e8c070"); pg.addColorStop(1, "#a8701a"); c.fillStyle = pg; c.fillRect(x - 26, -100, 52, 760); c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(x - 26, -102, 52, 764); }
+  const fl = c.createLinearGradient(0, 630, 0, 1060); fl.addColorStop(0, "#7a2a2a"); fl.addColorStop(1, "#3a1010"); c.fillStyle = fl; c.fillRect(-100, 630, W + 200, 460);
+  c.fillStyle = "#a81a26"; c.beginPath(); c.moveTo(220, 630); c.lineTo(320, 630); c.lineTo(520, 1060); c.lineTo(20, 1060); c.fill();
 }
-// ---------------- text
+function river(t) {   // a quiet river at dawn, reeds on the bank
+  sky(520, "#5a4a7a", "#e8a070", "#ffe0a8"); glow(380, 470, 220, "rgba(255,230,170,A)", 0.7);
+  blurred(2, () => { c.save(); c.setTransform(2, 0, 0, 2, 0, 0); hills(470, "#7a5a6a", 40, 7); c.restore(); });
+  const g = c.createLinearGradient(0, 500, 0, H); g.addColorStop(0, "#5a8a8a"); g.addColorStop(1, "#2a4a5a"); c.fillStyle = g; c.fillRect(-100, 500, W + 200, 600);
+  c.strokeStyle = "rgba(255,240,210,.35)"; c.lineWidth = 2; for (let i = 0; i < 26; i++) { const y = 520 + i * i * 0.8 + 6, x = ((i * 97 + t * 20 * (1 + i % 3)) % 640) - 60; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 30 + i * 2, y); c.stroke(); }
+  c.fillStyle = "#b8945a"; c.beginPath(); c.moveTo(-100, 700); c.quadraticCurveTo(420, 690, 560, 1060); c.lineTo(-100, 1060); c.fill(); c.strokeStyle = "rgba(255,240,210,.4)"; c.lineWidth = 3; c.beginPath(); c.moveTo(-100, 700); c.quadraticCurveTo(420, 690, 560, 1060); c.stroke();
+  for (let i = 0; i < 16; i++) { const x = -20 + i * 12; c.strokeStyle = "#3a4a20"; c.lineWidth = 3; c.beginPath(); c.moveTo(x, 960); c.quadraticCurveTo(x + 8, 840, x + 4 + Math.sin(t + i) * 6, 760 + (i % 4) * 20); c.stroke(); }
+}
+function basket(x, y, s, t) { c.save(); c.translate(x, y + Math.sin(t * 2) * 3 * s); c.rotate(Math.sin(t * 1.6) * 0.04); c.strokeStyle = INK; c.lineWidth = 2;
+  c.fillStyle = "#f4ecd8"; c.beginPath(); c.ellipse(0, -16 * s, 40 * s, 14 * s, 0, 0, 7); c.fill(); c.stroke();
+  c.fillStyle = "#d09468"; c.beginPath(); c.arc(-14 * s, -22 * s, 10 * s, 0, 7); c.fill(); c.stroke(); c.fillStyle = "#f4c84a"; c.beginPath(); c.arc(-20 * s, -18 * s, 3 * s, 0, 7); c.fill(); glow(-20 * s, -18 * s, 14 * s, "rgba(255,220,120,A)", 0.7);
+  c.fillStyle = "#a8642a"; c.beginPath(); c.moveTo(-50 * s, -14 * s); c.quadraticCurveTo(0, 14 * s, 50 * s, -14 * s); c.lineTo(46 * s, -4 * s); c.quadraticCurveTo(0, 20 * s, -46 * s, -4 * s); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle = "rgba(60,30,10,.5)"; c.lineWidth = 1.2; for (let i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(i * 10 * s, -10 * s); c.lineTo(i * 9 * s, 6 * s); c.stroke(); } c.restore(); }
+function ashram(t) { sky(640, "#4a5a6a", "#c8a070", "#f0d8a0"); glow(150, 380, 260, "rgba(255,230,170,A)", 0.5);
+  blurred(2.5, () => { c.fillStyle = "#4a6a3a"; for (const [x, r] of [[40, 90], [140, 70], [440, 100], [530, 80]]) { c.beginPath(); c.arc(x, 520 - r * 0.6, r, 0, 7); c.fill(); c.fillStyle = "#5a3a1a"; c.fillRect(x - 8, 520 - r * 0.2, 16, r); c.fillStyle = "#4a6a3a"; }
+    c.fillStyle = "#c8a060"; c.beginPath(); c.moveTo(220, 600); c.lineTo(300, 480); c.lineTo(380, 600); c.fill(); });
+  groundBand(620, "#a8904a", "#6a5a2a"); }
+function campNight(t) { CAMX = Object.assign({}, CAMX); field(t, "night", 0);
+  world(() => { c.save(); c.translate(330, 640); c.scale(2.2, 2.2); tent(0, 0, 1.6, "#8a7a6a"); c.restore(); const f = 1 + 0.1 * Math.sin(t * 13); glow(150, 640, 160, "rgba(255,160,70,A)", 0.55);
+    for (const [col, k] of [["#ff7a2a", 1], ["#ffd06a", 0.6]]) { c.fillStyle = col; c.beginPath(); c.moveTo(130, 660); c.quadraticCurveTo(150 - 10 * k, 640 - 50 * k * f, 150, 600 + (1 - k) * 30 - 10 * f); c.quadraticCurveTo(152 + 10 * k, 640 - 50 * k, 170, 660); c.fill(); } }); }
+// ---------------------------------------------------------------- shots
+// each: [start, { cam: [fx, fy, z0, z1] or [fx0, fy0, z0, fx1, fy1, z1], sepia, tag, src, capY, draw(lt, t) }]
+function shots() { return [
+  // 1 cold open: Bhishma on the arrows speaks to Karna kneeling by his head
+  [0, { cam: [300, 600, 1.28, 1.36], hook: 1, src: "महाभारत · भीष्म पर्व", draw: (lt, t) => { field(t, "dusk", 120); world(() => { lampPost(-130, 650, 130, t); karnaKneel(t, KA_HEAD); bed(t, { nod: 0.35 }); }); } }],
+  // "moments earlier": the whole field, Bhishma alone on the arrows
+  [E(1) + 0.25, { cam: [230, 560, 0.62, 0.7], card: 1, src: "महाभारत · भीष्म पर्व", draw: (lt, t) => { field(t, "dusk", 300); world(() => { lampPost(-140, 650, 130, t); lampPost(520, 650, 130, t); bed(t, { shut: 1, nod: 0.1 }); }); } }],
+  [T(2, 0.6), { cam: [330, 650, 1.9, 2.15], src: "महाभारत · भीष्म पर्व", draw: (lt, t) => { field(t, "dusk", 120); world(() => bed(t, { shut: 1, nod: 0.15 })); } }],
+  // 3 the insult in the court (flashback)
+  [S(3) - 0.2, { cam: [270, 600, 1.0, 1.08], sepia: 1, tag: "अर्धरथी", src: "महाभारत · उद्योग पर्व", draw: (lt, t) => { court(t);
+      blurred(1.6, () => { fig(80, 640, 250, KING1, { dir: 1, pose: "raise", talk: 0.3 + 0.5 * Math.abs(Math.sin(t * 7)) }); fig(470, 645, 260, KING2, { dir: -1, pose: "point", talk: 0.3 + 0.5 * Math.abs(Math.sin(t * 6 + 1)) }); });
+      fig(150, 800, 450, BHISHMA, { dir: 1, pose: "point", talk: 0.3 + 0.6 * Math.abs(Math.sin(t * 8)) }); fig(400, 810, 460, KARNA, { dir: -1, nod: 0.05 }); } }],
+  [T(3, 0.55), { cam: [400, 520, 1.9, 2.05], sepia: 1, capY: 720, draw: (lt, t) => { court(t); fig(150, 800, 450, BHISHMA, { dir: 1, pose: "point" }); fig(400, 810, 460, KARNA, { dir: -1, nod: 0.22, down: 1, sad: 1 }); } }],
+  // 4 ten days away from the war: Karna alone by his tent at night, fires far off
+  [S(4) - 0.2, { cam: [300, 560, 1.0, 1.08], tag: "10 दिन", draw: (lt, t) => { campNight(t); world(() => fig(250, 700, 330, KARNA, { dir: -1, nod: 0.2, down: 1, sad: 1 })); } }],
+  // 5 Bhishma falls; Karna comes alone, then weeps at his feet
+  [S(5) - 0.2, { cam: [200, 600, 0.72, 0.78], draw: (lt, t) => { field(t, "late", 300); const x = lerp(-300, -80, seg(lt, 0, T(5, 0.55) - S(5))); world(() => { lampPost(520, 650, 130, t); bed(t, { shut: 1, nod: 0.1 }); fig(x, 700, 360, KARNA, { dir: 1, walk: x > -80 ? null : t * 6, sad: 1 }); }); } }],
+  [T(5, 0.55), { cam: [-20, 520, 1.7, 1.85], draw: (lt, t) => { field(t, "late", 300); world(() => { bed(t, { shut: 1, nod: 0.1 }); karnaKneel(t, KA_FEET, { pose: "weep", nod: 0.28, lean: 0.25, down: 1, tear: t * 2 }); }); } }],
+  // 6-7 "Grandsire, I am Radha's son… the one you always looked at with hate"
+  [S(6) - 0.15, { cam: [-50, 480, 2.1, 2.2], who: "कर्ण", draw: (lt, t) => { field(t, "late", 300); world(() => { bed(t, { shut: 1 }); karnaKneel(t, KA_FEET, { pose: "plead", nod: 0.12, tear: t * 2 }); }); } }],
+  [S(7) - 0.15, { cam: [360, 660, 2.4, 2.55], draw: (lt, t) => { field(t, "late", 300); world(() => bed(t, { shut: 1, nod: 0.25 })); } }],
+  [T(7, 0.5), { cam: [-50, 480, 2.2, 2.3], draw: (lt, t) => { field(t, "late", 300); world(() => { bed(t, { shut: 1 }); karnaKneel(t, KA_FEET, { pose: "weep", nod: 0.3, lean: 0.25, down: 1, tear: t * 2 }); }); } }],
+  // 8 Bhishma opens his eyes, sends the guards away, and holds him like a father
+  [S(8) - 0.2, { cam: [380, 660, 2.3, 2.4], draw: (lt, t) => { field(t, "late", 300); world(() => bed(t, { shut: t < T(8, 0.2), nod: 0.35 })); } }],
+  [T(8, 0.28), { cam: [420, 600, 0.95, 1.0], draw: (lt, t) => { field(t, "late", 300); const go = seg(t, T(8, 0.42), T(8, 0.64));
+      world(() => { bed(t, { nod: 0.4, pose: go < 0.2 ? "point" : "stand" }); karnaKneel(t, KA_HEAD); for (const [i, x] of [[0, 560], [1, 630]]) fig(x + go * 400, 660, 340, GUARD, { dir: go > 0.05 ? 1 : -1, walk: go > 0.05 && go < 1 ? t * 7 + i : null }); }); } }],
+  [T(8, 0.62), { cam: [420, 630, 1.6, 1.75], draw: (lt, t) => { field(t, "late", 300); world(() => { karnaKneel(t, KA_HEAD, { pose: "weep", down: 1, tear: t * 2 }); bed(t, { nod: 0.45, pose: "bless" }); }); } }],
+  // 9-11 "Come… You are not Radha's son. You are Kunti's son. I heard it from Narada and Vyasa."
+  [S(9) - 0.15, { cam: [400, 630, 1.75, 1.85], who: "भीष्म", draw: (lt, t) => { field(t, "late", 300); world(() => { karnaKneel(t, KA_HEAD, { pose: "plead" }); bed(t, { nod: 0.45, pose: "bless" }); }); } }],
+  [T(10, 0.5), { cam: [270, 560, 1.0, 1.1], sepia: 1, tag: "कुंती", draw: (lt, t) => { river(t); fig(140, 760, 360, KUNTI, { dir: 1, pose: "hold", sad: 1, down: 1 }); basket(330 + lt * 18, 790, 1.4, t); } }],
+  [S(11) - 0.1, { cam: [270, 560, 1.0, 1.08], sepia: 1, tag: "नारद · व्यास", draw: (lt, t) => { ashram(t); fig(170, 760, 380, NARADA, { dir: 1, pose: "point", talk: 0.3 + 0.5 * Math.abs(Math.sin(t * 7)) }); fig(380, 770, 370, VYASA, { dir: -1, pose: "bless" }); } }],
+  // 12 "Then why that insult?"
+  [S(12) - 0.15, { cam: [470, 470, 2.2, 2.3], draw: (lt, t) => { field(t, "late", 300); world(() => { karnaKneel(t, KA_HEAD, { pose: "plead", nod: 0.05, sad: 1 }); bed(t, { nod: 0.45 }); }); } }],
+  // 13-15 "I bear you no ill will… you spoke against the Pandavas for no reason… I spoke harshly to stop your fire"
+  [S(13) - 0.15, { cam: [360, 660, 2.3, 2.45], draw: (lt, t) => { field(t, "late", 300); world(() => bed(t, { nod: 0.45 })); } }],
+  [S(14) - 0.1, { cam: [270, 600, 1.0, 1.08], sepia: 1, tag: "सभा", draw: (lt, t) => { court(t);
+      blurred(1.6, () => { fig(80, 640, 250, KING1, { dir: 1 }); fig(470, 645, 260, KING2, { dir: -1 }); });
+      fig(150, 800, 450, BHISHMA, { dir: 1, sad: 1 }); fig(400, 810, 460, KARNA, { dir: -1, pose: "point", talk: 0.3 + 0.6 * Math.abs(Math.sin(t * 9)) }); } }],
+  [T(15, 0.45), { cam: [400, 630, 1.7, 1.85], draw: (lt, t) => { field(t, "late", 300); world(() => { karnaKneel(t, KA_HEAD, { pose: "plead", sad: 1 }); bed(t, { nod: 0.45 }); }); } }],
+  // 16 "The Pandavas are your own brothers… join them"
+  [S(16) + 0.2, { cam: [270, 600, 1.0, 1.06], sepia: 1, tag: "पांडव · तुम्हारे भाई", draw: (lt, t) => { ashram(t); PANDU.forEach((o, i) => fig(70 + i * 100, 780 + (i % 2) * 14, 330 + (i === 1 ? 30 : 0), o, { dir: i < 2 ? 1 : -1, pose: i === 2 ? "namaste" : "stand" })); } }],
+  [T(16, 0.6), { cam: [360, 660, 2.3, 2.4], draw: (lt, t) => { field(t, "late", 300); world(() => bed(t, { nod: 0.45 })); } }],
+  // 17 "Let this hatred end with me."
+  [S(17) - 0.15, { cam: [260, 600, 0.8, 0.86], draw: (lt, t) => { field(t, "late", 240); world(() => { lampPost(-130, 650, 130, t); karnaKneel(t, KA_HEAD, { pose: "plead", sad: 1 }); bed(t, { nod: 0.45 }); }); } }],
+  // 18 Krishna asked the same of Karna… and so did Kunti
+  [S(18) - 0.1, { cam: [270, 600, 1.0, 1.08], sepia: 1, tag: "कृष्ण", draw: (lt, t) => { river(t); fig(160, 790, 380, KRISHNA, { dir: 1, pose: "point", talk: 0.3 + 0.5 * Math.abs(Math.sin(t * 7)) }); fig(390, 800, 390, KARNA, { dir: -1, sad: 1 }); } }],
+  [T(18, 0.55), { cam: [270, 600, 1.0, 1.08], sepia: 1, tag: "कुंती", draw: (lt, t) => { river(t); fig(170, 790, 350, KUNTI, { dir: 1, pose: "plead", sad: 1, tear: t * 2 }); fig(390, 800, 390, KARNA, { dir: -1, sad: 1, down: 1 }); } }],
+  // 19-21 "I know, grandsire. Kunti abandoned me; a charioteer raised me. I have eaten Duryodhana's salt."
+  [S(19) - 0.15, { cam: [470, 470, 2.2, 2.3], who: "कर्ण", draw: (lt, t) => { field(t, "late", 300); world(() => { karnaKneel(t, KA_HEAD, { pose: "plead", nod: 0.05 }); bed(t, { nod: 0.45 }); }); } }],
+  [S(20) + 0.1, { cam: [270, 560, 1.15, 1.25], sepia: 1, draw: (lt, t) => { river(t); basket(220 + lt * 22, 800, 1.6, t); } }],
+  [T(20, 0.55), { cam: [270, 600, 1.0, 1.06], sepia: 1, tag: "अधिरथ · सारथी", draw: (lt, t) => { river(t); fig(260, 800, 400, ADHIRATHA, { dir: 1, pose: "hold" }); basket(345, 650, 1.1, t); } }],
+  [S(21) - 0.1, { cam: [270, 600, 1.0, 1.08], sepia: 1, tag: "दुर्योधन", draw: (lt, t) => { court(t); fig(170, 800, 450, DURYO, { dir: 1, pose: "bless" }); fig(390, 810, 440, KARNA, { dir: -1, pose: "namaste" }); } }],
+  [T(21, 0.55), { cam: [470, 470, 2.2, 2.3], draw: (lt, t) => { field(t, "late", 300); world(() => { karnaKneel(t, KA_HEAD, { pose: "plead", nod: 0.05 }); bed(t, { nod: 0.45 }); }); } }],
+  // 22 "Give me leave to fight… and forgive my harsh words."
+  [S(22) - 0.15, { cam: [440, 600, 1.9, 2.0], draw: (lt, t) => { field(t, "late", 260); world(() => { karnaKneel(t, KA_HEAD, { pose: "namaste", nod: 0.15 }); bed(t, { nod: 0.45 }); }); } }],
+  // 23-24 "If this hatred will not go… then go, Karna. Fight for dharma, not in anger."
+  [S(23) - 0.15, { cam: [360, 660, 2.3, 2.4], who: "भीष्म", draw: (lt, t) => { field(t, "late", 240); world(() => bed(t, { nod: 0.45 })); } }],
+  [S(24) - 0.1, { cam: [400, 630, 1.6, 1.75], draw: (lt, t) => { field(t, "late", 240); world(() => { karnaKneel(t, KA_HEAD, { pose: "namaste", nod: 0.25, down: 1 }); bed(t, { nod: 0.45, pose: "bless" }); }); } }],
+  // 25 forgiven, Karna bows and leaves
+  [S(25) - 0.15, { cam: [300, 600, 0.8, 0.85], draw: (lt, t) => { field(t, "night", 0); const L = E(25) - S(25), go = seg(lt, L * 0.45, L + 0.6), x = 470 + go * 380;
+      world(() => { lampPost(-130, 650, 130, t); lampPost(560, 650, 130, t); if (go <= 0) karnaKneel(t, KA_HEAD, { pose: "namaste", nod: 0.35, lean: 0.35 }); else fig(x, 650, 340, KARNA, { dir: 1, walk: t * 6 }); bed(t, { nod: 0.3 }); }); } }],
+  // 26 next morning, the whole Kaurava army calls one name
+  [S(26) - 0.15, { cam: [270, 560, 1.0, 1.0], tag: "कर्ण!", draw: (lt, t) => army(lt, t) }],
+]; }
+// the army at dawn: rows of shields, Karna's chariot in front
+const ARMY = (() => { const L = [], cols = ["rust", "gold", "orange", "maroon", "purple"]; for (let z = -40; z < 8; z += 1.1) for (let x = -26; x <= 26; x += 1.0) { const r = Math.sin(x * 12.9 + z * 78.2) * 43758.5; if (Math.abs(x) < 3.2 && z > 3) continue; L.push([x + (r % 1) * 0.3, z, cols[Math.floor(Math.abs(z * 0.9)) % 5]]); } return L; })();
+function army(lt, t) {
+  camera(Math.sin(lt * 0.1) * 2, 7 - lt * 0.15, 26 - lt * 0.3, 0, 1, 2, 46);
+  sky(H, "#5a4a7a", "#e08a6a", "#ffd890"); glow(270, 330, 300, "rgba(255,230,170,A)", 0.8); c.fillStyle = "#fff6d8"; c.beginPath(); c.arc(270, 330, 50, 0, 7); c.fill();
+  const h0 = proj(0, 0, -60); const hy = h0 ? h0.y : 380; c.fillStyle = "#c89a5a"; c.fillRect(0, hy, W, H - hy);
+  drawSoldiers(ARMY, lt); tiltShift(0.3, 0.9, 3);
+  const p = proj(0, 0, 13.5); if (p) chariot(p.x, p.y, p.k, { dir: 1, flag: "#d88a2a", t, who: (cx, cy) => figure(cx, cy + p.k * 0.15, p.k * 1.9, Object.assign({ dir: 1, pose: "raise" }, KARNA)) });
+  dust(lt, 40);
+}
+// ---------------------------------------------------------------- overlays
 const $ = id => document.getElementById(id);
-function texts(o) { $("hook").innerHTML = o.hook || ""; $("tagw").innerHTML = o.tag ? `<span class="tg">${o.tag}</span>` : ""; $("cap").innerHTML = o.cap || ""; $("who").innerHTML = o.who ? `<span class="tg">${o.who}</span>` : ""; $("src").textContent = o.src || ""; $("src").style.display = o.src ? "block" : "none"; }
-// ---------------- the three test shots
-const talk = t => 0.25 + 0.75 * Math.abs(Math.sin(t * 9) * Math.sin(t * 5.3));
-const SHOTS = [
-  // 1: Bhishma lies on the bed of arrows and speaks; Karna kneels by his head, facing him
-  [0, lt => { c.translate(235, 640); c.scale(1.32 + lt * 0.03, 1.32 + lt * 0.03); c.translate(-300, -640); kuru(lt, 150);
-      // Karna kneels behind the bed, near the head, facing left toward Bhishma's face
-      figure(478, 628, 330, Object.assign({ dir: -1, kneel: 1, lean: 0.22, nod: 0.25, pose: "plead", sad: 1 }, KARNA));
-      lampPost(30, 650, 130, lt);
-      // the bed: arrows standing in the ground, the body resting on their tips
-      { const r = RNG(21); for (let i = 0; i < 34; i++) { const x = 70 + i * 11 + r() * 6; arrow(x, 712 + r() * 8, 56 + r() * 14, (r() - 0.5) * 0.3, 2.2); } }
-      figure(40, 662, 410, Object.assign({ dir: -1, rot: -Math.PI / 2, nod: 0.3, talk: talk(lt) }, BHISHMA));
-      { const r = RNG(8); for (let i = 0; i < 9; i++) { const x = 90 + i * 30 + r() * 12; arrow(x, 672 - r() * 10, 34 + r() * 16, -0.25 + (r() - 0.5) * 0.4, 2.0); } }   // arrows through the body
-      dust(lt, 25); finish(0.8);
-      texts({ hook: `<div class="q">“धनुष में तुम <b>अर्जुन</b> के<br>बराबर हो, कर्ण।”</div>`, src: "महाभारत · भीष्म पर्व" }); }],
-  // 2: close: Karna weeps at his feet
-  [1, lt => { kuru(lt, 430);
-      blurred(3, () => { const r = RNG(21); for (let i = 0; i < 18; i++) arrow(-20 + i * 14 + r() * 6, 760 + r() * 8, 70 + r() * 16, (r() - 0.5) * 0.3, 3); figure(300, 700, 520, Object.assign({ dir: 1, rot: -Math.PI / 2, shut: 1 }, BHISHMA)); });
-      figure(320, 900, 760, Object.assign({ dir: -1, kneel: 1, lean: 0.18, nod: 0.2, pose: "weep", down: 1, sad: 1, tear: lt * 2 + 0.3 }, KARNA));
-      dust(lt, 20); finish(0.85);
-      texts({ who: "कर्ण", cap: "“पितामह… मैं <b>राधा</b> का पुत्र हूँ।”" }); }],
-  // 3: flashback: in the court, Bhishma points and calls Karna "half a warrior"; kings laugh
-  [2, lt => { court(lt);
-      blurred(1.6, () => { figure(80, 640, 250, Object.assign({ dir: 1, pose: "raise", talk: talk(lt + 1) }, KING1)); figure(470, 645, 260, Object.assign({ dir: -1, pose: "point", talk: talk(lt + 2) }, KING2)); });
-      figure(150, 800, 450, Object.assign({ dir: 1, pose: "point", talk: talk(lt) }, BHISHMA));
-      figure(400, 810, 460, Object.assign({ dir: -1, nod: 0.2, down: 1, sad: 1 }, KARNA));
-      finish(0.8); cv.style.filter = "sepia(.35)";
-      texts({ tag: "अर्धरथी", cap: "राजाओं के सामने भीष्म ने कर्ण को <b>अर्धरथी</b> कहा।", src: "महाभारत · उद्योग पर्व" }); }],
-];
-function render(t) {
-  const i = SHOTS.reduce((k, s, j) => t >= s[0] ? j : k, 0), lt = t - SHOTS[i][0];
-  c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H); c.filter = "none"; cv.style.filter = "none"; SHOTS[i][1](lt);
+let LINE = null, WORDS = [];
+function caption(t, Sh) {
+  const p = TL.paras.find(x => t >= x.start - 0.15 && t < x.end + 0.4);
+  const capw = $("capw");
+  if (!p || p.n === 1) { capw.style.opacity = 0; LINE = null; return; }
+  if (p !== LINE) { LINE = p; const q = SPK[p.speaker]; WORDS = [];
+    for (const s of p.subs) s.text.split(/\s+/).forEach((w, i) => WORDS.push([w, s.words[i] ?? s.start]));
+    $("cap").innerHTML = (q ? "“" : "") + WORDS.map(([w], i) => `<span class="w">${w}</span>`).join(" ") + (q ? "”" : "");
+    $("who").innerHTML = q ? `<span class="tg">${q === "BI" ? "भीष्म" : "कर्ण"}</span>` : ""; }
+  const sp = $("cap").querySelectorAll(".w"); WORDS.forEach(([, wt], i) => { const nx = WORDS[i + 1] ? WORDS[i + 1][1] : p.end; sp[i].className = "w" + (t >= wt && t < nx ? " on" : t >= nx ? " done" : ""); });
+  const hgt = $("capw").offsetHeight || 110, hit = y => FACES.some(f => f[1] < y + hgt && f[3] > y && f[0] < 500 && f[2] > 40);
+  capw.style.top = ([Sh.x.capY || 700, 620, 540, 440, 780].find(y => !hit(y)) ?? 700) + "px";
+  capw.style.opacity = Math.min(1, (t - p.start + 0.15) / 0.25, (p.end + 0.4 - t) / 0.2).toFixed(3);
 }
-window.render = render; window.DURATION = 3; window.READY = document.fonts.ready;
-render(Number(new URLSearchParams(location.search).get("t") || 0));
+// ---------------------------------------------------------------- render
+let SH = [];
+const READY_TL = Promise.all([fetch(VO + "-timeline.json").then(r => r.json()), fetch(VO + "-env.json").then(r => r.json())]).then(([d, e]) => {
+  TL = d; ENV = e; window.DURATION = Number(Q.get("to")) || Math.round((d.duration + 0.6) * 10) / 10;
+  SH = shots().map(([a, x]) => ({ t0: a, x })); SH.forEach((s, i) => s.t1 = i + 1 < SH.length ? SH[i + 1].t0 : window.DURATION); window.SHOTS = SH.map(s => [s.t0]); });
+async function render(t) {
+  await READY_TL;
+  const Sh = SH.find(s => t < s.t1) || SH[SH.length - 1], { t0, t1, x } = Sh, lt = t - t0, k = ease(seg(t, t0, t1));
+  const cm = x.cam; CAMX = cm.length === 4 ? { fx: cm[0], fy: cm[1], z: lerp(cm[2], cm[3], k) } : { fx: lerp(cm[0], cm[3], k), fy: lerp(cm[1], cm[4], k), z: lerp(cm[2], cm[5], k) };
+  c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H); c.filter = "none"; FACES = [];
+  if (x.sepia) world(() => x.draw(lt, t)); else x.draw(lt, t);   // flashbacks are drawn straight in world px
+  finish(0.8); cv.style.filter = x.sepia ? "sepia(.45) saturate(.85)" : "none";
+  // text
+  $("hook").innerHTML = x.hook ? `<div class="q">“धनुष में तुम <b>अर्जुन</b> के<br>बराबर हो, कर्ण।”</div><div class="who"><span class="tg">भीष्म</span></div>` : "";
+  $("hook").style.opacity = x.hook ? Math.min(1, (t + 0.3) / 0.3) : 0;
+  $("tagw").innerHTML = x.tag ? `<span class="tg">${x.tag}</span>` : ""; $("tagw").style.opacity = x.tag ? (seg(lt, 0.1, 0.4) * (1 - seg(t, t1 - 0.3, t1))).toFixed(3) : 0;
+  $("src").textContent = x.src || ""; $("src").style.display = x.src ? "block" : "none";
+  $("card").style.opacity = x.card ? (seg(lt, 0, 0.3) * (1 - seg(lt, 2.2, 2.6))).toFixed(3) : 0;
+  caption(t, Sh);
+  const dip = SH.reduce((m, s) => Math.max(m, s.t0 > 0 ? 1 - Math.min(1, Math.abs(t - s.t0) / 0.16) : 0), 0);
+  $("fade").style.opacity = Math.max(0.5 * dip, seg(t, window.DURATION - 0.8, window.DURATION)).toFixed(3);
+}
+window.render = render;
+window.READY = Promise.all([document.fonts.ready, READY_TL]);
 </script>
 </body>
 </html>
