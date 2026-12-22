@@ -135,7 +135,7 @@ const SHOTS = [
       { const gd = c.createLinearGradient(0, hy, 0, H); gd.addColorStop(0, "rgba(60,24,20,.35)"); gd.addColorStop(1, "rgba(30,10,8,.75)"); c.fillStyle = gd; c.fillRect(0, hy, W, H - hy); } wreck(lt); smoke(lt, hy);
       SURV.forEach(([x, z, o]) => { const p = proj(x * 0.62 - 0.6, 0, z); glow(p.x, p.y - p.k * 1.0, p.k * 1.6, "rgba(255,210,120,A)", 0.3); figure(p.x, p.y, p.k * 1.9, Object.assign({ t: lt, sad: 1, rich: 1 }, o)); });
       tiltShift(0.15, 0.95, 2); dust(lt, 30, "255,190,140"); GR.grade({ bloom: 0.35 }); finish(0.75); }
-    ui({ title: `<span class="s">महाभारत · 18 दिन</span><div class="q">40 लाख लड़े…<br><b>बचे सिर्फ़ 10</b></div>` + (lt >= 0.5 ? `<div class="q2">कौन थे वो 10?</div>` : "") }); }],
+    ui({ title: `<span class="s">महाभारत</span><div class="q">दुनिया का<br><b>सबसे बड़ा युद्ध</b></div>` }); }],
   // day card over the blurred map of the day
   [1, lt => { camera(0, 70, 44, 0, 0, -6, 46); plain(lt); wash(GARUDA, K); wash(ARDHA, PD); scene(lt, [drawArmy(KAU3, K, lt), drawArmy(PAN3, PD, lt)]);
       c.save(); c.filter = "blur(5px) brightness(.7)"; c.drawImage(cv, 0, 0, 1920, 1080, 0, 0, W, H); c.restore(); GR.grade(); finish(0.8);
