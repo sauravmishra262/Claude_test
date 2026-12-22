@@ -89,7 +89,7 @@ function groundDetail(lt) { const sq = clamp(Math.abs(CAM.f[1]) * 1.4, 0.25, 1),
     if (k < 0.6) { c.strokeStyle = "rgba(90,90,40,.55)"; c.lineWidth = Math.max(0.8, s * 0.25); c.beginPath(); c.moveTo(p.x - s, p.y); c.lineTo(p.x - s * 0.3, p.y - s * 1.4); c.moveTo(p.x, p.y); c.lineTo(p.x + s * 0.1, p.y - s * 1.8); c.moveTo(p.x + s, p.y); c.lineTo(p.x + s * 0.5, p.y - s * 1.3); c.stroke(); }
     else { c.fillStyle = "rgba(110,80,50,.6)"; c.beginPath(); c.ellipse(p.x, p.y, s * 0.8, s * 0.4, 0, 0, 7); c.fill(); } }); }
 // sky over the map, with day / dusk / night moods
-const MOOD = { day: {}, dusk: { top: "#2a1a3a", mid: "#9a3a2a", low: "#f09050", sunR: 20 }, night: { top: "#060a1a", mid: "#16203a", low: "#3a3a5a", sunR: 0 } };
+const MOOD = { day: { top: "#1650c0", mid: "#4f9ae8", low: "#bfe0f6", sunR: 14, daylight: 1 }, dusk: { top: "#2a1a3a", mid: "#9a3a2a", low: "#f09050", sunR: 20 }, night: { top: "#060a1a", mid: "#16203a", low: "#3a3a5a", sunR: 0 } };
 function nightGrade(a) { c.save(); c.globalCompositeOperation = "multiply"; c.fillStyle = `rgba(60,80,150,${a})`; c.fillRect(0, 0, W, H); c.restore(); }
 function duskGrade(a) { c.save(); c.globalCompositeOperation = "soft-light"; c.fillStyle = `rgba(200,60,30,${a})`; c.fillRect(0, 0, W, H); c.restore(); }
 
@@ -100,7 +100,7 @@ const CAMS = { wide: [[-5, 20, 40, 0, 0, -14], [-1, 19, 36, 0, 0, -14]], k: [[-4
 function camAt(cm, u) { const [a, b] = Array.isArray(cm) ? cm : CAMS[cm]; camera(...a.map((v, i) => lerp(v, b[i], u)), b[6] || 46); }
 function M(day, o = {}) { return (lt, u) => {
   camAt(o.cam || "wide", u); plain(lt); groundDetail(lt); const hy = proj(0, 0, -400) ? proj(0, 0, -400).y : -50, md = MOOD[o.mood || "day"];
-  GR.sky(lt, hy, Object.assign({ sx: W * 0.62, sy: hy - 4, sunR: 18 }, md)); GR.hills(hy, lt);
+  GR.sky(lt, hy, Object.assign({ sx: W * 0.62, sy: hy - 4, sunR: 18 }, md)); GR.hills(hy, lt, md);
   const kdz = o.kdz ? lerp(o.kdz[0], o.kdz[1], ease(seg(u, o.kdz[2] || 0, o.kdz[3] || 1))) : 0;
   washes(day, { kdz }); scene(lt, armies(day, lt, { kdz, kmarch: !!o.kdz, close: o.close ? ease(seg(u, ...o.close)) : 0, pmarch: o.pmarch }));
   for (let i = 0; i < 3; i++) glow(((i * 400 + lt * 20) % (W + 400)) - 200, 150 + i * 140, 240, "rgba(40,20,30,A)", 0.24);
@@ -112,7 +112,7 @@ function M(day, o = {}) { return (lt, u) => {
     const x = b.to ? lerp(b.x, b.to[0], m) : b.x, z = b.to ? lerp(b.z, b.to[1], m) : b.z, fl = b.flick ? 0.55 + 0.45 * Math.abs(Math.sin(lt * 9)) : 1; beacon(x, z, COL[b.c || "g"], k * out * fl, b.h || 9);
     if (b.label && out > 0.3) tags.push(tag(x, z, (b.h || 9) * 0.92, b.label, b.cls || "")); });
   if (o.rain) arrowRain(lt, seg(u, o.rain[0], o.rain[0] + 0.1) * (1 - seg(u, o.rain[1], o.rain[1] + 0.1)));
-  dust(lt, 18); GR.grade(); if (o.mood === "night") { nightGrade(0.75); nightGrade(0.4); } if (o.mood === "dusk") duskGrade(0.4); finishV(0.78);
+  dust(lt, 18); GR.grade({ warm: !o.mood || o.mood === "day" ? 0.12 : 0.35 }); if (o.mood === "night") { nightGrade(0.75); nightGrade(0.4); } if (o.mood === "dusk") duskGrade(0.4); finishV(0.78);
   (o.tags || []).forEach(([x, z, y, h, cls, u0]) => { if (u >= (u0 || 0)) tags.push(tag(x, z, y, h, cls || "big")); });
   if (o.fl) DAYS[day].kn && tags.push(tag(o.fl.k[0], o.fl.k[1], 3, DAYS[day].kn, "big")), DAYS[day].pn && tags.push(tag(o.fl.p[0], o.fl.p[1], 1.5, DAYS[day].pn, "big"));
   return { day, sub: DAYS[day].sub, count: 1, card: o.card || `<i>सेनापति</i><br><span class="k">${CMD(day)}</span> · <span class="p">धृष्टद्युम्न</span>`, tags: tags.join(""), stamp: o.stamp && u > o.stamp[1] ? o.stamp[0] : "" }; }; }
@@ -121,11 +121,11 @@ function DAY(day) { return (lt, u) => { camera(0, 70, 44, 0, 0, -6, 46); plain(l
   const f = DAYS[day], k = f.kn ? `<div class="k">${CMD(day)}<small>${f.kn}</small></div>` : `<div class="k">${CMD(day)}<small>कौरव सेनापति</small></div>`, p = `<div class="p">धृष्टद्युम्न<small>${f.pn || "पांडव सेनापति"}</small></div>`;
   return { day, sub: f.sub, mini: 1, nocap: 1, daycard: `<div class="d">कुरुक्षेत्र</div><div class="n">दिन ${day}</div><div class="vs">${k}<em>⚔</em>${p}</div><div class="hl">${f.sub}</div>`, dk: Math.min(1, lt * 4) }; }; }
 function HOST(o = {}) { return (lt, u) => { camAt(o.cam || [[0, 15, 30, 0, 3, -40], [0, 17, 30, 0, 3, -40]], u); plain(lt); const hy = proj(0, 0, -400).y;
-  GR.sky(lt, hy, Object.assign({ sx: W * 0.5, sy: hy - 6 }, MOOD[o.mood || "day"])); GR.hills(hy, lt);
+  GR.sky(lt, hy, Object.assign({ sx: W * 0.5, sy: hy - 6 }, MOOD[o.mood || "day"])); GR.hills(hy, lt, MOOD[o.mood || "day"]);
   GR.farHost(hy, proj(0, 0, -92).y, K, { rows: 16, s0: 0.8, s1: 5, banners: 60, t: lt }); GR.dustCols(lt, hy, 5);
   scene(lt, [drawArmy(HOST_K, K, lt, { march: o.march }), drawArmy(HOST_P, PD, lt, { fadeNear: 10, march: o.march }), BANNERS.map(([x, z, side]) => { const p = proj(x, 0, z); if (!p) return null; return { z: p.z - 0.02, f: () => banner(p.x, p.y, p.k, side, lt + x) }; })]);
   tiltShift(0.2, 0.9, 2); const tags = []; (o.beacons || []).forEach(b => { if (u < (b.at || 0)) return; beacon(b.x, b.z, COL[b.c || "g"], Math.min(1, (u - (b.at || 0)) * 8), b.h || 12); if (b.label) tags.push(tag(b.x, b.z, (b.h || 12) * 0.9, b.label, b.cls || "big")); });
-  dust(lt, 40); if (o.mood === "dusk") duskGrade(0.3); GR.grade(); finishV(0.6);
+  dust(lt, 40); if (o.mood === "dusk") duskGrade(0.3); GR.grade({ warm: o.mood ? 0.35 : 0.12 }); finishV(0.6);
   if (o.shake) { const s = Math.max(0, 1 - lt / 0.8) * 5; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(cv, Math.sin(lt * 70) * s, Math.cos(lt * 53) * s); c.restore(); }
   (o.tags || []).forEach(([x, z, y, h, cls, u0]) => { if (u >= (u0 || 0)) tags.push(tag(x, z, y, h, cls || "big")); });
   return Object.assign({ tags: tags.join("") }, o.ui || {}); }; }
@@ -141,7 +141,7 @@ function DUSK(o = {}) { return (lt, u) => { const cm = o.cam || [[-1, 3.2, 8, 0,
 function SURVS(o = {}) { return (lt, u) => { camAt([[-1, 2.8, 6, 0, 1.6, -30], [0.5, 2.8, 5.4, 0, 1.6, -30]], u); duskField(lt);
   SURV.forEach(([x, z, o2]) => { const p = proj(x * 0.62 - 0.6, 0, z); glow(p.x, p.y - p.k * 1.0, p.k * 1.6, "rgba(255,210,120,A)", 0.3); figure(p.x, p.y, p.k * 1.9, Object.assign({ t: lt, sad: 1, rich: 1 }, o2)); });
   tiltShift(0.15, 0.95, 2); dust(lt, 30, "255,190,140"); GR.grade({ bloom: 0.35 }); finishV(0.75); return Object.assign({}, o.ui || {}); }; }
-function GRID(o = {}) { return (lt, u) => { camera(0, 15, 30, 0, 3, -40, 44); plain(lt); const hy = proj(0, 0, -400).y; GR.sky(lt, hy, { sx: W * 0.5, sy: hy - 6 }); GR.hills(hy, lt);
+function GRID(o = {}) { return (lt, u) => { camera(0, 15, 30, 0, 3, -40, 44); plain(lt); const hy = proj(0, 0, -400).y; GR.sky(lt, hy, Object.assign({ sx: W * 0.5, sy: hy - 6 }, MOOD.day)); GR.hills(hy, lt, MOOD.day);
   scene(lt, [drawArmy(HOST_K, K, lt), drawArmy(HOST_P, PD, lt, { fadeNear: 10 })]); c.save(); c.filter = "blur(4px) brightness(.5)"; c.drawImage(cv, 0, 0, 1920, 1080, 0, 0, W, H); c.restore();
   const n = o.all ? 18 : Math.min(18, Math.floor(u * 1.25 * 18) + 1);
   for (let i = 0; i < 18; i++) { const x = W / 2 + (i % 9 - 4) * 86, y = 200 + Math.floor(i / 9) * 104, on = i < n, k = on ? Math.min(1, (u * 1.25 * 18 - i) * 1.5) : 0, pop = o.all ? 1 : 1 + 0.25 * Math.max(0, 1 - Math.abs(u * 1.25 * 18 - i - 0.5) * 2);

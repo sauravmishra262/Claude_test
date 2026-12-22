@@ -10,12 +10,12 @@ const GR = (() => {
     const g = c.createLinearGradient(0, 0, 0, hy + 20); g.addColorStop(0, top); g.addColorStop(0.55, mid); g.addColorStop(1, low); c.fillStyle = g; c.fillRect(0, 0, W, hy + 20);
     // god rays
     c.save(); c.globalCompositeOperation = "lighter"; const r = RNG(77);
-    for (let i = 0; i < 22; i++) { const a = -Math.PI + (i + r() * 0.6) * Math.PI / 22 + Math.sin(t * 0.15 + i) * 0.01, wd = 0.015 + r() * 0.035, L = W * 1.2;
+    for (let i = 0; i < (o.daylight ? 0 : 22); i++) { const a = -Math.PI + (i + r() * 0.6) * Math.PI / 22 + Math.sin(t * 0.15 + i) * 0.01, wd = 0.015 + r() * 0.035, L = W * 1.2;
       const rg = c.createRadialGradient(sx, sy, 0, sx, sy, L); rg.addColorStop(0, `rgba(255,226,160,${0.16 + r() * 0.12})`); rg.addColorStop(1, "rgba(255,226,160,0)");
       c.fillStyle = rg; c.beginPath(); c.moveTo(sx, sy); c.arc(sx, sy, L, a - wd, a + wd); c.fill(); }
     c.restore();
     // sun
-    glow(sx, sy, W * 0.42, "rgba(255,196,120,A)", 0.75); glow(sx, sy, 70, "rgba(255,246,214,A)", 1);
+    if (o.daylight) { glow(sx, sy, W * 0.16, "rgba(255,250,225,A)", 0.55); glow(sx, sy, 40, "rgba(255,255,240,A)", 0.9); } else { glow(sx, sy, W * 0.42, "rgba(255,196,120,A)", 0.75); glow(sx, sy, 70, "rgba(255,246,214,A)", 1); }
     c.fillStyle = "#fff6dc"; c.beginPath(); c.arc(sx, sy, o.sunR || 30, 0, 7); c.fill();
     // cloud banks: layered soft blobs with lit lower rims
     clouds(t, hy, o);
@@ -28,16 +28,17 @@ const GR = (() => {
         g.fillStyle = rim; g.beginPath(); g.ellipse(bx, by + br * 0.32, br * 0.92, br * 0.2, 0, 0, Math.PI); g.fill(); } }
     return (cache[key] = cv2); }
   function clouds(t, hy, o) {
-    const L = [["c1", 0.42, 11, "rgba(110,60,80,.55)", "rgba(255,190,120,.55)", 22, 3], ["c2", 0.62, 12, "rgba(150,80,70,.5)", "rgba(255,214,150,.65)", 26, 6], ["c3", 0.8, 13, "rgba(190,110,80,.45)", "rgba(255,230,170,.7)", 30, 10]];
+    const L = o.daylight ? [["d2", 0.62, 12, "rgba(240,246,255,.85)", "rgba(255,255,255,.9)", 7, 6], ["d3", 0.8, 13, "rgba(250,250,255,.8)", "rgba(255,255,250,.9)", 8, 10]]
+      : [["c1", 0.42, 11, "rgba(110,60,80,.55)", "rgba(255,190,120,.55)", 22, 3], ["c2", 0.62, 12, "rgba(150,80,70,.5)", "rgba(255,214,150,.65)", 26, 6], ["c3", 0.8, 13, "rgba(190,110,80,.45)", "rgba(255,230,170,.7)", 30, 10]];
     for (const [k, f, s, col, rim, n, sp] of L) { const h = Math.round(hy * f), img = cloudLayer(k + h, W, h, s, col, rim, n), x = -((t * sp + (o.pan || 0) * f * 60) % W);
       c.drawImage(img, x, hy * (f - 0.42) * 0.9 - h * 0.15, W * 2, h); c.drawImage(img, x + W * 2, hy * (f - 0.42) * 0.9 - h * 0.15, W * 2, h); } }
   // ---- distant hills
   function hills(hy, t, o = {}) { const r = RNG(31);
-    for (const [k, amp, col] of [[0, 26, "rgba(130,80,90,.55)"], [1, 14, "rgba(170,110,90,.55)"]]) { c.fillStyle = col; c.beginPath(); c.moveTo(0, hy + 4);
+    for (const [k, amp, col] of o.daylight ? [[0, 26, "rgba(90,120,150,.55)"], [1, 14, "rgba(130,150,140,.6)"]] : [[0, 26, "rgba(130,80,90,.55)"], [1, 14, "rgba(170,110,90,.55)"]]) { c.fillStyle = col; c.beginPath(); c.moveTo(0, hy + 4);
       for (let x = 0; x <= W; x += 12) c.lineTo(x, hy + 2 - amp * (0.4 + 0.6 * Math.abs(Math.sin(x * 0.006 + k * 2 + (o.pan || 0) * 0.002))) * (0.7 + r() * 0.3)); c.lineTo(W, hy + 4); c.fill(); } }
   // ---- armies to the horizon: one cached strip per (side, row) of tiny figures, drawn between y0 (far) and y1 (near)
   function strip(side, s, seed) { const key = "h" + (side === K ? "K" : "P") + s; if (cache[key]) return cache[key];
-    const w = 1400, h = Math.round(s * 4.5) + 4, [cv2, g] = off(w, h), r = RNG(seed), cl = side === K ? ["#7a1a1a", "#b0402a", "#d6a63a", "#5a1010"] : ["#1e5a5a", "#e8dcc0", "#2f8a8a", "#d6c8a0"];
+    const w = 1400, h = Math.round(s * 4.5) + 4, [cv2, g] = off(w, h), r = RNG(seed), cl = side === K ? ["#c8201a", "#f04a26", "#f6b62a", "#8a1010"] : ["#1f6fe0", "#f8f2dc", "#2a7ef0", "#d8e4f4"];
     for (let x = 0; x < w; x += s * (0.42 + r() * 0.2)) { const y = h - 2 - r() * s * 0.4, bh = s * (1 + r() * 0.25);
       g.fillStyle = cl[(r() * 4) | 0]; g.fillRect(x, y - bh, s * 0.42, bh); g.fillStyle = "#3a2010"; g.fillRect(x + s * 0.05, y - bh - s * 0.28, s * 0.3, s * 0.3);
       if (r() < 0.35) { g.fillStyle = "#4a2a14"; g.fillRect(x + s * 0.38, y - bh * 2.1, Math.max(1, s * 0.06), bh * 1.6); } }
@@ -66,6 +67,6 @@ const GR = (() => {
   const [bc, bg] = off(W / 4, H / 4);
   function grade(o = {}) { bg.clearRect(0, 0, W / 4, H / 4); bg.filter = "brightness(1.5) contrast(1.6)"; bg.drawImage(cv, 0, 0, W / 4, H / 4); bg.filter = "none";
     c.save(); c.globalCompositeOperation = "screen"; c.globalAlpha = o.bloom ?? 0.28; c.filter = "blur(10px)"; c.drawImage(bc, 0, 0, W, H); c.restore();
-    c.save(); c.globalCompositeOperation = "soft-light"; const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(255,180,110,.35)"); g.addColorStop(1, "rgba(60,30,80,.35)"); c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore(); }
+    c.save(); c.globalCompositeOperation = "soft-light"; const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(255,180,110,${o.warm ?? 0.35})`); g.addColorStop(1, "rgba(60,30,80,.35)"); c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore(); }
   return { sky, hills, farHost, vultures, dustCols, grade, clouds };
 })();
