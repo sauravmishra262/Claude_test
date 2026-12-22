@@ -2,11 +2,11 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<title>अभिमन्यु: चक्रव्यूह (Parchment Miniature Style, 9:16) — samples</title>
+<title>अभिमन्यु: चक्रव्यूह (Parchment Style, 9:16)</title>
 <!-- Parchment Miniature Style (owner's reference 3): warm ochre/rust/maroon/purple on paper texture, small slim figures
      like Indian miniature art (no chibi heads), hundreds of soldiers in concentric rings seen by a tilted camera,
      depth-of-field blur, shadow-puppet silhouettes for violent moments, one glowing accent.
-     2D canvas with a small 3D ground-plane projection (no Three.js). Sample shots: t = 0 hook, 3 wide, 6 face-off, 9 centre, 12 silhouette. -->
+     2D canvas with a small 3D ground-plane projection (no Three.js). Full reel: shots keyed to the voice paragraphs (voiceover/abhimanyu/abhi-timeline.json). -->
 <style>
   @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
   html, body { margin: 0; background: #111; }
@@ -25,6 +25,9 @@
   #hook .q { font-weight: 800; font-size: 46px; line-height: 1.12; color: #fff4e0; margin-top: 12px;
              text-shadow: 0 3px 0 #3a1404, 0 -2px 0 #3a1404, 3px 0 0 #3a1404, -3px 0 0 #3a1404, 0 8px 18px rgba(0,0,0,.6); }
   #hook .q b { color: #f2c14a; }
+  #card { left: 22px; top: 150px; padding: 6px 14px 4px; background: linear-gradient(#fbecc4, #efd396); border-left: 6px solid #7a1a1a; border-radius: 3px; box-shadow: 0 5px 14px rgba(30,10,0,.5); color: #4a1208; display: none; }
+  #card b { display: block; font-weight: 800; font-size: 30px; line-height: 1.1; color: #7a1a1a; }
+  #card i { display: block; font-style: normal; font-weight: 700; font-size: 16px; color: #4a2a18; }
 </style>
 </head>
 <body>
@@ -33,6 +36,7 @@
   <div class="ov" id="src"></div>
   <div class="ov" id="hook"></div>
   <div class="ov" id="tagw"></div>
+  <div class="ov" id="card"></div>
   <div class="ov" id="cap"></div>
 </div>
 <script>
@@ -112,16 +116,21 @@ function figure(x, y, h, o = {}) {   // (x, y) = feet on the ground, h = height 
   const skin = o.skin || "#c8865a", dress = o.dress || "#2f8a8a", lower = o.lower || "#e8c870";
   // legs + dhoti
   c.fillStyle = skin; c.fillRect(-u * 0.32, -u * 1.4, u * 0.22, u * 1.4); c.fillRect(u * 0.12, -u * 1.4, u * 0.22, u * 1.4);
-  c.beginPath(); c.moveTo(-u * 0.55, -u * 3.6); c.lineTo(u * 0.6, -u * 3.6); c.lineTo(u * 0.75, -u * 1.3); c.quadraticCurveTo(0, -u * 1.05, -u * 0.7, -u * 1.3); c.closePath(); c.fillStyle = lower; c.fill(); c.stroke();
-  c.strokeStyle = "rgba(122,26,26,.8)"; c.lineWidth = u * 0.08; c.beginPath(); c.moveTo(-u * 0.68, -u * 1.42); c.quadraticCurveTo(0, -u * 1.18, u * 0.72, -u * 1.42); c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09);
+  if (o.fem) { c.beginPath(); c.moveTo(-u * 0.55, -u * 3.6); c.lineTo(u * 0.6, -u * 3.6); c.lineTo(u * 1.1, -u * 0.05); c.quadraticCurveTo(0, u * 0.15, -u * 1.0, -u * 0.05); c.closePath(); c.fillStyle = lower; c.fill(); c.stroke();
+    c.strokeStyle = "#7a1a1a"; c.lineWidth = u * 0.14; c.beginPath(); c.moveTo(-u * 0.95, -u * 0.22); c.quadraticCurveTo(0, -u * 0.02, u * 1.05, -u * 0.22); c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09); }
+  else { c.beginPath(); c.moveTo(-u * 0.55, -u * 3.6); c.lineTo(u * 0.6, -u * 3.6); c.lineTo(u * 0.75, -u * 1.3); c.quadraticCurveTo(0, -u * 1.05, -u * 0.7, -u * 1.3); c.closePath(); c.fillStyle = lower; c.fill(); c.stroke();
+  c.strokeStyle = "rgba(122,26,26,.8)"; c.lineWidth = u * 0.08; c.beginPath(); c.moveTo(-u * 0.68, -u * 1.42); c.quadraticCurveTo(0, -u * 1.18, u * 0.72, -u * 1.42); c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09); }
   // torso (armour / tunic) with a sash and necklace
   c.beginPath(); c.moveTo(-u * 0.5, -u * 3.7); c.lineTo(-u * 0.62, -u * 5.6); c.quadraticCurveTo(0, -u * 5.95, u * 0.62, -u * 5.6); c.lineTo(u * 0.55, -u * 3.6); c.closePath(); c.fillStyle = dress; c.fill(); c.stroke();
   c.strokeStyle = "#e8b440"; c.lineWidth = u * 0.14; c.beginPath(); c.moveTo(-u * 0.55, -u * 5.5); c.lineTo(u * 0.5, -u * 3.9); c.stroke(); c.beginPath(); c.arc(u * 0.05, -u * 5.55, u * 0.42, 0.3, Math.PI - 0.3); c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09);
   c.fillStyle = "#e8b440"; c.fillRect(-u * 0.56, -u * 3.85, u * 1.12, u * 0.22);
+  if (o.pose === "belly") { c.fillStyle = dress; c.beginPath(); c.ellipse(u * 0.5, -u * 4.15, u * 0.42, u * 0.62, 0, -1.7, 1.7); c.fill(); c.stroke(); }
   // arms
   const arm = (sx, sy, ang, len) => { c.save(); c.translate(sx, sy); c.rotate(ang); c.fillStyle = skin; c.beginPath(); c.roundRect(-u * 0.13, 0, u * 0.26, len, u * 0.12); c.fill(); c.stroke(); c.fillStyle = "#e8b440"; c.fillRect(-u * 0.15, len * 0.75, u * 0.3, u * 0.14); c.restore(); };
   const pose = o.pose || "stand";
   if (pose === "bow") { arm(u * 0.1, -u * 5.4, -1.45, u * 1.9); arm(-u * 0.2, -u * 5.4, -1.75, u * 1.4); c.strokeStyle = "#6a3a1a"; c.lineWidth = u * 0.16; c.beginPath(); c.arc(u * 1.9, -u * 5.2, u * 1.6, -1.35, 1.35); c.stroke(); c.strokeStyle = "rgba(255,240,200,.9)"; c.lineWidth = u * 0.05; c.beginPath(); c.moveTo(u * 1.9 + Math.cos(-1.35) * u * 1.6, -u * 5.2 + Math.sin(-1.35) * u * 1.6); c.lineTo(u * 0.4, -u * 5.2); c.lineTo(u * 1.9 + Math.cos(1.35) * u * 1.6, -u * 5.2 + Math.sin(1.35) * u * 1.6); c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09); }
+  else if (pose === "belly") { arm(u * 0.25, -u * 5.4, -0.75, u * 1.55); arm(-u * 0.3, -u * 5.4, -0.25, u * 1.6); }
+  else if (pose === "block") { arm(u * 0.3, -u * 5.4, -1.62, u * 2.1); arm(-u * 0.3, -u * 5.4, 1.62, u * 2.1); }
   else if (pose === "lift") { arm(u * 0.3, -u * 5.4, -2.85, u * 2.0); arm(-u * 0.3, -u * 5.4, 2.85, u * 2.0); }
   else if (pose === "raise") { arm(u * 0.25, -u * 5.4, -2.7, u * 2.0); arm(-u * 0.3, -u * 5.4, 0.15, u * 1.8); }
   else if (pose === "point") { arm(u * 0.25, -u * 5.4, -1.35, u * 2.0); arm(-u * 0.3, -u * 5.4, 0.1, u * 1.8); }
@@ -131,13 +140,16 @@ function figure(x, y, h, o = {}) {   // (x, y) = feet on the ground, h = height 
   if (o.hair !== false) { c.fillStyle = o.hairCol || "#1e120c"; c.beginPath(); c.moveTo(hx - hr * 0.6, hy - hr * 0.6); c.quadraticCurveTo(hx - hr * 1.6, hy + hr * 0.6, hx - hr * 0.9, hy + hr * 2.0); c.lineTo(hx - hr * 0.2, hy + hr * 0.6); c.closePath(); c.fill(); }
   c.fillStyle = skin; c.beginPath(); c.moveTo(hx - hr, hy); c.arc(hx, hy, hr, Math.PI, 0.2); c.lineTo(hx + hr * 1.12, hy + hr * 0.15); c.lineTo(hx + hr * 0.92, hy + hr * 0.35);
   c.quadraticCurveTo(hx + hr * 0.95, hy + hr * 0.9, hx + hr * 0.2, hy + hr * 1.05); c.quadraticCurveTo(hx - hr * 0.8, hy + hr * 0.95, hx - hr, hy); c.closePath(); c.fill(); c.stroke();
-  c.fillStyle = "#fff6e6"; c.beginPath(); c.ellipse(hx + hr * 0.5, hy - hr * 0.08, hr * 0.26, hr * 0.12, 0, 0, 7); c.fill(); c.fillStyle = "#1a0e08"; c.beginPath(); c.arc(hx + hr * 0.6, hy - hr * 0.08, hr * 0.09, 0, 7); c.fill();
+  if (o.sleep) { c.strokeStyle = "#1a0e08"; c.lineWidth = hr * 0.09; c.beginPath(); c.arc(hx + hr * 0.5, hy - hr * 0.12, hr * 0.22, 0.4, Math.PI - 0.4); c.stroke(); }
+  else { c.fillStyle = "#fff6e6"; c.beginPath(); c.ellipse(hx + hr * 0.5, hy - hr * 0.08, hr * 0.26, hr * 0.12, 0, 0, 7); c.fill(); c.fillStyle = "#1a0e08"; c.beginPath(); c.arc(hx + hr * 0.6, hy - hr * 0.08, hr * 0.09, 0, 7); c.fill(); }
   c.strokeStyle = "#1a0e08"; c.lineWidth = hr * 0.1; c.beginPath(); c.moveTo(hx + hr * 0.25, hy - hr * 0.32); c.quadraticCurveTo(hx + hr * 0.55, hy - hr * 0.45, hx + hr * 0.82, hy - hr * 0.3); c.stroke();
   c.beginPath(); c.moveTo(hx + hr * 0.6, hy + hr * 0.62); c.lineTo(hx + hr * 0.85, hy + hr * 0.6); c.strokeStyle = "#7a2a1a"; c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09);
   if (o.beard) { c.fillStyle = o.beard; c.beginPath(); c.moveTo(hx - hr * 0.2, hy + hr * 0.45); c.quadraticCurveTo(hx + hr * 0.3, hy + hr * 2.2, hx + hr * 0.9, hy + hr * 0.7); c.lineTo(hx + hr * 0.3, hy + hr * 0.95); c.closePath(); c.fill(); c.stroke(); }
   c.fillStyle = "#e8b440"; c.beginPath(); c.arc(hx - hr * 0.1, hy + hr * 0.55, hr * 0.12, 0, 7); c.fill();   // earring
   if (o.crown === "mukut") { c.beginPath(); c.moveTo(hx - hr * 0.85, hy - hr * 0.55); c.lineTo(hx - hr * 0.7, hy - hr * 1.9); c.lineTo(hx - hr * 0.25, hy - hr * 1.45); c.lineTo(hx + hr * 0.1, hy - hr * 2.3); c.lineTo(hx + hr * 0.45, hy - hr * 1.45); c.lineTo(hx + hr * 0.85, hy - hr * 1.9); c.lineTo(hx + hr * 0.85, hy - hr * 0.55); c.closePath(); c.fillStyle = "#e8b440"; c.fill(); c.stroke(); c.fillStyle = "#c8202a"; c.beginPath(); c.arc(hx, hy - hr * 1.0, hr * 0.15, 0, 7); c.fill(); if (o.plume) { c.fillStyle = o.plume; c.beginPath(); c.ellipse(hx - hr * 0.9, hy - hr * 2.2, hr * 0.22, hr * 0.7, -0.5, 0, 7); c.fill(); } }
   else if (o.crown === "bun") { c.fillStyle = "#e6e0d4"; c.beginPath(); c.arc(hx - hr * 0.2, hy - hr * 1.05, hr * 0.42, 0, 7); c.fill(); c.stroke(); c.fillStyle = "#e6e0d4"; c.beginPath(); c.arc(hx, hy - hr * 0.2, hr * 0.98, Math.PI * 1.02, Math.PI * 1.85); c.lineTo(hx - hr * 0.2, hy - hr * 0.6); c.fill(); }
+  else if (o.fem) { c.fillStyle = o.veil || "#e8a03a"; c.globalAlpha = 0.92; c.beginPath(); c.moveTo(hx + hr * 0.55, hy - hr * 0.9); c.quadraticCurveTo(hx - hr * 0.4, hy - hr * 1.5, hx - hr * 1.3, hy - hr * 0.2); c.quadraticCurveTo(hx - hr * 1.6, hy + hr * 2.6, hx - hr * 1.1, hy + hr * 5.2); c.lineTo(hx - hr * 0.6, hy + hr * 1.0); c.quadraticCurveTo(hx - hr * 0.6, hy - hr * 0.6, hx + hr * 0.55, hy - hr * 0.9); c.fill(); c.globalAlpha = 1; c.stroke();
+    c.fillStyle = "#c8202a"; c.beginPath(); c.arc(hx + hr * 0.62, hy - hr * 0.5, hr * 0.08, 0, 7); c.fill(); }
   else if (o.crown === "turban") { c.beginPath(); c.ellipse(hx - hr * 0.05, hy - hr * 0.75, hr * 1.0, hr * 0.62, -0.1, 0, 7); c.fillStyle = o.tcol || "#d8a83a"; c.fill(); c.stroke(); }
   c.restore(); }
 function chariot(x, y, k, o = {}) {   // side-view chariot + one white horse; (x, y) ground point under the axle; k = px per metre
@@ -170,56 +182,162 @@ function heroOnChariot(X, Z, o, t, pose = "bow", dir = 1, flag = "#2f9a9a") { co
 function glow(x, y, r, col, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col.replace("A", a)); g.addColorStop(1, col.replace("A", 0)); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
 function dust(t, n = 40, col = "255,220,160") { const r = RNG(4); for (let i = 0; i < n; i++) { const x = (r() * 600 + t * (8 + r() * 14)) % 600 - 30, y = r() * 960 - (t * 5) % 40; c.fillStyle = `rgba(${col},${0.15 + 0.25 * r()})`; c.beginPath(); c.arc(x, y, 1 + r() * 2.5, 0, 7); c.fill(); } }
 
-// ---------------- sample shots
-const FORM = formation(1);
+// ================================================================== full reel (voice: voiceover/abhimanyu/abhi-*)
+const ARJ = { dress: "#2a4a8a", lower: "#e8c870", crown: "mukut", plume: "#e8b440", skin: "#8a5a3a" };
+const SUBH = { dress: "#b8304a", lower: "#d8a03a", crown: "none", skin: "#c88a5e", fem: 1 };
+const BHIM = { dress: "#7a3a2a", lower: "#e8b440", crown: "mukut", skin: "#9a6a40" };
+const YUDH = { dress: "#e8d8b0", lower: "#c8302a", crown: "mukut", skin: "#b07a50", beard: "#1e120c" };
+const LAKS = { dress: "#c8a040", lower: "#7a2a2a", crown: "mukut", skin: "#c08a5a" };
+const BRIH = { dress: "#6a2a4a", lower: "#e8c870", crown: "turban", tcol: "#e8b440", skin: "#a8724a", beard: "#1e120c" };
 const $ = id => document.getElementById(id);
-function texts(o) { $("cap").style.top = "655px"; $("hook").innerHTML = o.hook || ""; $("tagw").innerHTML = o.tag ? `<span class="tg">${o.tag}</span>` : ""; $("cap").innerHTML = o.cap || ""; $("src").textContent = o.src || ""; $("src").style.display = o.src ? "block" : "none"; }
-const SHOTS = [
-  // 0: hook — the young warrior on his chariot, big, the wall of shields rising behind him
-  [0, lt => { const a = lt * 0.4; camera(-1.0 + a * 0.5, 2.6, 31.0, 0.2, 1.5, 18.0, 44); c.fillStyle = "#c8904a"; c.fillRect(0, 0, W, H); hazeTop(0, 420);
-      groundFill(); hazeTop(0, 300); drawSoldiers(FORM, lt); tiltShift(0.38, 0.97, 3); glow(300, 520, 260, "rgba(255,210,130,A)", 0.35);
-      heroOnChariot(-0.6, 25.6, ABHI, lt, "bow", 1); dust(lt); finish(0.8);
-      texts({ hook: `<span class="tg">अभिमन्यु</span><div class="q">16 साल का योद्धा…<br><b>चक्रव्यूह में अकेला!</b></div>` }); }],
-  // 1: wide — the whole chakravyuh from above, a tiny chariot at its mouth
-  [3, lt => { const a = lt * 0.05; camera(Math.sin(a) * 6, 34 - lt, 36, 0, 0, 3, 50); groundFill(); drawSoldiers(FORM, lt);
-      heroOnChariot(0.3, 22.4, ABHI, lt, "bow", -1); tiltShift(0.22, 0.86, 5); dust(lt, 25); finish();
-      texts({ tag: "चक्रव्यूह", cap: "<b>चक्रव्यूह</b> रचा गया", src: "महाभारत · द्रोण पर्व" }); }],
-  // 2: face-off — Abhimanyu inside the rings, Drona facing him
-  [6, lt => { camera(0.6, 4.2, 18.5, 0.4, 0.9, 3.0, 44); groundFill(); hazeTop(0, 260); drawSoldiers(FORM, lt);
-      tiltShift(0.36, 0.95, 4); glow(270, 560, 240, "rgba(255,200,120,A)", 0.3);
-      heroOnChariot(2.0, 1.0, DRONA, lt, "point", -1, "#f0ebe0"); heroOnChariot(-1.2, 8.2, ABHI, lt, "bow", 1); dust(lt); finish(0.8);
-      texts({ cap: "<b>अभिमन्यु</b> द्रोण के सामने" }); }],
-  // 3: centre — alone in the middle, six maharathis close the ring
-  [9, lt => { camera(0, 19 - lt * 0.6, 16, 0, 0, -0.5, 44); groundFill(); drawSoldiers(FORM, lt, 0.12);
-      glow(270, 500, 200, "rgba(255,215,140,A)", 0.45);
-      const ring = [KARNA, DRONA, JAYA, KARNA, JAYA, DRONA, KARNA].map((o, i) => { const a = -Math.PI / 2 + (i + 0.5) / 7 * Math.PI * 2; return [Math.cos(a) * 4.6, Math.sin(a) * 4.2, o, Math.cos(a) > 0 ? -1 : 1]; });
-      const items = ring.concat([[0, 0.3, ABHI, 1]]).map(it => [it, proj(it[0], 0, it[1]).z]).sort((a, b) => b[1] - a[1]);
-      for (const [[x, z, o, d]] of items) { if (o === ABHI) heroOnChariot(x, z, o, lt, "raise", 1, "#2f9a9a"); else { const p = proj(x, 0, z); c.fillStyle = "rgba(40,16,4,.25)"; c.beginPath(); c.ellipse(p.x, p.y, p.k * 0.5, p.k * 0.14, 0, 0, 7); c.fill(); figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: "bow", dir: d }, o)); } }
-      tiltShift(0.25, 0.85, 4); dust(lt, 25); finish();
-      texts({ tag: "अकेला", cap: "अकेला एक <b>बच्चा</b>, सामने सात महारथी" }); }],
-  // 4: silhouette — the last fight, chariot wheel raised, shadow-puppet style
-  [12, lt => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#5a2410"); g.addColorStop(0.45, "#e08a3a"); g.addColorStop(0.62, "#f4c070"); g.addColorStop(1, "#4a1c0a"); c.fillStyle = g; c.fillRect(0, 0, W, H);
-      glow(270, 560, 300, "rgba(255,236,180,A)", 0.7);
-      c.save(); c.fillStyle = "#1a0a04"; c.strokeStyle = "#1a0a04";
-      c.beginPath(); c.moveTo(0, 780); for (let x = 0; x <= W; x += 6) c.lineTo(x, 780 - 6 * Math.sin(x * 0.05)); c.lineTo(W, H); c.lineTo(0, H); c.fill();
-      for (let i = 0; i < 26; i++) { const x = i * 22 - 6, y = 760 - 6 * Math.sin(x * 0.05); c.globalAlpha = 0.45; c.beginPath(); c.arc(x, y - 18, 11, 0, 7); c.fill(); c.fillRect(x - 2, y - 70, 3, 52); } c.globalAlpha = 1;
-      // the hero lifting a chariot wheel, and a fallen broken chariot
-      c.restore(); const main = c; tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, 1080, 1920); tg.setTransform(2, 0, 0, 2, 0, 0); c = tg; c.save();
-      c.save(); c.translate(70, 776); c.rotate(-0.45); chariot(0, 0, 46, { dir: 1, noHorse: 1, flag: "#000", t: 0 }); c.restore();       // his broken chariot behind him
-      figure(205, 790, 300, { pose: "raise", crown: "mukut", plume: "#000" });
-      c.save(); c.translate(268, 418); c.rotate(lt * 0.4); c.lineWidth = 10; c.strokeStyle = "#000"; c.beginPath(); c.arc(0, 0, 62, 0, 7); c.stroke(); c.lineWidth = 6; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * 60, Math.sin(a) * 60); c.stroke(); } c.beginPath(); c.arc(0, 0, 12, 0, 7); c.fillStyle = "#000"; c.fill(); c.restore();
-      for (const [x, h] of [[400, 190], [470, 160], [520, 210]]) figure(x, 784, h, { pose: "raise", dir: -1, crown: "turban" });   // attackers closing in
-      c.restore();
-      tg.setTransform(1, 0, 0, 1, 0, 0); tg.globalCompositeOperation = "source-in"; tg.fillStyle = "#1a0a04"; tg.fillRect(0, 0, 1080, 1920); tg.globalCompositeOperation = "source-over"; c = main;
-      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(tmp, 0, 0); c.restore();
-      dust(lt, 50, "255,230,180"); finish(0.7);
-      texts({ cap: "आख़िर में… रथ का <b>पहिया</b>" }); $("cap").style.top = "835px"; }],
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+let TL = null, SUBS = [];
+const VO = "voiceover/abhimanyu/abhi";
+const B = i => TL.paras[i].start, T = (i, f) => TL.paras[i].start + f * (TL.paras[i].end - TL.paras[i].start);
+
+// --- the moving formation: each ring turns its own way, its gap can close, rings can appear one by one
+function rings(t, o = {}) { const rot = o.rot || 0, gap = o.gap ?? 1, app = o.appear ?? 1, L = [];
+  RINGS.forEach(([r, col], i) => { if (i >= app * RINGS.length) return; const gapA = Math.PI / 2 + (i % 2 ? 1 : -1) * i * 0.32 + rot * (i % 2 ? 1 : -1) * (1 - i * 0.06), gapW = 0.42 * 5.5 / r * gap * (i === RINGS.length - 1 ? (o.wide ?? 1.6) : 1);
+    for (const dr of [0, 0.85]) { const n = Math.floor(2 * Math.PI * (r + dr) / 0.95); for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + rot * (i % 2 ? 1 : -1) * (1 - i * 0.06); const d = Math.abs(((a - gapA) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); if (d < gapW) continue; L.push([Math.cos(a) * (r + dr), Math.sin(a) * (r + dr), col]); } } });
+  return L; }
+function lines(rows, z0, x0, x1, col) { const L = []; for (let r = 0; r < rows; r++) for (let x = x0; x <= x1; x += 0.95) L.push([x + (r % 2) * 0.45, z0 - r * 0.9, r % 2 ? col : "rust"]); return L; }
+// --- sky + ground with a horizon (for low shots)
+function skyGround(stops, dark = 0) { const hz = proj(CAM.p[0] + CAM.f[0] * 900, 0, CAM.p[2] + CAM.f[2] * 900); const hy = hz ? clamp(hz.y, -50, 1000) : -50;
+  const g = c.createLinearGradient(0, 0, 0, Math.max(10, hy)); stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.save(); c.beginPath(); c.rect(0, hy, W, H); c.clip(); groundFill(dark); c.restore(); return hy; }
+function moon(x, y, r, a = 1) { glow(x, y, r * 4, "rgba(255,240,200,A)", 0.45 * a); const g = c.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r); g.addColorStop(0, `rgba(255,252,235,${a})`); g.addColorStop(1, `rgba(232,214,170,${a})`); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  c.fillStyle = `rgba(180,160,120,${0.35 * a})`; for (const [dx, dy, rr] of [[-0.3, -0.1, 0.18], [0.25, 0.3, 0.12], [0.1, -0.4, 0.1], [-0.1, 0.35, 0.08]]) { c.beginPath(); c.arc(x + dx * r, y + dy * r, rr * r, 0, 7); c.fill(); } }
+function sun(x, y, r) { glow(x, y, r * 5, "rgba(255,220,150,A)", 0.6); c.fillStyle = "#fff0c0"; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+// draw something into the spare layer, then paste it as pure black (silhouette) or white light (light-form)
+function layer(fn, mode, alpha = 1) { const main = c; tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, 1080, 1920); tg.setTransform(2, 0, 0, 2, 0, 0); c = tg; try { c.save(); fn(); c.restore(); } finally { c = main; }
+  tg.setTransform(1, 0, 0, 1, 0, 0); tg.globalCompositeOperation = "source-in"; tg.fillStyle = mode === "light" ? "#fff6dc" : "#1a0a04"; tg.fillRect(0, 0, 1080, 1920); tg.globalCompositeOperation = "source-over";
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = alpha; if (mode === "light") { c.shadowColor = "rgba(255,210,120,1)"; c.shadowBlur = 40; c.drawImage(tmp, 0, 0); c.shadowBlur = 16; } c.drawImage(tmp, 0, 0); c.restore(); }
+function siloBack(lt, warm = 0) { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, warm ? "#3a1408" : "#5a2410"); g.addColorStop(0.45, "#e08a3a"); g.addColorStop(0.62, "#f4c070"); g.addColorStop(1, "#4a1c0a"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  glow(270, 560, 300, "rgba(255,236,180,A)", 0.7); c.fillStyle = "#1a0a04"; c.beginPath(); c.moveTo(0, 780); for (let x = 0; x <= W; x += 6) c.lineTo(x, 780 - 6 * Math.sin(x * 0.05)); c.lineTo(W, H); c.lineTo(0, H); c.fill();
+  c.globalAlpha = 0.45; for (let i = 0; i < 26; i++) { const x = i * 22 - 6, y = 760 - 6 * Math.sin(x * 0.05); c.beginPath(); c.arc(x, y - 18, 11, 0, 7); c.fill(); c.fillRect(x - 2, y - 70, 3, 52); } c.globalAlpha = 1; }
+function wheelShape(x, y, r, rot, lw = 10) { c.save(); c.translate(x, y); c.rotate(rot); c.lineWidth = lw; c.strokeStyle = "#000"; c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); c.lineWidth = lw * 0.6; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * r, Math.sin(a) * r); c.stroke(); } c.beginPath(); c.arc(0, 0, r * 0.2, 0, 7); c.fillStyle = "#000"; c.fill(); c.restore(); }
+function arrowsFly(lt, x0, y0, x1, y1, n = 6, col = "#2e1608") { c.strokeStyle = col; c.lineWidth = 2.2; c.lineCap = "round"; for (let i = 0; i < n; i++) { const q = ((lt * 1.6 + i / n) % 1), x = lerp(x0, x1, q) + Math.sin(i * 3) * 18, y = lerp(y0, y1, q) - Math.sin(q * Math.PI) * 40 + Math.cos(i * 2) * 14, a = Math.atan2(y1 - y0 - 40 * Math.PI * Math.cos(q * Math.PI) * 0, x1 - x0);
+    c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(-22, 0); c.lineTo(10, 0); c.stroke(); c.beginPath(); c.moveTo(14, 0); c.lineTo(6, -4); c.lineTo(6, 4); c.closePath(); c.fillStyle = col; c.fill(); c.restore(); } }
+function fallen(x, y, h, o, ang) { c.save(); c.translate(x, y); c.rotate(ang); figure(0, 0, h, o); c.restore(); }
+function gada(x, y, s, rot = 0) { c.save(); c.translate(x, y); c.rotate(rot); c.lineWidth = s * 0.12; c.strokeStyle = "#6a3a1a"; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -s); c.stroke(); c.fillStyle = "#e8b440"; c.beginPath(); c.ellipse(0, -s * 1.12, s * 0.2, s * 0.25, 0, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke(); c.restore(); }
+function trishul(x, y, s, a) { glow(x, y - s * 0.6, s * 1.6, "rgba(255,240,200,A)", 0.8 * a); c.save(); c.globalAlpha = a; c.strokeStyle = "#fffaf0"; c.lineCap = "round"; c.lineWidth = s * 0.06; c.shadowColor = "#ffe8b0"; c.shadowBlur = 20;
+  c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - s * 1.2); c.stroke(); c.beginPath(); c.moveTo(x - s * 0.32, y - s * 1.45); c.quadraticCurveTo(x - s * 0.34, y - s * 0.95, x, y - s * 0.95); c.quadraticCurveTo(x + s * 0.34, y - s * 0.95, x + s * 0.32, y - s * 1.45); c.stroke(); c.beginPath(); c.moveTo(x, y - s * 0.95); c.lineTo(x, y - s * 1.6); c.stroke(); c.restore(); }
+function diagram(cx, cy, s, a, dot = -1, ask = 0) {   // the chakravyuh as a glowing gold drawing: 7 broken rings and a path spiralling in
+  c.save(); c.globalAlpha = a; c.shadowColor = "rgba(255,200,90,.9)"; c.shadowBlur = 12; c.strokeStyle = "#ffd36a"; c.lineCap = "round";
+  for (let i = 0; i < 7; i++) { const r = s * (0.18 + i * 0.12), g = Math.PI / 2 + (i % 2 ? 1 : -1) * i * 0.5; c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, r, g + 0.32 * 0.18 / (0.18 + i * 0.12), g + Math.PI * 2 - 0.32 * 0.18 / (0.18 + i * 0.12)); c.stroke(); }
+  if (dot >= 0) { c.strokeStyle = "#fff6dc"; c.lineWidth = 2.5; c.setLineDash([5, 7]); c.beginPath(); const N = 160; let px, py; for (let k = 0; k <= N * dot; k++) { const q = k / N, r = s * (0.95 - 0.95 * q), th = Math.PI / 2 + q * 9; px = cx + Math.cos(th) * r; py = cy + Math.sin(th) * r; k ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); c.setLineDash([]);
+    if (px != null) { c.fillStyle = "#fffaf0"; c.beginPath(); c.arc(px, py, 7, 0, 7); c.fill(); } }
+  if (ask) { c.shadowBlur = 0; c.globalAlpha = a * ask; c.fillStyle = "#fff4e0"; c.font = "800 64px 'Baloo 2'"; c.textAlign = "center"; c.fillText("?", cx + s * 0.02, cy + s * 1.18); }
+  c.restore(); }
+function palaceNight(lt) { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2a1030"); g.addColorStop(0.6, "#5a1e30"); g.addColorStop(1, "#3a140c"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = "#1a0820"; c.beginPath(); c.moveTo(150, 560); c.lineTo(150, 250); c.arc(270, 250, 120, Math.PI, 0); c.lineTo(390, 560); c.closePath(); c.fill(); c.save(); c.clip(); c.fillStyle = "#1c2650"; c.fillRect(150, 120, 240, 440); moon(330, 230, 26, 0.9); const r = RNG(2); c.fillStyle = "#fff"; for (let i = 0; i < 30; i++) { c.globalAlpha = 0.4 + 0.6 * r(); c.fillRect(150 + r() * 240, 130 + r() * 400, 1.5, 1.5); } c.restore(); c.globalAlpha = 1;
+  c.strokeStyle = "#c8902a"; c.lineWidth = 8; c.beginPath(); c.moveTo(150, 560); c.lineTo(150, 250); c.arc(270, 250, 120, Math.PI, 0); c.lineTo(390, 560); c.stroke();
+  for (const x of [40, 500]) { c.fillStyle = "#6a2a2a"; c.fillRect(x - 22, 140, 44, 600); c.fillStyle = "#c8902a"; c.fillRect(x - 28, 140, 56, 16); c.fillRect(x - 28, 720, 56, 16); }
+  c.fillStyle = "#7a2228"; c.fillRect(0, 700, W, 260); c.strokeStyle = "rgba(232,180,64,.5)"; c.lineWidth = 3; c.strokeRect(30, 730, 480, 200);
+  const f = 1 + 0.08 * Math.sin(lt * 9); glow(470, 640, 140 * f, "rgba(255,190,90,A)", 0.55); c.fillStyle = "#c8902a"; c.fillRect(462, 650, 16, 70); c.fillStyle = "#ffd36a"; c.beginPath(); c.ellipse(470, 634, 6, 14 * f, 0, 0, 7); c.fill(); }
+// --- text
+function texts(o) { $("hook").innerHTML = o.hook || ""; $("tagw").innerHTML = o.tag ? `<span class="tg">${o.tag}</span>` : ""; $("src").textContent = o.src || ""; $("src").style.display = o.src ? "block" : "none";
+  $("card").innerHTML = o.card ? `<b>${o.card[0]}</b><i>${o.card[1]}</i>` : ""; $("card").style.display = o.card ? "block" : "none"; $("cap").style.top = (o.capY || 655) + "px"; }
+let TX = {};
+const HOOK = `<span class="tg">अभिमन्यु</span><div class="q">सोलह साल का लड़का…<br><b>चक्रव्यूह में अकेला!</b></div>`;
+
+// ================================================================== shots
+const ABHIshot = (lt, sway = 0) => { const a = lt * 0.4; camera(-1.0 + a * 0.5 + sway, 2.6, 31.0, 0.2, 1.5, 18.0, 44); c.fillStyle = "#c8904a"; c.fillRect(0, 0, W, H);
+  groundFill(); hazeTop(0, 300); drawSoldiers(rings(lt), lt); tiltShift(0.38, 0.97, 3); glow(300, 520, 260, "rgba(255,210,130,A)", 0.35); heroOnChariot(-0.6, 25.6, ABHI, lt, "bow", 1); dust(lt); finish(0.8); };
+const centreShot = (lt, tag, cap) => { camera(Math.sin(lt * 0.15) * 3, 19 - lt * 0.6, 16, 0, 0, -0.5, 44); groundFill(); drawSoldiers(rings(lt, { gap: 0 }), lt, 0.12); glow(270, 500, 200, "rgba(255,215,140,A)", 0.45);
+  const ring = [KARNA, DRONA, JAYA, KARNA, JAYA, DRONA].map((o, i) => { const a = -Math.PI / 2 + (i + 0.5) / 6 * Math.PI * 2, rr = 4.6 - 0.25 * lt; return [Math.cos(a) * rr, Math.sin(a) * rr * 0.92, o, Math.cos(a) > 0 ? -1 : 1]; });
+  const items = ring.concat([[0, 0.3, ABHI, 1]]).map(it => [it, proj(it[0], 0, it[1]).z]).sort((a, b) => b[1] - a[1]);
+  for (const [[x, z, o, d]] of items) { if (o === ABHI) heroOnChariot(x, z, o, lt, "raise", 1, "#2f9a9a"); else { const p = proj(x, 0, z); c.fillStyle = "rgba(40,16,4,.25)"; c.beginPath(); c.ellipse(p.x, p.y, p.k * 0.5, p.k * 0.14, 0, 0, 7); c.fill(); figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: "bow", dir: d }, o)); } }
+  tiltShift(0.25, 0.85, 4); dust(lt, 25); finish(); };
+const wideRings = (lt, o = {}) => { const a = lt * 0.05; camera(Math.sin(a) * 6, 34 - lt * 0.8, 36, 0, 0, 3, 50); groundFill(); drawSoldiers(rings(lt, o), lt); };
+const moonField = (lt, mx, my, mr, dusk = 1) => { camera(0, 6 + lt * 0.3, 44, 0, 3, 0, 46); skyGround(dusk ? ["#1a1030", "#5a2a4a", "#c86a3a", "#f0a860"] : ["#0e0c24", "#2a2050", "#5a3a5a"], 1);
+  moon(mx, my, mr); drawSoldiers(rings(lt, { gap: 0 }), lt, 0.35); tiltShift(0.0, 0.7, 2); dust(lt, 20, "255,235,200"); finish(0.85); };
+
+const SHOTDEFS = () => [
+  [0, lt => { ABHIshot(lt); TX = { hook: HOOK }; }],
+  [B(1), lt => { moonField(lt, 380, 230, 44); TX = {}; }],
+  [B(2), lt => { camera(0, 3.2 + lt * 0.2, 30, 0, 2.2, 0, 46); const hy = skyGround(["#3a1a30", "#c85a3a", "#ffb060", "#ffe0a0"]); sun(270, hy + 10 - lt * 6, 34);
+      drawSoldiers(lines(3, 8, -30, 30, "gold").concat(lines(3, -6, -30, 30, "purple")), lt); tiltShift(0.35, 0.92, 3); dust(lt); finish(0.8); TX = { tag: "युद्ध का 13वाँ दिन", src: "महाभारत · द्रोण पर्व" }; }],
+  [B(3), lt => { camera(-3, 3.0, 26, 0, 1.4, 0, 46); groundFill(); hazeTop(0, 260); drawSoldiers(rings(lt, { appear: clamp(0.15 + lt / 1.6) }), lt); tiltShift(0.3, 0.98, 4);
+      const p = proj(-1.6, 0, 19.8); c.fillStyle = "rgba(40,16,4,.3)"; c.beginPath(); c.ellipse(p.x, p.y, p.k * 0.6, p.k * 0.15, 0, 0, 7); c.fill(); figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: "point", dir: 1 }, DRONA)); dust(lt); finish(0.8); TX = { card: ["द्रोणाचार्य", "कौरव सेनापति"] }; }],
+  [B(4), lt => { const a = lt * 0.05; camera(Math.sin(a) * 4, 40 - lt, 18, 0, 0, 1, 50); groundFill(); drawSoldiers(rings(lt, { rot: lt * 0.18 }), lt); tiltShift(0.15, 0.9, 5); dust(lt, 25); finish(); TX = { tag: "7 घूमती दीवारें" }; }],
+  [B(5), lt => { camera(0.5, 1.9, 9 + lt * 0.3, 0.3, 1.6, 0, 44); c.fillStyle = "#c8904a"; c.fillRect(0, 0, W, H); groundFill(); hazeTop(0, 380); drawSoldiers(rings(lt).filter(s => s[1] < -3), lt, 0.1); tiltShift(0.55, 0.99, 5);
+      const p = proj(0.2, 0, 4.6); figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: "bow", dir: 1 }, ARJ)); dust(lt); finish(0.8); TX = { card: ["अर्जुन", "चक्रव्यूह तोड़ना सिर्फ़ इन्हें आता था"] }; }],
+  [B(6), lt => { camera(-3 - lt * 0.4, 3.5 + lt * 0.5, 13 + lt * 0.8, -6.5, 1.2, 3, 46); const hy = skyGround(["#6a3a2a", "#c8804a", "#e8b070"]);
+      drawSoldiers(lines(4, -4, -18, -2, "maroon"), lt); glow(proj(-6, 1, 3).x, proj(-6, 1, 3).y, 120, "rgba(255,220,170,A)", 0.5); heroOnChariot(-7, 4, ARJ, lt, "bow", 1, "#e8b440"); arrowsFly(lt, proj(-6, 2, 4).x, proj(-6, 2, 4).y, proj(-10, 1, -4).x, proj(-10, 1, -4).y, 5);
+      tiltShift(0.3, 0.95, 3); dust(lt, 60, "240,200,150"); finish(0.85); TX = { card: ["संशप्तक", "अर्जुन को दूर ले गए"] }; }],
+  [B(7), lt => { ABHIshot(lt, 0.8); TX = { card: ["अभिमन्यु", "अर्जुन का बेटा · उम्र 16"] }; }],
+  [B(8), lt => { palaceNight(lt); figure(250, 830, 330, Object.assign({ pose: "belly", dir: 1 }, SUBH)); glow(262, 600, 70, "rgba(255,220,140,A)", 0.4 + 0.2 * Math.sin(lt * 3)); finish(0.7); TX = { tag: "मान्यता" }; }],
+  [B(9), lt => { palaceNight(lt); figure(130, 830, 300, Object.assign({ pose: "belly", dir: 1 }, SUBH)); figure(420, 840, 320, Object.assign({ pose: "point", dir: -1 }, ARJ)); diagram(280, 330, 120, seg(lt, 0, 0.6), -1); finish(0.7); TX = { card: ["सुभद्रा", "अभिमन्यु की माँ"] }; }],
+  [B(10), lt => { palaceNight(lt); c.fillStyle = "rgba(20,6,10,.55)"; c.fillRect(0, 0, W, H); diagram(270, 400, 200, 1, seg(lt, 0.1, T(10, 0.5) - B(10)), seg(lt, T(10, 0.55) - B(10), T(10, 0.7) - B(10))); finish(0.7); TX = {}; }],
+  [B(11), lt => { palaceNight(lt); const k = seg(lt, 0.2, 1.4); figure(250, 830, 330, Object.assign({ pose: "belly", dir: 1, sleep: lt > 0.6 }, SUBH)); diagram(270, 300, 120, 1 - k, -1); c.fillStyle = `rgba(10,4,12,${0.35 * k})`; c.fillRect(0, 0, W, H); finish(0.75); TX = {}; }],
+  [B(12), lt => { camera(-4 + lt * 0.3, 2.4, 30, 2, 1.5, 18, 46); groundFill(); hazeTop(0, 320); drawSoldiers(rings(lt), lt); tiltShift(0.4, 0.98, 3);
+      for (const [x, z, o] of [[-5.8, 25.0, YUDH], [-4.3, 26.4, BHIM]]) { const p = proj(x, 0, z); figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: "stand", dir: 1 }, o)); if (o === BHIM) gada(p.x + p.k * 0.5, p.y, p.k * 1.1, 0.25); }
+      heroOnChariot(-1.6, 25.2, ABHI, lt, "point", 1); dust(lt); finish(0.8); TX = {}; }],
+  [B(13), lt => { const k = ease(seg(lt, 0, 1.6)); camera(0.5, 2.6, 33 - k * 5, 0, 1.2, 10, 46); groundFill(); hazeTop(0, 320);
+      const S = rings(lt).map(([x, z, col]) => { const d = Math.hypot(x, z - 19.5); return [x + (d < 4 ? Math.sign(x) * k * 2.5 : 0), z, col]; }); drawSoldiers(S, lt); tiltShift(0.4, 0.98, 3);
+      heroOnChariot(-1.1, 25.5 - k * 6.5, ABHI, lt, "bow", 1); dust(lt, 80, "240,200,150"); finish(0.8); TX = { tag: "पहली दीवार टूटी" }; }],
+  [B(14), lt => { camera(0.8, 2.0, 30.5, 0, 1.6, 19, 44); groundFill(); hazeTop(0, 300); drawSoldiers(rings(lt), lt); tiltShift(0.4, 0.98, 3);
+      const p = proj(0, 0, 24.6); c.fillStyle = "rgba(40,16,4,.3)"; c.beginPath(); c.ellipse(p.x, p.y, p.k * 0.6, p.k * 0.15, 0, 0, 7); c.fill(); figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: "block", dir: 1 }, JAYA)); dust(lt); finish(0.8); TX = { card: ["जयद्रथ", "दुर्योधन का बहनोई"] }; }],
+  [B(15), lt => { camera(0.8, 2.0, 30.5, 0, 1.6, 19, 44); groundFill(); hazeTop(0, 300); drawSoldiers(rings(lt), lt); tiltShift(0.4, 0.98, 3);
+      const p = proj(0, 0, 24.6); figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: "block", dir: 1 }, JAYA)); trishul(p.x, p.y - p.k * 2.2, p.k * 1.05, seg(lt, 0, 0.6));
+      c.save(); c.globalAlpha = 0.55; for (const [x, z, o] of [[-1.6, 26.5, BHIM], [1.8, 26.8, YUDH]]) { const q = proj(x, 0, z + seg(lt, 0.3, 1.6) * 1.2); figure(q.x, q.y, q.k * 1.9, Object.assign({ pose: "stand", dir: x < 0 ? 1 : -1 }, o)); } c.restore();
+      dust(lt); finish(0.8); TX = { tag: "शिव का वरदान" }; }],
+  [B(16), lt => { wideRings(lt, { gap: 1 - ease(seg(lt, 0.2, 1.6)), wide: 1.6 }); const p = proj(0, 0, 0); glow(p.x, p.y - 10, 60, "rgba(255,230,160,A)", 0.9); chariot(p.x, p.y, p.k, { dir: 1, flag: "#2f9a9a", t: lt, who: (cx, cy) => figure(cx, cy, p.k * 1.9, Object.assign({ pose: "bow" }, ABHI)) });
+      tiltShift(0.22, 0.86, 5); dust(lt, 25); finish(); TX = { tag: "अकेला" }; }],
+  [B(17), lt => { camera(Math.sin(lt * 0.4) * 10, 5, Math.cos(lt * 0.4) * 10, 0, 1.2, 0, 46); groundFill(); hazeTop(0, 360); drawSoldiers(rings(lt, { gap: 0 }), lt); tiltShift(0.4, 0.98, 3);
+      const p = heroOnChariot(0, 0, ABHI, lt, "bow", 1); arrowsFly(lt, p.x + 40, p.y - p.k * 2.2, p.x + 300, p.y - p.k * 3, 6); arrowsFly(lt + 0.3, p.x - 20, p.y - p.k * 2.2, p.x - 300, p.y - p.k * 2.6, 4); dust(lt); finish(0.8); TX = {}; }],
+  [B(18), lt => { camera(0, 3.4, 8.5, 0, 0.8, 0, 44); groundFill(); hazeTop(0, 360); drawSoldiers(rings(lt, { gap: 0 }).filter(s => s[1] < 2), lt, 0.1); tiltShift(0.4, 0.98, 4);
+      const p = proj(0.6, 0, 3); fallen(p.x, p.y, p.k * 1.9, Object.assign({ pose: "stand", dir: -1 }, LAKS), -ease(seg(lt, 0.4, 1.2)) * 1.45); arrowsFly(lt, -20, 380, p.x, p.y - p.k * 1.4, 3); dust(lt); finish(0.8); TX = { card: ["लक्ष्मण", "दुर्योधन का बेटा"] }; }],
+  [B(19), lt => { camera(0.5, 3.4, 8.5, 0, 0.8, 0, 44); groundFill(); hazeTop(0, 360); drawSoldiers(rings(lt, { gap: 0 }).filter(s => s[1] < 2), lt, 0.1); tiltShift(0.4, 0.98, 4);
+      const p = proj(0.6, 0, 3); fallen(p.x, p.y, p.k * 2.0, Object.assign({ pose: "stand", dir: -1 }, BRIH), -ease(seg(lt, 0.4, 1.2)) * 1.45); arrowsFly(lt, -20, 380, p.x, p.y - p.k * 1.4, 3); dust(lt); finish(0.8); TX = { card: ["बृहद्बल", "कोशल के राजा"] }; }],
+  [B(20), lt => { camera(0, 2.0, 10.5 - lt * 0.2, 0, 1.5, 0, 44); c.fillStyle = "#c8904a"; c.fillRect(0, 0, W, H); groundFill(); hazeTop(0, 400); drawSoldiers(rings(lt, { gap: 0 }).filter(s => s[1] < -4), lt, 0.15); tiltShift(0.55, 0.99, 6);
+      let p = proj(-0.9, 0, 3.4); figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: "point", dir: 1 }, DRONA)); p = proj(0.9, 0, 3.2); figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: "stand", dir: -1 }, KARNA)); finish(0.8); TX = { card: ["द्रोण", "कर्ण से"] }; }],
+  [B(21), lt => { centreShot(lt); TX = { tag: "नियम टूटा" }; }],
+  [B(22), lt => { siloBack(lt); const k = seg(lt, 0.5, 0.9); layer(() => { figure(170, 790, 290, { pose: "stand", crown: "mukut", plume: "#000" });
+        c.lineWidth = 6; c.strokeStyle = "#000"; c.beginPath(); c.arc(250 - k * 30, 520 - k * 60, 90, -1.35, -0.1); c.stroke(); c.beginPath(); c.arc(250 + k * 10, 540 + k * 70, 90, 0.1, 1.35); c.stroke();
+        figure(470, 790, 230, { pose: "bow", dir: -1, crown: "mukut" }); }, "black"); arrowsFly(lt * 0.5, 430, 560, 260, 560, 1, "#1a0a04"); dust(lt, 50, "255,230,180"); finish(0.7); TX = { card: ["कर्ण", "पीछे से"], capY: 835 }; }],
+  [B(23), lt => { siloBack(lt); layer(() => { c.save(); c.translate(300, 790); c.rotate(-0.25 * ease(seg(lt, 0, 0.8))); chariot(0, 0, 70, { dir: -1, t: 0, flag: "#000", noHorse: 1 }); c.restore();
+        c.save(); c.translate(120, 795); c.scale(1.1, 1); c.rotate(0.06); c.fillStyle = "#000"; c.beginPath(); c.ellipse(60, -30, 70, 26, 0.05, 0, 7); c.fill(); c.beginPath(); c.ellipse(-10, -20, 26, 14, 0.5, 0, 7); c.fill(); c.lineWidth = 7; c.strokeStyle = "#000"; for (const lx of [20, 50, 90, 110]) { c.beginPath(); c.moveTo(lx, -20); c.lineTo(lx + 22, -4); c.stroke(); } c.restore(); }, "black"); dust(lt, 60, "255,230,180"); finish(0.7); TX = { capY: 835 }; }],
+  [B(24), lt => { siloBack(lt); const k = seg(lt, T(24, 0.5) - B(24), T(24, 0.5) - B(24) + 0.4); layer(() => { figure(200, 790, 290, { pose: "raise", crown: "mukut", plume: "#000" });
+        c.save(); c.translate(258 + k * 90, 330 - k * 120); c.rotate(-0.4 + k * 4); c.fillStyle = "#000"; c.beginPath(); c.moveTo(-5, 40); c.lineTo(5, 40); c.lineTo(3, -70 * (1 - 0.5 * k)); c.lineTo(-3, -70 * (1 - 0.5 * k)); c.closePath(); c.fill(); c.restore();
+        figure(450, 790, 220, { pose: "raise", dir: -1, crown: "turban" }); }, "black"); dust(lt, 50, "255,230,180"); finish(0.7); TX = { capY: 835 }; }],
+  [B(25), lt => { siloBack(lt); layer(() => { c.save(); c.translate(70, 776); c.rotate(-0.45); chariot(0, 0, 46, { dir: 1, noHorse: 1, flag: "#000", t: 0 }); c.restore(); figure(205, 790, 300, { pose: "raise", crown: "mukut", plume: "#000" }); wheelShape(268, 418 - ease(seg(lt, 0, 0.6)) * 30, 62, lt * 0.4);
+        for (const [x, h] of [[400, 190], [470, 160], [520, 210]]) figure(x, 784, h, { pose: "raise", dir: -1, crown: "turban" }); }, "black"); dust(lt, 50, "255,230,180"); finish(0.7); TX = { tag: "रथ का पहिया", capY: 835 }; }],
+  [B(26), lt => { centreShot(lt); TX = { tag: "एक बच्चा · कई महारथी" }; }],
+  [B(27), lt => { const cut = T(27, 0.55) - B(27); siloBack(lt, 1);
+      if (lt < cut) layer(() => { figure(190, 790, 280, { pose: "stand", crown: "mukut", plume: "#000" }); c.save(); c.translate(410, 790); figure(0, 0, 250, { pose: "raise", dir: -1, crown: "turban" }); c.restore(); gada(392, 420, 110, -0.6 + ease(seg(lt, 0.1, cut)) * 1.2); }, "black");
+      else { c.fillStyle = "rgba(20,8,2,.35)"; c.fillRect(0, 0, W, H); layer(() => { wheelShape(250, 760, 70, 0.3, 9); c.save(); c.translate(330, 800); c.rotate(-1.3); c.fillRect(-2, -150, 4, 150); c.beginPath(); c.moveTo(0, -150); c.lineTo(60, -135); c.lineTo(0, -115); c.fill(); c.restore(); }, "black"); }
+      dust(lt, 70, "255,230,180"); finish(0.75); TX = { capY: 835 }; }],
+  [B(28), lt => { moonField(lt, 270, 330 - lt * 10, 50, 1); TX = { tag: "कैसे?" }; }],
+  [B(29), lt => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0c0a20"); g.addColorStop(1, "#2a1a40"); c.fillStyle = g; c.fillRect(0, 0, W, H); const r = RNG(3); c.fillStyle = "#fff"; for (let i = 0; i < 60; i++) { c.globalAlpha = 0.3 + 0.7 * r(); c.fillRect(r() * W, r() * H * 0.8, 1.5, 1.5); } c.globalAlpha = 1;
+      moon(270, 420, 150 + lt * 4); layer(() => figure(270, 560, 230, { pose: "stand", crown: "mukut", plume: "#000" }), "light", 0.75 * seg(lt, 0.2, 1.0)); finish(0.7); TX = { card: ["वर्चस", "चंद्रदेव के पुत्र"], src: "महाभारत · आदि पर्व" }; }],
+  [B(30), lt => { moonField(lt, 400, 160, 40, 0); const k = ease(seg(lt, 0.2, 2.2)), x = lerp(400, 250, k), y = lerp(170, 700, k); c.strokeStyle = "rgba(255,240,200,.5)"; c.lineWidth = 4; c.beginPath(); c.moveTo(400, 170); c.lineTo(x, y); c.stroke(); glow(x, y, 60, "rgba(255,245,210,A)", 1); TX = { tag: "सिर्फ़ 16 साल" }; }],
+  [B(31), lt => { moonField(lt, 400, 160, 40, 0); const k = ease(seg(lt, 0.2, 1.9)), x = lerp(250, 400, k), y = lerp(700, 170, k); c.strokeStyle = "rgba(255,240,200,.5)"; c.lineWidth = 4; c.beginPath(); c.moveTo(250, 700); c.lineTo(x, y); c.stroke(); glow(x, y, 60, "rgba(255,245,210,A)", 1); TX = {}; }],
+  [B(32), lt => { wideRings(lt, { gap: 0 }); const p = proj(0, 0, 0); glow(p.x, p.y - 10, 60, "rgba(255,230,160,A)", 0.9); chariot(p.x, p.y, p.k, { dir: 1, flag: "#2f9a9a", t: lt, who: (cx, cy) => figure(cx, cy, p.k * 1.9, Object.assign({ pose: "bow" }, ABHI)) }); tiltShift(0.22, 0.86, 5); finish();
+      const w = TL.paras[32].subs.flatMap(s => s.words), tt = lt + B(32); TX = { tag: tt < (w[2] || 1e9) ? "16 साल" : tt < (w[4] || 1e9) ? "7 दीवारें" : "1 योद्धा" }; }],
+  [B(33), lt => { ABHIshot(lt + 2); TX = {}; }],
+  [null, lt => { ABHIshot(lt); TX = { hook: HOOK }; }],
 ];
-function render(t) {
-  const i = SHOTS.reduce((k, s, j) => t >= s[0] ? j : k, 0), lt = t - SHOTS[i][0];
-  c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H); c.filter = "none"; SHOTS[i][1](lt);
+let SHOTS = [];
+const READY_TL = fetch(VO + "-timeline.json").then(r => r.json()).then(d => {
+  TL = d; window.DURATION = Math.round((d.duration + 0.9) * 10) / 10;
+  for (const p of d.paras) for (const s of p.subs) { const w = s.text.split(" "); for (let i = 0; i < w.length; i += 3) SUBS.push({ words: w.slice(i, i + 3), times: s.words.slice(i, i + 3) }); }
+  SUBS.forEach((s, i) => { s.start = s.times[0] - 0.05; s.end = i + 1 < SUBS.length ? Math.min(SUBS[i + 1].times[0] - 0.05, s.times[s.times.length - 1] + 0.8) : d.duration; });
+  SHOTS = SHOTDEFS().map(([a, fn]) => ({ t0: a == null ? window.DURATION - 0.7 : a, fn })); SHOTS.forEach((s, i) => s.t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : window.DURATION);
+  const hits = [B(22), B(25), T(27, 0.55)];
+  window.SFX = { cuts: SHOTS.map(s => s.t0).filter(a => a > 0.1 && !hits.some(h => Math.abs(h - a) < 0.2)), hits, dur: window.DURATION };
+});
+function caption(t) { const s = t < B(1) - 0.2 || t > TL.duration ? null : SUBS.find(x => t >= x.start && t < x.end);
+  $("cap").innerHTML = s ? s.words.map((w, i) => t >= s.times[i] - 0.03 && (i + 1 >= s.times.length || t < s.times[i + 1] - 0.03) ? `<b>${w}</b>` : w).join(" ") : ""; }
+async function render(t) {
+  await READY_TL; await document.fonts.ready;
+  const S = SHOTS.find(s => t < s.t1) || SHOTS[SHOTS.length - 1], lt = t - S.t0;
+  c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H); c.filter = "none"; c.globalAlpha = 1; TX = {}; S.fn(lt);
+  if (S.t0 > 0.1 && lt < 0.22) { c.fillStyle = `rgba(30,10,2,${0.55 * (1 - lt / 0.22)})`; c.fillRect(0, 0, W, H); }
+  texts(TX); caption(t); if (TX.hook) $("cap").innerHTML = "";
 }
-window.render = render; window.DURATION = 15; window.READY = document.fonts.ready;
+window.render = render; window.READY = READY_TL;
 render(Number(new URLSearchParams(location.search).get("t") || 0));
 </script>
 </body>
