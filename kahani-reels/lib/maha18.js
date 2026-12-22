@@ -6,6 +6,13 @@
 const Q = new URLSearchParams(location.search);
 if (Q.get("clean")) document.getElementById("stage").classList.add("clean");
 const IMG = {};
+// brighter armies for this video (owner: "the sand, red and blue look very dull"): crimson + gold Kauravas, royal blue + white Pandavas
+Object.assign(K, { foot: [mkSoldier("#d42a1e", "#f6b62a"), mkSoldier("#f04a26", "#c8201a")], ele: mkElephant("#d42a1e"), horse: mkHorse("#f04a26"), wash: "rgba(220,50,30,", ink: "#8a1010", line: "#ffd060", glow: "rgba(255,150,70,A)" });
+Object.assign(PD, { foot: [mkSoldier("#1f6fe0", "#f8f4e8"), mkSoldier("#f8f2dc", "#1a5ec8")], ele: mkElephant("#1f6fe0"), horse: mkHorse("#2a7ef0"), wash: "rgba(30,100,230,", ink: "#0a2e7a", line: "#e8f2ff", glow: "rgba(120,180,255,A)" });
+// saturation / contrast lift over a finished code-drawn frame, and a lighter paper finish than parchment.js's
+function vivid() { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.filter = "saturate(1.3) contrast(1.08) brightness(1.0)"; c.drawImage(cv, 0, 0); c.restore(); }
+function finishV(vig) { vivid(); c.save(); c.globalCompositeOperation = "overlay"; c.globalAlpha = 0.28; c.drawImage(paper, 0, 0, W, H); c.restore();
+  const g = c.createRadialGradient(W / 2, H * 0.45, H * 0.25, W / 2, H * 0.5, H * 0.75); g.addColorStop(0, "rgba(40,16,4,0)"); g.addColorStop(1, `rgba(40,16,4,${vig * 0.75})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }
 const loadImgs = Promise.all(Array.from({ length: 31 }, (_, i) => { const im = new Image(); IMG[i + 1] = im; im.src = `assets/mahabharata/ai/${String(i + 1).padStart(2, "0")}.jpg`; return im.decode().catch(() => 0); }));
 let TL = null;
 const loadTL = fetch("voiceover/mahabharata-18days/mahabharata-18days-timeline.json").then(r => r.json()).then(j => TL = j);
@@ -76,7 +83,7 @@ function arrowRain(t, a = 1, n = 40, col = "60,30,14") { const r = RNG(77); c.sa
 // painted ground: soft field patches, darker earth, small shrubs and stones (so the plain is not a flat colour)
 const GD = (() => { const r = RNG(808), P = [], S = []; for (let i = 0; i < 70; i++) P.push([(r() - 0.5) * 220, -190 + r() * 250, 5 + r() * 14, r()]); for (let i = 0; i < 700; i++) S.push([(r() - 0.5) * 140, -120 + r() * 170, r()]); return { P, S }; })();
 function groundDetail(lt) { const sq = clamp(Math.abs(CAM.f[1]) * 1.4, 0.25, 1), hz = proj(0, 0, -400), hy = hz ? Math.max(0, hz.y) : 0;
-  const eg = c.createLinearGradient(0, hy, 0, H); eg.addColorStop(0, "rgba(150,90,50,.15)"); eg.addColorStop(1, "rgba(110,60,30,.5)"); c.save(); c.globalCompositeOperation = "multiply"; c.fillStyle = eg; c.fillRect(0, hy, W, H - hy); c.restore();
+  const eg = c.createLinearGradient(0, hy, 0, H); eg.addColorStop(0, "rgba(255,200,120,.05)"); eg.addColorStop(1, "rgba(200,130,60,.22)"); c.save(); c.globalCompositeOperation = "multiply"; c.fillStyle = eg; c.fillRect(0, hy, W, H - hy); c.restore();
   GD.P.forEach(([x, z, R, k]) => { const p = proj(x, 0, z); if (!p || p.y < 0) return; c.save(); c.translate(p.x, p.y); c.scale(1, sq); glow(0, 0, p.k * R, k < 0.45 ? "rgba(100,105,40,A)" : k < 0.75 ? "rgba(110,60,25,A)" : "rgba(255,225,170,A)", k < 0.75 ? 0.38 : 0.22); c.restore(); });
   GD.S.forEach(([x, z, k]) => { const p = proj(x, 0, z); if (!p || p.y < 0 || p.y > H + 10 || p.x < -10 || p.x > W + 10 || p.k < 3) return; const s = p.k * (0.12 + k * 0.12);
     if (k < 0.6) { c.strokeStyle = "rgba(90,90,40,.55)"; c.lineWidth = Math.max(0.8, s * 0.25); c.beginPath(); c.moveTo(p.x - s, p.y); c.lineTo(p.x - s * 0.3, p.y - s * 1.4); c.moveTo(p.x, p.y); c.lineTo(p.x + s * 0.1, p.y - s * 1.8); c.moveTo(p.x + s, p.y); c.lineTo(p.x + s * 0.5, p.y - s * 1.3); c.stroke(); }
@@ -105,12 +112,12 @@ function M(day, o = {}) { return (lt, u) => {
     const x = b.to ? lerp(b.x, b.to[0], m) : b.x, z = b.to ? lerp(b.z, b.to[1], m) : b.z, fl = b.flick ? 0.55 + 0.45 * Math.abs(Math.sin(lt * 9)) : 1; beacon(x, z, COL[b.c || "g"], k * out * fl, b.h || 9);
     if (b.label && out > 0.3) tags.push(tag(x, z, (b.h || 9) * 0.92, b.label, b.cls || "")); });
   if (o.rain) arrowRain(lt, seg(u, o.rain[0], o.rain[0] + 0.1) * (1 - seg(u, o.rain[1], o.rain[1] + 0.1)));
-  dust(lt, 18); GR.grade(); if (o.mood === "night") { nightGrade(0.75); nightGrade(0.4); } if (o.mood === "dusk") duskGrade(0.4); finish(0.78);
+  dust(lt, 18); GR.grade(); if (o.mood === "night") { nightGrade(0.75); nightGrade(0.4); } if (o.mood === "dusk") duskGrade(0.4); finishV(0.78);
   (o.tags || []).forEach(([x, z, y, h, cls, u0]) => { if (u >= (u0 || 0)) tags.push(tag(x, z, y, h, cls || "big")); });
   if (o.fl) DAYS[day].kn && tags.push(tag(o.fl.k[0], o.fl.k[1], 3, DAYS[day].kn, "big")), DAYS[day].pn && tags.push(tag(o.fl.p[0], o.fl.p[1], 1.5, DAYS[day].pn, "big"));
   return { day, sub: DAYS[day].sub, count: 1, card: o.card || `<i>सेनापति</i><br><span class="k">${CMD(day)}</span> · <span class="p">धृष्टद्युम्न</span>`, tags: tags.join(""), stamp: o.stamp && u > o.stamp[1] ? o.stamp[0] : "" }; }; }
 function DAY(day) { return (lt, u) => { camera(0, 70, 44, 0, 0, -6, 46); plain(lt); washes(day); scene(lt, armies(day, lt));
-  c.save(); c.filter = "blur(5px) brightness(.62)"; c.drawImage(cv, 0, 0, 1920, 1080, 0, 0, W, H); c.restore(); GR.grade(); finish(0.85);
+  c.save(); c.filter = "blur(5px) brightness(.62)"; c.drawImage(cv, 0, 0, 1920, 1080, 0, 0, W, H); c.restore(); GR.grade(); finishV(0.85);
   const f = DAYS[day], k = f.kn ? `<div class="k">${CMD(day)}<small>${f.kn}</small></div>` : `<div class="k">${CMD(day)}<small>कौरव सेनापति</small></div>`, p = `<div class="p">धृष्टद्युम्न<small>${f.pn || "पांडव सेनापति"}</small></div>`;
   return { day, sub: f.sub, mini: 1, nocap: 1, daycard: `<div class="d">कुरुक्षेत्र</div><div class="n">दिन ${day}</div><div class="vs">${k}<em>⚔</em>${p}</div><div class="hl">${f.sub}</div>`, dk: Math.min(1, lt * 4) }; }; }
 function HOST(o = {}) { return (lt, u) => { camAt(o.cam || [[0, 15, 30, 0, 3, -40], [0, 17, 30, 0, 3, -40]], u); plain(lt); const hy = proj(0, 0, -400).y;
@@ -118,7 +125,7 @@ function HOST(o = {}) { return (lt, u) => { camAt(o.cam || [[0, 15, 30, 0, 3, -4
   GR.farHost(hy, proj(0, 0, -92).y, K, { rows: 16, s0: 0.8, s1: 5, banners: 60, t: lt }); GR.dustCols(lt, hy, 5);
   scene(lt, [drawArmy(HOST_K, K, lt, { march: o.march }), drawArmy(HOST_P, PD, lt, { fadeNear: 10, march: o.march }), BANNERS.map(([x, z, side]) => { const p = proj(x, 0, z); if (!p) return null; return { z: p.z - 0.02, f: () => banner(p.x, p.y, p.k, side, lt + x) }; })]);
   tiltShift(0.2, 0.9, 2); const tags = []; (o.beacons || []).forEach(b => { if (u < (b.at || 0)) return; beacon(b.x, b.z, COL[b.c || "g"], Math.min(1, (u - (b.at || 0)) * 8), b.h || 12); if (b.label) tags.push(tag(b.x, b.z, (b.h || 12) * 0.9, b.label, b.cls || "big")); });
-  dust(lt, 40); if (o.mood === "dusk") duskGrade(0.3); GR.grade(); finish(0.6);
+  dust(lt, 40); if (o.mood === "dusk") duskGrade(0.3); GR.grade(); finishV(0.6);
   if (o.shake) { const s = Math.max(0, 1 - lt / 0.8) * 5; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(cv, Math.sin(lt * 70) * s, Math.cos(lt * 53) * s); c.restore(); }
   (o.tags || []).forEach(([x, z, y, h, cls, u0]) => { if (u >= (u0 || 0)) tags.push(tag(x, z, y, h, cls || "big")); });
   return Object.assign({ tags: tags.join("") }, o.ui || {}); }; }
@@ -128,19 +135,19 @@ function duskField(lt) { plain(lt); const hy = proj(0, 0, -400).y;
 function DUSK(o = {}) { return (lt, u) => { const cm = o.cam || [[-1, 3.2, 8, 0, 1.4, -30], [0.5, 3, 6.5, 0, 1.4, -30]], [a, b] = cm; camera(...a.map((v, i) => lerp(v, b[i], u)), 44); duskField(lt);
   const tags = []; (o.lamps || []).forEach((L, i) => { const x = L[0] * 0.8, z = L[1] + 3, p = proj(x, 0, z); if (!p) return; const k = seg(u, L[2], L[2] + 0.05), s = Math.max(8, p.k * 0.28); flame(p.x, p.y, s, lt + i, 1 - k); smokeOut(p.x, p.y, s, k);
     if (L[3]) tags.push(`<div class="tg${k > 0.5 ? " dim" : ""}" style="left:${p.x}px;top:${p.y - s * 2.3}px">${L[3]}</div>`); });
-  tiltShift(0.15, 0.95, 2); dust(lt, 30, "255,190,140"); GR.grade({ bloom: 0.35 }); if (o.night) { nightGrade(0.75); nightGrade(0.4); } finish(0.75);
+  tiltShift(0.15, 0.95, 2); dust(lt, 30, "255,190,140"); GR.grade({ bloom: 0.35 }); if (o.night) { nightGrade(0.75); nightGrade(0.4); } finishV(0.75);
   if (o.count) { const n = o.lamps.filter(L => u >= L[2] + 0.04).length; if (n) tags.push(`<div class="tg big num2" style="left:${W / 2}px;top:120px">${o.count.replace("N", n)}</div>`); }
   return Object.assign({ tags: tags.join("") }, o.ui || {}); }; }
 function SURVS(o = {}) { return (lt, u) => { camAt([[-1, 2.8, 6, 0, 1.6, -30], [0.5, 2.8, 5.4, 0, 1.6, -30]], u); duskField(lt);
   SURV.forEach(([x, z, o2]) => { const p = proj(x * 0.62 - 0.6, 0, z); glow(p.x, p.y - p.k * 1.0, p.k * 1.6, "rgba(255,210,120,A)", 0.3); figure(p.x, p.y, p.k * 1.9, Object.assign({ t: lt, sad: 1, rich: 1 }, o2)); });
-  tiltShift(0.15, 0.95, 2); dust(lt, 30, "255,190,140"); GR.grade({ bloom: 0.35 }); finish(0.75); return Object.assign({}, o.ui || {}); }; }
+  tiltShift(0.15, 0.95, 2); dust(lt, 30, "255,190,140"); GR.grade({ bloom: 0.35 }); finishV(0.75); return Object.assign({}, o.ui || {}); }; }
 function GRID(o = {}) { return (lt, u) => { camera(0, 15, 30, 0, 3, -40, 44); plain(lt); const hy = proj(0, 0, -400).y; GR.sky(lt, hy, { sx: W * 0.5, sy: hy - 6 }); GR.hills(hy, lt);
   scene(lt, [drawArmy(HOST_K, K, lt), drawArmy(HOST_P, PD, lt, { fadeNear: 10 })]); c.save(); c.filter = "blur(4px) brightness(.5)"; c.drawImage(cv, 0, 0, 1920, 1080, 0, 0, W, H); c.restore();
   const n = o.all ? 18 : Math.min(18, Math.floor(u * 1.25 * 18) + 1);
   for (let i = 0; i < 18; i++) { const x = W / 2 + (i % 9 - 4) * 86, y = 200 + Math.floor(i / 9) * 104, on = i < n, k = on ? Math.min(1, (u * 1.25 * 18 - i) * 1.5) : 0, pop = o.all ? 1 : 1 + 0.25 * Math.max(0, 1 - Math.abs(u * 1.25 * 18 - i - 0.5) * 2);
     if (on) glow(x, y, 46 * pop, "rgba(255,200,100,A)", 0.5 * (o.all ? 1 : k)); c.beginPath(); c.arc(x, y, 32 * pop, 0, 7); c.fillStyle = on ? "#7a1a1a" : "rgba(60,30,20,.7)"; c.fill(); c.lineWidth = 3; c.strokeStyle = on ? "#f2c14a" : "rgba(242,193,74,.4)"; c.stroke();
     c.font = "800 13px 'Baloo 2'"; c.textAlign = "center"; c.fillStyle = on ? "#ffe2a0" : "rgba(255,226,160,.5)"; c.fillText("दिन", x, y - 9); c.font = "800 26px 'Baloo 2'"; c.fillStyle = on ? "#fff4dc" : "rgba(255,244,220,.5)"; c.fillText(i + 1, x, y + 19); }
-  GR.grade(); finish(0.7); return Object.assign({}, o.ui || {}); }; }
+  GR.grade(); finishV(0.7); return Object.assign({}, o.ui || {}); }; }
 function SAGE(o = {}) { return (lt, u) => { camera(0, 1.6, 9 - u * 1.5, 0, 1.4, -10, 44); plain(lt); const hy = proj(0, 0, -400).y;
   GR.sky(lt, hy, { sx: W * 0.7, sy: hy + 10, top: "#1a1028", mid: "#6a2a3a", low: "#d0703a", sunR: 16 }); GR.hills(hy, lt);
   const p = proj(-1, 0, 0); glow(p.x, p.y - p.k * 1.2, p.k * 3, "rgba(255,200,120,A)", 0.25);
@@ -148,7 +155,7 @@ function SAGE(o = {}) { return (lt, u) => { camera(0, 1.6, 9 - u * 1.5, 0, 1.4, 
   const ok = o.rise ? seg(u, 0.3, 0.75) : seg(u, 0.2, 0.7), fx = p.x + p.k * 0.9, fy = lerp(-30, p.y - p.k * 0.4, ease(o.rise ? 1 : ok)) + (o.rise ? ease(ok) * p.k * 0.45 : 0);
   glow(fx, fy, 40, "rgba(255,230,150,A)", 0.9); glow(fx, fy, 14, "rgba(255,255,240,A)", 1);
   if (o.rise && ok >= 1) { const fk = seg(u, 0.75, 0.95); c.fillStyle = `rgba(255,250,235,${Math.sin(fk * Math.PI) * 0.9})`; c.fillRect(0, 0, W, H); }
-  tiltShift(0.2, 0.95, 2); dust(lt, 20, "255,190,140"); GR.grade({ bloom: 0.3 }); finish(0.8); return Object.assign({}, o.ui || {}); }; }
+  tiltShift(0.2, 0.95, 2); dust(lt, 20, "255,190,140"); GR.grade({ bloom: 0.3 }); finishV(0.8); return Object.assign({}, o.ui || {}); }; }
 
 // ---------------------------------------------------------------- the AI images: Ken Burns + light effects
 function view(n, a, b, u) { const im = IMG[n], iw = im.naturalWidth || 1672, ih = im.naturalHeight || 941, z = lerp(a[2], b[2], u), vw = iw / z, vh = vw * H / W;
@@ -192,7 +199,7 @@ function build() {
   const L = []; const X = (i, f, fn, day) => L.push([typeof i === "number" ? A(i, f) : i, fn, day]);
   const C = (a, b) => [a, b];
   // ---------- opening: the topic, then brothers, guru, God as charioteer
-  X(0, 0, HOST({ cam: [[0, 15, 30, 0, 3, -40], [0, 17, 27, 0, 3, -40]], ui: { title: `<span class="s">महाभारत</span><div class="q">दुनिया का<br><b>सबसे बड़ा युद्ध</b></div>`, nocap: 1 } }));
+  X(0, 0, HOST({ cam: [[0, 15, 30, 0, 3, -40], [0, 17, 27, 0, 3, -40]], ui: { title: `<span class="tag">महाभारत</span><div class="l1">दुनिया का</div><div class="l2">सबसे बड़ा युद्ध</div>`, hook: 1, nocap: 1 } }));
   X(1, 0, I(19, [0.5, 0.45, 1.15], [0.5, 0.4, 1.35], { fx: ["dust"], card: ["भाई बनाम भाई", "भीम · दुर्योधन"] }));
   X(2, 0, I(21, [0.5, 0.4, 1.1], [0.55, 0.35, 1.3], { fx: ["dust"], card: ["शिष्य बनाम गुरु", "अर्जुन · भीष्म"] }));
   X(3, 0, I(18, [0.2, 0.25, 2.2], [0.18, 0.22, 2.6], { fx: ["spark"], card: ["सारथी", "श्रीकृष्ण"] }));
@@ -444,8 +451,8 @@ function build() {
   X(220, 0, I(20, [0.82, 0.35, 2.2], [0.82, 0.32, 2.6], { fx: ["dust"], card: ["कौरवों की तरफ़", "3"] }));
   X(221, 0, I(20, [0.5, 0.5, 1.15], [0.5, 0.5, 1.0], { fx: ["dust", "emb"], card: ["40 लाख में से", "सिर्फ़ 10"] }));
   X(222, 0, I(20, [0.5, 0.45, 1.3], [0.5, 0.5, 1.02], { dusk: 1, fx: ["dust", "emb"], card: ["राजा बने", "युधिष्ठिर"] }));
-  X(223, 0, HOST({ mood: "dusk", cam: [[0, 13, 30, 0, 3, -40], [0, 12, 26, 0, 3, -40]], ui: { title: `<div class="q">इस युद्ध का असली विजेता<br><b>कौन था?</b></div>`, nocap: 1 } }));
-  X(224, 0, HOST({ mood: "dusk", cam: [[0, 12, 26, 0, 3, -40], [0, 11, 22, 0, 3, -40]], ui: { title: `<div class="q">कमेंट में लिखिए<br><b>आपका जवाब</b></div><div class="q2">सब्सक्राइब करें 🔔</div>`, nocap: 1 } }));
+  X(223, 0, HOST({ mood: "dusk", cam: [[0, 13, 30, 0, 3, -40], [0, 12, 26, 0, 3, -40]], ui: { title: `<div class="l1">इस युद्ध का असली विजेता</div><div class="l2">कौन था?</div>`, hook: 1, nocap: 1 } }));
+  X(224, 0, HOST({ mood: "dusk", cam: [[0, 12, 26, 0, 3, -40], [0, 11, 22, 0, 3, -40]], ui: { title: `<div class="l1">कमेंट में लिखिए</div><div class="l2">आपका जवाब</div><div class="q2">सब्सक्राइब करें 🔔</div>`, hook: 1, nocap: 1 } }));
   L.sort((a, b) => a[0] - b[0]); SHOTS = L; DUR = TL.duration + 2.5;
   // day of each shot: the last day card so far
   let d = 0; SHOTS.forEach(s => { if (s[2]) d = s[2]; s[3] = s[0] < A(18) ? 0 : d; });
@@ -474,6 +481,7 @@ function render(t) {
   const day = SHOTS[i][3];
   ui({ day: o.count ? day : 0, sub: o.sub, card: o.card, cap: o.nocap ? "" : capAt(t), title: o.title || "", daycard: o.daycard, tags: o.tags || "", t, miniOn: day && !o.title ? 1 : 0, miniDay: day });
   $("daycard").style.opacity = o.daycard ? Math.min(1, lt * 4) : 0;
+  const tl = $("title"); tl.classList.toggle("hk", !!o.hook); if (o.hook) { tl.style.setProperty("--sh", (((lt * 0.5) % 1.4) * 140 - 60) + "%"); tl.style.setProperty("--gl", (6 + 6 * Math.sin(lt * 3)) + "px"); }
   $("stamp").innerHTML = o.stamp ? `<span>${o.stamp}</span>` : ""; }
 window.render = render;
 window.READY = Promise.all([document.fonts.ready, loadImgs, loadTL]).then(build);
