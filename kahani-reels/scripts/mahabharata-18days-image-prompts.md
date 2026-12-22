@@ -158,3 +158,12 @@ Epic cinematic painting in Indian miniature style with modern film lighting, 16:
 ```
 Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Dark night with moonlight and a few burning torches. Ashwatthama, a young warrior with wild eyes, a glowing gem on his forehead and dark armour, creeps into the sleeping Pandava camp with a sword in hand, tents silhouetted against a blue moonlit sky. Behind him, at the camp gate, stand Kripa (old, white beard, white clothes) and Kritavarma (warrior in bronze armour), holding torches and keeping watch. A sinister, silent mood, with a hint of fire starting at one tent. Ashwatthama's face in the middle band, no blood, no bodies, no text, no watermark.
 ```
+
+---
+
+# The Virat Roop (goes right after image 01, before day 1)
+
+**31. Krishna's Vishwaroop (Virat Roop)**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen, awe-inspiring cosmic scale. Above the Kurukshetra battlefield, Krishna reveals his Vishwaroop: a colossal divine form rising into the sky, as tall as the clouds. His central face is youthful, calm and kind, with blue skin, large open eyes, a gold crown with a peacock feather and a radiant golden halo. Many more divine faces radiate around it in a glowing circle, and countless arms spread out like a giant wheel, holding the chakra, conch, mace, lotus, bow and weapons. Inside his vast body: the sun, the moon, stars, galaxies, oceans, mountains, gods and sages, all glowing. Tiny warriors stream like rivers of light into a great fiery mouth at one side. Far below on the ground, tiny on his chariot with white horses, Arjuna (wheat-brown skin, tall gold crown, ivory armour) kneels with folded hands, trembling in awe. The armies are frozen as two small dark seas on either side. Golden, white and deep cosmic blue light, divine and overwhelming, the central face clearly in the middle of the frame, no text, no watermark.
+```
