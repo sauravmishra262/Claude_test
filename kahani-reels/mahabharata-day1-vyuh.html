@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>कुरुक्षेत्र: पहला दिन (formations reel, 9:16), sample frames</title>
+<!-- Our own take on the battle-formation reel: a tilted "war table" view of Kurukshetra (not a flat top-down map),
+     each army on a painted ground wash with an ink border, miniature soldiers / elephants / horsemen as sprites,
+     heroes as small miniature figures on chariots with their banners, cream tags, parchment palette (lib/parchment.js).
+     Sample shots: t in [0,1) hook, [1,2) 11 vs 7, [2,3) the bird's parts, [3,4) Bhishma and Duryodhana, [4,5) the Vajra, [5,6) the clash. -->
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; background: #2a1608; font-family: "Baloo 2", sans-serif; }
+  #stage canvas { position: absolute; inset: 0; width: 540px; height: 960px; }
+  .ov { position: absolute; pointer-events: none; }
+  #capw { left: 0; right: 0; top: 760px; text-align: center; }
+  #cap { font-weight: 800; font-size: 34px; line-height: 1.2; color: #fff4e0; padding: 0 24px; text-shadow: 0 2px 0 rgba(40,16,4,.9), 0 0 14px rgba(40,16,4,.85); }
+  #cap b { color: #f2c14a; }
+  .tg { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; padding: 2px 12px 0; background: linear-gradient(#fbecc4, #efd396); border: 2px solid #7a1a1a; border-radius: 5px;
+        color: #7a1a1a; font-weight: 800; font-size: 19px; line-height: 1.25; box-shadow: 0 4px 10px rgba(30,10,0,.5); }
+  .tg.big { font-size: 30px; padding: 4px 18px 0; border-width: 3px; }
+  .tg small { display: block; font-size: 13px; color: #5a2a1a; font-weight: 700; margin-top: -3px; }
+  .num { position: absolute; transform: translate(-50%, -50%); font-weight: 800; color: #fff4e0; text-align: center; line-height: 1; text-shadow: 0 3px 0 #3a1404, 0 0 18px rgba(0,0,0,.6); }
+  .num b { font-size: 92px; display: block; } .num span { font-size: 22px; }
+  #title { left: 0; right: 0; top: 70px; text-align: center; }
+  #title .s { display: inline-block; padding: 3px 16px 0; background: #7a1a1a; color: #fbecc4; font-weight: 800; font-size: 20px; border-radius: 4px; letter-spacing: 1px; }
+  #title .q { margin-top: 10px; font-weight: 800; font-size: 46px; line-height: 1.12; color: #fff4e0; text-shadow: 0 3px 0 #3a1404, 0 -2px 0 #3a1404, 3px 0 0 #3a1404, -3px 0 0 #3a1404, 0 8px 18px rgba(0,0,0,.6); }
+  #title .q b { color: #f2c14a; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="ov" id="tags" style="inset:0"></div>
+  <div class="ov" id="title"></div>
+  <div class="ov" id="capw"><div id="cap"></div></div>
+</div>
+<script src="lib/parchment.js"></script>
+<script>
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+// ---------------------------------------------------------------- sprites (miniature, seen from a slightly raised side view)
+function mkSoldier(shield, cloth) { const s = document.createElement("canvas"); s.width = 64; s.height = 140; const g = s.getContext("2d"); g.lineJoin = "round"; g.strokeStyle = INK;
+  g.fillStyle = "#5a2e14"; g.fillRect(24, 112, 6, 26); g.fillRect(34, 112, 6, 26);
+  g.fillStyle = cloth; g.beginPath(); g.moveTo(18, 70); g.lineTo(46, 70); g.lineTo(48, 116); g.lineTo(16, 116); g.closePath(); g.fill(); g.lineWidth = 2; g.stroke();
+  g.beginPath(); g.moveTo(50, 138); g.lineTo(50, 6); g.strokeStyle = "#6a4a2a"; g.lineWidth = 3; g.stroke();
+  g.beginPath(); g.moveTo(50, 0); g.lineTo(45, 14); g.lineTo(55, 14); g.closePath(); g.fillStyle = "#e8dcc0"; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke();
+  g.beginPath(); g.ellipse(32, 50, 10, 11, 0, 0, 7); g.fillStyle = "#8a5430"; g.fill(); g.lineWidth = 2; g.stroke();
+  g.beginPath(); g.ellipse(32, 42, 11, 7, 0, Math.PI, 0); g.fillStyle = cloth; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(24, 86, 15, 20, 0, 0, 7); g.fillStyle = shield; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.4; g.stroke();
+  g.beginPath(); g.arc(24, 86, 4, 0, 7); g.fillStyle = "#f0c860"; g.fill(); return s; }
+function mkElephant(cloth) { const s = document.createElement("canvas"); s.width = 160; s.height = 140; const g = s.getContext("2d"); g.lineJoin = "round"; g.strokeStyle = INK; g.lineWidth = 3;
+  const grey = "#8a8078"; g.fillStyle = grey;
+  for (const x of [38, 60, 100, 120]) { g.fillRect(x, 92, 16, 44); g.strokeRect(x, 92, 16, 44); }
+  g.beginPath(); g.ellipse(80, 78, 58, 36, 0, 0, 7); g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(132, 70, 22, 26, 0, 0, 7); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(146, 80); g.quadraticCurveTo(160, 110, 150, 134); g.lineWidth = 12; g.stroke(); g.strokeStyle = grey; g.lineWidth = 7; g.stroke(); g.strokeStyle = INK; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(140, 90); g.quadraticCurveTo(156, 98, 158, 90); g.strokeStyle = "#f4ecd8"; g.lineWidth = 5; g.stroke(); g.strokeStyle = INK; g.lineWidth = 3;
+  g.beginPath(); g.ellipse(118, 66, 13, 20, -0.2, 0, 7); g.fillStyle = "#7a7068"; g.fill(); g.stroke();
+  g.fillStyle = cloth; g.beginPath(); g.moveTo(50, 46); g.lineTo(112, 46); g.lineTo(116, 98); g.lineTo(46, 98); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = "#f0c860"; g.lineWidth = 4; g.beginPath(); g.moveTo(48, 90); g.lineTo(114, 90); g.stroke(); g.strokeStyle = INK; g.lineWidth = 3;
+  g.fillStyle = "#c8a04a"; g.fillRect(66, 22, 30, 26); g.strokeRect(66, 22, 30, 26);
+  g.beginPath(); g.arc(81, 14, 8, 0, 7); g.fillStyle = "#8a5430"; g.fill(); g.stroke(); return s; }
+function mkHorse(cloth) { const s = document.createElement("canvas"); s.width = 120; s.height = 140; const g = s.getContext("2d"); g.lineJoin = "round"; g.strokeStyle = INK; g.lineWidth = 2.5;
+  const br = "#8a5a32"; g.fillStyle = br;
+  for (const x of [30, 42, 78, 90]) { g.fillRect(x, 96, 7, 40); g.strokeRect(x, 96, 7, 40); }
+  g.beginPath(); g.ellipse(60, 92, 40, 18, 0, 0, 7); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(88, 84); g.lineTo(104, 54); g.lineTo(116, 60); g.lineTo(100, 92); g.closePath(); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(22, 88); g.quadraticCurveTo(6, 100, 12, 120); g.lineWidth = 5; g.stroke(); g.lineWidth = 2.5;
+  g.fillStyle = cloth; g.beginPath(); g.moveTo(44, 50); g.lineTo(70, 50); g.lineTo(72, 92); g.lineTo(42, 92); g.closePath(); g.fill(); g.stroke();
+  g.beginPath(); g.arc(57, 38, 10, 0, 7); g.fillStyle = "#8a5430"; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(57, 31, 11, 6, 0, Math.PI, 0); g.fillStyle = cloth; g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(80, 60); g.lineTo(108, 12); g.strokeStyle = "#6a4a2a"; g.lineWidth = 3; g.stroke(); return s; }
+// Kauravas: maroon and gold; Pandavas: teal and ivory (our own colours, not the reference's red/green)
+const K = { foot: [mkSoldier("#8a2a2a", "#d6a63a"), mkSoldier("#b4462a", "#8a2a2a")], ele: mkElephant("#8a2a2a"), horse: mkHorse("#b4462a"), wash: "rgba(122,26,26,", ink: "#6a1414", line: "#f2b84a", glow: "rgba(255,170,90,A)" };
+const PD = { foot: [mkSoldier("#2f8a8a", "#f0e8d6"), mkSoldier("#e8dcc0", "#2f6a6a")], ele: mkElephant("#2f7a7a"), horse: mkHorse("#2f8a8a"), wash: "rgba(30,110,110,", ink: "#0e4a4a", line: "#e8f4ea", glow: "rgba(150,240,230,A)" };
+// ---------------------------------------------------------------- formations (ground plane, metres; Kauravas far at z < 0, Pandavas near)
+const BIRD = [[0,-6],[2.2,-8.5],[2.4,-11.5],[6,-14.5],[16,-13.5],[25,-11],[23.5,-15.5],[15,-21],[7.5,-24],[6.5,-29],[9.5,-37],[4.5,-35],[0,-38.5],[-4.5,-35],[-9.5,-37],[-6.5,-29],[-7.5,-24],[-15,-21],[-23.5,-15.5],[-25,-11],[-16,-13.5],[-6,-14.5],[-2.4,-11.5],[-2.2,-8.5]];
+const VAJRA = [[0, 1], [4, 5], [8, 8], [3.5, 12.5], [8, 17], [5, 22], [0, 26], [-5, 22], [-8, 17], [-3.5, 12.5], [-8, 8], [-4, 5]];
+const inPoly = (x, z, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
+function fill(P, side, kind) { const L = [], r = RNG(side === K ? 3 : 7); for (let z = -40; z < 30; z += 1.15) for (let x = -26; x <= 26; x += 1.05) { const xx = x + (r() - 0.5) * 0.3, zz = z + (r() - 0.5) * 0.3; if (inPoly(xx, zz, P)) L.push([xx, zz, kind(xx, zz)]); } return L; }
+const CLEAR = [[-2.5, -16], [3.5, -21], [0, 2.2], [0.5, 13]];
+const clr = L => L.filter(([x, z]) => !CLEAR.some(([a, b]) => Math.hypot(x - a, z - b) < 3.4));
+const KAU = clr(fill(BIRD, K, (x, z) => z > -13 ? "foot" : Math.abs(x) < 7 ? "ele" : "horse"));
+const PAN = clr(fill(VAJRA, PD, (x, z) => z < 6 ? "foot" : Math.abs(x) < 2.2 && z > 9 && z < 20 ? "ele" : Math.abs(x) > 5 ? "horse" : "foot"));
+const SZ = { foot: [1.95, 64 / 140], ele: [3.1, 160 / 140], horse: [2.5, 120 / 140] };
+let HL = null;   // highlight: { kind } dims the other parts
+function drawArmy(list, side, t, o = {}) { const out = []; for (const [x, z, k] of list) { const p = proj(x + (o.dx || 0), 0, z + (o.dz || 0)); if (p && p.z > (o.near || 0) && p.x > -80 && p.x < 620 && p.y > -60 && p.y < 1100) out.push([p, k, x * 3 + z]); } return out.map(([p, k, ph]) => ({ z: p.z, f: () => {
+  const [hm, ar] = SZ[k], h = p.k * hm, w = h * ar, bob = Math.sin(t * 3 + ph) * h * 0.012, img = k === "foot" ? side.foot[Math.abs(Math.round(ph)) % 2] : side[k];
+  c.globalAlpha = o.hl && o.hl !== k ? 0.4 : 1; c.drawImage(img, p.x - w / 2, p.y - h + bob, w, h); c.globalAlpha = 1; } })); }
+function wash(P, side, a = 0.28, o = {}) {   // painted ground wash + dashed ink border under an army
+  c.beginPath(); P.forEach(([x, z], i) => { const p = proj(x * 1.08 + (o.dx || 0), 0, z + (o.dz || 0)); if (p) i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); }); c.closePath();
+  c.fillStyle = side.wash + a + ")"; c.fill(); c.save(); c.shadowColor = side.glow.replace("A", .9); c.shadowBlur = 14; c.lineWidth = 3.5; c.strokeStyle = side.line; c.stroke(); c.restore();
+  c.setLineDash([8, 6]); c.lineWidth = 1.6; c.strokeStyle = side.ink; c.stroke(); c.setLineDash([]); }
+// ---------------------------------------------------------------- the ground: a cloth war-table map of the plain, with a horizon haze
+function plain(t) {
+  const hz = proj(0, 0, -120), hy = hz ? hz.y : 120;
+  const s = c.createLinearGradient(0, 0, 0, hy + 30); s.addColorStop(0, "#6a3a3a"); s.addColorStop(0.6, "#c87a4a"); s.addColorStop(1, "#f0c890"); c.fillStyle = s; c.fillRect(0, 0, W, hy + 30);
+  const g = c.createLinearGradient(0, hy, 0, H); g.addColorStop(0, "#d8b078"); g.addColorStop(0.5, "#c89a5e"); g.addColorStop(1, "#a87a44"); c.fillStyle = g; c.fillRect(0, hy, W, H - hy);
+  // ink grid of the war table + a few terrain marks
+  c.strokeStyle = "rgba(90,50,20,.18)"; c.lineWidth = 1.2; for (let i = -60; i <= 60; i += 6) { const a = proj(i, 0, -110), b = proj(i, 0, 40); if (a && b) { c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); } }
+  for (let z = -108; z <= 40; z += 6) { const a = proj(-70, 0, z), b = proj(70, 0, z); if (a && b) { c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); } }
+  const r = RNG(12); c.strokeStyle = "rgba(90,50,20,.35)"; c.lineWidth = 1.5; for (let i = 0; i < 40; i++) { const p = proj((r() - 0.5) * 110, 0, -100 + r() * 140); if (p) { c.beginPath(); c.arc(p.x, p.y, 4 * p.k / 10, Math.PI, 0); c.stroke(); } }
+  c.save(); c.filter = "blur(6px)"; c.fillStyle = "rgba(255,230,190,.55)"; c.fillRect(0, hy - 20, W, 60); c.restore();
+}
+// heroes: a little chariot (or elephant) with the miniature figure and banner, a soft glow ring on the ground
+const BHISHMA = { dress: "#f0ebe0", lower: "#e6dccb", crown: "bun", beard: "#f2ede4", skin: "#c88a5c", hair: false };
+const DURYO = { dress: "#5c3c8c", lower: "#2a1a4a", crown: "mukut", skin: "#c08a5a", must: "#1e120c" };
+const ARJUNA = { dress: "#e8dcc0", lower: "#2f6a8a", crown: "mukut", skin: "#a87048", plume: "#d6a63a" };
+const KRISHNA = { dress: "#f2c22a", lower: "#e8a020", crown: "mukut", plume: "#2a8a6a", skin: "#3f6eb8" };
+const BHIMA = { dress: "#8a2a2a", lower: "#e8c870", crown: "mukut", skin: "#9a6038", must: "#1e120c" };
+function palmFlag(x, y, s) { c.save(); c.translate(x, y); c.fillStyle = "#f4f0e6"; c.strokeStyle = INK; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, 0); c.lineTo(26 * s, 4 * s); c.lineTo(0, 20 * s); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle = "#2a6a2a"; c.lineWidth = 2 * s; c.beginPath(); c.moveTo(8 * s, 16 * s); c.lineTo(8 * s, 5 * s); c.stroke(); for (const a of [-0.9, -0.4, 0.2, 0.7]) { c.beginPath(); c.moveTo(8 * s, 5 * s); c.lineTo(8 * s + Math.cos(a - 1.57) * 7 * s, 5 * s + Math.sin(a - 1.57) * 7 * s); c.stroke(); } c.restore(); }
+function hero(x, z, side, t, o) { const p = proj(x, 0, z); if (!p) return; return { z: -1, f: () => {
+  glow(p.x, p.y - p.k * 1.2, p.k * 3.2, side.glow, 0.55 + 0.15 * Math.sin(t * 3));
+  c.fillStyle = "rgba(40,16,4,.3)"; c.beginPath(); c.ellipse(p.x, p.y, p.k * 2.2, p.k * 0.5, 0, 0, 7); c.fill();
+  const S = o.scale || 1, k = p.k * S;
+  if (o.ele) { const h = k * 3.4, w = h * 160 / 140; c.save(); if (o.dir < 0) { c.translate(p.x, 0); c.scale(-1, 1); c.translate(-p.x, 0); } c.drawImage(side.ele, p.x - w / 2, p.y - h, w, h); c.restore(); figure(p.x + (o.dir || 1) * k * 0.1, p.y - h * 0.68, k * 1.6, Object.assign({ dir: o.dir || 1, pose: "point" }, o.who)); }
+  else { chariot(p.x - (o.dir || 1) * k * 0.8, p.y, k, { dir: o.dir || 1, flag: o.flag || null, t, who: (cx, cy) => figure(cx, cy + k * 0.15, k * 1.9, Object.assign({ dir: 1, pose: o.pose || "bow" }, o.who)) });
+    if (o.palm) palmFlag(p.x - (o.dir || 1) * k * 1.6, p.y - k * 3.9, k / 14); } } }; }
+// ---------------------------------------------------------------- text helpers
+const $ = id => document.getElementById(id);
+function tag(x, z, y, html, cls = "") { const p = proj(x, y || 0, z); if (!p) return ""; return `<div class="tg ${cls}" style="left:${p.x}px;top:${p.y}px">${html}</div>`; }
+function num(x, z, y, n, s) { const p = proj(x, y, z); if (!p) return ""; return `<div class="num" style="left:${p.x}px;top:${p.y}px"><b>${n}</b><span>${s}</span></div>`; }
+function scene(t, items) { items.flat().filter(Boolean).sort((a, b) => b.z - a.z).forEach(i => i.f()); }
+// ---------------------------------------------------------------- sample shots
+const SHOTS = [
+  // hook: the whole field, both armies facing, low over the Pandava side
+  [0, lt => { camera(0, 78 - lt * 4, 66, 0, 0, -6, 44); plain(lt); wash(BIRD, K); wash(VAJRA, PD);
+      scene(lt, [drawArmy(KAU, K, lt), drawArmy(PAN, PD, lt)]); tiltShift(0.18, 0.92, 3); dust(lt, 20); finish(0.7);
+      $("title").innerHTML = `<span class="s">कुरुक्षेत्र · पहला दिन</span><div class="q">पांडवों का<br><b>सबसे बुरा दिन</b></div>`; $("tags").innerHTML = ""; $("cap").innerHTML = ""; }],
+  // 11 vs 7
+  [1, lt => { camera(0, 84, 62, 0, 0, -6, 44); plain(lt); wash(BIRD, K, 0.38); wash(VAJRA, PD, 0.38);
+      scene(lt, [drawArmy(KAU, K, lt), drawArmy(PAN, PD, lt)]); tiltShift(0.12, 0.95, 2); finish(0.7);
+      $("tags").innerHTML = num(0, -22, 9, "11", "अक्षौहिणी") + tag(0, -38, 2, "कौरव", "big") + num(0, 13, 7, "7", "अक्षौहिणी") + tag(13, 14, 0, "पांडव", "big");
+      $("title").innerHTML = ""; $("cap").innerHTML = "<b>ग्यारह</b> के सामने सिर्फ़ <b>सात</b>"; }],
+  // the bird: body, head and wings
+  [2, lt => { camera(0, 80, 18, 0, 0, -21, 48); plain(lt); wash(BIRD, K, 0.3);
+      scene(lt, [drawArmy(KAU, K, lt)]); tiltShift(0.1, 0.95, 2); finish(0.7);
+      $("tags").innerHTML = tag(0, -8, 3, "सिर<small>राजा</small>") + tag(0, -27, 4, "शरीर<small>हाथी</small>") + tag(-18, -17, 3, "पंख<small>घुड़सवार</small>") + tag(18, -17, 3, "पंख<small>घुड़सवार</small>");
+      $("title").innerHTML = ""; $("cap").innerHTML = "भीष्म का <b>पक्षी व्यूह</b>"; }],
+  // Bhishma on his white chariot under the palm banner; Duryodhana on an elephant
+  [3, lt => { camera(1, 30 - lt * 3, 4, 0.5, 0, -18.5, 40); plain(lt); wash(BIRD, K, 0.3);
+      scene(lt, [drawArmy(KAU, K, lt, { hl: "x" }), hero(-2.5, -16, K, lt, { scale: 1.9, who: BHISHMA, palm: 1, dir: 1, pose: "stand" }), hero(3.5, -21, K, lt, { scale: 1.7, who: DURYO, ele: 1, dir: -1 })]);
+      tiltShift(0.04, 0.99, 1); finish(0.75);
+      $("tags").innerHTML = tag(-4, -16, 9, "भीष्म", "big") + tag(3.5, -21, 10, "दुर्योधन");
+      $("title").innerHTML = ""; $("cap").innerHTML = "ताड़ के झंडे के नीचे… <b>भीष्म</b>"; }],
+  // the Vajra: Bhima at the tip, Arjuna with Krishna in the middle
+  [4, lt => { camera(-6, 44, 52, 0, 0, 13, 44); plain(lt); wash(VAJRA, PD, 0.32);
+      scene(lt, [drawArmy(PAN, PD, lt), hero(0, 2.2, PD, lt, { scale: 1.3, who: BHIMA, dir: -1, pose: "raise" }), hero(0.5, 13, PD, lt, { scale: 1.3, who: ARJUNA, flag: "#e8b440", dir: -1 })]);
+      tiltShift(0.12, 0.96, 2); finish(0.7);
+      $("tags").innerHTML = tag(0, 2.2, 4.8, "भीम") + tag(0.5, 13, 5.2, "अर्जुन · कृष्ण") + tag(0, 26, 2.5, "वज्र व्यूह", "big");
+      $("title").innerHTML = ""; $("cap").innerHTML = "अर्जुन का <b>वज्र व्यूह</b>"; }],
+  // the clash: the armies close in, dust rolls over the middle
+  [5, lt => { camera(0, 62, 46, 0, 0, -6, 44); plain(lt); wash(BIRD, K, 0.25, { dz: 5 }); wash(VAJRA, PD, 0.25, { dz: -5 });
+      scene(lt, [drawArmy(KAU, K, lt, { dz: 5 }), drawArmy(PAN, PD, lt, { dz: -5 })]); tiltShift(0.15, 0.95, 2);
+      for (let i = 0; i < 14; i++) { const p = proj(-24 + i * 3.7, 0, -3 + Math.sin(i * 2.3) * 2); if (p) { const r = p.k * (6 + (i % 3) * 2); const g = c.createRadialGradient(p.x, p.y - r * 0.3, 0, p.x, p.y - r * 0.3, r); g.addColorStop(0, "rgba(236,206,160,.85)"); g.addColorStop(1, "rgba(236,206,160,0)"); c.fillStyle = g; c.fillRect(p.x - r, p.y - r * 1.3, 2 * r, 2 * r); } }
+      dust(lt, 60, "240,215,170"); finish(0.7);
+      $("tags").innerHTML = ""; $("title").innerHTML = ""; $("cap").innerHTML = "शंख बजे… और सेनाएँ <b>भिड़ गईं</b>"; }],
+];
+function render(t) { const i = SHOTS.reduce((k, s, j) => t >= s[0] ? j : k, 0); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H); c.filter = "none"; SHOTS[i][1](t - SHOTS[i][0]); }
+window.render = render; window.DURATION = 6; window.READY = document.fonts.ready;
+</script>
+</body>
+</html>
