@@ -2,11 +2,11 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<title>महाभारत युद्ध: 18 दिन (YouTube 16:9), sample frames</title>
+<title>महाभारत युद्ध: 18 दिन (YouTube 16:9)</title>
 <!-- 16:9 long video (960x540 page -> 1920x1080). "Map + miniature": the war-table battlefield (lib/wartable.js) for formations and moves,
      parchment miniature scenes (figure() from lib/parchment.js) for the big moments, Jyotirlinga-style overlays:
      day counter top-right, commander card top-left, 18-day tracker bottom-right, captions centred low (2-3 words, spoken word gold).
-     Sample shots: t in [0,1) intro, [1,2) day card, [2,3) day 3 map, [3,4) day 3: Krishna with the chakra. -->
+     Shots and the director: lib/maha18.js (timed from voiceover/mahabharata-18days/mahabharata-18days-timeline.json). The owner's AI images: assets/mahabharata/ai/NN.jpg. -->
 <style>
   @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
   html, body { margin: 0; background: #111; }
@@ -51,6 +51,15 @@
   #daycard .vs small { display: block; font-size: 15px; color: #5a3a1a; }
   #daycard .vs .k { color: #8a1a1a; text-align: left; } #daycard .vs .p { color: #0e5a5a; text-align: right; }
   #daycard .vs em { font-style: normal; font-size: 30px; color: #b0201e; }
+  .tg.sm { font-size: 15px; padding: 1px 9px 0; }
+  .tg.dim { opacity: .5; filter: grayscale(1); }
+  .tg.k { color: #8a1a1a; } .tg.p { color: #0e5a5a; border-color: #0e5a5a; }
+  .tg .num { display: block; font-size: 40px; line-height: 1.05; }
+  .tg.num2 { font-size: 30px; transform: translate(-50%, 0); }
+  .tg.memo { transform: none; background: #2a1a10; color: #f2e0b0; border-color: #f2c14a; font-size: 16px; }
+  #daycard .hl { margin-top: 8px; font-size: 21px; font-weight: 800; color: #b0201e; }
+  #stamp { left: 0; right: 0; top: 190px; text-align: center; }
+  #stamp span { display: inline-block; padding: 4px 22px 0; border: 5px solid #b0201e; border-radius: 8px; color: #b0201e; background: rgba(251,236,196,.92); font-weight: 800; font-size: 46px; transform: rotate(-6deg); box-shadow: 0 8px 20px rgba(0,0,0,.5); }
   .clean .ov { visibility: hidden; }
 </style>
 </head>
@@ -63,6 +72,7 @@
   <div class="ov" id="daycard"></div>
   <div class="ov" id="card"></div>
   <div class="ov" id="count"><div class="nm"><span></span><i></i></div><div class="num"><b></b><small>/ 18</small></div></div>
+  <div class="ov" id="stamp"></div>
   <div class="ov" id="cap"></div>
 </div>
 <script>window.PW = 960; window.PH = 540;</script>
@@ -101,7 +111,7 @@ function tag(x, z, y, html, cls = "") { const p = proj(x, y || 0, z); if (!p) re
 function ui(o) { $("count").style.opacity = o.day ? 1 : 0; if (o.day) { $("count").querySelector("b").textContent = o.day; $("count").querySelector("span").textContent = "दिन " + o.day; $("count").querySelector("i").textContent = o.sub || ""; }
   $("card").style.opacity = o.card ? 1 : 0; if (o.card) $("card").innerHTML = o.card;
   $("cap").innerHTML = o.cap || ""; $("title").innerHTML = o.title || ""; $("daycard").style.opacity = o.daycard ? 1 : 0; if (o.daycard) $("daycard").innerHTML = o.daycard;
-  $("tags").innerHTML = o.tags || ""; mini(o.day || 0, o.t || 0, o.miniOn); }
+  $("tags").innerHTML = o.tags || ""; mini(o.miniDay || o.day || 0, o.t || 0, o.miniOn); }
 function mini(day, t, on) { const m = $("mini"), g = m.getContext("2d"); g.clearRect(0, 0, 300, 150); m.style.opacity = on ? 1 : 0; if (!on) return;
   g.fillStyle = "rgba(40,16,4,.72)"; g.beginPath(); g.roundRect(2, 2, 296, 146, 18); g.fill(); g.strokeStyle = "#f2c14a"; g.lineWidth = 3; g.stroke();
   g.font = "800 22px 'Baloo 2'"; g.fillStyle = "#fbecc4"; g.textAlign = "center"; g.fillText("18 दिन", 150, 34);
@@ -121,48 +131,7 @@ function halo(x, y, r, t) { glow(x, y, r * 2.2, "rgba(255,220,130,A)", 0.45); c.
 const KRISHNA = { dress: "#f2c22a", lower: "#e8a020", crown: "mukut", plume: "#2a8a6a", skin: "#3f6eb8" };
 const ARJUNA = { dress: "#e8dcc0", lower: "#2f6a8a", crown: "mukut", skin: "#a87048", plume: "#d6a63a" };
 const BHISHMA = { dress: "#f0ebe0", lower: "#e6dccb", crown: "bun", beard: "#f2ede4", skin: "#c88a5c", hair: false };
-// ---------------------------------------------------------------- sample shots
-const SHOTS = [
-  // intro: the two hosts at golden hour, sun on the horizon, hook title
-  // hook: [0, .5) the hosts at sunrise "40 लाख लड़े"; [.5, 1) the same field at dusk, empty and smoking, ten survivors lit gold "कौन थे वो 10?"
-  [0, lt => { if (lt < 0.5) { camera(0, 15 + lt * 2, 30, 0, 3, -40, 44); plain(lt); const hy = proj(0, 0, -400).y;
-      GR.sky(lt, hy, { sx: W * 0.5, sy: hy - 6 }); GR.hills(hy, lt);
-      GR.farHost(hy, proj(0, 0, -92).y, K, { rows: 16, s0: 0.8, s1: 5, banners: 60, t: lt }); GR.dustCols(lt, hy, 5);
-      scene(lt, [drawArmy(HOST_K, K, lt), drawArmy(HOST_P, PD, lt, { fadeNear: 10 }), BANNERS.map(([x, z, side]) => { const p = proj(x, 0, z); if (!p) return null; return { z: p.z - 0.02, f: () => banner(p.x, p.y, p.k, side, lt + x) }; })]);
-      tiltShift(0.2, 0.9, 2); dust(lt, 40); GR.grade(); finish(0.6); }
-    else { camera(-1 + lt * 1.5, 2.8, 6, 0, 1.6, -30, 44); plain(lt); const hy = proj(0, 0, -400).y;
-      GR.sky(lt, hy, { sx: W * 0.3, sy: hy + 6, top: "#1a1028", mid: "#7a2e2a", low: "#e0864a", sunR: 22 }); GR.hills(hy, lt);
-      { const gd = c.createLinearGradient(0, hy, 0, H); gd.addColorStop(0, "rgba(60,24,20,.35)"); gd.addColorStop(1, "rgba(30,10,8,.75)"); c.fillStyle = gd; c.fillRect(0, hy, W, H - hy); } wreck(lt); smoke(lt, hy);
-      SURV.forEach(([x, z, o]) => { const p = proj(x * 0.62 - 0.6, 0, z); glow(p.x, p.y - p.k * 1.0, p.k * 1.6, "rgba(255,210,120,A)", 0.3); figure(p.x, p.y, p.k * 1.9, Object.assign({ t: lt, sad: 1, rich: 1 }, o)); });
-      tiltShift(0.15, 0.95, 2); dust(lt, 30, "255,190,140"); GR.grade({ bloom: 0.35 }); finish(0.75); }
-    ui({ title: `<span class="s">महाभारत · 18 दिन</span><div class="q">40 लाख लड़े…<br><b>बचे सिर्फ़ 10</b></div>` + (lt >= 0.5 ? `<div class="q2">कौन थे वो 10?</div>` : "") }); }],
-  // day card over the blurred map of the day
-  [1, lt => { camera(0, 70, 44, 0, 0, -6, 46); plain(lt); wash(GARUDA, K); wash(ARDHA, PD); scene(lt, [drawArmy(KAU3, K, lt), drawArmy(PAN3, PD, lt)]);
-      c.save(); c.filter = "blur(5px) brightness(.7)"; c.drawImage(cv, 0, 0, 1920, 1080, 0, 0, W, H); c.restore(); GR.grade(); finish(0.8);
-      ui({ daycard: `<div class="d">कुरुक्षेत्र</div><div class="n">दिन 3</div><div class="vs"><div class="k">भीष्म<small>गरुड़ व्यूह</small></div><em>⚔</em><div class="p">धृष्टद्युम्न<small>अर्धचंद्र व्यूह</small></div></div>`, day: 3, sub: "गरुड़ बनाम अर्धचंद्र", miniOn: 1, t: lt }); }],
-  // day 3 on the map: Garuda against the half moon
-  [2, lt => { camera(-6 + lt * 4, 34, 50, 0, 0, -18, 46); plain(lt); const hy = proj(0, 0, -400).y; GR.sky(lt, hy, { sx: W * 0.62, sy: hy - 4, sunR: 18 }); GR.hills(hy, lt); wash(GARUDA, K); wash(ARDHA, PD); scene(lt, [drawArmy(KAU3, K, lt), drawArmy(PAN3, PD, lt)]); tiltShift(0.12, 0.95, 2);
-      for (let i = 0; i < 3; i++) glow(((i * 400 + lt * 20) % (W + 400)) - 200, 120 + i * 150, 220, "rgba(40,20,30,A)", 0.18); dust(lt, 20); GR.grade(); finish(0.6);
-      ui({ day: 3, sub: "गरुड़ बनाम अर्धचंद्र", card: `<i>सेनापति</i><br><span class="k">भीष्म</span> · <span class="p">धृष्टद्युम्न</span>`, miniOn: 1, t: lt,
-        tags: tag(0, -34, 3, "गरुड़ व्यूह", "big") + tag(-21, 10, 1, "अर्धचंद्र व्यूह", "big"), cap: "भीष्म ने बनाया <b>गरुड़</b> व्यूह" }); }],
-  // day 3: Krishna leaps down with the chakra, Bhishma folds his hands, Arjuna holds his feet
-  [3, lt => { camera(0, 5, 24, 0, 2, -20, 40); const gy = 420, hy = 300;
-      GR.sky(lt, hy, { sx: W * 0.7, sy: hy - 40, sunR: 26 }); GR.hills(hy, lt); GR.vultures(lt, 4, W * 0.3, 60, 60);
-      const gg = c.createLinearGradient(0, hy, 0, H); gg.addColorStop(0, "#d8a870"); gg.addColorStop(1, "#8a5a30"); c.fillStyle = gg; c.fillRect(0, hy, W, H - hy);
-      GR.farHost(hy, gy - 40, K, { rows: 12, s0: 0.8, s1: 4.5, banners: 40, t: lt, x0: 520 }); GR.farHost(hy, gy - 40, PD, { rows: 12, s0: 0.8, s1: 4.5, banners: 24, t: lt, x1: 420 });
-      GR.dustCols(lt, hy, 4); c.save(); c.filter = "blur(2.5px)"; c.drawImage(cv, 0, 0, 1920, 1080, 0, 0, W, H); c.restore();
-      const sh = c.createLinearGradient(0, gy - 50, 0, H); sh.addColorStop(0, "rgba(120,70,30,0)"); sh.addColorStop(1, "rgba(70,34,12,.6)"); c.fillStyle = sh; c.fillRect(0, gy - 50, W, H);
-      chariot(800, gy, 70, { dir: -1, t: lt, who: (cx, cy) => figure(cx, cy + 10, 150, Object.assign({ dir: 1, pose: "namaste", rich: 1, scarf: "#e8dcc0", t: lt }, BHISHMA)) });
-      const kx = 480 + Math.sin(lt * 2) * 4; glow(kx + 20, gy - 200, 230, "rgba(120,170,255,A)", 0.25); halo(kx + 6, gy - 262, 30, lt);
-      figure(kx, gy, 300, Object.assign({ dir: 1, pose: "raise", walk: lt * 6, lean: 0.12, rich: 1, mala: "#e8f0d0", border: "#b0201e", t: lt }, KRISHNA));
-      chakra(kx + 52, gy - 330, 24, lt, [[kx + 20, gy - 320], [kx + 34, gy - 326]]);
-      figure(320, gy, 250, Object.assign({ dir: 1, kneel: 1, pose: "plead", lean: 0.2, rich: 1, kavach: 1, t: lt }, ARJUNA));
-      dust(lt, 30); GR.grade({ bloom: 0.35 }); finish(0.7);
-      ui({ day: 3, sub: "गरुड़ बनाम अर्धचंद्र", card: `<i>दिन 3</i><br>कृष्ण की कसम`, miniOn: 1, t: lt, cap: "हाथ में <b>सुदर्शन</b> चक्र" }); }],
-];
-const BIRD_K = [[0, 0]];
-function render(t) { const i = SHOTS.reduce((k, s, j) => t >= s[0] ? j : k, 0); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H); c.filter = "none"; SHOTS[i][1](t - SHOTS[i][0]); }
-window.render = render; window.DURATION = 4; window.READY = document.fonts.ready;
 </script>
+<script src="lib/maha18.js"></script>
 </body>
 </html>
