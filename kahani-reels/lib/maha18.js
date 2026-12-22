@@ -6,7 +6,7 @@
 const Q = new URLSearchParams(location.search);
 if (Q.get("clean")) document.getElementById("stage").classList.add("clean");
 const IMG = {};
-const HD = new URLSearchParams(location.search).get("hd") || "o";
+const HD = new URLSearchParams(location.search).get("hd") || "a";
 const HOOKS = {
   o: `<span class="tag">महाभारत</span><div class="l1">दुनिया का</div><div class="l2">सबसे बड़ा युद्ध</div>`,
   a: `<div class="ga">महाभारत</div><div class="rule"><i></i><b>✦</b><i></i></div><div class="sub">दुनिया का सबसे बड़ा युद्ध</div>`,
@@ -457,8 +457,8 @@ function build() {
   X(220, 0, I(20, [0.82, 0.35, 2.2], [0.82, 0.32, 2.6], { fx: ["dust"], card: ["कौरवों की तरफ़", "3"] }));
   X(221, 0, I(20, [0.5, 0.5, 1.15], [0.5, 0.5, 1.0], { fx: ["dust", "emb"], card: ["40 लाख में से", "सिर्फ़ 10"] }));
   X(222, 0, I(20, [0.5, 0.45, 1.3], [0.5, 0.5, 1.02], { dusk: 1, fx: ["dust", "emb"], card: ["राजा बने", "युधिष्ठिर"] }));
-  X(223, 0, HOST({ mood: "dusk", cam: [[0, 13, 30, 0, 3, -40], [0, 12, 26, 0, 3, -40]], ui: { title: `<div class="l1">इस युद्ध का असली विजेता</div><div class="l2">कौन था?</div>`, hook: 1, nocap: 1 } }));
-  X(224, 0, HOST({ mood: "dusk", cam: [[0, 12, 26, 0, 3, -40], [0, 11, 22, 0, 3, -40]], ui: { title: `<div class="l1">कमेंट में लिखिए</div><div class="l2">आपका जवाब</div><div class="q2">सब्सक्राइब करें 🔔</div>`, hook: 1, nocap: 1 } }));
+  X(223, 0, HOST({ mood: "dusk", cam: [[0, 13, 30, 0, 3, -40], [0, 12, 26, 0, 3, -40]], ui: { title: `<div class="sub">इस युद्ध का असली विजेता</div><div class="rule"><i></i><b>✦</b><i></i></div><div class="ga">कौन था?</div>`, hook: 1, nocap: 1 } }));
+  X(224, 0, HOST({ mood: "dusk", cam: [[0, 12, 26, 0, 3, -40], [0, 11, 22, 0, 3, -40]], ui: { title: `<div class="sub">कमेंट में लिखिए</div><div class="rule"><i></i><b>✦</b><i></i></div><div class="ga">आपका जवाब</div><div class="q2">सब्सक्राइब करें 🔔</div>`, hook: 1, nocap: 1 } }));
   L.sort((a, b) => a[0] - b[0]); SHOTS = L; DUR = TL.duration + 2.5;
   // day of each shot: the last day card so far
   let d = 0; SHOTS.forEach(s => { if (s[2]) d = s[2]; s[3] = s[0] < A(18) ? 0 : d; });
