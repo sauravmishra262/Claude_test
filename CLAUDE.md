@@ -72,6 +72,7 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
 ## Sharing
 - SendUserFile limit is 400 MB, so keep the final video around 3.4 Mb/s (about 263 MB for 9:41).
 - Don't name the model in commits or files.
+- The 400 MB cap is the chat's file-sending limit, not a setting the owner can change. For an 18-min video keep the total near 2.7 Mb/s (2.5M video + 160k audio = 366 MB). This session cannot create GitHub releases (403), and the repo `sauravmishra262/Claude_test` is **public**, so everything pushed (voices, AI images, samples) is visible to anyone; the owner was told (Dec 2026). A higher-quality file would need splitting into parts the owner joins on their computer; the owner declined that.
 
 ## Vertical 3D reels (mythological short reels)
 - `kahani-reels/hanuman-lanka.html` (3 parts via `?part=1|2|3`) is built from `tools/hanuman/story.js` + the engine in `myth-kacha.html` by `python3 tools/hanuman/build.py`; edit story.js, then rebuild. Before the voice exists, `tools/plan_timeline.py` writes a provisional timeline from the script lines.
