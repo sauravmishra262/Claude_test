@@ -149,7 +149,7 @@ ir = rng.standard_normal(int(2.2 * SR)) * np.exp(-tt(2.2) / 0.6); ir /= np.sqrt(
 bed = 0.72 * bed + 0.28 * fftconvolve(bed, ir)[:n]
 fade = np.ones(n); f = int(3 * SR); fade[-f:] = np.linspace(1, 0, f); bed *= fade
 bed = np.tanh(bed * 1.3) / 1.3
-bed *= 0.16 / np.sqrt(np.mean(bed ** 2))       # same loudness target as the old bed
+bed *= 0.085 / np.sqrt(np.mean(bed ** 2))       # a little above the old soft bed (0.07 rms)
 bed = np.clip(bed, -0.98, 0.98)
 with wave.open(out, "wb") as wv:
     wv.setnchannels(2); wv.setsampwidth(2); wv.setframerate(SR)
