@@ -47,7 +47,7 @@ const INK = "#2e1608";
 const PAL = { rust: "#b4462a", orange: "#d47a2c", gold: "#d6a63a", purple: "#5c3c6c", maroon: "#7a2a2a" };
 
 // ---------------- camera: ground plane y = 0, metres
-let CAM = null;
+let CAM = null, FT = 0;
 function camera(px, py, pz, tx, ty, tz, fov = 50) {
   let fx = tx - px, fy = ty - py, fz = tz - pz; const fl = Math.hypot(fx, fy, fz); fx /= fl; fy /= fl; fz /= fl;
   let rx = -fz, rz = fx; const rl = Math.hypot(rx, rz); rx /= rl; rz /= rl;          // right = forward x up
@@ -112,7 +112,7 @@ function drawSoldiers(list, t, dim = 0) {
 
 // ---------------- slim miniature figures (side view, profile face, one almond eye)
 function figure(x, y, h, o = {}) {   // (x, y) = feet on the ground, h = height in px; o.dir = 1 faces right
-  const d = o.dir || 1, u = h / 7; c.save(); c.translate(x, y); c.scale(d, 1); c.lineJoin = "round"; c.lineCap = "round"; c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09);
+  const d = o.dir || 1, u = h / 7, ph = (o.ph ?? x * 0.031), live = o.still ? 0 : 1, sw = live * Math.sin(FT * 5.2 + ph) * 0.16; c.save(); c.translate(x, y - live * Math.abs(Math.sin(FT * 3.1 + ph)) * u * 0.07); c.scale(d, 1); c.lineJoin = "round"; c.lineCap = "round"; c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09);
   const skin = o.skin || "#c8865a", dress = o.dress || "#2f8a8a", lower = o.lower || "#e8c870";
   // legs + dhoti
   c.fillStyle = skin; c.fillRect(-u * 0.32, -u * 1.4, u * 0.22, u * 1.4); c.fillRect(u * 0.12, -u * 1.4, u * 0.22, u * 1.4);
@@ -128,15 +128,15 @@ function figure(x, y, h, o = {}) {   // (x, y) = feet on the ground, h = height 
   // arms
   const arm = (sx, sy, ang, len) => { c.save(); c.translate(sx, sy); c.rotate(ang); c.fillStyle = skin; c.beginPath(); c.roundRect(-u * 0.13, 0, u * 0.26, len, u * 0.12); c.fill(); c.stroke(); c.fillStyle = "#e8b440"; c.fillRect(-u * 0.15, len * 0.75, u * 0.3, u * 0.14); c.restore(); };
   const pose = o.pose || "stand";
-  if (pose === "bow") { arm(u * 0.1, -u * 5.4, -1.45, u * 1.9); arm(-u * 0.2, -u * 5.4, -1.75, u * 1.4); c.strokeStyle = "#6a3a1a"; c.lineWidth = u * 0.16; c.beginPath(); c.arc(u * 1.9, -u * 5.2, u * 1.6, -1.35, 1.35); c.stroke(); c.strokeStyle = "rgba(255,240,200,.9)"; c.lineWidth = u * 0.05; c.beginPath(); c.moveTo(u * 1.9 + Math.cos(-1.35) * u * 1.6, -u * 5.2 + Math.sin(-1.35) * u * 1.6); c.lineTo(u * 0.4, -u * 5.2); c.lineTo(u * 1.9 + Math.cos(1.35) * u * 1.6, -u * 5.2 + Math.sin(1.35) * u * 1.6); c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09); }
+  if (pose === "bow") { const dr = live * (0.5 + 0.5 * Math.sin(FT * 4 + ph)); arm(u * 0.1, -u * 5.4, -1.45, u * 1.9); arm(-u * 0.2, -u * 5.4, -1.75 - dr * 0.25, u * (1.4 - dr * 0.25)); c.strokeStyle = "#6a3a1a"; c.lineWidth = u * 0.16; c.beginPath(); c.arc(u * 1.9, -u * 5.2, u * 1.6, -1.35, 1.35); c.stroke(); c.strokeStyle = "rgba(255,240,200,.9)"; c.lineWidth = u * 0.05; c.beginPath(); c.moveTo(u * 1.9 + Math.cos(-1.35) * u * 1.6, -u * 5.2 + Math.sin(-1.35) * u * 1.6); c.lineTo(u * 0.4, -u * 5.2); c.lineTo(u * 1.9 + Math.cos(1.35) * u * 1.6, -u * 5.2 + Math.sin(1.35) * u * 1.6); c.stroke(); c.strokeStyle = INK; c.lineWidth = Math.max(1, u * 0.09); }
   else if (pose === "belly") { arm(u * 0.25, -u * 5.4, -0.75, u * 1.55); arm(-u * 0.3, -u * 5.4, -0.25, u * 1.6); }
-  else if (pose === "block") { arm(u * 0.3, -u * 5.4, -1.62, u * 2.1); arm(-u * 0.3, -u * 5.4, 1.62, u * 2.1); }
+  else if (pose === "block") { arm(u * 0.3, -u * 5.4, -1.62 + sw, u * 2.1); arm(-u * 0.3, -u * 5.4, 1.62 - sw, u * 2.1); }
   else if (pose === "lift") { arm(u * 0.3, -u * 5.4, -2.85, u * 2.0); arm(-u * 0.3, -u * 5.4, 2.85, u * 2.0); }
-  else if (pose === "raise") { arm(u * 0.25, -u * 5.4, -2.7, u * 2.0); arm(-u * 0.3, -u * 5.4, 0.15, u * 1.8); }
-  else if (pose === "point") { arm(u * 0.25, -u * 5.4, -1.35, u * 2.0); arm(-u * 0.3, -u * 5.4, 0.1, u * 1.8); }
-  else { arm(u * 0.35, -u * 5.4, -0.12, u * 1.9); arm(-u * 0.35, -u * 5.4, 0.15, u * 1.8); }
+  else if (pose === "raise") { arm(u * 0.25, -u * 5.4, -2.7 + sw * 1.4, u * 2.0); arm(-u * 0.3, -u * 5.4, 0.15, u * 1.8); }
+  else if (pose === "point") { arm(u * 0.25, -u * 5.4, -1.35 + sw * 0.8, u * 2.0); arm(-u * 0.3, -u * 5.4, 0.1, u * 1.8); }
+  else { arm(u * 0.35, -u * 5.4, -0.12 - sw * 0.6, u * 1.9); arm(-u * 0.35, -u * 5.4, 0.15 + sw * 0.6, u * 1.8); }
   // head in profile: nose, one almond eye, beard or not, long hair, crown
-  const hx = u * 0.05, hy = -u * 6.35, hr = u * 0.5;
+  const hs = o.head ?? 1.22, hx = u * 0.05, hr = u * 0.5 * hs, hy = -u * 5.85 - hr;
   if (o.hair !== false) { c.fillStyle = o.hairCol || "#1e120c"; c.beginPath(); c.moveTo(hx - hr * 0.6, hy - hr * 0.6); c.quadraticCurveTo(hx - hr * 1.6, hy + hr * 0.6, hx - hr * 0.9, hy + hr * 2.0); c.lineTo(hx - hr * 0.2, hy + hr * 0.6); c.closePath(); c.fill(); }
   c.fillStyle = skin; c.beginPath(); c.moveTo(hx - hr, hy); c.arc(hx, hy, hr, Math.PI, 0.2); c.lineTo(hx + hr * 1.12, hy + hr * 0.15); c.lineTo(hx + hr * 0.92, hy + hr * 0.35);
   c.quadraticCurveTo(hx + hr * 0.95, hy + hr * 0.9, hx + hr * 0.2, hy + hr * 1.05); c.quadraticCurveTo(hx - hr * 0.8, hy + hr * 0.95, hx - hr, hy); c.closePath(); c.fill(); c.stroke();
@@ -262,6 +262,36 @@ const wideRings = (lt, o = {}) => { const a = lt * 0.05; camera(Math.sin(a) * 6,
 const moonField = (lt, mx, my, mr, dusk = 1) => { camera(0, 6 + lt * 0.3, 44, 0, 3, 0, 46); skyGround(dusk ? ["#1a1030", "#5a2a4a", "#c86a3a", "#f0a860"] : ["#0e0c24", "#2a2050", "#5a3a5a"], 1);
   moon(mx, my, mr); drawSoldiers(rings(lt, { gap: 0 }), lt, 0.35); tiltShift(0.0, 0.7, 2); dust(lt, 20, "255,235,200"); finish(0.85); };
 
+// ================================================================== the chakravyuh WORLD (reference-style: one continuous scene, the camera flies, the story happens inside it)
+// formation with rotating maze gaps (gap 0..1), a V-shaped breach at the front (breach 0..1) and rings appearing one by one (appear 0..1)
+function rings2(t, st) { const L = [], br = st.breach || 0, gap = st.gap ?? 1, rot = st.rot ?? 0.04 * t, app = st.appear ?? 1;
+  RINGS.forEach(([r, col], i) => { if (i >= app * RINGS.length + 0.001) return; const gapA = Math.PI / 2 + (i % 2 ? 1 : -1) * (i * 0.32 + rot * (1 - i * 0.06)), gapW = 0.42 * 5.5 / r * gap;
+    for (const dr of [0, 0.85]) { const R = r + dr, n = Math.floor(2 * Math.PI * R / 0.95); for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2 + (i % 2 ? 1 : -1) * rot * (1 - i * 0.06);
+      const d = Math.abs(((a - gapA) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); if (d < gapW && i < RINGS.length - 1) continue;
+      let x = Math.cos(a) * R, z = Math.sin(a) * R; if (st.ring0Push && i < 2) { const f = 1 + st.ring0Push * 0.35 * (1 - i * 0.5); x *= f; z *= f; }
+      if (br > 0 && z > 0) { const hw = br * (0.7 + (R - 5.5) * 0.2); if (Math.abs(x) < hw) continue; if (Math.abs(x) < hw + 1.4) x += Math.sign(x) * 0.5 * br; }
+      L.push([x, z, col]); } } });
+  return L; }
+function pandavaArmy() { const L = []; for (let r = 0; r < 4; r++) for (let x = -13; x <= 13; x += 0.95) { if (Math.abs(x) < 4.4) continue; L.push([x + (r % 2) * 0.45, 24.2 + r * 0.9, r % 2 ? "maroon" : "orange", (Math.round(x / 0.95) + r) % 4 === 0]); } return L; }
+// actors: [x, z, kind, opts]; kind "fig" | "car" (chariot with rider) ; everything is depth-sorted together
+function world(t, st) { camera(...st.cam); c.fillStyle = "#c8904a"; c.fillRect(0, 0, W, H); groundFill(); hazeTop(0, st.haze ?? 200);
+  const ops = [];
+  for (const [x, z, col] of rings2(t, st)) { const p = proj(x, 0, z); if (p && p.x > -60 && p.x < 600 && p.y > -40 && p.y < 1100) ops.push([p.z, () => { const h = p.k * 1.95, w = h * 64 / 140, bob = Math.sin(t * 3 + x + z) * h * 0.012; c.drawImage(SPR[col], p.x - w / 2, p.y - h + bob, w, h); }]); }
+  if (st.pand) for (const [x, z, col, flag] of pandavaArmy()) { const p = proj(x, 0, z); if (p && p.x > -60 && p.x < 600 && p.y > -40 && p.y < 1200) ops.push([p.z, () => { const h = p.k * 1.95, w = h * 64 / 140; c.drawImage(SPR[col], p.x - w / 2, p.y - h, w, h);
+      if (flag) { c.strokeStyle = INK; c.lineWidth = Math.max(1, p.k * 0.05); c.beginPath(); c.moveTo(p.x + w * 0.3, p.y - h); c.lineTo(p.x + w * 0.3, p.y - h * 1.7); c.stroke(); c.fillStyle = (x * 7 | 0) % 2 ? "#c8302a" : "#e8b440"; c.beginPath(); c.moveTo(p.x + w * 0.3, p.y - h * 1.7); c.lineTo(p.x + w * 0.3 + h * 0.38, p.y - h * 1.6 + Math.sin(t * 6 + x) * h * 0.04); c.lineTo(p.x + w * 0.3, p.y - h * 1.48); c.closePath(); c.fill(); c.stroke(); } }]); }
+  for (const [x, z, kind, o] of st.actors || []) { const p = proj(x, 0, z); if (!p) continue; ops.push([p.z - 0.01, () => {
+      c.fillStyle = "rgba(40,16,4,.28)"; c.beginPath(); c.ellipse(p.x, p.y, p.k * (kind === "car" ? 1.6 : 0.55), p.k * 0.16, 0, 0, 7); c.fill();
+      if (o.glow) glow(p.x, p.y - p.k, p.k * 3, "rgba(255,230,160,A)", o.glow);
+      if (kind === "car") chariot(p.x + (o.dir || 1) * -p.k * 0.6, p.y, p.k, { dir: o.dir || 1, flag: o.flag || "#2f9a9a", t: o.run ? t * 2.5 : 0, who: (cx, cy) => figure(cx, cy, p.k * 1.9, Object.assign({ pose: o.pose || "bow" }, o.who)) });
+      else { figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: o.pose || "stand", dir: o.dir || 1 }, o.who)); if (o.gada) gada(p.x - p.k * 0.45 * (o.dir || 1), p.y, p.k * 1.1, -0.25 * (o.dir || 1)); } }]); }
+  ops.sort((a, b) => b[0] - a[0]); for (const [, f] of ops) f();
+  if (st.after) st.after();
+  tiltShift(st.ts?.[0] ?? 0.3, st.ts?.[1] ?? 0.95, st.ts?.[2] ?? 4); dust(t, 30); finish(0.8); }
+const camL = (A, B, k) => A.map((v, i) => lerp(v, B[i], ease(clamp(k))));
+// world segments: the camera moves from A to B over the segment, so consecutive segments join without a cut
+const WS = (a, b, A, Bc, stf) => [a, lt => { const k = lt / Math.max(0.01, b() - a); const st = stf(lt, k); st.cam = camL(A, Bc, k); world(lt + a, st); }];
+const FRONT = (x0 = 0) => [x0 + 2.0, 3.4, 37.5, x0 + 0.4, 1.5, 24, 44];
+const grp = (abhiPose = "stand", extra = {}) => [[-3.3, 25.9, "fig", { who: YUDH, pose: extra.yudh || "stand", dir: 1 }], [-2.0, 26.5, "fig", { who: BHIM, pose: extra.bhim || "stand", dir: 1, gada: 1 }], [1.0, 25.8, "car", { who: ABHI, pose: abhiPose, dir: -1, glow: 0.3 }]];
 // v2 FAST: one shot per spoken sentence (44), long sentences split once; every shot moves (global push-in + punch at each cut, see render())
 const ring6 = (lt, rr, pose = "raise", camT = 1) => { camera(Math.sin(lt * 0.35) * 2.2, 15 - camT * lt * 0.5, 13 + lt * 0.2, 0, 0, -1.8, 46); groundFill(); hazeTop(0, 110);
   drawSoldiers(rings(lt, { gap: 0 }), lt, 0.05); glow(proj(0, 0, 0).x, proj(0, 0, 0).y - 30, 190, "rgba(255,225,150,A)", 0.55);
@@ -294,37 +324,46 @@ const wordTag = (i, lt, list) => { const w = TL.paras[i].subs.flatMap(s => s.wor
 
 const SHOTDEFS = () => [
   [0, lt => { ruleHook(lt); TX = { hook: HOOK }; }],
-  [B(3), lt => { camera(0, 3.2 + lt * 0.6, 30 - lt * 1.2, 0, 2.2, 0, 46); const hy = skyGround(["#3a1a30", "#c85a3a", "#ffb060", "#ffe0a0"]); sun(270, hy + 10 - lt * 8, 34);
-      drawSoldiers(lines(3, 8, -30, 30, "gold").concat(lines(3, -6, -30, 30, "purple")), lt); tiltShift(0.35, 0.92, 3); dust(lt); finish(0.8); TX = { tag: "युद्ध का 13वाँ दिन", src: "महाभारत · द्रोण पर्व" }; }],
-  [B(4), lt => { camera(-3 + lt * 0.8, 3.0, 26, 0, 1.4, 0, 46); groundFill(); hazeTop(0, 260); drawSoldiers(rings(lt, { appear: clamp(0.15 + lt / 1.2) }), lt); tiltShift(0.3, 0.98, 4);
-      const p = proj(-1.6, 0, 19.8); c.fillStyle = "rgba(40,16,4,.3)"; c.beginPath(); c.ellipse(p.x, p.y, p.k * 0.6, p.k * 0.15, 0, 0, 7); c.fill(); figure(p.x, p.y, p.k * 1.9, Object.assign({ pose: "point", dir: 1 }, DRONA)); dust(lt); finish(0.8); TX = { tag: "चक्रव्यूह", card: ["द्रोणाचार्य", "कौरव सेनापति"] }; }],
-  [B(5), lt => { const a = lt * 0.12; camera(Math.sin(a) * 8, 42 - lt * 3, 14 + Math.cos(a) * 4, 0, 0, 1, 50); groundFill(); drawSoldiers(rings(lt, { rot: lt * 0.25 }), lt); tiltShift(0.15, 0.9, 5); dust(lt, 25); finish(); TX = { tag: "7 घूमते घेरे" }; }],
-  [T(5, 0.62), lt => { near(lt, [[0.6, 2.8, KARNA, "bow", -1]], [-0.4, 2.2, 8.8, 0.3, 1.6, 0]); TX = { tag: "हर मोड़ पर महारथी" }; }],
-  [B(6), lt => { wideRings(lt, { gate: 1 - ease(seg(lt, 0.6, 1.2)) }); const k = ease(seg(lt, 0, 1.0)), p = proj(0, 0, lerp(21, 10, k)); glow(p.x, p.y - 8, 40, "rgba(255,245,200,A)", 1); tiltShift(0.22, 0.86, 5); finish(); TX = { tag: "फँस गया" }; }],
-  [B(7), lt => { near(lt, [[0.2, 4.6, ARJ, "bow", 1]], [0.5, 1.9, 9.3, 0.3, 1.6, 0]); TX = { tag: "सिर्फ़ अर्जुन", card: ["अर्जुन", "अभिमन्यु के पिता"] }; }],
-  [B(8), lt => { camera(-3 - lt * 0.8, 3.5 + lt * 0.5, 13 + lt * 0.8, -6.5, 1.2, 3, 46); skyGround(["#6a3a2a", "#c8804a", "#e8b070"]);
-      drawSoldiers(lines(4, -4, -18, -2, "maroon"), lt); glow(proj(-6, 1, 3).x, proj(-6, 1, 3).y, 120, "rgba(255,220,170,A)", 0.5); heroOnChariot(-7, 4, ARJ, lt, "bow", 1, "#e8b440"); arrowsFly(lt, proj(-6, 2, 4).x, proj(-6, 2, 4).y, proj(-10, 1, -4).x, proj(-10, 1, -4).y, 5);
-      tiltShift(0.3, 0.95, 3); dust(lt, 60, "240,200,150"); finish(0.85); TX = { tag: "संशप्तक" }; }],
-  [T(8, 0.55), lt => { camera(6 + lt * 1.5, 30, 40, 6, 0, -2, 50); groundFill(); drawSoldiers(rings(lt).map(([x, z, col]) => [x + 10, z, col]), lt); const p = proj(-22 - lt * 3, 0, -6); if (p) { glow(p.x, p.y, 50, "rgba(255,230,160,A)", 0.9); chariot(p.x, p.y, p.k * 2.2, { dir: -1, flag: "#e8b440", t: lt }); }
-      tiltShift(0.2, 0.9, 4); finish(); TX = { tag: "मैदान का दूसरा छोर" }; }],
-  [B(9), lt => { near(lt, [[0.3, 4.4, YUDH, "stand", 1]], [0.6, 1.9, 9.0, 0.3, 1.6, 0]); TX = { tag: "युधिष्ठिर परेशान" }; }],
-  [B(10), lt => { near(lt, [[-0.9, 3.6, YUDH, "stand", 1], [0.9, 3.4, ABHI, "point", -1]], [0, 1.9, 11.6, 0, 1.5, 0]); TX = { tag: "अंदर जाना ✓", card: ["अभिमन्यु", "उम्र सिर्फ़ 16"] }; }],
-  [B(11), lt => { near(lt, [[1.1, 3.4, ABHI, "stand", -1]], [1.6, 1.9, 8.4, 1.0, 1.6, 0]); TX = { tag: "बाहर निकलना ✗" }; }],
+  WS(B(3), () => B(4), [0, 44, 22, 0, 0, 0, 50], [10, 26, 30, 0, 0, 3, 50], (lt, k) => { TX = { tag: "युद्ध का 13वाँ दिन", src: "महाभारत · द्रोण पर्व" }; return { haze: 260, appear: 1 }; }),
+  WS(B(4), () => B(5), [10, 26, 30, 0, 0, 3, 50], [4, 12, 37, 0, 0.5, 12, 46], (lt, k) => { TX = { tag: "चक्रव्यूह", card: ["द्रोणाचार्य", "कौरव सेनापति"] }; return { appear: 0.12 + k, actors: [[3.2, 23.2, "fig", { who: DRONA, pose: "point", dir: -1 }]] }; }),
+  WS(B(5), () => T(5, 0.62), [4, 12, 37, 0, 0.5, 12, 46], [-16, 16, 22, 0, 0, 0, 46], (lt, k) => { TX = { tag: "7 घूमते घेरे" }; return { rot: 0.04 * (lt + B(5)) + lt * 0.18 }; }),
+  WS(T(5, 0.62), () => B(6), [-16, 16, 22, 0, 0, 0, 46], [-12, 13, 18, -4, 0.5, 6, 44], (lt, k) => { TX = { tag: "हर मोड़ पर महारथी" }; const r0 = 0.04 * T(5, 0.62) + (T(5, 0.62) - B(5)) * 0.18;
+      return { rot: r0, actors: [[-4.2, 8.6, "fig", { who: KARNA, pose: "bow", dir: 1, glow: 0.5 }], [-8.4, 5.2, "fig", { who: DRONA, pose: "point", dir: 1, glow: 0.4 }], [1.5, 7.2, "fig", { who: JAYA, pose: "block", dir: -1, glow: 0.4 }]] }; }),
+  WS(B(6), () => B(7), [-12, 13, 18, -4, 0.5, 6, 44], [0, 40, 4, 0, 0, 0, 48], (lt, k) => { TX = { tag: "जो अंदर गया · फँस गया" }; const q = ease(seg(k, 0.25, 0.9));
+      return { gap: 1 - ease(seg(k, 0.5, 1)), after: () => { const p = proj(lerp(0, 0, q), 0, lerp(21, 2, q)); if (p) glow(p.x, p.y - 6, 30, "rgba(255,248,210,A)", 1); } }; }),
+  WS(B(7), () => B(8), [-17, 6, 31, -26, 1.2, 18.5, 46], [-20.5, 2.8, 27, -26, 1.3, 18.5, 44], (lt, k) => { TX = { tag: "सिर्फ़ अर्जुन", card: ["अर्जुन", "अभिमन्यु के पिता"] }; return { gap: 0, actors: [[-26, 18.5, "car", { who: ARJ, pose: "bow", dir: 1, flag: "#e8b440", glow: 0.35 }]] }; }),
+  WS(B(8), () => B(9), [-20.5, 2.8, 27, -26, 1.3, 18.5, 44], [-30, 9, 36, -40, 0, 16, 46], (lt, k) => { TX = { tag: k < 0.55 ? "संशप्तक" : "दूसरे छोर पर" }; const ax = lerp(-26, -44, ease(k));
+      const sams = []; for (let i = 0; i < 9; i++) sams.push([ax - 4 - (i % 3) * 1.1, 14 + Math.floor(i / 3) * 1.3, "fig", { who: { dress: "#6a2a4a", lower: "#e8b440", crown: "turban", tcol: "#c8302a", skin: "#a8724a" }, pose: i % 2 ? "raise" : "bow", dir: 1 }]);
+      return { gap: 0, actors: [[ax, 18.5, "car", { who: ARJ, pose: "bow", dir: -1, flag: "#e8b440", run: 1 }], ...sams] }; }),
+  WS(B(9), () => B(10), [-18, 8, 38, -4, 1, 22, 46], FRONT(-0.5), (lt, k) => { TX = { tag: "युधिष्ठिर परेशान", card: ["युधिष्ठिर", "पांडवों में सबसे बड़े"] }; return { gap: 0, pand: 1, actors: grp("stand") }; }),
+  WS(B(10), () => B(11), FRONT(-0.5), FRONT(0.3), (lt, k) => { TX = { tag: "अंदर जाना ✓", card: ["अभिमन्यु", "उम्र सिर्फ़ 16"] }; return { gap: 0, pand: 1, actors: grp("raise") }; }),
+  WS(B(11), () => B(12), FRONT(0.3), [2.6, 3.0, 35, 1.8, 1.6, 24, 44], (lt, k) => { TX = { tag: "अंदर ✓ · बाहर ✗" }; return { gap: 0, pand: 1, actors: grp("point") }; }),
   [B(12), lt => { c.fillStyle = "#2a1020"; c.fillRect(0, 0, W, H); diagram(270, 450, 190 + lt * 10, 1, 0.5); finish(0.7); TX = { tag: "आधा ज्ञान?" }; }],
   [B(13), lt => { palaceShot(lt, () => { figure(250, 830 + lt * 10, 330 + lt * 14, Object.assign({ pose: "belly", dir: 1 }, SUBH)); glow(262, 600, 70, "rgba(255,220,140,A)", 0.4 + 0.2 * Math.sin(lt * 3)); }); TX = { tag: "माँ के गर्भ में", src: "मान्यता" }; }],
   [B(14), lt => { palaceShot(lt, () => { figure(130, 830, 300, Object.assign({ pose: "belly", dir: 1 }, SUBH)); figure(420, 840, 320, Object.assign({ pose: "point", dir: -1 }, ARJ)); diagram(280, 330, 120, 1, seg(lt, 0.1, T(14, 0.6) - B(14))); }); TX = { tag: "अंदर का रास्ता", card: ["सुभद्रा", "अभिमन्यु की माँ"] }; }],
   [T(14, 0.62), lt => { palaceShot(lt, () => { const k = seg(lt, 0.1, 1.0); figure(250, 830, 330 + lt * 12, Object.assign({ pose: "belly", dir: 1, sleep: true }, SUBH)); diagram(270, 300, 120, 1 - k, 0.5); c.fillStyle = `rgba(10,4,12,${0.35 * k})`; c.fillRect(0, 0, W, H); }); TX = { tag: "सुभद्रा सो गईं" }; }],
-  [B(15), lt => { near(lt, [[-0.9, 3.6, BHIM, "point", 1], [0.9, 3.4, ABHI, "stand", -1]], [0, 1.9, 11.6, 0, 1.5, 0]); TX = { tag: "हम पीछे आएँगे", card: ["भीम", "अभिमन्यु के चाचा"] }; }],
-  [B(16), lt => { charge(lt); TX = { tag: "पहला घेरा टूटा" }; }],
-  [B(17), lt => { pandavasBack(lt); TX = { tag: "पीछे कोई नहीं" }; }],
-  [B(18), lt => { jaya(lt, 0); TX = { card: ["जयद्रथ", "दुर्योधन का बहनोई"] }; }],
-  [B(19), lt => { jaya(lt, 1); TX = { tag: "शिव का वरदान" }; }],
-  [T(19, 0.5), lt => { pandavasBack(lt + 0.6); TX = { tag: "सिर्फ़ 1 दिन" }; }],
-  [B(20), lt => { wideRings(lt, { gap: 1 - ease(seg(lt, 0, 0.6)), wide: 1.6 }); const p = proj(0, 0, 0); glow(p.x, p.y - 10, 60, "rgba(255,230,160,A)", 0.9); chariot(p.x, p.y, p.k, { dir: 1, flag: "#2f9a9a", t: lt, who: (cx, cy) => figure(cx, cy, p.k * 1.9, Object.assign({ pose: "bow" }, ABHI)) }); tiltShift(0.22, 0.86, 5); finish(); TX = { tag: "घेरा बंद" }; }],
-  [B(21), lt => { ring6(lt, 5.2, "bow"); TX = { tag: "अकेला" }; }],
-  [B(22), lt => { camera(Math.sin(lt * 0.7) * 10, 5, Math.cos(lt * 0.7) * 10, 0, 1.2, 0, 46); groundFill(); hazeTop(0, 360); drawSoldiers(rings(lt, { gap: 0 }), lt); tiltShift(0.4, 0.98, 3);
-      const p = heroOnChariot(0, 0, ABHI, lt, "bow", 1); if (p) { arrowsFly(lt, p.x + 40, p.y - p.k * 2.2, p.x + 300, p.y - p.k * 3, 6); arrowsFly(lt + 0.3, p.x - 20, p.y - p.k * 2.2, p.x - 300, p.y - p.k * 2.6, 4); } dust(lt); finish(0.8); TX = { tag: "रुका नहीं" }; }],
-  [B(23), lt => { charge(lt + 0.4); TX = { tag: "सेना को चीर दिया" }; }],
+  WS(B(15), () => B(16), [-6, 3.2, 35, -1, 1.6, 23, 44], FRONT(-0.8), (lt, k) => { TX = { tag: "हम ठीक पीछे आएँगे", card: ["भीम", "अभिमन्यु के चाचा"] }; return { gap: 0, pand: 1, actors: grp("bow", { bhim: "raise" }) }; }),
+  WS(B(16), () => B(17), FRONT(-0.8), [7, 6.5, 31, 0, 0.5, 14, 46], (lt, k) => { TX = { tag: "पहला घेरा टूटा" }; const br = ease(seg(lt, 0.15, 0.9)), cz = lerp(25.8, 15, ease(seg(lt, 0.3, B(17) - B(16))));
+      return { gap: 0, pand: 1, breach: br, actors: [[-3.3, 25.9, "fig", { who: YUDH, pose: "raise", dir: 1 }], [-2.0, 26.5, "fig", { who: BHIM, pose: "raise", dir: 1, gada: 1 }], [lerp(1.0, 0, ease(seg(lt, 0.3, 1.2))), cz, "car", { who: ABHI, pose: "bow", dir: -1, run: 1, glow: 0.4 }]],
+        after: () => { const f = Math.max(0, 1 - Math.abs(lt - 0.5) / 0.4); if (f > 0) { const p = proj(0, 0, 20); glow(p.x, p.y - 30, 260, "rgba(255,245,215,A)", 0.85 * f); } } }; }),
+  WS(B(17), () => B(18), [7, 6.5, 31, 0, 0.5, 14, 46], [4, 6, 37, 0, 1, 20, 46], (lt, k) => { TX = { tag: "पीछे पांडव" }; const z = lerp(26.2, 23.4, ease(seg(lt, 0, 1.3)));
+      return { gap: 0, pand: 1, breach: 1, actors: [[-1.6, z, "fig", { who: YUDH, pose: "raise", dir: -1 }], [-0.4, z + 0.6, "fig", { who: BHIM, pose: "raise", dir: -1, gada: 1 }], [0, lerp(15, 9, k), "car", { who: ABHI, pose: "bow", dir: -1, run: 1, glow: 0.4 }]] }; }),
+  WS(B(18), () => B(19), [4, 6, 37, 0, 1, 20, 46], [3, 5.2, 35, 0, 1.2, 21, 44], (lt, k) => { TX = { card: ["जयद्रथ", "दुर्योधन का बहनोई"] };
+      return { gap: 0, pand: 1, breach: 1, actors: [[0, 21.2, "fig", { who: JAYA, pose: "block", dir: 1, glow: 0.35 }], [-1.6, 23.4, "fig", { who: YUDH, pose: "stand", dir: -1 }], [-0.4, 24.0, "fig", { who: BHIM, pose: "raise", dir: -1, gada: 1 }]] }; }),
+  WS(B(19), () => T(19, 0.5), [3, 5.2, 35, 0, 1.2, 21, 44], [2, 5, 36, 0, 2.2, 20, 44], (lt, k) => { TX = { tag: "शिव का वरदान" };
+      return { gap: 0, pand: 1, breach: 1, actors: [[0, 21.2, "fig", { who: JAYA, pose: "block", dir: 1, glow: 0.35 }], [-1.6, 23.4, "fig", { who: YUDH, pose: "stand", dir: -1 }], [-0.4, 24.0, "fig", { who: BHIM, pose: "raise", dir: -1, gada: 1 }]],
+        after: () => { const p = proj(0, 0, 21.2); trishul(p.x, p.y - p.k * 2.6, p.k * 1.3, seg(lt, 0, 0.5)); } }; }),
+  WS(T(19, 0.5), () => B(20), [2, 5, 36, 0, 2.2, 20, 44], [3, 6, 37, 0, 1, 19, 46], (lt, k) => { TX = { tag: "1 दिन · अर्जुन को छोड़कर" }; const z = lerp(23.4, 26.6, ease(seg(lt, 0, 0.9)));
+      return { gap: 0, pand: 1, breach: 1, actors: [[0, 21.2, "fig", { who: JAYA, pose: "block", dir: 1, glow: 0.35 }], [-1.6, z, "fig", { who: YUDH, pose: "stand", dir: -1 }], [-0.4, z + 0.6, "fig", { who: BHIM, pose: "stand", dir: -1, gada: 1 }]],
+        after: () => { const p = proj(0, 0, 21.2); trishul(p.x, p.y - p.k * 2.6, p.k * 1.3, 1 - seg(lt, 0.4, 1)); } }; }),
+  WS(B(20), () => B(21), [3, 6, 37, 0, 1, 19, 46], [0, 40, 6, 0, 0, 0, 48], (lt, k) => { TX = { tag: "घेरा फिर बंद" }; return { gap: 0, pand: 1, breach: 1 - ease(seg(lt, 0.1, 0.8)) }; }),
+  WS(B(21), () => B(22), [0, 40, 6, 0, 0, 0, 48], [0, 30, 3, 0, 0, 0, 48], (lt, k) => { TX = { tag: "अंदर अकेला" }; return { gap: 0, pand: 1, actors: [[0, 0, "car", { who: ABHI, pose: "bow", dir: 1, glow: 0.9 }]] }; }),
+  WS(B(22), () => B(23), [0, 30, 3, 0, 0, 0, 48], [7, 5, 8, 0, 1.2, 0, 46], (lt, k) => { TX = { tag: "रुका नहीं" }; const a = lt * 1.2;
+      return { gap: 0, actors: [[Math.cos(a) * 1.5, Math.sin(a) * 1.5, "car", { who: ABHI, pose: "bow", dir: Math.sin(a) > 0 ? -1 : 1, run: 1, glow: 0.5 }]],
+        after: () => { const p = proj(Math.cos(a) * 1.5, 1.4, Math.sin(a) * 1.5); if (p) { arrowsFly(lt, p.x, p.y, p.x + 260, p.y - 60, 5); arrowsFly(lt + 0.4, p.x, p.y, p.x - 260, p.y - 40, 4); } } }; }),
+  WS(B(23), () => B(24), [7, 5, 8, 0, 1.2, 0, 46], [-7, 6.5, 11, 0, 1, 0, 46], (lt, k) => { TX = { tag: "सेना को चीर दिया" }; const sc = ease(seg(lt, 0.1, 1.2));
+      return { gap: 0, ring0Push: sc, actors: [[0, 0, "car", { who: ABHI, pose: "bow", dir: 1, run: 1, glow: 0.5 }]],
+        after: () => { const p = proj(0, 1.4, 0); if (p) { arrowsFly(lt, p.x, p.y, p.x + 240, p.y + 40, 6); arrowsFly(lt + 0.3, p.x, p.y, p.x - 240, p.y + 30, 6); } } }; }),
   [B(24), lt => { fallShot(lt, LAKS); TX = { card: ["लक्ष्मण", "दुर्योधन का बेटा"] }; }],
   [B(25), lt => { fallShot(lt, BRIH, 2.0); TX = { card: ["बृहद्बल", "कोशल के राजा"] }; }],
   [B(26), lt => { ring6(lt, lerp(3.6, 6.2, ease(seg(lt, 0, 1.2))), "bow"); TX = { tag: "महारथी पीछे हटे" }; }],
@@ -371,7 +410,7 @@ function caption(t) { const s = t < B(1) - 0.2 || t > TL.duration ? null : SUBS.
   $("cap").innerHTML = s ? s.words.map((w, i) => t >= s.times[i] - 0.03 && (i + 1 >= s.times.length || t < s.times[i + 1] - 0.03) ? `<b>${w}</b>` : w).join(" ") : ""; }
 async function render(t) {
   await READY_TL; await document.fonts.ready;
-  const S = SHOTS.find(s => t < s.t1) || SHOTS[SHOTS.length - 1], lt = t - S.t0;
+  const S = SHOTS.find(s => t < s.t1) || SHOTS[SHOTS.length - 1], lt = t - S.t0; FT = t;
   const z = S.t0 > 0.1 && S.t0 < window.DURATION - 1 ? 1 + 0.035 * lt + 0.08 * (1 - ease(clamp(lt / 0.35))) : 1;   // every shot keeps moving: slow push-in + a punch-in at the cut
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 1080, 1920); c.setTransform(2 * z, 0, 0, 2 * z, 540 * (1 - z), 960 * (1 - z)); c.filter = "none"; c.globalAlpha = 1; TX = {}; S.fn(lt);
   if (S.t0 > 0.1 && lt < 0.15) { c.fillStyle = `rgba(30,10,2,${0.4 * (1 - lt / 0.15)})`; c.fillRect(-50, -50, W + 100, H + 100); }
