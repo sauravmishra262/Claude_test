@@ -47,7 +47,7 @@ Epic cinematic painting in Indian miniature style with modern film lighting, 16:
 
 **09. Day 12: the astra becomes a garland**
 ```
-Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. On Arjuna's chariot, Krishna (youthful, blue skin, large open eyes, gold crown with one peacock feather, yellow silk dhoti, golden halo) stands tall with his chest forward, shielding Arjuna. A blazing divine weapon of white-gold fire strikes his chest and turns into a radiant garland of flowers, with a burst of golden petals and light. Behind Krishna, Arjuna (wheat-brown skin, thin moustache, tall gold crown, ivory armour) watches in shock. In the distance, an old king on a giant war elephant. Faces in the middle band, magical golden light, no text, no watermark.
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. On Arjuna's chariot, Krishna (youthful, blue skin, gold crown with one peacock feather, yellow silk dhoti, golden halo) stands tall with his chest forward, shielding Arjuna; his EYES ARE WIDE OPEN, looking calmly and fearlessly straight at the incoming weapon with a gentle smile (not closed, not looking up). A blazing divine weapon of white-gold fire strikes his chest and turns into a radiant garland of flowers, with a burst of golden petals and light. Behind Krishna, Arjuna (wheat-brown skin, thin moustache, tall gold crown, ivory armour) watches in shock. In the distance, an old king on a giant war elephant. Faces in the middle band, magical golden light, no text, no watermark.
 ```
 
 **10. Day 12: Bhagadatta on Supratika**
@@ -62,7 +62,7 @@ Epic cinematic painting in Indian miniature style with modern film lighting, 16:
 
 **12. Day 14: Krishna covers the sun**
 ```
-Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Krishna (youthful, blue skin, large open eyes, gold crown with one peacock feather, yellow silk dhoti, golden halo) stands on Arjuna's chariot with one hand raised to the sky. A dark disc of divine shadow covers the setting sun, leaving only a golden ring of light, and the battlefield turns suddenly dim and blue. In the distance, Jayadratha, a prince in green and gold armour, steps out from behind rows of soldiers, relieved. Arjuna (wheat-brown skin, thin moustache, tall gold crown, ivory armour) quietly notches an arrow beside Krishna. Faces in the middle band, mysterious mood, no text, no watermark.
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Krishna (youthful, blue skin, large open eyes, gold crown with one peacock feather, yellow silk dhoti, golden halo) stands on Arjuna's chariot with one hand raised to the sky. A dark disc of divine shadow covers the setting sun, leaving only a golden ring of light, and the battlefield turns suddenly dim and blue. In the distance, Jayadratha, a prince with a black beard, a plain silver helmet-crown with NO peacock feather and no blue skin, in green and gold armour, steps out from behind rows of soldiers, relieved. Arjuna (wheat-brown skin, thin moustache, tall gold crown, ivory armour) quietly notches an arrow beside Krishna. Only Krishna wears a peacock feather in this image. Faces in the middle band, mysterious mood, no text, no watermark.
 ```
 
 **13. Day 14 night: Ghatotkacha falls**
