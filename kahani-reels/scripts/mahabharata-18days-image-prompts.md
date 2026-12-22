@@ -104,3 +104,57 @@ Epic cinematic painting in Indian miniature style with modern film lighting, 16:
 ```
 Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. The empty Kurukshetra plain at dusk after the war: broken chariot wheels, fallen torn banners, arrows stuck in the ground, thin smoke rising, a vast red and purple sky with the sun just setting. Ten tired figures stand in the last golden light, seen from a little distance. On the left, together: the five Pandava brothers, Krishna (blue skin, peacock feather, yellow dhoti) and Satyaki. A little apart on the right: Ashwatthama (young warrior with a gem on his forehead), Kripa (old, white beard) and Kritavarma. A mood of deep silence and grief, figures in the middle band, no blood, no text, no watermark.
 ```
+
+---
+
+# 10 more (for the 30-image version)
+
+**21. Day 2: Arjuna vs Bhishma**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Two great chariots face each other across the Kurukshetra battlefield. On the left, Arjuna (strong young warrior, wheat-brown skin, thin moustache, tall gold crown, ivory armour, teal dhoti) draws his great bow, with Krishna (blue skin, large open eyes, gold crown with one peacock feather, yellow silk dhoti, golden halo) holding the reins of four white horses and a Hanuman banner above. On the right, Bhishma (very old, tall, long flowing white hair, white beard, white armour) draws his bow, with a silver palm-tree banner above. Arrows meet in the middle and burst into sparks. Armies watch from both sides, the afternoon sun through dust. Both faces clear in the middle band, grand and balanced, no blood, no text, no watermark.
+```
+
+**22. Day 5: Satyaki's grief**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Satyaki, a strong Yadava warrior with brown skin, a short beard, a gold turban-crown and green and gold armour, kneels on the battlefield with his head bowed and his hands over his face in grief, his sword dropped beside him. Behind him, in soft focus, ten fallen banners of his sons lie on the ground. On a chariot in the distance stands Bhurishrava, a proud warrior in dark blue and silver armour. The evening light is grey-gold with smoke drifting. A deeply sad mood, Satyaki's face in the middle band, no blood, no bodies shown, no text, no watermark.
+```
+
+**23. Day 8: Iravan**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Iravan, the young son of Arjuna and the Naga princess Ulupi, has handsome features, wheat-brown skin, a gold crown with a small serpent hood, and teal and silver armour. He charges on horseback with a sword raised, glowing faintly blue with Naga power. Around him swirls dark magical smoke from which shadowy rakshasa illusions emerge, sent by the demon Alambusha (a dark, tall rakshasa with glowing red eyes, half hidden in the smoke). Brave and tragic, Iravan's face in the middle band, no blood, no text, no watermark.
+```
+
+**24. Day 13: Drona plans the chakravyuh**
+```
+Epic cinematic painting in Indian miniature style with warm film lighting, 16:9 widescreen. Before dawn in the Kaurava war camp, the old teacher Drona (grey beard, hair in a top-knot, saffron and white clothes, sacred thread) kneels over a large sand table and draws a great spiral wheel formation with a long arrow. Around him in torchlight stand Duryodhana (proud prince, black moustache, heavy gold crown, maroon and gold armour), Karna (tall, golden-brown skin, gold earrings, gold armour) and other commanders, watching intently. The spiral glows faintly gold in the sand. Faces in the middle band, a scheming, tense mood, no text, no watermark.
+```
+
+**25. Day 14: water for the horses**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. In the middle of the battlefield, Arjuna (wheat-brown skin, thin moustache, tall gold crown, ivory armour) has just shot an arrow into the ground, and a clear spring of sparkling water bursts up from the earth into a small pool. Krishna (youthful, blue skin, large open eyes, gold crown with one peacock feather, yellow silk dhoti, golden halo) gently unyokes four tired white horses and leads them to drink, stroking their necks with a smile. Around them, Arjuna's arrows form a protective dome-like wall, with enemy soldiers held back beyond it. A calm moment in the chaos, golden afternoon light, faces in the middle band, no text, no watermark.
+```
+
+**26. Day 14: Satyaki and Bhurishrava**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. On the ground in the battlefield dust, Bhurishrava (proud warrior in dark blue and silver armour) stands over the fallen Satyaki (brown skin, short beard, gold turban-crown, green and gold armour), his sword raised to strike. At that instant a glowing arrow from the distance streaks in and strikes Bhurishrava's sword arm, and the sword flies from his hand. Far behind, Arjuna on his chariot lowers his bow. Satyaki looks up in surprise. A dramatic frozen moment, faces in the middle band, no blood, no text, no watermark.
+```
+
+**27. Day 17: the snake arrow takes Arjuna's crown**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. A blazing arrow with a glowing serpent (the naga Ashwasena) coiled around it streaks across the battlefield. Krishna (youthful, blue skin, large open eyes, gold crown with one peacock feather, yellow silk dhoti, golden halo) presses his foot down hard on the chariot floor, and the chariot and its white horses sink into the earth with a burst of dust. The arrow just misses Arjuna's head (wheat-brown skin, thin moustache, ivory armour) and knocks his tall gold crown flying into the air. In the distance, Karna (gold earrings, gold armour) stands with his bow still raised. Faces in the middle band, an intense split-second moment, no text, no watermark.
+```
+
+**28. Day 18: Yudhishthira's spear**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Yudhishthira, the calm eldest Pandava with a soft beard and white and gold royal clothes, who never fights in anger, stands tall on his chariot hurling a great glowing spear with all his strength, his face resolute and sad. The spear blazes like a streak of fire toward Shalya, an older king with a grey moustache and silver and maroon armour, standing on his chariot in the distance. The morning sun is behind Yudhishthira, with dust and banners. Faces in the middle band, no blood, no text, no watermark.
+```
+
+**29. Day 18: Sahadeva vs Shakuni**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Sahadeva, the youngest Pandava (handsome, light-brown skin, small gold crown, teal and ivory armour), faces Shakuni, a thin, cunning older man with a sharp face, pointed beard, dark purple and gold robes and a crooked smile turning to fear. Ivory gambling dice fall from Shakuni's hand and scatter in the dust between them. Sahadeva raises his sword with a calm, determined face. In the background, the battlefield is thinning and smoky. Faces in the middle band, symbolic and dramatic, no blood, no text, no watermark.
+```
+
+**30. The night raid: Ashwatthama**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Dark night with moonlight and a few burning torches. Ashwatthama, a young warrior with wild eyes, a glowing gem on his forehead and dark armour, creeps into the sleeping Pandava camp with a sword in hand, tents silhouetted against a blue moonlit sky. Behind him, at the camp gate, stand Kripa (old, white beard, white clothes) and Kritavarma (warrior in bronze armour), holding torches and keeping watch. A sinister, silent mood, with a hint of fire starting at one tent. Ashwatthama's face in the middle band, no blood, no bodies, no text, no watermark.
+```
