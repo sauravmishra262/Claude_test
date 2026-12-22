@@ -6,6 +6,12 @@
 const Q = new URLSearchParams(location.search);
 if (Q.get("clean")) document.getElementById("stage").classList.add("clean");
 const IMG = {};
+const HD = new URLSearchParams(location.search).get("hd") || "o";
+const HOOKS = {
+  o: `<span class="tag">महाभारत</span><div class="l1">दुनिया का</div><div class="l2">सबसे बड़ा युद्ध</div>`,
+  a: `<div class="ga">महाभारत</div><div class="rule"><i></i><b>✦</b><i></i></div><div class="sub">दुनिया का सबसे बड़ा युद्ध</div>`,
+  b: `<div class="rib">महाभारत</div><div class="yb">दुनिया का सबसे बड़ा युद्ध</div>`,
+  c: `<div class="fire">महाभारत</div><div class="plq">दुनिया का सबसे बड़ा युद्ध</div>` };
 // brighter armies for this video (owner: "the sand, red and blue look very dull"): crimson + gold Kauravas, royal blue + white Pandavas
 Object.assign(K, { foot: [mkSoldier("#d42a1e", "#f6b62a"), mkSoldier("#f04a26", "#c8201a")], ele: mkElephant("#d42a1e"), horse: mkHorse("#f04a26"), wash: "rgba(220,50,30,", ink: "#8a1010", line: "#ffd060", glow: "rgba(255,150,70,A)" });
 Object.assign(PD, { foot: [mkSoldier("#1f6fe0", "#f8f4e8"), mkSoldier("#f8f2dc", "#1a5ec8")], ele: mkElephant("#1f6fe0"), horse: mkHorse("#2a7ef0"), wash: "rgba(30,100,230,", ink: "#0a2e7a", line: "#e8f2ff", glow: "rgba(120,180,255,A)" });
@@ -199,7 +205,7 @@ function build() {
   const L = []; const X = (i, f, fn, day) => L.push([typeof i === "number" ? A(i, f) : i, fn, day]);
   const C = (a, b) => [a, b];
   // ---------- opening: the topic, then brothers, guru, God as charioteer
-  X(0, 0, HOST({ cam: [[0, 15, 30, 0, 3, -40], [0, 17, 27, 0, 3, -40]], ui: { title: `<span class="tag">महाभारत</span><div class="l1">दुनिया का</div><div class="l2">सबसे बड़ा युद्ध</div>`, hook: 1, nocap: 1 } }));
+  X(0, 0, HOST({ cam: [[0, 15, 30, 0, 3, -40], [0, 17, 27, 0, 3, -40]], ui: { title: HOOKS[HD] || HOOKS.o, hook: 1, nocap: 1 } }));
   X(1, 0, I(19, [0.5, 0.45, 1.15], [0.5, 0.4, 1.35], { fx: ["dust"], card: ["भाई बनाम भाई", "भीम · दुर्योधन"] }));
   X(2, 0, I(21, [0.5, 0.4, 1.1], [0.55, 0.35, 1.3], { fx: ["dust"], card: ["शिष्य बनाम गुरु", "अर्जुन · भीष्म"] }));
   X(3, 0, I(18, [0.2, 0.25, 2.2], [0.18, 0.22, 2.6], { fx: ["spark"], card: ["सारथी", "श्रीकृष्ण"] }));
