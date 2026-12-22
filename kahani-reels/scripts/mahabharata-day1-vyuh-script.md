@@ -1,50 +1,55 @@
-# कुरुक्षेत्र, पहला दिन: पक्षी व्यूह बनाम वज्र व्यूह (Short reel 9:16, about 80 s)
+# कुरुक्षेत्र, पहला दिन (Short reel 9:16, about 80 s), v2: our own script
 
-Our own version of the owner's reference reel ("कुरुक्षेत्र का पहला दिन"): same format (top-down battle map on parchment,
-armies as glowing outlines full of tiny soldiers, name tokens, short captions with names in gold, a "1 या 2?" question at the end),
-but our own hook, lines and extra facts (the size of an akshauhini, Virata losing two sons, Yudhishthira's despair).
+Same topic as the owner's reference reel ("कुरुक्षेत्र का पहला दिन"), but our own structure and wording:
+- **Hook:** an open loop ("a 16-year-old cut Bhishma's banner… and the Pandavas still lost"), paid off near the end.
+- **A scene the reference doesn't have:** Yudhishthira walking unarmed to the enemy side to seek Bhishma's blessing.
+- **The ending asks a different question.**
 
-Source: Mahabharata, Bhishma Parva (day 1). Facts used: 11 akshauhinis against 7; one akshauhini = 21,870 chariots, 21,870 elephants,
-65,610 horsemen, 1,09,350 foot soldiers; the Kaurava host with elephants as its body, kings as its head and horsemen as its wings;
-Bhishma's white horses and palm-tree banner; Arjuna's Vajra array with Bhima in front; the dust so thick a father could not know his son;
-Abhimanyu cuts Bhishma's palm banner; Uttara's elephant crushes Shalya's horses and Shalya kills him with a shakti; his brother Shweta
-attacks Bhishma and is killed; that evening Yudhishthira tells Krishna that no one can stop Bhishma.
+v1 followed the reference's order and wording too closely, so it was replaced.
 
-**Voice:** one narrator, one file. Voice style (one line): *brisk natural pace like telling an exciting secret to a friend.*
+Source: Mahabharata, Bhishma Parva:
+- Yudhishthira takes off his armour and seeks Bhishma's blessing; Bhishma says he is bound to the Kauravas but blesses him with victory.
+- The armies: 11 against 7 akshauhinis. One akshauhini has 21,870 chariots, 21,870 elephants, 65,610 horsemen and 1,09,350 foot soldiers.
+- The formations: Bhishma's bird array against Arjuna's Vajra array, with Bhima in front.
+- Abhimanyu cuts down Bhishma's palm-tree banner.
+- Uttara's elephant crushes Shalya's horses, and Shalya kills him with a shakti.
+- Shweta, Uttara's elder brother, drives back many Kaurava warriors and is killed by Bhishma.
+- That evening Yudhishthira despairs and Krishna consoles him.
 
-| # | Line |
-|---|---|
-| 1 | महाभारत युद्ध का पहला दिन… पांडवों के लिए सबसे बुरा दिन था। |
-| 2 | क्यों? चलिए मैदान ऊपर से देखते हैं। |
-| 3 | एक तरफ़ कौरव… ग्यारह अक्षौहिणी। |
-| 4 | दूसरी तरफ़ पांडव… सिर्फ़ सात। |
-| 5 | और एक अक्षौहिणी में… इक्कीस हज़ार से ज़्यादा रथ, और उतने ही हाथी। |
-| 6 | भीष्म ने कौरव सेना को एक विशाल पक्षी जैसा सजाया। |
-| 7 | हाथी उसका शरीर बने। |
-| 8 | राजा उसका सिर। |
-| 9 | और घुड़सवार उसके दोनों पंख। |
-| 10 | बीच में सफ़ेद घोड़ों वाले रथ पर, ताड़ के झंडे के नीचे… भीष्म। |
-| 11 | और हाथी पर सवार… दुर्योधन। |
-| 12 | इतनी बड़ी सेना देखकर युधिष्ठिर घबरा गए। |
-| 13 | तब अर्जुन ने बनाया… वज्र व्यूह। |
-| 14 | छोटी सेना, पर बिजली की तरह नुकीली। |
-| 15 | सबसे आगे… गदा लिए भीम। |
-| 16 | बीच में अर्जुन, कृष्ण के साथ। |
-| 17 | शंख बजे… और दोनों सेनाएँ भिड़ गईं। |
-| 18 | धूल ऐसी उड़ी… कि पिता अपने पुत्र को नहीं पहचान पाया। |
-| 19 | भीष्म सीधे पांडव सेना के भीतर घुस गए। |
-| 20 | तब सोलह साल के अभिमन्यु ने उन्हें रोका… |
-| 21 | और भीष्म का ताड़ वाला झंडा काट गिराया। |
-| 22 | उधर विराट के बेटे उत्तर ने, हाथी से शल्य के घोड़े कुचल दिए। |
-| 23 | पर शल्य की एक शक्ति… और उत्तर वहीं गिर पड़े। |
-| 24 | भाई की मौत देखकर… श्वेत भीष्म पर टूट पड़ा। |
-| 25 | दोनों में भयंकर युद्ध हुआ। |
-| 26 | पर भीष्म के एक बाण ने… श्वेत का कवच चीर दिया। |
-| 27 | एक ही दिन में… राजा विराट ने दो बेटे खो दिए। |
-| 28 | शाम को युधिष्ठिर ने कृष्ण से कहा… |
-| 29 | "भीष्म को कोई नहीं रोक सकता।" |
-| 30 | पहला दिन… भीष्म के नाम रहा। |
-| 31 | अब आप बताइए… पहले दिन किसकी रचना बेहतर थी? |
-| 32 | एक… भीष्म का पक्षी व्यूह। |
-| 33 | या दो… अर्जुन का वज्र? |
-| 34 | कमेंट में लिखिए… एक या दो। |
+**Voice:** one narrator, one file, with about a 1-second pause between lines. Voice style (one line): *brisk natural pace like telling an exciting secret to a friend.*
+
+```
+सोलह साल के एक लड़के ने भीष्म का झंडा काट दिया… फिर भी पांडव हार गए।
+ये है महाभारत युद्ध का पहला दिन।
+पर लड़ाई से पहले… एक अजीब बात हुई।
+युधिष्ठिर ने अपना कवच उतारा… और पैदल दुश्मन की ओर चल पड़े।
+दोनों सेनाएँ हैरान… क्या पांडव हार मान रहे हैं?
+नहीं। वो भीष्म का आशीर्वाद लेने गए थे।
+भीष्म बोले… "मैं दुर्योधन के अन्न से बँधा हूँ… पर जाओ, जीत तुम्हारी होगी।"
+अब ज़रा मैदान ऊपर से देखिए।
+कौरवों के पास ग्यारह अक्षौहिणी… पांडवों के पास सात।
+एक अक्षौहिणी यानी… इक्कीस हज़ार रथ, इक्कीस हज़ार हाथी, और एक लाख से ज़्यादा पैदल।
+भीष्म ने अपनी सेना को एक विशाल पक्षी का रूप दिया।
+आगे चोंच पर राजा… बीच में हाथियों की दीवार… दोनों तरफ़ घुड़सवारों के पंख।
+जवाब में अर्जुन ने बनाया… वज्र व्यूह।
+बिजली जैसा नुकीला… और उसकी धार पर भीम।
+पहले ही घंटे में… भीष्म पांडव सेना को काटते हुए भीतर पहुँच गए।
+तभी एक रथ उनके सामने आ गया।
+एक तरफ़ पितामह… दूसरी तरफ़ अर्जुन का बेटा, अभिमन्यु।
+अभिमन्यु के एक बाण से… भीष्म का ताड़ वाला ध्वज ज़मीन पर था।
+पर भीष्म रुके नहीं।
+उधर राजा विराट के बेटे उत्तर… हाथी पर सवार होकर शल्य पर टूट पड़े।
+हाथी ने शल्य के घोड़े कुचल दिए।
+पर शल्य ने एक शक्ति फेंकी… और उत्तर फिर नहीं उठे।
+बड़े भाई श्वेत ने बदला लेने की ठानी।
+उसने अकेले कई कौरव योद्धाओं को पीछे धकेल दिया।
+फिर वो भीष्म के सामने पहुँचा।
+और भीष्म का एक ही बाण… श्वेत को वहीं गिरा गया।
+सूरज ढला… तो पांडवों का शिविर खामोश था।
+एक ही दिन में… राजा विराट के दो बेटे चले गए।
+युधिष्ठिर बोले… "भीष्म आग की तरह हमारी सेना जला रहे हैं।"
+पर याद है वो झंडा?
+उसी दिन अभिमन्यु ने दिखा दिया था… भीष्म को भी छुआ जा सकता है।
+तो बताइए… पितामह को आखिर कौन रोक पाता?
+अर्जुन… या अभिमन्यु? कमेंट में लिखिए।
+```
