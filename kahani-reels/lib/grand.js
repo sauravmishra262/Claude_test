@@ -28,7 +28,7 @@ const GR = (() => {
         g.fillStyle = rim; g.beginPath(); g.ellipse(bx, by + br * 0.32, br * 0.92, br * 0.2, 0, 0, Math.PI); g.fill(); } }
     return (cache[key] = cv2); }
   function clouds(t, hy, o) {
-    const L = o.daylight ? [["d2", 0.62, 12, "rgba(240,246,255,.85)", "rgba(255,255,255,.9)", 7, 6], ["d3", 0.8, 13, "rgba(250,250,255,.8)", "rgba(255,255,250,.9)", 8, 10]]
+    const L = o.daylight ? []
       : [["c1", 0.42, 11, "rgba(110,60,80,.55)", "rgba(255,190,120,.55)", 22, 3], ["c2", 0.62, 12, "rgba(150,80,70,.5)", "rgba(255,214,150,.65)", 26, 6], ["c3", 0.8, 13, "rgba(190,110,80,.45)", "rgba(255,230,170,.7)", 30, 10]];
     for (const [k, f, s, col, rim, n, sp] of L) { const h = Math.round(hy * f), img = cloudLayer(k + h, W, h, s, col, rim, n), x = -((t * sp + (o.pan || 0) * f * 60) % W);
       c.drawImage(img, x, hy * (f - 0.42) * 0.9 - h * 0.15, W * 2, h); c.drawImage(img, x + W * 2, hy * (f - 0.42) * 0.9 - h * 0.15, W * 2, h); } }
