@@ -164,7 +164,7 @@ function SAGE(o = {}) { return (lt, u) => { camera(0, 1.6, 9 - u * 1.5, 0, 1.4, 
   tiltShift(0.2, 0.95, 2); dust(lt, 20, "255,190,140"); GR.grade({ bloom: 0.3 }); finishV(0.8); return Object.assign({}, o.ui || {}); }; }
 
 // War-Room Style (?style=wr): the same shots drawn like the day-1 war-room reel (lib/maha18-wr.js)
-if ((Q.get("style") || "map") === "wr" && window.WRK) { const k = WRK({ FP, DAYS, CMD, chakraList, army, COL, flame, smokeOut, garrow }); M = k.M; DAY = k.DAY; HOST = k.HOST; DUSK = k.DUSK; GRID = k.GRID; }
+if ((Q.get("style") || "wr") === "wr" && window.WRK) { const k = WRK({ FP, DAYS, CMD, chakraList, army, COL, flame, smokeOut, garrow }); M = k.M; DAY = k.DAY; HOST = k.HOST; DUSK = k.DUSK; GRID = k.GRID; }
 
 // ---------------------------------------------------------------- the AI images: Ken Burns + light effects
 function view(n, a, b, u) { const im = IMG[n], iw = im.naturalWidth || 1672, ih = im.naturalHeight || 941, z = lerp(a[2], b[2], u), vw = iw / z, vh = vw * H / W;
@@ -328,7 +328,7 @@ function build() {
   X(102, 0, I(14, [0.38, 0.4, 2.1], [0.36, 0.35, 2.5], { fx: ["dust"], card: ["दुर्योधन की माँग", "युधिष्ठिर ज़िंदा"] }));
   X(103, 0, I(29, [0.55, 0.65, 2.0], [0.55, 0.6, 2.4], { fx: ["dust"], card: ["यानी फिर से", "जुआ · वनवास"] }));
   X(104, 0, M(11, { cam: "k", tags: [[0, -32, 4, "शकट व्यूह<small>बैलगाड़ी</small>"]] }), 11);
-  X(105, 0, M(11, { cam: "pk", beacons: [{ x: 0, z: -6, to: [0, 6], c: "k", label: "द्रोण", mv: [0, 0.5] }, { x: 0, z: 12, c: "p", label: "युधिष्ठिर" }, { x: 8, z: 14, to: [1.5, 8], c: "p", label: "अर्जुन", at: 0.45, mv: [0.45, 0.8] }] }), 11);
+  X(105, 0, M(11, { cam: "pk", beacons: [{ x: 0, z: -6, to: [0, 6], c: "k", label: "द्रोण", mv: [0, 0.5] }, { x: 0, z: 12, c: "p", label: "युधिष्ठिर" }, { x: 8, z: 14, to: [6.5, 9], c: "p", label: "अर्जुन", at: 0.45, mv: [0.45, 0.8] }] }), 11);
   X(106, 0, M(11, { cam: [[4, 12, 28, 0, 1, -10], [3, 11, 25, 0, 1, -10]], beacons: [{ x: 0, z: 6, c: "k", label: "द्रोण" }, { x: 0, z: 12, c: "p" }, { x: 1.5, z: 8, c: "p", label: "अर्जुन" }], stamp: ["योजना फेल", 0.1] }), 11);
   // ---------- day 12
   X(107, 0, DAY(12), 12);
