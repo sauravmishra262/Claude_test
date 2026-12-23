@@ -14,8 +14,10 @@ rng = np.random.default_rng(11)
 pad = np.zeros(n); flute = np.zeros(n); fx = np.zeros(n)
 
 def add(buf, sig, at, gain=1.0):
-    i = int(at * SR); j = min(n, i + len(sig))
-    if 0 <= i < n: buf[i:j] += gain * sig[: j - i]
+    i = int(at * SR)
+    if i < 0: sig, i = sig[-i:], 0               # a sound that starts before 0 s keeps its tail
+    j = min(n, i + len(sig))
+    if i < n and j > i: buf[i:j] += gain * sig[: j - i]
 
 SA = 146.83                                   # D
 semi = lambda s: SA * 2 ** (s / 12)
@@ -92,7 +94,7 @@ def lowpass(x, fc=1800):
     return np.fromiter(accumulate(x * (1 - a), lambda p, v: v + a * p), float, len(x))
 
 mix = reverb(lowpass(pad)) + reverb(flute, wet=0.45) + reverb(fx, wet=0.4)
-fade = np.ones(n); f = int(3 * SR); fade[:f] = np.linspace(0, 1, f); fade[-f:] = np.linspace(1, 0, f)
+fade = np.ones(n); f = int(3 * SR); fi = max(1, int(ev.get("fadein", 3) * SR)); fade[:fi] = np.linspace(0, 1, fi); fade[-f:] = np.linspace(1, 0, f)  # "fadein": 0.05 starts the music at full level (reel cold opens)
 mix *= fade
 mix = np.tanh(mix * 1.2) / 1.2
 st = np.stack([mix, mix], 1)
