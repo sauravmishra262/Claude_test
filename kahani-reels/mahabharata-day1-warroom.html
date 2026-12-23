@@ -142,7 +142,7 @@ let HIT = null;
 const easeIn = k => k * k * k;
 function impact(t, h, dur = 0.5) { return t >= h && t < h + dur ? 1 - (t - h) / dur : 0; }
 function scene(t) {
-  if (!HIT) HIT = [0.14, 1.24, 3.94]; // wall lands, "ग्यारह", "सात" (word times in day1w3-timeline.json)
+  if (!HIT) HIT = [0.14, 1.24, 3.94, 14.0]; // wall lands, "ग्यारह", "सात", the Vajra snaps into shape right after "वज्र व्यूह" (13.3) (word times in day1w3-timeline.json)
   // line map (script v3): 0 day one + odds (armies form from frame 1), 1 the wall, 2 Bhishma/Duryodhana/Drona, 3 Vajra,
   // 4 Bhima + Yudhishthira, 5 unarmed walk, 6 touches Bhishma's feet, 7 "विजय तुम्हारी होगी", 8 conch, 9 Bhishma enters the Vajra,
   // 10 Abhimanyu cuts the banner, 11 Virata's sons fall, 12 sunset, 13 the blessing glows again, 14 question
@@ -155,8 +155,8 @@ function scene(t) {
   else if (t < B(8)) cam = camTo(VAJ, MID, ease(seg(t, B(5), B(5) + 1.3)));
   else if (t < B(11)) cam = camTo(MID, [270, 410, 1.2], ease(seg(t, B(8), B(9) + 0.8)));
   else cam = camTo([270, 410, 1.2], WIDE, ease(seg(t, B(11), B(12) + 0.8)));
-  const hk = HIT.map(h => impact(t, h)), punch = 1 + 0.06 * (hk[0] ** 2 + hk[1] ** 2 + 1.3 * hk[2] ** 2);
-  const shx = HIT.reduce((a, h, i) => a + hk[i] ** 2 * Math.sin((t - h) * 70 + i) * (i === 2 ? 9 : 6), 0), shy = HIT.reduce((a, h, i) => a + hk[i] ** 2 * Math.cos((t - h) * 63 + i) * (i === 2 ? 9 : 6), 0);
+  const hk = HIT.map(h => impact(t, h)), punch = 1 + 0.06 * (hk[0] ** 2 + hk[1] ** 2 + hk[2] ** 2 + 1.4 * (hk[3] || 0) ** 2);
+  const shx = HIT.reduce((a, h, i) => a + hk[i] ** 2 * Math.sin((t - h) * 70 + i) * (i === 3 ? 10 : 6), 0), shy = HIT.reduce((a, h, i) => a + hk[i] ** 2 * Math.cos((t - h) * 63 + i) * (i === 3 ? 10 : 6), 0);
   cam = [cam[0], cam[1], cam[2] * punch * (1 + 0.012 * Math.sin(t * 0.35))]; CAM = cam;
   c.setTransform(2, 0, 0, 2, 0, 0); c.drawImage(bg, 0, 0, W, H);
   if (sunset > 0) { c.fillStyle = `rgba(170,70,20,${0.32 * sunset})`; c.fillRect(0, 0, W, H); }
@@ -166,11 +166,11 @@ function scene(t) {
   const kPulse = t >= B(1) && t < B(2) ? Math.sin(seg(t, B(1), E(1)) * Math.PI) : 0;
   kauravas(1, { appear: t < 1 ? t + 0.12 : 9, stag: 0.006, dur: 0.24, drop: 260, heat: sunset * 0.6 + (war ? 0.25 : 0) + kPulse * 0.6 + 0.9 * hk[0] + 0.8 * hk[1] + 0.3 * (1 - seg(t, 0.6, 2.4)) });
   if (hk[0] > 0) { const q = RNG(9); c.save(); c.globalCompositeOperation = "lighter"; for (let i = 0; i < 90; i++) { const x = 20 + q() * 500, y = 60 + q() * 170, d = (1 - hk[0]) * (20 + q() * 50); c.fillStyle = `rgba(255,170,110,${hk[0] * 0.7})`; c.fillRect(x + (q() - 0.5) * d * 2, y + d * 0.6, 2.4, 2.4); } c.restore(); }
-  const form = t < HIT[2] + 0.5 ? 0.42 * ease(seg(t, -0.6, 1.4)) + 0.58 * easeIn(seg(t, HIT[2] - 0.75, HIT[2])) : 1;
+  const form = t < HIT[3] + 0.5 ? 0.4 * ease(seg(t, -0.6, 1.4)) + 0.1 * ease(seg(t, HIT[2] - 0.3, HIT[2] + 0.3)) + 0.5 * easeIn(seg(t, HIT[3] - 0.65, HIT[3])) : 1; // a loose gold swarm until "वज्र व्यूह" is said
   const dive = ease(seg(t, B(9), E(9))), out = ease(seg(t, B(11), B(11) + 1.5)), bz = lerp(lerp(296, 462, dive), 300, out);
   const push = (t >= B(9) ? seg(t, B(9) + 0.3, E(9) + 0.8) : 0) * (1 - out);
   vajra(t, form, { push: push > 0 ? [270, bz + 10, push] : null });
-  if (hk[2] > 0) { c.save(); c.globalCompositeOperation = "lighter"; for (const [r, w] of [[1, 6], [0.7, 3]]) { c.strokeStyle = `rgba(255,220,140,${hk[2] * 0.8})`; c.lineWidth = w * hk[2]; c.beginPath(); c.arc(VC[0], VC[1], 40 + (1 - hk[2]) * 380 * r, 0, 7); c.stroke(); } c.restore(); }
+  for (const h of [hk[2] * 0.6, hk[3]]) if (h > 0) { c.save(); c.globalCompositeOperation = "lighter"; for (const [r, w] of [[1, 6], [0.7, 3]]) { c.strokeStyle = `rgba(255,220,140,${h * 0.8})`; c.lineWidth = w * h; c.beginPath(); c.arc(VC[0], VC[1], 40 + (1 - h) * 380 * r, 0, 7); c.stroke(); } c.restore(); }
   // Kaurava heroes (appear with their blocks)
   const kh = seg(t, 1.0, 1.6);
   { const bx = 270, fallF = seg(t, B(10) + 1.4, B(10) + 2.2);
@@ -181,9 +181,9 @@ function scene(t) {
   if (t >= B(2) && t < B(3)) { label(P.dury[0] + 10, P.dury[1], 360, 132, "दुर्योधन", seg(t, B(2) + 0.9, B(2) + 1.3)); label(P.drona[0] + 8, P.drona[1], 350, 52, "द्रोण", seg(t, B(2) + 2.0, B(2) + 2.4)); }
   // Pandava heroes
   if (form > 0.9) { token(...P.bhima, "chariot", "255,220,140"); for (const e of ELE) elephant(e[0], e[1], 1.1, "rgba(255,240,215,.95)"); token(...P.arjun, "chariot", "140,190,255");
-    if (t >= B(3) && t < B(4)) label(P.arjun[0] + 8, P.arjun[1] + 4, 150, 660, "अर्जुन · वज्र व्यूह", seg(t, B(3), B(3) + 0.4), "180,210,255");
+    if (t >= B(3) && t < B(4)) label(P.arjun[0] + 8, P.arjun[1] + 4, 150, 660, "अर्जुन · वज्र व्यूह", seg(t, HIT[3], HIT[3] + 0.4), "180,210,255");
     if (t >= B(4) && t < B(5)) { label(P.bhima[0] + 8, P.bhima[1], 350, 380, "भीम", 1); label(P.yudhi[0] + 30, P.yudhi[1] + 10, 380, 640, "युधिष्ठिर", seg(t, B(4) + 0.8, B(4) + 1.2)); } }
-  if (t >= B(3) && t < B(4)) glowDot(270, 375, 16, "255,230,150", 0.6 + 0.4 * Math.sin(t * 6));
+  if (t >= HIT[3] && t < B(4)) glowDot(270, 375, 16, "255,230,150", 0.6 + 0.4 * Math.sin(t * 6));
   // the walk and the blessing
   if (t >= B(5) && t < B(8) + 0.5) { const ya = 1 - seg(t, B(8), B(8) + 0.4), yy = lerp(lerp(P.yudhi[1] - 60, 326, ease(walk)), P.yudhi[1] - 60, ease(retn));
     token(270, yy, "walker", "255,240,200", ya); if (t < E(7)) label(262, yy, 180, yy + 26, "युधिष्ठिर · निहत्थे", ya);
@@ -202,7 +202,7 @@ function scene(t) {
     beam(P.shalya[0], P.shalya[1], 205, 470, seg(t, B(11) + 0.2, B(11) + 0.8), 0.7); beam(270, bz, 345, 470, seg(t, B(11) + 1.0, B(11) + 1.6), 0.7);
     burst(205, 470, o1); burst(345, 470, o2); }
   if (t < B(1) + 0.5) { slamNum(270, 262, "11", "255,190,150", t - HIT[1], 1 - seg(t, B(1) - 0.2, B(1) + 0.3)); slamNum(270, VC[1] + 40, "7", "255,236,170", t - HIT[2], 1 - seg(t, B(1) - 0.2, B(1) + 0.3)); }
-  if (hk[0] + hk[2] > 0) { c.setTransform(2, 0, 0, 2, 0, 0); c.save(); c.globalCompositeOperation = "lighter"; c.fillStyle = `rgba(255,190,110,${0.22 * hk[0] ** 3 + 0.3 * hk[2] ** 3})`; c.fillRect(0, 0, W, H); c.restore(); }
+  if (hk[0] + hk[2] + hk[3] > 0) { c.setTransform(2, 0, 0, 2, 0, 0); c.save(); c.globalCompositeOperation = "lighter"; c.fillStyle = `rgba(255,190,110,${0.22 * hk[0] ** 3 + 0.2 * hk[2] ** 3 + 0.3 * hk[3] ** 3})`; c.fillRect(0, 0, W, H); c.restore(); }
   return { sunset };
 }
 
@@ -212,7 +212,7 @@ function caption(t) { const i = TL.paras.findIndex(p => t >= p.start - 0.05 && t
   let s = TL.paras[i].text; for (const k of KEY) s = s.split(k).join(`<b>${k}</b>`); capEl.innerHTML = s; capEl.style.opacity = Math.min(seg(t, TL.paras[i].start - 0.05, TL.paras[i].start + 0.15), 1 - seg(t, TL.paras[i].end, TL.paras[i].end + 0.2)); }
 async function render(t) {
   await READY_TL; await document.fonts.ready;
-  window.SFX = { hits: [0.02, 1.2, 3.9, B(8), B(9) + 0.3, B(10) + 1.5, B(11) + 0.8, B(11) + 1.6] };
+  window.SFX = { hits: [0.02, 1.2, 3.9, 13.97, B(8), B(9) + 0.3, B(10) + 1.5, B(11) + 0.8, B(11) + 1.6] };
   scene(t);
   c.setTransform(2, 0, 0, 2, 0, 0); { const g = c.createLinearGradient(0, 700, 0, H); g.addColorStop(0, "rgba(8,5,3,0)"); g.addColorStop(0.35, "rgba(8,5,3,.72)"); g.addColorStop(1, "rgba(8,5,3,.9)"); c.fillStyle = g; c.fillRect(0, 700, W, 260); }
   const vg = c.createRadialGradient(W / 2, H * 0.45, H * 0.3, W / 2, H * 0.5, H * 0.75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)"); c.fillStyle = vg; c.fillRect(0, 0, W, H);
