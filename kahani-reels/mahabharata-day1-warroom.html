@@ -13,7 +13,8 @@
   #tag { top: 34px; left: 50%; transform: translateX(-50%); font-size: 15px; font-weight: 600; color: #e9d8b8; padding: 3px 14px 1px; border: 1px solid rgba(233,216,184,.45); border-radius: 6px; background: rgba(20,14,10,.6); letter-spacing: .5px; white-space: nowrap; }
   #cap { left: 30px; right: 30px; top: 790px; text-align: center; font-size: 25px; line-height: 1.35; font-weight: 500; color: #f4ece0; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
   #cap b { color: #ffd27a; font-weight: 600; }
-  #hook { left: 0; right: 0; top: 742px; text-align: center; }
+  #hookbg { left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(180deg, rgba(8,5,3,.92) 0%, rgba(8,5,3,.8) 55%, rgba(8,5,3,0) 100%); }
+  #hook { left: 0; right: 0; top: 70px; text-align: center; }
   #hook .t1 { display: inline-block; font-size: 30px; letter-spacing: .5px; font-weight: 700; color: #2a1608; background: linear-gradient(#ffe39a, #e8b04a); padding: 4px 18px 1px; border-radius: 30px; box-shadow: 0 0 24px rgba(255,200,90,.5); }
   #hook .t2 { margin-top: 12px; font-size: 34px; line-height: 1.12; font-weight: 800; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,.9); }
   #hook .t2 b { color: #ffd27a; }
@@ -25,6 +26,7 @@
 <canvas id="cv" width="1080" height="1920"></canvas>
 <div id="tag" class="ov"></div>
 <div id="cap" class="ov"></div>
+<div id="hookbg" class="ov"></div>
 <div id="hook" class="ov"><span class="t1">महाभारत · पहला दिन</span><div class="t2">युधिष्ठिर निहत्थे दुश्मन की ओर<br><b>क्यों चल पड़े?</b></div></div>
 <div id="end" class="ov"></div>
 </div>
@@ -214,7 +216,7 @@ async function render(t) {
   const vg = c.createRadialGradient(W / 2, H * 0.45, H * 0.3, W / 2, H * 0.5, H * 0.75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)"); c.fillStyle = vg; c.fillRect(0, 0, W, H);
   const endK = seg(t, TL.duration, TL.duration + 0.6); if (endK > 0) { c.fillStyle = `rgba(10,6,4,${0.8 * endK})`; c.fillRect(0, 0, W, H); }
   tagEl.textContent = t >= B(19) + 0.6 ? "दिन 1 : कौरव आगे" : "दिन 1 · पार्ट 1";
-  hookEl.style.opacity = 1 - seg(t, B(3) - 0.35, B(3) - 0.05); caption(t);
+  hookEl.style.opacity = 1 - seg(t, B(3) - 0.35, B(3) - 0.05); $("hookbg").style.opacity = hookEl.style.opacity; tagEl.style.opacity = 1 - hookEl.style.opacity; caption(t);
   endEl.innerHTML = "आगे: पार्ट 2<small>दिन 2 · क्रौंच व्यूह</small>"; endEl.style.opacity = endK;
 }
 window.render = render; window.READY = Promise.all([READY_TL, document.fonts.ready]);
