@@ -1,0 +1,36 @@
+# महाभारत · पहला दिन (war-room reel): SEO
+
+Cover: `out/thumbnails/myth-maha-day1-warroom-cover.png` (source `tools/thumbnails/reels/maha-day1-warroom.html`)
+
+## Title
+महाभारत का पहला दिन: भीष्म ने दुश्मन को जीत का आशीर्वाद क्यों दिया? 😳
+
+Other options:
+- युद्ध से पहले युधिष्ठिर निहत्थे दुश्मन के पास क्यों गए? | महाभारत दिन 1
+- Mahabharat Day 1: Why did Bhishma bless the enemy with victory? | Vajra Vyuh explained
+
+## Description
+महाभारत का पहला दिन। ⚔️
+युद्ध से ठीक पहले युधिष्ठिर ने कवच उतारा और निहत्थे दुश्मन की सेना की ओर चल पड़े। क्यों?
+
+🔸 कौरव: 11 अक्षौहिणी, सबसे आगे भीष्म, बीच में दुर्योधन, पीछे द्रोण
+🔸 पांडव: सिर्फ़ 7, अर्जुन का वज्र व्यूह, नोक पर भीम
+🔸 युधिष्ठिर ने भीष्म के पैर छुए, और भीष्म बोले: "विजय तुम्हारी होगी"
+🔸 शंख बजे, भीष्म वज्र व्यूह में घुसे, 16 साल के अभिमन्यु ने उनका झंडा काट गिराया
+🔸 शाम तक विराट के दोनों बेटे मारे गए, पहला दिन कौरवों के नाम
+
+पर जीत का आशीर्वाद पांडवों के पास था। 🙏
+
+👇 आप होते, तो दुश्मन के पैर छूने जाते? कमेंट में बताइए।
+अगला पार्ट: दिन 2, क्रौंच व्यूह 🔔
+
+📖 स्रोत: महाभारत, भीष्म पर्व
+
+## Hashtags
+#महाभारत #Mahabharat #Kurukshetra #कुरुक्षेत्र #Bhishma #भीष्म #Yudhishthira #Arjun #Abhimanyu #VajraVyuh #Vyuh #MahabharatWar #BhishmaParva #SanatanDharma #HinduMythology #IndianMythology #Shorts #Reels
+
+## YouTube tags
+mahabharat day 1, mahabharat pehla din, kurukshetra war day 1, bhishma blessing yudhishthira, yudhishthira bhishma ashirwad, vajra vyuh, mahabharat vyuh, mahabharat formation, abhimanyu bhishma flag, bhishma parva, mahabharat in hindi, महाभारत पहला दिन, भीष्म का आशीर्वाद, वज्र व्यूह, कुरुक्षेत्र युद्ध
+
+## Pinned comment
+आप होते, तो दुश्मन के पैर छूने जाते? 🙏 हाँ या ना, कमेंट करें। पार्ट 2 (दिन 2) जल्द आ रहा है 🔔
