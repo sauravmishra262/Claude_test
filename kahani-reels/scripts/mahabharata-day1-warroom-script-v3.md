@@ -6,24 +6,25 @@ Why v2 failed (owner, Dec 2026: 40%+ skip, "your start was too slow"):
 - 11-15 s: "क्यों? पहले देखिए…" announced a setup instead of a story, and the Vajra dissolved into a dim cloud
   from 15 to 29 s, so the screen went dark right when viewers decide to stay.
 
-v3 rules: the contradiction is spoken in the first 2 s and matches the hook text; no setup line; both armies stay
-bright the whole time; boom + camera push at 0; medium-fast voice with no pauses; ~110 words, ~45-50 s.
-Hook text (frame 1): gold tag "महाभारत · पहला दिन" + "दुश्मन को / जीत का आशीर्वाद? 😳".
+v3 rules (owner: "Start directly with the start of formation"): second 0 = the armies forming (copper blocks slam
+into place with a boom, gold sparks pour into the Vajra) while the voice says the odds; no setup line; both armies
+stay bright; medium-fast voice with no pauses; ~110 words, ~45-50 s. The Yudhishthira walk + blessing becomes the
+mid-story twist. Hook text (frame 1, same words as the voice): gold tag "महाभारत · पहला दिन" + "11 के सामने / सिर्फ़ 7 😳".
 
 Voice style: Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dramatic but clear.
 
-भीष्म ने दुश्मन से कहा: विजय तुम्हारी होगी।
-ये हुआ महाभारत के पहले दिन, युद्ध से ठीक पहले।
-युधिष्ठिर कवच उतारकर, निहत्थे, कौरव सेना में चले गए।
-सामने ग्यारह अक्षौहिणी कौरव, सबसे आगे भीष्म।
-पांडवों के पास सिर्फ़ सात, और अर्जुन का वज्र व्यूह।
-युधिष्ठिर ने भीष्म के पैर छुए।
-और दुश्मन के सेनापति ने, उन्हें जीत का आशीर्वाद दे दिया।
+महाभारत का पहला दिन। ग्यारह अक्षौहिणी के सामने, सिर्फ़ सात।
+भीष्म ने कौरव सेना को दीवार की तरह खड़ा किया।
+सबसे आगे खुद भीष्म, बीच में दुर्योधन, पीछे द्रोण।
+जवाब में अर्जुन ने बनाया वज्र व्यूह, बिजली जैसा नुकीला।
+नोक पर भीम, बीच में युधिष्ठिर।
+पर तभी युधिष्ठिर ने कवच उतारा, और निहत्थे दुश्मन की तरफ़ चल पड़े।
+सीधे भीष्म के पास पहुँचे, और पैर छुए।
+और दुश्मन के सेनापति ने कहा: विजय तुम्हारी होगी।
 फिर शंख बजे।
 भीष्म सीधे वज्र व्यूह के अंदर घुस गए।
 सोलह साल के अभिमन्यु ने उनका झंडा काट गिराया।
 पर शाम तक, विराट के दोनों बेटे मारे गए।
 पहला दिन कौरवों के नाम रहा।
-तो भीष्म ने दुश्मन को आशीर्वाद क्यों दिया?
-क्योंकि उनका शरीर कौरवों के साथ था, पर मन धर्म के साथ।
+पर भीष्म का आशीर्वाद, पांडवों के साथ था।
 आप होते, तो किसकी तरफ़ लड़ते?
