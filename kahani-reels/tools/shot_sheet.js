@@ -1,5 +1,5 @@
 // Contact sheets of a long page: one still per shot (at a fraction into each shot), for checking faces, text and framing.
-// node tools/shot_sheet.js <page.html> <outdir> [--size 960x540] [--frac 0.6] [--from i] [--to j] [--per 20]
+// node tools/shot_sheet.js <page.html> <outdir> [--size 960x540] [--frac 0.6] [--from i] [--to j] [--per 20] [--query k=v]
 // Needs the page to expose window.SHOTS = [[startTime, ...], ...] and window.DURATION. Writes <outdir>/sheet-N.jpg (5 columns, labelled).
 const { chromium } = require("playwright"); const fs = require("fs"), path = require("path"), http = require("http"); const { execFileSync } = require("child_process");
 const args = process.argv.slice(2), opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
@@ -9,7 +9,7 @@ const MIME = { ".html": "text/html", ".js": "text/javascript", ".ttf": "font/ttf
   const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(new URL(q.url, "http://x").pathname)); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { "Content-Type": MIME[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r); });
   await new Promise(ok => srv.listen(0, "127.0.0.1", ok));
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 }); p.on("pageerror", e => console.error("page error:", e.message));
-  await p.goto(`http://127.0.0.1:${srv.address().port}/${path.basename(page)}?render=1`); await p.waitForFunction(() => typeof window.render === "function"); await p.evaluate(async () => { await document.fonts.ready; if (window.READY) await window.READY; });
+  await p.goto(`http://127.0.0.1:${srv.address().port}/${path.basename(page)}?render=1${opt("--query", "") ? "&" + opt("--query", "") : ""}`); await p.waitForFunction(() => typeof window.render === "function"); await p.evaluate(async () => { await document.fonts.ready; if (window.READY) await window.READY; });
   const shots = await p.evaluate(() => window.SHOTS.map(s => s[0])), dur = await p.evaluate(() => window.DURATION), st = await p.$("#stage");
   const a = Number(opt("--from", 0)), z = Math.min(shots.length - 1, Number(opt("--to", shots.length - 1))), files = [];
   for (let i = a; i <= z; i++) { const t = shots[i] + ((shots[i + 1] || dur) - shots[i]) * frac, f = path.join(out, `s${String(i).padStart(3, "0")}.jpg`); await p.evaluate(t => window.render(t), t); await st.screenshot({ path: f, type: "jpeg", quality: 80 }); files.push([f, i, t]); }
