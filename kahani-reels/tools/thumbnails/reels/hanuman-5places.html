@@ -1,0 +1,17 @@
+<!-- Cover for the Hanuman 5-places reel: Hanuman big in front of the glowing India map with the 5 beams and the gold route.
+     Map = a clean still of hanuman-places-2d.html; Hanuman drawn with lib/cutout.js. Shot: node shot.js hanuman-5places -->
+<link rel="stylesheet" href="v.css"><script src="fx.js"></script><script src="../../../lib/cutout.js"></script>
+<style>.tag2{font-size:60px;padding:4px 30px 0;margin-left:14px;vertical-align:middle;display:inline-block;background:#8a0a1a;color:#fff;border-radius:40px;border:5px solid #2a1238}</style>
+<div id="scene" class="abs" style="inset:0">
+<div class="abs" style="inset:0;background:url(img/hanuman-5places-map.png) 50% 0/1300px auto;background-position:-250px 230px;filter:saturate(1.25) brightness(1.08)"></div>
+<div class="scr godrays" style="left:120px;top:560px;width:1500px;height:1500px;opacity:.5"></div>
+<div class="grade" style="background:linear-gradient(180deg,rgba(8,6,24,.85) 0%,rgba(8,6,24,.35) 24%,rgba(0,0,0,0) 34%)"></div>
+<canvas id="cv" width="1080" height="1920" class="abs" style="left:0;top:0;filter:drop-shadow(0 0 26px rgba(255,190,80,.85))"></canvas>
+<script>embers(60, 520, 600, 1060, 1500, '#ffe08a', 7, 5);</script>
+<div class="grade" style="background:radial-gradient(ellipse at 600px 1200px,rgba(0,0,0,0) 55%,rgba(10,0,20,.55) 100%)"></div>
+</div>
+<div class="hook" style="top:80px"><div class="name">हनुमान जी <span class="tag2">अमर</span></div><div class="l1">तो आज वो</div><div class="l2">कहाँ हैं? 📍</div></div>
+<script>
+const c = document.getElementById("cv").getContext("2d"); c.setTransform(2, 0, 0, 2, 0, 0);
+CUT.draw(c, "hanuman", 392, 935, 122, { t: 0.3, face: "smile", pose: "bless", look: -0.45, gada: true, legs: 0.6 });
+</script>
