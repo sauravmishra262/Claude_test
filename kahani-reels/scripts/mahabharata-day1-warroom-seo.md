@@ -1,4 +1,44 @@
-# महाभारत · पहला दिन (war-room reel): SEO
+# महाभारत · पहला दिन (war-room reel v3, "11 के सामने सिर्फ़ 7"): SEO
+
+Cover: `out/thumbnails/myth-maha-day1-odds-cover.png` (source `tools/thumbnails/reels/maha-day1-odds.html`)
+
+## Title
+11 के सामने सिर्फ़ 7 😳 महाभारत का पहला दिन | वज्र व्यूह
+
+Other options:
+- दुश्मन के सेनापति ने कहा "विजय तुम्हारी होगी" 😳 | महाभारत दिन 1
+- Mahabharat Day 1: 11 vs 7 | Vajra Vyuh | Why did Bhishma bless the Pandavas?
+
+## Description
+महाभारत का पहला दिन। ग्यारह अक्षौहिणी के सामने, सिर्फ़ सात। ⚔️
+
+🔸 भीष्म ने कौरव सेना को दीवार की तरह खड़ा किया: आगे भीष्म, बीच में दुर्योधन, पीछे द्रोण
+🔸 जवाब में अर्जुन का वज्र व्यूह, बिजली जैसा नुकीला: नोक पर भीम, बीच में युधिष्ठिर
+🔸 फिर युधिष्ठिर कवच उतारकर, निहत्थे दुश्मन के पास गए और भीष्म के पैर छुए
+🔸 दुश्मन के सेनापति ने कहा: "विजय तुम्हारी होगी"
+🔸 शंख बजे, भीष्म वज्र व्यूह में घुसे, 16 साल के अभिमन्यु ने उनका झंडा काट गिराया
+🔸 शाम तक विराट के दोनों बेटे, उत्तर और श्वेत, मारे गए
+
+पहला दिन कौरवों के नाम रहा, पर भीष्म का आशीर्वाद पांडवों के साथ था। 🙏
+
+👇 आप होते, तो किसकी तरफ़ लड़ते? कमेंट में बताइए।
+अगला पार्ट: दिन 2, क्रौंच व्यूह 🔔
+
+📖 स्रोत: महाभारत, भीष्म पर्व
+
+## Hashtags
+#महाभारत #Mahabharat #Kurukshetra #कुरुक्षेत्र #VajraVyuh #वज्रव्यूह #Bhishma #भीष्म #Arjun #Yudhishthira #Abhimanyu #MahabharatWar #BhishmaParva #SanatanDharma #IndianMythology #Shorts #Reels
+
+## YouTube tags
+mahabharat day 1, mahabharat pehla din, 11 vs 7 akshauhini, kurukshetra war day 1, vajra vyuh, vajra vyuh mahabharat, arjun vajra vyuh, bhishma blessing yudhishthira, abhimanyu bhishma flag, kaurav pandav army, akshauhini sena, bhishma parva, mahabharat in hindi, महाभारत पहला दिन, वज्र व्यूह, ग्यारह अक्षौहिणी, कुरुक्षेत्र युद्ध
+
+## Pinned comment
+आप होते, तो किसकी तरफ़ लड़ते? कौरव 🟠 या पांडव 🟡, कमेंट करें। पार्ट 2 (दिन 2: क्रौंच व्यूह) जल्द आ रहा है 🔔
+
+---
+
+# Older v2 SEO (blessing hook, for the 73-s version)
+
 
 Cover: `out/thumbnails/myth-maha-day1-warroom-cover.png` (source `tools/thumbnails/reels/maha-day1-warroom.html`)
 
