@@ -164,7 +164,7 @@ function SAGE(o = {}) { return (lt, u) => { camera(0, 1.6, 9 - u * 1.5, 0, 1.4, 
   tiltShift(0.2, 0.95, 2); dust(lt, 20, "255,190,140"); GR.grade({ bloom: 0.3 }); finishV(0.8); return Object.assign({}, o.ui || {}); }; }
 
 // War-Room Style (?style=wr): the same shots drawn like the day-1 war-room reel (lib/maha18-wr.js)
-if ((Q.get("style") || "wr") === "wr" && window.WRK) { const k = WRK({ FP, DAYS, CMD, chakraList, army, COL, flame, smokeOut, garrow }); M = k.M; DAY = k.DAY; HOST = k.HOST; DUSK = k.DUSK; GRID = k.GRID; }
+if ((Q.get("style") || "map") === "wr" && window.WRK) { const k = WRK({ FP, DAYS, CMD, chakraList, army, COL, flame, smokeOut, garrow }); M = k.M; DAY = k.DAY; HOST = k.HOST; DUSK = k.DUSK; GRID = k.GRID; }
 
 // ---------------------------------------------------------------- the AI images: Ken Burns + light effects
 function view(n, a, b, u) { const im = IMG[n], iw = im.naturalWidth || 1672, ih = im.naturalHeight || 941, z = lerp(a[2], b[2], u), vw = iw / z, vh = vw * H / W;
