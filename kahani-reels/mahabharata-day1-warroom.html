@@ -118,7 +118,8 @@ function token(x, y, kind, col = "255,255,255", a = 1) { if (a <= 0) return; glo
   c.restore(); }
 function elephant(x, y, s, col) { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = col; c.beginPath(); c.ellipse(0, 0, 5.5, 3.6, 0, 0, 7); c.fill(); c.beginPath(); c.arc(-5.5, -1.5, 2.6, 0, 7); c.fill(); c.fillRect(-8.6, -1, 1.4, 5); for (const lx of [-3.5, -1, 1.5, 3.8]) c.fillRect(lx - 0.7, 2.5, 1.4, 3.2); c.restore(); }
 function banner(x, y, a = 1, fall = 0) { c.save(); c.globalAlpha = a; c.translate(x, y); c.rotate(fall * 1.4); c.strokeStyle = "#f4ead8"; c.lineWidth = 1.4; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -26); c.stroke(); c.fillStyle = "#fffaf0"; c.beginPath(); c.moveTo(0, -26); c.quadraticCurveTo(9, -27, 16, -22); c.quadraticCurveTo(9, -19, 0, -17); c.fill(); c.restore(); }
-function label(x, y, tx, ty, text, a = 1, col = "233,216,184") { if (a <= 0) return; c.save(); c.globalAlpha = a; c.font = "600 12px 'Baloo 2'"; const w = c.measureText(text).width + 14;
+const COVER = !!Q.get("cover"); // ?cover=1: the Vajra fully formed and no labels, for the reel cover
+function label(x, y, tx, ty, text, a = 1, col = "233,216,184") { if (a <= 0 || COVER) return; c.save(); c.globalAlpha = a; c.font = "600 12px 'Baloo 2'"; const w = c.measureText(text).width + 14;
   c.strokeStyle = `rgba(${col},.7)`; c.lineWidth = 0.8; c.beginPath(); c.moveTo(x, y); c.lineTo(tx, ty); c.stroke();
   const lx = tx > x ? tx : tx - w; rr(lx, ty - 9, w, 18, 4); c.fillStyle = "rgba(16,11,8,.82)"; c.fill(); c.strokeStyle = `rgba(${col},.55)`; c.stroke(); c.fillStyle = `rgb(${col})`; c.fillText(text, lx + 7, ty + 4.5); c.restore(); }
 function slamNum(x, y, txt, col, dt, a = 1) { if (dt < 0 || a <= 0) return; const k = clamp(dt / 0.16), sc = 1 + 1.6 * (1 - easeOut(k)); c.save(); c.globalAlpha = a * k; c.translate(x, y); c.scale(sc, sc); c.font = "800 150px 'Baloo 2'"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 9; c.strokeStyle = "rgba(20,10,5,.85)"; c.strokeText(txt, 0, 0); c.shadowColor = `rgba(${col},1)`; c.shadowBlur = 30 + 40 * (1 - k); c.fillStyle = `rgb(${col})`; c.fillText(txt, 0, 0); c.restore(); }
@@ -166,7 +167,7 @@ function scene(t) {
   const kPulse = t >= B(1) && t < B(2) ? Math.sin(seg(t, B(1), E(1)) * Math.PI) : 0;
   kauravas(1, { appear: t < 1 ? t + 0.12 : 9, stag: 0.006, dur: 0.24, drop: 260, heat: sunset * 0.6 + (war ? 0.25 : 0) + kPulse * 0.6 + 0.9 * hk[0] + 0.8 * hk[1] + 0.3 * (1 - seg(t, 0.6, 2.4)) });
   if (hk[0] > 0) { const q = RNG(9); c.save(); c.globalCompositeOperation = "lighter"; for (let i = 0; i < 90; i++) { const x = 20 + q() * 500, y = 60 + q() * 170, d = (1 - hk[0]) * (20 + q() * 50); c.fillStyle = `rgba(255,170,110,${hk[0] * 0.7})`; c.fillRect(x + (q() - 0.5) * d * 2, y + d * 0.6, 2.4, 2.4); } c.restore(); }
-  const form = t < HIT[3] + 0.5 ? 0.4 * ease(seg(t, -0.6, 1.4)) + 0.1 * ease(seg(t, HIT[2] - 0.3, HIT[2] + 0.3)) + 0.5 * easeIn(seg(t, HIT[3] - 0.65, HIT[3])) : 1; // a loose gold swarm until "वज्र व्यूह" is said
+  const form = COVER ? 1 : t < HIT[3] + 0.5 ? 0.4 * ease(seg(t, -0.6, 1.4)) + 0.1 * ease(seg(t, HIT[2] - 0.3, HIT[2] + 0.3)) + 0.5 * easeIn(seg(t, HIT[3] - 0.65, HIT[3])) : 1; // a loose gold swarm until "वज्र व्यूह" is said
   const dive = ease(seg(t, B(9), E(9))), out = ease(seg(t, B(11), B(11) + 1.5)), bz = lerp(lerp(296, 462, dive), 300, out);
   const push = (t >= B(9) ? seg(t, B(9) + 0.3, E(9) + 0.8) : 0) * (1 - out);
   vajra(t, form, { push: push > 0 ? [270, bz + 10, push] : null });
@@ -201,7 +202,7 @@ function scene(t) {
     token(...P.shalya, "chariot", "240,150,110"); label(...P.shalya, 60, 330, "शल्य", 1);
     beam(P.shalya[0], P.shalya[1], 205, 470, seg(t, B(11) + 0.2, B(11) + 0.8), 0.7); beam(270, bz, 345, 470, seg(t, B(11) + 1.0, B(11) + 1.6), 0.7);
     burst(205, 470, o1); burst(345, 470, o2); }
-  if (t < B(1) + 0.5) { slamNum(270, 262, "11", "255,190,150", t - HIT[1], 1 - seg(t, B(1) - 0.2, B(1) + 0.3)); slamNum(270, VC[1] + 40, "7", "255,236,170", t - HIT[2], 1 - seg(t, B(1) - 0.2, B(1) + 0.3)); }
+  if (t < B(1) + 0.5 && !COVER) { slamNum(270, 262, "11", "255,190,150", t - HIT[1], 1 - seg(t, B(1) - 0.2, B(1) + 0.3)); slamNum(270, VC[1] + 40, "7", "255,236,170", t - HIT[2], 1 - seg(t, B(1) - 0.2, B(1) + 0.3)); }
   if (hk[0] + hk[2] + hk[3] > 0) { c.setTransform(2, 0, 0, 2, 0, 0); c.save(); c.globalCompositeOperation = "lighter"; c.fillStyle = `rgba(255,190,110,${0.22 * hk[0] ** 3 + 0.2 * hk[2] ** 3 + 0.3 * hk[3] ** 3})`; c.fillRect(0, 0, W, H); c.restore(); }
   return { sunset };
 }
