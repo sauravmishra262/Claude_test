@@ -5,7 +5,7 @@
 **Structure:** cold open with the topic word on screen, an open loop (Arjuna's one sentence at the end), then the 18 chapters (about 45 s each). Each chapter: the question Arjuna asks, one key teaching, one short Sanskrit line, one picture people remember. Seven chapters (1, 2, 3, 6, 8, 14, 17) end with one short everyday example (exam nerves, the child who digs up the seed every day, a mother's daily cooking, the phone, the reflex brake, a day of the three gunas, home food vs junk). The owner's priority is Gita pictures; a modern picture appears only for these seven examples (one short shot at the end of the chapter). Every chapter is a YouTube chapter.
 
 **Voice:** one narrator, in 4 parts. Record each part as one file, with about a 1-second pause between lines.
-- Voice style (one line): *steady storyteller pace, warm and clear, gently devotional, never rushed.*
+- Voice: **Alnilam** (the bold voice used for the Mahabharata video). Style (one line): *Grand, deep and majestic Hindi narrator, like an epic film trailer, unhurried but never slow, reverent and powerful.*
 
 **Source:** Bhagavad Gita (Bhishma Parva, chapters 25–42). Verse numbers are in the notes after each part so captions and cards can cite them.
 
