@@ -81,6 +81,14 @@
   #daycard .hl { margin-top: 8px; font-size: 21px; font-weight: 800; color: #b0201e; }
   #stamp { left: 0; right: 0; top: 190px; text-align: center; }
   #stamp span { display: inline-block; padding: 4px 22px 0; border: 5px solid #b0201e; border-radius: 8px; color: #b0201e; background: rgba(251,236,196,.92); font-weight: 800; font-size: 46px; transform: rotate(-6deg); box-shadow: 0 8px 20px rgba(0,0,0,.5); }
+  #chp { right: 14px; top: 12px; padding: 3px 14px 1px; background: rgba(20,8,2,.62); border: 1.5px solid rgba(242,193,74,.85); border-radius: 14px; color: #fbecc4; font-weight: 700; font-size: 15px; white-space: nowrap; }
+  #chp:empty { display: none; } #chp b { color: #f6c84a; }
+  #shl { left: 0; right: 0; top: 352px; text-align: center; padding: 10px 0 14px; background: linear-gradient(rgba(14,4,0,0), rgba(14,4,0,.72) 25%, rgba(14,4,0,.72) 80%, rgba(14,4,0,0)); }
+  #shl .vt { display: inline-block; padding: 1px 12px 0; background: #8a1a1a; color: #fbecc4; font-weight: 800; font-size: 14px; border-radius: 4px; letter-spacing: 1px; }
+  #shl .sk { margin-top: 2px; font-weight: 800; font-size: 40px; line-height: 1.15; color: #ffd84a; text-shadow: 0 3px 0 #5a1404, 0 0 16px rgba(255,190,60,.55); }
+  #shl .mn { font-weight: 700; font-size: 22px; color: #fff4e0; text-shadow: 0 2px 2px rgba(0,0,0,.8); }
+  #daycard { width: 400px; background: rgba(24,10,4,.66); border: 2px solid #f2c14a; outline: 1px solid rgba(242,193,74,.5); color: #fbecc4; box-shadow: 0 0 40px rgba(255,190,80,.35); }
+  #daycard .d { color: #f2d9a0; } #daycard .n { color: #ffd84a; text-shadow: 0 3px 0 #5a1404, 0 0 18px rgba(255,190,60,.55); } #daycard .hl { color: #fff4e0; }
   .clean .ov { visibility: hidden; }
 </style>
 </head>
@@ -94,6 +102,8 @@
   <div class="ov" id="card"></div>
   <div class="ov" id="count"><div class="nm"><span></span><i></i></div><div class="num"><b></b><small>/ 18</small></div></div>
   <div class="ov" id="stamp"></div>
+  <div class="ov" id="chp"></div>
+  <div class="ov" id="shl"></div>
   <div class="ov" id="cap"></div>
 </div>
 <script>window.PW = 960; window.PH = 540;</script>
