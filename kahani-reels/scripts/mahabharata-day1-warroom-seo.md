@@ -1,3 +1,25 @@
+# v6 (bird) reel: out/mahabharata-day1-bird.mp4 · cover out/thumbnails/myth-maha-day1-bird-cover.png
+
+**Title:** महाभारत का पहला दिन: भीष्म का पक्षी व्यूह vs पांडवों का वज्र व्यूह 🦅⚔️
+
+**Description:**
+महाभारत के पहले दिन कुरुक्षेत्र में उतरा लोहे का एक विशाल पक्षी! 🦅
+भीष्म पितामह ने 24 लाख कौरव योद्धाओं को एक पक्षी के आकार में सजाया: सिर पर राजा, शरीर में हाथी, पंखों में हज़ारों घोड़े। चोंच पर खुद भीष्म, सीने में दुर्योधन, पूँछ पर गुरु द्रोण।
+सामने सिर्फ़ 15 लाख पांडव, इंद्र के वज्र जैसे वज्र व्यूह में। नोक पर भीम, पीछे कृष्ण के रथ पर अर्जुन।
+पांडवों का दाँव: वज्र सीधे पक्षी के सीने में। पर शंखनाद होते ही पक्षी ने पंख फैलाए और भीष्म ने झपट्टा मारा। 16 साल के अभिमन्यु ने भीष्म का ताड़ वाला झंडा गिरा दिया, पर शाम तक विराट के बेटे उत्तर और श्वेत वीरगति को प्राप्त हुए।
+पहला दिन पक्षी के नाम। और अर्जुन का जवाब? कल, क्रौंच व्यूह! 👇
+
+📖 आधार: महाभारत, भीष्म पर्व (कौरव व्यूह का वर्णन: राजा सिर, हाथी शरीर, घोड़े पंख)
+👉 Follow करें, दिन 2 · क्रौंच व्यूह अगले पार्ट में!
+
+**Hashtags:** #महाभारत #Mahabharat #Mahabharata #भीष्म #वज्रव्यूह #पक्षीव्यूह #अभिमन्यु #Kurukshetra #श्रीकृष्ण #Arjun #HinduMythology #MahabharatDay1 #shorts #reels
+
+**Tags:** महाभारत पहला दिन, mahabharat day 1, bhishma vyuh, पक्षी व्यूह, vajra vyuh, वज्र व्यूह, bhishma pitamah, abhimanyu bhishma flag, kurukshetra war day 1, kaurav pandav sena, 24 lakh vs 15 lakh, krauncha vyuh, mahabharat facts hindi, mahabharat shorts, mahabharat story hindi
+
+**Pinned comment:** पक्षी के सामने पक्षी: कल अर्जुन ने क्रौंच व्यूह बनाया। आपके हिसाब से सबसे ख़तरनाक व्यूह कौन सा था: पक्षी, वज्र, क्रौंच या चक्रव्यूह? 👇
+
+---
+
 # महाभारत · पहला दिन (war-room reel v4, two formations, 52 s): SEO
 
 Cover: `out/thumbnails/myth-maha-day1-v4-cover.png` (source `tools/thumbnails/reels/maha-day1-v4.html`)
