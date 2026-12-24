@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- Battle look tests (Dec 2026, owner: "create something unique, how can I show the battle"): Mahabharata day 1,
+     the Kaurava bird vyuh against the Pandava Vajra, drawn three ways:
+       ?look=board    Chaturanga war board: carved ivory and red-lacquer pieces on an ancient board, oil-lamp light (Three.js)
+       ?look=clay     Terracotta miniature diorama: thousands of clay soldiers on a sand table, tilt-shift (Three.js)
+       ?look=rangoli  Rangoli battlefield: each vyuh as coloured powder art on the earth, diyas for heroes (2D canvas)
+     &shot=N picks a camera. Stills: node render.js battle-looks.html /tmp/x.mp4 --size 540x960 --query "look=board&shot=1" --stills 1 -->
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 540px; height: 960px; overflow: hidden; font-family: "Baloo 2", sans-serif; }
+  #out { position: absolute; inset: 0; width: 540px; height: 960px; }
+  .tag { position: absolute; left: 24px; top: 26px; padding: 4px 14px 2px; border-radius: 8px; background: #f6e7c4; color: #6a1a12; border: 2px solid #8a2a1a; font-weight: 800; font-size: 19px; }
+  .tag small { display: block; font-weight: 600; font-size: 13px; color: #8a4a2a; margin-top: -4px; }
+  .cap { position: absolute; left: 30px; right: 30px; top: 760px; text-align: center; color: #fff; font-weight: 800; font-size: 31px; line-height: 1.25;
+         text-shadow: 0 0 3px #000, 0 2px 0 #000, 0 0 14px rgba(0,0,0,.9); -webkit-text-stroke: 1px rgba(0,0,0,.6); }
+  .cap b { color: #ffd34a; }
+  .lab { position: absolute; transform: translate(-50%, -100%); padding: 1px 9px 0; border-radius: 6px; font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .lab.k { background: #7a1712; color: #ffe2c8; border: 1.5px solid #f0b070; }
+  .lab.p { background: #f6ecd4; color: #4a2a10; border: 1.5px solid #c99a40; }
+</style></head>
+<body><div id="stage"><canvas id="out" width="1080" height="1920"></canvas><div id="ov"></div></div>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+const Q = new URLSearchParams(location.search), LOOK = Q.get("look") || "board", SHOT = +(Q.get("shot") || 1);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k;
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const out = document.getElementById("out"), o2 = out.getContext("2d"), ov = document.getElementById("ov");
+
+// ------------------------------------------------ the two formations in "field px" (same layout as mahabharata-day1-bird.html)
+// bird: kings = head, elephants = body, horses = wings, foot = tail; beak at (270, 312) pointing at the Vajra (centre 270, 548)
+const mc = document.createElement("canvas").getContext("2d");
+const BW = new Path2D(); { const tips = [[-150, 78], [-128, 52], [-96, 34], [-60, 26], [-22, 30], [16, 44], [52, 64], [86, 88], [118, 108], [150, 126], [180, 142], [206, 156]];
+  BW.moveTo(238, 226); BW.bezierCurveTo(190, 236, 120, 214, 60, 178); BW.bezierCurveTo(10, 148, -60, 120, -150, 78);
+  for (let i = 1; i < tips.length; i++) { const [x0, y0] = tips[i - 1], [x1, y1] = tips[i]; BW.quadraticCurveTo((x0 + x1) / 2 - 2, (y0 + y1) / 2 + 16, x1, y1); }
+  BW.lineTo(236, 170); BW.closePath(); }
+const BB = new Path2D(); BB.moveTo(270, 236); BB.bezierCurveTo(330, 230, 336, 150, 304, 92); BB.bezierCurveTo(292, 72, 248, 72, 236, 92); BB.bezierCurveTo(204, 150, 210, 230, 270, 236);
+const BT = new Path2D(); { BT.moveTo(250, 96); const T = [[206, 22], [232, 8], [258, 2], [282, 2], [308, 8], [334, 22]]; BT.lineTo(...T[0]);
+  for (let i = 1; i < T.length; i++) { const [x0, y0] = T[i - 1], [x1, y1] = T[i]; BT.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 - 14, x1, y1); } BT.lineTo(290, 96); BT.closePath(); }
+const BH = new Path2D(); BH.moveTo(246, 232); BH.bezierCurveTo(240, 256, 252, 276, 262, 282); BH.quadraticCurveTo(266, 300, 270, 312); BH.quadraticCurveTo(274, 300, 278, 282); BH.bezierCurveTo(288, 276, 300, 256, 294, 232); BH.closePath();
+function birdPart(x, y) { if (mc.isPointInPath(BH, x, y)) return "king"; if (mc.isPointInPath(BB, x, y)) return "ele"; if (mc.isPointInPath(BT, x, y)) return "foot";
+  if (mc.isPointInPath(BW, x, y) || mc.isPointInPath(BW, 540 - x, y)) return "horse"; return null; }
+function bez(p0, p1, p2, u) { const v = 1 - u; return [v * v * p0[0] + 2 * v * u * p1[0] + u * u * p2[0], v * v * p0[1] + 2 * v * u * p1[1] + u * u * p2[1]]; }
+const STROKES = []; for (const sy of [-1, 1]) { STROKES.push(Array.from({ length: 30 }, (_, i) => { const u = i / 29; return [0, sy * lerp(20, 178, u), lerp(24, 6, u)]; }));
+  for (const [cx, cy, w0] of [[70, 118, 15], [132, 88, 14]]) for (const sx of [-1, 1]) STROKES.push(Array.from({ length: 30 }, (_, i) => { const u = i / 29; const [x, y] = bez([sx * 14, sy * 46], [sx * cx, sy * cy], [sx * 4, sy * 170], u); return [x, y, lerp(w0, 5, u)]; })); }
+function inVajra(x, y) { if (x * x + y * y < 40 * 40) return true; for (const sy of [-1, 1]) { const dy = y - sy * 50; if ((x / 72) ** 2 + (dy / 24) ** 2 < 1) return true; }
+  for (const s of STROKES) for (let i = 0; i < s.length - 1; i++) { const [ax, ay, aw] = s[i], [bx, by] = s[i + 1], dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy, u = clamp(((x - ax) * dx + (y - ay) * dy) / L), px = ax + u * dx - x, py = ay + u * dy - y; if (px * px + py * py < aw * aw) return true; }
+  return false; }
+const VC = [270, 560];
+function vajraPart(x, y) { const dx = x - VC[0], dy = y - VC[1]; if (!inVajra(dx, dy)) return null; return dx * dx + dy * dy < 44 * 44 ? "ele" : Math.abs(dy) > 120 ? "horse" : "foot"; }
+function sample(step, fn) { const P = []; for (let y = -160; y <= 760; y += step * 0.87) for (let x = -160; x <= 700; x += step) { const xx = x + ((Math.round(y / (step * 0.87)) & 1) ? step / 2 : 0) + (rnd() - 0.5) * step * 0.2;
+  const k = fn(xx, y); if (k) P.push([xx, y, k]); } return P; }
+const HEROES = [["भीष्म", 270, 300, "k", 1.0], ["दुर्योधन", 270, 170, "k", 0.8], ["द्रोण", 270, 60, "k", 0.8], ["भीम", 270, 400, "p", 0.9], ["अर्जुन", 270, 450, "p", 1.0], ["युधिष्ठिर", 270, 600, "p", 0.8]];
+
+function caption(html, tag = "महाभारत · पहला दिन", sub = "भीष्म पर्व") { ov.innerHTML = `<div class="tag">${tag}<small>${sub}</small></div><div class="cap">${html}</div>`; }
+function label(x, y, text, side) { const d = document.createElement("div"); d.className = "lab " + side; d.style.left = x + "px"; d.style.top = y + "px"; d.textContent = text; ov.appendChild(d); }
+
+// tilt-shift / depth blur: sharp band between y0 and y1 (page px), blurred above and below
+function tiltShift(src, y0, y1, blur, fade = 120) { o2.save(); o2.filter = `blur(${blur}px)`; o2.drawImage(src, 0, 0, 1080, 1920); o2.restore();
+  const m = document.createElement("canvas"); m.width = 1080; m.height = 1920; const g = m.getContext("2d"); g.drawImage(src, 0, 0, 1080, 1920); g.globalCompositeOperation = "destination-in";
+  const gr = g.createLinearGradient(0, 0, 0, 1920); const s = v => clamp(v / 960); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(s(y0 - fade), "rgba(0,0,0,0)"); gr.addColorStop(s(y0), "#000"); gr.addColorStop(s(y1), "#000"); gr.addColorStop(s(y1 + fade), "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); o2.drawImage(m, 0, 0); }
+
+// ------------------------------------------------ 3D looks
+function three() {
+  const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+  const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(34, 540 / 960, 0.1, 200);
+  return { R, S, C };
+}
+const F = (x, y, k = 1 / 40) => [(x - 270) * k, (y - 380) * k]; // field px -> world (x, z)
+function tex(w, h, fn) { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+function noise(g, w, h, a, n = 60000, sz = 2) { for (let i = 0; i < n; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? "0,0,0" : "255,240,220"},${rnd() * a})`; g.fillRect(rnd() * w, rnd() * h, sz, sz); } }
+function instanced(geo, mat, list, place) { const m = new THREE.InstancedMesh(geo, mat, list.length); const d = new THREE.Object3D();
+  list.forEach((p, i) => { place(d, p, i); d.updateMatrix(); m.setMatrixAt(i, d.matrix); }); m.castShadow = m.receiveShadow = true; return m; }
+function merge(parts) { // merge simple geometries (non-indexed) with offsets [geo, x, y, z, sx, sy, sz, rx]
+  const pos = [], nor = []; for (const [g0, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0] of parts) { const g = (g0.index ? g0.toNonIndexed() : g0.clone()); g.scale(sx, sy, sz); if (rx) g.rotateX(rx); if (ry) g.rotateY(ry); g.translate(x, y, z); g.computeVertexNormals();
+    pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); }
+  const G = new THREE.BufferGeometry(); G.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); G.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); return G; }
+const lathe = (pts, seg = 16) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
+
+// carved chess-like pieces (unit height ~1)
+const PIECE = {
+  foot: () => lathe([[0, 0], [0.42, 0], [0.42, 0.08], [0.3, 0.14], [0.18, 0.5], [0.26, 0.56], [0.14, 0.62], [0.2, 0.76], [0.16, 0.9], [0, 0.95]]),
+  horse: () => merge([[lathe([[0, 0], [0.44, 0], [0.44, 0.1], [0.3, 0.16], [0.24, 0.45], [0, 0.48]]), 0, 0, 0], [new THREE.BoxGeometry(0.26, 0.55, 0.5), 0, 0.68, 0.04, 1, 1, 1, -0.35], [new THREE.BoxGeometry(0.24, 0.22, 0.42), 0, 0.88, 0.26, 1, 1, 1, 0.5], [new THREE.ConeGeometry(0.06, 0.16, 6), 0.07, 1.02, -0.02], [new THREE.ConeGeometry(0.06, 0.16, 6), -0.07, 1.02, -0.02]]),
+  ele: () => merge([[lathe([[0, 0], [0.5, 0], [0.5, 0.1], [0.36, 0.16], [0, 0.18]]), 0, 0, 0], [new THREE.SphereGeometry(0.36, 14, 10), 0, 0.5, 0, 1, 0.85, 1.25], [new THREE.SphereGeometry(0.24, 12, 9), 0, 0.72, 0.36], [new THREE.CylinderGeometry(0.07, 0.04, 0.5, 8), 0, 0.46, 0.52, 1, 1, 1, 0.3], [new THREE.BoxGeometry(0.34, 0.24, 0.3), 0, 0.92, -0.05], [new THREE.ConeGeometry(0.12, 0.2, 8), 0, 1.13, -0.05]]),
+  king: () => merge([[lathe([[0, 0], [0.44, 0], [0.44, 0.08], [0.3, 0.16], [0.2, 0.62], [0.3, 0.7], [0.22, 0.78], [0.28, 0.98], [0, 1.02]]), 0, 0, 0], [new THREE.ConeGeometry(0.16, 0.3, 8), 0, 1.16, 0], [new THREE.SphereGeometry(0.06, 8, 6), 0, 1.34, 0]]),
+};
+
+function boardLook() {
+  const { R, S, C } = three(); S.background = new THREE.Color(0x0a0604); S.fog = new THREE.Fog(0x0a0604, 18, 46);
+  // the board: carved ashtapada squares in ivory/dark wood with a painted border
+  const N = 10, SZ = 30;
+  const bt = tex(2048, 2048, (g, w, h) => { g.fillStyle = "#2a1408"; g.fillRect(0, 0, w, h); const m = 110, cs = (w - 2 * m) / N;
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const lt = (i + j) & 1; const gr = g.createLinearGradient(0, m + j * cs, 0, m + j * cs + cs);
+      gr.addColorStop(0, lt ? "#c9a06a" : "#5a2c12"); gr.addColorStop(1, lt ? "#b88d56" : "#4a220c"); g.fillStyle = gr; g.fillRect(m + i * cs + 3, m + j * cs + 3, cs - 6, cs - 6);
+      g.strokeStyle = lt ? "rgba(90,50,20,.5)" : "rgba(220,170,90,.25)"; g.lineWidth = 3; g.strokeRect(m + i * cs + 14, m + j * cs + 14, cs - 28, cs - 28); }
+    for (const [i, j] of [[2, 2], [2, 7], [7, 2], [7, 7], [4, 4], [5, 5], [4, 5], [5, 4]]) { const x = m + i * cs + cs / 2, y = m + j * cs + cs / 2; g.strokeStyle = "rgba(60,25,8,.7)"; g.lineWidth = 5;   // carved rosette marks
+      g.beginPath(); g.moveTo(x - cs * 0.3, y - cs * 0.3); g.lineTo(x + cs * 0.3, y + cs * 0.3); g.moveTo(x + cs * 0.3, y - cs * 0.3); g.lineTo(x - cs * 0.3, y + cs * 0.3); g.stroke(); }
+    g.strokeStyle = "#d9a650"; g.lineWidth = 10; g.strokeRect(m - 30, m - 30, w - 2 * m + 60, h - 2 * m + 60); g.lineWidth = 3; g.strokeRect(m - 50, m - 50, w - 2 * m + 100, h - 2 * m + 100);
+    for (let k = 0; k < 40; k++) { const u = k / 40 * (w - 2 * m) + m; for (const [x, y] of [[u, m - 75], [u, h - m + 75], [m - 75, u], [w - m + 75, u]]) { g.fillStyle = "#c08a40"; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill(); } }
+    noise(g, w, h, 0.12, 120000, 2); });
+  const board = new THREE.Mesh(new THREE.BoxGeometry(SZ, 0.8, SZ), [0, 0, 0, 0, 0, 0].map((_, i) => new THREE.MeshStandardMaterial(i === 2 ? { map: bt, roughness: 0.55 } : { color: 0x3a1a0a, roughness: 0.6 })));
+  board.position.y = -0.4; board.receiveShadow = true; S.add(board);
+  const table = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x1a0c06, roughness: 0.9 })); table.rotation.x = -Math.PI / 2; table.position.y = -0.8; table.receiveShadow = true; S.add(table);
+  const ivory = new THREE.MeshStandardMaterial({ color: 0xf1e2c0, roughness: 0.38 }), lac = new THREE.MeshStandardMaterial({ color: 0x8c1d16, roughness: 0.3, metalness: 0.15 });
+  const gold = new THREE.MeshStandardMaterial({ color: 0xe7b54a, roughness: 0.25, metalness: 0.8, emissive: 0x3a2000 });
+  const K = sample(9, birdPart), P = sample(9, (x, y) => vajraPart(x, y)), sc = 0.19;
+  for (const [side, list, mat] of [["k", K, lac], ["p", P, ivory]]) for (const kind of ["foot", "horse", "ele", "king"]) { const L = list.filter(p => p[2] === kind); if (!L.length) continue;
+    S.add(instanced(PIECE[kind](), mat, L, (d, [x, y]) => { const [X, Z] = F(x, y); d.position.set(X, 0, Z); const s = sc * (kind === "ele" ? 1.15 : 1) * (0.92 + rnd() * 0.12); d.scale.set(s, s, s); d.rotation.y = side === "k" ? 0 : Math.PI; })); }
+  // heroes: big gold-crowned kings with a glow
+  for (const [n, x, y, side, s] of HEROES) { const [X, Z] = F(x, y); const m = new THREE.Mesh(PIECE.king(), side === "k" ? lac : ivory); m.scale.setScalar(0.7 * s); m.position.set(X, 0, Z); m.castShadow = true; S.add(m);
+    const cr = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.05, 8, 18), gold); cr.rotation.x = Math.PI / 2; cr.position.set(X, 0.53 * s, Z); cr.scale.setScalar(0.75); S.add(cr);
+    const l = new THREE.PointLight(side === "k" ? 0xff6a3a : 0xffe0a0, 2.2, 3.2, 2); l.position.set(X, 1.3, Z); S.add(l); }
+  // oil lamps (diyas) on the board corners + warm key light
+  for (const [x, z] of [[-13.5, -13.5], [13.5, -13.5], [-13.5, 13.5], [13.5, 13.5], [-13.5, 0], [13.5, 0]]) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x8a4a22, roughness: 0.8 }));
+    d.rotation.x = Math.PI; d.position.set(x, 0.45, z); S.add(d); const f = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.5, 10), new THREE.MeshBasicMaterial({ color: 0xffd070 })); f.position.set(x, 0.75, z); S.add(f);
+    const l = new THREE.PointLight(0xff9a40, 30, 22, 1.6); l.position.set(x, 1.4, z); S.add(l); }
+  const key = new THREE.DirectionalLight(0xffc890, 3.2); key.position.set(-8, 14, 10); key.castShadow = true; key.shadow.mapSize.set(4096, 4096); Object.assign(key.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 50 }); key.shadow.bias = -0.0004; S.add(key);
+  S.add(new THREE.HemisphereLight(0x8a6040, 0x1a0c06, 1.4));
+  return { R, S, C };
+}
+
+function clayLook() {
+  const { R, S, C } = three(); S.background = new THREE.Color(0xe9c99a); S.fog = new THREE.Fog(0xe9c99a, 22, 60);
+  const st = tex(2048, 2048, (g, w, h) => { g.fillStyle = "#d8a96a"; g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const x = rnd() * w, y = rnd() * h, r = 20 + rnd() * 120;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${rnd() < 0.5 ? "170,110,60" : "240,200,140"},.25)`); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    g.strokeStyle = "rgba(140,90,50,.18)"; g.lineWidth = 3; for (let i = 0; i < 260; i++) { g.beginPath(); const x = rnd() * w, y = rnd() * h; g.moveTo(x, y); g.quadraticCurveTo(x + 40, y + rnd() * 20, x + 90 + rnd() * 60, y + rnd() * 10); g.stroke(); }
+    noise(g, w, h, 0.18, 260000, 2); });
+  st.wrapS = st.wrapT = THREE.RepeatWrapping; st.repeat.set(3, 3);
+  const sand = new THREE.Mesh(new THREE.PlaneGeometry(120, 120, 160, 160), new THREE.MeshStandardMaterial({ map: st, roughness: 1 })); sand.rotation.x = -Math.PI / 2;
+  { const p = sand.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, 0.12 * Math.sin(x * 0.9) * Math.cos(y * 0.7) + 0.05 * Math.sin(x * 3.1 + y * 2.3) + (Math.hypot(x, y) > 24 ? (Math.hypot(x, y) - 24) * 0.25 : 0)); } sand.geometry.computeVertexNormals(); }
+  sand.receiveShadow = true; S.add(sand);
+  const clay = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.92 });
+  const tK = clay(0xa4442a), tKd = clay(0x6e2418), tP = clay(0xc98a4a), tPd = clay(0xe8c27a), skin = clay(0xb8673c), flagK = clay(0x9a1c14), flagP = clay(0xf0c040);
+  const K = sample(6.5, birdPart), P = sample(6.5, (x, y) => vajraPart(x, y)), k = 1 / 40;
+  const body = merge([[new THREE.CylinderGeometry(0.09, 0.13, 0.36, 8), 0, 0.18, 0], [new THREE.CylinderGeometry(0.15, 0.15, 0.04, 8), 0, 0.02, 0]]);
+  const head = new THREE.SphereGeometry(0.075, 10, 8), spear = new THREE.CylinderGeometry(0.012, 0.012, 0.6, 4);
+  const horseG = merge([[new THREE.CapsuleGeometry(0.1, 0.3, 4, 8), 0, 0.3, 0, 1, 1, 1, Math.PI / 2], [new THREE.CapsuleGeometry(0.06, 0.16, 4, 8), 0, 0.44, 0.22, 1, 1, 1, 0.6], [new THREE.CylinderGeometry(0.03, 0.03, 0.22, 5), 0.07, 0.11, 0.12], [new THREE.CylinderGeometry(0.03, 0.03, 0.22, 5), -0.07, 0.11, 0.12], [new THREE.CylinderGeometry(0.03, 0.03, 0.22, 5), 0.07, 0.11, -0.14], [new THREE.CylinderGeometry(0.03, 0.03, 0.22, 5), -0.07, 0.11, -0.14], [new THREE.CylinderGeometry(0.07, 0.09, 0.22, 6), 0, 0.52, -0.02]]);
+  const eleG = merge([[new THREE.SphereGeometry(0.3, 12, 9), 0, 0.5, 0, 0.9, 0.8, 1.25], [new THREE.SphereGeometry(0.19, 10, 8), 0, 0.6, 0.38], [new THREE.CylinderGeometry(0.05, 0.03, 0.36, 6), 0, 0.42, 0.52, 1, 1, 1, 0.2], ...[[0.15, 0.2], [-0.15, 0.2], [0.15, -0.2], [-0.15, -0.2]].map(([x, z]) => [new THREE.CylinderGeometry(0.08, 0.08, 0.3, 7), x, 0.15, z]), [new THREE.BoxGeometry(0.3, 0.16, 0.3), 0, 0.82, -0.04], [new THREE.ConeGeometry(0.14, 0.18, 6), 0, 0.98, -0.04]]);
+  const place = (side, s0 = 1) => (d, [x, y]) => { const [X, Z] = F(x, y, k); d.position.set(X + (rnd() - 0.5) * 0.04, 0, Z + (rnd() - 0.5) * 0.04); const s = 0.72 * s0 * (0.9 + rnd() * 0.2); d.scale.set(s, s, s); d.rotation.y = (side === "k" ? 0 : Math.PI) + (rnd() - 0.5) * 0.4; };
+  for (const [side, L, mb, md] of [["k", K, tK, tKd], ["p", P, tP, tPd]]) {
+    const foot = L.filter(p => p[2] === "foot" || p[2] === "king"), hor = L.filter(p => p[2] === "horse"), ele = L.filter(p => p[2] === "ele");
+    seed = 3; S.add(instanced(body, mb, foot, place(side))); seed = 3; S.add(instanced(head, skin, foot, (d, p, i) => { place(side)(d, p, i); d.position.y = 0.43 * d.scale.y; }));
+    seed = 3; S.add(instanced(spear, md, foot.filter((_, i) => i % 2 === 0), (d, p, i) => { place(side)(d, p, i); d.position.x += 0.12; d.position.y = 0.3; }));
+    S.add(instanced(horseG, side === "k" ? tKd : tPd, hor, place(side, 1.15))); S.add(instanced(eleG, side === "k" ? clay(0x7a2e22) : clay(0xd2a868), ele, place(side, 1.25)));
+    const fl = L.filter((_, i) => i % 37 === 0); S.add(instanced(new THREE.BoxGeometry(0.02, 0.16, 0.2), side === "k" ? flagK : flagP, fl, (d, [x, y]) => { const [X, Z] = F(x, y, k); d.position.set(X, 0.95, Z + 0.1); }));
+    S.add(instanced(new THREE.CylinderGeometry(0.012, 0.012, 1, 4), md, fl, (d, [x, y]) => { const [X, Z] = F(x, y, k); d.position.set(X, 0.5, Z); })); }
+  for (const [n, x, y, side, s] of HEROES) { const [X, Z] = F(x, y, k); const ch = merge([[new THREE.BoxGeometry(0.5, 0.3, 0.6), 0, 0.35, 0], [new THREE.TorusGeometry(0.2, 0.05, 6, 12), 0.3, 0.2, 0, 1, 1, 1, 0, Math.PI / 2], [new THREE.TorusGeometry(0.2, 0.05, 6, 12), -0.3, 0.2, 0, 1, 1, 1, 0, Math.PI / 2], [new THREE.ConeGeometry(0.3, 0.5, 4), 0, 0.78, 0], [new THREE.CylinderGeometry(0.02, 0.02, 1.2, 4), 0, 1.3, -0.1]]);
+    const m = new THREE.Mesh(ch, side === "k" ? tKd : tPd); m.scale.setScalar(0.8 * s); m.position.set(X, 0, Z); m.castShadow = true; S.add(m);
+    const f = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.3, 0.45), side === "k" ? flagK : flagP); f.position.set(X, 1.17 * s, Z + 0.1); f.scale.setScalar(0.7); S.add(f); }
+  // a few rocks, dry shrubs and a broken chariot wheel at the field edge
+  for (let i = 0; i < 60; i++) { const a = rnd() * 7, r = 12 + rnd() * 10; const rk = new THREE.Mesh(new THREE.DodecahedronGeometry(0.2 + rnd() * 0.5, 0), clay(0x9a7a5a)); rk.position.set(Math.cos(a) * r, 0.1, Math.sin(a) * r); rk.castShadow = true; S.add(rk); }
+  const sun = new THREE.DirectionalLight(0xffe2b0, 3.2); sun.position.set(-12, 16, 6); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 60 }); sun.shadow.bias = -0.0003; S.add(sun);
+  S.add(new THREE.HemisphereLight(0xfff0d8, 0x8a5a30, 1.1));
+  return { R, S, C };
+}
+
+// ------------------------------------------------ rangoli look (2D)
+function rangoli(shot) {
+  const g = o2; g.save(); g.scale(2, 2);
+  // earth: packed mud floor with a soft vignette
+  g.fillStyle = "#6a3e22"; g.fillRect(0, 0, 540, 960); for (let i = 0; i < 500; i++) { const x = rnd() * 540, y = rnd() * 960, r = 10 + rnd() * 60, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${rnd() < 0.5 ? "40,20,10" : "150,95,55"},.2)`); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 40000; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? "20,10,5" : "190,140,90"},${rnd() * 0.25})`; g.fillRect(rnd() * 540, rnd() * 960, 1, 1); }
+  const z = shot === 2 ? 1.12 : 0.7, cx = 270, cy = shot === 2 ? 380 : 360; g.translate(270 - cx * z, 430 - cy * z); g.scale(z, z);
+  // powder grains: many tiny dots so edges look poured, not drawn
+  const powder = (path, cols, density, mirror = false) => { g.save(); const P = []; for (let i = 0; i < density; i++) P.push([-160 + rnd() * 860, -10 + rnd() * 760]);
+    for (const [x, y] of P) { let inside = mc.isPointInPath(path, x, y) || (mirror && mc.isPointInPath(path, 540 - x, y)); if (!inside) continue; const c = cols(x, y); g.fillStyle = c; const r = 0.9 + rnd() * 1.3; g.fillRect(x - r / 2, y - r / 2, r, r); }
+    g.restore(); };
+  const fillPath = (path, col, mirror) => { g.fillStyle = col; g.fill(path); if (mirror) { g.save(); g.translate(540, 0); g.scale(-1, 1); g.fill(path); g.restore(); } };
+  const chalk = (path, w, col, mirror) => { g.strokeStyle = col; g.lineWidth = w; g.lineJoin = "round"; g.stroke(path); if (mirror) { g.save(); g.translate(540, 0); g.scale(-1, 1); g.stroke(path); g.restore(); } };
+  // Kaurava bird: red / magenta / orange bands, white chalk outline, dot borders, petal motifs on wings
+  g.save(); g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 10; fillPath(BW, "#b8231d", true); fillPath(BB, "#8e1a52", false); fillPath(BT, "#d2521c", false); fillPath(BH, "#e8a21a", false); g.restore();
+  for (const [p, m, c] of [[BW, true, (x, y) => `hsl(${(y * 0.25 + Math.abs(x - 270) * 0.06) % 40}, 85%, ${45 + rnd() * 12}%)`], [BB, false, () => `hsl(${325 + rnd() * 15},70%,${38 + rnd() * 10}%)`], [BT, false, () => `hsl(${20 + rnd() * 10},85%,${50 + rnd() * 10}%)`], [BH, false, () => `hsl(${42 + rnd() * 8},90%,${55 + rnd() * 10}%)`]]) powder(p, c, 90000, m);
+  { g.save(); g.clip(BW); for (let i = 1; i <= 12; i++) { const u = i / 13, x = lerp(-130, 220, u), y = lerp(60, 200, u) + 20; g.strokeStyle = "rgba(255,240,220,.75)"; g.lineWidth = 1.6; g.beginPath(); g.ellipse(x, y, 9, 26, -0.7 + u * 0.5, 0, 7); g.stroke(); g.fillStyle = "#ffd34a"; g.beginPath(); g.arc(x, y + 30, 2.6, 0, 7); g.fill(); } g.restore();
+    g.save(); g.translate(540, 0); g.scale(-1, 1); g.clip(BW); for (let i = 1; i <= 12; i++) { const u = i / 13, x = lerp(-130, 220, u), y = lerp(60, 200, u) + 20; g.strokeStyle = "rgba(255,240,220,.75)"; g.lineWidth = 1.6; g.beginPath(); g.ellipse(x, y, 9, 26, -0.7 + u * 0.5, 0, 7); g.stroke(); g.fillStyle = "#ffd34a"; g.beginPath(); g.arc(x, y + 30, 2.6, 0, 7); g.fill(); } g.restore(); }
+  { g.save(); g.clip(BB); for (let r = 0; r < 4; r++) { g.strokeStyle = r & 1 ? "rgba(255,210,90,.8)" : "rgba(255,255,255,.7)"; g.lineWidth = 1.4; g.beginPath(); g.ellipse(270, 160, 20 + r * 14, 34 + r * 18, 0, 0, 7); g.stroke(); } g.restore(); }
+  chalk(BW, 3, "rgba(255,250,240,.95)", true); chalk(BB, 3, "rgba(255,250,240,.95)"); chalk(BT, 3, "rgba(255,250,240,.95)"); chalk(BH, 3, "rgba(255,250,240,.95)");
+  chalk(BW, 1.2, "rgba(255,210,80,.9)", true);
+  // Pandava Vajra: yellow / white / leaf-green powder, white chalk outline
+  const VP = new Path2D(); for (let y = -190; y <= 190; y += 2) for (let x = -150; x <= 150; x += 2) if (inVajra(x, y)) VP.rect(VC[0] + x - 1.1, VC[1] + y - 1.1, 2.2, 2.2);
+  g.save(); g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 10; g.fillStyle = "#e6b41e"; g.fill(VP); g.restore();
+  for (let i = 0; i < 120000; i++) { const x = rnd() * 300 - 150, y = rnd() * 380 - 190; if (!inVajra(x, y)) continue; const d = Math.hypot(x, y); g.fillStyle = d < 42 ? `hsl(${45 + rnd() * 8},95%,${78 + rnd() * 14}%)` : Math.abs(y) > 120 ? `hsl(${95 + rnd() * 20},60%,${40 + rnd() * 12}%)` : `hsl(${44 + rnd() * 10},90%,${52 + rnd() * 14}%)`; const r = 0.9 + rnd() * 1.3; g.fillRect(VC[0] + x, VC[1] + y, r, r); }
+  { const edge = new Path2D(); for (let y = -190; y <= 190; y += 2) for (let x = -150; x <= 150; x += 2) if (inVajra(x, y) && (!inVajra(x + 3, y) || !inVajra(x - 3, y) || !inVajra(x, y + 3) || !inVajra(x, y - 3))) edge.rect(VC[0] + x - 1, VC[1] + y - 1, 2.4, 2.4);
+    g.fillStyle = "rgba(255,255,250,.95)"; g.fill(edge); }
+  // marigold border dots along the field edge and loose petals between the armies
+  for (let i = 0; i < 70; i++) { const x = rnd() * 540, y = 330 + rnd() * 50; g.fillStyle = rnd() < 0.5 ? "#ff9a1a" : "#ffd23a"; g.beginPath(); g.arc(x, y, 1.5 + rnd() * 2, 0, 7); g.fill(); }
+  // heroes: diyas (clay lamp + flame + glow)
+  for (const [n, x, y, side, s] of HEROES) { const r = 9 * s; const gr = g.createRadialGradient(x, y - 4, 0, x, y - 4, 40 * s); gr.addColorStop(0, "rgba(255,210,120,.55)"); gr.addColorStop(1, "rgba(255,160,60,0)"); g.fillStyle = gr; g.fillRect(x - 40 * s, y - 44 * s, 80 * s, 80 * s);
+    g.fillStyle = "#9a4a20"; g.beginPath(); g.ellipse(x, y, r, r * 0.5, 0, 0, Math.PI); g.fill(); g.fillStyle = "#c26a30"; g.beginPath(); g.ellipse(x, y, r, r * 0.3, 0, 0, 7); g.fill();
+    g.fillStyle = "#fff3c0"; g.beginPath(); g.moveTo(x, y - r * 1.5); g.quadraticCurveTo(x + r * 0.4, y - r * 0.4, x, y - r * 0.1); g.quadraticCurveTo(x - r * 0.4, y - r * 0.4, x, y - r * 1.5); g.fill();
+    g.fillStyle = "#ffae2a"; g.beginPath(); g.moveTo(x, y - r * 1.0); g.quadraticCurveTo(x + r * 0.22, y - r * 0.4, x, y - r * 0.2); g.quadraticCurveTo(x - r * 0.22, y - r * 0.4, x, y - r * 1.0); g.fill(); }
+  // shot 2: the clash, powder blowing up where Bhishma's beak meets the Vajra tip
+  if (shot === 2) { for (let i = 0; i < 2600; i++) { const a = rnd() * 7, r = Math.pow(rnd(), 0.6) * 90, x = 270 + Math.cos(a) * r * 1.3, y = 352 + Math.sin(a) * r * 0.7; g.fillStyle = rnd() < 0.5 ? `hsla(${rnd() * 30},90%,55%,${0.5 * (1 - r / 90)})` : `hsla(${45 + rnd() * 10},95%,65%,${0.5 * (1 - r / 90)})`; g.beginPath(); g.arc(x, y, 1 + rnd() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 18; i++) { const a = rnd() * 7, r = 30 + rnd() * 50, x = 270 + Math.cos(a) * r, y = 352 + Math.sin(a) * r * 0.6, gr = g.createRadialGradient(x, y, 0, x, y, 26); gr.addColorStop(0, i & 1 ? "rgba(230,60,40,.35)" : "rgba(255,210,60,.35)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x - 26, y - 26, 52, 52); } }
+  g.restore();
+  // map heroes to page px for labels
+  return (x, y) => [270 + (x - cx) * z, 430 + (y - cy) * z];
+}
+
+// ------------------------------------------------ shots
+function project(C, X, Z, Y = 1.4) { const v = new THREE.Vector3(X, Y, Z).project(C); return [(v.x + 1) / 2 * 540, (1 - v.y) / 2 * 960]; }
+let built = null;
+async function render() {
+  seed = 7; o2.clearRect(0, 0, 1080, 1920); ov.innerHTML = "";
+  if (LOOK === "rangoli") { const P = rangoli(SHOT);
+    if (SHOT === 1) { caption("भीष्म का <b>पक्षी</b> व्यूह, सामने पांडवों का <b>वज्र</b>"); for (const [n, x, y, s] of HEROES.filter(h => ["भीष्म", "दुर्योधन", "अर्जुन", "भीम"].includes(h[0]))) { const [px, py] = P(x, y); label(px + (n === "अर्जुन" || n === "दुर्योधन" ? 58 : -56), py + 6, n, s); } }
+    else { caption("शंख गूँजे, और <b>भीष्म</b> ने झपट्टा मारा"); const [px, py] = P(270, 300); label(px + 70, py - 10, "भीष्म", "k"); const [ax, ay] = P(270, 450); label(ax + 70, ay, "अर्जुन", "p"); }
+    { const vg = o2.createRadialGradient(540, 860, 500, 540, 960, 1250); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)"); o2.fillStyle = vg; o2.fillRect(0, 0, 1080, 1920);
+      const bg = o2.createLinearGradient(0, 1400, 0, 1920); bg.addColorStop(0, "rgba(10,5,2,0)"); bg.addColorStop(0.4, "rgba(10,5,2,.7)"); bg.addColorStop(1, "rgba(10,5,2,.85)"); o2.fillStyle = bg; o2.fillRect(0, 1400, 1080, 520); }
+    return; }
+  built = built || (LOOK === "clay" ? clayLook() : boardLook()); const { R, S, C } = built;
+  const cams = LOOK === "board"
+    ? { 1: [[0, 27, 15], [0, 0, -0.6], 38], 2: [[2.6, 2.4, 5.2], [0, 0.3, -1.6], 36], 3: [[-7, 4.5, 9], [0, 0, -2.5], 36] }
+    : { 1: [[0, 25, 17], [0, 0, -0.6], 38], 2: [[2.8, 1.5, 4.8], [0, 0.35, -1.6], 34], 3: [[-6, 3.6, 8.5], [0, 0, -2.4], 36] };
+  const [pos, at, fov] = cams[SHOT] || cams[1]; C.position.set(...pos); C.fov = fov; C.lookAt(...at); C.updateProjectionMatrix();
+  R.render(S, C);
+  const band = SHOT === 2 ? [330, 600, 6] : SHOT === 3 ? [360, 640, 5] : [200, 640, LOOK === "clay" ? 5 : 3];
+  tiltShift(R.domElement, band[0], band[1], band[2] * 2, LOOK === "clay" ? 150 : 200);
+  { const vg = o2.createRadialGradient(540, 860, 520, 540, 960, 1300); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, `rgba(0,0,0,${LOOK === "clay" ? 0.35 : 0.6})`); o2.fillStyle = vg; o2.fillRect(0, 0, 1080, 1920);
+    const bg = o2.createLinearGradient(0, 1400, 0, 1920); bg.addColorStop(0, "rgba(10,5,2,0)"); bg.addColorStop(0.4, "rgba(10,5,2,.65)"); bg.addColorStop(1, "rgba(10,5,2,.85)"); o2.fillStyle = bg; o2.fillRect(0, 1400, 1080, 520); }
+  caption(SHOT === 2 ? "चोंच पर खुद <b>भीष्म</b>, सामने वज्र की नोक पर <b>भीम</b>" : "भीष्म का <b>पक्षी</b> व्यूह, सामने पांडवों का <b>वज्र</b>");
+  const k = 1 / 40;
+  const show = SHOT === 2 ? ["भीष्म", "भीम", "अर्जुन"] : ["भीष्म", "दुर्योधन", "भीम", "अर्जुन"];
+  for (const [n, x, y, side] of HEROES.filter(h => show.includes(h[0]))) { const [X, Z] = F(x, y, k); const [px, py] = project(C, X, Z, 1.2); if (px > 30 && px < 510 && py > 90 && py < 740) label(px, py, n, side); }
+}
+window.DURATION = 1; window.render = render; window.READY = document.fonts.ready;
+</script></body></html>
