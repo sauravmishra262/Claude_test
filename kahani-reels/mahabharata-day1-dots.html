@@ -113,7 +113,7 @@ function state(t) {
   const war = t >= B(7) ? clamp(seg(t, B(7), B(7) + 1.2) * (1 - seg(t, B(13), B(13) + 1.5))) : 0;
   const broken = seg(t, B(14), B(14) + 1.6) * (1 - crane);
   return { t, snap, swoop, cut, fa, form, crane, dive, back, bz, hit, ab, war, broken, sunset: seg(t, B(12), B(12) + 1.4) * (1 - seg(t, B(14), B(14) + 1.2)), night: seg(t, B(14), B(14) + 1.2),
-    land: seg(t, -1.1, 0.9), flag: seg(t, cut, cut + 0.8), son1: seg(t, fa - 0.2, fa + 0.3), son2: seg(t, fa + 0.3, fa + 0.8) }; }
+    land: seg(t, -2.4, 0.5), flag: seg(t, cut, cut + 0.8), son1: seg(t, fa - 0.2, fa + 0.3), son2: seg(t, fa + 0.3, fa + 0.8) }; }
 const ARW = Array.from({ length: 70 }, () => [rnd(), rnd(), rnd(), rnd()]);
 function heroes(S) { const t = S.t, H = [];
   const lab = (a, b) => t >= a && t < b;
@@ -152,7 +152,7 @@ function token(x, y, s, e, t) { // page px; drawn on the 2x canvas
   g.restore(); }
 
 function render(t) {
-  const S = COVER ? coverState() : state(t), [cx, cy, z] = COVER ? [270, 345, 0.62] : camAt(t), OY = COVER ? 500 : 430;
+  const S = COVER ? coverState() : state(t), [cx, cy, z] = COVER ? [270, 330, 0.78] : camAt(t), OY = COVER ? 530 : 430;
   const P = (x, y) => [270 + (x - cx) * z, OY + (y - cy) * z];
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
   // ground with parallax and drifting fog
