@@ -3,7 +3,7 @@
 Each prompt is complete: style, characters and scene in one block. Paste one block, generate, and save it as `g01.png` … `g24.png`.
 Use **16:9 landscape** for every image. Krishna and Arjuna are described exactly as in the Mahabharata images so they look the same. If a face or costume doesn't match, regenerate.
 
-**32 images, all new:** G01–G26 are the Gita story and teaching pictures. G27–G32 are modern everyday scenes, only for the chapters where an everyday example fits best (1, 2, 3, 6, 8, 17); chapter 14's three gunas (G19) is shown as one modern day. G25 and G26 replace the two Mahabharata pictures (Arjuna dropping his bow, the Vishwaroop) with new compositions, so no image repeats between the two videos.
+**38 images, all new:** G01–G26 and G33–G38 are the Gita story and teaching pictures (31 in all, with G19 shown as a modern day). G27–G32 are modern everyday scenes, only for the chapters where an everyday example fits best (1, 2, 3, 6, 8, 17); chapter 14's three gunas (G19) is shown as one modern day. G25 and G26 replace the two Mahabharata pictures (Arjuna dropping his bow, the Vishwaroop) with new compositions, so no image repeats between the two videos.
 
 ---
 
@@ -165,4 +165,34 @@ Cinematic painting in the same warm Indian miniature-inspired style with modern 
 **G32. Ch 17: home food vs midnight junk (modern life)**
 ```
 Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. Split image. Left: a family at a simple dining table in warm daylight sharing dal, rice, roti and sabzi made by the grandmother, everyone smiling. Right: a young man alone at midnight on a sofa with greasy fast food boxes, fizzy drinks and chips, lit by a TV, looking heavy and tired. No logos or readable text. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G33. Ch 5: the sage sees everyone as equal**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. On a riverbank ghat at golden hour, a serene old sage with a white beard and saffron robes sits in peace and looks with the same gentle smile at a learned brahmin with a palm-leaf book, a white cow, a grey elephant and a stray dog, all standing calmly around him in a half circle. A soft golden light connects each of them to him like a thread. Peaceful, centred, all faces clear. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G34. Ch 9: Krishna's hand of protection**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Krishna: youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo, stands tall on a hill under a dark stormy sky, his right hand raised in blessing and protection; from his palm a great dome of soft golden light spreads over a small village of simple people below: a mother with a child, an old man, farmers, a young girl with a diya. Rain and lightning outside the dome, calm and warm inside. Krishna's face clear in the upper middle. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G35. Ch 10: 'among cheats, I am the dice'**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. A surprising, mysterious image: Krishna: youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo, stands half in shadow with a knowing smile, holding two glowing ivory dice in his open palm, golden light swirling around them. Behind him, faint like a memory in smoke, the grand royal dice-game hall of Hastinapura with kings around a board. Dramatic contrast of gold light and deep shadow, Krishna's face clear in the middle. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G36. Ch 12: form or formless?**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. On the golden chariot, Arjuna: a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti, sits with folded hands and asks a question. Above them, two visions appear in the sky side by side: on the left, a devotee in white offering flowers with love before the shining form of Krishna; on the right, a yogi in deep meditation before a vast formless white light. Krishna: youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo, smiles and points gently toward the left vision, the path of love. Both faces clear in the middle band. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G37. Ch 14: the three threads**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Krishna: youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo, stands on the chariot and holds up three glowing threads in his hand, one shining white, one fiery red and one dark smoky blue-black. The threads wind around a small translucent human figure floating in front of him, binding it gently. Arjuna: a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti, watches closely, amazed. Battlefield blurred far behind in golden dust. Both faces clear, mystical light. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G38. Ch 16: 'you are born with the divine nature'**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. On the golden chariot at golden sunset, Krishna: youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo, rests a hand on the shoulder of Arjuna: a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti, and smiles with warm reassurance. Behind Krishna, soft golden light with lotus flowers and a white dove; far behind Arjuna, at the edge of the frame, dark red smoke with faint shapes of three shadowy doorways fading away. Arjuna's face calm and relieved. Both faces clear, facing each other. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
 ```

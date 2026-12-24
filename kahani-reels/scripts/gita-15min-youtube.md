@@ -171,6 +171,8 @@ Verses: 10.17, 10.21, 10.25–26, 10.31, 10.33, 10.35–36, 10.41 · 11.3–4, 1
 ```
 Verses: 15.1–3, 15.18 · 16.1–5, 16.13–15, 16.21 · 17.3, 17.8–10, 17.20 · 18.2, 18.11, 18.47–48, 18.63, 18.66, 18.72–73, 18.78.
 
+**Pace:** a new picture about every 20–30 s (never faster than about 15 s), one slow camera move per picture and soft cross-fades between pictures.
+
 ## Picture plan (images from `gita-15min-image-prompts.md`, code scenes marked CODE)
 | Section | Pictures |
 |---|---|
@@ -179,17 +181,17 @@ Verses: 15.1–3, 15.18 · 16.1–5, 16.13–15, 16.21 · 17.3, 17.8–10, 17.20
 | Ch 2 | G04 Krishna smiles · G05 the soul changing clothes · G25 again for "कर्मण्येवाधिकारस्ते" · G28 batsman |
 | Ch 3 | G06 the world at work (sun, rain, farmer, yajna fire) · G29 mother cooking |
 | Ch 4 | G07 Krishna teaches the Sun god · G08 avatars rising behind Krishna|
-| Ch 5 | G09 lotus leaf with water drops|
+| Ch 5 | G09 lotus leaf with water drops · G33 the sage sees all as equal |
 | Ch 6 | G10 the yogi and the still lamp flame · G11 Arjuna: "the mind is like the wind" · G30 the phone |
 | Ch 7 | G12 the world as pearls on Krishna's thread|
 | Ch 8 | G13 Arjuna fights while remembering Krishna · G31 the reflex brake |
-| Ch 9 | G14 a poor devotee offers a leaf, a flower, water|
-| Ch 10 | G15 Krishna with the Himalaya, Ganga, peepal and sun|
+| Ch 9 | G14 a poor devotee offers a leaf, a flower, water · G34 the hand of protection |
+| Ch 10 | G15 Krishna with the Himalaya, Ganga, peepal and sun · G35 Krishna and the dice |
 | Ch 11 | G26 Vishwaroop · G16 Arjuna kneels in awe · G04 the gentle form again|
-| Ch 12 | G17 Krishna embraces a devotee|
+| Ch 12 | G17 Krishna embraces a devotee · G36 form or formless |
 | Ch 13 | G18 the field and the knower|
-| Ch 14 | G19 the three gunas in one day (calm morning, office rush, 2 a.m. scrolling) |
+| Ch 14 | G19 the three gunas in one day (calm morning, office rush, 2 a.m. scrolling) · G37 the three threads |
 | Ch 15 | G20 the upside-down peepal tree|
-| Ch 16 | G21 divine vs demonic|
+| Ch 16 | G21 divine vs demonic · G38 'you are born divine' |
 | Ch 17 | G22 three kinds of food · G32 home food vs junk |
 | Ch 18 | G23 Arjuna at Krishna's feet (शरण) · G24 Arjuna rises with the Gandiva · G01 Sanjaya: "जहाँ योगेश्वर कृष्ण…" · CODE ending card|
