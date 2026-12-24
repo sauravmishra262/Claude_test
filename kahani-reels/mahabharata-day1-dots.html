@@ -30,10 +30,12 @@
   .endc .b { font-size: 21px; font-weight: 700; color: #ffd27a; margin-top: 2px; }
   .endc .c { font-size: 19px; font-weight: 600; color: #fff; }
   .endc .e { font-size: 12px; font-weight: 600; color: #cdb99a; margin-top: 6px; letter-spacing: 1px; }
-  .cv1 { position: absolute; left: 0; right: 0; top: 70px; text-align: center; color: #d9b26a; font-size: 14px; font-weight: 700; letter-spacing: 2px; }
-  .cv2 { position: absolute; left: 0; right: 0; top: 90px; text-align: center; color: #fff; font-size: 40px; font-weight: 800; }
-  .cv3 { position: absolute; left: 0; right: 0; top: 146px; text-align: center; color: #e8b84a; font-size: 21px; font-weight: 700; }
-  .cv4 { position: absolute; left: 0; right: 0; top: 872px; text-align: center; color: #e6d6bc; font-size: 15px; font-weight: 500; }
+  .cv1 { position: absolute; left: 0; right: 0; top: 74px; text-align: center; color: #d9a85a; font-size: 10.5px; font-weight: 700; letter-spacing: 2.2px; }
+  .cv2 { position: absolute; left: 0; right: 0; top: 92px; text-align: center; color: #fff; font-size: 27px; font-weight: 800; letter-spacing: .3px; font-family: "Baloo 2", sans-serif; }
+  .cv3 { position: absolute; left: 0; right: 0; top: 128px; text-align: center; color: #f0a23a; font-size: 17px; font-weight: 700; }
+  .cv4 { position: absolute; left: 0; right: 0; top: 862px; text-align: center; color: #e6d6bc; font-size: 12.5px; font-weight: 500; }
+  .cv5 { position: absolute; left: 0; right: 0; top: 884px; text-align: center; color: rgba(230,214,188,.45); font-size: 11px; font-weight: 600; }
+  .cover .lab { font-size: 10.5px; padding: 0 6px; border-radius: 3px; }
 </style></head>
 <body><div id="stage"><canvas id="out" width="1080" height="1920"></canvas><div id="ov" class="ov"></div></div>
 <script>
@@ -152,7 +154,7 @@ function token(x, y, s, e, t) { // page px; drawn on the 2x canvas
   g.restore(); }
 
 function render(t) {
-  const S = COVER ? coverState() : state(t), [cx, cy, z] = COVER ? [270, 330, 0.78] : camAt(t), OY = COVER ? 530 : 430;
+  const S = COVER ? coverState() : state(t), [cx, cy, z] = COVER ? [270, 430, 0.8] : camAt(t), OY = COVER ? 520 : 430;
   const P = (x, y) => [270 + (x - cx) * z, OY + (y - cy) * z];
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
   // ground with parallax and drifting fog
@@ -227,9 +229,10 @@ function caption(t) { const i = TL.paras.findIndex(p => t >= p.start - 0.05 && t
   const a = Math.min(seg(t, TL.paras[i].start - 0.05, TL.paras[i].start + 0.12), 1 - seg(t, TL.paras[i].end, TL.paras[i].end + 0.2)); return `<div class="cap" style="opacity:${a}">${s}</div>`; }
 // cover: both armies drawn up, before the battle, from the same page
 function coverState() { const s = state(0); return Object.assign(s, { t: 0, land: 1, form: 1, dive: 0, hit: 0, war: 0, ab: -1, crane: 0, broken: 0, sunset: 0, night: 0, bz: 312 }); }
-function coverText(P) { let h = `<div class="cv1">पक्षी व्यूह · बनाम · वज्र व्यूह</div><div class="cv2">महाभारत · दिन 1</div><div class="cv3">भीष्म का पक्षी बनाम पांडवों का वज्र!</div>`;
-  for (const [n, x, y, dx] of [["भीष्म", 270, 308, 0], ["दुर्योधन", 270, 165, 0], ["भीम", 270, 398, 0], ["कृष्ण · अर्जुन", 270, 452, 0]]) { const p = P(x, y); h += `<div class="lab" style="left:${p[0] + dx}px;top:${p[1] - 14}px">${n}</div>`; }
-  h += `<div class="cv4">पहले दिन किसकी जीत हुई? 11 अक्षौहिणी बनाम 7</div>`; ov.innerHTML = h; }
+function coverText(P) { document.getElementById("stage").classList.add("cover");
+  let h = `<div class="cv1">PAKSHI VYUHA VS VAJRA VYUHA · BHISHMA'S FIRST STRIKE</div><div class="cv2">MAHABHARATA · DAY 1 · PART 1</div><div class="cv3">भीष्म का पक्षी व्यूह बनाम पांडवों का वज्र!</div>`;
+  for (const [n, x, y, dx, dy] of [["Pakshi Vyuha", 75, 80, 0, 0], ["Senapati Bhishma", 270, 312, 78, 12], ["Duryodhan", 270, 165, 62, 10], ["Guru Drona", 270, 42, 62, 10], ["Bhima (tip)", 270, 398, -64, 10], ["Krishna & Arjun", 270, 452, 76, 10], ["Vajra Vyuha", 400, 700, 0, 0]]) { const p = P(x, y); h += `<div class="lab" style="left:${p[0] + dx}px;top:${p[1] + dy}px">${n}</div>`; }
+  h += `<div class="cv4">The Iron Bird Swooped on Day 1 — and a 16-Year-Old Cut Bhishma's Flag</div><div class="cv5">महाभारत</div>`; ov.innerHTML = h; }
 window.render = render; window.READY = Promise.all([READY_TL, document.fonts.ready]);
 window.SFX = { get hits() { return [0.02, WD(4, 8) + 0.37, WD(1, 8) - 0.03, WD(5, 1) - 0.03, B(7), WD(8, 6), WD(11, 1), WD(12, 11) - 0.2, WD(12, 11) + 0.3]; } };
 </script></body></html>
