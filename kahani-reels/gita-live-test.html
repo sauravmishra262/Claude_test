@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="utf-8"><title>Gita: living images test</title>
-<!-- 20-s test: the owner's AI images made "alive" in WebGL. Per image: a depth map (tools/gita_depth.py) drives a 3D parallax
-     camera; regions add wind on cloth and flags, flame flicker, a pulsing halo, light rays from the image's own sun, a light
-     sweep over gold, and particles that pass BEHIND the characters (depth test). Shots are listed in LIVE below. -->
+<html lang="hi"><head><meta charset="utf-8"><title>Gita: living images test 3</title>
+<!-- 20-s test, v3: nothing inside the owner's images is moved or warped (the depth parallax and the flag wind were dropped:
+     "pillars are moving"). Life comes from the camera (pan, tilt reveal, focus pull with depth-of-field from the depth map),
+     light (rays from the image's own sun, a shine over gold, a pulsing halo, a growing divine glow), particles that pass
+     behind the characters (depth test), a diya glow, and the cuts (gold flash, soft dissolve). Shots are listed in LIVE. -->
 <style>
   html, body { margin: 0; background: #000; }
   #stage { position: relative; width: 960px; height: 540px; overflow: hidden; }
@@ -11,70 +12,55 @@
 <div id="stage"><canvas id="gl" width="1920" height="1080"></canvas></div>
 <script>
 const W = 1920, H = 1080;
-// one shot per image. cam: [x, y, zoom, parallax x, parallax y] from -> to (x, y = image point at the frame centre).
-// R: regions [type, x, y, rx, ry, amp]: 1 wind (cloth/flags), 2 flame, 3 halo glow, 4 water/stars shimmer. sun: ray source.
-// pt: particles [kind 0 dust / 1 petals / 2 stars, count, depth layer (they hide behind anything nearer than this)]
+// cam: [x, y, zoom] from -> to (image point at the frame centre). fd: focus depth from -> to (null = everything sharp).
+// glows: [x, y, r, strength, kind] kind 0 halo (pulse), 1 diya (flicker), 2 divine (grows over the shot).
+// sun: [x, y, strength]. pt: [kind 0 dust / 1 petals / 2 stars, count, depth layer]. cut: how the NEXT shot comes in.
 const LIVE = [
-  { img: "g04", d: 6.8, focus: 0.5, lay: [0.12, 0.6], wind: 1, cam: [[0.5, 0.52, 1.06, -1, 0], [0.56, 0.48, 1.16, 1, -0.3]], sun: [0.93, 0.27, 0.9],
-    R: [[3, 0.63, 0.12, 0.13, 0.2, 0.55]], pt: [0, 70, 0.3] },
-  { img: "g14", d: 6.6, focus: 0.5, lay: [0.38, 0.38], cam: [[0.4, 0.55, 1.12, 1, 0], [0.56, 0.5, 1.12, -1, 0.2]], sun: [0.62, -0.05, 0.55],
-    R: [[2, 0.077, 0.43, 0.025, 0.05, 0.004], [3, 0.65, 0.12, 0.13, 0.2, 0.5], [3, 0.077, 0.40, 0.06, 0.08, 0.6]], pt: [1, 26, 0.45] },
-  { img: "g26", d: 6.6, focus: 0.5, lay: [0.1, 0.45], cam: [[0.47, 0.56, 1.1, 0, 1], [0.52, 0.44, 1.04, 0, -1]], sun: [0.56, 0.12, 1.2],
-    R: [[3, 0.56, 0.14, 0.16, 0.24, 0.7]], pt: [2, 90, 0.2] },
+  { img: "g04", d: 6.8, cam: [[0.3, 0.5, 1.25], [0.6, 0.45, 1.2]], fd: null, sun: [0.93, 0.27, 1.0],
+    glows: [[0.63, 0.13, 0.14, 0.55, 0]], pt: [0, 70, 0.3], cut: "flash" },
+  { img: "g14", d: 6.6, cam: [[0.45, 0.52, 1.12], [0.5, 0.5, 1.18]], fd: [0.8, 0.5], fdT: [0.35, 0.6], sun: [0.62, -0.05, 0.6],
+    glows: [[0.65, 0.12, 0.14, 0.5, 0], [0.077, 0.42, 0.06, 0.8, 1]], pt: [1, 26, 0.45], cut: "dissolve" },
+  { img: "g26", d: 6.6, cam: [[0.45, 0.66, 1.3], [0.52, 0.42, 1.05]], fd: null, sun: [0.56, 0.12, 1.2],
+    glows: [[0.56, 0.16, 0.2, 0.7, 0], [0.56, 0.42, 0.45, 0.35, 2]], pt: [2, 90, 0.2] },
 ];
-const DURATION = LIVE.reduce((a, s) => a + s.d, 0);
+const DURATION = LIVE.reduce((a, s) => a + s.d, 0), XD = 0.8;   // dissolve length
 window.DURATION = DURATION;
 const gl = document.getElementById("gl").getContext("webgl", { preserveDrawingBuffer: true, antialias: false });
 const VS = `attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; v.y = 1.0 - v.y; gl_Position = vec4(p, 0.0, 1.0); }`;
 const FS = `precision highp float; varying vec2 v;
-uniform sampler2D im, dp, mk, l1, l0; uniform vec2 lay; uniform float wind; uniform vec2 cen, par; uniform float zm, focus, t, flash, aspect; uniform vec3 sun;
-uniform vec4 R[6]; uniform vec2 RT[6]; uniform vec3 pt;
+uniform sampler2D im, dp; uniform vec2 cen; uniform float zm, t, lt, u, flash, aspect, alpha, fdOn, fd; uniform vec3 sun, pt;
+uniform vec4 G[4]; uniform float GK[4];
 float hash(float n){ return fract(sin(n) * 43758.5453); }
-float D(vec2 u){ return texture2D(dp, u).r; }
-// depth in solid layers: 0 = background, 0.5 = middle, 1 = front. Each person is one flat layer, so no body bends.
-float LQ(vec2 u){ float d = D(u); return 0.5 * smoothstep(lay.x - 0.03, lay.x + 0.03, d) + 0.5 * smoothstep(lay.y - 0.03, lay.y + 0.03, d); }
 void main(){
-  vec2 uv = cen + (v - 0.5) / zm;
-  // flame flicker (small marked spots only)
-  vec2 off = vec2(0.0); float flick = 0.0;
-  for (int i = 0; i < 6; i++) { if (abs(RT[i].x - 2.0) > 0.5) continue; vec2 q = (uv - R[i].xy) / R[i].zw; float w = exp(-dot(q, q) * 1.6); float a = RT[i].y;
-    off += w * a * vec2(sin(uv.y * 160.0 + t * 13.0), -abs(sin(t * 9.0 + uv.x * 50.0))); flick += w * (0.18 + 0.12 * sin(t * 17.0) * sin(t * 7.3)); }
-  // wind: only where the mask marks cloth (a flag), a ripple that travels outward from where it is tied
-  float wm = wind * texture2D(mk, uv).r;
-  off += wm * 0.011 * vec2(0.3 * sin(uv.y * 24.0 - t * 3.1), sin(uv.x * 26.0 - t * 4.3) + 0.35 * sin(uv.x * 47.0 - t * 6.2 + 1.0));
-  uv += off;
-  // solid-layer parallax, front to back: each layer shifts as one piece; gaps behind show the layer behind
-  // front layer from the image itself; middle from the copy with the front painted out; back from the copy with both painted out
-  vec2 s2 = uv - par * (1.0 - focus), s1 = uv - par * (0.5 - focus), s0 = uv - par * (0.0 - focus);
-  float a2 = smoothstep(0.62, 0.9, LQ(s2)), a1 = smoothstep(0.2, 0.42, LQ(s1));
-  vec3 c0 = texture2D(l0, s0).rgb, c1 = texture2D(l1, s1).rgb, c2 = texture2D(im, s2).rgb;
-  vec3 col = mix(mix(c0, c1, a1), c2, a2); float dep = mix(mix(D(s0) * 0.0, D(s1), a1), D(s2), a2);
-  vec2 s = uv;
-  col *= 1.0 + flick;
-  // halos: soft pulsing glow
-  for (int i = 0; i < 6; i++) { if (abs(RT[i].x - 3.0) > 0.5) continue; vec2 q = (s - R[i].xy) / R[i].zw; float d2 = dot(q, q);
-    col += vec3(1.0, 0.82, 0.45) * RT[i].y * (0.55 + 0.45 * sin(t * 2.2 + float(i))) * exp(-d2 * 2.2) * 0.5; }
-  // god rays from the image's own sun, slowly turning
+  vec2 s = cen + (v - 0.5) / zm; float dep = texture2D(dp, s).r;
+  // focus pull: blur by distance from the focus depth (a soft disc of 16 taps); nothing is moved, only softened
+  vec3 col = texture2D(im, s).rgb;
+  if (fdOn > 0.5) { float r = clamp(abs(dep - fd) * 4.0 - 0.1, 0.0, 1.0) * 0.006; if (r > 0.0004) { vec3 acc = col; for (int i = 0; i < 16; i++) { float a = float(i) * 2.399, rr = sqrt(float(i) + 0.5) / 4.0;
+    acc += texture2D(im, s + vec2(cos(a), sin(a) * aspect) * r * rr).rgb; } col = acc / 17.0; } }
+  // glows: halo pulse, diya flicker, divine glow that grows through the shot
+  for (int i = 0; i < 4; i++) { if (G[i].w <= 0.0) continue; vec2 q = (s - G[i].xy) * vec2(aspect, 1.0) / G[i].z; float e = exp(-dot(q, q) * 2.0);
+    float k = GK[i] < 0.5 ? 0.55 + 0.45 * sin(t * 2.2 + float(i)) : GK[i] < 1.5 ? 0.7 + 0.2 * sin(t * 17.0) * sin(t * 7.3) + 0.1 * sin(t * 31.0) : u * u;
+    col += vec3(1.0, 0.8, 0.45) * G[i].w * k * e * 0.55; }
+  // god rays from the image's own sun, slowly turning, weaker over near things
   vec2 sv = (s - sun.xy) * vec2(aspect, 1.0); float ang = atan(sv.y, sv.x), rd = length(sv);
   float ray = pow(0.5 + 0.5 * sin(ang * 14.0 + t * 0.25), 10.0) * 0.6 + pow(0.5 + 0.5 * sin(ang * 23.0 - t * 0.18), 14.0) * 0.4;
-  col += vec3(1.0, 0.85, 0.55) * ray * sun.z * 0.16 * exp(-rd * 1.6) * (1.0 - 0.6 * smoothstep(0.5, 0.9, dep));
-  // light sweep over bright (gold) parts
-  float lum = dot(col, vec3(0.299, 0.587, 0.114)); float sw = exp(-pow((s.x + s.y * 0.5) - mod(t * 0.28, 2.2) + 0.4, 2.0) * 90.0);
-  col += vec3(1.0, 0.9, 0.6) * sw * pow(lum, 3.0) * 0.35;
-  // particles: drift with time, hidden behind anything nearer than their layer
+  col += vec3(1.0, 0.85, 0.55) * ray * sun.z * 0.18 * exp(-rd * 1.6) * (1.0 - 0.6 * smoothstep(0.5, 0.9, dep));
+  // a shine passing over the bright gold
+  float lum = dot(col, vec3(0.299, 0.587, 0.114)); float sw = exp(-pow((s.x + s.y * 0.5) - mod(lt * 0.3, 2.2) + 0.3, 2.0) * 90.0);
+  col += vec3(1.0, 0.9, 0.6) * sw * pow(lum, 3.0) * 0.4;
+  // particles that drift and pass behind anything nearer than their layer
   float pp = 0.0; vec3 pc = pt.x < 0.5 ? vec3(1.0, 0.86, 0.6) : pt.x < 1.5 ? vec3(1.0, 0.55, 0.7) : vec3(0.9, 0.95, 1.0);
   for (int i = 0; i < 90; i++) { if (float(i) >= pt.y) break; float fi = float(i);
     float sp = 0.012 + hash(fi * 3.1) * 0.03; vec2 p = vec2(hash(fi), hash(fi * 7.7));
-    if (pt.x < 0.5) p += vec2(t * sp * 0.6 + 0.02 * sin(t + fi), -t * sp * 0.25); else if (pt.x < 1.5) p += vec2(0.03 * sin(t * 0.8 + fi), t * sp * 1.4); else p += vec2(0.0, 0.0);
+    if (pt.x < 0.5) p += vec2(t * sp * 0.6 + 0.02 * sin(t + fi), -t * sp * 0.25); else if (pt.x < 1.5) p += vec2(0.03 * sin(t * 0.8 + fi), t * sp * 1.4);
     p = fract(p); vec2 q = (v - p) * vec2(aspect, 1.0); float r = pt.x < 1.5 ? 0.0028 + hash(fi * 5.3) * 0.004 : 0.0018 + hash(fi * 5.3) * 0.0025;
     float tw = pt.x > 1.5 ? pow(0.5 + 0.5 * sin(t * (1.5 + hash(fi) * 3.0) + fi), 3.0) : 0.6 + 0.4 * sin(t * 2.0 + fi);
     float k = (pt.x > 0.5 && pt.x < 1.5) ? smoothstep(r, r * 0.4, length(q * vec2(1.0, 1.8))) : exp(-dot(q, q) / (r * r)) + 0.25 * exp(-dot(q, q) / (r * r * 16.0));
     pp = max(pp, k * tw); }
   col = mix(col, col + pc * 0.9, pp * (1.0 - smoothstep(pt.z, pt.z + 0.08, dep)));
-  // grade: warm, a little richer, vignette, gold flash between shots
-  col = pow(col, vec3(0.97)); col = mix(vec3(dot(col, vec3(0.33))), col, 1.1); vec2 vv = v - 0.5; col *= 1.0 - dot(vv, vv) * 0.55;
+  col = mix(vec3(dot(col, vec3(0.33))), col, 1.08); vec2 vv = v - 0.5; col *= 1.0 - dot(vv, vv) * 0.5;
   col = mix(col, vec3(1.0, 0.93, 0.78), flash);
-  gl_FragColor = vec4(col, 1.0); }`;
+  gl_FragColor = vec4(col, alpha); }`;
 function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; }
 const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
 const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -83,22 +69,22 @@ const U = n => gl.getUniformLocation(pr, n);
 function tex(img) { const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
   [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return tx; }
 const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
-window.READY = Promise.all(LIVE.map(async s => { s.ti = tex(await load(`assets/gita/ai/${s.img}.jpg`)); s.td = tex(await load(`assets/gita/depth/${s.img}.png`)); s.t1 = tex(await load(`assets/gita/layers/${s.img}-1.jpg`)); s.t0 = tex(await load(`assets/gita/layers/${s.img}-0.jpg`)); if (s.wind) s.tm = tex(await load(`assets/gita/mask/${s.img}.png`)); }));
-const ease = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2, lerp = (a, b, k) => a + (b - a) * k;
-window.render = function (t) { let a = 0, i = 0; while (i < LIVE.length - 1 && t >= a + LIVE[i].d) { a += LIVE[i].d; i++; }
-  const s = LIVE[i], lt = t - a, u = ease(Math.min(1, lt / s.d)), [c0, c1] = s.cam; let cc = c0.map((x, k) => lerp(x, c1[k], u));
-  const FREEZE = new URLSearchParams(location.search).get("freeze"); if (FREEZE) { cc.splice(0, 5, ...c0.slice(0, 3), 0, 0); }
-  const PX = 0.017; // parallax strength (image widths per unit depth)
-  gl.viewport(0, 0, W, H); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.ti); gl.uniform1i(U("im"), 0);
-  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, s.td); gl.uniform1i(U("dp"), 1);
-  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, s.tm || s.td); gl.uniform1i(U("mk"), 2); gl.uniform1f(U("wind"), s.tm ? 1 : 0); gl.uniform2f(U("lay"), ...s.lay);
-  gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, s.t1); gl.uniform1i(U("l1"), 3); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, s.t0); gl.uniform1i(U("l0"), 4);
-  const z = cc[2], hw = 0.5 / z; gl.uniform2f(U("cen"), Math.min(1 - hw - 0.02, Math.max(hw + 0.02, cc[0])), Math.min(1 - hw - 0.02, Math.max(hw + 0.02, cc[1])));
-  gl.uniform1f(U("zm"), z); gl.uniform2f(U("par"), cc[3] * PX, cc[4] * PX * 0.7); gl.uniform1f(U("focus"), s.focus); gl.uniform1f(U("t"), t); gl.uniform1f(U("aspect"), 16 / 9);
-  gl.uniform3f(U("sun"), ...s.sun);
-  const R = new Float32Array(24), RT = new Float32Array(12); s.R.forEach((r, k) => { R.set([r[1], r[2], r[3], r[4]], k * 4); RT.set([r[0], r[5]], k * 2); });
-  gl.uniform4fv(U("R"), R); gl.uniform2fv(U("RT"), RT); gl.uniform3f(U("pt"), ...s.pt);
-  const fIn = i > 0 ? Math.max(0, 1 - lt / 0.45) : 0, fOut = i < LIVE.length - 1 ? Math.max(0, 1 - (s.d - lt) / 0.3) : Math.max(0, 1 - (s.d - lt) / 0.8) * 0;
-  gl.uniform1f(U("flash"), Math.pow(Math.max(fIn, fOut), 1.5) * 0.85);
-  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+window.READY = Promise.all(LIVE.map(async s => { s.ti = tex(await load(`assets/gita/ai/${s.img}.jpg`)); s.td = tex(await load(`assets/gita/depth/${s.img}.png`)); }));
+const ease = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2, lerp = (a, b, k) => a + (b - a) * k, cl = x => Math.max(0, Math.min(1, x));
+function draw(s, t, lt, alpha, flash) { const u = ease(cl(lt / s.d)), [c0, c1] = s.cam, cc = c0.map((x, k) => lerp(x, c1[k], u));
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.ti); gl.uniform1i(U("im"), 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, s.td); gl.uniform1i(U("dp"), 1);
+  const z = cc[2], hw = 0.5 / z; gl.uniform2f(U("cen"), Math.min(1 - hw, Math.max(hw, cc[0])), Math.min(1 - hw, Math.max(hw, cc[1])));
+  gl.uniform1f(U("zm"), z); gl.uniform1f(U("t"), t); gl.uniform1f(U("lt"), lt); gl.uniform1f(U("u"), u); gl.uniform1f(U("aspect"), 16 / 9);
+  gl.uniform1f(U("fdOn"), s.fd ? 1 : 0); if (s.fd) { const k = ease(cl((lt / s.d - s.fdT[0]) / (s.fdT[1] - s.fdT[0]))); gl.uniform1f(U("fd"), lerp(s.fd[0], s.fd[1], k)); }
+  gl.uniform3f(U("sun"), ...s.sun); gl.uniform3f(U("pt"), ...s.pt);
+  const G = new Float32Array(16), GK = new Float32Array(4); s.glows.forEach((g, k) => { G.set(g.slice(0, 4), k * 4); GK[k] = g[4]; });
+  gl.uniform4fv(U("G"), G); gl.uniform1fv(U("GK"), GK); gl.uniform1f(U("alpha"), alpha); gl.uniform1f(U("flash"), flash);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+window.render = function (t) { gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  let a = 0, i = 0; while (i < LIVE.length - 1 && t >= a + LIVE[i].d) { a += LIVE[i].d; i++; }
+  const s = LIVE[i], lt = t - a, prev = LIVE[i - 1];
+  if (prev && prev.cut === "dissolve" && lt < XD) {   // soft dissolve: the old shot keeps moving under the new one
+    draw(prev, t, lt + prev.d, 1, 0); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); draw(s, t, lt, ease(lt / XD), 0); return; }
+  const fIn = prev && prev.cut === "flash" ? Math.max(0, 1 - lt / 0.45) : 0, fOut = s.cut === "flash" ? Math.max(0, 1 - (s.d - lt) / 0.3) : 0;
+  draw(s, t, lt, 1, Math.pow(Math.max(fIn, fOut), 1.5) * 0.85); };
 </script></body></html>
