@@ -39,10 +39,10 @@ const seg = (t, a, b) => clamp((t - a) / (b - a)), ease = k => k * k * (3 - 2 * 
 function RNG(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
 
 // ---------------------------------------------------------------- script lines (provisional timing until the voice exists)
-const LINES = ["महाभारत, पहला दिन।", "कौरवों ने बनाया भीष्म का अभेद्य व्यूह।", "इसके सामने पांडवों ने बनाया वज्र व्यूह, इंद्र के वज्र जैसा नुकीला।", "कौरवों के पास ग्यारह अक्षौहिणी सेना, करीब चौबीस लाख सैनिक।", "पांडवों के पास सिर्फ़ सात अक्षौहिणी, करीब पंद्रह लाख।", "कौरव दीवार में सबसे आगे भीष्म, बीच में दुर्योधन, पीछे गुरु द्रोण।", "वज्र की नोक पर भीम, उनके पीछे कृष्ण और अर्जुन, बीच में युधिष्ठिर।", "प्लान साफ़ था: दीवार में एक छेद, और पूरी सेना अंदर।", "शंख बजे, और युद्ध शुरू।", "पर छेद भीष्म ने किया।", "वो सीधे वज्र व्यूह के अंदर घुस गए।", "तभी सामने आया सोलह साल का अभिमन्यु।", "अकेले भीष्म से भिड़ा, और उनका ताड़ वाला झंडा काट गिराया।", "पर शाम होते होते, विराट के दोनों बेटे, उत्तर और श्वेत, मारे गए।", "पहला दिन, दीवार जीती।", "अब अर्जुन को चाहिए था, एक नया व्यूह।", "कल, मैदान में उतरेगा एक विशाल पक्षी।"];
-const KEY = ["युधिष्ठिर", "भीष्म", "दुर्योधन", "द्रोण", "वज्र", "भीम", "अर्जुन", "कृष्ण", "युयुत्सु", "अभिमन्यु", "उत्तर", "श्वेत", "शल्य", "ग्यारह", "सात", "विजय", "विराट", "अभेद्य", "चौबीस", "पंद्रह", "कृष्ण", "पक्षी"];
+const LINES = ["महाभारत, पहला दिन। कुरुक्षेत्र की धरती काँप रही थी।", "एक तरफ़ कौरवों का अभेद्य व्यूह, लोहे की दीवार।", "सामने पांडवों का वज्र व्यूह, जैसे इंद्र का वज्र, सीधा दिल चीरने को तैयार।", "कौरव, ग्यारह अक्षौहिणी, करीब चौबीस लाख योद्धा।", "पांडव, सिर्फ़ सात अक्षौहिणी, करीब पंद्रह लाख।", "दीवार के आगे खुद पितामह भीष्म, बीच में दुर्योधन, पीछे गुरु द्रोण।", "वज्र की नोक पर भीम, पीछे कृष्ण और अर्जुन, बीच में युधिष्ठिर।", "प्लान एक ही था: दीवार में दरार, और पूरी सेना अंदर।", "फिर शंख गूँजे, और धरती पर खून की पहली बूँद गिरी।", "पर दरार दीवार में नहीं पड़ी, वज्र में पड़ी।", "भीष्म तूफ़ान की तरह वज्र व्यूह के अंदर घुस आए।", "तभी सामने आया सोलह साल का अभिमन्यु।", "अकेला, पितामह से भिड़ गया, और उनका ताड़ वाला झंडा काट गिराया।", "पर सूरज ढलते ढलते, विराट के दोनों बेटे, उत्तर और श्वेत, वीरगति को प्राप्त हुए।", "पहला दिन, दीवार जीती।", "अब अर्जुन को चाहिए था, एक नया व्यूह।", "कल, मैदान में उतरेगा एक विशाल पक्षी।"];
+const KEY = ["युधिष्ठिर", "भीष्म", "दुर्योधन", "द्रोण", "वज्र", "भीम", "अर्जुन", "कृष्ण", "युयुत्सु", "अभिमन्यु", "उत्तर", "श्वेत", "शल्य", "ग्यारह", "सात", "विजय", "विराट", "अभेद्य", "चौबीस", "पंद्रह", "कृष्ण", "पक्षी", "पितामह", "लोहे"];
 let TL = { paras: [] }; { let t = 0.2; for (const s of LINES) { const d = 0.9 + s.length / 14; TL.paras.push({ start: t, end: t + d, text: s }); t += d + 0.25; } TL.duration = t + 0.6; }
-const VO = "voiceover/day1-warroom/day1w4";
+const VO = "voiceover/day1-warroom/day1w5";
 const READY_TL = Q.get("prov") ? Promise.resolve() : fetch(VO + "-timeline.json").then(r => r.json()).then(d => { TL = { duration: d.duration, paras: d.paras.map((p, i) => ({ start: p.start, end: p.end, text: LINES[i], words: (p.subs || []).flatMap(s => s.words || []) })) }; window.DURATION = Math.round((TL.duration + 2.2) * 10) / 10; });
 const B = i => TL.paras[i].start, E = i => TL.paras[i].end;
 window.DURATION = Math.round((TL.duration + 2.2) * 10) / 10;
@@ -166,7 +166,7 @@ function crane(x, y, s, a, t) { if (a <= 0) return; c.save(); c.translate(x, y);
   c.moveTo(0, 10); c.quadraticCurveTo(6, -30, -2, -60); c.lineTo(-24, -52); c.stroke(); c.restore(); }                               // neck + beak
 let HIT = null;
 function scene(t) {
-  const snap = WD(2, 6) + 0.4, n11 = WD(3, 3), n7 = WD(4, 4), cut = WD(12, 8) ?? B(12) + 2.4;
+  const snap = WD(2, 4) + 0.4, n11 = WD(3, 1), n7 = WD(4, 2), cut = WD(12, 10); // word indices for script v5
   if (!HIT) HIT = [0.14, snap, n11, n7];
   const war = t >= B(8), sunset = seg(t, B(14), B(14) + 1.2);
   let cam;
@@ -186,7 +186,7 @@ function scene(t) {
   const [cx, cy, z] = cam; c.setTransform(2 * z, 0, 0, 2 * z, 2 * (W / 2 - cx * z + shx), 2 * (H * 0.45 - cy * z + shy));
   dust(t); embers(t, 0.8);
   // Kaurava wall: crashes in at frame 1, glows on "अभेद्य", "11", and when it wins
-  const kPulse = pulse(t, WD(1, 5) - 0.2, 1.2) + pulse(t, B(14), 1.6);
+  const kPulse = pulse(t, WD(1, 4) - 0.2, 1.2) + pulse(t, B(14), 1.6);
   kauravas(1, { appear: t < 1 ? t + 0.12 : 9, stag: 0.006, dur: 0.24, drop: 260, heat: sunset * 0.6 + (war ? 0.25 : 0) + kPulse * 0.6 + 0.9 * hk[0] + 0.8 * hk[2] + 0.3 * (1 - seg(t, 0.6, 2.4)) });
   if (hk[0] > 0) { const q = RNG(9); c.save(); c.globalCompositeOperation = "lighter"; for (let i = 0; i < 90; i++) { const x = 20 + q() * 500, y = 60 + q() * 170, d = (1 - hk[0]) * (20 + q() * 50); c.fillStyle = `rgba(255,170,110,${hk[0] * 0.7})`; c.fillRect(x + (q() - 0.5) * d * 2, y + d * 0.6, 2.4, 2.4); } c.restore(); }
   // Pandava Vajra: a loose gold swarm until "वज्र व्यूह", then it snaps; breaks up again on line 15
@@ -199,11 +199,11 @@ function scene(t) {
   { const fa = 1 - seg(form, 0.05, 0.4); if (fa > 0) { c.save(); c.globalAlpha *= fa; rr(140, 430, 260, 230, 12); c.strokeStyle = "rgba(255,210,120,.95)"; c.shadowColor = "rgba(255,200,90,1)"; c.shadowBlur = 8; c.lineWidth = 2; c.stroke(); c.restore(); } }
   vajra(t, form, { push: push > 0 ? [270, bz + 10, push] : null }); c.restore();
   for (const h of [hk[1], hk[3] * 0.6]) if (h > 0) { c.save(); c.globalCompositeOperation = "lighter"; for (const [r, w] of [[1, 6], [0.7, 3]]) { c.strokeStyle = `rgba(255,220,140,${h * 0.8})`; c.lineWidth = w * h; c.beginPath(); c.arc(VC[0], VC[1], 40 + (1 - h) * 380 * r, 0, 7); c.stroke(); } c.restore(); }
-  if (t >= WD(1, 5) - 0.1 && t < B(3)) label(380, 236, 380, 262, "अभेद्य व्यूह", seg(t, WD(1, 5) - 0.1, WD(1, 5) + 0.2), "255,200,160");
+  if (t >= WD(1, 4) - 0.1 && t < B(3)) label(380, 236, 380, 262, "अभेद्य व्यूह", seg(t, WD(1, 4) - 0.1, WD(1, 4) + 0.2), "255,200,160");
   if (t >= snap && t < B(3)) label(380, VC[1] - 60, 392, VC[1] - 60, "वज्र व्यूह", seg(t, snap, snap + 0.3), "255,225,150");
   if (t < snap + 0.3) { const a = 1 - seg(t, snap - 0.3, snap); pill(118, 350, "कौरव", a * seg(t, 0.12, 0.3), "240,150,100", [118, 284]); pill(118, 400, "पांडव", a, "245,200,90", [168, 444]); }
   // the plan: a gold arrow from the Vajra tip into the wall
-  if (plan > 0) { const k = ease(seg(t, WD(7, 3), WD(7, 6) + 0.2)), y0 = 360, y1 = lerp(y0, 250, k); c.save(); c.globalCompositeOperation = "lighter"; c.strokeStyle = `rgba(255,220,140,${0.9 * (1 - seg(t, B(8), B(8) + 0.6))})`; c.lineWidth = 4; c.setLineDash([10, 7]); c.lineDashOffset = -t * 40; c.beginPath(); c.moveTo(270, y0); c.lineTo(270, y1); c.stroke(); c.setLineDash([]); c.beginPath(); c.moveTo(258, y1 + 14); c.lineTo(270, y1); c.lineTo(282, y1 + 14); c.stroke(); c.restore(); }
+  if (plan > 0) { const k = ease(seg(t, WD(7, 4), WD(7, 6) + 0.2)), y0 = 360, y1 = lerp(y0, 250, k); c.save(); c.globalCompositeOperation = "lighter"; c.strokeStyle = `rgba(255,220,140,${0.9 * (1 - seg(t, B(8), B(8) + 0.6))})`; c.lineWidth = 4; c.setLineDash([10, 7]); c.lineDashOffset = -t * 40; c.beginPath(); c.moveTo(270, y0); c.lineTo(270, y1); c.stroke(); c.setLineDash([]); c.beginPath(); c.moveTo(258, y1 + 14); c.lineTo(270, y1); c.lineTo(282, y1 + 14); c.stroke(); c.restore(); }
   // Kaurava heroes
   const kh = seg(t, 0.4, 1.0);
   { const bx = 270, fallF = seg(t, cut, cut + 0.8);
@@ -216,12 +216,12 @@ function scene(t) {
   // Pandava heroes
   const AR = [270, 448];
   if (form > 0.9) { token(...P.bhima, "chariot", "255,220,140"); for (const e of ELE) elephant(e[0], e[1], 1.1, "rgba(255,240,215,.95)"); token(...AR, "chariot", "140,190,255"); glowDot(...P.yudhi, 7, "255,240,200", 0.9);
-    glowDot(...P.bhima, 14, "255,230,150", pulse(t, WD(6, 4) - 0.1)); glowDot(...AR, 14, "160,200,255", pulse(t, WD(6, 6) - 0.1, 1.4)); glowDot(...P.yudhi, 14, "255,240,200", pulse(t, WD(6, 10) - 0.1));
-    if (t >= B(6) && t < B(7)) { label(P.bhima[0] + 8, P.bhima[1], 350, 380, "भीम", seg(t, WD(6, 4) - 0.1, WD(6, 4) + 0.2)); label(AR[0] - 8, AR[1], 170, 470, "कृष्ण · अर्जुन", seg(t, WD(6, 6) - 0.1, WD(6, 6) + 0.2), "180,210,255"); label(P.yudhi[0] + 8, P.yudhi[1], 370, 620, "युधिष्ठिर", seg(t, WD(6, 10) - 0.1, WD(6, 10) + 0.2)); } }
+    glowDot(...P.bhima, 14, "255,230,150", pulse(t, WD(6, 4) - 0.1)); glowDot(...AR, 14, "160,200,255", pulse(t, WD(6, 6) - 0.1, 1.4)); glowDot(...P.yudhi, 14, "255,240,200", pulse(t, WD(6, 11) - 0.1));
+    if (t >= B(6) && t < B(7)) { label(P.bhima[0] + 8, P.bhima[1], 350, 380, "भीम", seg(t, WD(6, 4) - 0.1, WD(6, 4) + 0.2)); label(AR[0] - 8, AR[1], 170, 470, "कृष्ण · अर्जुन", seg(t, WD(6, 6) - 0.1, WD(6, 6) + 0.2), "180,210,255"); label(P.yudhi[0] + 8, P.yudhi[1], 370, 620, "युधिष्ठिर", seg(t, WD(6, 11) - 0.1, WD(6, 11) + 0.2)); } }
   // big numbers
   if (t < B(5) + 0.3 && !COVER) { const fo = 1 - seg(t, B(5) - 0.2, B(5) + 0.3);
-    slamNum(270, 262, "11", "255,190,150", t - n11, fo); if (t >= WD(3, 6)) subNum(270, 330, "≈ 24 लाख", "255,200,170", seg(t, WD(3, 6), WD(3, 6) + 0.2) * fo);
-    slamNum(270, VC[1] + 10, "7", "255,236,170", t - n7, fo); if (t >= WD(4, 6)) subNum(270, VC[1] + 82, "≈ 15 लाख", "255,236,170", seg(t, WD(4, 6), WD(4, 6) + 0.2) * fo); }
+    slamNum(270, 262, "11", "255,190,150", t - n11, fo); if (t >= WD(3, 4)) subNum(270, 330, "≈ 24 लाख", "255,200,170", seg(t, WD(3, 4), WD(3, 4) + 0.2) * fo);
+    slamNum(270, VC[1] + 10, "7", "255,236,170", t - n7, fo); if (t >= WD(4, 5)) subNum(270, VC[1] + 82, "≈ 15 लाख", "255,236,170", seg(t, WD(4, 5), WD(4, 5) + 0.2) * fo); }
   // battle
   if (war) burst(270, 380, seg(t, B(8), B(8) + 1.2));
   if (t >= B(11) && t < B(13)) { const k = ease(seg(t, B(11) + 0.3, B(12) + 0.8)), ax = lerp(120, 228, k), ay = lerp(600, bz - 4, k);
@@ -245,7 +245,7 @@ function caption(t) { const i = TL.paras.findIndex(p => t >= p.start - 0.05 && t
   let s = TL.paras[i].text; for (const k of KEY) s = s.split(k).join(`<b>${k}</b>`); capEl.innerHTML = s; capEl.style.opacity = Math.min(seg(t, TL.paras[i].start - 0.05, TL.paras[i].start + 0.15), 1 - seg(t, TL.paras[i].end, TL.paras[i].end + 0.2)); }
 async function render(t) {
   await READY_TL; await document.fonts.ready;
-  window.SFX = { hits: [0.02, WD(2, 6) + 0.37, WD(3, 3) - 0.03, WD(4, 4) - 0.03, B(8), B(10), WD(12, 8), B(13) + 1.4, B(13) + 2.2] };
+  window.SFX = { hits: [0.02, WD(2, 4) + 0.37, WD(3, 1) - 0.03, WD(4, 2) - 0.03, B(8), B(10), WD(12, 10), B(13) + 1.4, B(13) + 2.2] };
   scene(t);
   c.setTransform(2, 0, 0, 2, 0, 0); { const g = c.createLinearGradient(0, 700, 0, H); g.addColorStop(0, "rgba(8,5,3,0)"); g.addColorStop(0.35, "rgba(8,5,3,.72)"); g.addColorStop(1, "rgba(8,5,3,.9)"); c.fillStyle = g; c.fillRect(0, 700, W, 260); }
   const vg = c.createRadialGradient(W / 2, H * 0.45, H * 0.3, W / 2, H * 0.5, H * 0.75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)"); c.fillStyle = vg; c.fillRect(0, 0, W, H);
