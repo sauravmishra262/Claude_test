@@ -178,8 +178,8 @@ Verses: 15.1–3, 15.18 · 16.1–5, 16.13–15, 16.21 · 17.3, 17.8–10, 17.20
 | Section | Pictures |
 |---|---|
 | Opening | CODE: the two vivid armies with the chariot in the middle + gold title "भगवद गीता" / "युद्ध के मैदान में दिया गया ज्ञान" (spoken on frame 1) · G01 Sanjaya and Dhritarashtra |
-| Ch 1 | CODE: conches, chariot rolls between the armies · G02 conches · M01 Arjuna drops his bow · G03 Arjuna's tears |
-| Ch 2 | G04 Krishna smiles · G05 the soul changing clothes · M01 again for "कर्मण्येवाधिकारस्ते" |
+| Ch 1 | CODE: conches, chariot rolls between the armies · G02 conches · G25 the bow falls · G03 Arjuna's tears |
+| Ch 2 | G04 Krishna smiles · G05 the soul changing clothes · G25 again for "कर्मण्येवाधिकारस्ते" |
 | Ch 3 | G06 the world at work (sun, rain, farmer, yajna fire) |
 | Ch 4 | G07 Krishna teaches the Sun god · G08 avatars rising behind Krishna |
 | Ch 5 | G09 lotus leaf with water drops |
@@ -188,7 +188,7 @@ Verses: 15.1–3, 15.18 · 16.1–5, 16.13–15, 16.21 · 17.3, 17.8–10, 17.20
 | Ch 8 | G13 Arjuna fights while remembering Krishna |
 | Ch 9 | G14 a poor devotee offers a leaf, a flower, water |
 | Ch 10 | G15 Krishna with the Himalaya, Ganga, peepal and sun |
-| Ch 11 | M31 Vishwaroop · G16 Arjuna kneels in awe · G04 the gentle form again |
+| Ch 11 | G26 Vishwaroop · G16 Arjuna kneels in awe · G04 the gentle form again |
 | Ch 12 | G17 Krishna embraces a devotee |
 | Ch 13 | G18 the field and the knower |
 | Ch 14 | G19 the three gunas (three lamps, three people) |

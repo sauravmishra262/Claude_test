@@ -3,7 +3,7 @@
 Each prompt is complete: style, characters and scene in one block. Paste one block, generate, and save it as `g01.png` … `g24.png`.
 Use **16:9 landscape** for every image. Krishna and Arjuna are described exactly as in the Mahabharata images so they look the same. If a face or costume doesn't match, regenerate.
 
-**Reused from the Mahabharata video (no need to make again):** M01 Arjuna drops his bow (`assets/mahabharata/ai/01.jpg`), M31 Vishwaroop (`31.jpg`).
+**All 26 images are new.** G25 and G26 replace the two Mahabharata pictures (Arjuna dropping his bow, the Vishwaroop) with new compositions, so no image repeats between the two videos.
 
 ---
 
@@ -125,4 +125,14 @@ Epic cinematic painting in Indian miniature style with modern film lighting, 16:
 **G24. Ch 18: Arjuna rises with the Gandiva**
 ```
 Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Low heroic angle on the golden chariot: Arjuna: a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti, stands up tall and determined, lifting his great Gandiva bow high, eyes clear and strong, no more tears. Behind him Krishna: youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo, takes the reins of the four white horses with a proud happy smile. The Hanuman banner flutters, conches sound, the armies stretch behind them, sunrise light bursting through the dust. Both faces clear. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G25. Ch 1, 2: the bow falls (new, not the Mahabharata picture)**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Side view at the level of the chariot floor, in the empty middle ground between two huge armies at first light, mist on the ground. Arjuna: a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti, has sunk down sitting on the back step of the golden chariot, head bowed, one hand covering his eyes; his great bow, the Gandiva, is falling from his other hand in mid-air, arrows spilling from the quiver. In front, on the charioteer seat, Krishna: youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo, has turned around with the reins still in one hand and looks back at Arjuna with deep calm compassion. The four white horses stand still, heads lowered. Long morning shadows, soft cool-blue mist with warm gold sunlight from the left. Both faces clear in the middle band. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G26. Ch 11: the Vishwaroop (new, not the Mahabharata picture)**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Awe-inspiring cosmic scale, seen from just behind Arjuna's shoulder. In the foreground, at the lower left, the back and shoulder of Arjuna (tall gold crown, ivory armour, teal scarf) as he shields his eyes with one hand. Filling the sky in front of him, Krishna's universal form at night: one immense radiant blue face in the centre, youthful and serene with large open eyes, a towering gold crown with a peacock feather, and the light of a thousand suns bursting around it in white-gold rays. Countless arms spread across the sky like the spokes of a wheel, holding the chakra, conch, mace and lotus. Within the glow: spiral galaxies, planets, the sun and moon, mountains, rivers and rows of tiny meditating sages. Krishna appears ONLY ONCE in the image, as this giant form; there is no small Krishna, and the charioteer seat is empty. Deep indigo night sky turning to blazing gold, the face clearly in the upper middle, no text, no watermark.
 ```
