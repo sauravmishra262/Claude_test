@@ -156,6 +156,55 @@ function CH(n, name, img) { return (lt, u) => { const v = view(img, [0.5, 0.5, 1
   return { day: n, nocap: 1, daycard: `<div class="d">भगवद गीता</div><div class="n" style="font-size:74px">अध्याय ${n}</div><div class="hl" style="font-size:30px">${name}</div><div class="d" style="font-size:16px;margin-top:6px">${n} / 18</div>`, chn: 0 }; }; }
 // GFIELD: the Gita's own battlefield shot. Both armies, and between them one golden chariot (Krishna + Arjuna)
 // with a pillar of light, rings of light rolling over the ground and rays in the sky. o.cz: chariot z over u ([from, to]).
+// side view sprites: foot soldier in profile facing right (shield and spear forward); horses and elephants already face right
+function mkSoldierSide(shield, cloth) { const s = document.createElement("canvas"); s.width = 64; s.height = 140; const g = s.getContext("2d"); g.lineJoin = "round"; g.strokeStyle = INK;
+  g.fillStyle = "#5a2e14"; g.save(); g.translate(30, 112); g.rotate(-0.25); g.fillRect(-3, 0, 6, 27); g.restore(); g.save(); g.translate(30, 112); g.rotate(0.25); g.fillRect(-3, 0, 6, 27); g.restore();
+  g.fillStyle = cloth; g.beginPath(); g.moveTo(20, 68); g.lineTo(40, 68); g.lineTo(44, 116); g.lineTo(16, 116); g.closePath(); g.fill(); g.lineWidth = 2; g.stroke();
+  g.beginPath(); g.moveTo(22, 138); g.lineTo(56, 4); g.strokeStyle = "#6a4a2a"; g.lineWidth = 3; g.stroke();
+  g.beginPath(); g.moveTo(57, 0); g.lineTo(51, 12); g.lineTo(60, 14); g.closePath(); g.fillStyle = "#e8dcc0"; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke();
+  g.beginPath(); g.arc(30, 50, 10, 0, 7); g.fillStyle = "#8a5430"; g.fill(); g.lineWidth = 2; g.stroke(); g.beginPath(); g.moveTo(39, 48); g.lineTo(44, 53); g.lineTo(39, 55); g.fillStyle = "#8a5430"; g.fill(); g.stroke();
+  g.beginPath(); g.arc(34, 48, 1.8, 0, 7); g.fillStyle = INK; g.fill();
+  g.beginPath(); g.ellipse(29, 42, 12, 7, 0, Math.PI, 0); g.fillStyle = cloth; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(46, 88, 7, 20, 0, 0, 7); g.fillStyle = shield; g.fill(); g.strokeStyle = INK; g.lineWidth = 2.4; g.stroke(); return s; }
+const KS = { foot: [mkSoldierSide("#d42a1e", "#f6b62a"), mkSoldierSide("#f04a26", "#c8201a")], ele: K.ele, horse: K.horse };
+const PS = { foot: [mkSoldierSide("#1f6fe0", "#f8f4e8"), mkSoldierSide("#f8f2dc", "#1a5ec8")], ele: PD.ele, horse: PD.horse };
+// side-on chariot, facing right (toward the Kauravas): 4 white horses, Krishna driving, Arjuna with bow, Hanuman flag. Drawn once at 2x.
+const CHAR_SIDE = (() => { const cv2 = document.createElement("canvas"); cv2.width = 520; cv2.height = 360; const g = cv2.getContext("2d"); g.scale(2, 2); g.lineJoin = "round"; g.lineCap = "round"; const ink = "#4a2408";
+  const horse = (x, y, col) => { g.fillStyle = col; g.strokeStyle = ink; g.lineWidth = 1.6;
+    [[-14, 0.2], [-8, -0.15], [14, 0.25], [20, -0.2]].forEach(([lx, r]) => { g.save(); g.translate(x + lx, y + 8); g.rotate(r); g.beginPath(); g.roundRect(-2, 0, 4.5, 22, 2); g.fill(); g.stroke(); g.restore(); });
+    g.beginPath(); g.ellipse(x + 3, y, 24, 12, 0, 0, 7); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(x + 18, y - 6); g.quadraticCurveTo(x + 26, y - 24, x + 32, y - 30); g.lineTo(x + 44, y - 22); g.lineTo(x + 42, y - 16); g.lineTo(x + 32, y - 18); g.quadraticCurveTo(x + 30, y - 4, x + 24, y + 6); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(x + 32, y - 30); g.lineTo(x + 30, y - 37); g.lineTo(x + 35, y - 31); g.fill(); g.stroke(); g.fillStyle = ink; g.beginPath(); g.arc(x + 36, y - 25, 1.4, 0, 7); g.fill();
+    g.strokeStyle = "#e8c860"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x + 22, y - 22); g.quadraticCurveTo(x + 14, y - 14, x + 18, y - 4); g.stroke();
+    g.strokeStyle = "#d8a030"; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 8, y - 6); g.lineTo(x + 16, y - 6); g.stroke();
+    g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 20, y - 4); g.quadraticCurveTo(x - 30, y + 4, x - 26, y + 18); g.stroke(); };
+  horse(150, 120, "#e4dccc"); horse(162, 126, "#f2ece0"); horse(174, 132, "#ece4d4"); horse(186, 138, "#fffaf0");
+  // pole and reins
+  g.strokeStyle = "#8a5a20"; g.lineWidth = 3; g.beginPath(); g.moveTo(96, 140); g.lineTo(170, 128); g.stroke();
+  g.strokeStyle = "#5a3010"; g.lineWidth = 1; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(98, 92); g.quadraticCurveTo(150, 90 + i * 3, 184 + i * 12, 96 + i * 6); g.stroke(); }
+  // flag pole + Hanuman flag
+  g.strokeStyle = ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(38, 124); g.lineTo(38, 8); g.stroke();
+  g.fillStyle = "#d8332a"; g.beginPath(); g.moveTo(38, 8); g.quadraticCurveTo(58, 2, 78, 10); g.lineTo(72, 22); g.lineTo(78, 34); g.quadraticCurveTo(58, 28, 38, 34); g.closePath(); g.fill(); g.lineWidth = 1.5; g.stroke();
+  g.fillStyle = "#f2c14a"; g.beginPath(); g.arc(56, 20, 6, 0, 7); g.fill();
+  // Arjuna standing at the back with his bow
+  g.fillStyle = "#e8b860"; g.strokeStyle = ink; g.lineWidth = 1.5; g.beginPath(); g.roundRect(46, 70, 18, 34, 5); g.fill(); g.stroke();
+  g.fillStyle = "#c98a5a"; g.beginPath(); g.arc(55, 60, 9, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#f2c14a"; g.beginPath(); g.moveTo(46, 54); g.lineTo(48, 42); g.lineTo(55, 48); g.lineTo(62, 42); g.lineTo(64, 54); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = ink; g.beginPath(); g.arc(59, 59, 1.3, 0, 7); g.fill();
+  g.strokeStyle = "#7a3a10"; g.lineWidth = 2.5; g.beginPath(); g.arc(70, 80, 26, -1.25, 1.25); g.stroke(); g.strokeStyle = "#f4ecd8"; g.lineWidth = 0.8; g.beginPath(); g.moveTo(78, 55); g.lineTo(78, 105); g.stroke();
+  // Krishna in front, driving: blue skin, yellow robe, crown with peacock feather
+  g.fillStyle = "#f4c21e"; g.strokeStyle = ink; g.lineWidth = 1.5; g.beginPath(); g.roundRect(78, 76, 18, 28, 5); g.fill(); g.stroke();
+  g.fillStyle = "#3f6eb8"; g.beginPath(); g.arc(88, 66, 9, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#f2c14a"; g.beginPath(); g.moveTo(79, 60); g.lineTo(81, 48); g.lineTo(88, 54); g.lineTo(95, 48); g.lineTo(97, 60); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#1a8a6a"; g.beginPath(); g.ellipse(94, 44, 3, 7, 0.5, 0, 7); g.fill(); g.fillStyle = "#2a4ab8"; g.beginPath(); g.arc(95, 43, 2, 0, 7); g.fill();
+  g.fillStyle = "#fff"; g.beginPath(); g.arc(92, 65, 1.6, 0, 7); g.fill(); g.fillStyle = ink; g.beginPath(); g.arc(92.5, 65, 0.9, 0, 7); g.fill();
+  g.strokeStyle = "#3f6eb8"; g.lineWidth = 3.5; g.beginPath(); g.moveTo(92, 82); g.lineTo(100, 92); g.stroke();
+  // chariot body and wheel
+  const gr = g.createLinearGradient(0, 96, 0, 140); gr.addColorStop(0, "#fff0a0"); gr.addColorStop(1, "#c8861a"); g.fillStyle = gr; g.strokeStyle = ink; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(30, 96); g.lineTo(104, 92); g.quadraticCurveTo(110, 110, 100, 136); g.lineTo(32, 138); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = "#a8661a"; g.lineWidth = 1.2; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(44 + i * 16, 116, 5, 0, 7); g.stroke(); }
+  g.fillStyle = "#3a2410"; g.beginPath(); g.arc(60, 146, 22, 0, 7); g.fill(); g.strokeStyle = "#f2c14a"; g.lineWidth = 3; g.beginPath(); g.arc(60, 146, 18, 0, 7); g.stroke();
+  g.lineWidth = 1.5; for (let i = 0; i < 8; i++) { g.beginPath(); g.moveTo(60, 146); g.lineTo(60 + Math.cos(i * 0.785) * 17, 146 + Math.sin(i * 0.785) * 17); g.stroke(); } g.fillStyle = "#f2c14a"; g.beginPath(); g.arc(60, 146, 4, 0, 7); g.fill();
+  return cv2; })();
+function chariotSide(x, y, k, lt) { const w = Math.max(40, k * 9), h = w * 360 / 520, b = Math.sin(lt * 4) * w * 0.004; c.drawImage(CHAR_SIDE, x - w * 0.45, y - h * 0.94 + b, w, h); }
 // Krishna's chariot seen from behind, facing the Kaurava army: 4 white horses ahead, Arjuna and Krishna, the Hanuman flag
 function chariotIcon(x, y, k, lt) { const s = Math.max(0.3, k * 0.085); c.save(); c.translate(x, y); c.scale(s, s); c.lineWidth = 1.6; c.strokeStyle = "#5a2a04";
   for (let i = 0; i < 4; i++) { const hx = -21 + i * 14, b = Math.sin(lt * 6 + i) * 0.8; c.fillStyle = "#fff6e6"; c.beginPath(); c.ellipse(hx, -30 + b, 6, 8, 0, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(hx, -42 + b, 3, 6, 0, 0, 7); c.fill(); c.stroke(); }
@@ -168,18 +217,18 @@ function chariotIcon(x, y, k, lt) { const s = Math.max(0.3, k * 0.085); c.save()
 function GFIELD(o = {}) { return (lt, u) => { camAt(o.cam, u); plain(lt); const hy = proj(0, 0, -400).y, md = MOOD.divine;
   GR.sky(lt, hy, Object.assign({ sx: W * 0.5, sy: hy - 30 }, md)); GR.hills(hy, lt, md);
   GR.farHost(hy, proj(0, 0, -92).y, K, { rows: 16, s0: 0.8, s1: 5, banners: 60, t: lt }); GR.dustCols(lt, hy, 4);
-  const cz = o.cz ? lerp(o.cz[0], o.cz[1], ease(Math.min(1, u * 1.25))) : -29, pc = proj(0, 0, cz);
+  const SV = !!o.side, cz = o.cz ? lerp(o.cz[0], o.cz[1], ease(Math.min(1, u * 1.25))) : -29, CX = SV ? (o.cx ?? 34) : 0, pc = proj(CX, 0, cz);
   // rays in the sky from above the chariot
-  const pt = proj(0, 26, cz); if (pt) { c.save(); c.globalCompositeOperation = "lighter"; c.translate(pt.x, pt.y); c.rotate(lt * 0.03);
+  const pt = proj(CX, 26, cz); if (pt) { c.save(); c.globalCompositeOperation = "lighter"; c.translate(pt.x, pt.y); c.rotate(lt * 0.03);
     for (let i = 0; i < 16; i++) { c.rotate(Math.PI / 8); const g = c.createLinearGradient(0, 0, 0, -620); g.addColorStop(0, "rgba(255,220,140,.32)"); g.addColorStop(1, "rgba(255,220,140,0)"); c.fillStyle = g; c.beginPath(); c.moveTo(-10, 0); c.lineTo(-60, -620); c.lineTo(60, -620); c.lineTo(10, 0); c.fill(); } c.restore(); glow(pt.x, pt.y, 220, "rgba(255,230,160,A)", 0.45); }
-  scene(lt, [drawArmy(HOST_K, K, lt, { march: o.march }), drawArmy(HOST_P, PD, lt, { fadeNear: 10, march: o.march }),
+  scene(lt, [drawArmy(HOST_K, SV ? KS : K, lt, { march: o.march, flip: SV }), drawArmy(HOST_P, SV ? PS : PD, lt, { fadeNear: SV ? 0 : 10, march: o.march }),
     BANNERS.filter(([x, z, side]) => side === "K" || Math.abs(x) > 12).map(([x, z, side]) => { const p = proj(x, 0, z); if (!p) return null; return { z: p.z - 0.02, f: () => banner(p.x, p.y, p.k, side, lt + x) }; }),
     pc ? [{ z: pc.z - 0.05, f: () => {
       // rings of light rolling out over the ground
       c.save(); c.globalCompositeOperation = "lighter"; for (let j = 0; j < 3; j++) { const ph = ((lt * 0.35 + j / 3) % 1), R = 4 + ph * 46; c.beginPath();
-        for (let a = 0; a <= 64; a++) { const q = proj(Math.cos(a / 64 * 6.283) * R, 0.05, cz + Math.sin(a / 64 * 6.283) * R * 0.55); if (!q) continue; a ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y); }
+        for (let a = 0; a <= 64; a++) { const q = proj(CX + Math.cos(a / 64 * 6.283) * R, 0.05, cz + Math.sin(a / 64 * 6.283) * R * 0.55); if (!q) continue; a ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y); }
         c.strokeStyle = `rgba(255,214,120,${0.55 * (1 - ph)})`; c.lineWidth = 2.5; c.stroke(); } c.restore();
-      beacon(0, cz, COL.g, 1, 30); glow(pc.x, pc.y - pc.k * 3, Math.max(40, pc.k * 9), "rgba(255,236,170,A)", 0.7); chariotIcon(pc.x, pc.y, pc.k, lt); } }] : []]);
+      beacon(CX, cz, COL.g, 1, 30); glow(pc.x, pc.y - pc.k * 3, Math.max(40, pc.k * 9), "rgba(255,236,170,A)", 0.7); (SV ? chariotSide : chariotIcon)(pc.x, pc.y, pc.k, lt); } }] : []]);
   tiltShift(0.2, 0.9, 2); dust(lt, 30); GR.grade({ warm: 0.3 }); finishV(0.55); FX.mote(lt);
   if (o.boom) { const f = Math.max(0, 1 - lt / 0.6); if (f) { c.fillStyle = `rgba(255,240,200,${0.6 * f})`; c.fillRect(0, 0, W, H); } }
   return Object.assign({}, o.ui || {}); }; }
@@ -274,8 +323,8 @@ function build() {
   const k = (a, b, o = {}) => o;
   const V = (tag, sk, mean, o = {}) => Object.assign({ shl: [tag, sk, mean] }, o);
   // ---------- opening: the 18-petal lotus (one petal per chapter) in the starry sky
-  X(0, 0, GFIELD({ boom: 1, cam: [[0, 11, 18, 0, 5, -40, 44], [0, 7, 2, 0, 4, -40, 44]], ui: { title: HOOK, hook: 1, nocap: 1 } }));
-  X(1, 0, GFIELD({ cam: [[-26, 30, 34, 0, 0, -40, 46], [10, 24, 28, 0, 0, -40, 46]] }));
+  X(0, 0, GFIELD({ boom: 1, side: 1, cam: [[95, 7, -29, 0, 6, -29, 40], [72, 6, -29, 0, 6, -29, 40]], ui: { title: HOOK, hook: 1, nocap: 1 } }));
+  X(1, 0, GFIELD({ side: 1, cam: [[95, 30, -2, 0, 0, -30, 46], [85, 24, -52, 0, 0, -30, 46]] }));
   X(2, 0, MAND({ lit: "count", y: H * 0.5, R: 200 }));
   X(3, 0, F(4, 0.6, 0.35, 1.3, 1.6, k("उपदेश", "श्रीकृष्ण", R(0.6, 0.2))));
   X(4, 0, Wd(25, k("एक वाक्य", "जो आख़िर में कहा गया", B))); X(4, 0.5, F(25, 0.3, 0.4, 1.5, 1.8, B));
@@ -284,7 +333,7 @@ function build() {
   // ---------- chapters
   X(7, 0, CH(1, "अर्जुन का विषाद", 39), 1);
   X(8, 0, F(2, 0.38, 0.35, 1.2, 1.45, k("शंखनाद", "पांचजन्य · देवदत्त", R(0.45, 0.2))));
-  X(9, 0, GFIELD({ cz: [-8, -29], cam: [[0, 9, 10, 0, 2, -20, 44], [0, 7, 0, 0, 3, -36, 44]] }));
+  X(9, 0, GFIELD({ side: 1, cz: [-19, -29], cam: [[80, 10, -14, 0, 3, -16, 42], [70, 8, -29, 0, 4, -29, 42]] }));
   X(10, 0, Wd(40, B)); X(10, 0.5, F(40, 0.45, 0.35, 1.4, 1.7, k("सामने खड़े थे", "भीष्म · द्रोण", B)));
   X(11, 0, F(25, 0.4, 0.5, 1.2, 1.5, k("हाथ से फिसला", "गांडीव धनुष", B)));
   X(12, 0, F(3, 0.5, 0.38, 1.3, 1.6, B));
@@ -397,7 +446,7 @@ function build() {
   X(137, 0, F(1, 0.45, 0.38, 1.3, 1.6, k("संजय ने", "धृतराष्ट्र से कहा")));
   X(138, 0, Wd(46, Object.assign(V("गीता 18.78", "यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः", "जहाँ कृष्ण और अर्जुन हैं, वहीं जीत है"), R(0.45, 0.2))));
   // ---------- ending: the lotus again, all 18 petals lit
-  X(139, 0, GFIELD({ cam: [[0, 7, 2, 0, 4, -40, 44], [0, 14, 22, 0, 5, -40, 44]] }));
+  X(139, 0, GFIELD({ side: 1, cam: [[72, 6, -29, 0, 6, -29, 40], [105, 12, -29, 0, 6, -29, 40]] }));
   X(140, 0, MAND({ lit: 18, y: H * 0.68, R: 150, ui: { title: `<div class="sub">कर्म करो · फल छोड़ो</div><div class="rule"><i></i><b>✦</b><i></i></div><div class="ga">भरोसा रखो</div>`, hook: 1, nocap: 1 } }));
   X(141, 0, MAND({ lit: 18, y: H * 0.7, R: 140, ui: { title: `<div class="sub">आपका पसंदीदा अध्याय कौन सा?</div><div class="rule"><i></i><b>✦</b><i></i></div><div class="ga">कमेंट करें</div><div class="q2">सब्सक्राइब करें 🔔</div>`, hook: 1, nocap: 1 } }));
   L.sort((a, b) => a[0] - b[0]); SHOTS = L; DUR = TL.duration + 2.5;
