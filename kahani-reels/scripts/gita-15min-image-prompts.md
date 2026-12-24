@@ -1,9 +1,9 @@
 # Bhagavad Gita 15 min: AI image prompts (copy-paste ready)
 
-Each prompt is complete: style, characters and scene in one block. Paste one block, generate, and save it as `g01.png` … `g24.png`.
-Use **16:9 landscape** for every image. Krishna and Arjuna are described exactly as in the Mahabharata images so they look the same. If a face or costume doesn't match, regenerate.
+Each prompt is complete: style, characters and scene in one block. Paste one block, generate, and save it as `g01.png` … `g46.png`.
+Use **16:9 landscape** for every image. Krishna and Arjuna are described the same way in every prompt so they look the same. If a face or costume doesn't match, regenerate.
 
-**46 images, all new:** G01–G26 and G33–G46 are the Gita story and teaching pictures (39 in all, with G19 shown as a modern day). G27–G32 are modern everyday scenes, only for the chapters where an everyday example fits best (1, 2, 3, 6, 8, 17); chapter 14's three gunas (G19) is shown as one modern day. G25 and G26 replace the two Mahabharata pictures (Arjuna dropping his bow, the Vishwaroop) with new compositions, so no image repeats between the two videos.
+**46 images, all new:** G01–G26 and G33–G46 are the Gita story and teaching pictures (39 in all, with G19 shown as a modern day). G27–G32 are modern everyday scenes, only for the chapters where an everyday example fits best (1, 2, 3, 6, 8, 17); chapter 14's three gunas (G19) is shown as one modern day.
 
 **Paste this first in ChatGPT (once, at the start of the chat):**
 ```
