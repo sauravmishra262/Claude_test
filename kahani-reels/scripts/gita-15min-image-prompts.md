@@ -3,7 +3,7 @@
 Each prompt is complete: style, characters and scene in one block. Paste one block, generate, and save it as `g01.png` … `g24.png`.
 Use **16:9 landscape** for every image. Krishna and Arjuna are described exactly as in the Mahabharata images so they look the same. If a face or costume doesn't match, regenerate.
 
-**All 26 images are new.** G25 and G26 replace the two Mahabharata pictures (Arjuna dropping his bow, the Vishwaroop) with new compositions, so no image repeats between the two videos.
+**43 images, all new:** G01–G26 are the story and teaching pictures, G27–G43 are the modern everyday examples (one for each chapter; chapter 14's is G19). G25 and G26 replace the two Mahabharata pictures (Arjuna dropping his bow, the Vishwaroop) with new compositions, so no image repeats between the two videos.
 
 ---
 
@@ -97,9 +97,9 @@ Epic cinematic painting in Indian miniature style with modern film lighting, 16:
 Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Symbolic painting: a wide golden wheat field at sunrise, shaped gently like the outline of a lying human body when seen from above. Standing at the edge of the field, a calm glowing figure of soft white-gold light watches over it like a farmer watching his crop, the sun rising behind it and its rays falling over the whole field. Peaceful, meditative, centred. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
 ```
 
-**G19. Ch 14: the three gunas**
+**G19. Ch 14: the three gunas in one day (modern)**
 ```
-Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. A triptych in one wide image, three panels side by side separated by soft light. Left (white-gold light): a calm man reading a palm-leaf book under a lamp, peaceful face. Middle (fiery red-orange): a man in rich clothes running and grasping at gold coins that fly away, anxious face. Right (dark blue-grey smoke): a man sleeping lazily on a mat among dirty plates in darkness. Three threads of white, red and black run across the top and tie them all. Clear faces, no text. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. A triptych in one wide image, three panels side by side separated by soft light, the SAME young Indian man in all three. Left (calm white-gold morning light): he sits by a window with a cup of tea and an open book, peaceful face. Middle (fiery red-orange): at an office desk he talks on the phone, laptop open, papers flying, clock on the wall, stressed and rushing. Right (dark blue-grey night): he lies in bed in a dark room at 2 a.m., face lit blue by a phone screen, tired, empty eyes. Three threads of white, red and black run across the top and tie the three panels together. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
 ```
 
 **G20. Ch 15: the upside-down tree**
@@ -135,4 +135,89 @@ Epic cinematic painting in Indian miniature style with modern film lighting, 16:
 **G26. Ch 11: the Vishwaroop (new, not the Mahabharata picture)**
 ```
 Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Awe-inspiring cosmic scale, seen from just behind Arjuna's shoulder. In the foreground, at the lower left, the back and shoulder of Arjuna (tall gold crown, ivory armour, teal scarf) as he shields his eyes with one hand. Filling the sky in front of him, Krishna's universal form at night: one immense radiant blue face in the centre, youthful and serene with large open eyes, a towering gold crown with a peacock feather, and the light of a thousand suns bursting around it in white-gold rays. Countless arms spread across the sky like the spokes of a wheel, holding the chakra, conch, mace and lotus. Within the glow: spiral galaxies, planets, the sun and moon, mountains, rivers and rows of tiny meditating sages. Krishna appears ONLY ONCE in the image, as this giant form; there is no small Krishna, and the charioteer seat is empty. Deep indigo night sky turning to blazing gold, the face clearly in the upper middle, no text, no watermark.
+```
+
+**G27. Ch 1: the night before the exam (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. A young Indian student sits at a small desk at night in a simple room, books and notes piled up, a table lamp, a wall clock showing 2 o'clock. He holds his head in both hands, nervous and afraid, pen dropped on the desk. Through the window, a dark city sky. In the reflection on the dark window glass, faintly, a golden chariot between two armies, echoing Arjuna's moment. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G28. Ch 2: the batsman watches the ball (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. A young Indian batsman in whites and a helmet at the crease in a packed evening stadium under floodlights, eyes locked calmly on the red ball coming toward him, bat ready. The scoreboard and the crowd behind are blurred and out of focus; only the ball and his calm focused eyes are sharp. Golden floodlight glow. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G29. Ch 3: a mother's daily yajna (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. Early dawn in a simple Indian home kitchen: a mother in a cotton sari, hair tied up, rolls rotis on a small board while dal simmers on the stove, steam rising in the first golden sunlight from the window. Her family is still asleep, seen through a doorway. Her face is calm and loving. A small brass diya burns on the kitchen shelf, giving the scene a quiet sacred feeling. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G30. Ch 4: standing up for what is right (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. In a busy Indian street market, a young woman in a kurta stands firmly between an old vegetable seller and a rude, bullying man, one hand raised to stop him, her face brave and calm. People around turn to look; a soft golden light falls on her as if from above. No violence. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G31. Ch 5: the doctor who cares but does not break (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. In a hospital ward, a kind Indian doctor in a white coat with a stethoscope gently holds the hand of an elderly patient in bed and smiles to reassure him. Around her, the busy ward, monitors and nurses. Her face is calm, caring and steady. A lotus flower sits in a small glass of water on the bedside table. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G32. Ch 6: the phone steals the mind (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. A teenage Indian student at a study table with an open textbook; his eyes are on the book but his hand is already reaching for a glowing phone beside it, which shows notification bubbles (no readable text). Soft lamp light on his face, a faint swirl of wind and leaves around the phone to show a restless mind. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G33. Ch 7: one hidden current (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. Cut-away view of a cosy modern Indian home at night: a ceiling fan turning, a glowing bulb, a fridge, a TV, a phone charging. A single glowing golden thread of light runs through the walls and connects every appliance, like a thread through pearls, and at the far end it fades into a soft peacock-feather glow. Warm, magical, no people needed. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G34. Ch 8: the foot goes to the brake (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. Night, inside a car on a rainy Indian road, seen from the passenger seat: the driver's face is sharp and focused, headlights reveal a child's ball rolling across the road ahead, and the driver's foot is already pressing the brake in a reflex. Rain streaks, red and gold reflections, tense but safe moment. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G35. Ch 9: a child's drawing (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. In a warm Indian living room, a little girl of about five proudly holds up a crayon drawing of her mother (wobbly lines, a big smile, a sun), and her mother kneels down with tears of joy, holding it like a treasure. Behind them, the fridge door already covered with the child's drawings. Soft afternoon light. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G36. Ch 10: a moment of greatness (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. A huge evening stadium concert: an Indian singer on a glowing stage sings with eyes closed and one hand raised, and thousands of people in the crowd stand with arms up and phone lights glowing like stars, goosebumps moment. Golden beams of stage light rise into the sky in a pattern like a halo. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G37. Ch 11: the pale blue dot (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. View from deep space: the Earth as a small glowing blue dot hanging in vast darkness filled with galaxies and stars, with a faint ring of golden light around the whole universe. In the lower corner, a tiny silhouette of a person standing on a rooftop at night, looking up at the stars. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G38. Ch 12: calm in the traffic jam (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. A long traffic jam on an Indian city road at sunset, horns and angry faces in the cars and auto-rickshaws all around. In the middle, a middle-aged man on a scooter waits with a calm, gentle smile, helmet on, letting a pedestrian cross in front of him. Warm golden dust and evening light. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G39. Ch 13: the car and the driver (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. A split image of the SAME middle-aged Indian man driving two cars: on the left, a shiny new car when he was young; on the right, the same car old, dented and rusty, and he is grey-haired now. Inside both, the driver's eyes glow with the same soft golden light, showing the driver stays the same while the car changes. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G40. Ch 15: the shopping rabbit hole (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. A young Indian woman lies on a sofa at night scrolling a glowing phone; out of the phone grows a magical upside-down tree whose branches are made of floating product boxes, shoes, gadgets and shopping bags, multiplying endlessly across the dark room. Her face is lit by the screen, half amused, half tired. No readable text or logos. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G41. Ch 16: the comment section (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. A large phone screen floating in the middle of the image, split in two. On the left side, warm golden light: a kind young man types a supportive message, little hearts and flowers rising from the screen. On the right side, dark red smoke: an angry man types hatefully, thorns and smoke rising. No readable text, no logos. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G42. Ch 17: home food vs midnight junk (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. Split image. Left: a family at a simple dining table in warm daylight sharing dal, rice, roti and sabzi made by the grandmother, everyone smiling. Right: a young man alone at midnight on a sofa with greasy fast food boxes, fizzy drinks and chips, lit by a TV, looking heavy and tired. No logos or readable text. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
+```
+
+**G43. Ch 18: 'the choice is yours' (modern life)**
+```
+Cinematic painting in the same warm Indian miniature-inspired style with modern film lighting, 16:9 widescreen, a modern everyday Indian scene. Evening in an Indian home: a father sits with his teenage son at a dining table covered with college brochures and a laptop (no readable text). He has explained everything and now sits back with a warm trusting smile, one hand open toward the son, who looks at the papers thoughtfully, ready to decide. Warm lamp light, a small framed picture of Krishna and Arjuna on the chariot on the wall behind them. Faces clear in the middle band, warm saffron, maroon, teal and gold tones, rich detail, no readable text, no logos, no watermark.
 ```
