@@ -1,3 +1,55 @@
+# महाभारत · पहला दिन (war-room reel v4, two formations, 52 s): SEO
+
+Cover: `out/thumbnails/myth-maha-day1-v4-cover.png` (source `tools/thumbnails/reels/maha-day1-v4.html`)
+
+## Title
+महाभारत का पहला दिन: 11 बनाम 7, किसका व्यूह जीता? ⚔️ | वज्र व्यूह
+
+Other options:
+- भीष्म का अभेद्य व्यूह vs अर्जुन का वज्र व्यूह | महाभारत दिन 1
+- Mahabharat Day 1: Bhishma's wall vs Arjun's Vajra Vyuh | 11 vs 7 Akshauhini
+
+## Description
+महाभारत, पहला दिन। ⚔️
+कौरवों का अभेद्य व्यूह, सामने पांडवों का वज्र व्यूह।
+
+🟠 कौरव: 11 अक्षौहिणी, करीब 24 लाख सैनिक
+   आगे भीष्म, बीच में दुर्योधन, पीछे गुरु द्रोण
+🟡 पांडव: सिर्फ़ 7 अक्षौहिणी, करीब 15 लाख
+   नोक पर भीम, पीछे कृष्ण-अर्जुन, बीच में युधिष्ठिर
+
+प्लान था दीवार में छेद करना, पर छेद भीष्म ने किया। 16 साल के अभिमन्यु ने भीष्म का झंडा काट गिराया, पर शाम तक विराट के बेटे उत्तर और श्वेत मारे गए।
+
+पहला दिन, दीवार जीती। कल मैदान में उतरेगा एक विशाल पक्षी 🦅
+
+👇 दिन 2 में अर्जुन कौन सा व्यूह बनाएँगे? कमेंट में अंदाज़ा लगाइए।
+फॉलो करें, अगला पार्ट: दिन 2 🔔
+
+📖 स्रोत: महाभारत, भीष्म पर्व
+
+## Description (option 2, story-first and shorter)
+24 लाख की दीवार के सामने, 15 लाख का वज्र। ⚡
+महाभारत के पहले दिन, भीष्म ने कौरव सेना को अभेद्य व्यूह में खड़ा किया, और अर्जुन ने जवाब में बनाया नुकीला वज्र व्यूह।
+
+पांडवों का प्लान था दीवार तोड़ना। पर उल्टा हुआ: भीष्म खुद वज्र के अंदर घुस आए। 😳
+सोलह साल का अभिमन्यु अकेला भीष्म से भिड़ा और उनका ताड़ वाला झंडा काट गिराया, फिर भी शाम तक दिन कौरवों के नाम रहा।
+
+अब अर्जुन को चाहिए एक नया व्यूह… 🦅
+देखिए पूरा पहला दिन, 50 सेकंड में। पार्ट 2 के लिए फॉलो करें 🔔
+
+📖 महाभारत, भीष्म पर्व
+
+## Hashtags
+#महाभारत #Mahabharat #Kurukshetra #कुरुक्षेत्र #VajraVyuh #वज्रव्यूह #Vyuh #Bhishma #भीष्म #Arjun #Abhimanyu #Akshauhini #MahabharatWar #BhishmaParva #SanatanDharma #IndianMythology #Shorts #Reels
+
+## YouTube tags
+mahabharat day 1, mahabharat pehla din, kurukshetra war day 1, vajra vyuh, vajra vyuh mahabharat, mahabharat vyuh, mahabharat formation, kaurav vs pandav army, 11 vs 7 akshauhini, akshauhini sena, bhishma vyuh, abhimanyu bhishma flag, bhishma parva, mahabharat in hindi, महाभारत पहला दिन, वज्र व्यूह, अभेद्य व्यूह, कौरव पांडव सेना, कुरुक्षेत्र युद्ध
+
+## Pinned comment
+दिन 2 में अर्जुन ने कौन सा "पक्षी" व्यूह बनाया? 🦅 सही जवाब कमेंट करें, पार्ट 2 में बताएँगे 🔔
+
+---
+
 # महाभारत · पहला दिन (war-room reel v3, "11 के सामने सिर्फ़ 7"): SEO
 
 Cover: `out/thumbnails/myth-maha-day1-odds-cover.png` (source `tools/thumbnails/reels/maha-day1-odds.html`)
