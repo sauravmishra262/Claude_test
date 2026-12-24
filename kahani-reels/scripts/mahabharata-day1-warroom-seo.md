@@ -1,3 +1,23 @@
+# Reel: महाभारत · पहला दिन (dots look, `out/mahabharata-day1-dots.mp4`)
+
+**Title:** MAHABHARATA · DAY 1 · PART 1 | भीष्म का पक्षी व्यूह बनाम पांडवों का वज्र! 🦅⚔️
+
+**Description:**
+महाभारत का पहला दिन। भीष्म ने कौरवों के 24 लाख योद्धाओं को एक विशाल पक्षी के आकार में खड़ा किया: चोंच पर खुद भीष्म, सीने में दुर्योधन, पूँछ पर गुरु द्रोण। सामने पांडवों का वज्र व्यूह, सिर्फ़ 15 लाख योद्धा, नोक पर भीम और पीछे कृष्ण-अर्जुन।
+शंखनाद हुआ, पक्षी ने झपट्टा मारा, और 16 साल के अभिमन्यु ने भीष्म का ताड़ वाला झंडा गिरा दिया। पर शाम तक विराट के दोनों बेटे, उत्तर और श्वेत, मारे गए। पहले दिन पक्षी जीत गया।
+अगले पार्ट में: अर्जुन का जवाब, क्रौंच व्यूह। 🔔 फ़ॉलो करें ताकि दिन 2 छूट न जाए।
+(भीष्म पर्व पर आधारित · हर पार्ट में युद्ध का आधा दिन)
+
+**Hashtags:** #महाभारत #Mahabharata #MahabharataDay1 #Bhishma #Abhimanyu #Kurukshetra #Vyuh #PakshiVyuh #VajraVyuh #Arjun #Krishna #HinduMythology #Shorts #Reels
+
+**Tags:** mahabharata day 1, mahabharat pehla din, bhishma pakshi vyuh, vajra vyuh pandav, kurukshetra yudh, abhimanyu bhishma, mahabharata battle formation, vyuh rachna, uttar shwet virat, krauncha vyuh, mahabharata war explained hindi, mahabharata shorts
+
+**Pinned comment:** पहले दिन 24 लाख बनाम 15 लाख, और फिर भी अभिमन्यु ने भीष्म का झंडा गिरा दिया। दिन 2 में अर्जुन का क्रौंच व्यूह कैसा होगा? 👇
+
+**Cover:** `out/thumbnails/myth-maha-day1-dots-cover.png` (drawn by the page with `?cover=1`)
+
+---
+
 # v6 (bird) reel: out/mahabharata-day1-bird.mp4 · cover out/thumbnails/myth-maha-day1-bird-cover.png
 
 **Title:** महाभारत का पहला दिन: भीष्म का पक्षी व्यूह vs पांडवों का वज्र व्यूह 🦅⚔️
