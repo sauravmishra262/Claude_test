@@ -39,8 +39,8 @@ const seg = (t, a, b) => clamp((t - a) / (b - a)), ease = k => k * k * (3 - 2 * 
 function RNG(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
 
 // ---------------------------------------------------------------- script lines (provisional timing until the voice exists)
-const LINES = ["महाभारत, पहला दिन। कुरुक्षेत्र की धरती काँप रही थी।", "एक तरफ़ कौरवों का विशाल पक्षी व्यूह।", "राजा उसका सिर, हाथी उसका शरीर, घोड़े उसके पंख।", "सामने पांडवों का वज्र व्यूह, जैसे इंद्र का वज्र, सीधा दिल चीरने को तैयार।", "कौरव, ग्यारह अक्षौहिणी, करीब चौबीस लाख योद्धा।", "पांडव, सिर्फ़ सात अक्षौहिणी, करीब पंद्रह लाख।", "पक्षी की चोंच पर खुद पितामह भीष्म, बीच में दुर्योधन, पीछे गुरु द्रोण।", "वज्र की नोक पर भीम, पीछे कृष्ण और अर्जुन, बीच में युधिष्ठिर।", "प्लान एक ही था: वज्र से पक्षी का सीना चीर देना।", "फिर शंख गूँजे, और धरती पर खून की पहली बूँद गिरी।", "पर पहला वार पक्षी ने किया।", "भीष्म तूफ़ान की तरह वज्र व्यूह के अंदर घुस आए।", "तभी सामने आया सोलह साल का अभिमन्यु।", "अकेला, पितामह से भिड़ गया, और उनका ताड़ वाला झंडा काट गिराया।", "पर सूरज ढलते ढलते, विराट के दोनों बेटे, उत्तर और श्वेत, वीरगति को प्राप्त हुए।", "पहला दिन, पक्षी जीता।", "अब अर्जुन को चाहिए था, एक नया व्यूह।", "कल, पक्षी के सामने उतरेगा एक और पक्षी।"];
-const KEY = ["युधिष्ठिर", "भीष्म", "दुर्योधन", "द्रोण", "वज्र", "भीम", "अर्जुन", "कृष्ण", "युयुत्सु", "अभिमन्यु", "उत्तर", "श्वेत", "शल्य", "ग्यारह", "सात", "विजय", "विराट", "अभेद्य", "चौबीस", "पंद्रह", "कृष्ण", "पक्षी", "पितामह", "चोंच", "सीना", "सिर", "शरीर", "पंख"];
+const LINES = ["महाभारत का पहला दिन, और मैदान में उतरा लोहे का एक विशाल पक्षी।", "ये था भीष्म का पक्षी व्यूह, कौरवों के चौबीस लाख योद्धा।", "सिर पर राजा, शरीर में हाथी, और पंखों में हज़ारों घोड़े।", "चोंच पर खुद भीष्म, सीने में दुर्योधन, पूँछ पर गुरु द्रोण।", "और इस पक्षी के सामने, पांडवों का वज्र व्यूह।", "सिर्फ़ पंद्रह लाख योद्धा, पर नोक पर भीम, और पीछे कृष्ण के रथ पर अर्जुन।", "पांडवों का दाँव सीधा था: वज्र सीधे पक्षी के सीने में।", "शंखनाद हुआ, और दोनों सेनाएँ टकरा गईं।", "लेकिन पक्षी ने पंख फैलाए, और भीष्म ने खुद झपट्टा मारा।", "वज्र के अंदर हाहाकार मच गया।", "तभी एक सोलह साल का लड़का भीष्म के सामने आ गया, अभिमन्यु।", "एक तीर, और भीष्म का ताड़ वाला झंडा ज़मीन पर।", "पर शाम होते होते, विराट के दोनों बेटे, उत्तर और श्वेत, मारे गए।", "पहले दिन, पक्षी जीत गया।", "रात भर अर्जुन ने एक ही बात सोची: पक्षी को हराएगा कौन?", "जवाब था, एक और पक्षी। कल, क्रौंच व्यूह।"];
+const KEY = ["युधिष्ठिर", "भीष्म", "दुर्योधन", "द्रोण", "वज्र", "भीम", "अर्जुन", "कृष्ण", "युयुत्सु", "अभिमन्यु", "उत्तर", "श्वेत", "शल्य", "ग्यारह", "सात", "विजय", "विराट", "अभेद्य", "चौबीस", "पंद्रह", "कृष्ण", "पक्षी", "चोंच", "सीने", "शरीर", "पंखों", "झपट्टा", "क्रौंच", "तीर", "पंद्रह", "चौबीस"];
 let TL = { paras: [] }; { let t = 0.2; for (const s of LINES) { const d = 0.9 + s.length / 14; TL.paras.push({ start: t, end: t + d, text: s }); t += d + 0.25; } TL.duration = t + 0.6; }
 const VO = "voiceover/day1-warroom/day1w6";
 const READY_TL = Q.get("prov") ? Promise.resolve() : fetch(VO + "-timeline.json").then(r => r.json()).then(d => { TL = { duration: d.duration, paras: d.paras.map((p, i) => ({ start: p.start, end: p.end, text: LINES[i], words: (p.subs || []).flatMap(s => s.words || []) })) }; window.DURATION = Math.round((TL.duration + 2.2) * 10) / 10; });
@@ -56,14 +56,29 @@ const bg = document.createElement("canvas"); bg.width = 1080; bg.height = 1920; 
 function dust(t) { const q = RNG(3); for (let i = 0; i < 70; i++) { const x = (q() * W + t * (4 + q() * 6)) % W, y = (q() * H - t * (2 + q() * 3) + H) % H; c.fillStyle = `rgba(255,220,170,${0.08 + 0.12 * q()})`; c.beginPath(); c.arc(x, y, 0.6 + q() * 0.9, 0, 7); c.fill(); } }
 
 // ---------------------------------------------------------------- Kaurava blocks (copper glowing, hex-dot fill)
-// Kaurava army as a giant bird facing the Pandavas (Bhishma Parva 17: elephants the body, kings the head, horses the wings)
-// parts: [cx, cy, w, h, angle, kind, wing index (0 = not a wing, ±n = left/right feather n)]
-const BIRD = [];
-{ BIRD.push([270, 270, 84, 38, 0, "head", 0], [270, 298, 26, 26, Math.PI / 4, "beak", 0]);
-  BIRD.push([270, 228, 140, 40, 0, "body", 0], [270, 180, 184, 50, 0, "body", 0], [270, 130, 176, 46, 0, "body", 0], [270, 86, 128, 38, 0, "body", 0]);
-  BIRD.push([270, 46, 70, 32, 0, "tail", 0], [222, 22, 64, 30, -0.45, "tail", 0], [318, 22, 64, 30, 0.45, "tail", 0]);
-  for (const sd of [-1, 1]) for (let i = 1; i <= 5; i++) { const dx = 70 + i * 66, dy = -i * 22 - i * i * 3, ang = -sd * (0.18 + i * 0.08);
-    for (let r = 0; r < 3; r++) BIRD.push([270 + sd * (dx - r * 16), 172 + dy + r * 44, 74 - i * 3 - r * 8, 38 - r * 4, ang, "wing", sd * i]); } }
+// Kaurava army as a giant eagle seen from above, flying down at the Pandavas (Bhishma Parva 17: kings the head,
+// elephants the body, horses the wings). Drawn as copper feathered shapes with the army's hex-dot texture and a gold rim.
+const BW = (() => { // left wing in world px, shoulder at (236, 196); the right wing is its mirror around x = 270
+  const p = new Path2D(), F = [];                     // F: feather lines [x0, y0, x1, y1]
+  const tips = [[-150, 78], [-128, 52], [-96, 34], [-60, 26], [-22, 30], [16, 44], [52, 64], [86, 88], [118, 108], [150, 126], [180, 142], [206, 156]];
+  p.moveTo(238, 226); p.bezierCurveTo(190, 236, 120, 214, 60, 178); p.bezierCurveTo(10, 148, -60, 120, -150, 78);   // leading edge (front)
+  for (let i = 1; i < tips.length; i++) { const [x0, y0] = tips[i - 1], [x1, y1] = tips[i], mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    p.quadraticCurveTo(mx - 2, my + 16, x1, y1); }                                                                  // scalloped feather tips
+  p.lineTo(236, 170); p.closePath();
+  tips.forEach(([x, y], i) => { const k = i / (tips.length - 1); F.push([lerp(-80, 220, k), lerp(112, 212, k) + 10 * Math.sin(k * 3), x, y]); });
+  return { p, F, tips }; })();
+const BBODY = (() => { const p = new Path2D(); p.moveTo(270, 236); p.bezierCurveTo(330, 230, 336, 150, 304, 92); p.bezierCurveTo(292, 72, 248, 72, 236, 92);
+  p.bezierCurveTo(204, 150, 210, 230, 270, 236); return p; })();
+const BTAIL = (() => { const p = new Path2D(); p.moveTo(250, 96); const T = [[206, 22], [232, 8], [258, 2], [282, 2], [308, 8], [334, 22]];
+  p.lineTo(T[0][0], T[0][1]); for (let i = 1; i < T.length; i++) { const [x0, y0] = T[i - 1], [x1, y1] = T[i]; p.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 - 14, x1, y1); }
+  p.lineTo(290, 96); p.closePath(); return p; })();
+const BHEAD = (() => { const p = new Path2D(); p.moveTo(246, 232); p.bezierCurveTo(240, 256, 252, 276, 262, 282); p.quadraticCurveTo(266, 300, 270, 312);  // hooked beak points at the Pandavas
+  p.quadraticCurveTo(274, 300, 278, 282); p.bezierCurveTo(288, 276, 300, 256, 294, 232); p.closePath(); return p; })();
+function bPart(path, a, heat, light = 0) { c.save(); c.globalAlpha = a; c.shadowColor = `rgba(${KCOL},${0.55 + heat * 0.3})`; c.shadowBlur = 18;
+  c.fillStyle = `rgba(${150 + light * 30},${70 + light * 20},44,${0.62 + heat * 0.2})`; c.fill(path); c.shadowBlur = 0;
+  c.save(); c.clip(path); hexPat = hexPat || c.createPattern(hexTile, "repeat"); c.fillStyle = hexPat; c.fillRect(-300, -200, 1200, 700);
+  const g = c.createLinearGradient(0, 0, 0, 320); g.addColorStop(0, "rgba(60,20,10,.3)"); g.addColorStop(1, "rgba(255,210,180,.16)"); c.fillStyle = g; c.fillRect(-300, -200, 1200, 700); c.restore();
+  c.strokeStyle = `rgba(255,210,120,${0.9 + heat * 0.1})`; c.shadowColor = "rgba(255,200,100,.8)"; c.shadowBlur = 8; c.lineWidth = 2.4; c.stroke(path); c.restore(); }
 const KCOL = [232, 132, 92];
 function rr(x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 const hexTile = document.createElement("canvas"); hexTile.width = 12; hexTile.height = 10.4 * 2; { const g = hexTile.getContext("2d"); g.fillStyle = "rgba(255,190,150,.55)";
@@ -74,10 +89,19 @@ function kBlock(b, a = 1, heat = 0) { let [x, y, w, h, ang] = b; c.save(); c.glo
   c.save(); rr(x, y, w, h, 9); c.clip(); hexPat = hexPat || c.createPattern(hexTile, "repeat"); c.fillStyle = hexPat; c.fillRect(x, y, w, h);
   const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "rgba(255,210,180,.18)"); g.addColorStop(1, "rgba(60,20,10,.25)"); c.fillStyle = g; c.fillRect(x, y, w, h); c.restore();
   rr(x + 0.5, y + 0.5, w - 1, h - 1, 9); c.strokeStyle = `rgba(255,210,120,${0.9 + heat * 0.1})`; c.shadowColor = "rgba(255,200,100,.8)"; c.shadowBlur = 6; c.lineWidth = 2; c.stroke(); c.restore(); }
-function kauravas(a = 1, o = {}) { const ST = o.stag ?? 0.08, DU = o.dur ?? 0.4, DR = o.drop ?? 40, t = o.t || 0;
-  BIRD.forEach((p, i) => { const k = o.appear != null ? seg(o.appear, (i % 9) * ST, DU + (i % 9) * ST) : 1; if (k <= 0) return;
-    const [cx, cy, w, h, ang, kind, wi] = p, n = Math.abs(wi), fl = n ? Math.sin(t * 1.4) * n : 0;           // slow wing beat, bigger at the tips
-    kBlock([cx - w / 2, cy - h / 2 - (1 - easeIn(k)) * DR - fl * 2.2, w, h, ang + (n ? -Math.sign(wi) * fl * 0.012 : 0)], a * k * (kind === "wing" ? 0.92 : 1), o.heat || 0); }); }
+function kauravas(a = 1, o = {}) { const t = o.t || 0, heat = o.heat || 0, k = o.appear != null ? ease(seg(o.appear, 0, 0.7)) : 1; if (k <= 0) return;
+  const fl = Math.sin(t * 1.5), unf = o.appear != null ? 0.25 + 0.75 * ease(seg(o.appear, 0.25, 1.0)) : 1, A = a * Math.min(1, k * 1.6);
+  c.save(); c.translate(0, -(1 - k) * 60);
+  for (const sd of [-1, 1]) { c.save(); c.translate(270, 0); c.scale(sd, 1); c.translate(-270, 0);   // wings beat slowly and unfold on arrival
+    c.translate(236, 196); c.rotate(-fl * 0.05 + (1 - unf) * 0.9); c.scale(0.92 + 0.08 * unf, 1 - fl * 0.04); c.translate(-236, -196);
+    bPart(BW.p, A * 0.95, heat); c.save(); c.globalAlpha = A * 0.55; c.strokeStyle = "rgba(255,190,120,.7)"; c.lineWidth = 1.4; c.clip(BW.p);
+    for (const [x0, y0, x1, y1] of BW.F) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); }
+    c.beginPath(); c.moveTo(232, 214); c.bezierCurveTo(160, 214, 90, 180, -40, 118); c.strokeStyle = "rgba(255,210,140,.6)"; c.lineWidth = 2; c.stroke(); c.restore(); c.restore(); }
+  bPart(BTAIL, A, heat); c.save(); c.globalAlpha = A * 0.5; c.clip(BTAIL); c.strokeStyle = "rgba(255,190,120,.7)"; c.lineWidth = 1.3;
+  for (const x of [232, 258, 282, 308]) { c.beginPath(); c.moveTo(270, 96); c.lineTo(x, 6); c.stroke(); } c.restore();
+  bPart(BBODY, A, heat, 0.3); bPart(BHEAD, A, heat, 0.5);
+  c.save(); c.globalAlpha = A; c.fillStyle = "#ffe7b0"; c.shadowColor = "rgba(255,200,100,.9)"; c.shadowBlur = 8;   // eyes
+  for (const x of [256, 284]) { c.beginPath(); c.arc(x, 258, 3, 0, 7); c.fill(); } c.restore(); c.restore(); }
 
 // ---------------------------------------------------------------- the Pandava Vajra: dot targets sampled inside a vajra shape
 const VC = [270, 548], VS = 0.94;
@@ -150,7 +174,7 @@ const ELE = [[245, 568], [295, 568], [240, 610], [300, 610], [270, 628]];
 // ---------------------------------------------------------------- camera
 let CAM = [270, 480, 1];
 function camTo(a, b, k) { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
-const WIDE = [270, 400, 1], TOPK = [270, 200, 1.45], VAJ = [270, 540, 1.2], MID = [270, 360, 1.25], GAP = [270, 400, 1.15];
+const WIDE = [270, 380, 0.88], TOPK = [270, 200, 1.45], VAJ = [270, 540, 1.2], MID = [270, 360, 1.25], GAP = [270, 400, 1.15];
 
 // ---------------------------------------------------------------- the scene (state depends on t only)
 // script v4.5 line map: 0 day one (wall crashes in), 1 Kaurava "अभेद्य व्यूह", 2 Pandava Vajra (snaps after "वज्र व्यूह"),
@@ -170,19 +194,21 @@ function crane(x, y, s, a, t) { if (a <= 0) return; c.save(); c.translate(x, y);
   c.moveTo(0, 10); c.quadraticCurveTo(6, -30, -2, -60); c.lineTo(-24, -52); c.stroke(); c.restore(); }                               // neck + beak
 let HIT = null;
 function scene(t) {
-  const snap = WD(3, 4) + 0.4, n11 = WD(4, 1), n7 = WD(5, 2), cut = WD(13, 10); // word indices for script v5
+  // script v6 line map: 0 day one, the bird lands; 1 "पक्षी व्यूह" + 24 लाख; 2 its parts; 3 Kaurava positions; 4 Vajra snaps;
+  // 5 15 लाख + Bhima, Krishna-Arjuna; 6 plan arrow; 7 conch; 8 Bhishma swoops; 9 chaos; 10 Abhimanyu; 11 flag cut; 12 Virata's sons;
+  // 13 the bird wins; 14 Arjuna's question (Vajra breaks up); 15 the Krauncha
+  const snap = WD(4, 8) + 0.4, n11 = WD(1, 8), n7 = WD(5, 1), cut = WD(11, 1), swoop = WD(8, 6);
   if (!HIT) HIT = [0.14, snap, n11, n7];
-  const war = t >= B(9), sunset = seg(t, B(15), B(15) + 1.2);
+  const war = t >= B(7), sunset = seg(t, B(12), B(12) + 1.2);
   let cam;
-  if (t < B(3)) cam = camTo([270, 300, 0.62], [270, 310, 0.7], seg(t, 0, B(3))); // wide: the whole Kaurava army edge to edge
-  else if (t < B(4)) cam = camTo([270, 310, 0.7], [270, 340, 1.0], ease(seg(t, B(3), B(3) + 1.3)));
-  else if (t < B(6)) cam = camTo([270, 340, 1.0], WIDE, ease(seg(t, B(4), B(4) + 1)));
-  else if (t < B(7)) cam = camTo(WIDE, TOPK, ease(seg(t, B(6), B(6) + 0.9)));
-  else if (t < B(8)) cam = camTo(TOPK, [270, 500, 1.25], ease(seg(t, B(7), B(7) + 0.9)));
-  else if (t < B(9)) cam = camTo([270, 500, 1.25], WIDE, ease(seg(t, B(8), B(8) + 0.9)));
-  else if (t < B(14)) cam = camTo(WIDE, [270, 410, 1.2], ease(seg(t, B(9), B(10) + 0.8)));
-  else if (t < B(16)) cam = camTo([270, 410, 1.2], WIDE, ease(seg(t, B(14), B(15) + 0.8)));
-  else cam = camTo(WIDE, [270, 420, 0.95], ease(seg(t, B(16), B(17) + 1.5)));
+  if (t < B(3)) cam = camTo([270, 300, 0.62], [270, 310, 0.7], seg(t, 0, B(3))); // wide: the whole bird, wing tip to wing tip
+  else if (t < B(4)) cam = camTo([270, 310, 0.7], TOPK, ease(seg(t, B(3), B(3) + 0.9)));
+  else if (t < WD(5, 4)) cam = camTo(TOPK, WIDE, ease(seg(t, B(4), B(4) + 0.9)));
+  else if (t < B(6)) cam = camTo(WIDE, [270, 500, 1.25], ease(seg(t, WD(5, 4), WD(5, 4) + 0.9)));
+  else if (t < B(7)) cam = camTo([270, 500, 1.25], WIDE, ease(seg(t, B(6), B(6) + 0.9)));
+  else if (t < B(13)) cam = camTo(WIDE, [270, 400, 1.0], ease(seg(t, B(7), B(8) + 0.8)));
+  else if (t < B(15)) cam = camTo([270, 400, 1.0], WIDE, ease(seg(t, B(13), B(14) + 0.8)));
+  else cam = camTo(WIDE, [270, 420, 0.95], ease(seg(t, B(15), E(15) + 1.5)));
   const hk = HIT.map(h => impact(t, h)), punch = 1 + 0.06 * (hk[0] ** 2 + 1.4 * hk[1] ** 2 + hk[2] ** 2 + hk[3] ** 2);
   const shx = HIT.reduce((a, h, i) => a + hk[i] ** 2 * Math.sin((t - h) * 70 + i) * (i === 1 ? 10 : 6), 0), shy = HIT.reduce((a, h, i) => a + hk[i] ** 2 * Math.cos((t - h) * 63 + i) * (i === 1 ? 10 : 6), 0);
   cam = [cam[0], cam[1], cam[2] * punch * (1 + 0.012 * Math.sin(t * 0.35))]; CAM = cam;
@@ -191,59 +217,61 @@ function scene(t) {
   const [cx, cy, z] = cam; c.setTransform(2 * z, 0, 0, 2 * z, 2 * (W / 2 - cx * z + shx), 2 * (H * 0.45 - cy * z + shy));
   dust(t); embers(t, 0.8);
   // Kaurava wall: crashes in at frame 1, glows on "अभेद्य", "11", and when it wins
-  const kPulse = pulse(t, WD(1, 4) - 0.2, 1.2) + pulse(t, B(15), 1.6);
+  const kPulse = pulse(t, WD(1, 4) - 0.2, 1.2) + pulse(t, WD(8, 3) - 0.1, 1.2) + pulse(t, B(13), 1.6);
   kauravas(1, { t, appear: t < 1 ? t + 0.12 : 9, stag: 0.006, dur: 0.24, drop: 260, heat: sunset * 0.6 + (war ? 0.25 : 0) + kPulse * 0.6 + 0.9 * hk[0] + 0.8 * hk[2] + 0.3 * (1 - seg(t, 0.6, 2.4)) });
   if (hk[0] > 0) { const q = RNG(9); c.save(); c.globalCompositeOperation = "lighter"; for (let i = 0; i < 90; i++) { const x = 20 + q() * 500, y = 60 + q() * 170, d = (1 - hk[0]) * (20 + q() * 50); c.fillStyle = `rgba(255,170,110,${hk[0] * 0.7})`; c.fillRect(x + (q() - 0.5) * d * 2, y + d * 0.6, 2.4, 2.4); } c.restore(); }
   // Pandava Vajra: a loose gold swarm until "वज्र व्यूह", then it snaps; breaks up again on line 15
   let form = COVER ? 1 : t < snap + 0.5 ? easeIn(seg(t, snap - 0.65, snap)) : 1; // the Pandavas stand scattered until "वज्र व्यूह"
-  if (t >= B(16)) form = 1 - 0.9 * ease(seg(t, B(16) + 0.3, B(16) + 1.6));
-  const dive = ease(seg(t, B(10) + 0.5, E(11))), out = ease(seg(t, B(14), B(14) + 1.5)), bz = lerp(lerp(296, 462, dive), 300, out);
-  const push = (t >= B(10) ? seg(t, B(10) + 0.8, E(11) + 0.8) : 0) * (1 - out);
-  const plan = t >= B(8) && t < B(9) + 0.6 ? ease(seg(t, WD(8, 8), E(8))) * (1 - seg(t, B(9), B(9) + 0.6)) : 0;
-  c.save(); c.translate(0, -18 * plan); c.globalAlpha = (1 - seg(t, B(17) + 0.2, B(17) + 1.2) * 0.85) * (0.55 + 0.45 * seg(t, 0, 0.5));
+  if (t >= B(14)) form = 1 - 0.9 * ease(seg(t, B(14) + 0.3, B(14) + 1.6));
+  const dive = ease(seg(t, swoop, E(9))), out = ease(seg(t, B(12), B(12) + 1.5)), bz = lerp(lerp(296, 462, dive), 300, out);
+  const push = (t >= swoop ? seg(t, swoop + 0.3, E(9) + 0.8) : 0) * (1 - out);
+  const plan = t >= B(6) && t < B(7) + 0.6 ? ease(seg(t, WD(6, 5), E(6))) * (1 - seg(t, B(7), B(7) + 0.6)) : 0;
+  c.save(); c.translate(0, -18 * plan); c.globalAlpha = (1 - seg(t, WD(15, 2), WD(15, 2) + 1) * 0.85) * (0.55 + 0.45 * seg(t, 0, 0.5));
   { const fa = 1 - seg(form, 0.05, 0.4); if (fa > 0) { c.save(); c.globalAlpha *= fa; rr(140, 430, 260, 230, 12); c.strokeStyle = "rgba(255,210,120,.95)"; c.shadowColor = "rgba(255,200,90,1)"; c.shadowBlur = 8; c.lineWidth = 2; c.stroke(); c.restore(); } }
   vajra(t, form, { push: push > 0 ? [270, bz + 10, push] : null }); c.restore();
   for (const h of [hk[1], hk[3] * 0.6]) if (h > 0) { c.save(); c.globalCompositeOperation = "lighter"; for (const [r, w] of [[1, 6], [0.7, 3]]) { c.strokeStyle = `rgba(255,220,140,${h * 0.8})`; c.lineWidth = w * h; c.beginPath(); c.arc(VC[0], VC[1], 40 + (1 - h) * 380 * r, 0, 7); c.stroke(); } c.restore(); }
-  if (t >= WD(1, 5) - 0.1 && t < B(2)) pill(440, 330, "पक्षी व्यूह", seg(t, WD(1, 5) - 0.1, WD(1, 5) + 0.2) * (1 - seg(t, B(2) - 0.2, B(2))), "240,150,100", [312, 276]);
+  if (t >= WD(1, 4) - 0.1 && t < B(2)) pill(440, 330, "पक्षी व्यूह", seg(t, WD(1, 4) - 0.1, WD(1, 4) + 0.2) * (1 - seg(t, B(2) - 0.2, B(2))), "240,150,100", [312, 276]);
   if (t >= B(2) - 0.1 && t < B(3) + 0.4) { const f = 1 - seg(t, B(3), B(3) + 0.4);   // the bird's parts, named as they are spoken
     pill(440, 330, "सिर · राजा", f * seg(t, WD(2, 0) - 0.1, WD(2, 0) + 0.2), "240,150,100", [312, 276]);
-    pill(450, 250, "शरीर · हाथी", f * seg(t, WD(2, 3) - 0.1, WD(2, 3) + 0.2), "240,150,100", [360, 180]);
-    pill(90, 250, "पंख · घोड़े", f * seg(t, WD(2, 6) - 0.1, WD(2, 6) + 0.2), "240,150,100", [60, 150]); }
-  if (t >= snap && t < B(4)) label(380, VC[1] - 60, 392, VC[1] - 60, "वज्र व्यूह", seg(t, snap, snap + 0.3), "255,225,150");
-  if (t < snap + 0.3) { const a = 1 - seg(t, snap - 0.3, snap); const hp = 1 - seg(t, B(2) - 0.3, B(2)) + seg(t, B(3), B(3) + 0.3); pill(118, 350, "कौरव", a * Math.min(1, hp) * seg(t, 0.12, 0.3), "240,150,100", [214, 262]); pill(118, 400, "पांडव", a * Math.min(1, hp), "245,200,90", [168, 444]); }
+    pill(450, 250, "शरीर · हाथी", f * seg(t, WD(2, 3) - 0.1, WD(2, 3) + 0.2), "240,150,100", [330, 180]);
+    pill(90, 250, "पंख · घोड़े", f * seg(t, WD(2, 7) - 0.1, WD(2, 7) + 0.2), "240,150,100", [60, 150]); }
+  if (t >= snap && t < B(5)) label(380, VC[1] - 60, 392, VC[1] - 60, "वज्र व्यूह", seg(t, snap, snap + 0.3), "255,225,150");
+  if (t < snap + 0.3) { const a = 1 - seg(t, snap - 0.3, snap); const hp = 1 - seg(t, B(2) - 0.3, B(2)); pill(118, 350, "कौरव", a * Math.min(1, hp) * seg(t, 0.12, 0.3), "240,150,100", [214, 262]); pill(118, 400, "पांडव", a * Math.min(1, hp), "245,200,90", [168, 444]); }
   // the plan: a gold arrow from the Vajra tip into the wall
-  if (plan > 0) { const k = ease(seg(t, WD(8, 4), WD(8, 9) + 0.2)), y0 = 360, y1 = lerp(y0, 250, k); c.save(); c.globalCompositeOperation = "lighter"; c.strokeStyle = `rgba(255,220,140,${0.9 * (1 - seg(t, B(9), B(9) + 0.6))})`; c.lineWidth = 4; c.setLineDash([10, 7]); c.lineDashOffset = -t * 40; c.beginPath(); c.moveTo(270, y0); c.lineTo(270, y1); c.stroke(); c.setLineDash([]); c.beginPath(); c.moveTo(258, y1 + 14); c.lineTo(270, y1); c.lineTo(282, y1 + 14); c.stroke(); c.restore(); }
+  if (plan > 0) { const k = ease(seg(t, WD(6, 5), WD(6, 9) + 0.2)), y0 = 360, y1 = lerp(y0, 215, k); c.save(); c.globalCompositeOperation = "lighter"; c.strokeStyle = `rgba(255,220,140,${0.9 * (1 - seg(t, B(7), B(7) + 0.6))})`; c.lineWidth = 4; c.setLineDash([10, 7]); c.lineDashOffset = -t * 40; c.beginPath(); c.moveTo(270, y0); c.lineTo(270, y1); c.stroke(); c.setLineDash([]); c.beginPath(); c.moveTo(258, y1 + 14); c.lineTo(270, y1); c.lineTo(282, y1 + 14); c.stroke(); c.restore(); }
   // Kaurava heroes
   const kh = seg(t, 0.4, 1.0);
   { const bx = 270, fallF = seg(t, cut, cut + 0.8);
-    if (t >= B(10) && t < B(15)) { c.save(); c.globalCompositeOperation = "lighter"; c.strokeStyle = `rgba(255,255,255,${0.35 * (1 - out)})`; c.lineWidth = 3; c.shadowColor = "#fff"; c.shadowBlur = 10; c.beginPath(); c.moveTo(bx, 300); c.lineTo(bx, bz); c.stroke(); c.restore(); }
-    token(bx, bz, "chariot", "255,255,255", kh); banner(bx + 12, bz - 8, kh * (1 - seg(t, B(14), B(14) + 1)), fallF);
-    glowDot(bx, bz, 14, "255,240,210", pulse(t, WD(6, 6) - 0.1) + (t >= B(10) && t < B(11) ? 0.6 : 0));
-    if (t >= WD(6, 6) - 0.1 && t < B(7)) label(bx + 8, bz + 4, 340, 318, "भीष्म", 1); else if (t >= B(10) && t < B(14)) label(bx + 8, bz + 4, 350, bz + 30, "भीष्म", 1); }
-  elephant(...P.dury, 1.5, "#fff0dc"); glowDot(...P.dury, 6, "255,190,150", 0.8 * kh + pulse(t, WD(6, 9) - 0.1)); token(...P.drona, "chariot", "255,190,150", kh); glowDot(...P.drona, 12, "255,200,170", pulse(t, WD(6, 12) - 0.1));
-  if (t >= B(6) && t < B(7)) { label(P.dury[0] + 10, P.dury[1], 360, 132, "दुर्योधन", seg(t, WD(6, 9) - 0.1, WD(6, 9) + 0.2)); label(P.drona[0] + 8, P.drona[1], 350, 52, "द्रोण", seg(t, WD(6, 12) - 0.1, WD(6, 12) + 0.2)); }
+    if (t >= swoop && t < B(13)) { c.save(); c.globalCompositeOperation = "lighter"; c.strokeStyle = `rgba(255,255,255,${0.35 * (1 - out)})`; c.lineWidth = 3; c.shadowColor = "#fff"; c.shadowBlur = 10; c.beginPath(); c.moveTo(bx, 300); c.lineTo(bx, bz); c.stroke(); c.restore(); }
+    token(bx, bz, "chariot", "255,255,255", kh); banner(bx + 12, bz - 8, kh * (1 - seg(t, B(12), B(12) + 1)), fallF);
+    glowDot(bx, bz, 14, "255,240,210", pulse(t, WD(3, 3) - 0.1) + (t >= swoop && t < B(10) ? 0.6 : 0));
+    if (t >= WD(3, 3) - 0.1 && t < B(4)) label(bx + 8, bz + 4, 340, 318, "भीष्म", 1); else if (t >= swoop && t < B(12)) label(bx + 8, bz + 4, 350, bz + 30, "भीष्म", 1); }
+  elephant(...P.dury, 1.5, "#fff0dc"); glowDot(...P.dury, 6, "255,190,150", 0.8 * kh + pulse(t, WD(3, 6) - 0.1)); token(...P.drona, "chariot", "255,190,150", kh); glowDot(...P.drona, 12, "255,200,170", pulse(t, WD(3, 10) - 0.1));
+  if (t >= B(3) && t < B(4)) { label(P.dury[0] + 10, P.dury[1], 360, 132, "दुर्योधन", seg(t, WD(3, 6) - 0.1, WD(3, 6) + 0.2)); label(P.drona[0] + 8, P.drona[1], 350, 52, "द्रोण", seg(t, WD(3, 10) - 0.1, WD(3, 10) + 0.2)); }
   // Pandava heroes
   const AR = [270, 448];
   if (form > 0.9) { token(...P.bhima, "chariot", "255,220,140"); for (const e of ELE) elephant(e[0], e[1], 1.1, "rgba(255,240,215,.95)"); token(...AR, "chariot", "140,190,255"); glowDot(...P.yudhi, 7, "255,240,200", 0.9);
-    glowDot(...P.bhima, 14, "255,230,150", pulse(t, WD(7, 4) - 0.1)); glowDot(...AR, 14, "160,200,255", pulse(t, WD(7, 6) - 0.1, 1.4)); glowDot(...P.yudhi, 14, "255,240,200", pulse(t, WD(7, 11) - 0.1));
-    if (t >= B(7) && t < B(8)) { label(P.bhima[0] + 8, P.bhima[1], 350, 380, "भीम", seg(t, WD(7, 4) - 0.1, WD(7, 4) + 0.2)); label(AR[0] - 8, AR[1], 170, 470, "कृष्ण · अर्जुन", seg(t, WD(7, 6) - 0.1, WD(7, 6) + 0.2), "180,210,255"); label(P.yudhi[0] + 8, P.yudhi[1], 370, 620, "युधिष्ठिर", seg(t, WD(7, 11) - 0.1, WD(7, 11) + 0.2)); } }
+    glowDot(...P.bhima, 14, "255,230,150", pulse(t, WD(5, 7) - 0.1)); glowDot(...AR, 14, "160,200,255", pulse(t, WD(5, 10) - 0.1, 1.4));
+    if (t >= WD(5, 6) && t < B(6)) { label(P.bhima[0] + 8, P.bhima[1], 350, 380, "भीम", seg(t, WD(5, 7) - 0.1, WD(5, 7) + 0.2)); label(AR[0] - 8, AR[1], 170, 470, "कृष्ण · अर्जुन", seg(t, WD(5, 10) - 0.1, WD(5, 10) + 0.2), "180,210,255"); } }
   // big numbers
-  if (t < B(6) + 0.3 && !COVER) { const fo = 1 - seg(t, B(6) - 0.2, B(6) + 0.3);
-    slamNum(270, 262, "11", "255,190,150", t - n11, fo); if (t >= WD(4, 4)) subNum(270, 330, "≈ 24 लाख", "255,200,170", seg(t, WD(4, 4), WD(4, 4) + 0.2) * fo);
-    slamNum(270, VC[1] + 10, "7", "255,236,170", t - n7, fo); if (t >= WD(5, 5)) subNum(270, VC[1] + 82, "≈ 15 लाख", "255,236,170", seg(t, WD(5, 5), WD(5, 5) + 0.2) * fo); }
+  if (t < B(2) + 0.3 && !COVER) { const fo = 1 - seg(t, B(2) - 0.2, B(2) + 0.3);
+    slamNum(270, 168, "24", "255,190,150", t - n11, fo); if (t >= WD(1, 9)) subNum(270, 240, "लाख योद्धा", "255,200,170", seg(t, WD(1, 9), WD(1, 9) + 0.2) * fo); }
+  if (t >= B(5) && t < WD(5, 4) + 0.3 && !COVER) { const fo = 1 - seg(t, WD(5, 4) - 0.2, WD(5, 4) + 0.3);
+    slamNum(270, VC[1] + 10, "15", "255,236,170", t - n7, fo); if (t >= WD(5, 2)) subNum(270, VC[1] + 82, "लाख योद्धा", "255,236,170", seg(t, WD(5, 2), WD(5, 2) + 0.2) * fo); }
   // battle
-  if (war) burst(270, 380, seg(t, B(9), B(9) + 1.2));
-  if (t >= B(12) && t < B(14)) { const k = ease(seg(t, B(12) + 0.3, B(13) + 0.8)), ax = lerp(120, 228, k), ay = lerp(600, bz - 4, k);
-    token(ax, ay, "dot", "140,190,255", seg(t, B(12), B(12) + 0.3)); label(ax + 8, ay + 4, ax + 24, ay + 40, "अभिमन्यु · 16", seg(t, B(12), B(12) + 0.3), "180,210,255");
+  if (war) burst(270, 380, seg(t, B(7), B(7) + 1.2));
+  if (t >= B(10) && t < B(12)) { const k = ease(seg(t, B(10) + 0.3, B(11) + 0.3)), ax = lerp(120, 228, k), ay = lerp(600, bz - 4, k);
+    token(ax, ay, "dot", "140,190,255", seg(t, B(10), B(10) + 0.3)); label(ax + 8, ay + 4, ax + 24, ay + 40, "अभिमन्यु · 16", seg(t, B(10), B(10) + 0.3), "180,210,255");
     beam(ax, ay, 282, bz - 26, seg(t, cut - 0.4, cut), 0.8); burst(282, bz - 26, seg(t, cut, cut + 0.9)); }
-  if (t >= B(14) && t < B(15) + 0.3) { const o1 = seg(t, B(14) + 1.4, B(14) + 1.8), o2 = seg(t, B(14) + 2.2, B(14) + 2.6);
+  if (t >= B(12) && t < B(13) + 0.3) { const o1 = seg(t, B(12) + 1.4, B(12) + 1.8), o2 = seg(t, B(12) + 2.2, B(12) + 2.6);
     token(205, 470, "elephant", "140,190,255", 1 - o1); label(197, 470, 110, 500, "उत्तर", 1 - o1 * 0.6, "180,210,255");
     token(345, 470, "dot", "140,190,255", 1 - o2); label(353, 470, 420, 500, "श्वेत", 1 - o2 * 0.6, "180,210,255");
     token(...P.shalya, "chariot", "240,150,110"); label(...P.shalya, 60, 330, "शल्य", 1);
-    beam(P.shalya[0], P.shalya[1], 205, 470, seg(t, B(14) + 0.8, B(14) + 1.4), 0.7); beam(270, bz, 345, 470, seg(t, B(14) + 1.6, B(14) + 2.2), 0.7);
+    beam(P.shalya[0], P.shalya[1], 205, 470, seg(t, B(12) + 0.8, B(12) + 1.4), 0.7); beam(270, bz, 345, 470, seg(t, B(12) + 1.6, B(12) + 2.2), 0.7);
     burst(205, 470, o1); burst(345, 470, o2); }
   // tomorrow: a giant bird
-  crane(270, 440, 1.3, ease(seg(t, WD(17, 4), WD(17, 7))), t);
+  crane(270, 440, 1.3, ease(seg(t, WD(15, 2), WD(15, 4) + 0.3)), t);
+  if (t >= WD(15, 6) - 0.1) pill(270, 560, "क्रौंच व्यूह", seg(t, WD(15, 6) - 0.1, WD(15, 6) + 0.2), "245,200,90");
   if (hk[0] + hk[1] > 0) { c.setTransform(2, 0, 0, 2, 0, 0); c.save(); c.globalCompositeOperation = "lighter"; c.fillStyle = `rgba(255,190,110,${0.22 * hk[0] ** 3 + 0.3 * hk[1] ** 3})`; c.fillRect(0, 0, W, H); c.restore(); }
   return { sunset };
 }
@@ -254,12 +282,12 @@ function caption(t) { const i = TL.paras.findIndex(p => t >= p.start - 0.05 && t
   let s = TL.paras[i].text; for (const k of KEY) s = s.split(k).join(`<b>${k}</b>`); capEl.innerHTML = s; capEl.style.opacity = Math.min(seg(t, TL.paras[i].start - 0.05, TL.paras[i].start + 0.15), 1 - seg(t, TL.paras[i].end, TL.paras[i].end + 0.2)); }
 async function render(t) {
   await READY_TL; await document.fonts.ready;
-  window.SFX = { hits: [0.02, WD(3, 4) + 0.37, WD(4, 1) - 0.03, WD(5, 2) - 0.03, B(9), B(11), WD(13, 10), B(14) + 1.4, B(14) + 2.2] };
+  window.SFX = { hits: [0.02, WD(4, 8) + 0.37, WD(1, 8) - 0.03, WD(5, 1) - 0.03, B(7), WD(8, 6), WD(11, 1), B(12) + 1.4, B(12) + 2.2] };
   scene(t);
   c.setTransform(2, 0, 0, 2, 0, 0); { const g = c.createLinearGradient(0, 700, 0, H); g.addColorStop(0, "rgba(8,5,3,0)"); g.addColorStop(0.35, "rgba(8,5,3,.72)"); g.addColorStop(1, "rgba(8,5,3,.9)"); c.fillStyle = g; c.fillRect(0, 700, W, 260); }
   const vg = c.createRadialGradient(W / 2, H * 0.45, H * 0.3, W / 2, H * 0.5, H * 0.75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)"); c.fillStyle = vg; c.fillRect(0, 0, W, H);
   const endK = seg(t, TL.duration, TL.duration + 0.6); if (endK > 0) { c.fillStyle = `rgba(10,6,4,${0.8 * endK})`; c.fillRect(0, 0, W, H); }
-  tagEl.textContent = t >= B(15) + 0.6 ? "दिन 1 : कौरव आगे" : "दिन 1 · पार्ट 1";
+  tagEl.textContent = t >= B(13) + 0.6 ? "दिन 1 : कौरव आगे" : "दिन 1 · पार्ट 1";
   hookEl.style.opacity = 0; $("hookbg").style.opacity = 0; tagEl.style.opacity = 1; caption(t); // v4: no hook overlay, captions from frame 1
   endEl.innerHTML = "आगे: पार्ट 2<small>दिन 2 · क्रौंच व्यूह</small>"; endEl.style.opacity = endK;
 }
