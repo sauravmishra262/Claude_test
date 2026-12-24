@@ -12,17 +12,20 @@ Facts used (Bhishma Parva): 1 akshauhini = 21,870 chariots, 21,870 elephants, 65
 7 ≈ 15 lakh); Arjuna's rule from Brihaspati: few fight packed, many spread out; Bhishma's banner a silver palm tree
 with five stars; Abhimanyu (16) took on Bhishma and cut the banner; Uttara killed by Shalya, Shveta by Bhishma.
 
+v4.2 (owner): first the Kaurava numbers + formation, against it the Pandava numbers + formation, then where each
+one stood. The epic does not name Bhishma's day-1 array, so it is called "भीष्म का अभेद्य व्यूह" (Yudhishthira calls it
+impenetrable); some retellings give it a name, which I avoid.
+
 Voice style: Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dramatic but clear.
 
 महाभारत, पहला दिन।
-एक तरफ़ ग्यारह अक्षौहिणी कौरव, करीब चौबीस लाख सैनिक।
-दूसरी तरफ़ सिर्फ़ सात अक्षौहिणी पांडव।
-भीष्म ने कौरव सेना को एक विशाल दीवार की तरह खड़ा किया।
-सबसे आगे भीष्म, बीच में दुर्योधन, पीछे गुरु द्रोण।
-जवाब में अर्जुन ने अपनाया एक पुराना नियम।
-बड़ी सेना फैलकर लड़ती है, छोटी सेना सिमटकर।
-और बना वज्र व्यूह, इंद्र के वज्र जैसा नुकीला।
-नोक पर भीम, उनके पीछे अर्जुन, बीच में युधिष्ठिर।
+कौरवों के पास ग्यारह अक्षौहिणी सेना, करीब चौबीस लाख सैनिक।
+और भीष्म का अभेद्य व्यूह, एक विशाल दीवार जैसा।
+इसके सामने पांडवों के पास सिर्फ़ सात अक्षौहिणी, करीब पंद्रह लाख सैनिक।
+और अर्जुन का वज्र व्यूह, इंद्र के वज्र जैसा नुकीला।
+क्योंकि बड़ी सेना फैलकर लड़ती है, छोटी सेना सिमटकर।
+कौरव दीवार में सबसे आगे भीष्म, बीच में दुर्योधन, पीछे गुरु द्रोण।
+वज्र की नोक पर भीम, उनके पीछे कृष्ण और अर्जुन, बीच में युधिष्ठिर।
 प्लान साफ़ था: दीवार में एक छेद, और पूरी सेना अंदर।
 शंख बजे, और युद्ध शुरू।
 पर छेद भीष्म ने किया।
