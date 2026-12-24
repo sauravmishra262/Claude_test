@@ -2,7 +2,7 @@
 
 **Style (owner's choice):** the same mix as the 18-day Mahabharata video. The owner's AI images for the story and teaching moments, plus code scenes: the vivid Kurukshetra armies, the chariot rolling between them, a chapter card for every chapter ("अध्याय N", like the day cards), an "अध्याय N/18" counter top-right, the gold film-title hook and the ending card.
 
-**Structure:** cold open with the topic word on screen, an open loop (Arjuna's one sentence at the end), then the 18 chapters (about 45 s each). Each chapter: the question Arjuna asks, one key teaching, one short Sanskrit line, one picture people remember. Seven chapters (1, 2, 3, 6, 8, 14, 17) end with one short everyday example (exam nerves, the batsman and the scoreboard, a mother's daily cooking, the phone, the reflex brake, a day of the three gunas, home food vs junk). The owner's priority is Gita pictures; a modern picture appears only for these seven examples (one short shot at the end of the chapter). Every chapter is a YouTube chapter.
+**Structure:** cold open with the topic word on screen, an open loop (Arjuna's one sentence at the end), then the 18 chapters (about 45 s each). Each chapter: the question Arjuna asks, one key teaching, one short Sanskrit line, one picture people remember. Seven chapters (1, 2, 3, 6, 8, 14, 17) end with one short everyday example (exam nerves, the child who digs up the seed every day, a mother's daily cooking, the phone, the reflex brake, a day of the three gunas, home food vs junk). The owner's priority is Gita pictures; a modern picture appears only for these seven examples (one short shot at the end of the chapter). Every chapter is a YouTube chapter.
 
 **Voice:** one narrator, in 4 parts. Record each part as one file, with about a 1-second pause between lines.
 - Voice style (one line): *steady storyteller pace, warm and clear, gently devotional, never rushed.*
@@ -34,7 +34,7 @@
 और फिर वो वाक्य, जो आज करोड़ों लोग जानते हैं।
 कर्मण्येवाधिकारस्ते, मा फलेषु कदाचन।
 "तुम्हारा अधिकार सिर्फ़ कर्म पर है… फल पर कभी नहीं।"
-एक बल्लेबाज़ अगर गेंद की जगह स्कोरबोर्ड देखेगा… तो आउट हो जाएगा। फल की चिंता, कर्म को कमज़ोर कर देती है।
+एक बच्चा बीज बोता है… और रोज़ मिट्टी खोदकर देखता है कि पौधा निकला या नहीं। ऐसे पौधा कभी नहीं उगता। फल की चिंता, कर्म को कमज़ोर कर देती है।
 अध्याय तीन। कर्म योग।
 अर्जुन ने पूछा… "अगर ज्ञान ही बड़ा है, तो मुझे इस भयानक काम में क्यों लगा रहे हो?"
 कृष्ण बोले… "कोई भी एक पल भी बिना कर्म के नहीं रह सकता। साँस लेना भी कर्म है।"
@@ -178,7 +178,7 @@ Verses: 15.1–3, 15.18 · 16.1–5, 16.13–15, 16.21 · 17.3, 17.8–10, 17.20
 |---|---|
 | Opening | CODE: the two vivid armies with the chariot in the middle + gold title "भगवद गीता" / "युद्ध के मैदान में दिया गया ज्ञान" (spoken on frame 1) · G01 Sanjaya and Dhritarashtra |
 | Ch 1 | CODE: conches, chariot rolls between the armies · G02 conches · G25 the bow falls · G03 Arjuna's tears · G27 exam night · G39 the chariot rolls in · G40 what Arjuna sees |
-| Ch 2 | G04 Krishna smiles · G05 the soul changing clothes · G25 again for "कर्मण्येवाधिकारस्ते" · G28 batsman · G41 Krishna speaks, Arjuna listens · G42 the archer and the fruit |
+| Ch 2 | G04 Krishna smiles · G05 the soul changing clothes · G25 again for "कर्मण्येवाधिकारस्ते" · G28 the child and the seed · G41 Krishna speaks, Arjuna listens · G42 the archer and the fruit |
 | Ch 3 | G06 the world at work (sun, rain, farmer, yajna fire) · G29 mother cooking |
 | Ch 4 | G07 Krishna teaches the Sun god · G08 avatars rising behind Krishna|
 | Ch 5 | G09 lotus leaf with water drops · G33 the sage sees all as equal |
