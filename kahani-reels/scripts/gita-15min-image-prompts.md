@@ -3,7 +3,7 @@
 Each prompt is complete: style, characters and scene in one block. Paste one block, generate, and save it as `g01.png` … `g24.png`.
 Use **16:9 landscape** for every image. Krishna and Arjuna are described exactly as in the Mahabharata images so they look the same. If a face or costume doesn't match, regenerate.
 
-**38 images, all new:** G01–G26 and G33–G38 are the Gita story and teaching pictures (31 in all, with G19 shown as a modern day). G27–G32 are modern everyday scenes, only for the chapters where an everyday example fits best (1, 2, 3, 6, 8, 17); chapter 14's three gunas (G19) is shown as one modern day. G25 and G26 replace the two Mahabharata pictures (Arjuna dropping his bow, the Vishwaroop) with new compositions, so no image repeats between the two videos.
+**46 images, all new:** G01–G26 and G33–G46 are the Gita story and teaching pictures (39 in all, with G19 shown as a modern day). G27–G32 are modern everyday scenes, only for the chapters where an everyday example fits best (1, 2, 3, 6, 8, 17); chapter 14's three gunas (G19) is shown as one modern day. G25 and G26 replace the two Mahabharata pictures (Arjuna dropping his bow, the Vishwaroop) with new compositions, so no image repeats between the two videos.
 
 ---
 
@@ -195,4 +195,44 @@ Epic cinematic painting in Indian miniature style with modern film lighting, 16:
 **G38. Ch 16: 'you are born with the divine nature'**
 ```
 Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. On the golden chariot at golden sunset, Krishna: youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo, rests a hand on the shoulder of Arjuna: a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti, and smiles with warm reassurance. Behind Krishna, soft golden light with lotus flowers and a white dove; far behind Arjuna, at the edge of the frame, dark red smoke with faint shapes of three shadowy doorways fading away. Arjuna's face calm and relieved. Both faces clear, facing each other. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G39. Ch 1: the chariot rolls into the middle**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Wide low-angle shot of the golden war chariot with four galloping white horses and a Hanuman banner racing across the empty ground between two vast armies at sunrise, dust flying from the wheels. Krishna (youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo) drives, holding the reins, calm and focused; behind him Arjuna (a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti) stands tall with his bow, looking ahead. Thousands of soldiers, elephants and banners line both sides into the distance. Both faces clear. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G40. Ch 1: what Arjuna sees**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Over-the-shoulder view from behind Arjuna (a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti) on the chariot, his crown and shoulder in the foreground at the left, looking across the battlefield. On the other side, in sharp focus on their chariots: Bhishma (a very old tall warrior with long flowing white hair, white beard and white armour) and Drona (an old teacher with grey hair tied up, white beard, saffron and white clothes, holding a bow), and beside them young cousins and friends in maroon armour. Bhishma and Drona look back with calm, sad faces. Golden morning dust, faces of Bhishma and Drona clear in the middle. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G41. Ch 2: Krishna speaks, Arjuna listens**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Intimate close two-shot on the golden chariot: Krishna (youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo) sits facing Arjuna (a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti), speaking softly with one hand raised in the teaching gesture, a gentle smile. Arjuna, still with tear marks on his cheeks, looks up at him and listens, a first sign of hope in his eyes. Soft golden light falls between them, the battlefield blurred far behind. Both faces clear, facing each other. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G42. Ch 2: the archer and the fruit**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Symbolic painting: Arjuna (a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti) draws his great bow, eyes fixed only on the arrow tip and the target, calm and focused. Far behind him, out of his view, a glowing golden fruit hangs in the air on a vine of light, ignored. Soft rays of light fall on the arrow, not on the fruit. Golden morning, centred composition, Arjuna's face clear. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G43. Ch 11: Krishna gives Arjuna divine sight**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Close-up on the chariot: Krishna (youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo) gently touches the forehead of Arjuna (a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti) with two fingers; a soft burst of white-gold light flows from his fingers into Arjuna's eyes, which open wide, reflecting galaxies and stars. Around them the air sparkles with tiny points of cosmic light. Both faces clear, a sacred, quiet moment just before the vision. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G44. Ch 11: the gentle four-armed form**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. After the vision, Krishna (youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo) appears in his calm four-armed form, standing on a lotus of light above the chariot, holding the conch, the discus, the mace and a lotus, smiling with great kindness, a soft golden halo. Below, Arjuna (a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti) kneels with folded hands, tears of relief on his face, the cosmic light fading into a peaceful dawn sky. Both faces clear. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G45. Ch 18: 'Is your delusion gone?'**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Close two-shot on the golden chariot at sunrise: Krishna (youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo) leans toward Arjuna (a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti) with a gentle questioning smile, one hand open. Arjuna's face is clear and bright now, the confusion gone, a calm strength in his eyes, the first rays of the sun lighting his face. The armies stand blurred behind them. Both faces clear, facing each other. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
+```
+
+**G46. Ch 18: 'where there is Krishna and Arjuna, there is victory'**
+```
+Epic cinematic painting in Indian miniature style with modern film lighting, 16:9 widescreen. Majestic wide shot from a low angle: the golden chariot stands at the front of the Pandava army at sunrise, the Hanuman banner flying high. Arjuna (a strong young warrior with wheat-brown skin, thin moustache, tall gold crown, ivory armour and teal dhoti) stands tall with the Gandiva bow raised, and Krishna (youthful, blue skin, large kind open eyes, gold crown with one peacock feather, yellow silk dhoti, flower garland, a soft golden halo) holds the reins and the white conch, both bathed in brilliant golden light, while a huge sun rises behind them and its rays spread across the sky like a crown. Soldiers behind raise their weapons. Triumphant, divine, both faces clear. Rich detail, warm saffron, maroon, teal and gold palette, no text, no watermark.
 ```

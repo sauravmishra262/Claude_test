@@ -171,14 +171,14 @@ Verses: 10.17, 10.21, 10.25–26, 10.31, 10.33, 10.35–36, 10.41 · 11.3–4, 1
 ```
 Verses: 15.1–3, 15.18 · 16.1–5, 16.13–15, 16.21 · 17.3, 17.8–10, 17.20 · 18.2, 18.11, 18.47–48, 18.63, 18.66, 18.72–73, 18.78.
 
-**Pace:** a new picture about every 20–30 s (never faster than about 15 s), one slow camera move per picture and soft cross-fades between pictures.
+**Pace (owner):** a change about every 10 s. Each picture is used for 1–2 shots (wide, then a close framing of a face or detail), each with a slow camera move and a soft cut.
 
 ## Picture plan (images from `gita-15min-image-prompts.md`, code scenes marked CODE)
 | Section | Pictures |
 |---|---|
 | Opening | CODE: the two vivid armies with the chariot in the middle + gold title "भगवद गीता" / "युद्ध के मैदान में दिया गया ज्ञान" (spoken on frame 1) · G01 Sanjaya and Dhritarashtra |
-| Ch 1 | CODE: conches, chariot rolls between the armies · G02 conches · G25 the bow falls · G03 Arjuna's tears · G27 exam night |
-| Ch 2 | G04 Krishna smiles · G05 the soul changing clothes · G25 again for "कर्मण्येवाधिकारस्ते" · G28 batsman |
+| Ch 1 | CODE: conches, chariot rolls between the armies · G02 conches · G25 the bow falls · G03 Arjuna's tears · G27 exam night · G39 the chariot rolls in · G40 what Arjuna sees |
+| Ch 2 | G04 Krishna smiles · G05 the soul changing clothes · G25 again for "कर्मण्येवाधिकारस्ते" · G28 batsman · G41 Krishna speaks, Arjuna listens · G42 the archer and the fruit |
 | Ch 3 | G06 the world at work (sun, rain, farmer, yajna fire) · G29 mother cooking |
 | Ch 4 | G07 Krishna teaches the Sun god · G08 avatars rising behind Krishna|
 | Ch 5 | G09 lotus leaf with water drops · G33 the sage sees all as equal |
@@ -187,11 +187,11 @@ Verses: 15.1–3, 15.18 · 16.1–5, 16.13–15, 16.21 · 17.3, 17.8–10, 17.20
 | Ch 8 | G13 Arjuna fights while remembering Krishna · G31 the reflex brake |
 | Ch 9 | G14 a poor devotee offers a leaf, a flower, water · G34 the hand of protection |
 | Ch 10 | G15 Krishna with the Himalaya, Ganga, peepal and sun · G35 Krishna and the dice |
-| Ch 11 | G26 Vishwaroop · G16 Arjuna kneels in awe · G04 the gentle form again|
+| Ch 11 | G26 Vishwaroop · G16 Arjuna kneels in awe · G04 the gentle form again · G43 divine sight · G44 the four-armed form |
 | Ch 12 | G17 Krishna embraces a devotee · G36 form or formless |
 | Ch 13 | G18 the field and the knower|
 | Ch 14 | G19 the three gunas in one day (calm morning, office rush, 2 a.m. scrolling) · G37 the three threads |
 | Ch 15 | G20 the upside-down peepal tree|
 | Ch 16 | G21 divine vs demonic · G38 'you are born divine' |
 | Ch 17 | G22 three kinds of food · G32 home food vs junk |
-| Ch 18 | G23 Arjuna at Krishna's feet (शरण) · G24 Arjuna rises with the Gandiva · G01 Sanjaya: "जहाँ योगेश्वर कृष्ण…" · CODE ending card|
+| Ch 18 | G23 Arjuna at Krishna's feet (शरण) · G24 Arjuna rises with the Gandiva · G01 Sanjaya: "जहाँ योगेश्वर कृष्ण…" · CODE ending card · G45 'मोह मिटा?' · G46 victory at sunrise |
