@@ -5,6 +5,8 @@
        ?look=board    Chaturanga war board: ivory and red-lacquer pieces, oil-lamp light (Three.js)
        ?look=clay     terracotta miniature diorama on a sand table, tilt-shift (Three.js)
      One director: the same shot times for every look (B(i)/WD(i,k) from the timeline), one camera state {x, y, z} in field px.
+       ?look=atlas    like the owner's reference 4 (a top Mahabharata channel): warm dark map, stippled formations with contour lines,
+                      ring tokens, title box, army cards, compass; &cover=1 draws the reel cover from the same page (2D)
        ?look=glow     like the owner's reference 3 (Day 1 Hindi reel): flat glowing dot-packed formations, gold Pandavas on top,
                       red Kauravas below, black top over a warm blurred floor, black name pills (2D canvas)
      Render: node render.js battle-day1.html out.mp4 --size 540x960 --query look=rangoli -->
@@ -22,6 +24,19 @@
   .lab.k { background: #7a1712; color: #ffe2c8; border: 1.5px solid #f0b070; }
   .lab.p { background: #f6ecd4; color: #4a2a10; border: 1.5px solid #c99a40; }
   .lab.big { font-size: 21px; padding: 2px 14px 0; border-radius: 9px; }
+  .atlas .lab { background: rgba(22,13,8,.88); color: #f3e6d0; border: 1px solid rgba(240,220,190,.55); border-radius: 4px; font-size: 13px; font-weight: 600; box-shadow: none; padding: 1px 8px 0; }
+  .atlas .lab.big { font-size: 16px; }
+  .atlas .tag { display: none; }
+  .day { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); padding: 2px 12px 0; border: 1px solid rgba(240,220,190,.6); border-radius: 12px; color: #f3e6d0; font-size: 13px; font-weight: 600; background: rgba(22,13,8,.7); }
+  .ttl { position: absolute; left: 50%; top: 58px; transform: translateX(-50%); padding: 3px 16px 1px; border: 1.5px solid rgba(250,235,210,.85); border-radius: 5px; color: #fff4e2; font-size: 19px; font-weight: 700; background: rgba(22,13,8,.75); white-space: nowrap; letter-spacing: .3px; }
+  .card { position: absolute; left: 16px; padding: 3px 12px 2px; border: 1px solid rgba(240,220,190,.6); border-radius: 5px; background: rgba(22,13,8,.82); color: #f3e6d0; font-size: 13px; font-weight: 700; line-height: 1.25; min-width: 170px; }
+  .card small { display: block; font-weight: 500; color: #cdb99a; font-size: 12px; }
+  .card b { color: #ffd27a; }
+  .compass { position: absolute; right: 14px; top: 12px; width: 56px; height: 56px; }
+  .cv1 { position: absolute; left: 0; right: 0; top: 62px; text-align: center; color: #d9b26a; font-size: 15px; font-weight: 700; letter-spacing: 2px; }
+  .cv2 { position: absolute; left: 0; right: 0; top: 84px; text-align: center; color: #fff; font-size: 38px; font-weight: 800; letter-spacing: .5px; }
+  .cv3 { position: absolute; left: 0; right: 0; top: 138px; text-align: center; color: #e8b84a; font-size: 22px; font-weight: 700; }
+  .cv4 { position: absolute; left: 0; right: 0; top: 880px; text-align: center; color: #e6d6bc; font-size: 15px; font-weight: 500; }
   .glow .lab { background: rgba(0,0,0,.82); color: #fff; border: 1px solid rgba(255,255,255,.35); font-weight: 600; box-shadow: none; }
   .glow .tag { background: rgba(0,0,0,.6); color: #f0e0c0; border: 1px solid rgba(240,224,192,.4); }
   .glow .tag small { color: #c8b090; }
@@ -129,8 +144,8 @@ function overlays(S, P, H) { const t = S.t, g = o2;
   if (t >= S.cut - 0.5 && t < S.cut + 0.6) { const a = P(lerp(130, 236, 1), S.bz + 6), b = P(280, S.bz - 22); streak(g, a, b, seg(t, S.cut - 0.45, S.cut), "rgba(200,230,255,1)", 3.4); puff(g, b[0], b[1], seg(t, S.cut, S.cut + 0.9), 40, ["#fff", "#ffd34a", "#9ad0ff"]); }
   if (t >= S.fa - 0.9 && t < S.fa + 0.9) { const s = P(270, S.bz); for (const [hx, k0] of [[212, S.fa - 0.8], [330, S.fa - 0.3]]) { const e = P(hx, 505); streak(g, s, e, seg(t, k0, k0 + 0.5), "rgba(255,150,110,1)", 3.4); puff(g, e[0], e[1], seg(t, k0 + 0.5, k0 + 1.3), 36, ["#e8402a", "#ffcf5a"]); } }
   // numbers
-  { const c = P(270, 345); slam(g, c[0], clamp(c[1], 150, 640), LOOK === "glow" ? "24,05,700" : "24 लाख", "कौरव योद्धा", t - WD(1, 8), 1 - seg(t, B(2) - 0.2, B(2) + 0.2), "#ff9a5a"); }
-  { const c = P(270, 350); slam(g, c[0], clamp(c[1], 150, 640), LOOK === "glow" ? "15,30,900" : "15 लाख", "पांडव योद्धा", t - WD(5, 1), 1 - seg(t, WD(5, 5), WD(5, 5) + 0.4)); }
+  if (LOOK !== "atlas") { const c = P(270, 345); slam(g, c[0], clamp(c[1], 150, 640), LOOK === "glow" ? "24,05,700" : "24 लाख", "कौरव योद्धा", t - WD(1, 8), 1 - seg(t, B(2) - 0.2, B(2) + 0.2), "#ff9a5a"); }
+  if (LOOK !== "atlas") { const c = P(270, 350); slam(g, c[0], clamp(c[1], 150, 640), LOOK === "glow" ? "15,30,900" : "15 लाख", "पांडव योद्धा", t - WD(5, 1), 1 - seg(t, WD(5, 5), WD(5, 5) + 0.4)); }
   // tomorrow: the Krauncha
   { const c = P(270, 520); cranePath(g, c[0], c[1] - 20, 1.25, S.crane, t); }
   // sunset grade + end card dim
@@ -145,6 +160,7 @@ function overlays(S, P, H) { const t = S.t, g = o2;
     const tags = [[WD(1, 4), WD(1, 8) - 0.1, 270, 250, "पक्षी व्यूह", "k"], [WD(2, 0), WD(2, 3) - 0.05, 345, 285, "सिर · राजा", "k"], [WD(2, 3), WD(2, 7) - 0.05, 360, 165, "शरीर · हाथी", "k"], [WD(2, 7), B(3), 120, 150, "पंख · घोड़े", "k"], [WD(2, 7), B(3), 420, 150, "पंख · घोड़े", "k"],
       [S.snap, B(5), 270, 610, "वज्र व्यूह", "p"], [WD(15, 6), 999, 270, 610, "क्रौंच व्यूह", "p"]];
     for (const [a, b, x, y, txt, sd] of tags) if (t >= a - 0.1 && t < b) { const [px, py] = P(x, y, 0); if (px > 50 && px < 490) h += `<div class="lab big ${sd}" style="left:${px}px;top:${py}px;opacity:${seg(t, a - 0.1, a + 0.15) * (1 - seg(t, b - 0.25, b))}">${txt}</div>`; }
+    if (LOOK === "atlas") { h += atlasHud(t, S); }
     h += caption(t); }
   if (endK > 0) h += `<div class="end" style="opacity:${endK}">आगे: पार्ट 2<small>दिन 2 · क्रौंच व्यूह</small></div>`;
   ov.innerHTML = h; }
@@ -206,6 +222,73 @@ function rangoliLook() {
         g.strokeStyle = "#3a8a2a"; g.lineWidth = 1.4; for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(0, -36); g.lineTo(Math.cos(-2.6 + k * 0.6) * 9, -36 + Math.sin(-2.6 + k * 0.6) * 9); g.stroke(); } g.restore(); }
       g.restore(); }
     g.setTransform(1, 0, 0, 1, 0, 0); overlays(S, P, heroes(S)); } };
+}
+
+// ================================================ LOOK: atlas (owner's reference 4)
+const COMPASS = `<svg class="compass" viewBox="-30 -30 60 60"><circle r="17" fill="none" stroke="rgba(240,220,190,.7)" stroke-width="1"/><circle r="12" fill="none" stroke="rgba(240,220,190,.35)" stroke-width=".6"/>
+  <path d="M0,-22 L3,0 L0,22 L-3,0Z" fill="rgba(240,220,190,.85)"/><path d="M-22,0 L0,3 L22,0 L0,-3Z" fill="rgba(240,220,190,.5)"/><circle r="2.2" fill="#e8b84a"/>
+  <text y="-23" font-size="7" fill="#f3e6d0" text-anchor="middle">N</text><text y="29" font-size="7" fill="#f3e6d0" text-anchor="middle">S</text><text x="-27" y="2.5" font-size="7" fill="#f3e6d0" text-anchor="middle">W</text><text x="27" y="2.5" font-size="7" fill="#f3e6d0" text-anchor="middle">E</text></svg>`;
+function atlasHud(t, S) { let h = `<div class="day">दिन 1 · पार्ट 1</div>${COMPASS}`;
+  const T = [[B(1), B(4), "कौरव · पक्षी व्यूह"], [B(4), B(7), "पांडव · वज्र व्यूह"], [B(7), B(10), "शंखनाद · युद्ध शुरू"], [B(10), B(12), "अभिमन्यु बनाम भीष्म"], [B(12), B(14), "सूर्यास्त · पहला दिन"], [B(14), 999, "कल: क्रौंच व्यूह"]];
+  for (const [a, b, txt] of T) if (t >= a && t < b) h += `<div class="ttl" style="opacity:${seg(t, a, a + 0.3) * (1 - seg(t, b - 0.25, b))}">${txt}</div>`;
+  const pop = a => { const k = seg(t, a, a + 0.25); return `opacity:${k};transform:scale(${1 + 0.25 * (1 - easeOut(k))});transform-origin:left center`; };
+  if (t >= WD(1, 8) - 0.05) h += `<div class="card" style="top:104px;${pop(WD(1, 8) - 0.05)}">कौरव · 11 अक्षौहिणी<small><b>24,05,700</b> योद्धा</small></div>`;
+  if (t >= WD(5, 1) - 0.05) h += `<div class="card" style="top:${t < B(6) ? 690 : 152}px;${pop(WD(5, 1) - 0.05)}">पांडव · 7 अक्षौहिणी<small><b>15,30,900</b> योद्धा</small></div>`;
+  return h; }
+function atlasLook(cover) {
+  document.getElementById("stage").classList.add("atlas");
+  const X0 = -170, Y0 = -20, GW = 880, GH = 800, SC = 2; // grid in field px
+  const bg = document.createElement("canvas"); bg.width = 1080; bg.height = 1920; { const g = bg.getContext("2d"); const gr = g.createRadialGradient(540, 860, 100, 540, 960, 1250); gr.addColorStop(0, "#3a2818"); gr.addColorStop(0.6, "#24170e"); gr.addColorStop(1, "#120a05"); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
+    g.filter = "blur(40px)"; for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? "10,5,2" : "90,60,35"},${0.15 + rnd() * 0.15})`; g.beginPath(); g.arc(rnd() * 1080, rnd() * 1920, 80 + rnd() * 200, 0, 7); g.fill(); } g.filter = "none";
+    for (let i = 0; i < 90000; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? "0,0,0" : "200,160,110"},${rnd() * 0.12})`; g.fillRect(rnd() * 1080, rnd() * 1920, 2, 2); }
+    for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(240,220,190,${0.1 + rnd() * 0.3})`; g.fillRect(rnd() * 1080, rnd() * 1920, 2, 2); } }
+  // label grid: which part each field px belongs to, then a chamfer distance to that part's edge -> contour lines
+  const lab = new Int8Array(GW * GH), dist = new Float32Array(GW * GH);
+  const birdId = { king: 1, ele: 2, foot: 3, horse: 4 }; for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const fx = x + X0, fy = y + Y0; const k = birdPart(fx, fy); let id = k ? birdId[k] : 0;
+    if (id === 4 && fx > 270) id = 5; if (!id && inVajra(fx - VC[0], fy - VC[1])) id = Math.abs(fy - VC[1]) < 40 && Math.abs(fx - VC[0]) < 40 ? 7 : 6; lab[y * GW + x] = id; }
+  for (let i = 0; i < lab.length; i++) dist[i] = lab[i] ? 1e9 : 0;
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { const i = y * GW + x; if (!lab[i]) continue; const L = lab[i]; let d = dist[i];
+    if (x === 0 || lab[i - 1] !== L) d = Math.min(d, 1); else d = Math.min(d, dist[i - 1] + 1); if (y === 0 || lab[i - GW] !== L) d = Math.min(d, 1); else d = Math.min(d, dist[i - GW] + 1);
+    if (y > 0 && x > 0 && lab[i - GW - 1] === L) d = Math.min(d, dist[i - GW - 1] + 1.414); if (y > 0 && x < GW - 1 && lab[i - GW + 1] === L) d = Math.min(d, dist[i - GW + 1] + 1.414); dist[i] = d; }
+  for (let y = GH - 1; y >= 0; y--) for (let x = GW - 1; x >= 0; x--) { const i = y * GW + x; if (!lab[i]) continue; const L = lab[i]; let d = dist[i];
+    if (x === GW - 1 || lab[i + 1] !== L) d = Math.min(d, 1); else d = Math.min(d, dist[i + 1] + 1); if (y === GH - 1 || lab[i + GW] !== L) d = Math.min(d, 1); else d = Math.min(d, dist[i + GW] + 1);
+    if (y < GH - 1 && x < GW - 1 && lab[i + GW + 1] === L) d = Math.min(d, dist[i + GW + 1] + 1.414); if (y < GH - 1 && x > 0 && lab[i + GW - 1] === L) d = Math.min(d, dist[i + GW - 1] + 1.414); dist[i] = d; }
+  const mk = ids => { const c = document.createElement("canvas"); c.width = GW * SC; c.height = GH * SC; const g = c.getContext("2d"), im = g.createImageData(c.width, c.height), D = im.data;
+    for (let py = 0; py < c.height; py++) for (let px = 0; px < c.width; px++) { const i = (py >> 1) * GW + (px >> 1), L = lab[i]; if (!ids.includes(L)) continue; const d = dist[i], o = (py * c.width + px) * 4;
+      const K = L <= 5, col = K ? (L === 1 ? [236, 160, 120] : L === 2 ? [205, 128, 112] : [214, 140, 122]) : L === 7 ? [246, 226, 160] : [226, 206, 142];
+      let a; if (d < 1.6) a = 0.95; else if (L !== 8 && (d % 6.5) < 1.15) a = 0.55; else a = Math.random() < 0.22 ? 0.75 : 0.16;
+      const sh = 0.75 + 0.25 * Math.random(); D[o] = col[0] * sh; D[o + 1] = col[1] * sh; D[o + 2] = col[2] * sh; D[o + 3] = a * 255; }
+    g.putImageData(im, 0, 0); return c; };
+  const Lb = mk([1, 2, 3, 4, 5]), Lv = mk([6, 7]);
+  const Ls = document.createElement("canvas"); Ls.width = GW * SC; Ls.height = GH * SC; { const g = Ls.getContext("2d"); const x0 = (SCAT[0] - X0) * SC, y0 = (SCAT[1] - Y0) * SC, w = SCAT[2] * SC, h = SCAT[3] * SC;
+    for (let i = 0; i < 26000; i++) { const sh = 0.7 + 0.3 * rnd(); g.fillStyle = `rgba(${226 * sh | 0},${206 * sh | 0},${142 * sh | 0},${rnd() < 0.3 ? 0.8 : 0.3})`; g.fillRect(x0 + rnd() * w, y0 + rnd() * h, 1.6, 1.6); }
+    g.strokeStyle = "rgba(240,225,170,.85)"; g.lineWidth = 2.2; g.strokeRect(x0, y0, w, h); g.lineWidth = 1; g.strokeStyle = "rgba(240,225,170,.4)"; for (let k = 1; k < 4; k++) g.strokeRect(x0 + 13 * k, y0 + 13 * k, w - 26 * k, h - 26 * k); }
+  const trail = Array.from({ length: 600 }, () => [rnd(), (rnd() - 0.5) * 2, rnd()]);
+  function token(g, x, y, s, side, t, a = 1, abhi = false) { const c = side === "k" ? "255,120,90" : abhi ? "140,190,255" : "255,215,120"; g.save(); g.globalAlpha = a;
+    const gr = g.createRadialGradient(x, y, 0, x, y, 22 * s); gr.addColorStop(0, `rgba(${c},.45)`); gr.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gr; g.beginPath(); g.arc(x, y, 22 * s, 0, 7); g.fill();
+    g.strokeStyle = `rgba(${c},.95)`; g.lineWidth = 1.4; g.beginPath(); g.arc(x, y, 9 * s, 0, 7); g.stroke(); g.lineWidth = 0.7; g.setLineDash([2, 2]); g.beginPath(); g.arc(x, y, 13 * s, 0, 7); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = "rgba(255,245,230,.9)"; g.lineWidth = 1.1; g.beginPath(); g.arc(x, y + 2 * s, 15 * s, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x, y, 3.2 * s, 0, 7); g.fill(); g.fillStyle = side === "k" ? "#e0503a" : "#e8b84a"; g.fillRect(x + 6 * s, y - 15 * s, 7 * s, 4 * s); g.strokeStyle = "#fff"; g.lineWidth = 0.8; g.beginPath(); g.moveTo(x + 6 * s, y - 15 * s); g.lineTo(x + 6 * s, y - 6 * s); g.stroke(); g.restore(); }
+  return { draw(S) { const t = S.t, g = o2; let [cx, cy, z] = cover ? [270, 330, 0.6] : camAt(t); const oy = cover ? 520 : 430;
+    const P = (x, y) => [270 + (x - cx) * z, oy + (y - cy) * z];
+    g.drawImage(bg, 0, 0); g.setTransform(2 * z, 0, 0, 2 * z, 2 * (270 - cx * z), 2 * (oy - cy * z));
+    { const r = 1100 * easeOut(S.appear); g.save(); g.beginPath(); g.arc(270, 300, Math.max(1, r), 0, 7); g.clip(); if (S.win > 0) { g.shadowColor = "rgba(255,120,80,.8)"; g.shadowBlur = 20 * S.win; } g.drawImage(Lb, X0, Y0, GW, GH); g.restore(); }
+    g.save(); g.globalAlpha = 1 - S.form; g.drawImage(Ls, X0, Y0, GW, GH); g.restore(); g.save(); g.globalAlpha = S.form; g.drawImage(Lv, X0, Y0, GW, GH); g.restore();
+    if (S.push > 0) { const gr = g.createRadialGradient(270, S.bz, 0, 270, S.bz, 46); gr.addColorStop(0, `rgba(30,18,10,${0.85 * S.push})`); gr.addColorStop(1, "rgba(30,18,10,0)"); g.fillStyle = gr; g.fillRect(220, S.bz - 50, 100, 100); }
+    if (S.dive > 0 && S.out < 1) { g.save(); g.globalAlpha = 1 - S.out; for (const [u, v, w] of trail) { const y = lerp(300, S.bz, u), x = 270 + v * (6 + 24 * u) * (0.4 + w); g.fillStyle = `rgba(236,${130 + w * 60},110,.9)`; g.fillRect(x, y, 1.3, 1.3); } g.restore(); }
+    // clash ring at the conch, as in the reference
+    if (t >= B(7) && t < B(7) + 2.2) { const k = seg(t, B(7), B(7) + 2.2); for (const d of [0, 0.25]) { const kk = clamp(k - d); if (kk <= 0) continue; g.strokeStyle = `rgba(255,245,230,${0.8 * (1 - kk)})`; g.lineWidth = 1.4; g.beginPath(); g.arc(270, 345, 20 + kk * 140, 0, 7); g.stroke(); } }
+    for (const e of heroes(S)) { if (e.show <= 0) continue; g.save(); if (e.fall) g.globalAlpha = 1 - e.fall; token(g, e.x, e.y, e.s, e.side, t, e.show, !!e.abhi);
+      if (e.n === "भीष्म" && S.flag > 0) { g.save(); g.translate(e.x + 6, e.y - 6); g.rotate(S.flag * 1.6); g.fillStyle = "#e0503a"; g.fillRect(0, -9, 7, 4); g.restore(); } g.restore(); }
+    // a few minor commanders as small tokens along the wings and the Vajra, like the reference
+    for (const [x, y, sd] of [[150, 150, "k"], [390, 150, "k"], [40, 105, "k"], [500, 105, "k"], [200, 520, "p"], [340, 520, "p"], [230, 640, "p"], [310, 640, "p"]]) { if (sd === "p" && S.form < 0.9) continue; token(g, x, y, 0.55, sd, t, sd === "k" ? S.appear : seg(S.form, 0.9, 1)); }
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    if (cover) { const H = heroes(S); let h = `<div class="cv1">पक्षी व्यूह · बनाम · वज्र व्यूह</div><div class="cv2">महाभारत · दिन 1</div><div class="cv3">भीष्म का पक्षी बनाम पांडवों का वज्र!</div>`;
+      for (const [n, x, y, side, dx] of [["भीष्म (चोंच)", 270, 300, "k", 70], ["दुर्योधन", 270, 170, "k", 70], ["भीम (नोक)", 270, 398, "p", -70], ["कृष्ण · अर्जुन", 270, 450, "p", 75]]) { const [px, py] = P(x, y); h += `<div class="lab ${side}" style="left:${px + dx}px;top:${py + 8}px">${n}</div>`; }
+      h += `<div class="cv4">पहले दिन किसकी जीत हुई? 11 अक्षौहिणी बनाम 7</div>`;
+      const vg = g.createLinearGradient(0, 0, 0, 1920); vg.addColorStop(0, "rgba(12,7,4,.9)"); vg.addColorStop(0.16, "rgba(12,7,4,0)"); vg.addColorStop(0.85, "rgba(12,7,4,0)"); vg.addColorStop(1, "rgba(12,7,4,.8)"); g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
+      ov.innerHTML = h; return; }
+    overlays(S, P, heroes(S)); } };
 }
 
 // ================================================ LOOK: glow (owner's reference 3)
@@ -347,6 +430,7 @@ function look3D(kind) {
 
 let LK = null;
 async function render(t) { await READY_TL; o2.setTransform(1, 0, 0, 1, 0, 0); o2.clearRect(0, 0, 1080, 1920);
-  LK = LK || (LOOK === "rangoli" ? rangoliLook() : LOOK === "glow" ? glowLook() : look3D(LOOK)); LK.draw(state(t)); }
+  const COVER = Q.has("cover"); LK = LK || (LOOK === "rangoli" ? rangoliLook() : LOOK === "glow" ? glowLook() : LOOK === "atlas" ? atlasLook(COVER) : look3D(LOOK));
+  if (COVER) { const S = state(B(6) + 0.2); S.t = B(6) + 0.2; LK.draw(Object.assign(S, { appear: 1, form: 1, push: 0, dive: 0 })); return; } LK.draw(state(t)); }
 window.render = render; window.READY = Promise.all([READY_TL, document.fonts.ready]);
 </script></body></html>
