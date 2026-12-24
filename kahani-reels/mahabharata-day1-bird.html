@@ -59,12 +59,11 @@ function dust(t) { const q = RNG(3); for (let i = 0; i < 70; i++) { const x = (q
 // Kaurava army as a giant bird facing the Pandavas (Bhishma Parva 17: elephants the body, kings the head, horses the wings)
 // parts: [cx, cy, w, h, angle, kind, wing index (0 = not a wing, ±n = left/right feather n)]
 const BIRD = [];
-{ BIRD.push([270, 262, 74, 34, 0, "head", 0], [270, 288, 22, 22, Math.PI / 4, "beak", 0]);
-  BIRD.push([270, 222, 118, 40, 0, "body", 0], [270, 172, 156, 62, 0, "body", 0], [270, 116, 122, 46, 0, "body", 0]);
-  BIRD.push([270, 70, 74, 34, 0, "tail", 0], [228, 38, 62, 30, -0.4, "tail", 0], [312, 38, 62, 30, 0.4, "tail", 0]);
-  for (const sd of [-1, 1]) for (let i = 1; i <= 6; i++) { const dx = 52 + i * 62, dy = -i * 24 - i * i * 2.6, ang = -sd * (0.2 + i * 0.07);
-    BIRD.push([270 + sd * dx, 168 + dy, 70 - i * 3, 40 - i * 2.5, ang, "wing", sd * i]);
-    BIRD.push([270 + sd * (dx - 14), 168 + dy + 46, 60 - i * 4, 30 - i * 2, ang, "wing", sd * i]); } }
+{ BIRD.push([270, 270, 84, 38, 0, "head", 0], [270, 298, 26, 26, Math.PI / 4, "beak", 0]);
+  BIRD.push([270, 228, 140, 40, 0, "body", 0], [270, 180, 184, 50, 0, "body", 0], [270, 130, 176, 46, 0, "body", 0], [270, 86, 128, 38, 0, "body", 0]);
+  BIRD.push([270, 46, 70, 32, 0, "tail", 0], [222, 22, 64, 30, -0.45, "tail", 0], [318, 22, 64, 30, 0.45, "tail", 0]);
+  for (const sd of [-1, 1]) for (let i = 1; i <= 5; i++) { const dx = 70 + i * 66, dy = -i * 22 - i * i * 3, ang = -sd * (0.18 + i * 0.08);
+    for (let r = 0; r < 3; r++) BIRD.push([270 + sd * (dx - r * 16), 172 + dy + r * 44, 74 - i * 3 - r * 8, 38 - r * 4, ang, "wing", sd * i]); } }
 const KCOL = [232, 132, 92];
 function rr(x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 const hexTile = document.createElement("canvas"); hexTile.width = 12; hexTile.height = 10.4 * 2; { const g = hexTile.getContext("2d"); g.fillStyle = "rgba(255,190,150,.55)";
@@ -205,14 +204,13 @@ function scene(t) {
   { const fa = 1 - seg(form, 0.05, 0.4); if (fa > 0) { c.save(); c.globalAlpha *= fa; rr(140, 430, 260, 230, 12); c.strokeStyle = "rgba(255,210,120,.95)"; c.shadowColor = "rgba(255,200,90,1)"; c.shadowBlur = 8; c.lineWidth = 2; c.stroke(); c.restore(); } }
   vajra(t, form, { push: push > 0 ? [270, bz + 10, push] : null }); c.restore();
   for (const h of [hk[1], hk[3] * 0.6]) if (h > 0) { c.save(); c.globalCompositeOperation = "lighter"; for (const [r, w] of [[1, 6], [0.7, 3]]) { c.strokeStyle = `rgba(255,220,140,${h * 0.8})`; c.lineWidth = w * h; c.beginPath(); c.arc(VC[0], VC[1], 40 + (1 - h) * 380 * r, 0, 7); c.stroke(); } c.restore(); }
-  if (t >= WD(1, 5) - 0.1 && t < B(2)) label(330, 262, 420, 330, "पक्षी व्यूह", seg(t, WD(1, 5) - 0.1, WD(1, 5) + 0.2), "255,200,160");
+  if (t >= WD(1, 5) - 0.1 && t < B(2)) pill(440, 330, "पक्षी व्यूह", seg(t, WD(1, 5) - 0.1, WD(1, 5) + 0.2) * (1 - seg(t, B(2) - 0.2, B(2))), "240,150,100", [312, 276]);
   if (t >= B(2) - 0.1 && t < B(3) + 0.4) { const f = 1 - seg(t, B(3), B(3) + 0.4);   // the bird's parts, named as they are spoken
-    label(300, 262, 420, 300, "सिर · राजा", f * seg(t, WD(2, 0) - 0.1, WD(2, 0) + 0.2), "255,200,160");
-    label(300, 180, 440, 210, "शरीर · हाथी", f * seg(t, WD(2, 3) - 0.1, WD(2, 3) + 0.2), "255,200,160");
-    label(-60, 60, 30, 230, "पंख · घोड़े", f * seg(t, WD(2, 6) - 0.1, WD(2, 6) + 0.2), "255,200,160");
-    label(600, 60, 520, 230, "पंख · घोड़े", f * seg(t, WD(2, 6) - 0.1, WD(2, 6) + 0.2), "255,200,160"); }
+    pill(440, 330, "सिर · राजा", f * seg(t, WD(2, 0) - 0.1, WD(2, 0) + 0.2), "240,150,100", [312, 276]);
+    pill(450, 250, "शरीर · हाथी", f * seg(t, WD(2, 3) - 0.1, WD(2, 3) + 0.2), "240,150,100", [360, 180]);
+    pill(90, 250, "पंख · घोड़े", f * seg(t, WD(2, 6) - 0.1, WD(2, 6) + 0.2), "240,150,100", [60, 150]); }
   if (t >= snap && t < B(4)) label(380, VC[1] - 60, 392, VC[1] - 60, "वज्र व्यूह", seg(t, snap, snap + 0.3), "255,225,150");
-  if (t < snap + 0.3) { const a = 1 - seg(t, snap - 0.3, snap); pill(118, 350, "कौरव", a * seg(t, 0.12, 0.3), "240,150,100", [214, 262]); pill(118, 400, "पांडव", a, "245,200,90", [168, 444]); }
+  if (t < snap + 0.3) { const a = 1 - seg(t, snap - 0.3, snap); const hp = 1 - seg(t, B(2) - 0.3, B(2)) + seg(t, B(3), B(3) + 0.3); pill(118, 350, "कौरव", a * Math.min(1, hp) * seg(t, 0.12, 0.3), "240,150,100", [214, 262]); pill(118, 400, "पांडव", a * Math.min(1, hp), "245,200,90", [168, 444]); }
   // the plan: a gold arrow from the Vajra tip into the wall
   if (plan > 0) { const k = ease(seg(t, WD(8, 4), WD(8, 9) + 0.2)), y0 = 360, y1 = lerp(y0, 250, k); c.save(); c.globalCompositeOperation = "lighter"; c.strokeStyle = `rgba(255,220,140,${0.9 * (1 - seg(t, B(9), B(9) + 0.6))})`; c.lineWidth = 4; c.setLineDash([10, 7]); c.lineDashOffset = -t * 40; c.beginPath(); c.moveTo(270, y0); c.lineTo(270, y1); c.stroke(); c.setLineDash([]); c.beginPath(); c.moveTo(258, y1 + 14); c.lineTo(270, y1); c.lineTo(282, y1 + 14); c.stroke(); c.restore(); }
   // Kaurava heroes
