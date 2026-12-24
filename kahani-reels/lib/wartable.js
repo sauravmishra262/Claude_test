@@ -41,7 +41,7 @@ function fill(P, side, kind) { const L = [], r = RNG(side === K ? 3 : 7); for (l
 const SZ = { foot: [1.95, 64 / 140], ele: [3.1, 160 / 140], horse: [2.5, 120 / 140] };
 function drawArmy(list, side, t, o = {}) { const out = []; for (const [x, z, k] of list) { const p = proj(x + (o.dx || 0), 0, z + (o.dz || 0)); if (p && p.z > (o.near || 0) && p.x > -80 && p.x < W + 80 && p.y > -60 && p.y < H + 140) out.push([p, k, x * 3 + z]); } return out.map(([p, k, ph]) => ({ z: p.z, f: () => {
   const [hm, ar] = SZ[k], h = p.k * hm, w = h * ar, bob = Math.sin(t * 3 + ph) * h * 0.012 + (o.march ? Math.abs(Math.sin(t * 7 + ph)) * h * 0.05 : 0), img = k === "foot" ? side.foot[Math.abs(Math.round(ph)) % 2] : side[k];
-  c.globalAlpha = (o.hl && o.hl !== k ? 0.4 : 1) * (o.fadeNear ? clamp((p.z - o.fadeNear) / 6) : 1); if (c.globalAlpha > 0.02) c.drawImage(img, p.x - w / 2, p.y - h + bob, w, h); c.globalAlpha = 1; } })); }
+  c.globalAlpha = (o.hl && o.hl !== k ? 0.4 : 1) * (o.fadeNear ? clamp((p.z - o.fadeNear) / 6) : 1); if (c.globalAlpha > 0.02) { if (o.flip) { c.save(); c.translate(p.x, 0); c.scale(-1, 1); c.drawImage(img, -w / 2, p.y - h + bob, w, h); c.restore(); } else c.drawImage(img, p.x - w / 2, p.y - h + bob, w, h); } c.globalAlpha = 1; } })); }
 function wash(P, side, a = 0.28, o = {}) {   // painted ground wash + glowing ink border under an army
   c.beginPath(); P.forEach(([x, z], i) => { const p = proj(x * 1.08 + (o.dx || 0), 0, z + (o.dz || 0)); if (p) i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); }); c.closePath();
   c.fillStyle = side.wash + a + ")"; c.fill(); c.save(); c.globalAlpha = o.line == null ? 1 : o.line; c.shadowColor = side.glow.replace("A", .9); c.shadowBlur = 14; c.lineWidth = 3.5; c.strokeStyle = side.line; c.stroke(); c.restore();
