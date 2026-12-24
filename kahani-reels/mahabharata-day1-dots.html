@@ -117,7 +117,7 @@ function state(t) {
 const ARW = Array.from({ length: 70 }, () => [rnd(), rnd(), rnd(), rnd()]);
 function heroes(S) { const t = S.t, H = [];
   const lab = (a, b) => t >= a && t < b;
-  H.push({ id: "bh", n: "भीष्म", x: 270, y: S.bz - 4, side: "k", s: 1.15, star: lab(WD(3, 3) - 0.2, WD(3, 6)) || lab(S.swoop, B(10)) || lab(B(11), B(12)) ? 1 : 0, lab: lab(WD(3, 3) - 0.1, B(4)) || lab(S.swoop, B(12) + 0.6), elephant: 0 });
+  H.push({ id: "bh", n: "भीष्म", x: 270, y: S.bz - 4, side: "k", s: 1.15, star: 1, lab: t < WD(1, 8) - 0.1 || lab(WD(3, 3) - 0.1, B(4)) || lab(S.swoop, B(12) + 0.6), elephant: 0 }); // owner: Bhishma glows from the start
   H.push({ id: "du", n: "दुर्योधन", x: 270, y: 165, side: "k", s: 1.0, star: lab(WD(3, 6), WD(3, 10)) ? 1 : 0, lab: lab(WD(3, 6) - 0.1, B(4)), king: 1 });
   H.push({ id: "dr", n: "द्रोण", x: 270, y: 42, side: "k", s: 0.95, star: lab(WD(3, 10), B(4)) ? 1 : 0, lab: lab(WD(3, 10) - 0.1, B(4)) });
   for (const [x, y] of [[150, 150], [390, 150], [50, 108], [490, 108], [215, 200], [325, 200]]) H.push({ x, y, side: "k", s: 0.62 });
