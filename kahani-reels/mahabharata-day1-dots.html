@@ -193,8 +193,10 @@ function render(t) {
     x += Math.sin(ph + t * 1.5) * 0.35; y += Math.cos(ph + t * 1.1) * 0.35;
     const p = P(x, y); if (p[0] < -4 || p[0] > 544 || p[1] < -4 || p[1] > 964) continue;
     pb[(c2 * 4.999) | 0].rect(p[0] * 2, p[1] * 2, dot, dot); }
-  if (COVER) { OUTL = OUTL || [outline([MH, MB, MT, MW], [255, 205, 120]), outline([MV], [255, 222, 140])]; g.save(); g.setTransform(2 * z, 0, 0, 2 * z, 2 * (270 - cx * z), 2 * (OY - cy * z)); g.shadowColor = "rgba(255,190,90,.9)"; g.shadowBlur = 12;
-    for (const o of OUTL) g.drawImage(o, FX0, FY0, FW, FH); g.restore(); }
+  { OUTL = OUTL || [outline([MH, MB, MT, MW], [255, 205, 120]), outline([MV], [255, 222, 140]), outline([MC], [255, 222, 140])]; // gold line round each army (owner: cover and reel)
+    const al = COVER ? [1, 1, 0] : [seg(t, 0.3, 0.9) * (1 - 0.75 * S.dive * (1 - S.back)), seg(S.form, 0.85, 1) * (1 - S.hit) * (1 - S.broken) * (1 - S.crane), seg(S.crane, 0.75, 1)];
+    g.save(); g.setTransform(2 * z, 0, 0, 2 * z, 2 * (270 - cx * z), 2 * (OY - cy * z)); g.shadowColor = "rgba(255,190,90,.9)"; g.shadowBlur = 12;
+    OUTL.forEach((o, i) => { if (al[i] > 0.01) { g.globalAlpha = al[i]; g.drawImage(o, FX0, FY0, FW, FH); } }); g.restore(); }
   g.save(); if (S.crane > 0.3) { g.shadowColor = "rgba(255,210,120,.9)"; g.shadowBlur = 10 * S.crane; }
   KCOL.forEach((c, i) => { g.fillStyle = c; g.fill(kb[i]); }); PCOL.forEach((c, i) => { g.fillStyle = c; g.fill(pb[i]); }); g.restore();
   // arrows flying between the front lines while the battle runs
