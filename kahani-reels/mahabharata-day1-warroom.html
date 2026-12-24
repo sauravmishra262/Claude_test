@@ -201,7 +201,7 @@ function scene(t) {
   for (const h of [hk[1], hk[3] * 0.6]) if (h > 0) { c.save(); c.globalCompositeOperation = "lighter"; for (const [r, w] of [[1, 6], [0.7, 3]]) { c.strokeStyle = `rgba(255,220,140,${h * 0.8})`; c.lineWidth = w * h; c.beginPath(); c.arc(VC[0], VC[1], 40 + (1 - h) * 380 * r, 0, 7); c.stroke(); } c.restore(); }
   if (t >= WD(1, 5) - 0.1 && t < B(3)) label(380, 236, 380, 262, "अभेद्य व्यूह", seg(t, WD(1, 5) - 0.1, WD(1, 5) + 0.2), "255,200,160");
   if (t >= snap && t < B(3)) label(380, VC[1] - 60, 392, VC[1] - 60, "वज्र व्यूह", seg(t, snap, snap + 0.3), "255,225,150");
-  if (t < snap + 0.3) { const a = 1 - seg(t, snap - 0.3, snap); pill(78, 350, "कौरव", a * seg(t, 0.12, 0.3), "240,150,100", [78, 284]); pill(78, 400, "पांडव", a, "245,200,90", [136, 452]); }
+  if (t < snap + 0.3) { const a = 1 - seg(t, snap - 0.3, snap); pill(118, 350, "कौरव", a * seg(t, 0.12, 0.3), "240,150,100", [118, 284]); pill(118, 400, "पांडव", a, "245,200,90", [168, 444]); }
   // the plan: a gold arrow from the Vajra tip into the wall
   if (plan > 0) { const k = ease(seg(t, WD(7, 3), WD(7, 6) + 0.2)), y0 = 360, y1 = lerp(y0, 250, k); c.save(); c.globalCompositeOperation = "lighter"; c.strokeStyle = `rgba(255,220,140,${0.9 * (1 - seg(t, B(8), B(8) + 0.6))})`; c.lineWidth = 4; c.setLineDash([10, 7]); c.lineDashOffset = -t * 40; c.beginPath(); c.moveTo(270, y0); c.lineTo(270, y1); c.stroke(); c.setLineDash([]); c.beginPath(); c.moveTo(258, y1 + 14); c.lineTo(270, y1); c.lineTo(282, y1 + 14); c.stroke(); c.restore(); }
   // Kaurava heroes
