@@ -71,7 +71,7 @@ function kBlock(b, a = 1, heat = 0) { const [x, y, w, h] = b; c.save(); c.global
   c.shadowColor = `rgba(${KCOL},${0.55 + heat * 0.3})`; c.shadowBlur = 16; rr(x, y, w, h, 9); c.fillStyle = `rgba(150,70,44,${0.55 + heat * 0.2})`; c.fill(); c.shadowBlur = 0;
   c.save(); rr(x, y, w, h, 9); c.clip(); hexPat = hexPat || c.createPattern(hexTile, "repeat"); c.fillStyle = hexPat; c.fillRect(x, y, w, h);
   const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "rgba(255,210,180,.18)"); g.addColorStop(1, "rgba(60,20,10,.25)"); c.fillStyle = g; c.fillRect(x, y, w, h); c.restore();
-  rr(x + 0.5, y + 0.5, w - 1, h - 1, 9); c.strokeStyle = `rgba(255,190,150,${0.75 + heat * 0.25})`; c.lineWidth = 1.4; c.stroke(); c.restore(); }
+  rr(x + 0.5, y + 0.5, w - 1, h - 1, 9); c.strokeStyle = `rgba(255,210,120,${0.9 + heat * 0.1})`; c.shadowColor = "rgba(255,200,100,.8)"; c.shadowBlur = 6; c.lineWidth = 2; c.stroke(); c.restore(); }
 function kauravas(a = 1, o = {}) { const ST = o.stag ?? 0.08, DU = o.dur ?? 0.4, DR = o.drop ?? 40; KFLANK.forEach((b, i) => { const k = o.appear != null ? seg(o.appear, (i % 5) * ST * 0.6, DU + (i % 5) * ST * 0.6) : 1; if (k <= 0) return; kBlock([b[0], b[1] - (1 - easeIn(k)) * DR, b[2], b[3]], a * 0.8 * k, (o.heat || 0) * 0.7); }); KB.forEach((b, i) => { const k = o.appear != null ? seg(o.appear, i * ST, i * ST + DU) : 1; if (k <= 0) return; const s = o.shrink || 0;
   const bb = [b[0] + b[2] * s * 0.08, b[1] - s * 30, b[2] * (1 - s * 0.16), b[3]]; bb[1] -= (1 - easeIn(k)) * DR; kBlock(bb, a * k, o.heat || 0); }); }
 
@@ -90,6 +90,12 @@ const VT = []; { const q = RNG(11); for (let y = -190; y <= 190; y += 3.8) for (
 const VM = document.createElement("canvas"); VM.width = 1080; VM.height = 1920; { const g = VM.getContext("2d"); g.scale(2, 2); g.fillStyle = "#fff";
   for (let y = -190; y <= 190; y += 1.5) for (let x = -150; x <= 150; x += 1.5) if (inVajra(x, y)) g.fillRect(VC[0] + x * VS - 0.8, VC[1] + y * VS - 0.8, 1.6 * VS + 0.6, 1.6 * VS + 0.6);
   g.globalCompositeOperation = "source-in"; const gr = g.createRadialGradient(VC[0], VC[1], 10, VC[0], VC[1], 180); gr.addColorStop(0, "rgba(210,150,60,.42)"); gr.addColorStop(1, "rgba(150,95,35,.3)"); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+const VMS = document.createElement("canvas"); VMS.width = 1080; VMS.height = 1920; { const g = VMS.getContext("2d"); g.scale(2, 2); g.fillStyle = "#fff";
+  for (let y = -190; y <= 190; y += 1.5) for (let x = -150; x <= 150; x += 1.5) if (inVajra(x, y)) g.fillRect(VC[0] + x * VS - 0.8, VC[1] + y * VS - 0.8, 1.6 * VS + 0.6, 1.6 * VS + 0.6); }
+const VMO = document.createElement("canvas"); VMO.width = 1080; VMO.height = 1920; { const g = VMO.getContext("2d");
+  for (let i = 0; i < 12; i++) { const an = i / 12 * Math.PI * 2; g.drawImage(VMS, Math.cos(an) * 5, Math.sin(an) * 5); }
+  g.globalCompositeOperation = "destination-out"; g.drawImage(VMS, 0, 0);
+  g.globalCompositeOperation = "source-in"; g.fillStyle = "#ffd77a"; g.fillRect(0, 0, 1080, 1920); }
 function rays(x, y, len, a, t) { if (a <= 0) return; c.save(); c.globalCompositeOperation = "lighter"; c.translate(x, y); c.rotate(t * 0.04);
   for (let i = 0; i < 18; i++) { c.rotate(Math.PI * 2 / 18); const g = c.createLinearGradient(0, 0, 0, -len); g.addColorStop(0, `rgba(255,205,110,${0.12 * a})`); g.addColorStop(1, "rgba(255,205,110,0)"); c.fillStyle = g;
     c.beginPath(); c.moveTo(0, 0); c.lineTo(-14 - (i % 3) * 8, -len); c.lineTo(14 + (i % 3) * 8, -len); c.closePath(); c.fill(); } c.restore(); }
@@ -101,7 +107,7 @@ function vajra(t, form, o = {}) {
   if (form > 0.7) { rays(VC[0], VC[1], 330, (form - 0.7) / 0.3 * (o.alpha ?? 1), t); reserve(t, (form - 0.7) / 0.3 * (o.alpha ?? 1)); } // form 0 = loose spark cloud, 1 = in shape
   const a = o.alpha ?? 1; c.save(); c.globalCompositeOperation = "lighter";
   if (form > 0.6) { const g = c.createRadialGradient(VC[0], VC[1], 10, VC[0], VC[1], 220); g.addColorStop(0, `rgba(255,200,90,${0.1 * a * (form - 0.6) / 0.4})`); g.addColorStop(1, "rgba(255,200,90,0)"); c.fillStyle = g; c.fillRect(VC[0] - 240, VC[1] - 240, 480, 480); }
-  if (form > 0.75) { const k = (form - 0.75) / 0.25 * (1 - 0.6 * (o.push ? o.push[2] : 0)); c.save(); c.globalAlpha = a * k; c.shadowColor = "rgba(255,180,70,.6)"; c.shadowBlur = 12; c.drawImage(VM, 0, 0, W, H); c.restore(); }
+  if (form > 0.75) { const k = (form - 0.75) / 0.25 * (1 - 0.6 * (o.push ? o.push[2] : 0)); c.save(); c.globalAlpha = a * k; c.shadowColor = "rgba(255,180,70,.6)"; c.shadowBlur = 12; c.drawImage(VM, 0, 0, W, H); c.shadowColor = "rgba(255,200,90,.9)"; c.shadowBlur = 5; c.globalAlpha = a * k * 0.9; c.drawImage(VMO, 0, 0, W, H); c.restore(); }
   for (const [tx, ty, r1, r2, r3] of VT) { const k = ease(clamp((form - r1 * 0.35) / 0.65)), sx = 150 + r2 * 240 + Math.sin(t * 1.3 + r1 * 30) * 3, sy = 440 + r3 * 210 + Math.cos(t * 1.1 + r2 * 30) * 3, x = lerp(sx, tx, k) + Math.sin(t * 2 + r1 * 40) * (1 - k) * 4, y = lerp(sy, ty, k) + Math.cos(t * 1.7 + r2 * 40) * (1 - k) * 4;
     let px = x, py = y; if (o.push) { const [qx, qy, qk] = o.push, dx = x - qx, dy = y - qy, d = Math.hypot(dx, dy) + 1, f = qk * Math.max(0, 1 - d / 95) * 26; px += dx / d * f; py += dy / d * f; }
     const tw = 0.6 + 0.4 * Math.sin(t * 3 + r3 * 60); c.fillStyle = `rgba(255,${200 + r1 * 40 | 0},${110 + r2 * 60 | 0},${a * Math.min(1, (0.35 + 0.45 * tw) * (form < 1 ? 1 + (1 - k) * 0.8 : 1))})`; { const sz = form < 1 ? 1.9 + (1 - k) * 1.3 : 1.9; c.fillRect(px - sz / 2, py - sz / 2, sz, sz); } }
@@ -122,7 +128,9 @@ const COVER = !!Q.get("cover"); // ?cover=1: the Vajra fully formed and no label
 function label(x, y, tx, ty, text, a = 1, col = "233,216,184") { if (a <= 0 || COVER) return; c.save(); c.globalAlpha = a; c.font = "600 12px 'Baloo 2'"; const w = c.measureText(text).width + 14;
   c.strokeStyle = `rgba(${col},.7)`; c.lineWidth = 0.8; c.beginPath(); c.moveTo(x, y); c.lineTo(tx, ty); c.stroke();
   const lx = tx > x ? tx : tx - w; rr(lx, ty - 9, w, 18, 4); c.fillStyle = "rgba(16,11,8,.82)"; c.fill(); c.strokeStyle = `rgba(${col},.55)`; c.stroke(); c.fillStyle = `rgb(${col})`; c.fillText(text, lx + 7, ty + 4.5); c.restore(); }
-function pill(x, y, text, a, col) { if (a <= 0) return; c.save(); c.globalAlpha = a; c.font = "700 15px 'Baloo 2'"; const w = c.measureText(text).width + 20; rr(x - w / 2, y - 12, w, 24, 6); c.fillStyle = "rgba(16,11,8,.85)"; c.fill(); c.strokeStyle = `rgba(${col},.7)`; c.lineWidth = 1; c.stroke(); c.fillStyle = `rgb(${col})`; c.textAlign = "center"; c.fillText(text, x, y + 5); c.restore(); }
+function pill(x, y, text, a, col, to = null) { if (a <= 0) return; c.save(); c.globalAlpha = a; c.font = "800 22px 'Baloo 2'"; const w = c.measureText(text).width + 28, h = 32;
+  if (to) { const sy = to[1] < y ? y - h / 2 : y + h / 2, dx = to[0] - x, dy = to[1] - sy, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L; c.strokeStyle = `rgb(${col})`; c.fillStyle = `rgb(${col})`; c.lineWidth = 2.5; c.shadowColor = `rgba(${col},.9)`; c.shadowBlur = 8; c.beginPath(); c.moveTo(x, sy); c.lineTo(to[0] - ux * 8, to[1] - uy * 8); c.stroke(); c.beginPath(); c.moveTo(to[0], to[1]); c.lineTo(to[0] - ux * 10 - uy * 7, to[1] - uy * 10 + ux * 7); c.lineTo(to[0] - ux * 10 + uy * 7, to[1] - uy * 10 - ux * 7); c.closePath(); c.fill(); }
+  c.shadowColor = `rgba(${col},.9)`; c.shadowBlur = 16; rr(x - w / 2, y - h / 2, w, h, 8); const g = c.createLinearGradient(0, y - h / 2, 0, y + h / 2); g.addColorStop(0, "#ffe9a8"); g.addColorStop(1, `rgb(${col})`); c.fillStyle = g; c.fill(); c.shadowBlur = 0; c.strokeStyle = "rgba(60,25,8,.9)"; c.lineWidth = 1.5; c.stroke(); c.fillStyle = "#3a1406"; c.textAlign = "center"; c.fillText(text, x, y + 7.5); c.restore(); }
 function subNum(x, y, txt, col, a) { if (a <= 0) return; c.save(); c.globalAlpha = a; c.font = "700 30px 'Baloo 2'"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 5; c.strokeStyle = "rgba(20,10,5,.85)"; c.strokeText(txt, x, y); c.shadowColor = `rgba(${col},.8)`; c.shadowBlur = 14; c.fillStyle = `rgb(${col})`; c.fillText(txt, x, y); c.restore(); }
 function slamNum(x, y, txt, col, dt, a = 1) { if (dt < 0 || a <= 0) return; const k = clamp(dt / 0.16), sc = 1 + 1.6 * (1 - easeOut(k)); c.save(); c.globalAlpha = a * k; c.translate(x, y); c.scale(sc, sc); c.font = "800 150px 'Baloo 2'"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 9; c.strokeStyle = "rgba(20,10,5,.85)"; c.strokeText(txt, 0, 0); c.shadowColor = `rgba(${col},1)`; c.shadowBlur = 30 + 40 * (1 - k); c.fillStyle = `rgb(${col})`; c.fillText(txt, 0, 0); c.restore(); }
 function bigNum(x, y, txt, col, a) { if (a <= 0) return; c.save(); c.globalAlpha = a; c.font = "800 64px 'Baloo 2'"; c.textAlign = "center"; c.shadowColor = `rgba(${col},.8)`; c.shadowBlur = 24; c.fillStyle = `rgb(${col})`; c.fillText(txt, x, y); c.restore(); }
@@ -188,11 +196,12 @@ function scene(t) {
   const push = (t >= B(9) ? seg(t, B(9) + 0.8, E(10) + 0.8) : 0) * (1 - out);
   const plan = t >= B(7) && t < B(8) + 0.6 ? ease(seg(t, WD(7, 7), E(7))) * (1 - seg(t, B(8), B(8) + 0.6)) : 0;
   c.save(); c.translate(0, -18 * plan); c.globalAlpha = (1 - seg(t, B(16) + 0.2, B(16) + 1.2) * 0.85) * (0.55 + 0.45 * seg(t, 0, 0.5));
+  { const fa = 1 - seg(form, 0.05, 0.4); if (fa > 0) { c.save(); c.globalAlpha *= fa; rr(140, 430, 260, 230, 12); c.strokeStyle = "rgba(255,210,120,.95)"; c.shadowColor = "rgba(255,200,90,1)"; c.shadowBlur = 8; c.lineWidth = 2; c.stroke(); c.restore(); } }
   vajra(t, form, { push: push > 0 ? [270, bz + 10, push] : null }); c.restore();
   for (const h of [hk[1], hk[3] * 0.6]) if (h > 0) { c.save(); c.globalCompositeOperation = "lighter"; for (const [r, w] of [[1, 6], [0.7, 3]]) { c.strokeStyle = `rgba(255,220,140,${h * 0.8})`; c.lineWidth = w * h; c.beginPath(); c.arc(VC[0], VC[1], 40 + (1 - h) * 380 * r, 0, 7); c.stroke(); } c.restore(); }
   if (t >= WD(1, 5) - 0.1 && t < B(3)) label(380, 236, 380, 262, "अभेद्य व्यूह", seg(t, WD(1, 5) - 0.1, WD(1, 5) + 0.2), "255,200,160");
   if (t >= snap && t < B(3)) label(380, VC[1] - 60, 392, VC[1] - 60, "वज्र व्यूह", seg(t, snap, snap + 0.3), "255,225,150");
-  if (t < snap + 0.3) { const a = 1 - seg(t, snap - 0.3, snap); pill(150, 262, "कौरव", a * seg(t, 0.12, 0.3), "255,200,160"); pill(270, 418, "पांडव", a, "255,225,150"); }
+  if (t < snap + 0.3) { const a = 1 - seg(t, snap - 0.3, snap); pill(78, 322, "कौरव", a * seg(t, 0.12, 0.3), "240,150,100", [78, 282]); pill(78, 378, "पांडव", a, "245,200,90", [134, 446]); }
   // the plan: a gold arrow from the Vajra tip into the wall
   if (plan > 0) { const k = ease(seg(t, WD(7, 3), WD(7, 6) + 0.2)), y0 = 360, y1 = lerp(y0, 250, k); c.save(); c.globalCompositeOperation = "lighter"; c.strokeStyle = `rgba(255,220,140,${0.9 * (1 - seg(t, B(8), B(8) + 0.6))})`; c.lineWidth = 4; c.setLineDash([10, 7]); c.lineDashOffset = -t * 40; c.beginPath(); c.moveTo(270, y0); c.lineTo(270, y1); c.stroke(); c.setLineDash([]); c.beginPath(); c.moveTo(258, y1 + 14); c.lineTo(270, y1); c.lineTo(282, y1 + 14); c.stroke(); c.restore(); }
   // Kaurava heroes
