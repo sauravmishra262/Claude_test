@@ -244,7 +244,7 @@ function buildGL() {
   for (const m of [MB, MG, MF]) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; SC.add(m); }
 }
 const _M = new THREE.Matrix4(), _Q = new THREE.Quaternion(), _E = new THREE.Euler(), _P = new THREE.Vector3(), _S = new THREE.Vector3(), _C = new THREE.Color();
-function camSet(cx, cy, z) { const d = 3080 / z; CAM.position.set(cx, d * Math.cos(TILT), cy + d * Math.sin(TILT)); CAM.lookAt(cx, 0, cy); CAM.updateMatrixWorld(); }
+function camSet(cx, cy, z) { const d = 2450 / z; CAM.position.set(cx, d * Math.cos(TILT), cy + d * Math.sin(TILT)); CAM.lookAt(cx, 0, cy); CAM.updateMatrixWorld(); }
 function updateGL(t, cx, cy, z, sun) {
   camSet(cx, cy, z);
   SUN.position.set(cx - 820, lerp(900, 520, sun), cy - 640); SUN.target.position.set(cx, 0, cy); SUN.target.updateMatrixWorld();
@@ -444,6 +444,7 @@ function render(t) {
   if (!PROG) { const p = document.getElementById("prog"); p.innerHTML = TITLES.map(() => "<b></b>").join(""); PROG = [...p.children]; }
   let [cx, cy, z] = COVER ? [540, 935, 1.05] : camAt(t);
   if (!COVER) for (const [h0, amp] of [[MEET, 5], [STRIKE(), 11]]) { const u = (t - h0) / 0.55; if (u >= 0 && u < 1) { cx += Math.sin(t * 83) * amp * (1 - u); cy += Math.cos(t * 71) * amp * (1 - u); } }
+  if (!COVER) cy += 60 * ease(seg(t, STRIKE(), STRIKE() + 4)); // follow the fight as it rolls toward the Pandavas
   const sun = ease(seg(t, B(8) - 0.3, E(8) + 0.6));
   updateGL(t, cx, cy, z, sun);
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
