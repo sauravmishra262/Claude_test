@@ -437,7 +437,7 @@ function OV(items, lt, v) { (items || []).forEach(o => { const a = o.T !== undef
   c.restore(); }); }
 function I(n, a, b, o = {}) { return (lt, u) => {
   // a person being named: the camera glides toward them (spot items: p = person, z = extra zoom)
-  let cur = a.map((x, i) => lerp(x, b[i], u)); (o.ov || []).filter(q => q.k === "spot" && q.T !== undefined && NOW >= q.T).forEach(q => { const k = ease(clamp((NOW - q.T) / 1.4)); cur = [lerp(cur[0], q.p[0], k * 0.75), lerp(cur[1], q.p[1] - 0.05, k * 0.75), cur[2] + (q.z ?? 0.4) * k]; });
+  let cur = a.map((x, i) => lerp(x, b[i], u)); (o.ov || []).filter(q => q.k === "spot" && q.T !== undefined && NOW >= q.T && Q.get("push")).forEach(q => { const k = ease(clamp((NOW - q.T) / 1.4)); cur = [lerp(cur[0], q.p[0], k * 0.75), lerp(cur[1], q.p[1] - 0.05, k * 0.75), cur[2] + (q.z ?? 0.4) * k]; });
   const v = view(n, cur, cur, 0), sh = o.shake ? Math.max(0, 1 - lt / 0.7) * 6 : 0; c.save(); c.filter = "saturate(1.12) contrast(1.06) brightness(1.03)"; if (o.mem) c.filter = "sepia(.85) brightness(.82) contrast(1.05)"; else if (o.night) c.filter = "brightness(.72) saturate(.8)";
   // living image (lib/gita-live.js): depth parallax, halo, rays, gold sweep, depth-tested particles; plain Ken Burns with ?live=0
   const lv = window.GLIVE && !GLIVE.off ? GLIVE.draw(n, v.im, v, lt, u, { rp: (o.fx || []).includes("rays") ? o.rp : null, vert: Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]) * 1.5 && Math.abs(b[1] - a[1]) > 0.03 }) : null;
