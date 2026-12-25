@@ -104,8 +104,8 @@ const BG = document.createElement("canvas"); BG.width = 1600; BG.height = 2600; 
 const FOG = document.createElement("canvas"); FOG.width = 1200; FOG.height = 2000; { const b = FOG.getContext("2d"); b.filter = "blur(50px)"; for (let i = 0; i < 26; i++) { b.fillStyle = `rgba(120,90,60,${0.05 + rnd() * 0.07})`; b.beginPath(); b.ellipse(rnd() * 1200, rnd() * 2000, 100 + rnd() * 200, 60 + rnd() * 120, rnd() * 3, 0, 7); b.fill(); } }
 const DUST = Array.from({ length: 160 }, () => [rnd() * 1080, rnd() * 1920, rnd()]);
 // ------------------------------------------------ camera: a target per beat, eased, plus a slow drift that never stops
-const HIT = 1.45; // Kalinga elephants crash into Bhima's wing (cold open)
-function camAt(t) { const K = [[0, [225, 360, 0.86]], [0.15, [172, 425, 1.3]], [HIT, [162, 448, 1.45]], [B(1), [270, 360, 0.72]], [B(2), [270, 540, 1.0]], [WD(3, 0), [270, 395, 1.6]], [WD(3, 6), [270, 405, 1.75]],
+let HIT = 4; // Kalinga elephants crash into Bhima's wing on the spoken word 'हाथी' (cold open)
+function camAt(t) { const K = [[0, [235, 360, 0.82]], [WD(0, 4), [172, 425, 1.3]], [HIT, [162, 448, 1.42]], [B(1), [270, 360, 0.72]], [B(2), [270, 540, 1.0]], [WD(3, 0), [270, 395, 1.6]], [WD(3, 6), [270, 405, 1.75]],
     [B(4), [270, 470, 1.4]], [WD(4, 3), [150, 495, 1.35]], [WD(4, 7), [390, 495, 1.35]], [WD(4, 9), [270, 640, 1.3]], [B(5), [270, 170, 0.92]], [WD(5, 14), [270, 270, 1.35]],
     [B(6), [270, 360, 0.86]], [B(7), [165, 465, 1.5]], [B(8), [185, 450, 1.6]], [B(9), [195, 440, 1.75]], [B(10), [370, 455, 1.3]], [B(11), [355, 440, 1.3]],
     [B(12), [270, 380, 1.1]], [B(13), [170, 240, 0.95]], [B(14), [270, 400, 0.8]], [B(15), [270, 370, 0.7]], [WD(16, 3), [270, 340, 0.68]]];
@@ -118,7 +118,7 @@ function state(t) {
   const push = ease(seg(t, B(6), B(6) + 1.4)) * (1 - seg(t, B(15), B(15) + 1.2));
   const flee = ease(seg(t, WD(14, 10), E(14) + 0.6)) * (1 - ease(seg(t, WD(16, 2), WD(16, 4) + 0.4)));
   const garuda = ease(seg(t, WD(16, 3) - 0.3, WD(16, 5) + 0.7));
-  const kal = ease(seg(t, -0.7, HIT));
+  const kal = ease(seg(t, WD(0, 5), HIT));
   const efx = t < HIT ? 0 : seg(t, HIT, HIT + 0.25) * (1 - seg(t, B(1), B(1) + 1.2));
   return { t, war, push, flee, garuda, kal, efx, storm: t >= WD(14, 9) && t < B(15) + 0.6 ? 1 - seg(t, B(15), B(15) + 0.6) : 0,
     shak: seg(t, WD(7, 12), WD(7, 12) + 0.5), jump: ease(seg(t, WD(8, 6), WD(8, 13))), bhan: seg(t, WD(9, 3), WD(9, 3) + 0.5), scat: ease(seg(t, WD(9, 3), E(10))),
@@ -138,14 +138,14 @@ function heroes(S) { const t = S.t, H = [], lab = (a, b) => t >= a && t < b;
   if (t < B(12)) { H.push({ n: "शक्रदेव", x: kx(120, 162), y: ky(172, 442), side: "k", s: 0.9, show: 1 - S.shak, lab: lab(B(7), WD(7, 12) + 0.3), fall: S.shak });
     H.push({ n: "भानुमान", x: kx(98, 196), y: ky(196, 428), side: "k", s: 1.0, elephant: 1, show: 1 - S.bhan, lab: lab(B(8), WD(9, 3) + 0.3), star: lab(B(8), WD(9, 3)) ? 1 : 0, fall: S.bhan });
     for (const [x0, y0, x1, y1, d] of [[140, 190, 140, 418, -1], [160, 210, 214, 462, 1], [118, 214, 176, 476, -1]]) H.push({ x: kx(x0, x1) + d * 50 * S.scat, y: ky(y0, y1) - 60 * S.scat, side: "k", s: 0.72, elephant: 1, show: S.kal > 0 ? 1 - S.scat : 0 }); }
-  if (lab(0.3, B(1)) || lab(B(6), B(7))) H.push({ n: "कलिंग की हाथी सेना", x: kx(120, 180), y: ky(150, 405), side: "k", s: 0.01, show: 1, lab: 1, noToken: 1 });
+  if (lab(WD(0, 5), B(1)) || lab(B(6), B(7))) H.push({ n: "कलिंग की हाथी सेना", x: kx(120, 180), y: ky(150, 405), side: "k", s: 0.01, show: 1, lab: 1, noToken: 1 });
   H.push({ id: "dp", n: "द्रुपद", x: 270, y: 372 - 14 * S.push, side: "p", s: 0.95, king: 1, star: lab(WD(3, 0), WD(3, 6)) ? 1 : 0, lab: lab(WD(3, 0), B(4)) });
   H.push({ n: "कुंतिभोज", x: 246, y: 410, side: "p", s: 0.62, lab: lab(WD(3, 6), B(4)), labDx: -30 });
   H.push({ n: "शैब्य", x: 294, y: 410, side: "p", s: 0.62, lab: lab(WD(3, 6), B(4)), labDx: 26 });
   H.push({ id: "sa", n: "सात्यकि", x: 270, y: 466, side: "p", s: 0.95, star: lab(B(4), WD(4, 3)) || lab(B(12), WD(12, 8)) ? 1 : 0, lab: lab(B(4), WD(4, 3) + 0.2) || lab(B(12), B(13)) });
   let mx = 130, my = 500; if (S.jump > 0) { mx = lerp(130, 196, S.jump); my = lerp(500, 428, S.jump) - Math.sin(S.jump * Math.PI) * 60; } if (S.bmTo > 0) { mx = lerp(196, 372, S.bmTo); my = lerp(428, 472, S.bmTo); }
   if (t >= B(12)) { const k = ease(seg(t, B(12), B(12) + 1.5)); mx = lerp(372, 130, k); my = lerp(472, 500, k); }
-  H.push({ id: "bm", n: "भीम", x: mx, y: my, side: "p", s: 1.05, elephant: 1, star: lab(WD(4, 5), WD(4, 7)) || lab(0.6, B(1)) || lab(B(6), E(10) + 0.2) ? 1 : 0, lab: lab(0.3, B(1)) || lab(WD(4, 5), WD(4, 7) + 0.2) || lab(B(7), E(10) + 0.2) });
+  H.push({ id: "bm", n: "भीम", x: mx, y: my, side: "p", s: 1.05, elephant: 1, star: lab(WD(4, 5), WD(4, 7)) || lab(WD(0, 7), B(1)) || lab(B(6), E(10) + 0.2) ? 1 : 0, lab: lab(WD(0, 7), B(1)) || lab(WD(4, 5), WD(4, 7) + 0.2) || lab(B(7), E(10) + 0.2) });
   H.push({ id: "dh", n: "धृष्टद्युम्न", x: 410, y: 500, side: "p", s: 0.95, star: lab(WD(4, 7), WD(4, 9)) ? 1 : 0, lab: lab(WD(4, 7), WD(4, 9) + 0.2) || lab(B(10), E(10)) });
   H.push({ id: "ar", n: "कृष्ण · अर्जुन", x: 270, y: 585, side: "p", s: 1.15, star: lab(B(14), B(16)) || t < WD(0, 4) ? 1 : 0, lab: lab(B(14), B(15) + 0.5) });
   H.push({ id: "yu", n: "युधिष्ठिर", x: 270, y: 690, side: "p", s: 0.95, king: 1, star: lab(WD(4, 9), B(5)) ? 1 : 0, lab: lab(WD(4, 9), B(5) + 0.2) });
@@ -174,6 +174,7 @@ function token(x, y, s, e, t) { // page px; drawn on the 2x canvas
   if (!e.noFlag) { const fx = X + r * 0.9, fy = Y - r * 1.5; g.strokeStyle = "#fff"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(fx, fy + r * 0.9); g.lineTo(fx, fy); g.stroke(); g.fillStyle = e.side === "k" ? "#e8503a" : "#f0c040"; g.beginPath(); g.moveTo(fx, fy); g.lineTo(fx + r * 0.85, fy + r * 0.2); g.lineTo(fx, fy + r * 0.45); g.fill(); }
   g.restore(); }
 function render(t) {
+  HIT = WD(0, 13);
   const S = COVER ? coverState() : state(t), OY = COVER ? 520 : 430; let [cx, cy, z] = COVER ? [270, 420, 0.8] : camAt(t);
   if (!COVER && t >= HIT && t < HIT + 0.45) { const k = 1 - (t - HIT) / 0.45; cx += Math.sin(t * 90) * 7 * k; cy += Math.cos(t * 77) * 6 * k; }
   const P = (x, y) => [270 + (x - cx) * z, OY + (y - cy) * z];
@@ -250,6 +251,6 @@ function coverText(P) { document.getElementById("stage").classList.add("cover");
   for (const [n, x, y, dx, dy] of [["Kaurava Arrow", 95, 120, 0, 0], ["Senapati Bhishma", 270, 292, 82, 12], ["Raja Drupada (beak)", 270, 372, -90, 12], ["Bhima", 130, 500, 0, -14], ["Dhrishtadyumna", 410, 500, 0, -14], ["Krishna & Arjun", 270, 585, 80, 10], ["Krauncha Vyuha", 400, 690, 20, 0]]) { const p = P(x, y); h += `<div class="lab" style="left:${p[0] + dx}px;top:${p[1] + dy}px">${n}</div>`; }
   h += `<div class="cv4">Bhima Leapt onto a Kalinga War Elephant — and Bhishma's Horses Fled the Field</div><div class="cv5">महाभारत</div>`; ov.innerHTML = h; }
 window.render = render; window.READY = Promise.all([READY_TL, document.fonts.ready]);
-window.SFX = { get hits() { return [0.02, HIT, B(6), WD(7, 12), WD(9, 3), WD(12, 4), WD(14, 10), WD(16, 4)]; } };
+window.SFX = { get hits() { return [0.02, WD(0, 13), B(6), WD(7, 12), WD(9, 3), WD(12, 4), WD(14, 10), WD(16, 4)]; } };
 
 </script></body></html>
