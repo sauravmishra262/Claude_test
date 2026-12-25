@@ -208,14 +208,20 @@ function build() {
   const L = []; const X = (i, f, fn, day) => L.push([typeof i === "number" ? A(i, f) : i, fn, day]);
   const C = (a, b) => [a, b];
   // ---------- opening: the topic, then brothers, guru, God as charioteer
-  X(0, 0, HOST({ cam: [[0, 15, 30, 0, 3, -40], [0, 17, 27, 0, 3, -40]], ui: { title: HOOKS[HD] || HOOKS.o, hook: 1, nocap: 1 } }));
+  const WT = (i, k, w) => P[i].subs[k].words[w], OPEN = window.MOPEN && Q.get("open") !== "0";
+  if (OPEN) X(0, 0, MOPEN.GLOBEMAP({ globeOnly: S(1) - 0.1, from: [30, 20], lat: 22, ui: { title: HOOKS[HD] || HOOKS.o, hook: 1, nocap: 1 } }));
+  else X(0, 0, HOST({ cam: [[0, 15, 30, 0, 3, -40], [0, 17, 27, 0, 3, -40]], ui: { title: HOOKS[HD] || HOOKS.o, hook: 1, nocap: 1 } }));
   X(1, 0, I(19, [0.5, 0.45, 1.15], [0.5, 0.4, 1.35], { fx: ["dust"], card: ["भाई बनाम भाई", "भीम · दुर्योधन"] }));
   X(2, 0, I(21, [0.5, 0.4, 1.1], [0.55, 0.35, 1.3], { fx: ["dust"], card: ["शिष्य बनाम गुरु", "अर्जुन · भीष्म"] }));
   X(3, 0, I(18, [0.2, 0.25, 2.2], [0.18, 0.22, 2.6], { fx: ["spark"], card: ["सारथी", "श्रीकृष्ण"] }));
   X(4, 0, GRID({}));
   X(5, 0, M(3, { cam: "wide", fl: { k: [0, -34], p: [-21, 10] } }), 0);
   X(5, 0.55, I(4, [0.5, 0.4, 1.1], [0.5, 0.3, 1.35], { fx: ["spark"] }));
-  X(6, 0, HOST({ cam: [[-8, 24, 4, 0, 0, -56], [6, 22, 0, 0, 0, -56]], tags: [[0, -62, 10, "कौरव<small>11 अक्षौहिणी</small>", "big k"]] }));
+  // the Bharat map zooms to Kurukshetra (kept in frame), then both capitals send their armies to it
+  if (OPEN) { const t0 = WT(5, 3, 1) - 0.1, rel = t => t - t0; L.push([t0, MOPEN.MAPV({ cam: [[80.5, 24, 33], [77.3, 29.1, 7]], camT: rel(WT(6, 0, 0)) - 0.1, anchor: "K",
+    pins: [{ id: "K", at: rel(WT(6, 0, 0)) - 0.2 }, { id: "H", at: rel(WT(6, 0, 0)) + 0.3 }, { id: "I", at: rel(WT(6, 0, 0)) + 0.55 }], lines: [["H", "K", rel(WT(6, 0, 0)) + 0.5, 0.9], ["I", "K", rel(WT(6, 0, 0)) + 0.75, 0.9]],
+    ui: { card: "<i>युद्ध का मैदान</i><br>कुरुक्षेत्र, हरियाणा" } })]); L.push([WT(6, 1, 0) - 0.1, HOST({ cam: [[-8, 24, 4, 0, 0, -56], [6, 22, 0, 0, 0, -56]], tags: [[0, -62, 10, "कौरव<small>11 अक्षौहिणी</small>", "big k"]] })]);
+  } else X(6, 0, HOST({ cam: [[-8, 24, 4, 0, 0, -56], [6, 22, 0, 0, 0, -56]], tags: [[0, -62, 10, "कौरव<small>11 अक्षौहिणी</small>", "big k"]] }));
   X(7, 0, HOST({ cam: [[8, 26, 22, 0, 0, -26], [-4, 24, 20, 0, 0, -26]], tags: [[0, -14, 4, "पांडव<small>सिर्फ़ 7 अक्षौहिणी</small>", "big p"]] }));
   X(8, 0, I(21, [0.78, 0.35, 2.2], [0.78, 0.3, 2.5], { fx: ["dust"], card: ["कौरव सेनापति", "पितामह भीष्म"] }));
   X(9, 0, HOST({ cam: [[4, 20, 18, 0, 0, -22], [0, 19, 16, 0, 0, -22]], beacons: [{ x: 0, z: -12, c: "p", label: "धृष्टद्युम्न<small>पांडव सेनापति</small>", h: 7 }] }));
@@ -493,5 +499,5 @@ function render(t) {
   const tl = $("title"); tl.classList.toggle("hk", !!o.hook); if (o.hook) { tl.style.setProperty("--sh", (((lt * 0.5) % 1.4) * 140 - 60) + "%"); tl.style.setProperty("--gl", (6 + 6 * Math.sin(lt * 3)) + "px"); }
   $("stamp").innerHTML = o.stamp ? `<span>${o.stamp}</span>` : ""; }
 window.render = render;
-window.READY = Promise.all([document.fonts.ready, loadImgs, loadTL]).then(build);
+window.READY = Promise.all([document.fonts.ready, loadImgs, loadTL, window.MOPEN ? MOPEN.ready : 0, window.GGLOBE ? GGLOBE.ready : 0]).then(build);
 })();
