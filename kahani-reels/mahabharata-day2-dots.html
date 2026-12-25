@@ -105,7 +105,7 @@ const FOG = document.createElement("canvas"); FOG.width = 1200; FOG.height = 200
 const DUST = Array.from({ length: 160 }, () => [rnd() * 1080, rnd() * 1920, rnd()]);
 // ------------------------------------------------ camera: a target per beat, eased, plus a slow drift that never stops
 let HIT = 4; // Kalinga elephants crash into Bhima's wing on the spoken word 'हाथी' (cold open)
-function camAt(t) { const K = [[0, [235, 360, 0.82]], [WD(0, 4), [172, 425, 1.3]], [HIT, [162, 448, 1.42]], [B(1), [270, 360, 0.72]], [B(2), [270, 540, 1.0]], [WD(3, 0), [270, 395, 1.6]], [WD(3, 6), [270, 405, 1.75]],
+function camAt(t) { const K = [[0, [270, 360, 0.72]], [B(2), [270, 540, 1.0]], [WD(3, 0), [270, 395, 1.6]], [WD(3, 6), [270, 405, 1.75]],
     [B(4), [270, 470, 1.4]], [WD(4, 3), [150, 495, 1.35]], [WD(4, 7), [390, 495, 1.35]], [WD(4, 9), [270, 640, 1.3]], [B(5), [270, 170, 0.92]], [WD(5, 14), [270, 270, 1.35]],
     [B(6), [270, 360, 0.86]], [B(7), [165, 465, 1.5]], [B(8), [185, 450, 1.6]], [B(9), [195, 440, 1.75]], [B(10), [370, 455, 1.3]], [B(11), [355, 440, 1.3]],
     [B(12), [270, 380, 1.1]], [B(13), [170, 240, 0.95]], [B(14), [270, 400, 0.8]], [B(15), [270, 370, 0.7]], [WD(16, 3), [270, 340, 0.68]]];
@@ -118,8 +118,8 @@ function state(t) {
   const push = ease(seg(t, B(6), B(6) + 1.4)) * (1 - seg(t, B(15), B(15) + 1.2));
   const flee = ease(seg(t, WD(14, 10), E(14) + 0.6)) * (1 - ease(seg(t, WD(16, 2), WD(16, 4) + 0.4)));
   const garuda = ease(seg(t, WD(16, 3) - 0.3, WD(16, 5) + 0.7));
-  const kal = ease(seg(t, WD(0, 5), HIT));
-  const efx = t < HIT ? 0 : seg(t, HIT, HIT + 0.25) * (1 - seg(t, B(1), B(1) + 1.2));
+  const kal = ease(seg(t, B(6) + 0.3, B(7)));
+  const efx = 0;
   return { t, war, push, flee, garuda, kal, efx, storm: t >= WD(14, 9) && t < B(15) + 0.6 ? 1 - seg(t, B(15), B(15) + 0.6) : 0,
     shak: seg(t, WD(7, 12), WD(7, 12) + 0.5), jump: ease(seg(t, WD(8, 6), WD(8, 13))), bhan: seg(t, WD(9, 3), WD(9, 3) + 0.5), scat: ease(seg(t, WD(9, 3), E(10))),
     drona: t < B(10) ? 0 : ease(seg(t, B(10), WD(10, 3))) * (1 - ease(seg(t, WD(10, 9), E(10) + 0.4))), bmTo: ease(seg(t, WD(10, 7), WD(10, 10))),
@@ -174,8 +174,10 @@ function token(x, y, s, e, t) { // page px; drawn on the 2x canvas
   if (!e.noFlag) { const fx = X + r * 0.9, fy = Y - r * 1.5; g.strokeStyle = "#fff"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(fx, fy + r * 0.9); g.lineTo(fx, fy); g.stroke(); g.fillStyle = e.side === "k" ? "#e8503a" : "#f0c040"; g.beginPath(); g.moveTo(fx, fy); g.lineTo(fx + r * 0.85, fy + r * 0.2); g.lineTo(fx, fy + r * 0.45); g.fill(); }
   g.restore(); }
 function render(t) {
-  HIT = WD(0, 13);
-  const S = COVER ? coverState() : state(t), OY = COVER ? 520 : 430; let [cx, cy, z] = COVER ? [270, 420, 0.8] : camAt(t);
+  HIT = -99;
+  // cold open = flash-forward: the hook line plays the Bhima vs Kalinga fight (lines 8-9), then cuts back to the arrangement
+  const te = !COVER && t < B(1) ? lerp(WD(8, 4) - 0.3, WD(9, 3) + 0.8, t / (B(1) - 0.05)) : t;
+  const S = COVER ? coverState() : state(te), OY = COVER ? 520 : 430; let [cx, cy, z] = COVER ? [270, 420, 0.8] : camAt(te);
   if (!COVER && t >= HIT && t < HIT + 0.45) { const k = 1 - (t - HIT) / 0.45; cx += Math.sin(t * 90) * 7 * k; cy += Math.cos(t * 77) * 6 * k; }
   const P = (x, y) => [270 + (x - cx) * z, OY + (y - cy) * z];
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
@@ -215,6 +217,7 @@ function render(t) {
   if (t >= B(6) && t < B(6) + 2.6) { const c = P(270, 330); for (const d of [0, 0.35, 0.7]) { const k = clamp(seg(t, B(6), B(6) + 2.2) - d * 0.3); if (k <= 0) continue; g.strokeStyle = `rgba(255,246,228,${0.9 * (1 - k)})`; g.lineWidth = 2.2; g.beginPath(); g.arc(c[0] * 2, c[1] * 2, (20 + k * 210) * z * 2, 0, 7); g.stroke(); } }
   if (!COVER && t >= HIT && t < HIT + 1.6) { const c = P(165, 452); for (const d of [0, 0.25, 0.5]) { const k = clamp(seg(t, HIT, HIT + 1.2) - d * 0.35); if (k <= 0) continue; g.strokeStyle = `rgba(255,236,210,${0.95 * (1 - k)})`; g.lineWidth = 3; g.beginPath(); g.arc(c[0] * 2, c[1] * 2, (14 + 110 * k) * 2 * z, 0, 7); g.stroke(); }
     const f = 1 - seg(t, HIT, HIT + 0.35); if (f > 0) { const gr = g.createRadialGradient(c[0] * 2, c[1] * 2, 0, c[0] * 2, c[1] * 2, 520); gr.addColorStop(0, `rgba(255,220,160,${0.55 * f})`); gr.addColorStop(1, 'rgba(255,200,140,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); } }
+  if (!COVER && t >= B(1) && t < B(1) + 0.3) { g.fillStyle = `rgba(255,236,205,${0.75 * (1 - (t - B(1)) / 0.3)})`; g.fillRect(0, 0, 1080, 1920); }
   // heroes
   const H = heroes(S); for (const e of H) { if (e.noToken || (e.show ?? 1) <= 0.01) continue; const p = P(e.x, e.y); if (p[0] < -40 || p[0] > 580 || p[1] < -40 || p[1] > 1000) continue;
     g.save(); if (e.spin) { g.translate(p[0] * 2, p[1] * 2); g.rotate(e.spin * 12); g.translate(-p[0] * 2, -p[1] * 2); } token(p[0], p[1], e.s * Math.min(1.25, 0.55 + 0.45 * z), e, t); g.restore();
@@ -251,6 +254,6 @@ function coverText(P) { document.getElementById("stage").classList.add("cover");
   for (const [n, x, y, dx, dy] of [["Kaurava Arrow", 95, 120, 0, 0], ["Senapati Bhishma", 270, 292, 82, 12], ["Raja Drupada (beak)", 270, 372, -90, 12], ["Bhima", 130, 500, 0, -14], ["Dhrishtadyumna", 410, 500, 0, -14], ["Krishna & Arjun", 270, 585, 80, 10], ["Krauncha Vyuha", 400, 690, 20, 0]]) { const p = P(x, y); h += `<div class="lab" style="left:${p[0] + dx}px;top:${p[1] + dy}px">${n}</div>`; }
   h += `<div class="cv4">Bhima Leapt onto a Kalinga War Elephant — and Bhishma's Horses Fled the Field</div><div class="cv5">महाभारत</div>`; ov.innerHTML = h; }
 window.render = render; window.READY = Promise.all([READY_TL, document.fonts.ready]);
-window.SFX = { get hits() { return [0.02, WD(0, 13), B(6), WD(7, 12), WD(9, 3), WD(12, 4), WD(14, 10), WD(16, 4)]; } };
+window.SFX = { get hits() { return [0.02, (WD(9, 3) - WD(8, 4) + 0.3) / (WD(9, 3) - WD(8, 4) + 1.1) * (B(1) - 0.05), B(1), B(6), WD(7, 12), WD(9, 3), WD(12, 4), WD(14, 10), WD(16, 4)]; } };
 
 </script></body></html>
