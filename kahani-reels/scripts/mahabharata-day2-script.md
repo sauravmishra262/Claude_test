@@ -2,35 +2,36 @@
 
 Same look as `mahabharata-day1-dots.html`. The story follows the beats of the owner's reference 4 (formation part by part, a named duel with a lesser-known hero, quick pairs, the opening the hero was waiting for, his power moment, a cliffhanger, the next part's title) with our own facts and lines.
 
-Owner: start with this day only, no mention of who won yesterday.
+Owner: the Kaurava army is shown and named as an arrow (the text gives no name for day 2, so the script says 'बाण के आकार में', a shape, not a traditional vyuha name). Owner: start with this day only, no mention of who won yesterday.
 
 **Voice style (one line):** Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dramatic but clear.
 
-**Script (record as one file, 16 lines, about 60 s):**
+**Script (record as one file, 17 lines, about 62 s):**
 
 1. महाभारत का दूसरा दिन, और आज पांडव मैदान में उतरे एक विशाल सारस बनकर।
 2. ये था अर्जुन का क्रौंच व्यूह, पांडवों की पूरी सेना एक पक्षी के आकार में।
 3. चोंच पर राजा द्रुपद, और दोनों आँखों में कुंतिभोज और शैब्य।
 4. गले में सात्यकि, पंखों पर भीम और धृष्टद्युम्न, और पूँछ पर युधिष्ठिर।
-5. सामने भीष्म की विशाल सेना, और दुर्योधन ने भीम पर छोड़ दी कलिंग की हाथी सेना।
-6. शंखनाद हुआ, और क्रौंच ने अपनी चोंच सीधे कौरवों में घुसा दी।
-7. कलिंग का राजकुमार शक्रदेव भीम के सामने आया, और भीम की गदा से वहीं गिर पड़ा।
-8. फिर हाथी पर आया भानुमान, और भीम छलाँग लगाकर सीधे उसके हाथी पर चढ़ गए।
-9. तलवार का एक वार, और कलिंग का दूसरा राजकुमार भी नीचे।
-10. उधर द्रोण ने धृष्टद्युम्न को घेर लिया, और भीम ने आकर उसे बचाया।
-11. अभिमन्यु भिड़ गया दुर्योधन के बेटे लक्ष्मण से, बेटे को बचाने खुद दुर्योधन दौड़ा।
-12. तभी सात्यकि का एक तीर, और भीष्म का सारथी गिर गया।
-13. बेकाबू घोड़े भीष्म के रथ को मैदान से दूर भगा ले गए।
-14. यही वो मौका था जिसका अर्जुन इंतज़ार कर रहे थे। गांडीव से ऐसी बारिश हुई कि कौरव सेना भाग खड़ी हुई।
-15. दूसरे दिन, क्रौंच जीत गया।
-16. पर कल भीष्म लाएँगे गरुड़ व्यूह। क्या गरुड़ इस क्रौंच को निगल जाएगा?
+5. सामने भीष्म ने कौरवों को खड़ा किया एक विशाल बाण के आकार में, और नोक पर खुद भीष्म।
+6. और दुर्योधन ने भीम पर छोड़ दी कलिंग की हाथी सेना।
+7. शंखनाद हुआ, और क्रौंच ने अपनी चोंच सीधे कौरवों में घुसा दी।
+8. कलिंग का राजकुमार शक्रदेव भीम के सामने आया, और भीम की गदा से वहीं गिर पड़ा।
+9. फिर हाथी पर आया भानुमान, और भीम छलाँग लगाकर सीधे उसके हाथी पर चढ़ गए।
+10. तलवार का एक वार, और कलिंग का दूसरा राजकुमार भी नीचे।
+11. उधर द्रोण ने धृष्टद्युम्न को घेर लिया, और भीम ने आकर उसे बचाया।
+12. अभिमन्यु भिड़ गया दुर्योधन के बेटे लक्ष्मण से, बेटे को बचाने खुद दुर्योधन दौड़ा।
+13. तभी सात्यकि का एक तीर, और भीष्म का सारथी गिर गया।
+14. बेकाबू घोड़े भीष्म के रथ को मैदान से दूर भगा ले गए।
+15. यही वो मौका था जिसका अर्जुन इंतज़ार कर रहे थे। गांडीव से ऐसी बारिश हुई कि कौरव सेना भाग खड़ी हुई।
+16. दूसरे दिन, क्रौंच जीत गया।
+17. पर कल भीष्म लाएँगे गरुड़ व्यूह। क्या गरुड़ इस क्रौंच को निगल जाएगा?
 
 **Picture plan (same engine, same text system):**
 | Line | Picture | Scene title |
 |---|---|---|
 | 1 | Gold dots fly together into a big crane (beak up); the copper Kaurava army waits above; Arjuna's sun light | महाभारत · दूसरा दिन |
 | 2–4 | Camera walks the crane: beak Drupada, eyes Kuntibhoja + Shaibya, neck Satyaki, wings Bhima + Dhrishtadyumna, tail Yudhishthira (pill on each) | पांडव · क्रौंच व्यूह |
-| 5 | Pull up to Bhishma's army, Bhishma's red light; a block of Kalinga elephant tokens moves out towards Bhima's wing | कौरव · कलिंग की हाथी सेना |
+| 5–6 | Pull up to the Kaurava army standing as a huge arrow pointing down at the crane, Bhishma's red light at the tip; then a block of Kalinga elephant tokens moves out towards Bhima's wing | कौरव · बाण के आकार में |
 | 6 | Conch rings; the crane's beak pushes into the Kaurava front | शंखनाद · युद्ध शुरू |
 | 7–9 | Zoom to Bhima's wing: Shakradeva's token falls; Bhanuman's elephant token, Bhima's light jumps onto it, it falls; Kalinga elephants scatter | भीम बनाम कलिंग |
 | 10–11 | Quick pairs: Drona vs Dhrishtadyumna (Bhima's light arrives), Abhimanyu vs Lakshmana (Duryodhana's token rushes in) | हर ओर द्वंद्व |
