@@ -112,8 +112,8 @@ function fallenSprite(base, dark) { const c = document.createElement("canvas"); 
   x.fillStyle = dark; x.beginPath(); x.ellipse(20, 29, 11, 5.5, 0.2, 0, 7); x.fill(); x.fillStyle = base; x.globalAlpha = 0.6; x.beginPath(); x.ellipse(19, 28, 9, 4, 0.2, 0, 7); x.fill();
   x.globalAlpha = 1; x.fillStyle = "#6a5a40"; x.beginPath(); x.arc(32, 31, 4, 0, 7); x.fill(); return c; }
 const ARMY = {
-  K: { col: ["#c0442e", "#b33a28", "#cc5236", "#a8331f", "#d25a3c"], light: "#ff9a78", dark: "#5e160c", helm: ["#c9b27a", "#b8a070", "#d8c290"], flag: "#d2261c", ui: "#e0463a" },
-  P: { col: ["#2b9c8c", "#25897c", "#33a898", "#1f7c70", "#3ab4a2"], light: "#9ff2e2", dark: "#0b3a34", helm: ["#d8d2c0", "#c8c0aa", "#e8e2d0"], flag: "#1fbfa8", ui: "#34d3bf" } };
+  K: { col: ["#d8472c", "#c93c24", "#e25634", "#bf3420", "#ea6040"], light: "#ffb898", dark: "#5e160c", helm: ["#c9b27a", "#b8a070", "#d8c290"], flag: "#d2261c", ui: "#e0463a" },
+  P: { col: ["#22b09c", "#1c9c8a", "#2ebfa9", "#178c7a", "#36ccb6"], light: "#b8fff0", dark: "#0b3a34", helm: ["#d8d2c0", "#c8c0aa", "#e8e2d0"], flag: "#1fbfa8", ui: "#34d3bf" } };
 for (const k in ARMY) { const A = ARMY[k]; A.spr = []; for (let i = 0; i < 10; i++) A.spr.push(soldierSprite(A.col[i % 5], A.light, A.dark, A.helm[i % 3], i % 3 !== 2)); A.dead = fallenSprite(A.col[0], A.dark); }
 
 // ---------- armies ----------
@@ -320,7 +320,7 @@ function render(t) {
   g.drawImage(GR, GX0, GY0);
   const vx0 = cx - 560 / z, vx1 = cx + 560 / z, vy0 = cy - 990 / z, vy1 = cy + 990 / z;
   // fallen first, then the living, back to front
-  const sw = 14.5, sh = sw * 56 / 44;
+  const sw = 18.5, sh = sw * 56 / 44;
   for (const s of SOL) if (t >= s.dieT) { const [x, y] = solPos(s, s.dieT); if (x < vx0 || x > vx1 || y < vy0 || y > vy1) continue; g.drawImage(ARMY[s.a].dead, x - sw * 0.45, y - sh * 0.55, sw, sh); }
   const flags = [];
   // dust trails behind soldiers that are on the move (like the streaks in the reference), drawn under the army
@@ -330,7 +330,7 @@ function render(t) {
   if (anyMove) { g.lineCap = "round"; g.lineWidth = 2.6; g.strokeStyle = "rgba(120,40,24,.14)"; g.stroke(ST.K); g.strokeStyle = "rgba(20,90,80,.14)"; g.stroke(ST.P); }
   for (const s of SOL) { if (t >= s.dieT) continue; const [x, y] = solPos(s, t); if (x < vx0 || x > vx1 || y < vy0 || y > vy1) continue;
     g.drawImage(ARMY[s.a].spr[s.v], x - sw * 0.45, y - sh * 0.55, sw, sh); if (s.flag) flags.push([x, y, s]); }
-  for (const [x, y, s] of flags) flag(x + 1, y - 4, ARMY[s.a].flag, t, s.ph);
+  for (const [x, y, s] of flags) flag(x + 1, y - 5, ARMY[s.a].flag, t, s.ph, 21, 11);
   // heroes
   const labs = [];
   for (const h of HEROES) { const dT = h.dieT ? h.dieT() : 1e9; const [x, y] = h.at(Math.min(t, dT + 0.2));
