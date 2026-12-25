@@ -119,9 +119,9 @@ const BLK = [
   ["K", 1, 70, 600, 300, 742], ["K", 1, 316, 600, 532, 742], ["K", 1, 548, 600, 764, 742], ["K", 1, 780, 600, 1010, 742],
   ["K", 2, 60, 490, 250, 578], ["K", 2, 830, 490, 1020, 578], ["K", 2, 430, 505, 650, 582],
   // the Pandavas are visibly fewer (15 lakh vs 24 lakh): a narrower, shallower army
-  ["P", 0, 210, 1060, 424, 1095], ["P", 0, 434, 1060, 646, 1095], ["P", 0, 656, 1060, 870, 1095],
-  ["P", 1, 210, 1112, 424, 1200], ["P", 1, 434, 1112, 646, 1200], ["P", 1, 656, 1112, 870, 1200],
-  ["P", 2, 450, 1228, 630, 1290]];
+  ["P", 0, 140, 1060, 330, 1095], ["P", 0, 342, 1060, 532, 1095], ["P", 0, 548, 1060, 738, 1095], ["P", 0, 750, 1060, 940, 1095],
+  ["P", 1, 140, 1112, 330, 1215], ["P", 1, 342, 1112, 532, 1215], ["P", 1, 548, 1112, 738, 1215], ["P", 1, 750, 1112, 940, 1215],
+  ["P", 2, 170, 1238, 320, 1300], ["P", 2, 450, 1238, 630, 1310], ["P", 2, 760, 1238, 910, 1300]];
 const SOL = []; // [x0,y0,army,grp,front(0..1),variant,phase,dieT,flag]
 const STEP = 6.9;
 for (const [a, grp, x0, y0, x1, y1] of BLK) { let r = 0; for (let y = y0; y <= y1; y += STEP * 0.87, r++) for (let x = x0 + (r & 1 ? STEP / 2 : 0); x <= x1; x += STEP) {
@@ -220,7 +220,7 @@ function armyTag(x, y, a, b, col, al) { g.save(); g.globalAlpha = al; g.font = '
 const ARW = Array.from({ length: 90 }, () => [rnd(), rnd(), rnd(), rnd(), rnd()]);
 function arrows(t) { const w = warAmt(t); const n = Math.round(ARW.length * Math.max(w, 0.3));
   g.lineCap = "round";
-  for (let i = 0; i < n; i++) { const [a, b, c, d, e] = ARW[i]; const p = (t * (0.9 + c * 0.6) + d) % 1, up = e < 0.45; const x0 = (up ? 220 + a * 640 : 90 + a * 900), x1 = x0 + (b - 0.5) * 160;
+  for (let i = 0; i < n; i++) { const [a, b, c, d, e] = ARW[i]; const p = (t * (0.9 + c * 0.6) + d) % 1, up = e < 0.45; const x0 = (up ? 160 + a * 760 : 90 + a * 900), x1 = x0 + (b - 0.5) * 160;
     const s0 = up ? 1060 - advP(t) + retreat(t) : 800 + advK(t), s1 = up ? 790 + advK(t) : 1080 - advP(t) + retreat(t) + 20;
     const x = lerp(x0, x1, p), y = lerp(s0, s1, p) - Math.sin(p * Math.PI) * 50, px = lerp(x0, x1, p - 0.06), py = lerp(s0, s1, p - 0.06) - Math.sin((p - 0.06) * Math.PI) * 50;
     g.strokeStyle = up ? "rgba(190,255,240,.75)" : "rgba(255,228,190,.75)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(px, py); g.lineTo(x, y); g.stroke(); }
@@ -295,6 +295,7 @@ function hud(t) {
   document.getElementById("sub").innerHTML = html; }
 
 window.render = render;
+window.COUNTS = () => ["K","P"].map(a => SOL.filter(s => s.a === a).length);
 window.READY = Promise.all([READY_TL, document.fonts.ready, document.fonts.load('800 27px "Baloo 2"')]).then(() => { buildGround(); assignDeaths(); setupHeroes(); render(0); });
 if (!navigator.webdriver) READY.then(() => { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; loop(); });
 </script></body></html>
