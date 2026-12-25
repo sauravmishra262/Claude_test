@@ -231,7 +231,7 @@ function GFIELD(o = {}) { return (lt, u) => { camAt(o.cam, u); plain(lt); const 
       beacon(CX, cz, COL.g, 1, 30); glow(pc.x, pc.y - pc.k * 3, Math.max(40, pc.k * 9), "rgba(255,236,170,A)", 0.7); (SV ? chariotSide : chariotIcon)(pc.x, pc.y, pc.k, lt); } }] : []]);
   tiltShift(0.2, 0.9, 2); dust(lt, 30); GR.grade({ warm: 0.3 }); finishV(0.55); FX.mote(lt);
   if (o.boom) { const f = Math.max(0, 1 - lt / 0.6); if (f) { c.fillStyle = `rgba(255,240,200,${0.6 * f})`; c.fillRect(0, 0, W, H); } }
-  return Object.assign({}, o.ui || {}); }; }
+  OV(o.ov, lt, null); return Object.assign({}, o.ui || {}); }; }
 function HOST(o = {}) { return (lt, u) => { camAt(o.cam || [[0, 15, 30, 0, 3, -40], [0, 17, 30, 0, 3, -40]], u); plain(lt); const hy = proj(0, 0, -400).y;
   GR.sky(lt, hy, Object.assign({ sx: W * 0.5, sy: hy - 6 }, MOOD[o.mood || "day"])); GR.hills(hy, lt, MOOD[o.mood || "day"]);
   GR.farHost(hy, proj(0, 0, -92).y, K, { rows: 16, s0: 0.8, s1: 5, banners: 60, t: lt }); GR.dustCols(lt, hy, 5);
@@ -299,6 +299,50 @@ const FX = {
     c.save(); c.globalCompositeOperation = "lighter"; const g = c.createLinearGradient(x, y, x - Math.cos(an) * 220, y - Math.sin(an) * 220); g.addColorStop(0, "rgba(255,240,200,1)"); g.addColorStop(1, "rgba(255,170,60,0)");
     c.strokeStyle = g; c.lineWidth = 5; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y); c.lineTo(x - Math.cos(an) * 220, y - Math.sin(an) * 220); c.stroke(); c.restore(); glow(x, y, 36, "rgba(255,230,160,A)", 0.9); },
 };
+// ---------------------------------------------------------------- animated overlays on the AI images (owner: "images look blank: no boxes, text, animation")
+// Each adds something the voice doesn't already show; all stay off faces (positions set by hand) and away from the caption / chapter box.
+// o.ov: [{ k, at (s into the shot), dur, ... }]. k: tag (name on a leader line to a person), ring (gold circle round an object + label),
+// fact (info box top-left/top-right: icon, title, line), loc (place chip with a pin), stamp (big gold word that lands with a flash), ask (open-loop "?" box)
+const OVF = "'Baloo 2'", OVS = 1.4;
+function rr(x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+function ovText(t, x, y, size, col, wgt = 800, al = "left") { c.font = `${wgt} ${size}px ${OVF}`; c.textAlign = al; c.textBaseline = "alphabetic"; c.lineJoin = "round"; c.strokeStyle = "rgba(30,10,2,.85)"; c.lineWidth = size * 0.16; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); }
+function OV(items, lt, v) { (items || []).forEach(o => { const a = lt - (o.at || 0), d = o.dur || 4.5; if (a < 0 || a > d) return; const kin = clamp(a / 0.45), kout = clamp((d - a) / 0.4), al = Math.min(kin, kout), e = 1 - Math.pow(1 - kin, 3);
+  c.save(); c.globalAlpha = al;
+  if (o.k === "tag") { const [px, py] = sp(v, o.p[0], o.p[1]), lx = px + o.dx, ly = py + o.dy, ln = clamp(a / 0.35);
+    glow(px, py, 14, "rgba(255,220,140,A)", 0.8); c.fillStyle = "#fff4d0"; c.beginPath(); c.arc(px, py, 3.5 + Math.sin(lt * 5) * 0.6, 0, 7); c.fill();
+    c.strokeStyle = "rgba(255,226,150,.95)"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(px, py); c.lineTo(lerp(px, lx, ln), lerp(py, ly, ln)); c.stroke();
+    if (ln >= 1) { const k2 = clamp((a - 0.35) / 0.3); c.font = `800 19px ${OVF}`; const w1 = c.measureText(o.txt).width; c.font = `600 12px ${OVF}`; const w2 = o.sub ? c.measureText(o.sub).width : 0, w = Math.max(w1, w2) + 22, h = o.sub ? 46 : 30, bx = o.dx < 0 ? lx - w : lx, by = ly - h / 2;
+      c.translate(lx, ly); c.scale(OVS, OVS); c.translate(-lx, -ly);
+      c.globalAlpha = al * k2; c.fillStyle = "rgba(36,14,4,.78)"; rr(bx, by, w, h, 8); c.fill(); c.strokeStyle = "#e8b84a"; c.lineWidth = 1.4; c.stroke();
+      c.fillStyle = "#e8b84a"; c.fillRect(o.dx < 0 ? bx + w - 4 : bx, by + 6, 4, h - 12);
+      ovText(o.txt, bx + 11, by + 22, 19, "#ffe7a6"); if (o.sub) { c.font = `600 12px ${OVF}`; c.fillStyle = "#f3dcc0"; c.textAlign = "left"; c.fillText(o.sub, bx + 11, by + 39); } } }
+  if (o.k === "ring") { const [px, py] = sp(v, o.p[0], o.p[1]), r = o.r || 40, sw = clamp(a / 0.6);
+    glow(px, py, r * 1.4, "rgba(255,210,120,A)", 0.25 * (0.7 + 0.3 * Math.sin(lt * 4)));
+    c.strokeStyle = "#ffd970"; c.lineWidth = 2.6; c.shadowColor = "rgba(255,200,90,.9)"; c.shadowBlur = 10; c.beginPath(); c.ellipse(px, py, r, r * (o.ry || 0.8), -0.2, -Math.PI / 2, -Math.PI / 2 + sw * Math.PI * 2); c.stroke(); c.shadowBlur = 0;
+    if (o.txt && sw >= 1) { const lx = px + (o.dx || r + 18), ly = py + (o.dy || -r * 0.6); c.globalAlpha = al * clamp((a - 0.6) / 0.3); ovText(o.txt, lx, ly, o.size || 30, "#ffe08a", 800, o.dx < 0 ? "right" : "left");
+      if (o.sub) { c.font = `700 17px ${OVF}`; c.fillStyle = "#fff0d8"; c.textAlign = o.dx < 0 ? "right" : "left"; c.strokeStyle = "rgba(30,10,2,.85)"; c.lineWidth = 4; c.strokeText(o.sub, lx, ly + 23); c.fillText(o.sub, lx, ly + 23); } } }
+  if (o.k === "fact") { const w = o.w || 250, h = o.body2 ? 92 : 74, ax = o.pos === "tr" ? W - 16 : 16; c.translate(ax, 16); c.scale(OVS, OVS); c.translate(-ax, -16);
+    const x = o.pos === "tr" ? W - w - 16 + (1 - e) * 40 : 16 - (1 - e) * 40, y = 16;
+    c.fillStyle = "rgba(34,12,4,.8)"; rr(x, y, w, h, 12); c.fill(); c.strokeStyle = "rgba(232,184,74,.9)"; c.lineWidth = 1.5; c.stroke();
+    const sx = x + ((lt * 90) % (w + 120)) - 60; c.save(); rr(x, y, w, h, 12); c.clip(); const g = c.createLinearGradient(sx - 40, 0, sx + 40, 0); g.addColorStop(0, "rgba(255,230,160,0)"); g.addColorStop(0.5, "rgba(255,230,160,.12)"); g.addColorStop(1, "rgba(255,230,160,0)"); c.fillStyle = g; c.fillRect(x, y, w, h); c.restore();
+    c.fillStyle = "#e8b84a"; c.beginPath(); c.arc(x + 30, y + 30, 18, 0, 7); c.fill(); c.font = `800 22px ${OVF}`; c.textAlign = "center"; c.fillStyle = "#3a1404"; c.fillText(o.icon || "!", x + 30, y + 38);
+    c.font = `800 13px ${OVF}`; c.textAlign = "left"; c.fillStyle = "#e8b84a"; c.fillText(o.head || "क्या आप जानते हैं?", x + 58, y + 22);
+    ovText(o.title, x + 58, y + 45, 20, "#fff1cc"); c.font = `600 13px ${OVF}`; c.fillStyle = "#f0dcc4"; c.textAlign = "left"; c.fillText(o.body || "", x + 14, y + 66); if (o.body2) c.fillText(o.body2, x + 14, y + 83); }
+  if (o.k === "loc") { c.translate(16, 16); c.scale(OVS, OVS); c.translate(-16, -16); c.font = `800 18px ${OVF}`; const w = c.measureText(o.txt).width + 52, x = 16 - (1 - e) * 30, y = 16;
+    c.fillStyle = "rgba(34,12,4,.78)"; rr(x, y, w, 34, 17); c.fill(); c.strokeStyle = "#e8b84a"; c.lineWidth = 1.4; c.stroke();
+    c.fillStyle = "#e0302a"; c.beginPath(); c.arc(x + 20, y + 14, 7, Math.PI, 0); c.lineTo(x + 20, y + 27); c.closePath(); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.arc(x + 20, y + 14, 2.6, 0, 7); c.fill();
+    ovText(o.txt, x + 36, y + 24, 18, "#ffe7a6"); }
+  if (o.k === "stamp") { const k = clamp(a / 0.18), sc = 1 + (1 - k) * 1.4, x = o.x || W / 2, y = o.y || H * 0.3;
+    if (a < 0.4) glow(x, y, 220 * (1 - a / 0.4) + 40, "rgba(255,230,160,A)", 0.5 * (1 - a / 0.4));
+    c.translate(x, y); c.scale(sc, sc); c.globalAlpha = al * k; c.shadowColor = "rgba(255,190,80,.8)"; c.shadowBlur = 18;
+    const g = c.createLinearGradient(0, -(o.size || 54), 0, 6); g.addColorStop(0, "#fff6c8"); g.addColorStop(0.5, "#ffd257"); g.addColorStop(1, "#d88a1c");
+    c.font = `800 ${o.size || 54}px ${OVF}`; c.textAlign = "center"; c.lineJoin = "round"; c.strokeStyle = "rgba(40,12,2,.95)"; c.lineWidth = (o.size || 54) * 0.14; c.strokeText(o.txt, 0, 0); c.shadowBlur = 0; c.fillStyle = g; c.fillText(o.txt, 0, 0);
+    if (o.sub) { c.font = `700 ${Math.round((o.size || 54) * 0.36)}px ${OVF}`; c.lineWidth = 4; c.strokeText(o.sub, 0, (o.size || 54) * 0.55); c.fillStyle = "#fff3dc"; c.fillText(o.sub, 0, (o.size || 54) * 0.55); } }
+  if (o.k === "ask") { const w = 230, h = 70, ax = o.pos === "tl" ? 16 : W - 16; c.translate(ax, 16); c.scale(OVS, OVS); c.translate(-ax, -16); const x = o.pos === "tl" ? 16 : W - w - 16, y = 16, pul = 1 + 0.06 * Math.sin(lt * 4);
+    c.fillStyle = "rgba(34,12,4,.82)"; rr(x, y, w, h, 12); c.fill(); c.strokeStyle = "#e8b84a"; c.lineWidth = 1.5; c.stroke();
+    c.save(); c.translate(x + 34, y + 35); c.scale(pul, pul); glow(0, 0, 30, "rgba(255,200,90,A)", 0.5); c.fillStyle = "#b0201e"; c.beginPath(); c.arc(0, 0, 21, 0, 7); c.fill(); c.strokeStyle = "#ffd970"; c.lineWidth = 2; c.stroke(); ovText("?", 0, 11, 30, "#fff4d0", 800, "center"); c.restore();
+    ovText(o.title, x + 64, y + 31, 18, "#fff1cc"); c.font = `600 13px ${OVF}`; c.fillStyle = "#e8b84a"; c.textAlign = "left"; c.fillText(o.body, x + 64, y + 52); }
+  c.restore(); }); }
 function I(n, a, b, o = {}) { return (lt, u) => {
   const v = view(n, a, b, u), sh = o.shake ? Math.max(0, 1 - lt / 0.7) * 6 : 0; c.save(); c.filter = "saturate(1.12) contrast(1.06) brightness(1.03)"; if (o.mem) c.filter = "sepia(.85) brightness(.82) contrast(1.05)"; else if (o.night) c.filter = "brightness(.72) saturate(.8)";
   // living image (lib/gita-live.js): depth parallax, halo, rays, gold sweep, depth-tested particles; plain Ken Burns with ?live=0
@@ -311,6 +355,7 @@ function I(n, a, b, o = {}) { return (lt, u) => {
   if (o.flash) { const k = Math.max(0, 1 - lt / 0.35); if (k > 0) { c.fillStyle = `rgba(255,250,235,${k * 0.85})`; c.fillRect(0, 0, W, H); } }
   const g = c.createLinearGradient(0, H * 0.7, 0, H); g.addColorStop(0, "rgba(20,8,2,0)"); g.addColorStop(1, "rgba(20,8,2,.55)"); c.fillStyle = g; c.fillRect(0, H * 0.7, W, H * 0.3);
   const vg = c.createRadialGradient(W / 2, H * 0.48, H * 0.35, W / 2, H * 0.5, H * 0.85); vg.addColorStop(0, "rgba(30,10,2,0)"); vg.addColorStop(1, "rgba(30,10,2,.45)"); c.fillStyle = vg; c.fillRect(0, 0, W, H);
+  OV(o.ov, lt, v);
   return { card: o.card ? `<i>${o.card[0]}</i><br>${o.card[1]}` : "", tags: o.mem ? `<div class="tg memo" style="left:${W - 80}px;top:60px">याद</div>` : "", title: o.title || "", nocap: o.nocap || !!o.shl, shl: o.shl }; }; }
 
 // ================================================================ the director
@@ -329,19 +374,19 @@ function build() {
   X(0, 0, GFIELD({ boom: 1, side: 1, cam: [[95, 7, -29, 0, 6, -29, 40], [72, 6, -29, 0, 6, -29, 40]], ui: { title: HOOK, hook: 1, nocap: 1 } }));
   X(1, 0, GFIELD({ side: 1, cam: [[95, 30, -2, 0, 0, -30, 46], [85, 24, -52, 0, 0, -30, 46]] }));
   X(2, 0, MAND({ lit: "count", y: H * 0.5, R: 200 }));
-  X(3, 0, F(4, 0.6, 0.35, 1.3, 1.6, k("उपदेश", "श्रीकृष्ण", R(0.6, 0.2))));
-  X(4, 0, Wd(25, k("एक वाक्य", "जो आख़िर में कहा गया", B))); X(4, 0.5, F(25, 0.3, 0.4, 1.5, 1.8, B));
-  X(5, 0, Wd(1, k("हस्तिनापुर", "धृतराष्ट्र · संजय"))); X(5, 0.55, F(1, 0.8, 0.35, 1.6, 1.9, k("दिव्य दृष्टि", "संजय ने देखा")));
-  X(6, 0, F(1, 0.45, 0.38, 1.3, 1.6, k("जो संजय ने देखा", "वही है गीता")));
+  X(3, 0, F(4, 0.6, 0.35, 1.3, 1.6, k("उपदेश", "श्रीकृष्ण", Object.assign(R(0.6, 0.2), { ov: [{ k: "tag", p: [0.74, 0.42], dx: 70, dy: -70, txt: "श्रीकृष्ण", sub: "गीता के वक्ता · अर्जुन के सारथी", at: 0.3, dur: 3.4 }] }))));
+  X(4, 0, Wd(25, k("एक वाक्य", "जो आख़िर में कहा गया", Object.assign({ ov: [{ k: "tag", p: [0.2, 0.5], dx: 60, dy: 90, txt: "अर्जुन", sub: "पांडव · सबसे बड़ा धनुर्धर", at: 0.3, dur: 4 }, { k: "tag", p: [0.5, 0.32], dx: 90, dy: -60, txt: "श्रीकृष्ण", sub: "सारथी", at: 1.1, dur: 3.2 }] }, B)))); X(4, 0.5, F(25, 0.3, 0.4, 1.5, 1.8, Object.assign({ ov: [{ k: "ask", pos: "tr", title: "अर्जुन का आख़िरी वाक्य?", body: "जवाब, वीडियो के अंत में", at: 0.2, dur: 4.2 }] }, B)));
+  X(5, 0, Wd(1, k("हस्तिनापुर", "धृतराष्ट्र · संजय", { ov: [{ k: "loc", txt: "हस्तिनापुर का महल", at: 0, dur: 4.3 }, { k: "tag", p: [0.24, 0.55], dx: 50, dy: 45, txt: "धृतराष्ट्र", sub: "हस्तिनापुर के अंधे राजा", at: 0.7, dur: 3.6 }, { k: "tag", p: [0.5, 0.58], dx: 90, dy: 40, txt: "संजय", sub: "राजा के सारथी", at: 1.6, dur: 2.7 }] }))); X(5, 0.55, F(1, 0.8, 0.35, 1.6, 1.9, k("दिव्य दृष्टि", "संजय ने देखा", { ov: [{ k: "ring", p: [0.74, 0.33], r: 120, ry: 0.55, dx: 40, dy: -95, txt: "कुरुक्षेत्र, 100 मील दूर", sub: "संजय महल से ही सब देख रहे थे", size: 28, at: 0.3, dur: 3.3 }] })));
+  X(6, 0, F(1, 0.45, 0.38, 1.3, 1.6, k("जो संजय ने देखा", "वही है गीता", { ov: [{ k: "tag", p: [0.66, 0.36], dx: 40, dy: 110, txt: "दिव्य दृष्टि", sub: "महर्षि व्यास का वरदान", at: 0.4, dur: 3 }, { k: "fact", pos: "tr", icon: "ॐ", title: "गीता = संजय की आँखों देखी", body: "धृतराष्ट्र को सुनाया गया युद्ध का हाल", w: 280, at: 3.4, dur: 3.2 }] })));
   // ---------- chapters
   X(7, 0, CH(1, "अर्जुन का विषाद", 39), 1);
-  X(8, 0, F(2, 0.38, 0.35, 1.2, 1.45, k("शंखनाद", "पांचजन्य · देवदत्त", R(0.45, 0.2))));
-  X(9, 0, GFIELD({ side: 1, cz: [-19, -29], cam: [[80, 10, -14, 0, 3, -16, 42], [70, 8, -29, 0, 4, -29, 42]] }));
-  X(10, 0, Wd(40, B)); X(10, 0.5, F(40, 0.45, 0.35, 1.4, 1.7, k("सामने खड़े थे", "भीष्म · द्रोण", B)));
-  X(11, 0, F(25, 0.4, 0.5, 1.2, 1.5, k("हाथ से फिसला", "गांडीव धनुष", B)));
-  X(12, 0, F(3, 0.5, 0.38, 1.3, 1.6, B));
-  X(13, 0, Wd(3, B));
-  X(14, 0, Wd(27, k("आज भी", "हर किसी का कुरुक्षेत्र"))); X(14, 0.5, F(27, 0.55, 0.4, 1.4, 1.7, k("इम्तिहान की रात", "वही डर")));
+  X(8, 0, F(2, 0.38, 0.35, 1.2, 1.45, k("शंखनाद", "पांचजन्य · देवदत्त", Object.assign(R(0.45, 0.2), { ov: [{ k: "ring", p: [0.575, 0.22], r: 36, dx: 40, dy: -44, txt: "पांचजन्य", sub: "कृष्ण का शंख", at: 0.1, dur: 3.5 }, { k: "ring", p: [0.335, 0.37], r: 30, dx: -40, dy: 70, txt: "देवदत्त", sub: "अर्जुन का शंख", at: 1.3, dur: 2.4 }] }))));
+  X(9, 0, GFIELD({ ov: [{ k: "loc", txt: "कुरुक्षेत्र का मैदान", at: 0.2, dur: 4.5 }, { k: "fact", pos: "tr", icon: "!", head: "दोनों सेनाएँ", title: "कौरव 11 · पांडव 7", body: "अक्षौहिणी सेना आमने-सामने", w: 240, at: 1.5, dur: 5 }], side: 1, cz: [-19, -29], cam: [[80, 10, -14, 0, 3, -16, 42], [70, 8, -29, 0, 4, -29, 42]] }));
+  X(10, 0, Wd(40, Object.assign({ ov: [{ k: "tag", p: [0.47, 0.45], dx: -120, dy: 90, txt: "पितामह भीष्म", sub: "कौरव सेना के सेनापति", at: 0.3, dur: 3.6 }, { k: "tag", p: [0.68, 0.5], dx: 80, dy: 70, txt: "गुरु द्रोण", sub: "जिन्होंने अर्जुन को धनुष सिखाया", at: 1.2, dur: 2.7 }] }, B))); X(10, 0.5, F(40, 0.45, 0.35, 1.4, 1.7, k("सामने खड़े थे", "भीष्म · द्रोण", Object.assign({ ov: [{ k: "fact", pos: "tl", icon: "ॐ", title: "इच्छा-मृत्यु का वरदान", body: "भीष्म अपनी मर्ज़ी से ही प्राण छोड़ सकते थे", w: 300, at: 0.4, dur: 3.4 }] }, B))));
+  X(11, 0, F(25, 0.4, 0.5, 1.2, 1.5, k("हाथ से फिसला", "गांडीव धनुष", Object.assign({ ov: [{ k: "fact", pos: "tr", icon: "!", title: "गांडीव धनुष", body: "अग्नि देव ने अर्जुन को दिया था", at: 1.2, dur: 3.4 }] }, B))));
+  X(12, 0, F(3, 0.5, 0.38, 1.3, 1.6, Object.assign({ ov: [{ k: "fact", pos: "tr", icon: "?", head: "गीता कहाँ लिखी है?", title: "महाभारत · भीष्म पर्व", body: "अध्याय 25 से 42, यही है भगवद गीता", w: 270, at: 0.8, dur: 4.4 }] }, B)));
+  X(13, 0, Wd(3, Object.assign({ ov: [{ k: "stamp", txt: "अर्जुन विषाद योग", sub: "गीता के पहले अध्याय का नाम", x: 600, y: 380, size: 46, at: 1.4, dur: 3 }] }, B)));
+  X(14, 0, Wd(27, k("आज भी", "हर किसी का कुरुक्षेत्र", { ov: [{ k: "ring", p: [0.84, 0.14], r: 46, dx: -64, dy: 4, txt: "रात के 2 बजे", sub: "इम्तिहान से पहले की रात", at: 0.8, dur: 3.4 }, { k: "ring", p: [0.13, 0.33], r: 60, ry: 0.9, dx: 80, dy: 120, txt: "मन में भी एक युद्ध", at: 3.5, dur: 2.8 }] }))); X(14, 0.5, F(27, 0.55, 0.4, 1.4, 1.7, k("इम्तिहान की रात", "वही डर", { ov: [{ k: "stamp", txt: "हर ज़िंदगी में एक कुरुक्षेत्र", x: 300, y: 120, size: 40, at: 2.6, dur: 3.6 }] })));
   X(15, 0, CH(2, "आत्मा का ज्ञान", 41), 2);
   X(16, 0, F(4, 0.6, 0.32, 1.15, 1.45, k("ऐसे समय में भी", "कृष्ण मुस्कुराए", R(0.6, 0.15))));
   X(17, 0, Wd(41, k("कृष्ण", "रोने की ज़रूरत नहीं")));
