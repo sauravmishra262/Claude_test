@@ -299,6 +299,60 @@ const FX = {
     c.save(); c.globalCompositeOperation = "lighter"; const g = c.createLinearGradient(x, y, x - Math.cos(an) * 220, y - Math.sin(an) * 220); g.addColorStop(0, "rgba(255,240,200,1)"); g.addColorStop(1, "rgba(255,170,60,0)");
     c.strokeStyle = g; c.lineWidth = 5; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y); c.lineTo(x - Math.cos(an) * 220, y - Math.sin(an) * 220); c.stroke(); c.restore(); glow(x, y, 36, "rgba(255,230,160,A)", 0.9); },
 };
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+// ---------------------------------------------------------------- India map (relief texture assets/hanuman/map/color.jpg: lon 64..100, lat 2..40)
+const MP = { lo0: 64, lo1: 100, la0: 2, la1: 40, img: null, cv: null };
+const PLACE = { K: { n: "कुरुक्षेत्र", lo: 76.85, la: 29.97 }, H: { n: "हस्तिनापुर", lo: 78.02, la: 29.17 } };
+const loadMap = (async () => { const ld = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+  const [col, mask, ind] = await Promise.all([ld("assets/hanuman/map/color.jpg"), ld("assets/hanuman/map/india-mask.png"), fetch("assets/hanuman/india-map.json").then(r => r.json()).catch(() => null)]);
+  if (!col) return; const N = 2048, m = document.createElement("canvas"); m.width = m.height = N; const g = m.getContext("2d");
+  g.filter = "sepia(.35) saturate(1.5) brightness(1.1) contrast(1.12) hue-rotate(-8deg)"; g.drawImage(col, 0, 0, N, N); g.filter = "none";
+  if (mask) { const d = document.createElement("canvas"); d.width = d.height = N; const dg = d.getContext("2d"); dg.fillStyle = "#2e2636"; dg.fillRect(0, 0, N, N); dg.globalCompositeOperation = "lighter"; dg.filter = "blur(5px)"; dg.drawImage(mask, 0, 0, N, N);
+    g.globalCompositeOperation = "multiply"; g.drawImage(d, 0, 0); g.globalCompositeOperation = "source-over"; }
+  g.globalCompositeOperation = "soft-light"; g.fillStyle = "rgba(255,150,40,.55)"; g.fillRect(0, 0, N, N); g.globalCompositeOperation = "source-over";
+  const pxr = (lo, la) => [(lo - MP.lo0) / (MP.lo1 - MP.lo0) * N, (MP.la1 - la) / (MP.la1 - MP.la0) * N];
+  // Ganga and Yamuna (Hastinapur stands on the Ganga, Kurukshetra west of the Yamuna)
+  const RIV = [[[78.9, 30.99], [78.3, 30.1], [78.16, 29.95], [78.13, 29.37], [78.1, 29.1], [78.14, 28.78], [78.9, 27.9], [79.92, 27.05], [80.33, 26.45], [81.88, 25.43], [83.0, 25.32], [85.14, 25.6], [86.98, 25.25], [87.92, 24.8], [88.36, 22.57], [88.1, 21.6]],
+    [[78.46, 31.01], [77.75, 30.45], [77.4, 30.1], [77.2, 29.5], [77.25, 28.62], [77.68, 27.49], [78.02, 27.18], [79.0, 26.78], [80.2, 26.1], [81.88, 25.43]]];
+  for (const [lw, bl, st] of [[9, 18, "rgba(90,200,255,.45)"], [3.2, 4, "rgba(200,240,255,.95)"]]) { g.lineWidth = lw; g.shadowBlur = bl; g.shadowColor = "rgba(80,190,255,1)"; g.strokeStyle = st; g.lineJoin = g.lineCap = "round";
+    for (const r of RIV) { g.beginPath(); r.forEach(([lo, la], i) => { const [x, y] = pxr(lo, la); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); } } g.shadowBlur = 0;
+  if (ind) { const px = (lo, la) => [(lo - MP.lo0) / (MP.lo1 - MP.lo0) * N, (MP.la1 - la) / (MP.la1 - MP.la0) * N];
+    for (const [lw, bl, st] of [[10, 34, "rgba(255,190,90,.55)"], [3.5, 10, "rgba(255,232,170,.95)"]]) { g.lineWidth = lw; g.shadowBlur = bl; g.shadowColor = "rgba(255,180,60,1)"; g.strokeStyle = st; g.lineJoin = "round";
+      for (const ring of ind.IN) { g.beginPath(); ring.forEach(([lo, la], i) => { const [x, y] = px(lo, la); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.stroke(); } } g.shadowBlur = 0; }
+  MP.cv = m; })();
+// camera [lon, lat, span (degrees across the frame width)] -> screen
+const mproj = (cm, lo, la, w = W, h = H, x0 = 0, y0 = 0) => [x0 + w / 2 + (lo - cm[0]) / cm[2] * w, y0 + h / 2 + (cm[1] - la) / cm[2] * w];
+function mapDraw(cm, w = W, h = H, x0 = 0, y0 = 0) { if (!MP.cv) return; const N = MP.cv.width, sx = N / (MP.lo1 - MP.lo0), sy = N / (MP.la1 - MP.la0);
+  const lo = cm[0] - cm[2] / 2, la = cm[1] + cm[2] / 2 * h / w; c.drawImage(MP.cv, (lo - MP.lo0) * sx, (MP.la1 - la) * sy, cm[2] * sx, cm[2] * h / w * sy, x0, y0, w, h); }
+function pinIcon(x, y, kind, s, lt) { glow(x, y, 46 * s, "rgba(255,220,130,A)", 0.55); const rp = (lt * 0.8) % 1; c.strokeStyle = `rgba(255,230,160,${1 - rp})`; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, 14 * s + rp * 34 * s, (14 * s + rp * 34 * s) * 0.45, 0, 0, 7); c.stroke();
+  c.save(); c.translate(x, y); c.scale(s, s); c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 6; c.fillStyle = "#ffd257"; c.strokeStyle = "#5a2a06"; c.lineWidth = 1.6;
+  c.beginPath(); c.moveTo(0, 0); c.lineTo(-11, -18); c.arc(0, -26, 13, Math.PI * 0.8, Math.PI * 0.2); c.closePath(); c.fill(); c.stroke(); c.shadowBlur = 0;
+  c.fillStyle = "#7a1e08"; if (kind === "H") { c.fillRect(-6, -27, 12, 6); c.beginPath(); c.arc(0, -27, 6, Math.PI, 0); c.fill(); c.fillRect(-0.8, -38, 1.6, 6); }
+  else { c.strokeStyle = "#7a1e08"; c.lineWidth = 2; c.beginPath(); c.arc(0, -26, 6.5, 0, 7); c.stroke(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + lt; c.beginPath(); c.moveTo(0, -26); c.lineTo(Math.cos(a) * 6.5, -26 + Math.sin(a) * 6.5); c.stroke(); } }
+  c.restore(); }
+function pinLabel(x, y, txt, k, size = 26) { if (k <= 0) return; c.save(); c.globalAlpha = k; c.font = `800 ${size}px ${OVF}`; const w = c.measureText(txt).width + 28, yy = y - 62 - (1 - k) * 10;
+  c.fillStyle = "rgba(34,12,4,.82)"; rr(x - w / 2, yy - size * 0.95, w, size * 1.35, size * 0.5); c.fill(); c.strokeStyle = "#e8b84a"; c.lineWidth = 1.5; c.stroke(); ovText(txt, x, yy, size, "#ffe7a6", 800, "center"); c.restore(); }
+function goldLine(a, b, k, lt) { if (k <= 0) return; const mx = (a[0] + b[0]) / 2, my = Math.min(a[1], b[1]) - Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.28;
+  const P = i => { const u = i; return [(1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * mx + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * my + u * u * b[1]]; };
+  c.save(); c.lineCap = "round"; for (const [lw, st] of [[9, "rgba(255,180,60,.35)"], [3.5, "#ffe08a"]]) { c.strokeStyle = st; c.lineWidth = lw; c.setLineDash(lw > 5 ? [] : [10, 7]); c.lineDashOffset = -lt * 30; c.beginPath(); for (let i = 0; i <= 40 * k; i++) { const [x, y] = P(i / 40); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+  c.setLineDash([]); const [hx, hy] = P(k); glow(hx, hy, 22, "rgba(255,240,190,A)", 0.9); c.restore(); }
+// a full-screen map shot. o.cam: [[lon, lat, span], ...] eased over the shot; o.pins: [{ id, at, lab (label time) }]; o.line: [from, to, at, dur]
+function MAPV(o = {}) { return (lt, u) => { const [a, b] = o.cam, k = ease(clamp(o.camT ? lt / o.camT : u)), cm = a.map((x, i) => i === 2 ? a[2] * Math.pow(b[2] / a[2], k) : lerp(x, b[i], k));
+  const g0 = c.createRadialGradient(W / 2, H / 2, 50, W / 2, H / 2, W * 0.7); g0.addColorStop(0, "#2a1a3c"); g0.addColorStop(1, "#08040e"); c.fillStyle = g0; c.fillRect(0, 0, W, H);
+  const r = RNG(5); for (let i = 0; i < 90; i++) { const x = r() * W, y = r() * H, tw = 0.4 + 0.6 * Math.abs(Math.sin(lt * 1.5 + i)); c.fillStyle = `rgba(255,240,220,${0.5 * tw})`; c.fillRect(x, y, 1.5, 1.5); }
+  mapDraw(cm); const sc = clamp(0.75 + 3 / cm[2], 0.75, 1.15);
+  const pos = id => mproj(cm, PLACE[id].lo, PLACE[id].la);
+  if (o.line) { const [f, t2, at, d] = o.line; goldLine(pos(f), pos(t2), ease(clamp((lt - at) / d)), lt); }
+  (o.pins || []).forEach(p => { if (lt < (p.at || 0)) return; const [x, y] = pos(p.id), kk = clamp((lt - (p.at || 0)) / 0.25); const drop = (1 - easeOut(kk)) * 40;
+    pinIcon(x, y - drop, p.id, sc * (0.6 + 0.4 * kk), lt); pinLabel(x, y - drop, PLACE[p.id].n, clamp((lt - (p.lab ?? p.at ?? 0)) / 0.25), 24); });
+  GR.grade({ bloom: 0.25 }); const vg = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(6,2,10,.6)"); c.fillStyle = vg; c.fillRect(0, 0, W, H);
+  FX.mote(lt); return Object.assign({}, o.ui || {}); }; }
+// the small map in a corner (top-left) with both places and the gold line
+function miniMap(a, lt) { const w = 250, h = 150, x0 = W - 16 - 250 * OVS * 0.9, y0 = 16, e = easeOut(clamp(a / 0.4)); c.save(); c.translate(x0, y0); c.scale(OVS * 0.9 * (0.9 + 0.1 * e), OVS * 0.9 * (0.9 + 0.1 * e)); c.translate(-x0, -y0);
+  c.fillStyle = "rgba(20,8,4,.85)"; rr(x0 - 4, y0 - 4, w + 8, h + 8, 14); c.fill(); c.strokeStyle = "#e8b84a"; c.lineWidth = 2; c.stroke();
+  c.save(); rr(x0, y0, w, h, 10); c.clip(); const cm = [77.4, 29.55, 4.2]; mapDraw(cm, w, h, x0, y0);
+  const P = id => mproj(cm, PLACE[id].lo, PLACE[id].la, w, h, x0, y0); goldLine(P("K"), P("H"), ease(clamp((a - 0.3) / 1.0)), lt);
+  for (const id of ["K", "H"]) { const [x, y] = P(id); pinIcon(x, y, id, 0.55, lt); c.font = `800 13px ${OVF}`; ovText(PLACE[id].n, x, y + 16, 14, "#ffe7a6", 800, "center"); } c.restore(); c.restore(); }
 // ---------------------------------------------------------------- animated overlays on the AI images (owner: "images look blank: no boxes, text, animation")
 // Each adds something the voice doesn't already show; all stay off faces (positions set by hand) and away from the caption / chapter box.
 // o.ov: [{ k, at (s into the shot), dur, ... }]. k: tag (name on a leader line to a person), ring (gold circle round an object + label),
@@ -306,7 +360,8 @@ const FX = {
 const OVF = "'Baloo 2'", OVS = 1.4;
 function rr(x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
 function ovText(t, x, y, size, col, wgt = 800, al = "left") { c.font = `${wgt} ${size}px ${OVF}`; c.textAlign = al; c.textBaseline = "alphabetic"; c.lineJoin = "round"; c.strokeStyle = "rgba(30,10,2,.85)"; c.lineWidth = size * 0.16; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); }
-function OV(items, lt, v) { (items || []).forEach(o => { const a = lt - (o.at || 0), d = o.dur || 4.5; if (a < 0 || a > d) return; const kin = clamp(a / 0.45), kout = clamp((d - a) / 0.4), al = Math.min(kin, kout), e = 1 - Math.pow(1 - kin, 3);
+let NOW = 0;
+function OV(items, lt, v) { (items || []).forEach(o => { const a = o.T !== undefined ? NOW - o.T : lt - (o.at || 0), d = o.dur || 4.5; if (a < 0 || a > d) return; const kin = clamp(a / 0.45), kout = clamp((d - a) / 0.4), al = Math.min(kin, kout), e = 1 - Math.pow(1 - kin, 3);
   c.save(); c.globalAlpha = al;
   if (o.k === "tag") { const [px, py] = sp(v, o.p[0], o.p[1]), lx = px + o.dx, ly = py + o.dy, ln = clamp(a / 0.35);
     glow(px, py, 14, "rgba(255,220,140,A)", 0.8); c.fillStyle = "#fff4d0"; c.beginPath(); c.arc(px, py, 3.5 + Math.sin(lt * 5) * 0.6, 0, 7); c.fill();
@@ -338,10 +393,31 @@ function OV(items, lt, v) { (items || []).forEach(o => { const a = lt - (o.at ||
     const g = c.createLinearGradient(0, -(o.size || 54), 0, 6); g.addColorStop(0, "#fff6c8"); g.addColorStop(0.5, "#ffd257"); g.addColorStop(1, "#d88a1c");
     c.font = `800 ${o.size || 54}px ${OVF}`; c.textAlign = "center"; c.lineJoin = "round"; c.strokeStyle = "rgba(40,12,2,.95)"; c.lineWidth = (o.size || 54) * 0.14; c.strokeText(o.txt, 0, 0); c.shadowBlur = 0; c.fillStyle = g; c.fillText(o.txt, 0, 0);
     if (o.sub) { c.font = `700 ${Math.round((o.size || 54) * 0.36)}px ${OVF}`; c.lineWidth = 4; c.strokeText(o.sub, 0, (o.size || 54) * 0.55); c.fillStyle = "#fff3dc"; c.fillText(o.sub, 0, (o.size || 54) * 0.55); } }
+  if (o.k === "spot") { const [px, py] = sp(v, o.p[0], o.p[1]), rx = (o.r || 0.18) * W, ry = rx * (o.ry || 1.3);
+    c.save(); c.translate(px, py); c.scale(1, ry / rx); const g = c.createRadialGradient(0, 0, rx * 0.55, 0, 0, rx * 1.7); g.addColorStop(0, "rgba(10,4,2,0)"); g.addColorStop(1, "rgba(10,4,2,.55)");
+    c.fillStyle = g; c.fillRect(-W * 3, -H * 3, W * 6, H * 6); c.globalCompositeOperation = "lighter"; const g2 = c.createRadialGradient(0, 0, 0, 0, 0, rx); g2.addColorStop(0, "rgba(255,210,130,.13)"); g2.addColorStop(1, "rgba(255,210,130,0)"); c.fillStyle = g2; c.fillRect(-rx, -rx, 2 * rx, 2 * rx); c.restore();
+    if (o.txt) { const lx = px + (o.dx || 0), ly = py + (o.dy || 0), k = easeOut(clamp(a / 0.3)); c.globalAlpha = al * k; c.font = `800 30px ${OVF}`; const w = c.measureText(o.txt).width + 30;
+      c.fillStyle = "rgba(34,12,4,.8)"; rr(lx - w / 2, ly - 30, w, 42, 21); c.fill(); c.strokeStyle = "#e8b84a"; c.lineWidth = 1.8; c.stroke(); ovText(o.txt, lx, ly + 2, 30, "#ffe7a6", 800, "center"); } }
+  if (o.k === "waves") { const [px, py] = sp(v, o.p[0], o.p[1]); c.globalCompositeOperation = "lighter"; c.lineCap = "round";
+    for (let i = 0; i < 6; i++) { const ph = ((a * 0.9 + i / 6) % 1), R = 16 + ph * (o.R || 170); c.strokeStyle = `rgba(255,226,150,${(1 - ph) * 0.85})`; c.lineWidth = 4 - ph * 2.5; c.beginPath(); c.arc(px, py, R, (o.ang || 0) - 0.7, (o.ang || 0) + 0.7); c.stroke(); }
+    c.globalCompositeOperation = "source-over"; if (o.txt) { const k = easeOut(clamp(a / 0.3)); c.globalAlpha = al * k; ovText(o.txt, px + (o.dx || 0), py + (o.dy || 0), 30, "#ffe08a", 800, "center"); } }
+  if (o.k === "trail") { const P = o.pts.map(q => sp(v, q[0], q[1])), k = clamp(a / 1.1); c.globalCompositeOperation = "lighter"; c.lineCap = "round";
+    for (const [lw, st] of [[12, "rgba(255,190,80,.35)"], [4, "rgba(255,240,190,.95)"]]) { c.strokeStyle = st; c.lineWidth = lw; c.beginPath(); const n = 30; for (let i = 0; i <= n * k; i++) { const f = i / n * (P.length - 1), j = Math.min(P.length - 2, Math.floor(f)), u2 = f - j; const x = lerp(P[j][0], P[j + 1][0], u2), y = lerp(P[j][1], P[j + 1][1], u2); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+    c.globalCompositeOperation = "source-over"; if (o.txt) { const [lx, ly] = P[Math.floor(P.length / 2)]; c.globalAlpha = al * easeOut(clamp(a / 0.3)); ovText(o.txt, lx + (o.dx || 0), ly + (o.dy || -30), 32, "#ffe08a", 800, "center"); } }
+  if (o.k === "beam") { const [x0, y0] = sp(v, o.p[0], o.p[1]), [x1, y1] = sp(v, o.q[0], o.q[1]), k = easeOut(clamp(a / 0.5)); c.globalCompositeOperation = "lighter"; c.lineCap = "round";
+    const xe = lerp(x0, x1, k), ye = lerp(y0, y1, k); for (const [lw, al2] of [[16, 0.18], [6, 0.4], [2, 0.95]]) { const g = c.createLinearGradient(x0, y0, xe, ye); g.addColorStop(0, `rgba(255,230,160,${al2 * 0.3})`); g.addColorStop(1, `rgba(255,240,200,${al2})`); c.strokeStyle = g; c.lineWidth = lw; c.beginPath(); c.moveTo(x0, y0); c.lineTo(xe, ye); c.stroke(); }
+    glow(xe, ye, 40, "rgba(255,230,160,A)", 0.6 + 0.2 * Math.sin(lt * 6)); c.globalCompositeOperation = "source-over"; if (o.txt) { c.globalAlpha = al * clamp((a - 0.4) / 0.3); ovText(o.txt, xe + (o.dx || 0), ye + (o.dy || 0), 30, "#ffe08a", 800, "center"); } }
+  if (o.k === "tick") { const [px, py] = sp(v, o.p[0], o.p[1]), R = (o.r || 0.04) * W * (v.iw / v.vw); const an = -Math.PI / 2 + Math.floor(a * 1) * Math.PI / 30 + Math.min(1, (a % 1) * 8) * Math.PI / 30;
+    c.strokeStyle = "#c81e1e"; c.lineWidth = 2; c.lineCap = "round"; c.beginPath(); c.moveTo(px - Math.cos(an) * R * 0.15, py - Math.sin(an) * R * 0.15); c.lineTo(px + Math.cos(an) * R * 0.85, py + Math.sin(an) * R * 0.85); c.stroke(); c.fillStyle = "#c81e1e"; c.beginPath(); c.arc(px, py, 2.5, 0, 7); c.fill(); }
+  if (o.k === "mini") miniMap(a, lt);
+  if (o.k === "banners") { const k = clamp(a / 1.4); const row = (n, col, x0, dir, lab) => { for (let i = 0; i < n; i++) { const kk = clamp(k * n - i); if (kk <= 0) continue; const x = x0 + dir * i * 38, y = 60, s2 = easeOut(kk);
+        c.save(); c.translate(x, y + (1 - s2) * -30); c.scale(1.5, 1.5); c.globalAlpha = al * s2; c.strokeStyle = "#3a1a08"; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 40); c.stroke(); c.fillStyle = col; c.beginPath(); c.moveTo(0, 0); c.lineTo(22, 5 + Math.sin(lt * 4 + i) * 2); c.lineTo(0, 16); c.fill(); c.strokeStyle = "#ffd970"; c.lineWidth = 1; c.stroke(); c.restore(); }
+      c.globalAlpha = al * clamp(k * 2 - 1); ovText(lab, x0 + dir * (n - 1) * 19, 175, 64, "#ffe08a", 800, "center"); };
+    row(11, "#d42a1e", W - 40, -1, "11"); row(7, "#1f6fe0", 40, 1, "7"); }
   if (o.k === "ask") { const w = 230, h = 70, ax = o.pos === "tl" ? 16 : W - 16; c.translate(ax, 16); c.scale(OVS, OVS); c.translate(-ax, -16); const x = o.pos === "tl" ? 16 : W - w - 16, y = 16, pul = 1 + 0.06 * Math.sin(lt * 4);
     c.fillStyle = "rgba(34,12,4,.82)"; rr(x, y, w, h, 12); c.fill(); c.strokeStyle = "#e8b84a"; c.lineWidth = 1.5; c.stroke();
     c.save(); c.translate(x + 34, y + 35); c.scale(pul, pul); glow(0, 0, 30, "rgba(255,200,90,A)", 0.5); c.fillStyle = "#b0201e"; c.beginPath(); c.arc(0, 0, 21, 0, 7); c.fill(); c.strokeStyle = "#ffd970"; c.lineWidth = 2; c.stroke(); ovText("?", 0, 11, 30, "#fff4d0", 800, "center"); c.restore();
-    ovText(o.title, x + 64, y + 31, 18, "#fff1cc"); c.font = `600 13px ${OVF}`; c.fillStyle = "#e8b84a"; c.textAlign = "left"; c.fillText(o.body, x + 64, y + 52); }
+    ovText(o.title, x + 64, y + 33, 20, "#fff1cc"); if (!o.bodyT || NOW >= o.bodyT) ovText(o.body, x + 64, y + 58, 18, "#ffd970"); }
   c.restore(); }); }
 function I(n, a, b, o = {}) { return (lt, u) => {
   const v = view(n, a, b, u), sh = o.shake ? Math.max(0, 1 - lt / 0.7) * 6 : 0; c.save(); c.filter = "saturate(1.12) contrast(1.06) brightness(1.03)"; if (o.mem) c.filter = "sepia(.85) brightness(.82) contrast(1.05)"; else if (o.night) c.filter = "brightness(.72) saturate(.8)";
@@ -364,6 +440,7 @@ function build() {
   const P = TL.paras, S = i => P[i].start, E = i => P[i].end;
   const A = (i, f = 0) => f ? S(i) + (E(i) - S(i)) * f : Math.max(0, S(i) - 0.15);
   const L = []; const X = (i, f, fn, ch) => L.push([typeof i === "number" ? A(i, f) : i, fn, ch]);
+  const XT = (t, fn, ch) => L.push([t, fn, ch]); const WT = (i, k, w) => P[i].subs[k].words[w];
   // Wd = wide slow push; F = framing on a point [fx, fy] (zoom is eased and capped in view(), so whole faces stay in frame)
   const Wd = (n, o = {}) => I(n, [0.5, 0.5, 1.0], [o.x || 0.5, o.y || 0.48, o.z || 1.25], o);
   const F = (n, fx, fy, z0, z1, o = {}) => I(n, [fx, fy + 0.04, z0], [fx, fy, z1], o);
@@ -374,19 +451,22 @@ function build() {
   X(0, 0, GFIELD({ boom: 1, side: 1, cam: [[95, 7, -29, 0, 6, -29, 40], [72, 6, -29, 0, 6, -29, 40]], ui: { title: HOOK, hook: 1, nocap: 1 } }));
   X(1, 0, GFIELD({ side: 1, cam: [[95, 30, -2, 0, 0, -30, 46], [85, 24, -52, 0, 0, -30, 46]] }));
   X(2, 0, MAND({ lit: "count", y: H * 0.5, R: 200 }));
-  X(3, 0, F(4, 0.6, 0.35, 1.3, 1.6, k("उपदेश", "श्रीकृष्ण", Object.assign(R(0.6, 0.2), { ov: [{ k: "tag", p: [0.74, 0.42], dx: 70, dy: -70, txt: "श्रीकृष्ण", sub: "गीता के वक्ता · अर्जुन के सारथी", at: 0.3, dur: 30 }] }))));
-  X(4, 0, Wd(25, k("एक वाक्य", "जो आख़िर में कहा गया", Object.assign({ ov: [{ k: "tag", p: [0.2, 0.5], dx: 60, dy: 90, txt: "अर्जुन", sub: "पांडव · सबसे बड़ा धनुर्धर", at: 0.3, dur: 30 }, { k: "tag", p: [0.5, 0.32], dx: 90, dy: -60, txt: "श्रीकृष्ण", sub: "सारथी", at: 1.1, dur: 30 }] }, B)))); X(4, 0.5, F(25, 0.3, 0.4, 1.5, 1.8, Object.assign({ }, B)));
-  X(5, 0, Wd(1, k("हस्तिनापुर", "धृतराष्ट्र · संजय", { ov: [{ k: "tag", p: [0.24, 0.55], dx: 50, dy: 45, txt: "धृतराष्ट्र", sub: "हस्तिनापुर के अंधे राजा", at: 0.7, dur: 30 }, { k: "tag", p: [0.5, 0.58], dx: 90, dy: 40, txt: "संजय", sub: "राजा के सारथी", at: 1.6, dur: 30 }] }))); X(5, 0.55, F(1, 0.8, 0.35, 1.6, 1.9, k("दिव्य दृष्टि", "संजय ने देखा", { ov: [{ k: "ring", p: [0.74, 0.33], r: 120, ry: 0.55, dx: 40, dy: -95, txt: "कुरुक्षेत्र, 100 मील दूर", sub: "संजय महल से ही सब देख रहे थे", size: 28, at: 0.3, dur: 30 }] })));
-  X(6, 0, F(1, 0.45, 0.38, 1.3, 1.6, k("जो संजय ने देखा", "वही है गीता", { ov: [{ k: "tag", p: [0.66, 0.36], dx: 40, dy: 110, txt: "दिव्य दृष्टि", sub: "महर्षि व्यास का वरदान", at: 0.4, dur: 30 }] })));
-  // ---------- chapters
+  X(3, 0, F(4, 0.6, 0.35, 1.3, 1.6, R(0.6, 0.2)));
+  X(4, 0, Wd(25, Object.assign({ ov: [{ k: "spot", T: WT(4, 0, 3), dur: 3.6, p: [0.19, 0.48], r: 0.17, txt: "अर्जुन", dx: 40, dy: 120 }] }, B)));
+  X(4, 0.5, F(25, 0.3, 0.4, 1.5, 1.8, Object.assign({ ov: [{ k: "spot", T: WT(4, 2, 2), dur: 30, p: [0.47, 0.36], r: 0.15, txt: "कृष्ण", dx: 30, dy: 150 }] }, B)));
+  // Hastinapur on the map: the gold line runs from Kurukshetra to the palace, then the palace itself
+  XT(A(5) - 0.35, MAPV({ cam: [[80.5, 23.5, 40], [77.45, 29.75, 5.2]], camT: 1.4, pins: [{ id: "K", at: 0.9 }, { id: "H", at: 1.0, lab: 0.5 }], line: ["K", "H", 1.15, 0.7] }));
+  XT(WT(5, 1, 0) - 0.12, Wd(1, { ov: [{ k: "spot", T: WT(5, 1, 2), dur: 0.75, p: [0.26, 0.5], r: 0.17, txt: "धृतराष्ट्र", dx: 30, dy: 130 }, { k: "spot", T: WT(5, 1, 4), dur: 30, p: [0.5, 0.52], r: 0.16, txt: "संजय", dx: 40, dy: 120 }] }));
+  X(5, 0.55, F(1, 0.8, 0.35, 1.6, 1.9));
+  X(6, 0, F(1, 0.45, 0.38, 1.3, 1.6, { ov: [{ k: "beam", T: WT(6, 0, 2), dur: 30, p: [0.575, 0.31], q: [0.72, 0.3], txt: "दिव्य दृष्टि", dx: 0, dy: 80 }] }));
   X(7, 0, CH(1, "अर्जुन का विषाद", 39), 1);
-  X(8, 0, F(2, 0.38, 0.35, 1.2, 1.45, k("शंखनाद", "पांचजन्य · देवदत्त", Object.assign(R(0.45, 0.2), { ov: [{ k: "ring", p: [0.575, 0.22], r: 36, dx: 40, dy: -44, txt: "पांचजन्य", sub: "कृष्ण का शंख", at: 0.1, dur: 30 }, { k: "ring", p: [0.335, 0.37], r: 30, dx: -40, dy: 70, txt: "देवदत्त", sub: "अर्जुन का शंख", at: 1.3, dur: 30 }] }))));
-  X(9, 0, GFIELD({ ov: [], side: 1, cz: [-19, -29], cam: [[80, 10, -14, 0, 3, -16, 42], [70, 8, -29, 0, 4, -29, 42]] }));
-  X(10, 0, Wd(40, Object.assign({ ov: [{ k: "tag", p: [0.47, 0.45], dx: -120, dy: 90, txt: "पितामह भीष्म", sub: "कौरव सेना के सेनापति", at: 0.3, dur: 30 }, { k: "tag", p: [0.68, 0.5], dx: 50, dy: 80, txt: "गुरु द्रोण", sub: "जिन्होंने अर्जुन को धनुष सिखाया", at: 1.2, dur: 30 }] }, B))); X(10, 0.5, F(40, 0.45, 0.35, 1.4, 1.7, k("सामने खड़े थे", "भीष्म · द्रोण", Object.assign({ }, B))));
-  X(11, 0, F(25, 0.4, 0.5, 1.2, 1.5, k("हाथ से फिसला", "गांडीव धनुष", Object.assign({ }, B))));
-  X(12, 0, F(3, 0.5, 0.38, 1.3, 1.6, Object.assign({ }, B)));
-  X(13, 0, Wd(3, Object.assign({ }, B)));
-  X(14, 0, Wd(27, k("आज भी", "हर किसी का कुरुक्षेत्र", { ov: [{ k: "ring", p: [0.84, 0.14], r: 46, dx: -64, dy: 4, txt: "रात के 2 बजे", sub: "इम्तिहान से पहले की रात", at: 0.8, dur: 30 }, { k: "ring", p: [0.13, 0.33], r: 60, ry: 0.9, dx: 80, dy: 120, txt: "मन में भी एक युद्ध", at: 3.5, dur: 30 }] }))); X(14, 0.5, F(27, 0.55, 0.4, 1.4, 1.7, k("इम्तिहान की रात", "वही डर", { })));
+  X(8, 0, F(2, 0.38, 0.35, 1.2, 1.45, Object.assign(R(0.45, 0.2), { ov: [{ k: "waves", T: WT(8, 0, 2), dur: 30, p: [0.6, 0.21], ang: -0.25, R: 180, txt: "पांचजन्य", dx: 150, dy: -50 }, { k: "waves", T: WT(8, 1, 1), dur: 30, p: [0.355, 0.36], ang: -1.57, R: 110, txt: "देवदत्त", dx: -30, dy: 120 }] })));
+  X(9, 0, GFIELD({ side: 1, cz: [-19, -29], cam: [[80, 10, -14, 0, 3, -16, 42], [70, 8, -29, 0, 4, -29, 42]] }));
+  X(10, 0, Wd(40, B)); X(10, 0.5, F(40, 0.45, 0.35, 1.4, 1.7, Object.assign({ ov: [{ k: "spot", T: WT(10, 1, 5), dur: 0.75, p: [0.45, 0.42], r: 0.15, txt: "भीष्म", dx: -10, dy: 110 }, { k: "spot", T: WT(10, 1, 7), dur: 30, p: [0.68, 0.48], r: 0.13, txt: "द्रोण", dx: 0, dy: 100 }] }, B)));
+  X(11, 0, F(25, 0.4, 0.5, 1.2, 1.5, Object.assign({ ov: [{ k: "trail", T: WT(11, 1, 0), dur: 30, pts: [[0.36, 0.76], [0.43, 0.84], [0.5, 0.9], [0.58, 0.96]], txt: "गांडीव", dx: 60, dy: -130 }] }, B)));
+  X(12, 0, F(3, 0.5, 0.38, 1.3, 1.6, Object.assign({ ov: [{ k: "spot", T: WT(12, 0, 5), dur: 30, p: [0.24, 0.4], r: 0.15, txt: "कृष्ण", dx: 20, dy: 140 }] }, B)));
+  X(13, 0, Wd(3, Object.assign({ ov: [{ k: "spot", T: WT(13, 0, 5), dur: 30, p: [0.58, 0.5], r: 0.2 }] }, B)));
+  X(14, 0, Wd(27, { ov: [{ k: "tick", p: [0.84, 0.14], r: 0.04, dur: 60 }] })); X(14, 0.5, F(27, 0.55, 0.4, 1.4, 1.7, { ov: [{ k: "tick", p: [0.84, 0.14], r: 0.04, dur: 60 }] }));
   X(15, 0, CH(2, "आत्मा का ज्ञान", 41), 2);
   X(16, 0, F(4, 0.6, 0.32, 1.15, 1.45, k("ऐसे समय में भी", "कृष्ण मुस्कुराए", R(0.6, 0.15))));
   X(17, 0, Wd(41, k("कृष्ण", "रोने की ज़रूरत नहीं")));
@@ -499,16 +579,9 @@ function build() {
   X(141, 0, MAND({ lit: 18, y: H * 0.7, R: 140, ui: { title: `<div class="sub">आपका पसंदीदा अध्याय कौन सा?</div><div class="rule"><i></i><b>✦</b><i></i></div><div class="ga">कमेंट करें</div><div class="q2">सब्सक्राइब करें 🔔</div>`, hook: 1, nocap: 1 } }));
   // boxes that must be read (fact, place, mystery, gold word) live on a global layer: long holds, across cuts, one per corner at a time
   const G = (i, f, o) => GOV.push(Object.assign({}, o, { at: A(i, f) + (o.at || 0) }));
-  G(4, 0.5, { k: "ask", pos: "tr", title: "अर्जुन का आख़िरी वाक्य?", body: "जवाब, वीडियो के अंत में", at: 0.1, dur: 7 });
-  G(5, 0, { k: "loc", txt: "हस्तिनापुर का महल", dur: 5.5 });
-  G(6, 0, { k: "fact", pos: "tr", icon: "ॐ", title: "गीता = संजय की आँखों देखी", body: "धृतराष्ट्र को सुनाया गया युद्ध का हाल", w: 280, at: 0.4, dur: 6 });
-  G(9, 0, { k: "loc", txt: "कुरुक्षेत्र का मैदान", at: 0.2, dur: 6 });
-  G(9, 0, { k: "fact", pos: "tr", icon: "!", head: "दोनों सेनाएँ", title: "कौरव 11 · पांडव 7", body: "अक्षौहिणी सेना आमने-सामने", w: 240, at: 0.6, dur: 6.8 });
-  G(10, 0.5, { k: "fact", pos: "tl", icon: "ॐ", title: "इच्छा-मृत्यु का वरदान", body: "भीष्म अपनी मर्ज़ी से ही प्राण छोड़ सकते थे", w: 300, at: 0.2, dur: 7 });
-  G(11, 0, { k: "fact", pos: "tr", icon: "!", title: "गांडीव धनुष", body: "अग्नि देव ने अर्जुन को दिया था", at: 0.6, dur: 6.5 });
-  G(12, 0, { k: "fact", pos: "tr", icon: "?", head: "गीता कहाँ लिखी है?", title: "महाभारत · भीष्म पर्व", body: "अध्याय 25 से 42, यही है भगवद गीता", w: 270, at: 0.9, dur: 7.5 });
-  G(13, 0, { k: "stamp", txt: "अर्जुन विषाद योग", sub: "गीता के पहले अध्याय का नाम", x: 600, y: 380, size: 46, at: 1.2, dur: 4 });
-  G(14, 0.5, { k: "stamp", txt: "हर ज़िंदगी में एक कुरुक्षेत्र", x: 300, y: 120, size: 40, at: 2.4, dur: 4.5 });
+  GOV.push({ k: "ask", pos: "tr", title: "आख़िरी वाक्य?", body: "अंत में", bodyT: WT(4, 2, 8), T: WT(4, 1, 2), dur: A(5) - WT(4, 1, 2) - 0.1 });
+  GOV.push({ k: "banners", T: WT(9, 1, 2), dur: 4.4 });
+  GOV.push({ k: "stamp", txt: "हर ज़िंदगी में एक कुरुक्षेत्र", x: 300, y: 120, size: 40, T: WT(14, 3, 0), dur: 3.3 });
   L.sort((a, b) => a[0] - b[0]); SHOTS = L; DUR = TL.duration + 2.5;
   // day of each shot: the last day card so far
   let d = 0; SHOTS.forEach(s => { if (s[2]) d = s[2]; s[3] = d; });
@@ -528,7 +601,7 @@ const XF = 0.4;
 function drawShot(i, t) { const s = SHOTS[i], nx = SHOTS[i + 1], dur = (nx ? nx[0] : DUR) - s[0], lt = t - s[0];
   c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, W, H); c.filter = "none"; c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
   return s[1](lt, clamp(lt / dur), dur) || {}; }
-function render(t) {
+function render(t) { NOW = t;
   let i = 0; for (let j = 0; j < SHOTS.length; j++) if (t >= SHOTS[j][0]) i = j;
   const lt = t - SHOTS[i][0]; let o;
   if (i > 0 && lt < XF) { drawShot(i - 1, t); bg.setTransform(1, 0, 0, 1, 0, 0); bg.clearRect(0, 0, 1920, 1080); bg.drawImage(cv, 0, 0);
@@ -544,5 +617,5 @@ function render(t) {
   const tl = $("title"); tl.classList.toggle("hk", !!o.hook); if (o.hook) { tl.style.setProperty("--sh", (((lt * 0.5) % 1.4) * 140 - 60) + "%"); tl.style.setProperty("--gl", (6 + 6 * Math.sin(lt * 3)) + "px"); }
   $("stamp").innerHTML = o.stamp ? `<span>${o.stamp}</span>` : ""; }
 window.render = render;
-window.READY = Promise.all([document.fonts.ready, loadImgs, loadTL, window.GLIVE ? GLIVE.ready : 0]).then(build);
+window.READY = Promise.all([document.fonts.ready, loadImgs, loadTL, loadMap, window.GLIVE ? GLIVE.ready : 0]).then(build);
 })();
