@@ -13,7 +13,7 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
 4. Reuse the approved styles and tools from older videos rather than starting from scratch.
 
 ## How the owner likes to work
-- **Style names:** the owner calls the three looks **3D Toon Style** (Gita 10-min, Barbarika, Kacha), **AI Image Style** (owner's AI images animated, `hanuman-2d.html`) and **Puppet Style** (code-drawn 2D cut-out, `lib/puppet.js`). See the table at the top of `VIDEOS.md`.
+- **Style names:** the owner calls the three looks **3D Toon Style** (Gita 10-min, Barbarika, Kacha), **AI Image Style** (owner's AI images animated, `hanuman-2d.html`) and **Puppet Style** (code-drawn 2D cut-out, `lib/puppet.js`). See the table at the top of `VIDEOS.md`. Mahabharata day reels have two more names: **Dots Style** (dark brown map, armies as glowing dots, hero tokens with the stepped sun light; `mahabharata-day1-dots.html`, `mahabharata-day2-dots.html`, from the "Maya Yug" reference) and **War-Camera Style** (top-down sand map with thousands of tiny soldiers, maroon-and-gold bands; `mahabharata-day1-scope.html`, from the "Yarmouk" reference).
 - **Short reels: about 40–45 s, a new surprise roughly every 10 s, no intro, hook text and motion from frame 1.** Data: the 100-s Gita reel stalled at 1.5k views with 43% swiped away and only 21 s average viewed.
 - **Show a short sample first** (a few stills or a 30–60 s clip) and get approval before any long render.
 - **Visuals:** vibrant, big characters, lots of motion. Flat or dull scenes and small characters get rejected. A painted style and real footage were tried and rejected. The approved look is the **3D toon style** in `gita-3d-full.html`.
