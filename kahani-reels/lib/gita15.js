@@ -364,7 +364,7 @@ function GLOBEMAP(o = {}) { const flat = MAPV(o.flat); return (lt, u) => { const
     const g = GGLOBE.draw(lon, lat, R, lt); if (g) { c.save(); c.globalAlpha = lt < x ? 1 : 1 - (lt - x) / xf; c.drawImage(g, 0, 0, g.width, g.height, 0, 0, W, H);
       (o.pins || []).forEach(p => { if (lt < p.at) return; const [px, py, vis] = GGLOBE.proj(PLACE[p.id].lo, PLACE[p.id].la, lon, lat, R); if (!vis) return; pinIcon(px / 2, py / 2, p.id, 0.8, lt); pinLabel(px / 2, py / 2, PLACE[p.id].n, clamp((lt - p.at) / 0.25), 24); });
       c.restore(); } }
-  return Object.assign({}, o.ui || {}); }; }
+  return lt < x + 0.1 ? Object.assign({}, o.ui || {}) : { nocap: 1 }; }; }
 // the small map in a corner (top-left) with both places and the gold line
 function miniMap(a, lt) { const w = 250, h = 150, x0 = W - 16 - 250 * OVS * 0.9, y0 = 16, e = easeOut(clamp(a / 0.4)); c.save(); c.translate(x0, y0); c.scale(OVS * 0.9 * (0.9 + 0.1 * e), OVS * 0.9 * (0.9 + 0.1 * e)); c.translate(-x0, -y0);
   c.fillStyle = "rgba(20,8,4,.85)"; rr(x0 - 4, y0 - 4, w + 8, h + 8, 14); c.fill(); c.strokeStyle = "#e8b84a"; c.lineWidth = 2; c.stroke();
@@ -471,9 +471,9 @@ function build() {
   // ---------- opening (v2 voice, new paragraph numbers via XT/AN/WTN)
   const sp2 = (T, p, txt, dx, dy, z) => ({ k: "spot", T, dur: 30, p, txt, dx, dy, z });
   // the Earth spins, turns to Bharat and dives in (title on the globe), then the armies, then the map zooms to Kurukshetra and Hastinapur
-  XT(0, GLOBEMAP({ x: AN(1) - 0.35, from: [30, 20], lat: 31, spin: 1, flat: { cam: [[78, 28, 40], [78, 27.5, 38]], camT: 1 }, ui: { title: HOOK, hook: 1, nocap: 1 } }));
-  XT(AN(1), GFIELD({ boom: 1, side: 1, cam: [[95, 7, -29, 0, 6, -29, 40], [82, 16, -12, 0, 2, -30, 44]] }));
-  { const t0 = AN(2); XT(t0, MAPV({ cam: [[80.5, 23.5, 40], [77.5, 29.4, 8]], camT: 3.0, anchor: "K", pins: [{ id: "K", at: WTN(2, 0, 2) - t0 }, { id: "H", at: WTN(3, 1, 0) - t0, lab: WTN(3, 1, 3) - t0 }], line: ["K", "H", WTN(3, 0, 2) - t0, 1.2], dist: { at: WTN(3, 0, 5) - t0, txt: "150 किमी" } })); }
+  XT(0, GLOBEMAP({ x: 2.2, from: [30, 20], lat: 31, spin: 1, flat: { cam: [[80.5, 26, 36], [80.5, 24, 33]], camT: WTN(1, 0, 3) - 2.2 }, ui: { title: HOOK, hook: 1, nocap: 1 } }));
+  XT(WTN(1, 0, 3) + 0.05, GFIELD({ boom: 1, side: 1, cam: [[95, 7, -29, 0, 6, -29, 40], [82, 16, -12, 0, 2, -30, 44]] }));
+  { const t0 = AN(2); XT(t0, MAPV({ cam: [[80.5, 24, 33], [77.5, 29.4, 8]], camT: 3.0, anchor: "K", pins: [{ id: "K", at: WTN(2, 0, 2) - t0 }, { id: "H", at: WTN(3, 1, 0) - t0, lab: WTN(3, 1, 3) - t0 }], line: ["K", "H", WTN(3, 0, 2) - t0, 1.2], dist: { at: WTN(3, 0, 5) - t0, txt: "150 किमी" } })); }
   XT(AN(4), MAND({ lit: "count", y: H * 0.5, R: 200 }));
   XT(AN(5), F(4, 0.6, 0.35, 1.3, 1.6, R(0.6, 0.2)));
   XT(AN(6), Wd(25, Object.assign({ ov: [sp2(WTN(6, 0, 3), [0.19, 0.42], "अर्जुन", 40, 120, 0.3)] }, B)));
