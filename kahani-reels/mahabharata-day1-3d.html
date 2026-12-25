@@ -62,9 +62,22 @@ body { background: #000; }
 #br i { position: absolute; width: 22px; height: 22px; border-color: rgba(255,255,255,.75); border-style: solid; border-width: 0; }
 #br i:nth-child(1) { left: 0; top: 0; border-left-width: 1.5px; border-top-width: 1.5px; } #br i:nth-child(2) { right: 0; top: 0; border-right-width: 1.5px; border-top-width: 1.5px; }
 #br i:nth-child(3) { left: 0; bottom: 0; border-left-width: 1.5px; border-bottom-width: 1.5px; } #br i:nth-child(4) { right: 0; bottom: 0; border-right-width: 1.5px; border-bottom-width: 1.5px; }
+/* ?cv=1: reel cover (full-bleed 3D scene, text in the top) */
+#cv { display: none; position: absolute; inset: 0; pointer-events: none; text-align: center; }
+body.cv #cv { display: block; } body.cv .band, body.cv #place, body.cv #placesub, body.cv #day, body.cv #rec, body.cv .army, body.cv #est, body.cv #bot, body.cv #br { display: none; }
+#cv .shade { position: absolute; left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.55) 65%, rgba(0,0,0,0)); }
+#cv .shade2 { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(0deg, rgba(0,0,0,.8), rgba(0,0,0,0)); }
+#cv .tag { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); white-space: nowrap; padding: 6px 20px 1px; font-size: 27px; font-weight: 800; color: #3a0e06; background: linear-gradient(#fff1b0, #f2b23a 60%, #c98a1c); border-radius: 8px; box-shadow: 0 3px 0 #5a2a08, 0 0 22px rgba(255,200,80,.5); }
+#cv .l1, #cv .l2 { position: absolute; left: 0; right: 0; font-size: 50px; font-weight: 800; line-height: 1.25; padding-top: 8px; -webkit-text-stroke: 9px #120804; paint-order: stroke fill; }
+#cv .l1 { top: 106px; color: #fff; } #cv .l2 { top: 168px; color: #ffd23a; -webkit-text-stroke-color: #7a1008; }
+#cv .red { position: absolute; left: 50%; top: 250px; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; padding: 5px 16px 0; font-size: 24px; font-weight: 800; color: #fff; background: #d42a1e; border-radius: 6px; box-shadow: 0 3px 0 #5a0a06; }
+#cv .bot { position: absolute; left: 0; right: 0; bottom: 34px; font-size: 22px; font-weight: 700; color: #fff; }
+#cv .bot b { color: #e0463a; } #cv .bot i { font-style: normal; color: #34d3bf; }
 </style></head>
 <body><div id="stage"><canvas id="gl"></canvas><canvas id="out" width="1080" height="1920"></canvas>
 <div id="ov">
+  <div id="cv"><div class="shade"></div><div class="shade2"></div><div class="tag">महाभारत · पहला दिन</div><div class="l1">भीष्म का पक्षी व्यूह</div><div class="l2">पांडवों पर टूट पड़ा!</div>
+    <div class="red">24 लाख vs 15 लाख 😳</div><div class="bot"><b>कौरव</b> &nbsp;पक्षी व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;वज्र व्यूह</div></div>
   <div id="br"><i></i><i></i><i></i><i></i></div>
   <div class="band" id="topb"><div class="edge"></div></div><div class="band" id="botb"><div class="edge"></div></div>
   <div id="place">महाभारत</div><div id="placesub">कुरुक्षेत्र · भीष्म पर्व</div><div id="day">पहला दिन</div><div id="rec"><i></i><span id="clk">06:00</span></div>
@@ -77,7 +90,7 @@ body { background: #000; }
 <script type="module">
 import * as THREE from "three";
 import * as BGU from "three/addons/utils/BufferGeometryUtils.js";
-const Q = new URLSearchParams(location.search), COVER = Q.has("cover");
+const Q = new URLSearchParams(location.search), COVER = Q.has("cover"), CV = Q.has("cv"); if (CV) document.body.classList.add("cv");
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k, seg = (t, a, b) => clamp((t - a) / (b - a));
 const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, easeOut = k => 1 - Math.pow(1 - k, 3);
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -442,7 +455,7 @@ function fmtIN(n) { const s = String(n), l3 = s.slice(-3), r = s.slice(0, -3); r
 let PROG = null;
 function render(t) {
   if (!PROG) { const p = document.getElementById("prog"); p.innerHTML = TITLES.map(() => "<b></b>").join(""); PROG = [...p.children]; }
-  let [cx, cy, z] = COVER ? [540, 935, 1.05] : camAt(t);
+  let [cx, cy, z] = COVER ? [540, 935, 1.05] : CV ? [540, 845, 1.08] : camAt(t);
   if (!COVER) for (const [h0, amp] of [[MEET, 5], [STRIKE(), 11]]) { const u = (t - h0) / 0.55; if (u >= 0 && u < 1) { cx += Math.sin(t * 83) * amp * (1 - u); cy += Math.cos(t * 71) * amp * (1 - u); } }
   if (!COVER) cy += 60 * ease(seg(t, STRIKE(), STRIKE() + 4)); // follow the fight as it rolls toward the Pandavas
   const sun = ease(seg(t, B(8) - 0.3, E(8) + 0.6));
