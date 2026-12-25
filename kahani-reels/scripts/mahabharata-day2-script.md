@@ -1,0 +1,40 @@
+# महाभारत · दूसरा दिन (Day 2 · Part 1), dots look
+
+Same look as `mahabharata-day1-dots.html`. The story follows the beats of the owner's reference 4 (formation part by part, a named duel with a lesser-known hero, quick pairs, the opening the hero was waiting for, his power moment, a cliffhanger, the next part's title) with our own facts and lines.
+
+**Voice style (one line):** Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dramatic but clear.
+
+**Script (record as one file, 16 lines, about 60 s):**
+
+1. महाभारत का दूसरा दिन। कल पक्षी जीता था, आज मैदान में उतरा अर्जुन का पक्षी।
+2. ये था क्रौंच व्यूह, सारस के आकार में खड़ी पांडवों की पूरी सेना।
+3. चोंच पर राजा द्रुपद, और दोनों आँखों में कुंतिभोज और शैब्य।
+4. गले में सात्यकि, पंखों पर भीम और धृष्टद्युम्न, और पूँछ पर युधिष्ठिर।
+5. सामने भीष्म की विशाल सेना, और दुर्योधन ने भीम पर छोड़ दी कलिंग की हाथी सेना।
+6. शंखनाद हुआ, और क्रौंच ने अपनी चोंच सीधे कौरवों में घुसा दी।
+7. कलिंग का राजकुमार शक्रदेव भीम के सामने आया, और भीम की गदा से वहीं गिर पड़ा।
+8. फिर हाथी पर आया भानुमान, और भीम छलाँग लगाकर सीधे उसके हाथी पर चढ़ गए।
+9. तलवार का एक वार, और कलिंग का दूसरा राजकुमार भी नीचे।
+10. उधर द्रोण ने धृष्टद्युम्न को घेर लिया, और भीम ने आकर उसे बचाया।
+11. अभिमन्यु भिड़ गया दुर्योधन के बेटे लक्ष्मण से, बेटे को बचाने खुद दुर्योधन दौड़ा।
+12. तभी सात्यकि का एक तीर, और भीष्म का सारथी गिर गया।
+13. बेकाबू घोड़े भीष्म के रथ को मैदान से दूर भगा ले गए।
+14. यही वो मौका था जिसका अर्जुन इंतज़ार कर रहे थे। गांडीव से ऐसी बारिश हुई कि कौरव सेना भाग खड़ी हुई।
+15. दूसरे दिन, क्रौंच जीत गया।
+16. पर कल भीष्म लाएँगे गरुड़ व्यूह। क्या गरुड़ इस क्रौंच को निगल जाएगा?
+
+**Picture plan (same engine, same text system):**
+| Line | Picture | Scene title |
+|---|---|---|
+| 1 | Gold dots fly together into a big crane (beak up); the copper Kaurava army waits above; Arjuna's sun light | महाभारत · दूसरा दिन |
+| 2–4 | Camera walks the crane: beak Drupada, eyes Kuntibhoja + Shaibya, neck Satyaki, wings Bhima + Dhrishtadyumna, tail Yudhishthira (pill on each) | पांडव · क्रौंच व्यूह |
+| 5 | Pull up to Bhishma's army, Bhishma's red light; a block of Kalinga elephant tokens moves out towards Bhima's wing | कौरव · कलिंग की हाथी सेना |
+| 6 | Conch rings; the crane's beak pushes into the Kaurava front | शंखनाद · युद्ध शुरू |
+| 7–9 | Zoom to Bhima's wing: Shakradeva's token falls; Bhanuman's elephant token, Bhima's light jumps onto it, it falls; Kalinga elephants scatter | भीम बनाम कलिंग |
+| 10–11 | Quick pairs: Drona vs Dhrishtadyumna (Bhima's light arrives), Abhimanyu vs Lakshmana (Duryodhana's token rushes in) | हर ओर द्वंद्व |
+| 12–13 | Satyaki's arrow; Bhishma's chariot token spins and is dragged off the field | सात्यकि का तीर |
+| 14 | Arjuna's sun light flares; a storm of gold arrows; Kaurava dots flee back | अर्जुन का गांडीव |
+| 15 | Wide: crane whole, Kaurava army pushed back; counters show heavy Kaurava losses | दिन 2 · क्रौंच जीता |
+| 16 | Kaurava dots fly into a huge eagle (Garuda) over the crane; end card "दिन 3: गरुड़ बनाम अर्धचंद्र" | कल · गरुड़ व्यूह |
+
+**Facts and sources:** Krauncha with Drupada at the head, Kuntibhoja and Shaibya at the eyes, Satyaki at the throat, Bhima and Dhrishtadyumna on the wings, Yudhishthira at the tail; Bhima against the Kalinga army; Bhima rescuing Dhrishtadyumna from Drona; Satyaki's arrow killing Bhishma's charioteer so the horses carried Bhishma off (Bhishma Parva; summaries at vyasaonline.com/?p=25918, vedabase.io/en/library/mbk/2/6/, hindubooks.org Rajaji "The Second Day", vishvasa.github.io battle summary). Sources differ on whether king Shrutayu himself fell that day, so the script names only the two princes. Day 3: Kaurava Garuda vs Pandava Ardhachandra.
