@@ -119,9 +119,9 @@ for (const k in ARMY) { const A = ARMY[k]; A.spr = []; for (let i = 0; i < 10; i
 // ---------- armies ----------
 // blocks in world px (1 world px = 1 canvas px at zoom 1). grp: 0 front skirmishers, 1 main line, 2 wings / rear
 const BLK = [
-  ["K", 0, 70, 760, 300, 800], ["K", 0, 316, 760, 532, 800], ["K", 0, 548, 760, 764, 800], ["K", 0, 780, 760, 1010, 800],
-  ["K", 1, 70, 600, 300, 742], ["K", 1, 316, 600, 532, 742], ["K", 1, 548, 600, 764, 742], ["K", 1, 780, 600, 1010, 742],
-  ["K", 2, 60, 490, 250, 578], ["K", 2, 830, 490, 1020, 578], ["K", 2, 430, 505, 650, 582],
+  ["K", 0, 150, 760, 330, 800], ["K", 0, 342, 760, 532, 800], ["K", 0, 548, 760, 738, 800], ["K", 0, 750, 760, 930, 800],
+  ["K", 1, 150, 560, 330, 742], ["K", 1, 342, 560, 532, 742], ["K", 1, 548, 560, 738, 742], ["K", 1, 750, 560, 930, 742],
+  ["K", 2, 18, 470, 128, 610], ["K", 2, 952, 470, 1062, 610], ["K", 2, 400, 470, 680, 545],
   // the Pandavas are visibly fewer (15 lakh vs 24 lakh): a narrower, shallower army
   ["P", 0, 140, 1060, 330, 1095], ["P", 0, 342, 1060, 532, 1095], ["P", 0, 548, 1060, 738, 1095], ["P", 0, 750, 1060, 940, 1095],
   ["P", 1, 140, 1112, 330, 1215], ["P", 1, 342, 1112, 532, 1215], ["P", 1, 548, 1112, 738, 1215], ["P", 1, 750, 1112, 940, 1215],
@@ -154,7 +154,7 @@ if (VY) { SOL.length = 0;
     if (k && !seam) { const grp = k === 1 ? 0 : k === 3 ? 2 : 1, front = k === 1 ? 1 : k === 3 ? 0 : clamp((yy - 560) / 260) * 0.8; SOL.push({ x: xx, y: yy, a: "K", grp, front, v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022 }); }
     else if (inW(MV, xx, yy)) { const grp = yy < 1080 ? 0 : yy < 1215 ? 1 : 2; SOL.push({ x: xx, y: yy, a: "P", grp, front: grp === 2 ? 0 : clamp((1215 - yy) / 220), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022 }); } } }
 window.COUNTS = () => ["K", "P"].map(a => SOL.filter(s => s.a === a).length);
-for (const s of SOL) { s.mix = rnd(); s.rear = s.grp === 2 ? 1 : 0; s.cav = s.a === "P" && s.grp === 2 && Math.abs(s.x - 540) > 50 ? Math.sign(s.x - 540) : 0; if (s.cav) s.rear = 0; }
+for (const s of SOL) { s.mix = rnd(); s.rear = s.grp === 2 ? 1 : 0; s.cav = s.a === "K" && (VY ? Math.abs(s.x - 540) > 400 : s.grp === 2 && Math.abs(s.x - 540) > 300) ? Math.sign(s.x - 540) : 0; if (s.cav) s.rear = 0; }
 SOL.sort((p, q) => p.y - q.y);
 
 // ---------- the story beats ----------
@@ -180,11 +180,11 @@ function reinf(t) { return ease(seg(t, MEET, B(4))) * (1 - 0.6 * ease(seg(t, B(8
 function pincer(t) { return ease(seg(t, B(3) - 0.3, E(3) + 0.9)) * (1 - 0.4 * ease(seg(t, B(8), E(8) + 1.2))); }
 function solPos(s, t) { let x = s.x, y = s.y; const F = front(s.x, t), w = warAmt(t);
   if (s.a === "K") { y += advK(t) + F * (0.9 + 0.1 * s.front) + 38 * (s.rear || 0) * reinf(t) + 25 * ease(seg(t, B(8), E(8) + 1.6));
-    const dx = s.x - 540, k = clamp((Math.abs(dx) - 180) / 320) * pincer(t); if (k > 0) { x -= Math.sign(dx) * (VY ? 150 : 90) * k; y += (VY ? 230 : 120) * k; } }   // the wings close round the flanks
-  else { y += -advP(t) + F * (0.85 + 0.15 * s.front) + retreat(t) - 38 * (s.rear || 0) * reinf(t);
-    if (s.cav) { const k = seg(t, B(4) - 0.6 + (s.cav > 0 ? 0.6 : 0), E(5) + 1.2 + (s.cav > 0 ? 0.6 : 0)) * (1 - seg(t, B(8) - 0.3, E(8) + 1.2));
-      // like the reference: first ride OUT sideways past the army's edge, then up along the outside, then turn in on the enemy flank (never through the middle)
-      const k1 = ease(seg(k, 0, 0.38)), k2 = ease(seg(k, 0.3, 1)); x += s.cav * ((VY ? 250 : 150) * k1 - 35 * k2); y += -330 * k2; } }
+    const dx = s.x - 540, k = s.cav ? 0 : clamp((Math.abs(dx) - 180) / 320) * pincer(t); if (k > 0) { x -= Math.sign(dx) * (VY ? 150 : 90) * k; y += (VY ? 230 : 120) * k; }   // the wings close round the flanks
+    if (s.cav) { const k = seg(t, B(3) - 1.2 + (s.cav > 0 ? 0.5 : 0), E(3) + 1.4 + (s.cav > 0 ? 0.5 : 0)) * (1 - seg(t, B(8) - 0.3, E(8) + 1.2));
+      // the Kaurava rear cavalry: rides down the OUTSIDE of the field (never through the armies), then turns in on the Pandava flanks
+      const k1 = ease(seg(k, 0, 0.3)), k2 = ease(seg(k, 0.2, 0.85)), k3 = ease(seg(k, 0.7, 1)); x += s.cav * (-(VY ? 40 : 0) * k1 - (VY ? 170 : 70) * k3); y += (VY ? 380 : 430) * k2; } }
+  else { y += -advP(t) + F * (0.85 + 0.15 * s.front) + retreat(t) - 38 * (s.rear || 0) * reinf(t); }
   if (w > 0 && s.front > 0.5) { const f = (s.front - 0.5) * 2 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + t * 0.35) * Math.sin(s.x * 0.007 - t * 0.2);
     y += (s.a === "K" ? 1 : -1) * (8 + 30 * (s.mix || 0) * (s.mix || 0) * mz) * f; x += Math.sin(t * 2.4 + s.ph) * 1.3 * f; y += Math.cos(t * 2.1 + s.ph) * 1.3 * f; } // the two fronts mesh
   return [x, y]; }
@@ -199,15 +199,15 @@ function path(K, t) { if (t <= K[0][0]) return [K[0][1], K[0][2]]; for (let i = 
 let HEROES = [];
 function setupHeroes() {
   // every hero stands in his place from frame 1 and moves with his army (same motion as the soldiers around him)
-  const hk = (a, p, grp = 1, cav = 0) => t => solPos({ x: p[0], y: p[1], a, grp, front: 0, ph: 0, cav }, t); // Nakula and Sahadeva ride with the cavalry
+  const hk = (a, p, grp = 1, cav = 0) => t => solPos({ x: p[0], y: p[1], a, grp, front: 0, ph: 0, cav }, t); // Ashvatthama and Shakuni ride with the Kaurava cavalry
   const D = [ // id, army, kind, name, place in the vyuh, place in the block lines, label side, size
     ["bhishma", "K", "chariot", "भीष्म", [540, 800], [540, 772], [-1, -1], 1.25, 0],
     ["duryo", "K", "chariot", "दुर्योधन", [540, 680], [540, 548], [1, -1]],
     ["drona", "K", "chariot", "द्रोण", [540, 528], [420, 690], [-1, -1]],
     ["kripa", "K", "chariot", "कृप", [290, 600], [200, 690], [-1, -1]],
-    ["ashva", "K", "chariot", "अश्वत्थामा", [95, 545], [150, 540], [1, -1]],
+    ["ashva", "K", "chariot", "अश्वत्थामा", [95, 545], [73, 540], [1, -1]],
     ["shalya", "K", "chariot", "शल्य", [790, 600], [860, 776], [1, -1]],
-    ["shakuni", "K", "chariot", "शकुनि", [985, 545], [930, 540], [-1, -1]],
+    ["shakuni", "K", "chariot", "शकुनि", [985, 545], [1007, 540], [-1, -1]],
     ["bhima", "P", "chariot", "भीम", [540, 1030], [540, 1072], [1, 1], 1, 0],
     ["dhrishta", "P", "chariot", "धृष्टद्युम्न", [540, 1112], [540, 1150], [-1, 1]],
     ["arjuna", "P", "chariot", "अर्जुन", [540, 1190], [650, 1150], [1, 1]],
@@ -218,7 +218,7 @@ function setupHeroes() {
     ["drupada", "P", "chariot", "द्रुपद", [390, 1145], [240, 1150], [-1, 1]],
     ["nakula", "P", "chariot", "नकुल", [418, 1300], [245, 1270], [-1, 1]],
     ["sahadeva", "P", "chariot", "सहदेव", [662, 1300], [835, 1270], [1, 1]]];
-  const F = {}; for (const d of D) F[d[0]] = hk(d[1], VY ? d[4] : d[5], d[8] ?? 1, d[0] === "nakula" ? -1 : d[0] === "sahadeva" ? 1 : 0);
+  const F = {}; for (const d of D) F[d[0]] = hk(d[1], VY ? d[4] : d[5], d[8] ?? 1, d[0] === "ashva" ? -1 : d[0] === "shakuni" ? 1 : 0);
   const bh = F.bhishma, sh = F.shalya;
   const abK = t => { const p0 = F.abhi(t), b = bh(t); const k = ease(seg(t, B(4) - 0.3, E(4))); return [lerp(p0[0], b[0] - 40, k), lerp(p0[1], b[1] + 52, k)]; };
   const utK = t => { const p0 = F.uttara(t), q = sh(t); const k = ease(seg(t, B(6) - 0.2, WD(6, 8))); return [lerp(p0[0], q[0] - 20, k), lerp(p0[1], q[1] + 60, k)]; };
