@@ -23,7 +23,8 @@ function finishV(vig) { vivid(); c.save(); c.globalCompositeOperation = "overlay
   const g = c.createRadialGradient(W / 2, H * 0.45, H * 0.25, W / 2, H * 0.5, H * 0.75); g.addColorStop(0, "rgba(40,16,4,0)"); g.addColorStop(1, `rgba(40,16,4,${vig * 0.75})`); c.fillStyle = g; c.fillRect(0, 0, W, H); }
 const loadImgs = Promise.all(Array.from({ length: 46 }, (_, i) => { const im = new Image(); IMG[i + 1] = im; im.src = `assets/gita/ai/g${String(i + 1).padStart(2, "0")}.jpg`; return im.decode().catch(() => 0); }));
 let TL = null;
-const loadTL = fetch("voiceover/gita-15min/gita-15min-timeline.json").then(r => r.json()).then(j => TL = j);
+const loadO2N = fetch("voiceover/gita-15min-v2/old2new.json").then(r => r.json()).catch(() => null); let O2N = null;
+const loadTL = fetch(new URLSearchParams(location.search).get("v1") ? "voiceover/gita-15min/gita-15min-timeline.json" : "voiceover/gita-15min-v2/gita-15min-timeline.json").then(r => r.json()).then(j => TL = j);
 
 // ================================================================ formations (metres; Kauravas far side z < -4 facing +z, Pandavas near side z > 0)
 const ring = (cx, cz, f, n = 64) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, R = f(a); return [cx + Math.sin(a) * R[0], cz + Math.cos(a) * R[1]]; });
@@ -302,7 +303,8 @@ const FX = {
 const easeOut = x => 1 - Math.pow(1 - x, 3);
 // ---------------------------------------------------------------- India map (relief texture assets/hanuman/map/color.jpg: lon 64..100, lat 2..40)
 const MP = { lo0: 64, lo1: 100, la0: 2, la1: 40, img: null, cv: null };
-const PLACE = { K: { n: "कुरुक्षेत्र", lo: 76.85, la: 29.97 }, H: { n: "हस्तिनापुर", lo: 78.02, la: 29.17 } };
+const PLACE = { K: { n: "कुरुक्षेत्र", lo: 76.85, la: 29.97 }, H: { n: "हस्तिनापुर", lo: 78.02, la: 29.17 }, J: { n: "ज्योतिसर", lo: 76.78, la: 29.96 }, G: { n: "गंगा", lo: 78.9, la: 30.99 }, B: { n: "बंगाल की खाड़ी", lo: 88.6, la: 20.6 } };
+const GANGA = [[78.9, 30.99], [78.3, 30.1], [78.16, 29.95], [78.13, 29.37], [78.1, 29.1], [78.14, 28.78], [78.9, 27.9], [79.92, 27.05], [80.33, 26.45], [81.88, 25.43], [83.0, 25.32], [85.14, 25.6], [86.98, 25.25], [87.92, 24.8], [88.36, 22.57], [88.1, 21.6]];
 const loadMap = (async () => { const ld = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
   const [col, mask, ind] = await Promise.all([ld("assets/hanuman/map/color.jpg"), ld("assets/hanuman/map/india-mask.png"), fetch("assets/hanuman/india-map.json").then(r => r.json()).catch(() => null)]);
   if (!col) return; const N = 2048, m = document.createElement("canvas"); m.width = m.height = N; const g = m.getContext("2d");
@@ -327,7 +329,9 @@ function mapDraw(cm, w = W, h = H, x0 = 0, y0 = 0) { if (!MP.cv) return; const N
 function pinIcon(x, y, kind, s, lt) { glow(x, y, 46 * s, "rgba(255,220,130,A)", 0.55); const rp = (lt * 0.8) % 1; c.strokeStyle = `rgba(255,230,160,${1 - rp})`; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, 14 * s + rp * 34 * s, (14 * s + rp * 34 * s) * 0.45, 0, 0, 7); c.stroke();
   c.save(); c.translate(x, y); c.scale(s, s); c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 6; c.fillStyle = "#ffd257"; c.strokeStyle = "#5a2a06"; c.lineWidth = 1.6;
   c.beginPath(); c.moveTo(0, 0); c.lineTo(-11, -18); c.arc(0, -26, 13, Math.PI * 0.8, Math.PI * 0.2); c.closePath(); c.fill(); c.stroke(); c.shadowBlur = 0;
-  c.fillStyle = "#7a1e08"; if (kind === "H") { c.fillRect(-6, -27, 12, 6); c.beginPath(); c.arc(0, -27, 6, Math.PI, 0); c.fill(); c.fillRect(-0.8, -38, 1.6, 6); }
+  c.fillStyle = "#7a1e08"; if (kind === "J") { c.fillStyle = "#2f6b1e"; c.fillRect(-1.5, -27, 3, 9); c.beginPath(); c.arc(0, -30, 7, 0, 7); c.arc(-5, -27, 5, 0, 7); c.arc(5, -27, 5, 0, 7); c.fill(); }
+  else if (kind === "G" || kind === "B") { c.strokeStyle = "#1f6fe0"; c.lineWidth = 2.2; for (const dy of [-30, -24]) { c.beginPath(); for (let i = -7; i <= 7; i++) c.lineTo(i, dy + Math.sin(i * 0.9 + lt * 3) * 2); c.stroke(); } }
+  else if (kind === "H") { c.fillRect(-6, -27, 12, 6); c.beginPath(); c.arc(0, -27, 6, Math.PI, 0); c.fill(); c.fillRect(-0.8, -38, 1.6, 6); }
   else { c.strokeStyle = "#7a1e08"; c.lineWidth = 2; c.beginPath(); c.arc(0, -26, 6.5, 0, 7); c.stroke(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + lt; c.beginPath(); c.moveTo(0, -26); c.lineTo(Math.cos(a) * 6.5, -26 + Math.sin(a) * 6.5); c.stroke(); } }
   c.restore(); }
 function pinLabel(x, y, txt, k, size = 26) { if (k <= 0) return; c.save(); c.globalAlpha = k; c.font = `800 ${size}px ${OVF}`; const w = c.measureText(txt).width + 28, yy = y - 62 - (1 - k) * 10;
@@ -342,11 +346,24 @@ function MAPV(o = {}) { return (lt, u) => { const [a, b] = o.cam, k = ease(clamp
   const r = RNG(5); for (let i = 0; i < 90; i++) { const x = r() * W, y = r() * H, tw = 0.4 + 0.6 * Math.abs(Math.sin(lt * 1.5 + i)); c.fillStyle = `rgba(255,240,220,${0.5 * tw})`; c.fillRect(x, y, 1.5, 1.5); }
   mapDraw(cm); const sc = clamp(0.75 + 3 / cm[2], 0.75, 1.15);
   const pos = id => mproj(cm, PLACE[id].lo, PLACE[id].la);
+  if (o.river) { const [at, d] = o.river, kr = ease(clamp((lt - at) / d)), n = GANGA.length - 1, m = kr * n; c.save(); c.lineCap = c.lineJoin = "round";
+    for (const [lw, st] of [[16, "rgba(120,220,255,.35)"], [5, "#e8fbff"]]) { c.strokeStyle = st; c.lineWidth = lw; c.beginPath(); for (let i = 0; i <= Math.floor(m); i++) { const [x, y] = mproj(cm, ...GANGA[i]); i ? c.lineTo(x, y) : c.moveTo(x, y); }
+      const i0 = Math.floor(m), f2 = m - i0; if (i0 < n) { const A3 = mproj(cm, ...GANGA[i0]), B3 = mproj(cm, ...GANGA[i0 + 1]); c.lineTo(lerp(A3[0], B3[0], f2), lerp(A3[1], B3[1], f2)); } c.stroke(); }
+    c.restore(); }
   if (o.line) { const [f, t2, at, d] = o.line; goldLine(pos(f), pos(t2), ease(clamp((lt - at) / d)), lt); }
+  if (o.dist && lt > o.dist.at) { const [f, t2] = o.line, A2 = pos(f), B2 = pos(t2), k3 = easeOut(clamp((lt - o.dist.at) / 0.35)); c.save(); c.globalAlpha = k3; const mx = (A2[0] + B2[0]) / 2, my = Math.max(A2[1], B2[1]) + 70;
+    c.font = `800 30px ${OVF}`; const w = c.measureText(o.dist.txt).width + 30; c.fillStyle = "rgba(34,12,4,.85)"; rr(mx - w / 2, my - 30, w, 42, 21); c.fill(); c.strokeStyle = "#e8b84a"; c.lineWidth = 1.8; c.stroke(); ovText(o.dist.txt, mx, my + 2, 30, "#ffe08a", 800, "center"); c.restore(); }
   (o.pins || []).forEach(p => { if (lt < (p.at || 0)) return; const [x, y] = pos(p.id), kk = clamp((lt - (p.at || 0)) / 0.25); const drop = (1 - easeOut(kk)) * 40;
-    pinIcon(x, y - drop, p.id, sc * (0.6 + 0.4 * kk), lt); pinLabel(x, y - drop, PLACE[p.id].n, clamp((lt - (p.lab ?? p.at ?? 0)) / 0.25), 24); });
+    pinIcon(x, y - drop, p.id, sc * (0.6 + 0.4 * kk), lt); pinLabel(x, y - drop, p.sw && lt > p.sw[0] ? p.sw[1] : p.n || PLACE[p.id].n, clamp((lt - (p.lab ?? p.at ?? 0)) / 0.25), 24); });
   GR.grade({ bloom: 0.25 }); const vg = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(6,2,10,.6)"); c.fillStyle = vg; c.fillRect(0, 0, W, H);
   FX.mote(lt); return Object.assign({}, o.ui || {}); }; }
+// the first map moment: the Earth turns to India and dives in, then becomes the flat relief map (o.flat = MAPV options, its times count from o.x)
+function GLOBEMAP(o = {}) { const flat = MAPV(o.flat); return (lt, u) => { const x = o.x || 2, xf = 0.5;
+  if (lt >= x) flat(lt - x, 0); if (lt < x + xf && window.GGLOBE) { const k = ease(clamp(lt / x)), lon = lerp(o.from?.[0] ?? 30, 78, k), lat = lerp(o.from?.[1] ?? 8, 24, k), R = 430 * Math.pow(2116 / 430, Math.pow(clamp(lt / (x + xf)), 1.6));
+    const g = GGLOBE.draw(lon, lat, R, lt); if (g) { c.save(); c.globalAlpha = lt < x ? 1 : 1 - (lt - x) / xf; c.drawImage(g, 0, 0, g.width, g.height, 0, 0, W, H);
+      (o.pins || []).forEach(p => { if (lt < p.at) return; const [px, py, vis] = GGLOBE.proj(PLACE[p.id].lo, PLACE[p.id].la, lon, lat, R); if (!vis) return; pinIcon(px / 2, py / 2, p.id, 0.8, lt); pinLabel(px / 2, py / 2, PLACE[p.id].n, clamp((lt - p.at) / 0.25), 24); });
+      c.restore(); } }
+  return Object.assign({}, o.ui || {}); }; }
 // the small map in a corner (top-left) with both places and the gold line
 function miniMap(a, lt) { const w = 250, h = 150, x0 = W - 16 - 250 * OVS * 0.9, y0 = 16, e = easeOut(clamp(a / 0.4)); c.save(); c.translate(x0, y0); c.scale(OVS * 0.9 * (0.9 + 0.1 * e), OVS * 0.9 * (0.9 + 0.1 * e)); c.translate(-x0, -y0);
   c.fillStyle = "rgba(20,8,4,.85)"; rr(x0 - 4, y0 - 4, w + 8, h + 8, 14); c.fill(); c.strokeStyle = "#e8b84a"; c.lineWidth = 2; c.stroke();
@@ -393,9 +410,7 @@ function OV(items, lt, v) { (items || []).forEach(o => { const a = o.T !== undef
     const g = c.createLinearGradient(0, -(o.size || 54), 0, 6); g.addColorStop(0, "#fff6c8"); g.addColorStop(0.5, "#ffd257"); g.addColorStop(1, "#d88a1c");
     c.font = `800 ${o.size || 54}px ${OVF}`; c.textAlign = "center"; c.lineJoin = "round"; c.strokeStyle = "rgba(40,12,2,.95)"; c.lineWidth = (o.size || 54) * 0.14; c.strokeText(o.txt, 0, 0); c.shadowBlur = 0; c.fillStyle = g; c.fillText(o.txt, 0, 0);
     if (o.sub) { c.font = `700 ${Math.round((o.size || 54) * 0.36)}px ${OVF}`; c.lineWidth = 4; c.strokeText(o.sub, 0, (o.size || 54) * 0.55); c.fillStyle = "#fff3dc"; c.fillText(o.sub, 0, (o.size || 54) * 0.55); } }
-  if (o.k === "spot") { const [px, py] = sp(v, o.p[0], o.p[1]), rx = (o.r || 0.18) * W, ry = rx * (o.ry || 1.3);
-    c.save(); c.translate(px, py); c.scale(1, ry / rx); const g = c.createRadialGradient(0, 0, rx * 0.55, 0, 0, rx * 1.7); g.addColorStop(0, "rgba(10,4,2,0)"); g.addColorStop(1, "rgba(10,4,2,.55)");
-    c.fillStyle = g; c.fillRect(-W * 3, -H * 3, W * 6, H * 6); c.globalCompositeOperation = "lighter"; const g2 = c.createRadialGradient(0, 0, 0, 0, 0, rx); g2.addColorStop(0, "rgba(255,210,130,.13)"); g2.addColorStop(1, "rgba(255,210,130,0)"); c.fillStyle = g2; c.fillRect(-rx, -rx, 2 * rx, 2 * rx); c.restore();
+  if (o.k === "spot") { const [px, py] = sp(v, o.p[0], o.p[1]);
     if (o.txt) { const lx = px + (o.dx || 0), ly = py + (o.dy || 0), k = easeOut(clamp(a / 0.3)); c.globalAlpha = al * k; c.font = `800 30px ${OVF}`; const w = c.measureText(o.txt).width + 30;
       c.fillStyle = "rgba(34,12,4,.8)"; rr(lx - w / 2, ly - 30, w, 42, 21); c.fill(); c.strokeStyle = "#e8b84a"; c.lineWidth = 1.8; c.stroke(); ovText(o.txt, lx, ly + 2, 30, "#ffe7a6", 800, "center"); } }
   if (o.k === "waves") { const [px, py] = sp(v, o.p[0], o.p[1]); c.globalCompositeOperation = "lighter"; c.lineCap = "round";
@@ -413,14 +428,16 @@ function OV(items, lt, v) { (items || []).forEach(o => { const a = o.T !== undef
   if (o.k === "banners") { const k = clamp(a / 1.4); const row = (n, col, x0, dir, lab) => { for (let i = 0; i < n; i++) { const kk = clamp(k * n - i); if (kk <= 0) continue; const x = x0 + dir * i * 38, y = 60, s2 = easeOut(kk);
         c.save(); c.translate(x, y + (1 - s2) * -30); c.scale(1.5, 1.5); c.globalAlpha = al * s2; c.strokeStyle = "#3a1a08"; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 40); c.stroke(); c.fillStyle = col; c.beginPath(); c.moveTo(0, 0); c.lineTo(22, 5 + Math.sin(lt * 4 + i) * 2); c.lineTo(0, 16); c.fill(); c.strokeStyle = "#ffd970"; c.lineWidth = 1; c.stroke(); c.restore(); }
       c.globalAlpha = al * clamp(k * 2 - 1); ovText(lab, x0 + dir * (n - 1) * 19, 175, 64, "#ffe08a", 800, "center"); };
-    row(11, "#d42a1e", W - 40, -1, "11"); row(7, "#1f6fe0", 40, 1, "7"); }
+    if (o.side !== "P") row(11, "#d42a1e", W - 40, -1, "11"); if (o.side !== "K") row(7, "#1f6fe0", 40, 1, "7"); }
   if (o.k === "ask") { const w = 230, h = 70, ax = o.pos === "tl" ? 16 : W - 16; c.translate(ax, 16); c.scale(OVS, OVS); c.translate(-ax, -16); const x = o.pos === "tl" ? 16 : W - w - 16, y = 16, pul = 1 + 0.06 * Math.sin(lt * 4);
     c.fillStyle = "rgba(34,12,4,.82)"; rr(x, y, w, h, 12); c.fill(); c.strokeStyle = "#e8b84a"; c.lineWidth = 1.5; c.stroke();
     c.save(); c.translate(x + 34, y + 35); c.scale(pul, pul); glow(0, 0, 30, "rgba(255,200,90,A)", 0.5); c.fillStyle = "#b0201e"; c.beginPath(); c.arc(0, 0, 21, 0, 7); c.fill(); c.strokeStyle = "#ffd970"; c.lineWidth = 2; c.stroke(); ovText("?", 0, 11, 30, "#fff4d0", 800, "center"); c.restore();
     ovText(o.title, x + 64, y + 33, 20, "#fff1cc"); if (!o.bodyT || NOW >= o.bodyT) ovText(o.body, x + 64, y + 58, 18, "#ffd970"); }
   c.restore(); }); }
 function I(n, a, b, o = {}) { return (lt, u) => {
-  const v = view(n, a, b, u), sh = o.shake ? Math.max(0, 1 - lt / 0.7) * 6 : 0; c.save(); c.filter = "saturate(1.12) contrast(1.06) brightness(1.03)"; if (o.mem) c.filter = "sepia(.85) brightness(.82) contrast(1.05)"; else if (o.night) c.filter = "brightness(.72) saturate(.8)";
+  // a person being named: the camera glides toward them (spot items: p = person, z = extra zoom)
+  let cur = a.map((x, i) => lerp(x, b[i], u)); (o.ov || []).filter(q => q.k === "spot" && q.T !== undefined && NOW >= q.T).forEach(q => { const k = ease(clamp((NOW - q.T) / 1.4)); cur = [lerp(cur[0], q.p[0], k * 0.75), lerp(cur[1], q.p[1] - 0.05, k * 0.75), cur[2] + (q.z ?? 0.4) * k]; });
+  const v = view(n, cur, cur, 0), sh = o.shake ? Math.max(0, 1 - lt / 0.7) * 6 : 0; c.save(); c.filter = "saturate(1.12) contrast(1.06) brightness(1.03)"; if (o.mem) c.filter = "sepia(.85) brightness(.82) contrast(1.05)"; else if (o.night) c.filter = "brightness(.72) saturate(.8)";
   // living image (lib/gita-live.js): depth parallax, halo, rays, gold sweep, depth-tested particles; plain Ken Burns with ?live=0
   const lv = window.GLIVE && !GLIVE.off ? GLIVE.draw(n, v.im, v, lt, u, { rp: (o.fx || []).includes("rays") ? o.rp : null, vert: Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]) * 1.5 && Math.abs(b[1] - a[1]) > 0.03 }) : null;
   if (lv) c.drawImage(lv, 0, 0, lv.width, lv.height, Math.sin(lt * 70) * sh - sh, Math.cos(lt * 53) * sh - sh, W + 2 * sh, H + 2 * sh);
@@ -437,7 +454,9 @@ function I(n, a, b, o = {}) { return (lt, u) => {
 // ================================================================ the director
 let SHOTS = [], DUR = 10, CAPS = [], GOV = [];
 function build() {
-  const P = TL.paras, S = i => P[i].start, E = i => P[i].end;
+  // v2 voice: the shot list below still names v1 paragraphs (old numbers); O2N maps them to v2. New v2 lines use AN() / WTN().
+  const PN = TL.paras, useMap = O2N && !new URLSearchParams(location.search).get("v1"), P = useMap ? O2N.map(k => PN[k]) : PN, S = i => P[i].start, E = i => P[i].end;
+  const AN = (k, f = 0) => f ? PN[k].start + (PN[k].end - PN[k].start) * f : Math.max(0, PN[k].start - 0.15), WTN = (k, a, w) => PN[k].subs[a].words[w];
   const A = (i, f = 0) => f ? S(i) + (E(i) - S(i)) * f : Math.max(0, S(i) - 0.15);
   const L = []; const X = (i, f, fn, ch) => L.push([typeof i === "number" ? A(i, f) : i, fn, ch]);
   const XT = (t, fn, ch) => L.push([t, fn, ch]); const WT = (i, k, w) => P[i].subs[k].words[w];
@@ -448,25 +467,36 @@ function build() {
   const k = (a, b, o = {}) => o;
   const V = (tag, sk, mean, o = {}) => Object.assign({ shl: [tag, sk, mean] }, o);
   // ---------- opening: the 18-petal lotus (one petal per chapter) in the starry sky
-  X(0, 0, GFIELD({ boom: 1, side: 1, cam: [[95, 7, -29, 0, 6, -29, 40], [72, 6, -29, 0, 6, -29, 40]], ui: { title: HOOK, hook: 1, nocap: 1 } }));
-  X(1, 0, GFIELD({ side: 1, cam: [[95, 30, -2, 0, 0, -30, 46], [85, 24, -52, 0, 0, -30, 46]] }));
-  X(2, 0, MAND({ lit: "count", y: H * 0.5, R: 200 }));
-  X(3, 0, F(4, 0.6, 0.35, 1.3, 1.6, R(0.6, 0.2)));
-  X(4, 0, Wd(25, Object.assign({ ov: [{ k: "spot", T: WT(4, 0, 3), dur: 3.6, p: [0.19, 0.48], r: 0.17, txt: "अर्जुन", dx: 40, dy: 120 }] }, B)));
-  X(4, 0.5, F(25, 0.3, 0.4, 1.5, 1.8, Object.assign({ ov: [{ k: "spot", T: WT(4, 2, 2), dur: 30, p: [0.47, 0.36], r: 0.15, txt: "कृष्ण", dx: 30, dy: 150 }] }, B)));
-  // Hastinapur on the map: the gold line runs from Kurukshetra to the palace, then the palace itself
-  XT(A(5) - 0.35, MAPV({ cam: [[80.5, 23.5, 40], [77.45, 29.75, 5.2]], camT: 1.4, pins: [{ id: "K", at: 0.9 }, { id: "H", at: 1.0, lab: 0.5 }], line: ["K", "H", 1.15, 0.7] }));
-  XT(WT(5, 1, 0) - 0.12, Wd(1, { ov: [{ k: "spot", T: WT(5, 1, 2), dur: 0.75, p: [0.26, 0.5], r: 0.17, txt: "धृतराष्ट्र", dx: 30, dy: 130 }, { k: "spot", T: WT(5, 1, 4), dur: 30, p: [0.5, 0.52], r: 0.16, txt: "संजय", dx: 40, dy: 120 }] }));
-  X(5, 0.55, F(1, 0.8, 0.35, 1.6, 1.9));
-  X(6, 0, F(1, 0.45, 0.38, 1.3, 1.6, { ov: [{ k: "beam", T: WT(6, 0, 2), dur: 30, p: [0.575, 0.31], q: [0.72, 0.3], txt: "दिव्य दृष्टि", dx: 0, dy: 80 }] }));
-  X(7, 0, CH(1, "अर्जुन का विषाद", 39), 1);
-  X(8, 0, F(2, 0.38, 0.35, 1.2, 1.45, Object.assign(R(0.45, 0.2), { ov: [{ k: "waves", T: WT(8, 0, 2), dur: 30, p: [0.6, 0.21], ang: -0.25, R: 180, txt: "पांचजन्य", dx: 150, dy: -50 }, { k: "waves", T: WT(8, 1, 1), dur: 30, p: [0.355, 0.36], ang: -1.57, R: 110, txt: "देवदत्त", dx: -30, dy: 120 }] })));
-  X(9, 0, GFIELD({ side: 1, cz: [-19, -29], cam: [[80, 10, -14, 0, 3, -16, 42], [70, 8, -29, 0, 4, -29, 42]] }));
-  X(10, 0, Wd(40, B)); X(10, 0.5, F(40, 0.45, 0.35, 1.4, 1.7, Object.assign({ ov: [{ k: "spot", T: WT(10, 1, 5), dur: 0.75, p: [0.45, 0.42], r: 0.15, txt: "भीष्म", dx: -10, dy: 110 }, { k: "spot", T: WT(10, 1, 7), dur: 30, p: [0.68, 0.48], r: 0.13, txt: "द्रोण", dx: 0, dy: 100 }] }, B)));
-  X(11, 0, F(25, 0.4, 0.5, 1.2, 1.5, Object.assign({ ov: [{ k: "trail", T: WT(11, 1, 0), dur: 30, pts: [[0.36, 0.76], [0.43, 0.84], [0.5, 0.9], [0.58, 0.96]], txt: "गांडीव", dx: 60, dy: -130 }] }, B)));
-  X(12, 0, F(3, 0.5, 0.38, 1.3, 1.6, Object.assign({ ov: [{ k: "spot", T: WT(12, 0, 5), dur: 30, p: [0.24, 0.4], r: 0.15, txt: "कृष्ण", dx: 20, dy: 140 }] }, B)));
-  X(13, 0, Wd(3, Object.assign({ ov: [{ k: "spot", T: WT(13, 0, 5), dur: 30, p: [0.58, 0.5], r: 0.2 }] }, B)));
-  X(14, 0, Wd(27, { ov: [{ k: "tick", p: [0.84, 0.14], r: 0.04, dur: 60 }] })); X(14, 0.5, F(27, 0.55, 0.4, 1.4, 1.7, { ov: [{ k: "tick", p: [0.84, 0.14], r: 0.04, dur: 60 }] }));
+  // ---------- opening (v2 voice, new paragraph numbers via XT/AN/WTN)
+  const sp2 = (T, p, txt, dx, dy, z) => ({ k: "spot", T, dur: 30, p, txt, dx, dy, z });
+  XT(0, GFIELD({ boom: 1, side: 1, cam: [[95, 7, -29, 0, 6, -29, 40], [72, 6, -29, 0, 6, -29, 40]], ui: { title: HOOK, hook: 1, nocap: 1 } }));
+  XT(AN(1), GFIELD({ side: 1, cam: [[95, 30, -2, 0, 0, -30, 46], [85, 24, -52, 0, 0, -30, 46]] }));
+  // the Earth turns to India, dives in, then the flat map: Kurukshetra, the gold line, Hastinapur on the Ganga
+  { const t0 = WTN(1, 1, 4) + 0.25, x = 1.9; XT(t0, GLOBEMAP({ x, from: [20, 6], pins: [{ id: "K", at: WTN(2, 0, 2) - t0 }],
+      flat: { cam: [[78, 24, 52], [77.45, 29.6, 5.2]], camT: 3.2, pins: [{ id: "K", at: 0 }, { id: "H", at: WTN(3, 1, 0) - t0 - x, lab: WTN(3, 1, 3) - t0 - x }], line: ["K", "H", WTN(3, 0, 2) - t0 - x, 1.2], dist: { at: WTN(3, 0, 5) - t0 - x, txt: "150 किमी" } } })); }
+  XT(AN(4), MAND({ lit: "count", y: H * 0.5, R: 200 }));
+  XT(AN(5), F(4, 0.6, 0.35, 1.3, 1.6, R(0.6, 0.2)));
+  XT(AN(6), Wd(25, Object.assign({ ov: [sp2(WTN(6, 0, 3), [0.19, 0.42], "अर्जुन", 40, 120, 0.3)] }, B)));
+  XT(AN(6, 0.45), F(25, 0.3, 0.4, 1.3, 1.5, Object.assign({ ov: [sp2(WTN(6, 2, 2), [0.47, 0.3], "कृष्ण", 30, 150, 0.3)] }, B)));
+  XT(AN(7), Wd(1, { ov: [sp2(WTN(7, 1, 2), [0.27, 0.38], "धृतराष्ट्र", 30, 150, 0.25), sp2(WTN(7, 1, 4), [0.5, 0.42], "संजय", 40, 140, 0.25)] }));
+  XT(AN(8), F(1, 0.45, 0.38, 1.3, 1.6, { ov: [{ k: "beam", T: WTN(8, 0, 5), dur: 30, p: [0.575, 0.31], q: [0.72, 0.3], txt: "दिव्य दृष्टि", dx: 0, dy: 80 }] }));
+  // Sanjay sees 150 km away: on the map a beam runs from the palace to the battlefield
+  { const t1 = WTN(8, 1, 0) - 0.12; XT(t1, MAPV({ cam: [[77.6, 29.7, 6], [77.45, 29.6, 5.0]], pins: [{ id: "H", at: 0 }, { id: "K", at: 0 }], line: ["H", "K", WTN(8, 2, 1) - t1 - 0.2, 1.1], dist: { at: WTN(8, 2, 2) - t1, txt: "150 किमी" } })); }
+  XT(AN(9), F(1, 0.8, 0.35, 1.6, 1.9));
+  XT(AN(10), CH(1, "अर्जुन का विषाद", 39), 1);
+  XT(AN(11), GFIELD({ side: 1, cam: [[90, 16, -6, 0, 2, -30, 44], [80, 13, -20, 0, 2, -30, 44]], ov: [{ k: "banners", side: "K", T: WTN(11, 0, 4), dur: 30 }, { k: "banners", side: "P", T: WTN(11, 1, 4), dur: 30 }] }));
+  XT(AN(12), F(2, 0.38, 0.35, 1.2, 1.45, Object.assign(R(0.45, 0.2), { ov: [{ k: "waves", T: WTN(12, 0, 2), dur: 30, p: [0.6, 0.21], ang: -0.25, R: 180, txt: "पांचजन्य", dx: 150, dy: -50 }, { k: "waves", T: WTN(12, 1, 1), dur: 30, p: [0.355, 0.36], ang: -1.57, R: 110, txt: "देवदत्त", dx: -30, dy: 120 }] })));
+  XT(AN(13), GFIELD({ side: 1, cz: [-19, -29], cam: [[80, 10, -14, 0, 3, -16, 42], [70, 8, -29, 0, 4, -29, 42]] }));
+  XT(AN(14), Wd(40, B)); XT(WTN(14, 1, 4) - 0.3, F(40, 0.5, 0.35, 1.2, 1.3, Object.assign({ ov: [sp2(WTN(14, 1, 5), [0.44, 0.3], "भीष्म", -10, 150, 0.3), sp2(WTN(14, 2, 6), [0.68, 0.36], "द्रोण", 0, 130, 0.3)] }, B)));
+  XT(AN(15), F(25, 0.4, 0.5, 1.2, 1.5, Object.assign({ ov: [{ k: "trail", T: WTN(15, 0, 4), dur: 30, pts: [[0.36, 0.76], [0.43, 0.84], [0.5, 0.9], [0.58, 0.96]], txt: "गांडीव", dx: 60, dy: -130 }] }, B)));
+  XT(AN(16), F(3, 0.5, 0.38, 1.3, 1.6, Object.assign({ ov: [sp2(WTN(16, 0, 5), [0.24, 0.3], "कृष्ण", 20, 160, 0.3)] }, B)));
+  XT(AN(17), Wd(3, Object.assign({ ov: [sp2(WTN(17, 0, 5), [0.56, 0.32], null, 0, 0, 0.35)] }, B)));
+  // later map beats (v2 lines): the Ganga from the Himalaya past Hastinapur to the sea; Sanjay also saw the Vishwaroop; the ending
+  { const t2 = AN(77); XT(t2, MAPV({ cam: [[79.8, 28.6, 13], [83.5, 25.8, 20]], camT: WTN(77, 3, 6) - t2 + 0.3, pins: [{ id: "G", at: 0.1 }, { id: "H", at: WTN(77, 1, 4) - t2 }, { id: "B", at: WTN(77, 3, 3) - t2 }], river: [0.2, WTN(77, 3, 6) - t2] })); }
+  XT(AN(86), Wd(1, { ov: [sp2(WTN(86, 2, 5), [0.5, 0.42], "संजय", 40, 140, 0.25)] }));
+  { const t3 = AN(143) + 0.02; XT(t3, MAPV({ cam: [[77.4, 29.6, 5.4], [77.6, 29.5, 4.6]], pins: [{ id: "K", at: 0 }, { id: "H", at: 0.2 }], line: ["K", "H", 0.3, 1.0], dist: { at: WTN(143, 0, 2) - t3, txt: "150 किमी" } })); XT(WTN(143, 1, 2) - 0.1, Wd(1, {})); }
+  { const t4 = AN(145) + 0.02; XT(t4, MAPV({ cam: [[77.4, 29.6, 5.4], [76.8, 29.8, 2.6]], camT: WTN(145, 0, 4) - t4, pins: [{ id: "J", at: 0.1, n: "कुरुक्षेत्र", sw: [WTN(145, 0, 4) - t4, "ज्योतिसर"] }] })); }
+  XT(AN(18), Wd(27, { ov: [{ k: "tick", p: [0.84, 0.14], r: 0.04, dur: 60 }] })); XT(AN(18, 0.5), F(27, 0.55, 0.4, 1.4, 1.7, { ov: [{ k: "tick", p: [0.84, 0.14], r: 0.04, dur: 60 }] }));
   X(15, 0, CH(2, "आत्मा का ज्ञान", 41), 2);
   X(16, 0, F(4, 0.6, 0.32, 1.15, 1.45, k("ऐसे समय में भी", "कृष्ण मुस्कुराए", R(0.6, 0.15))));
   X(17, 0, Wd(41, k("कृष्ण", "रोने की ज़रूरत नहीं")));
@@ -579,9 +609,8 @@ function build() {
   X(141, 0, MAND({ lit: 18, y: H * 0.7, R: 140, ui: { title: `<div class="sub">आपका पसंदीदा अध्याय कौन सा?</div><div class="rule"><i></i><b>✦</b><i></i></div><div class="ga">कमेंट करें</div><div class="q2">सब्सक्राइब करें 🔔</div>`, hook: 1, nocap: 1 } }));
   // boxes that must be read (fact, place, mystery, gold word) live on a global layer: long holds, across cuts, one per corner at a time
   const G = (i, f, o) => GOV.push(Object.assign({}, o, { at: A(i, f) + (o.at || 0) }));
-  GOV.push({ k: "ask", pos: "tr", title: "आख़िरी वाक्य?", body: "अंत में", bodyT: WT(4, 2, 8), T: WT(4, 1, 2), dur: A(5) - WT(4, 1, 2) - 0.1 });
-  GOV.push({ k: "banners", T: WT(9, 1, 2), dur: 4.4 });
-  GOV.push({ k: "stamp", txt: "हर ज़िंदगी में एक कुरुक्षेत्र", x: 300, y: 120, size: 40, T: WT(14, 3, 0), dur: 3.3 });
+  GOV.push({ k: "ask", pos: "tr", title: "आख़िरी वाक्य?", body: "अंत में", bodyT: WTN(6, 2, 8), T: WTN(6, 1, 2), dur: AN(7) - WTN(6, 1, 2) - 0.1 });
+  GOV.push({ k: "stamp", txt: "हर ज़िंदगी में एक कुरुक्षेत्र", x: 300, y: 120, size: 40, T: WTN(18, 3, 0), dur: 3.3 });
   L.sort((a, b) => a[0] - b[0]); SHOTS = L; DUR = TL.duration + 2.5;
   // day of each shot: the last day card so far
   let d = 0; SHOTS.forEach(s => { if (s[2]) d = s[2]; s[3] = d; });
@@ -609,7 +638,7 @@ function render(t) { NOW = t;
   else o = drawShot(i, t);
   c.save(); c.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); OV(GOV, t, null); c.restore();
   const day = SHOTS[i][3];
-  ui({ day: o.count ? day : 0, sub: o.sub, card: o.card, cap: o.nocap ? "" : capAt(t), title: o.title || "", daycard: o.daycard, tags: o.tags || "", t, miniOn: day && !o.title && !o.daycard ? 1 : 0, miniDay: day });
+  ui({ day: o.count ? day : 0, sub: o.sub, card: o.card, cap: o.nocap || !Q.get("cap") ? "" : capAt(t), title: o.title || "", daycard: o.daycard, tags: o.tags || "", t, miniOn: day && !o.title && !o.daycard ? 1 : 0, miniDay: day });
   const NM = ["", "अर्जुन का विषाद", "आत्मा का ज्ञान", "कर्म योग", "ज्ञान और अवतार", "संन्यास या कर्म?", "मन को जीतना", "सब कुछ मुझमें", "आख़िरी पल", "सबसे गुप्त ज्ञान", "विभूति", "विराट रूप", "भक्ति", "खेत और किसान", "तीन गुण", "उल्टा पेड़", "दो तरह के लोग", "श्रद्धा", "मोक्ष"];
   $("chp").innerHTML = 0 ? `<b>अध्याय ${day}</b> · ${NM[day]}` : "";
   $("shl").innerHTML = o.shl ? `<span class="vt">${o.shl[0]}</span><div class="sk">${o.shl[1]}</div><div class="mn">${o.shl[2]}</div>` : ""; $("shl").style.opacity = o.shl ? Math.min(1, lt * 2.5) : 0;
@@ -617,5 +646,5 @@ function render(t) { NOW = t;
   const tl = $("title"); tl.classList.toggle("hk", !!o.hook); if (o.hook) { tl.style.setProperty("--sh", (((lt * 0.5) % 1.4) * 140 - 60) + "%"); tl.style.setProperty("--gl", (6 + 6 * Math.sin(lt * 3)) + "px"); }
   $("stamp").innerHTML = o.stamp ? `<span>${o.stamp}</span>` : ""; }
 window.render = render;
-window.READY = Promise.all([document.fonts.ready, loadImgs, loadTL, loadMap, window.GLIVE ? GLIVE.ready : 0]).then(build);
+window.READY = Promise.all([document.fonts.ready, loadImgs, loadTL, loadMap, loadO2N.then(j => O2N = j), window.GGLOBE ? GGLOBE.ready : 0, window.GLIVE ? GLIVE.ready : 0]).then(build);
 })();

@@ -4,7 +4,8 @@ python3 tools/gita15_sfx.py <timeline.json> <out.wav> [duration]"""
 import os, re, sys
 src = open(os.path.join(os.path.dirname(__file__), "jyoti_long_sfx.py")).read().split("# ---- opening")[0]
 exec(src)
-A = lambda i, f=0: S(i) + (E(i) - S(i)) * f if f else max(0, S(i) - 0.15)
+_M = __import__('json').load(open(os.environ['O2N'])) if os.environ.get('O2N') else None
+A = lambda i, f=0: (lambda j: S(j) + (E(j) - S(j)) * f if f else max(0, S(j) - 0.15))(_M[i] if _M else i)
 put(norm(lp(rng.standard_normal(int(0.6 * sr)), 80)) * np.linspace(0, 1, int(0.6 * sr)), 0, 0.5); put(boom(), 0.25, 0.9)
 put(conch(2.8), A(8) + 0.2, 0.55)
 for i, p in enumerate(P):
