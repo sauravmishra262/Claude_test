@@ -4,7 +4,7 @@
 // ground arrows, lamps); DAY() the day card; HOST() the two hosts at sunrise; DUSK() a field at dusk with named lamps; GRID() the 18 days;
 // SAGE() Jayadratha's father; SURV() the ten survivors. All times come from the voice timeline: A(i) = paragraph i, A(i, f) = a fraction into it.
 (() => {
-const Q = new URLSearchParams(location.search);
+const Q = new URLSearchParams(location.search); window.DEPTHX = +(Q.get("depth") || 1.7);
 if (Q.get("clean")) document.getElementById("stage").classList.add("clean");
 const IMG = {};
 const HD = new URLSearchParams(location.search).get("hd") || "a";
@@ -274,7 +274,7 @@ function SAGE(o = {}) { return (lt, u) => { camera(0, 1.6, 9 - u * 1.5, 0, 1.4, 
 if ((Q.get("style") || "map") === "wr" && window.WRK) { const k = WRK({ FP, DAYS, CMD, chakraList, army, COL, flame, smokeOut, garrow }); M = k.M; DAY = k.DAY; HOST = k.HOST; DUSK = k.DUSK; GRID = k.GRID; }
 
 // ---------------------------------------------------------------- the AI images: Ken Burns + light effects
-function view(n, a, b, u) { const im = IMG[n], iw = im.naturalWidth || 1672, ih = im.naturalHeight || 941, z = Math.min(1.42, 1 + (lerp(a[2], b[2], u) - 1) * 0.45), vw = iw / z, vh = vw * H / W;
+function view(n, a, b, u, raw) { const im = IMG[n], iw = im.naturalWidth || 1672, ih = im.naturalHeight || 941, z = raw ? lerp(a[2], b[2], u) : Math.min(1.42, 1 + (lerp(a[2], b[2], u) - 1) * 0.45), vw = iw / z, vh = vw * H / W;
   const x = clamp(lerp(a[0], b[0], u) * iw - vw / 2, 0, iw - vw), y = clamp(lerp(a[1], b[1], u) * ih - vh / 2, 0, ih - vh); return { im, x, y, vw, vh, iw, ih }; }
 const sp = (v, fx, fy) => [(fx * v.iw - v.x) / v.vw * W, (fy * v.ih - v.y) / v.vh * H];
 const FX = {
@@ -437,8 +437,11 @@ function OV(items, lt, v) { (items || []).forEach(o => { const a = o.T !== undef
   c.restore(); }); }
 function I(n, a, b, o = {}) { return (lt, u) => {
   // a person being named: the camera glides toward them (spot items: p = person, z = extra zoom)
-  let cur = a.map((x, i) => lerp(x, b[i], u)); (o.ov || []).filter(q => q.k === "spot" && q.T !== undefined && NOW >= q.T && Q.get("push")).forEach(q => { const k = ease(clamp((NOW - q.T) / 1.4)); cur = [lerp(cur[0], q.p[0], k * 0.75), lerp(cur[1], q.p[1] - 0.05, k * 0.75), cur[2] + (q.z ?? 0.4) * k]; });
-  const v = view(n, cur, cur, 0), sh = o.shake ? Math.max(0, 1 - lt / 0.7) * 6 : 0; c.save(); c.filter = "saturate(1.12) contrast(1.06) brightness(1.03)"; if (o.mem) c.filter = "sepia(.85) brightness(.82) contrast(1.05)"; else if (o.night) c.filter = "brightness(.72) saturate(.8)";
+  let cur = a.map((x, i) => lerp(x, b[i], u));
+  // o.path: [[time, x, y, zoom], ...] in video time; the camera glides between the keys (eased, no jumps)
+  if (o.path) { const P2 = o.path; let j = 0; while (j < P2.length - 2 && NOW >= P2[j + 1][0]) j++; const A4 = P2[j], B4 = P2[j + 1] || A4, kk = A4 === B4 ? 0 : ease(clamp((NOW - A4[0]) / (B4[0] - A4[0])));
+    cur = [lerp(A4[1], B4[1], kk), lerp(A4[2], B4[2], kk), lerp(A4[3], B4[3], kk)]; if (NOW < P2[0][0]) cur = P2[0].slice(1); } (o.ov || []).filter(q => q.k === "spot" && q.T !== undefined && NOW >= q.T && Q.get("push")).forEach(q => { const k = ease(clamp((NOW - q.T) / 1.4)); cur = [lerp(cur[0], q.p[0], k * 0.75), lerp(cur[1], q.p[1] - 0.05, k * 0.75), cur[2] + (q.z ?? 0.4) * k]; });
+  const v = view(n, cur, cur, 0, !!o.path), sh = o.shake ? Math.max(0, 1 - lt / 0.7) * 6 : 0; c.save(); c.filter = "saturate(1.12) contrast(1.06) brightness(1.03)"; if (o.mem) c.filter = "sepia(.85) brightness(.82) contrast(1.05)"; else if (o.night) c.filter = "brightness(.72) saturate(.8)";
   // living image (lib/gita-live.js): depth parallax, halo, rays, gold sweep, depth-tested particles; plain Ken Burns with ?live=0
   const lv = window.GLIVE && !GLIVE.off ? GLIVE.draw(n, v.im, v, lt, u, { rp: (o.fx || []).includes("rays") ? o.rp : null, vert: Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]) * 1.5 && Math.abs(b[1] - a[1]) > 0.03 }) : null;
   if (lv) c.drawImage(lv, 0, 0, lv.width, lv.height, Math.sin(lt * 70) * sh - sh, Math.cos(lt * 53) * sh - sh, W + 2 * sh, H + 2 * sh);
@@ -478,11 +481,11 @@ function build() {
   XT(AN(5), F(4, 0.6, 0.35, 1.3, 1.6, R(0.6, 0.2)));
   XT(AN(6), Wd(25, Object.assign({ ov: [sp2(WTN(6, 0, 3), [0.19, 0.42], "अर्जुन", 40, 120, 0.3)] }, B)));
   XT(AN(6, 0.45), F(25, 0.3, 0.4, 1.3, 1.5, Object.assign({ ov: [sp2(WTN(6, 2, 2), [0.47, 0.3], "कृष्ण", 30, 150, 0.3)] }, B)));
-  XT(AN(7), Wd(1, { ov: [sp2(WTN(7, 1, 2), [0.27, 0.38], "धृतराष्ट्र", 30, 150, 0.25), sp2(WTN(7, 1, 4), [0.5, 0.42], "संजय", 40, 140, 0.25)] }));
-  XT(AN(8), F(1, 0.45, 0.38, 1.3, 1.6, { ov: [{ k: "beam", T: WTN(8, 0, 5), dur: 30, p: [0.575, 0.31], q: [0.72, 0.3], txt: "दिव्य दृष्टि", dx: 0, dy: 80 }] }));
+  XT(AN(7), Wd(1, { path: [[AN(7), 0.5, 0.5, 1.05], [WTN(7, 1, 2) + 0.3, 0.3, 0.42, 1.4], [WTN(7, 3, 5), 0.34, 0.42, 1.45], [AN(8) + 0.3, 0.5, 0.42, 1.4]], ov: [sp2(WTN(7, 1, 2), [0.27, 0.38], "धृतराष्ट्र", 30, 150, 0.25), sp2(WTN(7, 1, 4), [0.5, 0.42], "संजय", 40, 140, 0.25)] }));
+  XT(AN(8), F(1, 0.45, 0.38, 1.3, 1.6, { path: [[AN(8), 0.5, 0.42, 1.4], [WTN(8, 0, 5), 0.56, 0.38, 1.5], [WTN(8, 0, 8) + 0.6, 0.66, 0.32, 1.45]], ov: [{ k: "beam", T: WTN(8, 0, 5), dur: 30, p: [0.575, 0.31], q: [0.72, 0.3], txt: "दिव्य दृष्टि", dx: 0, dy: 80 }] }));
   // Sanjay sees 150 km away: on the map a beam runs from the palace to the battlefield
   { const t1 = WTN(8, 1, 0) - 0.12; XT(t1, MAPV({ cam: [[77.6, 29.7, 6], [77.45, 29.6, 5.0]], pins: [{ id: "H", at: 0 }, { id: "K", at: 0 }], line: ["H", "K", WTN(8, 2, 1) - t1 - 0.2, 1.1], dist: { at: WTN(8, 2, 2) - t1, txt: "150 किमी" } })); }
-  XT(AN(9), F(1, 0.8, 0.35, 1.6, 1.9));
+  XT(AN(9), F(1, 0.8, 0.35, 1.6, 1.9, { path: [[AN(9), 0.62, 0.3, 1.5], [AN(10) - 0.2, 0.8, 0.3, 1.85]] }));
   XT(AN(10), CH(1, "अर्जुन का विषाद", 39), 1);
   XT(AN(11), GFIELD({ side: 1, cam: [[90, 16, -6, 0, 2, -30, 44], [80, 13, -20, 0, 2, -30, 44]], ov: [{ k: "banners", side: "K", T: WTN(11, 0, 4), dur: 30 }, { k: "banners", side: "P", T: WTN(11, 1, 4), dur: 30 }] }));
   XT(AN(12), F(2, 0.38, 0.35, 1.2, 1.45, Object.assign(R(0.45, 0.2), { ov: [{ k: "waves", T: WTN(12, 0, 2), dur: 30, p: [0.6, 0.21], ang: -0.25, R: 180, txt: "पांचजन्य", dx: 150, dy: -50 }, { k: "waves", T: WTN(12, 1, 1), dur: 30, p: [0.355, 0.36], ang: -1.57, R: 110, txt: "देवदत्त", dx: -30, dy: 120 }] })));

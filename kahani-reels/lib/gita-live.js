@@ -71,7 +71,7 @@ function draw(n, im, v, lt, u, o = {}) {
   // keep a small margin so the parallax never samples past the picture's edge
   let zm = Math.max(1.05, v.iw / v.vw), hw = 0.5 / zm;
   const cx = Math.min(1 - hw - 0.012, Math.max(hw + 0.012, (v.x + v.vw / 2) / v.iw)), cy = Math.min(1 - hw - 0.012, Math.max(hw + 0.012, (v.y + v.vh / 2) / v.ih));
-  const k = (C.k ?? 1) * 0.02, sw = -1 + 2 * ease(Math.min(1, u)), vert = o.vert ? 1 : 0;
+  const k = (C.k ?? 1) * 0.02 * (window.DEPTHX || 1), sw = -1 + 2 * ease(Math.min(1, u)), vert = o.vert ? 1 : 0;
   gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.useProgram(P1);
   gl.bindBuffer(gl.ARRAY_BUFFER, quad); const L1 = gl.getAttribLocation(P1, "p"); gl.enableVertexAttribArray(L1); gl.vertexAttribPointer(L1, 2, gl.FLOAT, false, 0, 0);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T.i); gl.uniform1i(U(P1, "im"), 0);
