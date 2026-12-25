@@ -182,8 +182,9 @@ function solPos(s, t) { let x = s.x, y = s.y; const F = front(s.x, t), w = warAm
   if (s.a === "K") { y += advK(t) + F * (0.9 + 0.1 * s.front) + 38 * (s.rear || 0) * reinf(t) + 25 * ease(seg(t, B(8), E(8) + 1.6));
     const dx = s.x - 540, k = clamp((Math.abs(dx) - 180) / 320) * pincer(t); if (k > 0) { x -= Math.sign(dx) * (VY ? 150 : 90) * k; y += (VY ? 230 : 120) * k; } }   // the wings close round the flanks
   else { y += -advP(t) + F * (0.85 + 0.15 * s.front) + retreat(t) - 38 * (s.rear || 0) * reinf(t);
-    if (s.cav) { const k = ease(seg(t, B(4) - 0.4 + (s.cav > 0 ? 0.7 : 0), E(5) + 0.6 + (s.cav > 0 ? 0.7 : 0))) * (1 - ease(seg(t, B(8) - 0.3, E(8) + 0.8))), v = 1 - k;
-      x += s.cav * 2 * v * k * 170 + s.cav * k * k * 70; y += 2 * v * k * -150 + k * k * -330; } }
+    if (s.cav) { const k = seg(t, B(4) - 0.6 + (s.cav > 0 ? 0.6 : 0), E(5) + 1.2 + (s.cav > 0 ? 0.6 : 0)) * (1 - seg(t, B(8) - 0.3, E(8) + 1.2));
+      // like the reference: first ride OUT sideways past the army's edge, then up along the outside, then turn in on the enemy flank (never through the middle)
+      const k1 = ease(seg(k, 0, 0.38)), k2 = ease(seg(k, 0.3, 1)); x += s.cav * ((VY ? 250 : 150) * k1 - 35 * k2); y += -330 * k2; } }
   if (w > 0 && s.front > 0.5) { const f = (s.front - 0.5) * 2 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + t * 0.35) * Math.sin(s.x * 0.007 - t * 0.2);
     y += (s.a === "K" ? 1 : -1) * (8 + 30 * (s.mix || 0) * (s.mix || 0) * mz) * f; x += Math.sin(t * 2.4 + s.ph) * 1.3 * f; y += Math.cos(t * 2.1 + s.ph) * 1.3 * f; } // the two fronts mesh
   return [x, y]; }
