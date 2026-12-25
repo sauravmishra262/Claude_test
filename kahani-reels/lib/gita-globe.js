@@ -19,7 +19,7 @@ void main(){
     vec2 uv = vec2(fract(lon / 6.2831853 + 0.5), 0.5 - lat / 3.14159265);
     vec3 c = texture2D(tx, uv).rgb; c = pow(c, vec3(0.9)) * 1.15;
     // warm glow on India
-    vec2 dI = vec2((lon - 1.3614) * cos(lat), lat - 0.384); c += vec3(1.0, 0.7, 0.3) * 0.22 * exp(-dot(dI, dI) / 0.03);
+    vec2 dI = vec2((lon - 1.3614) * cos(lat), lat - 0.384); c += vec3(1.0, 0.7, 0.3) * 0.32 * exp(-dot(dI, dI) / 0.03);
     vec3 L = normalize(vec3(-0.5, 0.45, 0.75)); float lam = max(0.0, dot(p, L)); c *= 0.35 + 0.85 * lam;
     c += vec3(0.35, 0.6, 1.0) * pow(1.0 - z, 3.0) * 0.8;
     col = c;
