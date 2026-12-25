@@ -128,6 +128,28 @@ for (const [a, grp, x0, y0, x1, y1] of BLK) { let r = 0; for (let y = y0; y <= y
   const xx = x + (rnd() - 0.5) * 3.2, yy = y + (rnd() - 0.5) * 3.2, d = a === "K" ? (yy - y0) / (y1 - y0) : (y1 - yy) / (y1 - y0);
   const front = grp === 0 ? 0.6 + 0.4 * d : grp === 1 ? 0.15 + 0.35 * d : 0;
   SOL.push({ x: xx, y: yy, a, grp, front, v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, edge: (xx - x0) < 4 || (x1 - xx) < 4 }); } }
+// ?vyuh=1: the same soldiers stand in the formation shapes: Kaurava पक्षी (bird, beak down) and Pandava वज्र
+const VY = Q.get("vyuh") === "1";
+if (VY) { SOL.length = 0;
+  const wmask = draw => { const c = document.createElement("canvas"); c.width = 1200; c.height = 1200; const m = c.getContext("2d"); m.translate(60, -300); m.fillStyle = "#fff"; m.strokeStyle = "#fff"; draw(m); return m.getImageData(0, 0, 1200, 1200).data; };
+  const inW = (M, x, y) => { const ix = Math.round(x + 60), iy = Math.round(y - 300); return ix >= 0 && iy >= 0 && ix < 1200 && iy < 1200 && M[(iy * 1200 + ix) * 4] > 128; };
+  const BW = new Path2D(); { const tips = [[-150, 78], [-128, 52], [-96, 34], [-60, 26], [-22, 30], [16, 44], [52, 64], [86, 88], [118, 108], [150, 126], [180, 142], [206, 156]];
+    BW.moveTo(238, 226); BW.bezierCurveTo(190, 236, 120, 214, 60, 178); BW.bezierCurveTo(10, 148, -60, 120, -150, 78);
+    for (let i = 1; i < tips.length; i++) { const [x0, y0] = tips[i - 1], [x1, y1] = tips[i]; BW.quadraticCurveTo((x0 + x1) / 2 - 2, (y0 + y1) / 2 + 16, x1, y1); } BW.lineTo(236, 170); BW.closePath(); }
+  const BB = new Path2D(); BB.moveTo(270, 236); BB.bezierCurveTo(330, 230, 336, 150, 304, 92); BB.bezierCurveTo(292, 72, 248, 72, 236, 92); BB.bezierCurveTo(204, 150, 210, 230, 270, 236);
+  const BT = new Path2D(); { BT.moveTo(250, 96); const T = [[206, 22], [232, 8], [258, 2], [282, 2], [308, 8], [334, 22]]; BT.lineTo(...T[0]); for (let i = 1; i < T.length; i++) { const [x0, y0] = T[i - 1], [x1, y1] = T[i]; BT.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 - 14, x1, y1); } BT.lineTo(290, 96); BT.closePath(); }
+  const BH = new Path2D(); BH.moveTo(246, 232); BH.bezierCurveTo(240, 256, 252, 276, 262, 282); BH.quadraticCurveTo(266, 300, 270, 312); BH.quadraticCurveTo(274, 300, 278, 282); BH.bezierCurveTo(288, 276, 300, 256, 294, 232); BH.closePath();
+  const bird = f => m => { m.translate(205, 445); m.scale(1.24, 1.24); f(m); };
+  const MW = wmask(bird(m => { m.fill(BW); m.translate(540, 0); m.scale(-1, 1); m.fill(BW); })), MB = wmask(bird(m => m.fill(BB))), MT = wmask(bird(m => m.fill(BT))), MH = wmask(bird(m => m.fill(BH)));
+  const MV = wmask(m => { m.translate(540, 1185); m.scale(1.75, 1.0); m.beginPath(); m.arc(0, 0, 40, 0, 7); m.fill(); for (const sy of [-1, 1]) { m.beginPath(); m.ellipse(0, sy * 50, 72, 24, 0, 0, 7); m.fill(); }
+    const st = (pts, w0) => { for (let i = 0; i < 30; i++) { const u = i / 29, [x, y] = pts(u); m.beginPath(); m.arc(x, y, lerp(w0, 6, u), 0, 7); m.fill(); } };
+    for (const sy of [-1, 1]) { st(u => [0, sy * lerp(20, 178, u)], 26); for (const [cx, cy, w0] of [[70, 118, 17], [132, 88, 16]]) for (const sx of [-1, 1]) st(u => { const v = 1 - u, p0 = [sx * 14, sy * 46], p1 = [sx * cx, sy * cy], p2 = [sx * 4, sy * 170]; return [v * v * p0[0] + 2 * v * u * p1[0] + u * u * p2[0], v * v * p0[1] + 2 * v * u * p1[1] + u * u * p2[1]]; }, w0); } });
+  const part = (x, y) => inW(MH, x, y) ? 1 : inW(MB, x, y) ? 2 : inW(MT, x, y) ? 3 : inW(MW, x, y) ? 4 : 0;
+  let r = 0; for (let y = 380; y < 1460; y += STEP * 0.87, r++) for (let x = -40 + (r & 1 ? STEP / 2 : 0); x < 1120; x += STEP) { const xx = x + (rnd() - 0.5) * 3.2, yy = y + (rnd() - 0.5) * 3.2;
+    const k = part(xx, yy); let seam = false; if (k) for (const [dx, dy] of [[4, 0], [-4, 0], [0, 4], [0, -4]]) { const q = part(xx + dx, yy + dy); if (q && q !== k) seam = true; }
+    if (k && !seam) { const grp = k === 1 ? 0 : k === 3 ? 2 : 1, front = k === 1 ? 1 : k === 3 ? 0 : clamp((yy - 560) / 260) * 0.8; SOL.push({ x: xx, y: yy, a: "K", grp, front, v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022 }); }
+    else if (inW(MV, xx, yy)) { const grp = yy < 1080 ? 0 : yy < 1215 ? 1 : 2; SOL.push({ x: xx, y: yy, a: "P", grp, front: grp === 2 ? 0 : clamp((1215 - yy) / 220), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022 }); } } }
+window.COUNTS = () => ["K", "P"].map(a => SOL.filter(s => s.a === a).length);
 SOL.sort((p, q) => p.y - q.y);
 
 // ---------- the story beats ----------
@@ -155,16 +177,16 @@ function path(K, t) { if (t <= K[0][0]) return [K[0][1], K[0][2]]; for (let i = 
 let HEROES = [];
 function setupHeroes() {
   const kF = (x, y) => t => [x, y + advK(t) + bulge(x, t)], pF = (x, y) => t => [x, y - advP(t) + bulge(x, t) + retreat(t)];
-  const bh = kF(540, 772), dr = kF(430, 776), kr = kF(650, 776), sh = kF(860, 776);
-  const ab0 = pF(400, 1074), abK = t => { const p0 = ab0(t), b = bh(t); const k = ease(seg(t, B(4) - 0.3, E(4))); return [lerp(p0[0], b[0] - 40, k), lerp(p0[1], b[1] + 52, k)]; };
-  const ut0 = pF(800, 1080), utK = t => { const p0 = ut0(t), s = sh(t); const k = ease(seg(t, B(6) - 0.2, WD(6, 8))); return [lerp(p0[0], s[0] - 20, k), lerp(p0[1], s[1] + 60, k)]; };
-  const sv0 = pF(700, 1078), svK = t => { const p0 = sv0(t), b = bh(t); const k = ease(seg(t, B(7) - 0.1, WD(7, 7))); return [lerp(p0[0], b[0] + 46, k), lerp(p0[1], b[1] + 56, k)]; };
+  const bh = VY ? kF(540, 800) : kF(540, 772), dr = kF(430, 776), kr = kF(650, 776), sh = VY ? kF(720, 700) : kF(860, 776);
+  const ab0 = VY ? pF(430, 1110) : pF(400, 1074), abK = t => { const p0 = ab0(t), b = bh(t); const k = ease(seg(t, B(4) - 0.3, E(4))); return [lerp(p0[0], b[0] - 40, k), lerp(p0[1], b[1] + 52, k)]; };
+  const ut0 = VY ? pF(700, 1110) : pF(800, 1080), utK = t => { const p0 = ut0(t), s = sh(t); const k = ease(seg(t, B(6) - 0.2, WD(6, 8))); return [lerp(p0[0], s[0] - 20, k), lerp(p0[1], s[1] + 60, k)]; };
+  const sv0 = VY ? pF(640, 1080) : pF(700, 1078), svK = t => { const p0 = sv0(t), b = bh(t); const k = ease(seg(t, B(7) - 0.1, WD(7, 7))); return [lerp(p0[0], b[0] + 46, k), lerp(p0[1], b[1] + 56, k)]; };
   HEROES = [
     { id: "bhishma", a: "K", kind: "chariot", nm: "भीष्म", at: bh, lab: [-1, -1], big: 1.25 },
     { id: "shalya", a: "K", kind: "chariot", nm: "शल्य", at: sh, lab: [1, -1], show: t => t > B(6) - 0.3 && t < E(6) + 0.4 },
     { id: "duryo", a: "K", kind: "chariot", nm: "दुर्योधन", at: t => [540, 540 + advK(t) * 0.75], lab: [1, -1], show: t => false },
-    { id: "bhima", a: "P", kind: "chariot", nm: "भीम", at: pF(540, 1072), lab: [-1, -1], show: t => t < E(1) + 0.2 },
-    { id: "arjuna", a: "P", kind: "chariot", nm: "अर्जुन", at: pF(540, 1262), lab: [1, 1], show: t => t < E(1) + 0.2, krishna: 1 },
+    { id: "bhima", a: "P", kind: "chariot", nm: "भीम", at: VY ? pF(540, 1030) : pF(540, 1072), lab: [-1, -1], show: t => t < E(1) + 0.2 },
+    { id: "arjuna", a: "P", kind: "chariot", nm: "अर्जुन", at: VY ? pF(540, 1190) : pF(540, 1262), lab: [1, 1], show: t => t < E(1) + 0.2, krishna: 1 },
     { id: "abhi", a: "P", kind: "chariot", nm: "अभिमन्यु", at: abK, lab: [-1, 1], show: t => t > B(4) - 0.4 && t < E(5) + 0.5 },
     { id: "uttara", a: "P", kind: "elephant", nm: "उत्तर", at: utK, lab: [1, 1], show: t => t > B(6) - 0.4 && t < E(7) + 0.4, dieT: () => WD(6, 10) },
     { id: "shveta", a: "P", kind: "chariot", nm: "श्वेत", at: svK, lab: [1, 1], show: t => t > B(7) - 0.4 && t < E(8), dieT: () => WD(7, 10) }];
@@ -276,7 +298,7 @@ function render(t) {
   const vg = g.createRadialGradient(540, 960, 500, 540, 960, 1250); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.5)"); g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
   for (const [x, y, h, dead, a] of labs) label((x - cx) * z + 540, (y - cy) * z + 960, h.nm, ARMY[h.a].ui, h.lab, dead, a);
   const ta = COVER ? 1 : clamp((E(1) + 0.3 - t) / 0.4);
-  if (ta > 0) { armyTag((540 - cx) * z + 540, (548 - cy) * z + 960, "कौरव सेना", "11 अक्षौहिणी", ARMY.K.ui, ta); armyTag((540 - cx) * z + 540, (1165 - cy + bulge(540, t) + retreat(t)) * z + 960, "पांडव सेना", "7 अक्षौहिणी", ARMY.P.ui, ta); }
+  if (ta > 0) { armyTag((540 - cx) * z + 540, ((VY ? 500 : 548) - cy) * z + 960, "कौरव सेना", VY ? "पक्षी व्यूह" : "11 अक्षौहिणी", ARMY.K.ui, ta); armyTag((540 - cx) * z + 540, ((VY ? 1300 : 1165) - cy + bulge(540, t) + retreat(t)) * z + 960, "पांडव सेना", VY ? "वज्र व्यूह" : "7 अक्षौहिणी", ARMY.P.ui, ta); }
   const tg = g.createLinearGradient(0, 0, 0, 470); tg.addColorStop(0, "rgba(10,7,4,.97)"); tg.addColorStop(0.7, "rgba(10,7,4,.75)"); tg.addColorStop(1, "rgba(10,7,4,0)"); g.fillStyle = tg; g.fillRect(0, 0, 1080, 470);
   const bg2 = g.createLinearGradient(0, 1400, 0, 1920); bg2.addColorStop(0, "rgba(10,7,4,0)"); bg2.addColorStop(0.3, "rgba(10,7,4,.82)"); bg2.addColorStop(1, "rgba(10,7,4,.98)"); g.fillStyle = bg2; g.fillRect(0, 1400, 1080, 520);
   hud(t);
@@ -295,7 +317,6 @@ function hud(t) {
   document.getElementById("sub").innerHTML = html; }
 
 window.render = render;
-window.COUNTS = () => ["K","P"].map(a => SOL.filter(s => s.a === a).length);
 window.READY = Promise.all([READY_TL, document.fonts.ready, document.fonts.load('800 27px "Baloo 2"')]).then(() => { buildGround(); assignDeaths(); setupHeroes(); render(0); });
 if (!navigator.webdriver) READY.then(() => { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; loop(); });
 </script></body></html>
