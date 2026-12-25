@@ -76,8 +76,8 @@ body.cv #cv { display: block; } body.cv .band, body.cv #place, body.cv #placesub
 </style></head>
 <body><div id="stage"><canvas id="gl"></canvas><canvas id="out" width="1080" height="1920"></canvas>
 <div id="ov">
-  <div id="cv"><div class="shade"></div><div class="shade2"></div><div class="tag">महाभारत · पहला दिन</div><div class="l1">भीष्म का पक्षी व्यूह</div><div class="l2">पांडवों पर टूट पड़ा!</div>
-    <div class="red">24 लाख vs 15 लाख 😳</div><div class="bot"><b>कौरव</b> &nbsp;पक्षी व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;वज्र व्यूह</div></div>
+  <div id="cv"><div class="shade"></div><div class="shade2"></div><div class="tag">महाभारत · पहला दिन</div><div class="l1" id="cvl1">भीष्म का पक्षी व्यूह</div><div class="l2" id="cvl2">पांडवों पर टूट पड़ा!</div>
+    <div class="red">24 लाख vs 15 लाख 😳</div><div class="bot" id="cvb"><b>कौरव</b> &nbsp;पक्षी व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;वज्र व्यूह</div></div>
   <div id="br"><i></i><i></i><i></i><i></i></div>
   <div class="band" id="topb"><div class="edge"></div></div><div class="band" id="botb"><div class="edge"></div></div>
   <div id="place">महाभारत</div><div id="placesub">कुरुक्षेत्र · भीष्म पर्व</div><div id="day">पहला दिन</div><div id="rec"><i></i><span id="clk">06:00</span></div>
@@ -455,7 +455,7 @@ function fmtIN(n) { const s = String(n), l3 = s.slice(-3), r = s.slice(0, -3); r
 let PROG = null;
 function render(t) {
   if (!PROG) { const p = document.getElementById("prog"); p.innerHTML = TITLES.map(() => "<b></b>").join(""); PROG = [...p.children]; }
-  let [cx, cy, z] = COVER ? [540, 935, 1.05] : CV ? [540, 845, 1.08] : camAt(t);
+  let [cx, cy, z] = COVER ? [540, 935, 1.05] : CV ? [540, VY ? 845 : 930, 1.08] : camAt(t);
   if (!COVER) for (const [h0, amp] of [[MEET, 5], [STRIKE(), 11]]) { const u = (t - h0) / 0.55; if (u >= 0 && u < 1) { cx += Math.sin(t * 83) * amp * (1 - u); cy += Math.cos(t * 71) * amp * (1 - u); } }
   if (!COVER) cy += 60 * ease(seg(t, STRIKE(), STRIKE() + 4)); // follow the fight as it rolls toward the Pandavas
   const sun = ease(seg(t, B(8) - 0.3, E(8) + 0.6));
@@ -507,6 +507,8 @@ function hud(t) {
   document.getElementById("sub").innerHTML = html; }
 
 window.render = render;
+if (CV && !VY) { document.getElementById("cvl1").textContent = "24 लाख कौरव"; document.getElementById("cvl2").textContent = "एक साथ टूट पड़े!";
+  document.getElementById("cvb").innerHTML = "<b>कौरव</b> &nbsp;11 अक्षौहिणी &nbsp;·&nbsp; <i>पांडव</i> &nbsp;7 अक्षौहिणी"; document.querySelector("#cv .red").textContent = "भीष्म का पहला धावा ⚔️"; }
 window.READY = Promise.all([READY_TL, document.fonts.ready, document.fonts.load('800 27px "Baloo 2"')]).then(() => { buildGround(); buildGL(); assignDeaths(); setupHeroes(); render(0); });
 if (!navigator.webdriver) READY.then(() => { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; loop(); });
 </script></body></html>
