@@ -283,11 +283,11 @@ function front(x, t) { const dx = x - 540;
   const sd = 70 * ease(seg(t, B(3) - 0.3, E(3) + 0.6));                                                                         // both Pandava wings give way
   const r = 65 * ease(seg(t, B(6) - 0.3, E(6) + 0.6));                                                                          // Shalya breaks the right
   const sway = 14 * Math.sin(t * 0.45 + x * 0.0045) * warAmt(t);                                                                 // the whole line keeps bending slowly
-  const G = 40 * easeOut(seg(t, STRIKE(), STRIKE() + 0.7)) + 30 * ease(seg(t, B(2), E(3) + 0.4)) - 60 * ease(seg(t, B(4), E(5) + 0.4)) + 45 * ease(seg(t, B(7) - 0.3, E(7) + 0.6)); // the whole line moves: Pandavas pushed back, then the Kauravas, then the Pandavas again
+  const G = 40 * ease(seg(t, STRIKE() - 0.3, STRIKE() + 1.8)) + 30 * ease(seg(t, B(2), E(3) + 0.4)) - 60 * ease(seg(t, B(4), E(5) + 0.4)) + 45 * ease(seg(t, B(7) - 0.3, E(7) + 0.6)); // the whole line moves: Pandavas pushed back, then the Kauravas, then the Pandavas again
   return G + c * gauss(dx / 190) + sd * sstep(120, 330, Math.abs(dx)) + r * sstep(600, 820, x) + sway; }
 const bulge = front;
 function reinf(t) { return ease(seg(t, MEET, B(4))) * (1 - 0.6 * ease(seg(t, B(8), E(8) + 1))); } // reserves march up behind the lines
-function pincer(t) { return easeOut(seg(t, STRIKE() - 0.1, STRIKE() + 0.9)) * (1 - 0.4 * ease(seg(t, B(8), E(8) + 1.2))); }
+function pincer(t) { return ease(seg(t, STRIKE() - 0.5, STRIKE() + 2.8)) * (1 - 0.4 * ease(seg(t, B(8), E(8) + 1.2))); }
 function solPos(s, t) { let x = s.x, y = s.y; const F = front(s.x, t), w = warAmt(t);
   if (s.a === "K") { y += advK(t) + F * (0.9 + 0.1 * s.front) + 38 * (s.rear || 0) * reinf(t) + 25 * ease(seg(t, B(8), E(8) + 1.6));
     const dx = s.x - 540;
