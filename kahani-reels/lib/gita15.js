@@ -342,6 +342,7 @@ function goldLine(a, b, k, lt) { if (k <= 0) return; const mx = (a[0] + b[0]) / 
   c.setLineDash([]); const [hx, hy] = P(k); glow(hx, hy, 22, "rgba(255,240,190,A)", 0.9); c.restore(); }
 // a full-screen map shot. o.cam: [[lon, lat, span], ...] eased over the shot; o.pins: [{ id, at, lab (label time) }]; o.line: [from, to, at, dur]
 function MAPV(o = {}) { return (lt, u) => { const [a, b] = o.cam, k = ease(clamp(o.camT ? lt / o.camT : u)), cm = a.map((x, i) => i === 2 ? a[2] * Math.pow(b[2] / a[2], k) : lerp(x, b[i], k));
+  if (o.anchor) { const P = PLACE[o.anchor], f = cm[2] / a[2], fe = b[2] / a[2]; [P.lo, P.la].forEach((pv, i) => { cm[i] = pv + (a[i] - pv) * f + (b[i] - (pv + (a[i] - pv) * fe)) * k; }); }
   const g0 = c.createRadialGradient(W / 2, H / 2, 50, W / 2, H / 2, W * 0.7); g0.addColorStop(0, "#2a1a3c"); g0.addColorStop(1, "#08040e"); c.fillStyle = g0; c.fillRect(0, 0, W, H);
   const r = RNG(5); for (let i = 0; i < 90; i++) { const x = r() * W, y = r() * H, tw = 0.4 + 0.6 * Math.abs(Math.sin(lt * 1.5 + i)); c.fillStyle = `rgba(255,240,220,${0.5 * tw})`; c.fillRect(x, y, 1.5, 1.5); }
   mapDraw(cm); const sc = clamp(0.75 + 3 / cm[2], 0.75, 1.15);
@@ -359,7 +360,7 @@ function MAPV(o = {}) { return (lt, u) => { const [a, b] = o.cam, k = ease(clamp
   FX.mote(lt); return Object.assign({}, o.ui || {}); }; }
 // the first map moment: the Earth turns to India and dives in, then becomes the flat relief map (o.flat = MAPV options, its times count from o.x)
 function GLOBEMAP(o = {}) { const flat = MAPV(o.flat); return (lt, u) => { const x = o.x || 2, xf = 0.5;
-  if (lt >= x) flat(lt - x, 0); if (lt < x + xf && window.GGLOBE) { const k = ease(clamp(lt / x)), lon = lerp(o.from?.[0] ?? 30, 78, k), lat = lerp(o.from?.[1] ?? 8, 24, k), R = 430 * Math.pow(2116 / 430, Math.pow(clamp(lt / (x + xf)), 1.6));
+  if (lt >= x) flat(lt - x, 0); if (lt < x + xf && window.GGLOBE) { const k = o.spin ? clamp(lt / (x * 0.4)) * (2 - clamp(lt / (x * 0.4))) : ease(clamp(lt / x)), lon = lerp(o.from?.[0] ?? 30, 78, k), lat = lerp(o.from?.[1] ?? 8, o.lat ?? 24, k), zs = o.spin ? clamp((lt - x * 0.3) / (x * 0.7 + xf)) : clamp(lt / (x + xf)), R = 430 * Math.pow(2116 / 430, Math.pow(zs, 1.6));
     const g = GGLOBE.draw(lon, lat, R, lt); if (g) { c.save(); c.globalAlpha = lt < x ? 1 : 1 - (lt - x) / xf; c.drawImage(g, 0, 0, g.width, g.height, 0, 0, W, H);
       (o.pins || []).forEach(p => { if (lt < p.at) return; const [px, py, vis] = GGLOBE.proj(PLACE[p.id].lo, PLACE[p.id].la, lon, lat, R); if (!vis) return; pinIcon(px / 2, py / 2, p.id, 0.8, lt); pinLabel(px / 2, py / 2, PLACE[p.id].n, clamp((lt - p.at) / 0.25), 24); });
       c.restore(); } }
@@ -469,11 +470,10 @@ function build() {
   // ---------- opening: the 18-petal lotus (one petal per chapter) in the starry sky
   // ---------- opening (v2 voice, new paragraph numbers via XT/AN/WTN)
   const sp2 = (T, p, txt, dx, dy, z) => ({ k: "spot", T, dur: 30, p, txt, dx, dy, z });
-  XT(0, GFIELD({ boom: 1, side: 1, cam: [[95, 7, -29, 0, 6, -29, 40], [72, 6, -29, 0, 6, -29, 40]], ui: { title: HOOK, hook: 1, nocap: 1 } }));
-  XT(AN(1), GFIELD({ side: 1, cam: [[95, 30, -2, 0, 0, -30, 46], [85, 24, -52, 0, 0, -30, 46]] }));
-  // the Earth turns to India, dives in, then the flat map: Kurukshetra, the gold line, Hastinapur on the Ganga
-  { const t0 = WTN(1, 1, 4) + 0.25, x = 1.9; XT(t0, GLOBEMAP({ x, from: [20, 6], pins: [{ id: "K", at: WTN(2, 0, 2) - t0 }],
-      flat: { cam: [[78, 24, 52], [77.45, 29.6, 5.2]], camT: 3.2, pins: [{ id: "K", at: 0 }, { id: "H", at: WTN(3, 1, 0) - t0 - x, lab: WTN(3, 1, 3) - t0 - x }], line: ["K", "H", WTN(3, 0, 2) - t0 - x, 1.2], dist: { at: WTN(3, 0, 5) - t0 - x, txt: "150 किमी" } } })); }
+  // the Earth spins, turns to Bharat and dives in (title on the globe), then the armies, then the map zooms to Kurukshetra and Hastinapur
+  XT(0, GLOBEMAP({ x: AN(1) - 0.35, from: [30, 20], lat: 31, spin: 1, flat: { cam: [[78, 28, 40], [78, 27.5, 38]], camT: 1 }, ui: { title: HOOK, hook: 1, nocap: 1 } }));
+  XT(AN(1), GFIELD({ boom: 1, side: 1, cam: [[95, 7, -29, 0, 6, -29, 40], [82, 16, -12, 0, 2, -30, 44]] }));
+  { const t0 = AN(2); XT(t0, MAPV({ cam: [[80.5, 23.5, 40], [77.5, 29.4, 8]], camT: 3.0, anchor: "K", pins: [{ id: "K", at: WTN(2, 0, 2) - t0 }, { id: "H", at: WTN(3, 1, 0) - t0, lab: WTN(3, 1, 3) - t0 }], line: ["K", "H", WTN(3, 0, 2) - t0, 1.2], dist: { at: WTN(3, 0, 5) - t0, txt: "150 किमी" } })); }
   XT(AN(4), MAND({ lit: "count", y: H * 0.5, R: 200 }));
   XT(AN(5), F(4, 0.6, 0.35, 1.3, 1.6, R(0.6, 0.2)));
   XT(AN(6), Wd(25, Object.assign({ ov: [sp2(WTN(6, 0, 3), [0.19, 0.42], "अर्जुन", 40, 120, 0.3)] }, B)));
@@ -495,7 +495,7 @@ function build() {
   { const t2 = AN(77); XT(t2, MAPV({ cam: [[79.8, 28.6, 13], [83.5, 25.8, 20]], camT: WTN(77, 3, 6) - t2 + 0.3, pins: [{ id: "G", at: 0.1 }, { id: "H", at: WTN(77, 1, 4) - t2 }, { id: "B", at: WTN(77, 3, 3) - t2 }], river: [0.2, WTN(77, 3, 6) - t2] })); }
   XT(AN(86), Wd(1, { ov: [sp2(WTN(86, 2, 5), [0.5, 0.42], "संजय", 40, 140, 0.25)] }));
   { const t3 = AN(143) + 0.02; XT(t3, MAPV({ cam: [[77.4, 29.6, 5.4], [77.6, 29.5, 4.6]], pins: [{ id: "K", at: 0 }, { id: "H", at: 0.2 }], line: ["K", "H", 0.3, 1.0], dist: { at: WTN(143, 0, 2) - t3, txt: "150 किमी" } })); XT(WTN(143, 1, 2) - 0.1, Wd(1, {})); }
-  { const t4 = AN(145) + 0.02; XT(t4, MAPV({ cam: [[77.4, 29.6, 5.4], [76.8, 29.8, 2.6]], camT: WTN(145, 0, 4) - t4, pins: [{ id: "J", at: 0.1, n: "कुरुक्षेत्र", sw: [WTN(145, 0, 4) - t4, "ज्योतिसर"] }] })); }
+  { const t4 = AN(145) + 0.02; XT(t4, MAPV({ cam: [[77.4, 29.6, 5.4], [77.0, 29.8, 3.2]], camT: WTN(145, 0, 4) - t4, anchor: "J", pins: [{ id: "J", at: 0.1, n: "कुरुक्षेत्र", sw: [WTN(145, 0, 4) - t4, "ज्योतिसर"] }] })); }
   XT(AN(18), Wd(27, { ov: [{ k: "tick", p: [0.84, 0.14], r: 0.04, dur: 60 }] })); XT(AN(18, 0.5), F(27, 0.55, 0.4, 1.4, 1.7, { ov: [{ k: "tick", p: [0.84, 0.14], r: 0.04, dur: 60 }] }));
   X(15, 0, CH(2, "आत्मा का ज्ञान", 41), 2);
   X(16, 0, F(4, 0.6, 0.32, 1.15, 1.45, k("ऐसे समय में भी", "कृष्ण मुस्कुराए", R(0.6, 0.15))));
