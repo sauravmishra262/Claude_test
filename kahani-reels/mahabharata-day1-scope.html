@@ -118,9 +118,10 @@ const BLK = [
   ["K", 0, 70, 760, 300, 800], ["K", 0, 316, 760, 532, 800], ["K", 0, 548, 760, 764, 800], ["K", 0, 780, 760, 1010, 800],
   ["K", 1, 70, 600, 300, 742], ["K", 1, 316, 600, 532, 742], ["K", 1, 548, 600, 764, 742], ["K", 1, 780, 600, 1010, 742],
   ["K", 2, 60, 490, 250, 578], ["K", 2, 830, 490, 1020, 578], ["K", 2, 430, 505, 650, 582],
-  ["P", 0, 90, 1060, 300, 1095], ["P", 0, 316, 1060, 532, 1095], ["P", 0, 548, 1060, 764, 1095], ["P", 0, 780, 1060, 990, 1095],
-  ["P", 1, 90, 1112, 300, 1232], ["P", 1, 316, 1112, 532, 1232], ["P", 1, 548, 1112, 764, 1232], ["P", 1, 780, 1112, 990, 1232],
-  ["P", 2, 70, 1255, 250, 1335], ["P", 2, 830, 1255, 1010, 1335], ["P", 2, 450, 1258, 630, 1345]];
+  // the Pandavas are visibly fewer (15 lakh vs 24 lakh): a narrower, shallower army
+  ["P", 0, 210, 1060, 424, 1095], ["P", 0, 434, 1060, 646, 1095], ["P", 0, 656, 1060, 870, 1095],
+  ["P", 1, 210, 1112, 424, 1200], ["P", 1, 434, 1112, 646, 1200], ["P", 1, 656, 1112, 870, 1200],
+  ["P", 2, 450, 1228, 630, 1290]];
 const SOL = []; // [x0,y0,army,grp,front(0..1),variant,phase,dieT,flag]
 const STEP = 6.9;
 for (const [a, grp, x0, y0, x1, y1] of BLK) { let r = 0; for (let y = y0; y <= y1; y += STEP * 0.87, r++) for (let x = x0 + (r & 1 ? STEP / 2 : 0); x <= x1; x += STEP) {
@@ -132,7 +133,7 @@ SOL.sort((p, q) => p.y - q.y);
 // ---------- the story beats ----------
 function advK(t) { return 22 * ease(seg(t, 0, CON())) + 143 * ease(seg(t, CON(), CON() + 2.4)); }
 function advP(t) { return 10 * ease(seg(t, 0, CON())) + 32 * ease(seg(t, CON() + 0.4, CON() + 2.2)); }
-function wings(x, t) { return 55 * ease(seg(t, B(3) - 0.2, E(3) + 0.4)) * clamp((Math.abs(x - 540) - 190) / 90); }
+function wings(x, t) { return 55 * ease(seg(t, B(3) - 0.2, E(3) + 0.4)) * clamp((Math.abs(x - 540) - 130) / 90); }
 const gauss = u => Math.exp(-u * u);
 function bulge(x, t) { return 42 * ease(seg(t, B(2) - 0.2, E(2) + 0.4)) * gauss((x - 540) / 170) + 26 * ease(seg(t, B(7), E(7))) * gauss((x - 700) / 120) + wings(x, t) ; }
 function retreat(t) { return 120 * ease(seg(t, B(8) - 0.2, E(8) + 1.2)); }
@@ -161,9 +162,9 @@ function setupHeroes() {
   HEROES = [
     { id: "bhishma", a: "K", kind: "chariot", nm: "भीष्म", at: bh, lab: [-1, -1], big: 1.25 },
     { id: "shalya", a: "K", kind: "chariot", nm: "शल्य", at: sh, lab: [1, -1], show: t => t > B(6) - 0.3 && t < E(6) + 0.4 },
-    { id: "duryo", a: "K", kind: "chariot", nm: "दुर्योधन", at: t => [540, 540 + advK(t) * 0.75], lab: [1, -1], show: t => t < E(0) + 0.3 },
-    { id: "bhima", a: "P", kind: "chariot", nm: "भीम", at: pF(540, 1072), lab: [1, 1], show: t => t < E(1) + 0.2 },
-    { id: "arjuna", a: "P", kind: "chariot", nm: "अर्जुन", at: pF(540, 1300), lab: [1, 1], show: t => t < E(1) + 0.2, krishna: 1 },
+    { id: "duryo", a: "K", kind: "chariot", nm: "दुर्योधन", at: t => [540, 540 + advK(t) * 0.75], lab: [1, -1], show: t => false },
+    { id: "bhima", a: "P", kind: "chariot", nm: "भीम", at: pF(540, 1072), lab: [-1, -1], show: t => t < E(1) + 0.2 },
+    { id: "arjuna", a: "P", kind: "chariot", nm: "अर्जुन", at: pF(540, 1262), lab: [1, 1], show: t => t < E(1) + 0.2, krishna: 1 },
     { id: "abhi", a: "P", kind: "chariot", nm: "अभिमन्यु", at: abK, lab: [-1, 1], show: t => t > B(4) - 0.4 && t < E(5) + 0.5 },
     { id: "uttara", a: "P", kind: "elephant", nm: "उत्तर", at: utK, lab: [1, 1], show: t => t > B(6) - 0.4 && t < E(7) + 0.4, dieT: () => WD(6, 10) },
     { id: "shveta", a: "P", kind: "chariot", nm: "श्वेत", at: svK, lab: [1, 1], show: t => t > B(7) - 0.4 && t < E(8), dieT: () => WD(7, 10) }];
@@ -213,10 +214,13 @@ function label(sx, sy, txt, col, side, dead, alpha) { g.save(); g.globalAlpha = 
   if (dead) { g.strokeStyle = "#e0463a"; g.lineWidth = 3; g.beginPath(); g.moveTo(lx + 8, ly + bh / 2 + 1); g.lineTo(lx + bw - 8, ly + bh / 2 + 1); g.stroke(); }
   g.restore(); }
 
+function armyTag(x, y, a, b, col, al) { g.save(); g.globalAlpha = al; g.font = '800 46px "Baloo 2"'; const w1 = g.measureText(a).width; g.font = '700 30px "Baloo 2"'; const w2 = g.measureText(b).width;
+  const w = w1 + w2 + 74, h = 66, x0 = x - w / 2, y0 = y - h / 2; g.fillStyle = "rgba(16,11,7,.9)"; g.fillRect(x0, y0, w, h); g.fillStyle = col; g.fillRect(x0, y0, 7, h); g.fillRect(x0, y0 + h - 4, w, 4);
+  g.textBaseline = "middle"; g.fillStyle = "#fff"; g.font = '800 46px "Baloo 2"'; g.fillText(a, x0 + 24, y + 4); g.fillStyle = col; g.font = '700 30px "Baloo 2"'; g.fillText(b, x0 + 44 + w1, y + 5); g.restore(); }
 const ARW = Array.from({ length: 90 }, () => [rnd(), rnd(), rnd(), rnd(), rnd()]);
 function arrows(t) { const w = warAmt(t); const n = Math.round(ARW.length * Math.max(w, 0.3));
   g.lineCap = "round";
-  for (let i = 0; i < n; i++) { const [a, b, c, d, e] = ARW[i]; const p = (t * (0.9 + c * 0.6) + d) % 1, up = e < 0.45; const x0 = 90 + a * 900, x1 = x0 + (b - 0.5) * 160;
+  for (let i = 0; i < n; i++) { const [a, b, c, d, e] = ARW[i]; const p = (t * (0.9 + c * 0.6) + d) % 1, up = e < 0.45; const x0 = (up ? 220 + a * 640 : 90 + a * 900), x1 = x0 + (b - 0.5) * 160;
     const s0 = up ? 1060 - advP(t) + retreat(t) : 800 + advK(t), s1 = up ? 790 + advK(t) : 1080 - advP(t) + retreat(t) + 20;
     const x = lerp(x0, x1, p), y = lerp(s0, s1, p) - Math.sin(p * Math.PI) * 50, px = lerp(x0, x1, p - 0.06), py = lerp(s0, s1, p - 0.06) - Math.sin((p - 0.06) * Math.PI) * 50;
     g.strokeStyle = up ? "rgba(190,255,240,.75)" : "rgba(255,228,190,.75)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(px, py); g.lineTo(x, y); g.stroke(); }
@@ -271,6 +275,8 @@ function render(t) {
     g.globalCompositeOperation = "source-over"; g.fillStyle = `rgba(255,140,60,${0.07 * sun})`; g.fillRect(0, 0, 1080, 1920); }
   const vg = g.createRadialGradient(540, 960, 500, 540, 960, 1250); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.5)"); g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
   for (const [x, y, h, dead, a] of labs) label((x - cx) * z + 540, (y - cy) * z + 960, h.nm, ARMY[h.a].ui, h.lab, dead, a);
+  const ta = COVER ? 1 : clamp((E(1) + 0.3 - t) / 0.4);
+  if (ta > 0) { armyTag((540 - cx) * z + 540, (548 - cy) * z + 960, "कौरव सेना", "11 अक्षौहिणी", ARMY.K.ui, ta); armyTag((540 - cx) * z + 540, (1165 - cy + bulge(540, t) + retreat(t)) * z + 960, "पांडव सेना", "7 अक्षौहिणी", ARMY.P.ui, ta); }
   const tg = g.createLinearGradient(0, 0, 0, 470); tg.addColorStop(0, "rgba(10,7,4,.97)"); tg.addColorStop(0.7, "rgba(10,7,4,.75)"); tg.addColorStop(1, "rgba(10,7,4,0)"); g.fillStyle = tg; g.fillRect(0, 0, 1080, 470);
   const bg2 = g.createLinearGradient(0, 1400, 0, 1920); bg2.addColorStop(0, "rgba(10,7,4,0)"); bg2.addColorStop(0.3, "rgba(10,7,4,.82)"); bg2.addColorStop(1, "rgba(10,7,4,.98)"); g.fillStyle = bg2; g.fillRect(0, 1400, 1080, 520);
   hud(t);
