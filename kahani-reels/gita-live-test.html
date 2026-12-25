@@ -15,41 +15,33 @@ const W = 1920, H = 1080;
 // R: regions [type, x, y, rx, ry, amp]: 1 wind (cloth/flags), 2 flame, 3 halo glow, 4 water/stars shimmer. sun: ray source.
 // pt: particles [kind 0 dust / 1 petals / 2 stars, count, depth layer (they hide behind anything nearer than this)]
 const LIVE = [
-  { img: "g04", d: 6.8, focus: 0.5, lay: [0.12, 0.6], wind: 1, cam: [[0.5, 0.52, 1.06, -1, 0], [0.56, 0.48, 1.16, 1, -0.3]], sun: [0.93, 0.27, 0.9],
-    R: [[3, 0.63, 0.12, 0.13, 0.2, 0.55]], pt: [0, 70, 0.3] },
-  { img: "g14", d: 6.6, focus: 0.5, lay: [0.38, 0.38], cam: [[0.4, 0.55, 1.12, 1, 0], [0.56, 0.5, 1.12, -1, 0.2]], sun: [0.62, -0.05, 0.55],
+  { img: "g04", d: 6.8, focus: 0.55, cam: [[0.5, 0.52, 1.06, -1, 0], [0.56, 0.48, 1.16, 1, -0.3]], sun: [0.93, 0.27, 0.9],
+    R: [[3, 0.63, 0.12, 0.13, 0.2, 0.55]], pt: [0, 70, 0.35] },
+  { img: "g14", d: 6.6, focus: 0.6, cam: [[0.4, 0.55, 1.12, 1, 0], [0.56, 0.5, 1.12, -1, 0.2]], sun: [0.62, -0.05, 0.55],
     R: [[2, 0.077, 0.43, 0.025, 0.05, 0.004], [3, 0.65, 0.12, 0.13, 0.2, 0.5], [3, 0.077, 0.40, 0.06, 0.08, 0.6]], pt: [1, 26, 0.45] },
-  { img: "g26", d: 6.6, focus: 0.5, lay: [0.1, 0.45], cam: [[0.47, 0.56, 1.1, 0, 1], [0.52, 0.44, 1.04, 0, -1]], sun: [0.56, 0.12, 1.2],
-    R: [[3, 0.56, 0.14, 0.16, 0.24, 0.7]], pt: [2, 90, 0.2] },
+  { img: "g26", d: 6.6, focus: 0.5, cam: [[0.47, 0.56, 1.1, 0, 1], [0.52, 0.44, 1.04, 0, -1]], sun: [0.56, 0.12, 1.2],
+    R: [[3, 0.56, 0.14, 0.16, 0.24, 0.7]], pt: [2, 90, 0.3] },
 ];
 const DURATION = LIVE.reduce((a, s) => a + s.d, 0);
 window.DURATION = DURATION;
 const gl = document.getElementById("gl").getContext("webgl", { preserveDrawingBuffer: true, antialias: false });
 const VS = `attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; v.y = 1.0 - v.y; gl_Position = vec4(p, 0.0, 1.0); }`;
 const FS = `precision highp float; varying vec2 v;
-uniform sampler2D im, dp, mk, l1, l0; uniform vec2 lay; uniform float wind; uniform vec2 cen, par; uniform float zm, focus, t, flash, aspect; uniform vec3 sun;
+uniform sampler2D im, dp; uniform vec2 cen, par; uniform float zm, focus, t, flash, aspect; uniform vec3 sun;
 uniform vec4 R[6]; uniform vec2 RT[6]; uniform vec3 pt;
 float hash(float n){ return fract(sin(n) * 43758.5453); }
 float D(vec2 u){ return texture2D(dp, u).r; }
-// depth in solid layers: 0 = background, 0.5 = middle, 1 = front. Each person is one flat layer, so no body bends.
-float LQ(vec2 u){ float d = D(u); return 0.5 * smoothstep(lay.x - 0.03, lay.x + 0.03, d) + 0.5 * smoothstep(lay.y - 0.03, lay.y + 0.03, d); }
 void main(){
   vec2 uv = cen + (v - 0.5) / zm;
-  // flame flicker (small marked spots only)
+  // ambient motion: displace the lookup in the marked regions
   vec2 off = vec2(0.0); float flick = 0.0;
-  for (int i = 0; i < 6; i++) { if (abs(RT[i].x - 2.0) > 0.5) continue; vec2 q = (uv - R[i].xy) / R[i].zw; float w = exp(-dot(q, q) * 1.6); float a = RT[i].y;
-    off += w * a * vec2(sin(uv.y * 160.0 + t * 13.0), -abs(sin(t * 9.0 + uv.x * 50.0))); flick += w * (0.18 + 0.12 * sin(t * 17.0) * sin(t * 7.3)); }
-  // wind: only where the mask marks cloth (a flag), a ripple that travels outward from where it is tied
-  float wm = wind * texture2D(mk, uv).r;
-  off += wm * 0.011 * vec2(0.3 * sin(uv.y * 24.0 - t * 3.1), sin(uv.x * 26.0 - t * 4.3) + 0.35 * sin(uv.x * 47.0 - t * 6.2 + 1.0));
+  for (int i = 0; i < 6; i++) { float ty = RT[i].x; if (ty < 0.5) continue; vec2 q = (uv - R[i].xy) / R[i].zw; float w = exp(-dot(q, q) * 1.6); float a = RT[i].y;
+    // no flowing movement (owner): wind and shimmer removed; the diya only flickers in brightness
+    if (ty > 1.5 && ty < 2.5) { flick += w * (0.18 + 0.12 * sin(t * 17.0) * sin(t * 7.3)); } }
   uv += off;
-  // solid-layer parallax, front to back: each layer shifts as one piece; gaps behind show the layer behind
-  // front layer from the image itself; middle from the copy with the front painted out; back from the copy with both painted out
-  vec2 s2 = uv - par * (1.0 - focus), s1 = uv - par * (0.5 - focus), s0 = uv - par * (0.0 - focus);
-  float a2 = smoothstep(0.62, 0.9, LQ(s2)), a1 = smoothstep(0.2, 0.42, LQ(s1));
-  vec3 c0 = texture2D(l0, s0).rgb, c1 = texture2D(l1, s1).rgb, c2 = texture2D(im, s2).rgb;
-  vec3 col = mix(mix(c0, c1, a1), c2, a2); float dep = mix(mix(D(s0) * 0.0, D(s1), a1), D(s2), a2);
-  vec2 s = uv;
+  // depth parallax: fixed-point search for the source pixel (near things move more than far things)
+  vec2 s = uv; for (int i = 0; i < 10; i++) s = uv - par * (D(s) - focus);
+  vec3 col = texture2D(im, s).rgb; float dep = D(s);
   col *= 1.0 + flick;
   // halos: soft pulsing glow
   for (int i = 0; i < 6; i++) { if (abs(RT[i].x - 3.0) > 0.5) continue; vec2 q = (s - R[i].xy) / R[i].zw; float d2 = dot(q, q);
@@ -83,16 +75,13 @@ const U = n => gl.getUniformLocation(pr, n);
 function tex(img) { const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
   [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return tx; }
 const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
-window.READY = Promise.all(LIVE.map(async s => { s.ti = tex(await load(`assets/gita/ai/${s.img}.jpg`)); s.td = tex(await load(`assets/gita/depth/${s.img}.png`)); s.t1 = tex(await load(`assets/gita/layers/${s.img}-1.jpg`)); s.t0 = tex(await load(`assets/gita/layers/${s.img}-0.jpg`)); if (s.wind) s.tm = tex(await load(`assets/gita/mask/${s.img}.png`)); }));
+window.READY = Promise.all(LIVE.map(async s => { s.ti = tex(await load(`assets/gita/ai/${s.img}.jpg`)); s.td = tex(await load(`assets/gita/depth/${s.img}.png`)); }));
 const ease = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2, lerp = (a, b, k) => a + (b - a) * k;
 window.render = function (t) { let a = 0, i = 0; while (i < LIVE.length - 1 && t >= a + LIVE[i].d) { a += LIVE[i].d; i++; }
-  const s = LIVE[i], lt = t - a, u = ease(Math.min(1, lt / s.d)), [c0, c1] = s.cam; let cc = c0.map((x, k) => lerp(x, c1[k], u));
-  const FREEZE = new URLSearchParams(location.search).get("freeze"); if (FREEZE) { cc.splice(0, 5, ...c0.slice(0, 3), 0, 0); }
-  const PX = 0.017; // parallax strength (image widths per unit depth)
+  const s = LIVE[i], lt = t - a, u = ease(Math.min(1, lt / s.d)), [c0, c1] = s.cam, cc = c0.map((x, k) => lerp(x, c1[k], u));
+  const PX = 0.022; // parallax strength (image widths per unit depth)
   gl.viewport(0, 0, W, H); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.ti); gl.uniform1i(U("im"), 0);
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, s.td); gl.uniform1i(U("dp"), 1);
-  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, s.tm || s.td); gl.uniform1i(U("mk"), 2); gl.uniform1f(U("wind"), s.tm ? 1 : 0); gl.uniform2f(U("lay"), ...s.lay);
-  gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, s.t1); gl.uniform1i(U("l1"), 3); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, s.t0); gl.uniform1i(U("l0"), 4);
   const z = cc[2], hw = 0.5 / z; gl.uniform2f(U("cen"), Math.min(1 - hw - 0.02, Math.max(hw + 0.02, cc[0])), Math.min(1 - hw - 0.02, Math.max(hw + 0.02, cc[1])));
   gl.uniform1f(U("zm"), z); gl.uniform2f(U("par"), cc[3] * PX, cc[4] * PX * 0.7); gl.uniform1f(U("focus"), s.focus); gl.uniform1f(U("t"), t); gl.uniform1f(U("aspect"), 16 / 9);
   gl.uniform3f(U("sun"), ...s.sun);

@@ -301,10 +301,13 @@ const FX = {
 };
 function I(n, a, b, o = {}) { return (lt, u) => {
   const v = view(n, a, b, u), sh = o.shake ? Math.max(0, 1 - lt / 0.7) * 6 : 0; c.save(); c.filter = "saturate(1.12) contrast(1.06) brightness(1.03)"; if (o.mem) c.filter = "sepia(.85) brightness(.82) contrast(1.05)"; else if (o.night) c.filter = "brightness(.72) saturate(.8)";
-  c.drawImage(v.im, v.x, v.y, v.vw, v.vh, Math.sin(lt * 70) * sh - sh, Math.cos(lt * 53) * sh - sh, W + 2 * sh, H + 2 * sh); c.restore();
+  // living image (lib/gita-live.js): depth parallax, halo, rays, gold sweep, depth-tested particles; plain Ken Burns with ?live=0
+  const lv = window.GLIVE && !GLIVE.off ? GLIVE.draw(n, v.im, v, lt, u, { rp: (o.fx || []).includes("rays") ? o.rp : null, vert: Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]) * 1.5 && Math.abs(b[1] - a[1]) > 0.03 }) : null;
+  if (lv) c.drawImage(lv, 0, 0, lv.width, lv.height, Math.sin(lt * 70) * sh - sh, Math.cos(lt * 53) * sh - sh, W + 2 * sh, H + 2 * sh);
+  else c.drawImage(v.im, v.x, v.y, v.vw, v.vh, Math.sin(lt * 70) * sh - sh, Math.cos(lt * 53) * sh - sh, W + 2 * sh, H + 2 * sh); c.restore();
   if (o.night) nightGrade(0.35); if (o.dusk) duskGrade(0.35); if (o.dim) { c.fillStyle = `rgba(10,4,2,${o.dim * ease(u)})`; c.fillRect(0, 0, W, H); }
   if (o.spot) { const [xa] = sp(v, o.spot[0], 0), [xb] = sp(v, o.spot[1], 0), k = Math.min(1, lt * 2) * 0.62; c.fillStyle = `rgba(8,4,2,${k})`; c.fillRect(0, 0, Math.max(0, xa), H); c.fillRect(xb, 0, W - xb, H); }
-  (o.fx || []).filter(f => f !== "spark").forEach(f => FX[f](lt, v, o, u)); FX.mote(lt); FX.sweep(lt);
+  (o.fx || []).filter(f => f !== "spark" && !(lv && (f === "rays" || f === "dust"))).forEach(f => FX[f](lt, v, o, u)); if (!lv) { FX.mote(lt); FX.sweep(lt); }
   if (o.flash) { const k = Math.max(0, 1 - lt / 0.35); if (k > 0) { c.fillStyle = `rgba(255,250,235,${k * 0.85})`; c.fillRect(0, 0, W, H); } }
   const g = c.createLinearGradient(0, H * 0.7, 0, H); g.addColorStop(0, "rgba(20,8,2,0)"); g.addColorStop(1, "rgba(20,8,2,.55)"); c.fillStyle = g; c.fillRect(0, H * 0.7, W, H * 0.3);
   const vg = c.createRadialGradient(W / 2, H * 0.48, H * 0.35, W / 2, H * 0.5, H * 0.85); vg.addColorStop(0, "rgba(30,10,2,0)"); vg.addColorStop(1, "rgba(30,10,2,.45)"); c.fillStyle = vg; c.fillRect(0, 0, W, H);
@@ -417,7 +420,7 @@ function build() {
   X(95, 0, F(18, 0.7, 0.3, 1.3, 1.6, k("एक सूरज", "सारी दुनिया रोशन", R(0.72, 0.18)))); X(96, 0, I(18, [0.5, 0.5, 1.4], [0.5, 0.5, 1.0], k("हर शरीर में", "एक ही आत्मा")));
   X(97, 0, CH(14, "तीन गुण", 37), 14);
   X(98, 0, Wd(37, k("तीन धागे", "सत्व · रज · तम")));
-  X(99, 0, F(37, 0.72, 0.4, 1.3, 1.55, k("सत्व", "रोशनी · शांति · ज्ञान"))); X(100, 0, F(37, 0.68, 0.45, 1.4, 1.6, k("रज", "दौड़ · लालच"))); X(101, 0, F(37, 0.62, 0.55, 1.4, 1.6, k("तम", "आलस · अंधेरा")));
+  X(99, 0, F(37, 0.72, 0.4, 1.3, 1.55, k("सत्व", "रोशनी · शांति · ज्ञान"))); X(100, 0, F(37, 0.68, 0.45, 1.4, 1.6, k("रज", "दौड़ · लालच"))); X(101, 0, F(37, 0.58, 0.4, 1.15, 1.35, k("तम", "आलस · अंधेरा")));
   X(102, 0, Wd(19, k("एक ही दिन में", "तीनों गुण"))); X(102, 0.24, F(19, 0.25, 0.45, 1.2, 1.35, k("सुबह की चाय", "सत्व", { spot: [0, 0.34] }))); X(102, 0.49, F(19, 0.5, 0.45, 1.2, 1.35, k("दोपहर की भागदौड़", "रज", { spot: [0.33, 0.67] }))); X(102, 0.7, F(19, 0.75, 0.45, 1.2, 1.35, k("रात 2 बजे फ़ोन", "तम", { spot: [0.66, 1] })));
   X(103, 0, F(37, 0.35, 0.35, 1.3, 1.55, k("सत्व भी", "एक बंधन"))); X(104, 0, F(37, 0.72, 0.45, 1.2, 1.45, k("तीनों के पार", "वही मुक्त", R(0.75, 0.4))));
   X(105, 0, CH(15, "उल्टा पेड़", 20), 15);
@@ -483,5 +486,5 @@ function render(t) {
   const tl = $("title"); tl.classList.toggle("hk", !!o.hook); if (o.hook) { tl.style.setProperty("--sh", (((lt * 0.5) % 1.4) * 140 - 60) + "%"); tl.style.setProperty("--gl", (6 + 6 * Math.sin(lt * 3)) + "px"); }
   $("stamp").innerHTML = o.stamp ? `<span>${o.stamp}</span>` : ""; }
 window.render = render;
-window.READY = Promise.all([document.fonts.ready, loadImgs, loadTL]).then(build);
+window.READY = Promise.all([document.fonts.ready, loadImgs, loadTL, window.GLIVE ? GLIVE.ready : 0]).then(build);
 })();
