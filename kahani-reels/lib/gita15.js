@@ -274,7 +274,7 @@ function SAGE(o = {}) { return (lt, u) => { camera(0, 1.6, 9 - u * 1.5, 0, 1.4, 
 if ((Q.get("style") || "map") === "wr" && window.WRK) { const k = WRK({ FP, DAYS, CMD, chakraList, army, COL, flame, smokeOut, garrow }); M = k.M; DAY = k.DAY; HOST = k.HOST; DUSK = k.DUSK; GRID = k.GRID; }
 
 // ---------------------------------------------------------------- the AI images: Ken Burns + light effects
-function view(n, a, b, u, raw) { const im = IMG[n], iw = im.naturalWidth || 1672, ih = im.naturalHeight || 941, z = raw ? lerp(a[2], b[2], u) : Math.min(1.42, 1 + (lerp(a[2], b[2], u) - 1) * 0.45), vw = iw / z, vh = vw * H / W;
+function view(n, a, b, u, raw) { const im = IMG[n], iw = im.naturalWidth || 1672, ih = im.naturalHeight || 941, z = raw ? lerp(a[2], b[2], u) : Math.min(1.55, 1 + (lerp(a[2], b[2], u) - 1) * (+Q.get("zk") || 0.62)), vw = iw / z, vh = vw * H / W;
   const x = clamp(lerp(a[0], b[0], u) * iw - vw / 2, 0, iw - vw), y = clamp(lerp(a[1], b[1], u) * ih - vh / 2, 0, ih - vh); return { im, x, y, vw, vh, iw, ih }; }
 const sp = (v, fx, fy) => [(fx * v.iw - v.x) / v.vw * W, (fy * v.ih - v.y) / v.vh * H];
 const FX = {
@@ -442,7 +442,7 @@ function OV(items, lt, v) { (items || []).forEach(o => { const a = o.T !== undef
   c.restore(); }); }
 function I(n, a, b, o = {}) { return (lt, u) => {
   // a person being named: the camera glides toward them (spot items: p = person, z = extra zoom)
-  let cur = a.map((x, i) => lerp(x, b[i], u));
+  const ue = u * u * (3 - 2 * u); let cur = a.map((x, i) => lerp(x, b[i], ue));
   // o.path: [[time, x, y, zoom], ...] in video time; the camera glides between the keys (eased, no jumps)
   if (o.path) { const P2 = o.path; let j = 0; while (j < P2.length - 2 && NOW >= P2[j + 1][0]) j++; const A4 = P2[j], B4 = P2[j + 1] || A4, kk = A4 === B4 ? 0 : ease(clamp((NOW - A4[0]) / (B4[0] - A4[0])));
     cur = [lerp(A4[1], B4[1], kk), lerp(A4[2], B4[2], kk), lerp(A4[3], B4[3], kk)]; if (NOW < P2[0][0]) cur = P2[0].slice(1); } (o.ov || []).filter(q => q.k === "spot" && q.T !== undefined && NOW >= q.T && Q.get("push")).forEach(q => { const k = ease(clamp((NOW - q.T) / 1.4)); cur = [lerp(cur[0], q.p[0], k * 0.75), lerp(cur[1], q.p[1] - 0.05, k * 0.75), cur[2] + (q.z ?? 0.4) * k]; });
@@ -458,7 +458,7 @@ function I(n, a, b, o = {}) { return (lt, u) => {
   const g = c.createLinearGradient(0, H * 0.7, 0, H); g.addColorStop(0, "rgba(20,8,2,0)"); g.addColorStop(1, "rgba(20,8,2,.55)"); c.fillStyle = g; c.fillRect(0, H * 0.7, W, H * 0.3);
   const vg = c.createRadialGradient(W / 2, H * 0.48, H * 0.35, W / 2, H * 0.5, H * 0.85); vg.addColorStop(0, "rgba(30,10,2,0)"); vg.addColorStop(1, "rgba(30,10,2,.45)"); c.fillStyle = vg; c.fillRect(0, 0, W, H);
   OV(o.ov, lt, v);
-  return { card: o.card ? `<i>${o.card[0]}</i><br>${o.card[1]}` : "", tags: o.mem ? `<div class="tg memo" style="left:${W - 80}px;top:60px">याद</div>` : "", title: o.title || "", nocap: o.nocap || !!o.shl, shl: o.shl }; }; }
+  return { kb: o.kb, card: o.card ? `<i>${o.card[0]}</i><br>${o.card[1]}` : "", tags: o.mem ? `<div class="tg memo" style="left:${W - 80}px;top:60px">याद</div>` : "", title: o.title || "", nocap: o.nocap || !!o.shl, shl: o.shl }; }; }
 
 // ================================================================ the director
 let SHOTS = [], DUR = 10, CAPS = [], GOV = [];
@@ -501,7 +501,7 @@ function build() {
   XT(AN(16), KB(F(3, 0.5, 0.38, 1.3, 1.6, Object.assign({ ov: [sp2(WTN(16, 0, 5), [0.15, 0.3], "कृष्ण", 0, 85, 0.3)] }, B)), "अर्जुन", "अपनों को मारकर कैसी जीत?"));
   XT(AN(17), KB(Wd(3, Object.assign({ ov: [sp2(WTN(17, 0, 5), [0.56, 0.32], null, 0, 0, 0.35)] }, B)), "दुनिया का सबसे बड़ा धनुर्धर", "रथ पर बैठकर रो पड़ा"));
   // later map beats (v2 lines): the Ganga from the Himalaya past Hastinapur to the sea; Sanjay also saw the Vishwaroop; the ending
-  { const t2 = AN(77); XT(t2, MAPV({ cam: [[79.8, 28.6, 13], [83.5, 25.8, 20]], camT: WTN(77, 3, 6) - t2 + 0.3, pins: [{ id: "G", at: 0.1 }, { id: "H", at: WTN(77, 1, 4) - t2 }, { id: "B", at: WTN(77, 3, 3) - t2 }], river: [0.2, WTN(77, 3, 6) - t2] })); }
+  { const t2 = AN(77); XT(t2, MAPV({ cam: [[79.8, 28.6, 13], [85, 25.6, 20]], camT: WTN(77, 3, 6) - t2 + 0.3, pins: [{ id: "G", at: 0.1 }, { id: "H", at: WTN(77, 1, 4) - t2 }, { id: "B", at: WTN(77, 3, 3) - t2 }], river: [0.2, WTN(77, 3, 6) - t2] })); }
   XT(AN(86), Wd(1, { ov: [sp2(WTN(86, 2, 5), [0.5, 0.42], "संजय", 40, 140, 0.25)] }));
   { const t3 = AN(143) + 0.02; XT(t3, MAPV({ cam: [[77.4, 29.6, 5.4], [77.6, 29.5, 4.6]], pins: [{ id: "K", at: 0 }, { id: "H", at: 0.2 }], line: ["K", "H", 0.3, 1.0], dist: { at: WTN(143, 0, 2) - t3, txt: "150 किमी" } })); XT(WTN(143, 1, 2) - 0.1, Wd(1, {})); }
   { const t4 = AN(145) + 0.02; XT(t4, MAPV({ cam: [[77.4, 29.6, 5.4], [77.0, 29.8, 3.2]], camT: WTN(145, 0, 4) - t4, anchor: "J", pins: [{ id: "J", at: 0.1, n: "कुरुक्षेत्र", sw: [WTN(145, 0, 4) - t4, "ज्योतिसर"] }] })); }
