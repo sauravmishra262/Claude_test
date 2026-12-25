@@ -12,11 +12,12 @@ P = json.load(open(TL))["paras"]
 n = int(dur * SR)
 DIR = "assets/mahabharata/music/"
 
-def load(name, rms_db):
+def load(name, rms_db, head=0):
     w = wave.open(DIR + name + ".wav"); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2) / 32768.0
-    a = a[: len(a) - int(6 * SR)]                                  # drop the track's own fade-out tail
+    a = a[int(head * SR): len(a) - int(6 * SR)]                                  # drop the track's own fade-out tail
     return a * (10 ** (rms_db / 20) / np.sqrt((a ** 2).mean()))
-TR = {"war1": load("war1", -27.5), "war2": load("war2", -27.5), "sad": load("sad", -27.5), "divine": load("divine", -28.5)}
+TR = {"war1": load("war1", -27.5), "war2": load("war2", -27.5), "sad": load("sad", -27.5), "divine": load("divine", -28.5),
+      "flute": load("flute_calm", -28.5), "tabla": load("tabla", -29.5, head=7)}   # owner's 2 extra tracks (Dec 2026)
 POS = {k: 0 for k in TR}
 
 # paragraph index -> mood
@@ -24,7 +25,13 @@ CUES = [(0, "epic"), (5, "divine"), (8, "war0"), (11, "sad"), (15, "divine"), (3
         (57, "tension"), (63, "divine"), (76, "tension"), (79, "epic"), (84, "divine"), (97, "tension"), (105, "divine"),
         (114, "tension"), (116, "divine"), (124, "divine"), (134, "epic"), (139, "divine")]
 import os
-if os.environ.get('O2N'): _M = json.load(open(os.environ['O2N'])); CUES = [(_M[i], m) for i, m in CUES]
+if os.environ.get('O2N'):
+    # v2 voice: cues by v2 paragraph index. calm = the owner's calm flute (soul, meditation, bhakti, moksha, ending);
+    # tabla = livelier stretches (karma yoga, vibhuti list, three gunas, three kinds of food)
+    CUES = [(0, "epic"), (7, "divine"), (12, "war0"), (15, "sad"), (19, "calm"), (28, "tabla"), (35, "tension"), (39, "divine"),
+            (43, "calm"), (56, "divine2"), (61, "tension"), (67, "divine"), (73, "tabla"), (81, "tension"), (84, "epic"),
+            (90, "calm"), (103, "tabla"), (111, "divine"), (120, "tension"), (122, "divine"), (123, "tabla"), (130, "calm"),
+            (134, "divine"), (140, "epic"), (146, "calm")]
 DAYP = [i for i, p in enumerate(P) if p["text"].startswith("अध्याय ") and len(p["text"]) < 40]
 def day_of(i): return sum(1 for d in DAYP if d <= i)
 def pick(mood, day):            # (track, gain)
@@ -32,6 +39,7 @@ def pick(mood, day):            # (track, gain)
     if mood == "war0": return "war2", 0.7
     if mood == "tension": return "war2", 0.45
     if mood == "divine2": return "sad", 0.75
+    if mood == "calm": return "flute", 1.0
     return mood, 1.0
 
 XF = 2.5; LX = int(3 * SR)
