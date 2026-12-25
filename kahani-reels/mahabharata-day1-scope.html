@@ -62,7 +62,7 @@ const TITLES = ["सेनाएँ आमने-सामने", "शंखन
   "उत्तर का अंत", "श्वेत भी गिरा", "सूरज ढला", "पहला दिन, भीष्म के नाम"];
 const CON = () => WD(1, 1) - 0.2;
 let TL = null; const B = i => TL.paras[i].start, E = i => TL.paras[i].end, WD = (i, k) => TL.paras[i].words[k] ?? B(i);
-const READY_TL = fetch(Q.get("vo") || "voiceover/day1-scope/plan-timeline.json").then(r => r.json()).then(d => {
+const READY_TL = fetch(Q.get("vo") || "voiceover/day1-scope/day1s-timeline.json").then(r => r.json()).then(d => {
   TL = { duration: d.duration, paras: d.paras.map(p => ({ start: p.start, end: p.end, text: p.text, subs: p.subs, words: (p.subs || []).flatMap(s => (s.words || []).map(w => w.start ?? w)) })) };
   window.DURATION = Math.round((TL.duration + 1.2) * 10) / 10; });
 
@@ -133,7 +133,7 @@ for (const [a, grp, x0, y0, x1, y1] of BLK) { let r = 0; for (let y = y0; y <= y
   const front = grp === 0 ? 0.6 + 0.4 * d : grp === 1 ? 0.15 + 0.35 * d : 0;
   SOL.push({ x: xx, y: yy, a, grp, front, v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, edge: (xx - x0) < 4 || (x1 - xx) < 4 }); } }
 // ?vyuh=1: the same soldiers stand in the formation shapes: Kaurava पक्षी (bird, beak down) and Pandava वज्र
-const VY = Q.get("vyuh") === "1";
+const VY = Q.get("vyuh") !== "0";
 if (VY) { SOL.length = 0;
   const wmask = draw => { const c = document.createElement("canvas"); c.width = 1200; c.height = 1200; const m = c.getContext("2d"); m.translate(60, -300); m.fillStyle = "#fff"; m.strokeStyle = "#fff"; draw(m); return m.getImageData(0, 0, 1200, 1200).data; };
   const inW = (M, x, y) => { const ix = Math.round(x + 60), iy = Math.round(y - 300); return ix >= 0 && iy >= 0 && ix < 1200 && iy < 1200 && M[(iy * 1200 + ix) * 4] > 128; };
