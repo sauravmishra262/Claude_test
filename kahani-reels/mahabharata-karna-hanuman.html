@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>कर्ण का बाण और हनुमान का रथ</title>
+<!-- 30-s vertical reel on the owner's AI images (assets/mahabharata/karna-hanuman/k*.jpg), made "alive" like the Gita living-image
+     test: a depth map per image (tools/depth_maps.py) drives a gentle 3D parallax camera; on top: halo glow, light rays from the
+     image's own sun, a light sweep over gold, dust / embers that pass behind the characters, flicker on fire, warm flash cuts.
+     No flowing (wind / ripple) movement (owner). Shots are keyed to the voice: B(i) line start, WD(i, k) word k of line i. -->
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 540px; height: 960px; overflow: hidden; font-family: "Baloo 2", sans-serif; }
+  #gl { position: absolute; inset: 0; width: 540px; height: 960px; }
+  #ui { position: absolute; inset: 0; pointer-events: none; }
+  .tag { position: absolute; left: 18px; top: 26px; padding: 4px 12px 2px; background: #f6ead0; color: #6b1e12; border-left: 4px solid #8c2416;
+    font-size: 17px; font-weight: 700; border-radius: 3px; box-shadow: 0 2px 8px rgba(0,0,0,.45); }
+  .cap { position: absolute; left: 20px; right: 20px; top: 742px; text-align: center; font-size: 38px; font-weight: 800; line-height: 1.25; color: #fff;
+    -webkit-text-stroke: 1.2px rgba(20,10,4,.9); paint-order: stroke fill; text-shadow: 0 3px 10px rgba(0,0,0,.85); }
+  .cap b { color: #ffd23a; font-weight: 800; }
+</style></head><body>
+<div id="stage"><canvas id="gl" width="1080" height="1920"></canvas><div id="ui"></div></div>
+<script>
+const W = 1080, H = 1920, Q = new URLSearchParams(location.search);
+const VO = Q.get("vo") || "voiceover/karna-hanuman/karna-hanuman-timeline.json", IMG = "assets/mahabharata/karna-hanuman/";
+let TL = null; const B = i => TL.paras[i].start, E = i => TL.paras[i].end, WD = (i, k) => TL.paras[i].words[Math.min(k, TL.paras[i].words.length - 1)];
+const TAIL = 1.0;
+// shots: img, from-time fn, cam keys [[time fn, [x, y, zoom, parallax x, parallax y]]], focus depth, sun [x, y, strength],
+// R regions [type 2 flicker / 3 halo / 5 impact glow, x, y, rx, ry, amp], pt particles [kind 0 dust / 3 embers, count, depth layer]
+function shots() { return [
+  { img: "k1", at: 0, focus: 0.5, sun: [0.3, 0.17, 1.1], R: [[3, 0.3, 0.18, 0.12, 0.08, 0.5]], pt: [0, 60, 0.55],
+    cam: [[0, [0.46, 0.4, 1.28, -1, 0]], [WD(0, 4), [0.5, 0.42, 1.12, 1, 0]]] },
+  { img: "k2", at: WD(0, 4), focus: 0.55, sun: [0.85, 0.22, 0.9], R: [[5, 0.6, 0.64, 0.12, 0.06, 1.0], [3, 0.24, 0.29, 0.07, 0.05, 0.45]], pt: [0, 90, 0.7], hit: 1,
+    cam: [[WD(0, 4), [0.56, 0.47, 1.3, 1, 0]], [WD(0, 8), [0.6, 0.47, 1.22, 0, 0]], [B(1), [0.66, 0.46, 1.14, -1, 0]]] },
+  { img: "k3", at: B(1), focus: 0.5, sun: [0.62, 0.12, 0.6], R: [[3, 0.36, 0.24, 0.16, 0.1, 0.75]], pt: [0, 50, 0.5],
+    cam: [[B(1), [0.48, 0.4, 1.1, -1, 0]], [B(2), [0.44, 0.34, 1.22, 1, -0.2]]] },
+  { img: "k4", at: B(2), focus: 0.5, sun: [0.85, 0.05, 0.4], R: [[3, 0.42, 0.08, 0.15, 0.08, 0.35]], pt: [0, 50, 0.5],
+    cam: [[B(2), [0.56, 0.42, 1.1, 1, 0]], [B(3), [0.6, 0.33, 1.25, -1, 0]]] },
+  { img: "k5b", at: B(3), focus: 0.45, sun: [0.38, 0.1, 1.3], R: [[3, 0.34, 0.1, 0.12, 0.07, 0.8], [3, 0.27, 0.7, 0.08, 0.05, 0.5]], pt: [0, 60, 0.6],
+    cam: [[B(3), [0.45, 0.72, 1.45, 0, 1]], [WD(3, 7), [0.42, 0.68, 1.42, 0, 0.6]], [WD(3, 11), [0.48, 0.3, 1.18, 0, -0.5]], [E(4), [0.48, 0.36, 1.05, 0, -1]]] },
+  { img: "k6", at: B(5), focus: 0.5, sun: [0.89, 0.4, 0.9], R: [[2, 0.72, 0.56, 0.2, 0.09, 1], [3, 0.8, 0.05, 0.1, 0.06, 0.55]], pt: [3, 90, 0.75], fire: 1,
+    cam: [[B(5), [0.4, 0.55, 1.35, -1, 0]], [WD(5, 5), [0.66, 0.22, 1.3, 0, -0.5]], [WD(5, 10), [0.68, 0.58, 1.22, 1, 0]], [E(5), [0.55, 0.5, 1.04, 0, 0]]] },
+  { img: "k5a", at: B(6), focus: 0.45, sun: [0.47, 0.05, 1.2], R: [[3, 0.4, 0.11, 0.13, 0.07, 0.8], [3, 0.28, 0.55, 0.08, 0.05, 0.45]], pt: [0, 60, 0.6],
+    cam: [[B(6), [0.5, 0.3, 1.35, 0, -1]], [WD(6, 10), [0.48, 0.36, 1.12, 0, 0]], [999, [0.5, 0.42, 1.02, 0, 1]]] },
+]; }
+const gl = document.getElementById("gl").getContext("webgl", { preserveDrawingBuffer: true, antialias: false });
+const VS = `attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; v.y = 1.0 - v.y; gl_Position = vec4(p, 0.0, 1.0); }`;
+const FS = `precision highp float; varying vec2 v;
+uniform sampler2D im, dp; uniform vec2 cen, par; uniform float zm, focus, t, flash, aspect, boom; uniform vec3 sun;
+uniform vec4 R[6]; uniform vec2 RT[6]; uniform vec3 pt;
+float hash(float n){ return fract(sin(n) * 43758.5453); }
+float D(vec2 u){ return texture2D(dp, u).r; }
+void main(){
+  vec2 uv = cen + (v - 0.5) / zm;
+  vec2 s = uv; for (int i = 0; i < 10; i++) s = uv - par * (D(s) - focus);
+  vec3 col = texture2D(im, s).rgb; float dep = D(s); float flick = 0.0;
+  for (int i = 0; i < 6; i++) { float ty = RT[i].x; if (ty < 0.5) continue; vec2 q = (s - R[i].xy) / R[i].zw; float d2 = dot(q, q); float a = RT[i].y;
+    if (abs(ty - 2.0) < 0.5) flick += exp(-d2 * 1.4) * a * (0.16 + 0.14 * sin(t * 13.0) * sin(t * 5.1 + 1.0));
+    if (abs(ty - 3.0) < 0.5) col += vec3(1.0, 0.82, 0.45) * a * (0.55 + 0.45 * sin(t * 2.2 + float(i))) * exp(-d2 * 2.2) * 0.5;
+    if (abs(ty - 5.0) < 0.5) col += vec3(1.0, 0.75, 0.35) * a * boom * exp(-d2 * 1.2) * 1.4; }
+  col *= 1.0 + flick;
+  vec2 sv = (s - sun.xy) * vec2(aspect, 1.0); float ang = atan(sv.y, sv.x), rd = length(sv);
+  float ray = pow(0.5 + 0.5 * sin(ang * 14.0 + t * 0.25), 10.0) * 0.6 + pow(0.5 + 0.5 * sin(ang * 23.0 - t * 0.18), 14.0) * 0.4;
+  col += vec3(1.0, 0.85, 0.55) * ray * sun.z * 0.16 * exp(-rd * 1.6) * (1.0 - 0.6 * smoothstep(0.5, 0.9, dep));
+  float lum = dot(col, vec3(0.299, 0.587, 0.114)); float sw = exp(-pow((s.x + s.y * 0.5) - mod(t * 0.28, 2.2) + 0.4, 2.0) * 90.0);
+  col += vec3(1.0, 0.9, 0.6) * sw * pow(lum, 3.0) * 0.35;
+  float pp = 0.0; vec3 pc = pt.x < 0.5 ? vec3(1.0, 0.86, 0.6) : vec3(1.0, 0.55, 0.18);
+  for (int i = 0; i < 90; i++) { if (float(i) >= pt.y) break; float fi = float(i);
+    float sp = 0.012 + hash(fi * 3.1) * 0.03; vec2 p = vec2(hash(fi), hash(fi * 7.7));
+    if (pt.x < 0.5) p += vec2(t * sp * 0.6 + 0.02 * sin(t + fi), -t * sp * 0.25); else p += vec2(0.025 * sin(t * 1.3 + fi), -t * sp * 2.2);
+    p = fract(p); vec2 q = (v - p) * vec2(aspect, 1.0); float r = pt.x < 0.5 ? 0.0028 + hash(fi * 5.3) * 0.004 : 0.0022 + hash(fi * 5.3) * 0.003;
+    float tw = pt.x > 2.5 ? 0.55 + 0.45 * sin(t * (4.0 + hash(fi) * 6.0) + fi) : 0.6 + 0.4 * sin(t * 2.0 + fi);
+    float k = exp(-dot(q, q) / (r * r)) + 0.3 * exp(-dot(q, q) / (r * r * 16.0));
+    pp = max(pp, k * tw); }
+  col = mix(col, col + pc * 0.9, pp * (1.0 - smoothstep(pt.z, pt.z + 0.08, dep)));
+  col = pow(col, vec3(0.97)); col = mix(vec3(dot(col, vec3(0.33))), col, 1.1); vec2 vv = v - 0.5; col *= 1.0 - dot(vv, vv) * 0.6;
+  col *= 1.0 - 0.45 * smoothstep(0.68, 1.0, v.y);   // darker lower band for the captions
+  col = mix(col, vec3(1.0, 0.93, 0.78), flash);
+  gl_FragColor = vec4(col, 1.0); }`;
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; }
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(pr, n);
+function tex(img) { const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(p => gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return tx; }
+const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+const ease = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2, lerp = (a, b, k) => a + (b - a) * k, clamp = x => Math.max(0, Math.min(1, x));
+let LIVE = [], CH = [];
+window.READY = fetch(VO).then(r => r.json()).then(async d => {
+  TL = { duration: d.duration, paras: d.paras.map(p => ({ start: p.start, end: p.end, subs: p.subs, words: p.subs.flatMap(s => s.words || []) })) };
+  window.DURATION = Math.round((TL.duration + TAIL) * 10) / 10;
+  LIVE = shots(); const tx = {};
+  for (const s of LIVE) { if (!tx[s.img]) tx[s.img] = [tex(await load(`${IMG}${s.img}.jpg`)), tex(await load(`${IMG}depth/${s.img}.png`))]; [s.ti, s.td] = tx[s.img]; }
+  // caption chunks: 2-3 words at a time, each word with its time
+  for (const p of TL.paras) { const toks = [], tms = []; for (const s of p.subs) { const ws = s.text.split(/\s+/).filter(Boolean); ws.forEach((w, k) => { toks.push(w); tms.push((s.words || [])[k] ?? s.start); }); }
+    for (let k = 0; k < toks.length; k += 3) { const n = toks.length - k === 4 ? 2 : 3; CH.push({ w: toks.slice(k, k + n), t: tms.slice(k, k + n), end: k + n < toks.length ? tms[k + n] : p.end + 0.25 }); if (n === 2) k -= 1; } }
+  await document.fonts.load('800 38px "Baloo 2"');
+});
+function camAt(s, t) { const K = s.cam;
+  for (let i = 1; i < K.length; i++) { const t0 = K[i - 1][0], t1 = Math.min(K[i][0], DURATION);
+    if (t < t1) { const k = ease(clamp((t - t0) / Math.max(0.3, t1 - t0))); return K[i - 1][1].map((q, j) => lerp(q, K[i][1][j], k)); } }
+  return K[K.length - 1][1]; }
+const ui = document.getElementById("ui");
+window.render = function (t) {
+  let i = 0; while (i < LIVE.length - 1 && t >= LIVE[i + 1].at) i++;
+  const s = LIVE[i], lt = t - s.at, nx = i < LIVE.length - 1 ? LIVE[i + 1].at : 1e9;
+  const c = camAt(s, t); let [x, y, z, px, py] = c;
+  // punch-in on every cut, a short shake at the hit
+  z *= 1 + 0.06 * Math.max(0, 1 - lt / 0.35);
+  const boom = s.hit ? Math.max(0, 1 - lt / 0.8) : 0, sk = s.hit ? Math.max(0, 1 - lt / 0.5) : (i === 0 ? Math.max(0, 1 - t / 0.4) : 0);
+  x += Math.sin(t * 83) * 0.012 * sk; y += Math.cos(t * 71) * 0.01 * sk;
+  gl.viewport(0, 0, W, H); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.ti); gl.uniform1i(U("im"), 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, s.td); gl.uniform1i(U("dp"), 1);
+  const hw = 0.5 / z; gl.uniform2f(U("cen"), Math.min(1 - hw - 0.015, Math.max(hw + 0.015, x)), Math.min(1 - hw - 0.015, Math.max(hw + 0.015, y)));
+  gl.uniform1f(U("zm"), z); gl.uniform2f(U("par"), px * 0.022, py * 0.022 * 0.7); gl.uniform1f(U("focus"), s.focus); gl.uniform1f(U("t"), t); gl.uniform1f(U("aspect"), 9 / 16);
+  gl.uniform3f(U("sun"), ...s.sun); gl.uniform1f(U("boom"), boom);
+  const R = new Float32Array(24), RT = new Float32Array(12); s.R.forEach((r, k) => { R.set([r[1], r[2], r[3], r[4]], k * 4); RT.set([r[0], r[5]], k * 2); });
+  gl.uniform4fv(U("R"), R); gl.uniform2fv(U("RT"), RT); gl.uniform3f(U("pt"), ...s.pt);
+  const fIn = i > 0 ? Math.max(0, 1 - lt / (s.hit || s.fire ? 0.5 : 0.35)) * (s.hit || s.fire ? 1 : 0.7) : 0, fOut = Math.max(0, 1 - (nx - t) / 0.2) * 0.5;
+  const fEnd = Math.max(0, (t - (DURATION - 0.6)) / 0.6);
+  gl.uniform1f(U("flash"), Math.max(Math.pow(Math.max(fIn, fOut), 1.5) * 0.85, 0));
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  // text: source tag + 2-3 word captions with the spoken word in gold
+  let h = `<div class="tag">लोककथा · कर्ण बनाम अर्जुन</div>`;
+  const ch = CH.find(q => t >= q.t[0] - 0.05 && t < q.end);
+  if (ch) { let cur = 0; ch.t.forEach((tt, k) => { if (t >= tt - 0.05) cur = k; }); h += `<div class="cap">${ch.w.map((w, k) => k === cur ? `<b>${w}</b>` : w).join(" ")}</div>`; }
+  ui.innerHTML = h; ui.style.opacity = 1 - fEnd * 0;
+};
+window.SFX = { get hits() { return [0.02, WD(0, 4), WD(5, 10)]; } };
+</script></body></html>
