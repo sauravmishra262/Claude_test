@@ -3,7 +3,8 @@
 Story: the well-known folk tale (लोककथा, not in Vyasa's critical text). Karna's arrows push Arjuna's chariot back only two steps, yet Krishna praises Karna, because Krishna and Hanuman (on the banner) hold the chariot. After the war, when they step down, the chariot bursts into flames.
 
 ## Voice script (about 80 words, about 30 s)
-Voice style: Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dramatic but clear.
+Voice style: Deep, resonant, grave Hindi storyteller voice with a low pitch and gravitas, steady medium pace, no pauses between sentences, dramatic but clear.
+Voice: Charon (deep), or try Algenib (gravelly) or Orus (firm).
 
 ```
 कर्ण का एक बाण, और अर्जुन का रथ दो कदम पीछे खिसक गया।
