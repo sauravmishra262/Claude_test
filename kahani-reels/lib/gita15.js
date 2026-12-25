@@ -321,7 +321,7 @@ const loadMap = (async () => { const ld = src => new Promise(r => { const i = ne
   if (ind) { const px = (lo, la) => [(lo - MP.lo0) / (MP.lo1 - MP.lo0) * N, (MP.la1 - la) / (MP.la1 - MP.la0) * N];
     for (const [lw, bl, st] of [[10, 34, "rgba(255,190,90,.55)"], [3.5, 10, "rgba(255,232,170,.95)"]]) { g.lineWidth = lw; g.shadowBlur = bl; g.shadowColor = "rgba(255,180,60,1)"; g.strokeStyle = st; g.lineJoin = "round";
       for (const ring of ind.IN) { g.beginPath(); ring.forEach(([lo, la], i) => { const [x, y] = px(lo, la); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.stroke(); } } g.shadowBlur = 0; }
-  MP.cv = m; })();
+  MP.cv = m; MP.ind = ind; })();
 // camera [lon, lat, span (degrees across the frame width)] -> screen
 const mproj = (cm, lo, la, w = W, h = H, x0 = 0, y0 = 0) => [x0 + w / 2 + (lo - cm[0]) / cm[2] * w, y0 + h / 2 + (cm[1] - la) / cm[2] * w];
 function mapDraw(cm, w = W, h = H, x0 = 0, y0 = 0) { if (!MP.cv) return; const N = MP.cv.width, sx = N / (MP.lo1 - MP.lo0), sy = N / (MP.la1 - MP.la0);
@@ -360,6 +360,11 @@ function MAPV(o = {}) { return (lt, u) => { const [a, b] = o.cam, k = ease(clamp
   FX.mote(lt); return Object.assign({}, o.ui || {}); }; }
 // the first map moment: the Earth turns to India and dives in, then becomes the flat relief map (o.flat = MAPV options, its times count from o.x)
 function GLOBEMAP(o = {}) { const flat = MAPV(o.flat); return (lt, u) => { const x = o.x || 2, xf = 0.5;
+  if (o.globeOnly && window.GGLOBE) { const T = o.globeOnly, ks = ease(clamp(lt / (T * 0.55))), lon = lerp(o.from[0], 79, ks), lat = lerp(o.from[1], o.lat ?? 24, ks), zk = ease(clamp((lt - T * 0.3) / (T * 0.7))), R = 430 * Math.pow(1500 / 430, zk);
+    const g = GGLOBE.draw(lon, lat, R, lt); if (g) c.drawImage(g, 0, 0, g.width, g.height, 0, 0, W, H);
+    const ka = clamp((lt - T * 0.45) / 0.8); if (ka > 0 && MP.ind) { c.save(); c.lineJoin = "round"; for (const [lw, st] of [[7, `rgba(255,190,80,${0.35 * ka})`], [2.2, `rgba(255,232,160,${0.95 * ka})`]]) { c.strokeStyle = st; c.lineWidth = lw; c.shadowColor = "rgba(255,180,60,.9)"; c.shadowBlur = 10;
+      for (const ring of MP.ind.IN) { if (ring.length < 40) continue; c.beginPath(); ring.forEach(([lo2, la2], i) => { const [px, py] = GGLOBE.proj(lo2, la2, lon, lat, R); i ? c.lineTo(px / 2, py / 2) : c.moveTo(px / 2, py / 2); }); c.closePath(); c.stroke(); } } c.restore(); }
+    return lt < T * 0.5 ? Object.assign({}, o.ui || {}) : { nocap: 1 }; }
   if (lt >= x) flat(lt - x, 0); if (lt < x + xf && window.GGLOBE) { const k = o.spin ? clamp(lt / (x * 0.4)) * (2 - clamp(lt / (x * 0.4))) : ease(clamp(lt / x)), lon = lerp(o.from?.[0] ?? 30, 78, k), lat = lerp(o.from?.[1] ?? 8, o.lat ?? 24, k), zs = o.spin ? clamp((lt - x * 0.3) / (x * 0.7 + xf)) : clamp(lt / (x + xf)), R = 430 * Math.pow(2116 / 430, Math.pow(zs, 1.6));
     const g = GGLOBE.draw(lon, lat, R, lt); if (g) { c.save(); c.globalAlpha = lt < x ? 1 : 1 - (lt - x) / xf; c.drawImage(g, 0, 0, g.width, g.height, 0, 0, W, H);
       (o.pins || []).forEach(p => { if (lt < p.at) return; const [px, py, vis] = GGLOBE.proj(PLACE[p.id].lo, PLACE[p.id].la, lon, lat, R); if (!vis) return; pinIcon(px / 2, py / 2, p.id, 0.8, lt); pinLabel(px / 2, py / 2, PLACE[p.id].n, clamp((lt - p.at) / 0.25), 24); });
@@ -426,7 +431,7 @@ function OV(items, lt, v) { (items || []).forEach(o => { const a = o.T !== undef
   if (o.k === "tick") { const [px, py] = sp(v, o.p[0], o.p[1]), R = (o.r || 0.04) * W * (v.iw / v.vw); const an = -Math.PI / 2 + Math.floor(a * 1) * Math.PI / 30 + Math.min(1, (a % 1) * 8) * Math.PI / 30;
     c.strokeStyle = "#c81e1e"; c.lineWidth = 2; c.lineCap = "round"; c.beginPath(); c.moveTo(px - Math.cos(an) * R * 0.15, py - Math.sin(an) * R * 0.15); c.lineTo(px + Math.cos(an) * R * 0.85, py + Math.sin(an) * R * 0.85); c.stroke(); c.fillStyle = "#c81e1e"; c.beginPath(); c.arc(px, py, 2.5, 0, 7); c.fill(); }
   if (o.k === "mini") miniMap(a, lt);
-  if (o.k === "banners") { const k = clamp(a / 1.4); const row = (n, col, x0, dir, lab) => { for (let i = 0; i < n; i++) { const kk = clamp(k * n - i); if (kk <= 0) continue; const x = x0 + dir * i * 38, y = 60, s2 = easeOut(kk);
+  if (o.k === "banners") { const k = clamp(a / (o.sp || 1.4)); const row = (n, col, x0, dir, lab) => { for (let i = 0; i < n; i++) { const kk = clamp(k * n - i); if (kk <= 0) continue; const x = x0 + dir * i * 38, y = 60, s2 = easeOut(kk);
         c.save(); c.translate(x, y + (1 - s2) * -30); c.scale(1.5, 1.5); c.globalAlpha = al * s2; c.strokeStyle = "#3a1a08"; c.lineWidth = 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 40); c.stroke(); c.fillStyle = col; c.beginPath(); c.moveTo(0, 0); c.lineTo(22, 5 + Math.sin(lt * 4 + i) * 2); c.lineTo(0, 16); c.fill(); c.strokeStyle = "#ffd970"; c.lineWidth = 1; c.stroke(); c.restore(); }
       c.globalAlpha = al * clamp(k * 2 - 1); ovText(lab, x0 + dir * (n - 1) * 19, 175, 64, "#ffe08a", 800, "center"); };
     if (o.side !== "P") row(11, "#d42a1e", W - 40, -1, "11"); if (o.side !== "K") row(7, "#1f6fe0", 40, 1, "7"); }
@@ -472,13 +477,13 @@ function build() {
   const V = (tag, sk, mean, o = {}) => Object.assign({ shl: [tag, sk, mean] }, o);
   // ---------- opening: the 18-petal lotus (one petal per chapter) in the starry sky
   // ---------- opening (v2 voice, new paragraph numbers via XT/AN/WTN)
-  const KB = (fn, a, b) => (lt, u, d) => Object.assign(fn(lt, u, d) || {}, { kb: [a, b] });
+  const KB = (fn, a, b) => (lt, u, d) => { const r = fn(lt, u, d) || {}; return r.title ? r : Object.assign(r, { kb: [a, b] }); };
   const sp2 = (T, p, txt, dx, dy, z) => ({ k: "spot", T, dur: 30, p, txt, dx, dy, z });
   // the Earth spins, turns to Bharat and dives in (title on the globe), then the armies, then the map zooms to Kurukshetra and Hastinapur
-  XT(0, GLOBEMAP({ x: 2.2, from: [30, 20], lat: 31, spin: 1, flat: { cam: [[80.5, 26, 36], [80.5, 24, 33]], camT: WTN(1, 0, 3) - 2.2 }, ui: { title: HOOK, hook: 1, nocap: 1 } }));
-  XT(WTN(1, 0, 3) + 0.05, GFIELD({ boom: 1, side: 1, cam: [[95, 7, -29, 0, 6, -29, 40], [82, 16, -12, 0, 2, -30, 44]] }));
-  { const t0 = AN(2); XT(t0, MAPV({ cam: [[80.5, 24, 33], [77.5, 29.4, 8]], camT: 3.0, anchor: "K", pins: [{ id: "K", at: WTN(2, 0, 2) - t0 }, { id: "H", at: WTN(3, 1, 0) - t0, lab: WTN(3, 1, 3) - t0 }], line: ["K", "H", WTN(3, 0, 2) - t0, 1.2], dist: { at: WTN(3, 0, 5) - t0, txt: "150 किमी" } })); }
-  XT(AN(4), MAND({ lit: "count", y: H * 0.5, R: 200 }));
+  XT(0, KB(GLOBEMAP({ x: 2.2, globeOnly: WTN(1, 0, 3) + 0.05, from: [30, 20], lat: 22, spin: 1, flat: { cam: [[80.5, 26, 36], [80.5, 24, 33]], camT: 1 }, ui: { title: HOOK, hook: 1, nocap: 1 } }), "भारत", "जहाँ गीता कही गई"));
+  XT(WTN(1, 0, 3) + 0.05, KB(GFIELD({ boom: 1, side: 1, cam: [[95, 7, -29, 0, 6, -29, 40], [82, 16, -12, 0, 2, -30, 44]] }), "कुरुक्षेत्र", "दो सेनाएँ आमने-सामने"));
+  { const t0 = AN(2); XT(t0, KB(MAPV({ cam: [[80.5, 24, 33], [77.5, 29.4, 8]], camT: 3.0, anchor: "K", pins: [{ id: "K", at: WTN(2, 0, 2) - t0 }, { id: "H", at: WTN(3, 1, 0) - t0, lab: WTN(3, 1, 3) - t0 }], line: ["K", "H", WTN(3, 0, 2) - t0, 1.2], dist: { at: WTN(3, 0, 5) - t0, txt: "150 किमी" } }), "कुरुक्षेत्र, हरियाणा", "जहाँ युद्ध हुआ")); }
+  XT(AN(4), KB(MAND({ lit: "count", y: H * 0.5, R: 200 }), "भगवद गीता", "700 श्लोक · 18 अध्याय"));
   XT(AN(5), KB(F(4, 0.6, 0.35, 1.3, 1.6, R(0.6, 0.2)), "भगवद गीता", "महाभारत, भीष्म पर्व"));
   XT(AN(6), Wd(25, Object.assign({ ov: [sp2(WTN(6, 0, 3), [0.19, 0.42], "अर्जुन", 40, 120, 0.3)] }, B)));
   XT(AN(6, 0.45), F(25, 0.3, 0.4, 1.3, 1.5, Object.assign({ ov: [sp2(WTN(6, 2, 2), [0.47, 0.3], "कृष्ण", 30, 150, 0.3)] }, B)));
@@ -488,12 +493,12 @@ function build() {
   { const t1 = WTN(8, 1, 0) - 0.12; XT(t1, MAPV({ cam: [[77.6, 29.7, 6], [77.45, 29.6, 5.0]], pins: [{ id: "H", at: 0 }, { id: "K", at: 0 }], line: ["H", "K", WTN(8, 2, 1) - t1 - 0.2, 1.1], dist: { at: WTN(8, 2, 2) - t1, txt: "150 किमी" } })); }
   XT(AN(9), KB(F(1, 0.8, 0.35, 1.6, 1.9, { path: [[AN(9), 0.62, 0.3, 1.5], [AN(10) - 0.2, 0.8, 0.3, 1.85]] }), "संजय ने जो देखा", "वही है गीता"));
   XT(AN(10), CH(1, "अर्जुन का विषाद", 39), 1);
-  XT(AN(11), GFIELD({ side: 1, cam: [[90, 16, -6, 0, 2, -30, 44], [80, 13, -20, 0, 2, -30, 44]], ov: [{ k: "banners", side: "K", T: WTN(11, 0, 4), dur: 30 }, { k: "banners", side: "P", T: WTN(11, 1, 4), dur: 30 }] }));
-  XT(AN(12), KB(F(2, 0.38, 0.35, 1.2, 1.45, Object.assign(R(0.45, 0.2), { ov: [{ k: "waves", T: WTN(12, 0, 2), dur: 30, p: [0.6, 0.21], ang: -0.25, R: 180, txt: "पांचजन्य", dx: 150, dy: -50 }, { k: "waves", T: WTN(12, 1, 1), dur: 30, p: [0.355, 0.36], ang: -1.57, R: 110, txt: "देवदत्त", dx: -30, dy: 120 }] })), "युद्ध का आरंभ", "शंखनाद"));
+  XT(AN(11), GFIELD({ side: 1, cam: [[90, 16, -6, 0, 2, -30, 44], [80, 13, -20, 0, 2, -30, 44]], ov: [{ k: "banners", side: "K", T: WTN(11, 0, 4), dur: 30 }, { k: "banners", side: "P", T: WTN(11, 1, 1), dur: 30, sp: 0.7 }] }));
+  XT(AN(12) + 0.45, KB(F(2, 0.38, 0.35, 1.2, 1.45, Object.assign(R(0.45, 0.2), { ov: [{ k: "waves", T: WTN(12, 0, 2), dur: 30, p: [0.6, 0.21], ang: -0.25, R: 180, txt: "पांचजन्य", dx: 150, dy: -50 }, { k: "waves", T: WTN(12, 1, 1), dur: 30, p: [0.355, 0.36], ang: -1.57, R: 110, txt: "देवदत्त", dx: -30, dy: 120 }] })), "युद्ध का आरंभ", "शंखनाद"));
   XT(AN(13), KB(GFIELD({ side: 1, cz: [-19, -29], cam: [[80, 10, -14, 0, 3, -16, 42], [70, 8, -29, 0, 4, -29, 42]] }), "अर्जुन", "रथ को बीच में ले चलो"));
   XT(AN(14), Wd(40, B)); XT(WTN(14, 1, 4) - 0.3, KB(F(40, 0.5, 0.35, 1.2, 1.3, Object.assign({ ov: [sp2(WTN(14, 1, 5), [0.44, 0.3], "भीष्म", -10, 150, 0.3), sp2(WTN(14, 2, 6), [0.68, 0.36], "द्रोण", 0, 130, 0.3)] }, B)), "सामने अपने ही लोग", "पितामह · गुरु · भाई"));
   XT(AN(15), KB(F(25, 0.4, 0.5, 1.2, 1.5, Object.assign({ ov: [{ k: "trail", T: WTN(15, 0, 4), dur: 30, pts: [[0.36, 0.76], [0.43, 0.84], [0.5, 0.9], [0.58, 0.96]], txt: "गांडीव", dx: 60, dy: -130 }] }, B)), "अर्जुन काँप उठे", "गांडीव हाथ से फिसला"));
-  XT(AN(16), KB(F(3, 0.5, 0.38, 1.3, 1.6, Object.assign({ ov: [sp2(WTN(16, 0, 5), [0.24, 0.3], "कृष्ण", 20, 160, 0.3)] }, B)), "अर्जुन", "अपनों को मारकर कैसी जीत?"));
+  XT(AN(16), KB(F(3, 0.5, 0.38, 1.3, 1.6, Object.assign({ ov: [sp2(WTN(16, 0, 5), [0.15, 0.3], "कृष्ण", 0, 85, 0.3)] }, B)), "अर्जुन", "अपनों को मारकर कैसी जीत?"));
   XT(AN(17), KB(Wd(3, Object.assign({ ov: [sp2(WTN(17, 0, 5), [0.56, 0.32], null, 0, 0, 0.35)] }, B)), "दुनिया का सबसे बड़ा धनुर्धर", "रथ पर बैठकर रो पड़ा"));
   // later map beats (v2 lines): the Ganga from the Himalaya past Hastinapur to the sea; Sanjay also saw the Vishwaroop; the ending
   { const t2 = AN(77); XT(t2, MAPV({ cam: [[79.8, 28.6, 13], [83.5, 25.8, 20]], camT: WTN(77, 3, 6) - t2 + 0.3, pins: [{ id: "G", at: 0.1 }, { id: "H", at: WTN(77, 1, 4) - t2 }, { id: "B", at: WTN(77, 3, 3) - t2 }], river: [0.2, WTN(77, 3, 6) - t2] })); }
