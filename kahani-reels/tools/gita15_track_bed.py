@@ -23,6 +23,8 @@ POS = {k: 0 for k in TR}
 CUES = [(0, "epic"), (5, "divine"), (8, "war0"), (11, "sad"), (15, "divine"), (31, "tension"), (35, "divine"), (52, "divine2"),
         (57, "tension"), (63, "divine"), (76, "tension"), (79, "epic"), (84, "divine"), (97, "tension"), (105, "divine"),
         (114, "tension"), (116, "divine"), (124, "divine"), (134, "epic"), (139, "divine")]
+import os
+if os.environ.get('O2N'): _M = json.load(open(os.environ['O2N'])); CUES = [(_M[i], m) for i, m in CUES]
 DAYP = [i for i, p in enumerate(P) if p["text"].startswith("अध्याय ") and len(p["text"]) < 40]
 def day_of(i): return sum(1 for d in DAYP if d <= i)
 def pick(mood, day):            # (track, gain)

@@ -2,7 +2,7 @@
 # Voice + soft bed (ducked under the voice) + war sound effects for the Bhagavad Gita 15-min video.
 # usage: [BED=bed.wav] bash tools/mix_gita15.sh <out.wav>   (run inside kahani-reels/)
 set -e
-OUT=${1:-/tmp/maha18-mix.wav}; T=$(mktemp -d); DIR=voiceover/gita-15min
+OUT=${1:-/tmp/maha18-mix.wav}; T=$(mktemp -d); DIR=${DIR:-voiceover/gita-15min}
 V=$DIR/gita-15min-voice.wav; TLJ=$DIR/gita-15min-timeline.json
 DUR=$(python3 -c "import json;print(json.load(open('$TLJ'))['duration']+2.5)")
 python3 -c "
