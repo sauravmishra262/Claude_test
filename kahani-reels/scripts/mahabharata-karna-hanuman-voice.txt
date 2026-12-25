@@ -1,0 +1,27 @@
+SPEAKER-WISE SCRIPT (in story order)
+Narrator: कर्ण का एक बाण, और अर्जुन का रथ दो कदम पीछे खिसक गया।
+Krishna: वाह कर्ण, वाह!
+Arjuna: केशव, मेरे बाणों से तो कर्ण का रथ कोसों पीछे जाता है, और आप उसकी तारीफ़ कर रहे हैं?
+Krishna: पार्थ, इस रथ पर मैं बैठा हूँ, और ध्वज पर स्वयं हनुमान। फिर भी कर्ण ने इसे दो कदम हिला दिया।
+Narrator: युद्ध खत्म हुआ। कृष्ण उतरे, हनुमान ध्वज से उड़े, और रथ उसी पल जलकर राख हो गया।
+Narrator: दिव्य अस्त्रों से वो रथ कब का जल चुका था, बस हनुमान ने उसे थामे रखा था।
+
+
+========== RECORDING 1: NARRATOR (single speaker, voice Charon) ==========
+Style: Deep, resonant, grave Hindi storyteller voice with a low pitch and gravitas, steady medium pace, a one-second pause between the three lines, dramatic but clear.
+
+कर्ण का एक बाण, और अर्जुन का रथ दो कदम पीछे खिसक गया।
+
+युद्ध खत्म हुआ। कृष्ण उतरे, हनुमान ध्वज से उड़े, और रथ उसी पल जलकर राख हो गया।
+
+दिव्य अस्त्रों से वो रथ कब का जल चुका था, बस हनुमान ने उसे थामे रखा था।
+
+
+========== RECORDING 2: KRISHNA + ARJUNA (multi-speaker) ==========
+Speaker 1 name: Krishna, voice Iapetus (or Orus)
+Speaker 2 name: Arjuna, voice Puck (or Fenrir)
+Style: Krishna speaks warm, deep and calm with a gentle knowing smile; Arjuna is a young warrior, surprised and a little hurt; a one-second pause between speakers.
+
+Krishna: वाह कर्ण, वाह!
+Arjuna: केशव, मेरे बाणों से तो कर्ण का रथ कोसों पीछे जाता है, और आप उसकी तारीफ़ कर रहे हैं?
+Krishna: पार्थ, इस रथ पर मैं बैठा हूँ, और ध्वज पर स्वयं हनुमान। फिर भी कर्ण ने इसे दो कदम हिला दिया।
