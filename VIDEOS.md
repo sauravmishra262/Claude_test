@@ -111,3 +111,4 @@ Lesser-known Panchatantra-style fables (**not mythological**) for an **adult** a
 
 ## How to add a new video here
 Add one row under its topic (make a new `## Topic:` heading if needed) with page, video file, script/voice and status. Keep file names starting with the topic, e.g. `hanuman-...`, `gita-...`, `upi-...`.
+| Mahabharata Day 1, war-camera (Dec 2026) | `kahani-reels/mahabharata-day1-scope.html` (`?vyuh=0` = block armies) | `out/mahabharata-day1-scope-vyuh.mp4`, `out/mahabharata-day1-scope-blocks.mp4` (36 s) | `scripts/mahabharata-day1-scope-voice-script.txt` | `voiceover/day1-scope/` (owner, Charon) | delivered: both versions; top-down soldiers from the owner's "Yarmouk" reference, own maroon-gold bands, battle only |
