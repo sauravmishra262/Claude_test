@@ -449,14 +449,13 @@ function build() {
   const V = (tag, sk, mean, o = {}) => Object.assign({ shl: [tag, sk, mean] }, o);
   // ---------- opening: the 18-petal lotus (one petal per chapter) in the starry sky
   X(0, 0, GFIELD({ boom: 1, side: 1, cam: [[95, 7, -29, 0, 6, -29, 40], [72, 6, -29, 0, 6, -29, 40]], ui: { title: HOOK, hook: 1, nocap: 1 } }));
-  XT(1.6, MAPV({ cam: [[80.5, 23.5, 40], [77.2, 30.6, 9]], camT: 2.2, pins: [{ id: "K", at: 1.0 }], ui: { title: HOOK, hook: 1, nocap: 1 } }));
   X(1, 0, GFIELD({ side: 1, cam: [[95, 30, -2, 0, 0, -30, 46], [85, 24, -52, 0, 0, -30, 46]] }));
   X(2, 0, MAND({ lit: "count", y: H * 0.5, R: 200 }));
   X(3, 0, F(4, 0.6, 0.35, 1.3, 1.6, R(0.6, 0.2)));
   X(4, 0, Wd(25, Object.assign({ ov: [{ k: "spot", T: WT(4, 0, 3), dur: 3.6, p: [0.19, 0.48], r: 0.17, txt: "अर्जुन", dx: 40, dy: 120 }] }, B)));
   X(4, 0.5, F(25, 0.3, 0.4, 1.5, 1.8, Object.assign({ ov: [{ k: "spot", T: WT(4, 2, 2), dur: 30, p: [0.47, 0.36], r: 0.15, txt: "कृष्ण", dx: 30, dy: 150 }] }, B)));
   // Hastinapur on the map: the gold line runs from Kurukshetra to the palace, then the palace itself
-  XT(A(5), MAPV({ cam: [[77.0, 30.6, 8], [77.45, 29.75, 5.2]], pins: [{ id: "K", at: 0 }, { id: "H", at: 0.55, lab: 0.6 }], line: ["K", "H", 0.15, 0.9] }));
+  XT(A(5) - 0.35, MAPV({ cam: [[80.5, 23.5, 40], [77.45, 29.75, 5.2]], camT: 1.4, pins: [{ id: "K", at: 0.9 }, { id: "H", at: 1.0, lab: 0.5 }], line: ["K", "H", 1.15, 0.7] }));
   XT(WT(5, 1, 0) - 0.12, Wd(1, { ov: [{ k: "spot", T: WT(5, 1, 2), dur: 0.75, p: [0.26, 0.5], r: 0.17, txt: "धृतराष्ट्र", dx: 30, dy: 130 }, { k: "spot", T: WT(5, 1, 4), dur: 30, p: [0.5, 0.52], r: 0.16, txt: "संजय", dx: 40, dy: 120 }] }));
   X(5, 0.55, F(1, 0.8, 0.35, 1.6, 1.9));
   X(6, 0, F(1, 0.45, 0.38, 1.3, 1.6, { ov: [{ k: "beam", T: WT(6, 0, 2), dur: 30, p: [0.575, 0.31], q: [0.72, 0.3], txt: "दिव्य दृष्टि", dx: 0, dy: 80 }] }));
@@ -581,7 +580,6 @@ function build() {
   // boxes that must be read (fact, place, mystery, gold word) live on a global layer: long holds, across cuts, one per corner at a time
   const G = (i, f, o) => GOV.push(Object.assign({}, o, { at: A(i, f) + (o.at || 0) }));
   GOV.push({ k: "ask", pos: "tr", title: "आख़िरी वाक्य?", body: "अंत में", bodyT: WT(4, 2, 8), T: WT(4, 1, 2), dur: A(5) - WT(4, 1, 2) - 0.1 });
-  GOV.push({ k: "mini", T: WT(5, 2, 0), dur: 3.4 });
   GOV.push({ k: "banners", T: WT(9, 1, 2), dur: 4.4 });
   GOV.push({ k: "stamp", txt: "हर ज़िंदगी में एक कुरुक्षेत्र", x: 300, y: 120, size: 40, T: WT(14, 3, 0), dur: 3.3 });
   L.sort((a, b) => a[0] - b[0]); SHOTS = L; DUR = TL.duration + 2.5;
