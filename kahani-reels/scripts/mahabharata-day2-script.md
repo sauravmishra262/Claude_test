@@ -2,12 +2,14 @@
 
 Same look as `mahabharata-day1-dots.html`. The story follows the beats of the owner's reference 4 (formation part by part, a named duel with a lesser-known hero, quick pairs, the opening the hero was waiting for, his power moment, a cliffhanger, the next part's title) with our own facts and lines.
 
+Owner: start with this day only, no mention of who won yesterday.
+
 **Voice style (one line):** Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dramatic but clear.
 
 **Script (record as one file, 16 lines, about 60 s):**
 
-1. महाभारत का दूसरा दिन। कल पक्षी जीता था, आज मैदान में उतरा अर्जुन का पक्षी।
-2. ये था क्रौंच व्यूह, सारस के आकार में खड़ी पांडवों की पूरी सेना।
+1. महाभारत का दूसरा दिन, और आज पांडव मैदान में उतरे एक विशाल सारस बनकर।
+2. ये था अर्जुन का क्रौंच व्यूह, पांडवों की पूरी सेना एक पक्षी के आकार में।
 3. चोंच पर राजा द्रुपद, और दोनों आँखों में कुंतिभोज और शैब्य।
 4. गले में सात्यकि, पंखों पर भीम और धृष्टद्युम्न, और पूँछ पर युधिष्ठिर।
 5. सामने भीष्म की विशाल सेना, और दुर्योधन ने भीम पर छोड़ दी कलिंग की हाथी सेना।
