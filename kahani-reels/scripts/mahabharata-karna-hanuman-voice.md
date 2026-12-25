@@ -1,6 +1,6 @@
 # कर्ण का बाण और हनुमान का रथ (multi-voice, ~30 s, 9:16)
 Source: folk tale (लोककथा), not in Vyasa's text.
-Voices: NARRATOR, KRISHNA, ARJUNA. One recording per voice; lines are split at the pauses and placed in this order.
+Not used: the owner chose a single narrator voice (see mahabharata-karna-hanuman-voice-script.txt).
 
 | # | Speaker | Line |
 |---|---|---|
