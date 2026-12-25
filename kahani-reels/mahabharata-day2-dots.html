@@ -104,52 +104,50 @@ const BG = document.createElement("canvas"); BG.width = 1600; BG.height = 2600; 
 const FOG = document.createElement("canvas"); FOG.width = 1200; FOG.height = 2000; { const b = FOG.getContext("2d"); b.filter = "blur(50px)"; for (let i = 0; i < 26; i++) { b.fillStyle = `rgba(120,90,60,${0.05 + rnd() * 0.07})`; b.beginPath(); b.ellipse(rnd() * 1200, rnd() * 2000, 100 + rnd() * 200, 60 + rnd() * 120, rnd() * 3, 0, 7); b.fill(); } }
 const DUST = Array.from({ length: 160 }, () => [rnd() * 1080, rnd() * 1920, rnd()]);
 // ------------------------------------------------ camera: a target per beat, eased, plus a slow drift that never stops
-function camAt(t) { const K = [[0, [270, 340, 0.66]], [WD(0, 6), [270, 360, 0.72]], [B(1), [270, 540, 1.0]], [WD(2, 0), [270, 395, 1.6]], [WD(2, 3), [270, 405, 1.75]],
-    [B(3), [270, 470, 1.4]], [WD(3, 3), [150, 495, 1.35]], [WD(3, 7), [390, 495, 1.35]], [WD(3, 8), [270, 640, 1.3]], [B(4), [270, 170, 0.92]], [WD(4, 9), [270, 270, 1.35]],
-    [B(5), [175, 330, 1.0]], [B(6), [270, 360, 0.86]], [B(7), [165, 465, 1.5]], [B(8), [185, 450, 1.6]], [B(9), [370, 455, 1.3]], [B(10), [355, 440, 1.3]],
-    [B(11), [270, 380, 1.1]], [B(12), [170, 240, 0.95]], [B(13), [270, 400, 0.8]], [B(14), [270, 370, 0.7]], [WD(15, 3), [270, 340, 0.68]]];
+function camAt(t) { const K = [[0, [270, 340, 0.66]], [WD(0, 6), [270, 360, 0.72]], [B(1), [270, 540, 1.0]], [WD(2, 0), [270, 395, 1.6]], [WD(2, 6), [270, 405, 1.75]],
+    [B(3), [270, 470, 1.4]], [WD(3, 3), [150, 495, 1.35]], [WD(3, 7), [390, 495, 1.35]], [WD(3, 9), [270, 640, 1.3]], [B(4), [270, 170, 0.92]], [WD(4, 14), [270, 270, 1.35]],
+    [B(5), [175, 330, 1.0]], [B(6), [270, 360, 0.86]], [B(7), [165, 465, 1.5]], [B(8), [185, 450, 1.6]], [B(9), [195, 440, 1.75]], [B(10), [370, 455, 1.3]], [B(11), [355, 440, 1.3]],
+    [B(12), [270, 380, 1.1]], [B(13), [170, 240, 0.95]], [B(14), [270, 400, 0.8]], [B(15), [270, 370, 0.7]], [WD(16, 3), [270, 340, 0.68]]];
   let c = K[0][1]; for (let i = 1; i < K.length; i++) { const [tk, v] = K[i]; if (t < tk) break; const prev = c, k = ease(seg(t, tk, tk + 1.2)); c = v.map((q, j) => lerp(prev[j], q, k)); }
   return [c[0] + Math.sin(t * 0.37) * 8, c[1] + Math.cos(t * 0.29) * 7, c[2] * (1 + 0.02 * Math.sin(t * 0.5))]; }
-// ------------------------------------------------ story state
+// ------------------------------------------------ story state (17 lines: 0 open, 1-3 crane, 4 arrow, 5 Kalinga, 6 conch, 7 Shakradeva, 8-9 Bhanuman,
+// 10 Drona, 11 Abhimanyu, 12 Satyaki, 13 horses, 14 Arjuna, 15 win, 16 Garuda)
 function state(t) {
-  const war = t >= B(6) ? clamp(seg(t, B(6), B(6) + 1.0) * (1 - seg(t, B(14), B(14) + 1.5))) : 0;
-  const push = ease(seg(t, B(6), B(6) + 1.4)) * (1 - seg(t, B(14), B(14) + 1.2));
-  const flee = ease(seg(t, WD(13, 6), E(13) + 0.6)) * (1 - ease(seg(t, WD(15, 2), WD(15, 4) + 0.4)));
-  const garuda = ease(seg(t, WD(15, 3) - 0.3, WD(15, 5) + 0.7));
+  const war = t >= B(6) ? clamp(seg(t, B(6), B(6) + 1.0) * (1 - seg(t, B(15), B(15) + 1.5))) : 0;
+  const push = ease(seg(t, B(6), B(6) + 1.4)) * (1 - seg(t, B(15), B(15) + 1.2));
+  const flee = ease(seg(t, WD(14, 10), E(14) + 0.6)) * (1 - ease(seg(t, WD(16, 2), WD(16, 4) + 0.4)));
+  const garuda = ease(seg(t, WD(16, 3) - 0.3, WD(16, 5) + 0.7));
   const kal = ease(seg(t, B(5) + 0.2, E(5)));
-  return { t, war, push, flee, garuda, kal, storm: t >= WD(13, 5) && t < B(14) + 0.6 ? 1 - seg(t, B(14), B(14) + 0.6) : 0,
-    shak: seg(t, WD(7, 6), WD(7, 6) + 0.5), jump: ease(seg(t, WD(8, 5), WD(8, 10))), bhan: seg(t, WD(8, 13), WD(8, 13) + 0.5), scat: ease(seg(t, WD(8, 13), E(9))),
-    drona: t < B(9) ? 0 : ease(seg(t, B(9), WD(9, 3))) * (1 - ease(seg(t, WD(9, 7), E(9) + 0.4))), bmTo: ease(seg(t, WD(9, 5), WD(9, 8))),
-    ab: ease(seg(t, B(10), WD(10, 5))), du: ease(seg(t, WD(10, 9), E(10))), duBack: ease(seg(t, B(11), B(11) + 1.2)),
-    sat: seg(t, WD(11, 2) - 0.35, WD(11, 3)), char: seg(t, WD(11, 7), WD(11, 7) + 0.4), drag: ease(seg(t, B(12), E(12) + 0.3)), bhBack: ease(seg(t, WD(15, 3), WD(15, 5) + 0.7)) }; }
+  return { t, war, push, flee, garuda, kal, storm: t >= WD(14, 9) && t < B(15) + 0.6 ? 1 - seg(t, B(15), B(15) + 0.6) : 0,
+    shak: seg(t, WD(7, 12), WD(7, 12) + 0.5), jump: ease(seg(t, WD(8, 6), WD(8, 13))), bhan: seg(t, WD(9, 3), WD(9, 3) + 0.5), scat: ease(seg(t, WD(9, 3), E(10))),
+    drona: t < B(10) ? 0 : ease(seg(t, B(10), WD(10, 3))) * (1 - ease(seg(t, WD(10, 9), E(10) + 0.4))), bmTo: ease(seg(t, WD(10, 7), WD(10, 10))),
+    ab: ease(seg(t, B(11), WD(11, 6))), du: ease(seg(t, WD(11, 11), E(11))), duBack: ease(seg(t, B(12), B(12) + 1.2)),
+    sat: seg(t, WD(12, 3) - 0.35, WD(12, 4)), char: seg(t, WD(12, 8), WD(12, 8) + 0.4), drag: ease(seg(t, B(13), E(13) + 0.3)), bhBack: ease(seg(t, WD(16, 3), WD(16, 5) + 0.7)) }; }
 const ARW = Array.from({ length: 70 }, () => [rnd(), rnd(), rnd(), rnd()]), STORM = Array.from({ length: 120 }, () => [rnd(), rnd(), rnd()]);
 function heroes(S) { const t = S.t, H = [], lab = (a, b) => t >= a && t < b;
-  // Kauravas
-  let bx = 270, by = 292, rot = 0; if (S.drag > 0) { bx = lerp(270, -80, S.drag); by = lerp(292, 110, S.drag) + Math.sin(S.drag * 9) * 14; } if (S.bhBack > 0) { bx = lerp(-80, 270, S.bhBack); by = lerp(110, 300, S.bhBack); }
-  H.push({ id: "bh", n: "भीष्म", x: bx, y: by, side: "k", s: 1.15, star: 1, lab: t < WD(1, 0) || lab(WD(4, 9), B(6)) || lab(B(11), E(12) + 0.4), spin: S.drag * (1 - S.bhBack) });
-  H.push({ id: "dr", n: "द्रोण", x: lerp(270, 380, S.drona), y: lerp(120, 440, S.drona), side: "k", s: 1.0, star: S.drona > 0.5 ? 1 : 0, lab: lab(B(9), E(9)) });
+  let bx = 270, by = 292; if (S.drag > 0) { bx = lerp(270, -80, S.drag); by = lerp(292, 110, S.drag) + Math.sin(S.drag * 9) * 14; } if (S.bhBack > 0) { bx = lerp(-80, 270, S.bhBack); by = lerp(110, 300, S.bhBack); }
+  H.push({ id: "bh", n: "भीष्म", x: bx, y: by, side: "k", s: 1.15, star: 1, lab: t < WD(1, 0) || lab(WD(4, 14), B(6)) || lab(B(12), E(13) + 0.4), spin: S.drag * (1 - S.bhBack) });
+  H.push({ id: "dr", n: "द्रोण", x: lerp(270, 380, S.drona), y: lerp(120, 440, S.drona), side: "k", s: 1.0, star: S.drona > 0.5 ? 1 : 0, lab: lab(B(10), E(10)) });
   const duX = lerp(lerp(270, 330, S.du), 270, S.duBack), duY = lerp(lerp(48, 392, S.du), 48, S.duBack);
-  H.push({ id: "du", n: "दुर्योधन", x: duX, y: duY, side: "k", s: 1.0, king: 1, star: lab(WD(10, 9), B(11)) ? 1 : 0, lab: lab(WD(10, 9), B(11)) });
-  if (t >= B(10) - 0.2 && t < B(11) + 0.6) H.push({ n: "लक्ष्मण", x: lerp(330, 352, S.ab), y: lerp(200, 410, S.ab), side: "k", s: 0.9, show: seg(t, B(10) - 0.2, B(10) + 0.2), lab: lab(WD(10, 4), B(11)) });
+  H.push({ id: "du", n: "दुर्योधन", x: duX, y: duY, side: "k", s: 1.0, king: 1, star: lab(WD(11, 11), B(12)) ? 1 : 0, lab: lab(WD(11, 11), B(12)) });
+  if (t >= B(11) - 0.2 && t < B(12) + 0.6) H.push({ n: "लक्ष्मण", x: lerp(330, 352, S.ab), y: lerp(200, 410, S.ab), side: "k", s: 0.9, show: seg(t, B(11) - 0.2, B(11) + 0.2), lab: lab(WD(11, 5), B(12)) });
   for (const [x, y] of [[150, 175], [390, 175], [205, 225], [335, 225], [270, 60]]) H.push({ x, y, side: "k", s: 0.6, show: 1 - S.flee * 0.6 });
-  // Kalinga elephants march from the left barb to Bhima's wing
   const kx = (x0, x1) => lerp(x0, x1, S.kal), ky = (y0, y1) => lerp(y0, y1, S.kal);
-  if (t < B(11)) { H.push({ n: "शक्रदेव", x: kx(120, 162), y: ky(172, 442), side: "k", s: 0.9, show: 1 - S.shak, lab: lab(B(7), WD(7, 6) + 0.3), fall: S.shak });
-    H.push({ n: "भानुमान", x: kx(98, 196), y: ky(196, 428), side: "k", s: 1.0, elephant: 1, show: 1 - S.bhan, lab: lab(B(8), WD(8, 13) + 0.3), star: lab(B(8), WD(8, 13)) ? 1 : 0, fall: S.bhan });
+  if (t < B(12)) { H.push({ n: "शक्रदेव", x: kx(120, 162), y: ky(172, 442), side: "k", s: 0.9, show: 1 - S.shak, lab: lab(B(7), WD(7, 12) + 0.3), fall: S.shak });
+    H.push({ n: "भानुमान", x: kx(98, 196), y: ky(196, 428), side: "k", s: 1.0, elephant: 1, show: 1 - S.bhan, lab: lab(B(8), WD(9, 3) + 0.3), star: lab(B(8), WD(9, 3)) ? 1 : 0, fall: S.bhan });
     for (const [x0, y0, x1, y1, d] of [[140, 190, 140, 418, -1], [160, 210, 214, 462, 1], [118, 214, 176, 476, -1]]) H.push({ x: kx(x0, x1) + d * 50 * S.scat, y: ky(y0, y1) - 60 * S.scat, side: "k", s: 0.72, elephant: 1, show: S.kal > 0 ? 1 - S.scat : 0 }); }
   if (lab(B(5), B(7))) H.push({ n: "कलिंग की हाथी सेना", x: kx(120, 180), y: ky(150, 405), side: "k", s: 0.01, show: 1, lab: 1, noToken: 1 });
-  // Pandavas (the crane)
-  H.push({ id: "dp", n: "द्रुपद", x: 270, y: 372 - 14 * S.push, side: "p", s: 0.95, king: 1, star: lab(WD(2, 0), WD(2, 3)) ? 1 : 0, lab: lab(WD(2, 0), B(3)) });
-  H.push({ n: "कुंतिभोज", x: 246, y: 410, side: "p", s: 0.62, lab: lab(WD(2, 3), B(3)), labDx: -30 });
-  H.push({ n: "शैब्य", x: 294, y: 410, side: "p", s: 0.62, lab: lab(WD(2, 3), B(3)), labDx: 26 });
-  H.push({ id: "sa", n: "सात्यकि", x: 270, y: 466, side: "p", s: 0.95, star: lab(B(3), WD(3, 3)) || lab(B(11), WD(11, 7)) ? 1 : 0, lab: lab(B(3), WD(3, 3) + 0.2) || lab(B(11), B(12)) });
+  H.push({ id: "dp", n: "द्रुपद", x: 270, y: 372 - 14 * S.push, side: "p", s: 0.95, king: 1, star: lab(WD(2, 0), WD(2, 6)) ? 1 : 0, lab: lab(WD(2, 0), B(3)) });
+  H.push({ n: "कुंतिभोज", x: 246, y: 410, side: "p", s: 0.62, lab: lab(WD(2, 6), B(3)), labDx: -30 });
+  H.push({ n: "शैब्य", x: 294, y: 410, side: "p", s: 0.62, lab: lab(WD(2, 6), B(3)), labDx: 26 });
+  H.push({ id: "sa", n: "सात्यकि", x: 270, y: 466, side: "p", s: 0.95, star: lab(B(3), WD(3, 3)) || lab(B(12), WD(12, 8)) ? 1 : 0, lab: lab(B(3), WD(3, 3) + 0.2) || lab(B(12), B(13)) });
   let mx = 130, my = 500; if (S.jump > 0) { mx = lerp(130, 196, S.jump); my = lerp(500, 428, S.jump) - Math.sin(S.jump * Math.PI) * 60; } if (S.bmTo > 0) { mx = lerp(196, 372, S.bmTo); my = lerp(428, 472, S.bmTo); }
-  if (t >= B(11)) { const k = ease(seg(t, B(11), B(11) + 1.5)); mx = lerp(372, 130, k); my = lerp(472, 500, k); }
-  H.push({ id: "bm", n: "भीम", x: mx, y: my, side: "p", s: 1.05, elephant: 1, star: lab(WD(3, 3), WD(3, 7)) || lab(B(5), E(9) + 0.2) ? 1 : 0, lab: lab(WD(3, 3), WD(3, 7) + 0.2) || lab(B(7), E(9) + 0.2) });
-  H.push({ id: "dh", n: "धृष्टद्युम्न", x: 410, y: 500, side: "p", s: 0.95, star: lab(WD(3, 7), WD(3, 8)) ? 1 : 0, lab: lab(WD(3, 7), WD(3, 8) + 0.2) || lab(B(9), E(9)) });
-  H.push({ id: "ar", n: "कृष्ण · अर्जुन", x: 270, y: 585, side: "p", s: 1.15, star: lab(B(13), B(15)) || t < B(1) ? 1 : 0, lab: lab(B(13), B(14) + 0.5) });
-  H.push({ id: "yu", n: "युधिष्ठिर", x: 270, y: 690, side: "p", s: 0.95, king: 1, star: lab(WD(3, 8), B(4)) ? 1 : 0, lab: lab(WD(3, 8), B(4) + 0.2) });
-  H.push({ id: "ab", n: "अभिमन्यु", x: lerp(392, 368, S.ab), y: lerp(548, 448, S.ab), side: "p", s: lab(B(10), B(11) + 0.4) ? 1 : 0.7, blue: lab(B(10), B(11) + 0.4) ? 1 : 0, star: lab(B(10), B(11)) ? 1 : 0, lab: lab(B(10), B(11)) });
+  if (t >= B(12)) { const k = ease(seg(t, B(12), B(12) + 1.5)); mx = lerp(372, 130, k); my = lerp(472, 500, k); }
+  H.push({ id: "bm", n: "भीम", x: mx, y: my, side: "p", s: 1.05, elephant: 1, star: lab(WD(3, 5), WD(3, 7)) || lab(B(5), E(10) + 0.2) ? 1 : 0, lab: lab(WD(3, 5), WD(3, 7) + 0.2) || lab(B(7), E(10) + 0.2) });
+  H.push({ id: "dh", n: "धृष्टद्युम्न", x: 410, y: 500, side: "p", s: 0.95, star: lab(WD(3, 7), WD(3, 9)) ? 1 : 0, lab: lab(WD(3, 7), WD(3, 9) + 0.2) || lab(B(10), E(10)) });
+  H.push({ id: "ar", n: "कृष्ण · अर्जुन", x: 270, y: 585, side: "p", s: 1.15, star: lab(B(14), B(16)) || t < B(1) ? 1 : 0, lab: lab(B(14), B(15) + 0.5) });
+  H.push({ id: "yu", n: "युधिष्ठिर", x: 270, y: 690, side: "p", s: 0.95, king: 1, star: lab(WD(3, 9), B(4)) ? 1 : 0, lab: lab(WD(3, 9), B(4) + 0.2) });
+  H.push({ id: "ab", n: "अभिमन्यु", x: lerp(392, 368, S.ab), y: lerp(548, 448, S.ab), side: "p", s: lab(B(11), B(12) + 0.4) ? 1 : 0.7, blue: lab(B(11), B(12) + 0.4) ? 1 : 0, star: lab(B(11), B(12)) ? 1 : 0, lab: lab(B(11), B(12)) });
   for (const [x, y] of [[80, 480], [460, 480], [216, 530], [324, 530], [240, 640], [300, 640]]) H.push({ x, y, side: "p", s: 0.58 });
   return H; }
 
@@ -201,12 +199,12 @@ function render(t) {
   g.save(); KCOL.forEach((c, i) => { g.fillStyle = c; g.fill(kb[i]); }); PCOL.forEach((c, i) => { g.fillStyle = c; g.fill(pb[i]); }); g.restore();
   // arrows between the fronts; Arjuna's storm
   // light exchange of arrows from frame 1 (owner), full volleys from the conch
-  const nA = COVER ? 0 : S.war > 0 ? ARW.length : 14, aA = Math.max(S.war, t < B(14) ? 0.85 : 0);
+  const nA = COVER ? 0 : S.war > 0 ? ARW.length : 14, aA = Math.max(S.war, t < B(15) ? 0.85 : 0);
   if (nA > 0 && aA > 0) { g.save(); g.lineCap = "round"; for (const [r1, r2, r3, r4] of ARW.slice(0, nA)) { const per = (S.war > 0 ? 0.7 : 1.3) + r3 * 0.6, u = (((t + 10) / per + r1) % 1 + 1) % 1, up = r4 < 0.5;
       const xa = 120 + r1 * 300, xb = xa + (r2 - 0.5) * 80, ya = up ? 400 + r2 * 60 : 200 + r2 * 60, yb = up ? 210 + r1 * 60 : 410 + r1 * 60;
       const a = P(lerp(xa, xb, u), lerp(ya, yb, u)), b = P(lerp(xa, xb, u - 0.06), lerp(ya, yb, u - 0.06)); g.globalAlpha = Math.min(1, aA * 0.95) * Math.sin(u * Math.PI); g.strokeStyle = up ? "#fff3cf" : "#ffc0a8"; g.lineWidth = 2.1;
       g.beginPath(); g.moveTo(a[0] * 2, a[1] * 2); g.lineTo(b[0] * 2, b[1] * 2); g.stroke(); } g.restore(); }
-  if (S.storm > 0) { g.save(); g.lineCap = "round"; for (const [r1, r2, r3] of STORM) { const u = ((t - WD(13, 5)) / (0.55 + r3 * 0.4) + r1) % 1, xa = 270 + (r2 - 0.5) * 60, xb = 270 + (r2 - 0.5) * 520;
+  if (S.storm > 0) { g.save(); g.lineCap = "round"; for (const [r1, r2, r3] of STORM) { const u = ((t - WD(14, 9)) / (0.55 + r3 * 0.4) + r1) % 1, xa = 270 + (r2 - 0.5) * 60, xb = 270 + (r2 - 0.5) * 520;
       const a = P(lerp(xa, xb, u), lerp(570, 120, u)), b = P(lerp(xa, xb, u - 0.08), lerp(570, 120, u - 0.08)); g.globalAlpha = S.storm * Math.sin(u * Math.PI); g.strokeStyle = "#ffe7a0"; g.shadowColor = "#ffc040"; g.shadowBlur = 8; g.lineWidth = 2.2;
       g.beginPath(); g.moveTo(a[0] * 2, a[1] * 2); g.lineTo(b[0] * 2, b[1] * 2); g.stroke(); } g.restore(); }
   if (t >= B(6) && t < B(6) + 2.6) { const c = P(270, 330); for (const d of [0, 0.35, 0.7]) { const k = clamp(seg(t, B(6), B(6) + 2.2) - d * 0.3); if (k <= 0) continue; g.strokeStyle = `rgba(255,246,228,${0.9 * (1 - k)})`; g.lineWidth = 2.2; g.beginPath(); g.arc(c[0] * 2, c[1] * 2, (20 + k * 210) * z * 2, 0, 7); g.stroke(); } }
@@ -224,11 +222,11 @@ function render(t) {
   if (COVER) return coverText(P);
   let h = `<div class="brand"><i></i>महाभारत</div><div class="day">दिन 2 · पार्ट 1</div>${COMPASS}`;
   const TT = [[0, B(1), "महाभारत · दूसरा दिन"], [B(1), B(4), "पांडव · क्रौंच व्यूह"], [B(4), B(5), "कौरव · बाण के आकार में"], [B(5), B(6), "कलिंग की हाथी सेना"], [B(6), B(7), "शंखनाद · युद्ध शुरू"],
-    [B(7), B(9), "भीम बनाम कलिंग"], [B(9), B(11), "हर ओर द्वंद्व"], [B(11), B(13), "सात्यकि का तीर"], [B(13), B(14), "अर्जुन का गांडीव"], [B(14), B(15), "दिन 2 · क्रौंच जीता"], [B(15), 999, "कल · गरुड़ व्यूह"]];
+    [B(7), B(10), "भीम बनाम कलिंग"], [B(10), B(12), "हर ओर द्वंद्व"], [B(12), B(14), "सात्यकि का तीर"], [B(14), B(15), "अर्जुन का गांडीव"], [B(15), B(16), "दिन 2 · क्रौंच जीता"], [B(16), 999, "कल · गरुड़ व्यूह"]];
   for (const [a, b, s] of TT) if (t >= a && t < b) h += `<div class="ttl" style="opacity:${a === 0 ? 1 : seg(t, a, a + 0.25)}">${s}</div>`;
   const fmt = n => Math.round(n).toLocaleString("en-IN");
-  { const lost = 30000 * seg(t, B(6), B(7)) + 40000 * seg(t, B(7), B(10)) + 120000 * seg(t, B(13), B(15)); h += `<div class="card k" style="top:82px">कौरव · 11 अक्षौहिणी<small><b>${fmt(2327700 - lost)}</b> योद्धा बचे</small></div>`; }
-  { const lost = 20000 * seg(t, B(6), B(7)) + 15000 * seg(t, B(7), B(13)); h += `<div class="card" style="top:722px">पांडव · 7 अक्षौहिणी<small><b>${fmt(1365900 - lost)}</b> योद्धा बचे</small></div>`; }
+  { const lost = 30000 * seg(t, B(6), B(7)) + 40000 * seg(t, B(7), B(11)) + 120000 * seg(t, B(14), B(16)); h += `<div class="card k" style="top:82px">कौरव · 11 अक्षौहिणी<small><b>${fmt(2327700 - lost)}</b> योद्धा बचे</small></div>`; }
+  { const lost = 20000 * seg(t, B(6), B(7)) + 15000 * seg(t, B(7), B(14)); h += `<div class="card" style="top:722px">पांडव · 7 अक्षौहिणी<small><b>${fmt(1365900 - lost)}</b> योद्धा बचे</small></div>`; }
   const endK = seg(t, TL.duration + 0.1, TL.duration + 0.5);
   for (const e of H) if (e.lab && e.n && (e.show ?? 1) > 0.4) { const p = P(e.x, e.y); const sc = Math.min(1.25, 0.55 + 0.45 * z); if (p[0] > 30 && p[0] < 510 && p[1] > 100 && p[1] < 760) h += `<div class="lab" style="left:${p[0] + (e.labDx || 0) * z}px;top:${p[1] - 26 * sc * Math.max(e.s, 0.7)}px">${e.n}</div>`; }
   if (endK > 0) h += `<div class="endc" style="opacity:${endK}"><div class="d"></div><div class="a">महाभारत</div><div class="b">दिन 3 · पार्ट 1: गरुड़ बनाम अर्धचंद्र!</div><div class="c">क्या क्रौंच बच पाएगा?</div><div class="e">पार्ट 1 के लिए फ़ॉलो करें</div></div>`;
@@ -246,6 +244,6 @@ function coverText(P) { document.getElementById("stage").classList.add("cover");
   for (const [n, x, y, dx, dy] of [["Kaurava Arrow", 95, 120, 0, 0], ["Senapati Bhishma", 270, 292, 82, 12], ["Raja Drupada (beak)", 270, 372, -90, 12], ["Bhima", 130, 500, 0, -14], ["Dhrishtadyumna", 410, 500, 0, -14], ["Krishna & Arjun", 270, 585, 80, 10], ["Krauncha Vyuha", 400, 690, 20, 0]]) { const p = P(x, y); h += `<div class="lab" style="left:${p[0] + dx}px;top:${p[1] + dy}px">${n}</div>`; }
   h += `<div class="cv4">Bhima Leapt onto a Kalinga War Elephant — and Bhishma's Horses Fled the Field</div><div class="cv5">महाभारत</div>`; ov.innerHTML = h; }
 window.render = render; window.READY = Promise.all([READY_TL, document.fonts.ready]);
-window.SFX = { get hits() { return [0.02, B(6), WD(7, 6), WD(8, 13), WD(11, 3), WD(13, 6), WD(15, 4)]; } };
+window.SFX = { get hits() { return [0.02, B(6), WD(7, 12), WD(9, 3), WD(12, 4), WD(14, 10), WD(16, 4)]; } };
 
 </script></body></html>
