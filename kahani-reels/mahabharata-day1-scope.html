@@ -195,15 +195,15 @@ function solPos(s, t) { let x = s.x, y = s.y; const F = front(s.x, t), w = warAm
   return [x, y]; }
 function assignDeaths() { const ST0 = STRIKE();
   // zones: [army, x0, x1, t0, t1, chance, depth] — depth: how far back from the front the killing reaches (0..1)
-  const Z = [["P", 330, 750, ST0 + 0.2, E(5), 0.9, 0.95],                     // Bhishma's drive through the centre
-    ["P", 0, VY ? 480 : 400, ST0 + 0.1, E(3) + 1.5, 0.85, 0.9], ["P", VY ? 600 : 680, 1080, ST0 + 0.1, E(3) + 1.5, 0.85, 0.9], // the wing strike tears the flanks
-    ["P", 680, 1080, B(6) - 0.2, E(6) + 0.8, 0.85, 0.95],                       // Shalya breaks the right
-    ["P", 400, 700, B(7), E(7) + 0.6, 0.8, 0.9],                               // Shveta's charge dies too
-    ["K", 380, 660, B(4), E(5) + 0.4, 0.8, 0.8], ["K", 0, 1080, ST0 + 0.5, E(7), 0.35, 0.6],                             // Abhimanyu cuts into the Kaurava centre
-    ["K", 0, 1080, MEET + 0.2, E(8), 0.3, 0.5], ["P", 0, 1080, MEET + 0.2, E(8), 0.35, 0.6]];
+  const Z = [["P", 330, 750, ST0 + 0.2, E(5), 0.75, 0.82],                     // Bhishma's drive through the centre
+    ["P", 0, VY ? 480 : 400, ST0 + 0.1, E(3) + 1.5, 0.68, 0.75], ["P", VY ? 600 : 680, 1080, ST0 + 0.1, E(3) + 1.5, 0.68, 0.75], // the wing strike tears the flanks
+    ["P", 680, 1080, B(6) - 0.2, E(6) + 0.8, 0.68, 0.78],                       // Shalya breaks the right
+    ["P", 400, 700, B(7), E(7) + 0.6, 0.6, 0.7],                               // Shveta's charge dies too
+    ["K", 380, 660, B(4), E(5) + 0.4, 0.62, 0.65], ["K", 0, 1080, ST0 + 0.5, E(7), 0.18, 0.45],                             // Abhimanyu cuts into the Kaurava centre
+    ["K", 0, 1080, MEET + 0.2, E(8), 0.18, 0.4], ["P", 0, 1080, MEET + 0.2, E(8), 0.22, 0.45]];
   for (const s of SOL) { if (s.grp === 2 || s.cav) continue; const dx = s.x;
     for (const [a, x0, x1, t0, t1, ch, dep] of Z) { if (s.a !== a || dx < x0 || dx > x1) continue; const d = 1 - s.front; if (d > dep) continue;
-      if (rnd() < ch * (1 - d / dep * 0.35)) { const dt = t0 + (d / dep) * (t1 - t0) * 0.85 + rnd() * 0.6; if (dt < s.dieT) s.dieT = dt; } } } }
+      if (rnd() < ch * (1 - d / dep * 0.5)) { const dt = t0 + (d / dep) * (t1 - t0) * 0.85 + rnd() * 0.6; if (dt < s.dieT) s.dieT = dt; } } } }
 // losses on the counters (illustrative)
 function losses(t) { const k = ease(seg(t, MEET, E(8) + 0.5)); return [Math.round(lerp(0, 21400, k) / 10) * 10, Math.round(lerp(0, 52800, Math.pow(k, 0.85)) / 10) * 10]; }
 
