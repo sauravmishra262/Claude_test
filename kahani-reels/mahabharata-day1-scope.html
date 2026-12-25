@@ -265,6 +265,13 @@ function label(sx, sy, txt, col, side, dead, alpha, small) { g.save(); g.globalA
   if (dead) { g.strokeStyle = "#e0463a"; g.lineWidth = 3; g.beginPath(); g.moveTo(lx + 8, ly + bh / 2 + 1); g.lineTo(lx + bw - 8, ly + bh / 2 + 1); g.stroke(); }
   g.restore(); }
 
+function heroLight(x, y, col, k, ring, t, big) {
+  const R = 82 * big * (1 + 0.05 * Math.sin(t * 2.2));
+  if (k > 0) { for (const [f, al] of [[1, .16], [0.78, .22], [0.56, .3], [0.36, .42]]) { g.fillStyle = `rgba(${col},${al * k})`; g.beginPath(); g.arc(x, y, R * f, 0, 7); g.fill(); }
+    g.strokeStyle = `rgba(255,240,210,${0.7 * k})`; g.lineWidth = 1.6; g.lineCap = "round";
+    for (let i = 0; i < 12; i++) { const an = i / 12 * 6.283 + t * 0.35; g.beginPath(); g.moveTo(x + Math.cos(an) * R * 0.42, y + Math.sin(an) * R * 0.42); g.lineTo(x + Math.cos(an) * R * 0.88, y + Math.sin(an) * R * 0.88); g.stroke(); } }
+  const rk = Math.max(ring, k); if (rk > 0) { g.strokeStyle = `rgba(${col},${rk})`; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 21 * big, 0, 7); g.stroke();
+    g.save(); g.translate(x, y); g.rotate(t * 0.8); g.lineWidth = 1.3; g.setLineDash([5, 5]); g.beginPath(); g.arc(0, 0, 29 * big, 0, 7); g.stroke(); g.restore(); } }
 function armyTag(x, y, a, b, col, al) { g.save(); g.globalAlpha = al; g.font = '800 46px "Baloo 2"'; const w1 = g.measureText(a).width; g.font = '700 30px "Baloo 2"'; const w2 = g.measureText(b).width;
   const w = w1 + w2 + 74, h = 66, x0 = x - w / 2, y0 = y - h / 2; g.fillStyle = "rgba(16,11,7,.9)"; g.fillRect(x0, y0, w, h); g.fillStyle = col; g.fillRect(x0, y0, 7, h); g.fillRect(x0, y0 + h - 4, w, 4);
   g.textBaseline = "middle"; g.fillStyle = "#fff"; g.font = '800 46px "Baloo 2"'; g.fillText(a, x0 + 24, y + 4); g.fillStyle = col; g.font = '700 30px "Baloo 2"'; g.fillText(b, x0 + 44 + w1, y + 5); g.restore(); }
@@ -309,6 +316,9 @@ function render(t) {
   for (const h of HEROES) { const dT = h.dieT ? h.dieT() : 1e9; const [x, y] = h.at(Math.min(t, dT + 0.2));
     const dead = t >= dT, look = h.a === "K" ? 0 : Math.PI;
     const p2 = h.at(t + 0.15), mv = Math.hypot(p2[0] - x, p2[1] - y) > 1.2 && !dead; const ang = mv ? Math.atan2(p2[1] - y, p2[0] - x) - Math.PI / 2 : look;
+    // hero light (as in the dots reel): stepped sun discs that breathe + thin rays turning slowly; a turning dashed ring on every hero in the roster
+    const lit = dead ? 0 : (h.show(t - 0.3) + h.show(t) + h.show(t + 0.3)) / 3, rr = ROSTER(t);
+    if (lit > 0 || rr > 0) heroLight(x, y, h.a === "K" ? "255,128,96" : "110,240,220", lit * (h.id === "bhishma" ? 1 : 0.9), rr, t, h.big);
     g.save(); if (dead) { g.globalAlpha = 0.55; g.filter = "grayscale(1)"; }
     if (h.kind === "chariot") chariot(x, y, ang, h.big * 1.05, h.a, t); else elephant(x, y, ang, 1.1, h.a, t);
     g.restore();
