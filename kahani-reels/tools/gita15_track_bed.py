@@ -26,11 +26,11 @@ CUES = [(0, "epic"), (5, "divine"), (8, "war0"), (11, "sad"), (15, "divine"), (3
         (114, "tension"), (116, "divine"), (124, "divine"), (134, "epic"), (139, "divine")]
 import os
 if os.environ.get('O2N'):
-    # v2 voice: cues by v2 paragraph index. calm = the owner's calm flute (soul, meditation, bhakti, moksha, ending);
-    # tabla = livelier stretches (karma yoga, vibhuti list, three gunas, three kinds of food)
-    CUES = [(0, "epic"), (7, "divine"), (12, "war0"), (15, "sad"), (19, "calm"), (28, "tabla"), (35, "tension"), (39, "divine"),
-            (43, "calm"), (56, "divine2"), (61, "tension"), (67, "divine"), (73, "tabla"), (81, "tension"), (84, "epic"),
-            (90, "calm"), (103, "tabla"), (111, "divine"), (120, "tension"), (122, "divine"), (123, "tabla"), (130, "calm"),
+    # v2 voice: cues by v2 paragraph index. calm = the owner's calm flute (soul, meditation, bhakti, moksha, ending).
+    # The owner's tabla track was tried on karma yoga / vibhuti / gunas / food and rejected ("not sounding right"): not used.
+    CUES = [(0, "epic"), (7, "divine"), (12, "war0"), (15, "sad"), (19, "calm"), (28, "divine"), (35, "tension"), (39, "divine"),
+            (43, "calm"), (56, "divine2"), (61, "tension"), (67, "divine"), (81, "tension"), (84, "epic"),
+            (90, "calm"), (103, "tension"), (111, "divine"), (120, "tension"), (122, "divine"), (130, "calm"),
             (134, "divine"), (140, "epic"), (146, "calm")]
 DAYP = [i for i, p in enumerate(P) if p["text"].startswith("अध्याय ") and len(p["text"]) < 40]
 def day_of(i): return sum(1 for d in DAYP if d <= i)
