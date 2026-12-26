@@ -246,5 +246,11 @@ R('  P: { col: ["#1f9c8a", "#198a7a", "#28ab98", "#147c6c", "#30b8a4"], light: "
     c: [{ col: ["#2a2a30", "#222228", "#34343a", "#1c1c22", "#3c3c44"], light: "#ff8a6a", dark: "#0c0c10", flag: "#e0281c", ui: "#ff5a3a" }, { col: ["#e8b830", "#d8a822", "#f2c640", "#c89818", "#f8d050"], light: "#fff0a0", dark: "#4a3606", flag: "#ffffff", ui: "#ffd23a" }] };
   const pl = PALS[Q.get("pal") || "__PAL__"]; if (pl) { Object.assign(ARMY.K, pl[0]); Object.assign(ARMY.P, pl[1]); } }""")
 s = s.replace("__PAL__", PAL)
+# orange Kauravas vs royal blue Pandavas (the Day 1 look-B colours), everywhere: armies, glows, tags, score bars
+import re as _re
+b = open("mahabharata-day1-3d-b.html").read(); i = b.index("const ARMY = {"); j = b.index("} };", i) + 4
+s = s.replace(s[s.index("const ARMY = {"):s.index("} };", s.index("const ARMY = {")) + 4], b[i:j])
+for a_, b_ in [("#34d3bf", "#5a92ff"), ("#e0463a", "#ff8a2a"), ("#1fbfa8", "#f4f0e6"), ("#9ff0de", "#a8c4ff"), ("52,211,191", "90,146,255"), ("170,255,240", "170,200,255"), ("200,255,245", "200,220,255"), ("255,110,86", "255,150,60"), ("110,240,220", "120,170,255"), ("190,255,240", "190,215,255")]:
+    s = s.replace(a_, b_)
 open("mahabharata-day2-3d.html", "w").write(s)
 print("ok")

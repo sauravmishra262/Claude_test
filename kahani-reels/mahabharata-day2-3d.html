@@ -27,8 +27,8 @@ body { background: #000; }
 .army .nm { font-size: 16px; font-weight: 700; line-height: 1.2; color: #f5e6c8; }
 .army .num { font-size: 33px; font-weight: 800; line-height: 1.15; letter-spacing: .5px; }
 .army .pop { position: absolute; right: 10px; top: 6px; font-size: 20px; font-weight: 800; opacity: 0; }
-#ak { left: 16px; background: linear-gradient(135deg, rgba(224,70,58,.38), rgba(224,70,58,.12)); border: 1.5px solid #e0463a; }
-#ap { right: 16px; background: linear-gradient(225deg, rgba(52,211,191,.32), rgba(52,211,191,.1)); border: 1.5px solid #34d3bf; text-align: right; padding: 4px 14px 0 0; }
+#ak { left: 16px; background: linear-gradient(135deg, rgba(224,70,58,.38), rgba(224,70,58,.12)); border: 1.5px solid #ff8a2a; }
+#ap { right: 16px; background: linear-gradient(225deg, rgba(90,146,255,.32), rgba(90,146,255,.1)); border: 1.5px solid #5a92ff; text-align: right; padding: 4px 14px 0 0; }
 #vs { position: absolute; left: 50%; top: 116px; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff0b8, #d9a03a 60%, #8a5a14); border: 2px solid #2c0a10;
   font-size: 13px; font-weight: 800; color: #4a1219; text-align: center; line-height: 46px; padding-top: 2px; }
 #est { position: absolute; left: 0; right: 0; top: 175px; text-align: center; font-size: 10.5px; color: #d8c4a0; }
@@ -50,9 +50,9 @@ body { background: #000; }
 #day { background: none; color: #fff; box-shadow: none; padding: 0; font-size: 24px; letter-spacing: 1px; top: 22px; }
 .army { background: none !important; border: none !important; border-radius: 0; }
 .army .nm { color: #fff; } .army .num { color: #fff; }
-#ak .nm { border-left: 4px solid #e0463a; padding-left: 8px; } #ap .nm { border-right: 4px solid #34d3bf; padding-right: 8px; }
+#ak .nm { border-left: 4px solid #ff8a2a; padding-left: 8px; } #ap .nm { border-right: 4px solid #5a92ff; padding-right: 8px; }
 .army:after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -2px; height: 3px; }
-#ak:after { background: #e0463a; } #ap:after { background: #34d3bf; }
+#ak:after { background: #ff8a2a; } #ap:after { background: #5a92ff; }
 #vs { display: none; } #est { color: #b8b0a4; letter-spacing: 1px; top: 182px; }
 #dn { background: none; color: #f2b23a; padding: 0; font-size: 16px; letter-spacing: 1.5px; }
 #src { color: #c8c0b4; }
@@ -72,7 +72,7 @@ body.cv #cv { display: block; } body.cv .band, body.cv #place, body.cv #placesub
 #cv .l1 { top: 106px; color: #fff; } #cv .l2 { top: 168px; color: #ffd23a; -webkit-text-stroke-color: #7a1008; }
 #cv .red { position: absolute; left: 50%; top: 250px; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; padding: 5px 16px 0; font-size: 24px; font-weight: 800; color: #fff; background: #d42a1e; border-radius: 6px; box-shadow: 0 3px 0 #5a0a06; }
 #cv .bot { position: absolute; left: 0; right: 0; bottom: 34px; font-size: 22px; font-weight: 700; color: #fff; }
-#cv .bot b { color: #e0463a; } #cv .bot i { font-style: normal; color: #34d3bf; }
+#cv .bot b { color: #ff8a2a; } #cv .bot i { font-style: normal; color: #5a92ff; }
 </style></head>
 <body><div id="stage"><canvas id="gl"></canvas><canvas id="out" width="1080" height="1920"></canvas>
 <div id="ov">
@@ -150,8 +150,8 @@ function fallenSprite(base, dark) { const c = document.createElement("canvas"); 
   x.fillStyle = dark; x.beginPath(); x.ellipse(20, 29, 11, 5.5, 0.2, 0, 7); x.fill(); x.fillStyle = base; x.globalAlpha = 0.6; x.beginPath(); x.ellipse(19, 28, 9, 4, 0.2, 0, 7); x.fill();
   x.globalAlpha = 1; x.fillStyle = "#6a5a40"; x.beginPath(); x.arc(32, 31, 4, 0, 7); x.fill(); return c; }
 const ARMY = {
-  K: { col: ["#c43a24", "#b2301c", "#cf4a2e", "#a82a18", "#d65436"], light: "#f59a7a", dark: "#4a0e06", helm: ["#9a8460", "#8a7454", "#a8926c"], flag: "#d2261c", ui: "#e0463a" },
-  P: { col: ["#1f9c8a", "#198a7a", "#28ab98", "#147c6c", "#30b8a4"], light: "#9ff0de", dark: "#06302a", helm: ["#a8a290", "#989280", "#b8b2a0"], flag: "#1fbfa8", ui: "#34d3bf" } };
+  K: { col: ["#d4661c", "#c25816", "#e07428", "#b44e12", "#e88232"], light: "#ffc08a", dark: "#4a2006", helm: ["#d8b04a", "#c8a03c", "#e2bc58"], flag: "#f2b21c", ui: "#ff8a2a" },
+  P: { col: ["#2f5fd0", "#284fb8", "#3a6ee0", "#2246a4", "#4a7ce8"], light: "#a8c4ff", dark: "#0a1a48", helm: ["#a8a290", "#989280", "#b8b2a0"], flag: "#f4f0e6", ui: "#5a92ff" } };
 { const PALS = {
     a: [{ col: ["#d0202c", "#b81a24", "#e02c36", "#a8141e", "#ea3a40"], light: "#ff9a9a", dark: "#4a0608", flag: "#ffd23a", ui: "#ff4a50" }, { col: ["#2456d6", "#1c48c0", "#2e64e8", "#183ca8", "#3a72f2"], light: "#a8c4ff", dark: "#061848", flag: "#ffffff", ui: "#5a8cff" }],
     b: [{ col: ["#5a2a8a", "#4c2278", "#683498", "#40196a", "#7440a6"], light: "#c8a0f0", dark: "#1c0830", flag: "#c8a0f0", ui: "#a874e0" }, { col: ["#f08a1c", "#e07812", "#f89a2c", "#d06a0c", "#ffa83a"], light: "#ffd8a0", dark: "#4a2204", flag: "#ffe24a", ui: "#ff9a2a" }],
@@ -439,12 +439,12 @@ function label(sx, sy, txt, col, side, dead, alpha, small) { g.save(); g.globalA
   g.strokeStyle = col; g.lineWidth = 2; const q = 11; g.beginPath(); for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { g.moveTo(sx + dx * q, sy + dy * q - dy * 5); g.lineTo(sx + dx * q, sy + dy * q); g.lineTo(sx + dx * q - dx * 5, sy + dy * q); } g.stroke();
   g.fillStyle = "rgba(18,14,10,.9)"; g.fillRect(lx, ly, bw, bh); g.fillStyle = col; g.fillRect(side[0] < 0 ? lx + bw - 4 : lx, ly, 4, bh);
   g.fillStyle = dead ? "#9a948a" : "#fff"; g.textBaseline = "middle"; g.fillText(txt, lx + (small ? 9 : 13), ly + bh / 2 + 3);
-  if (dead) { g.strokeStyle = "#e0463a"; g.lineWidth = 3; g.beginPath(); g.moveTo(lx + 8, ly + bh / 2 + 1); g.lineTo(lx + bw - 8, ly + bh / 2 + 1); g.stroke(); }
+  if (dead) { g.strokeStyle = "#ff8a2a"; g.lineWidth = 3; g.beginPath(); g.moveTo(lx + 8, ly + bh / 2 + 1); g.lineTo(lx + bw - 8, ly + bh / 2 + 1); g.stroke(); }
   g.restore(); }
 
 // hero token, as in the Day 2 dots reel: dark disc, coloured ring, white core (square = king, tusks = elephant), turning dashed ring, bow + axle + horses, small flag
 const KINGS = { duryo: 1, yudhi: 1, drupada: 1 };
-function token(x, y, h, t) { const col = h.a === "K" ? "255,110,86" : "110,240,220", r = 12.5 * h.big;
+function token(x, y, h, t) { const col = h.a === "K" ? "255,150,60" : "120,170,255", r = 12.5 * h.big;
   g.save(); const gr = g.createRadialGradient(x, y, 0, x, y, r * 2.2); gr.addColorStop(0, `rgba(${col},.45)`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 2.2, 0, 7); g.fill();
   g.fillStyle = "rgba(20,12,8,.88)"; g.beginPath(); g.arc(x, y, r * 1.05, 0, 7); g.fill();
   g.strokeStyle = `rgba(${col},1)`; g.lineWidth = 2.6; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
@@ -475,11 +475,11 @@ function arrows(t) { const w = warAmt(t); const n = Math.round(ARW.length * Math
   g.lineCap = "round";
   for (let i = 0; i < n; i++) { const [a, b, c, d, e] = ARW[i]; const p = (t * (1.0 + c * 0.6) + d) % 1, up = e < 0.45; const x0 = 150 + a * 780, x1 = x0 + (b - 0.5) * 160;
     const fx = front(x0, t), s0 = up ? PF0() - advP(t) + fx + retreat(t) + 10 : KF0() + advK(t) + fx - 10, s1 = up ? KF0() + advK(t) + fx - 60 : PF0() - advP(t) + fx + retreat(t) + 60;
-    streak(x0, s0, x1, s1, p, 60, up ? "rgba(190,255,240,.8)" : "rgba(255,228,190,.8)", 1.6); }
+    streak(x0, s0, x1, s1, p, 60, up ? "rgba(190,215,255,.8)" : "rgba(255,228,190,.8)", 1.6); }
   const HB = id => HEROES.find(h => h.id === id).at(t);
   const duel = (a, b, t0, t1, col, n, lw = 2.3) => { if (t < t0 || t > t1) return; const A = HB(a), Bp = HB(b); for (let i = 0; i < n; i++) { const [p1, p2, c, d] = ARW[i]; const p = (t * 1.4 + d) % 1;
     streak(A[0] + (p1 - 0.5) * 30, A[1], Bp[0] + (p2 - 0.5) * 60, Bp[1] + (c - 0.5) * 40, p, 50, col, lw); } };
-  duel("bhishma", "arjuna", B(2) - 0.1, E(3) + 0.2, "rgba(255,214,90,.95)", 16); duel("arjuna", "bhishma", B(3) - 0.1, E(3) + 0.2, "rgba(170,255,240,.95)", 16);
+  duel("bhishma", "arjuna", B(2) - 0.1, E(3) + 0.2, "rgba(255,214,90,.95)", 16); duel("arjuna", "bhishma", B(3) - 0.1, E(3) + 0.2, "rgba(170,200,255,.95)", 16);
   duel("drona", "dhrishta", B(4) - 0.1, E(4) + 0.2, "rgba(255,214,90,.95)", 12);
   { const HS = HIT_SATYAKI(); if (t > HS - 0.8 && t < HS + 0.6) { const A = HB("satyaki"), Bp = HEROES[0].at(HS), p = seg(t, HS - 0.8, HS);
     g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round"; const P = q => PJ(lerp(A[0], Bp[0], q), lerp(A[1], Bp[1], q), 12 + Math.sin(q * Math.PI) * 140);
@@ -541,13 +541,13 @@ function render(t) {
   const labs = [];
   for (const h of HEROES) { const dT = h.dieT ? h.dieT() : 1e9; const [x, y] = h.at(Math.min(t, dT + 0.2)); const dead = t >= dT;
     const lit = dead ? 0 : (h.show(t - 0.3) + h.show(t) + h.show(t + 0.3)) / 3, rr = ROSTER(t);
-    if (lit > 0) { const [gx, gy, gk] = PJ(x, y, 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "K" ? "255,128,96" : "110,240,220", lit * (h.id === "bhishma" ? 1 : 0.9), 0, t, h.big); g.restore(); }
+    if (lit > 0) { const [gx, gy, gk] = PJ(x, y, 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "K" ? "255,128,96" : "120,170,255", lit * (h.id === "bhishma" ? 1 : 0.9), 0, t, h.big); g.restore(); }
     const [sx, sy, k] = PJ(x, y, 16);
     g.save(); if (dead) { g.globalAlpha = 0.55; g.filter = "grayscale(1)"; } g.translate(sx, sy); g.scale(k, k); token(0, 0, h, t); g.restore();
     const beat = h.show(t) || (dead && t < dT + 2.5) ? 1 : 0;
     if (beat || rr > 0) labs.push([sx, sy, h, dead, Math.max(beat, rr), !beat]); }
   arrows(t);
-  { const HB = id => HEROES.find(h => h.id === id).at(t); ring(...HB("bhishma"), t, CON(), "255,230,170"); ring(...HB("arjuna"), t, CON() + 0.25, "200,255,245"); ring(...HB("bhima"), t, HIT_GADA(), "255,220,150", 2); }
+  { const HB = id => HEROES.find(h => h.id === id).at(t); ring(...HB("bhishma"), t, CON(), "255,230,170"); ring(...HB("arjuna"), t, CON() + 0.25, "200,220,255"); ring(...HB("bhima"), t, HIT_GADA(), "255,220,150", 2); }
   elephants(t); craneGlow(t);
   if (!COVER) { const f = Math.max(0, 1 - (t - HIT_GADA()) / 0.35); if (t >= HIT_GADA() && f > 0) { g.fillStyle = `rgba(255,190,110,${0.3 * f})`; g.fillRect(0, 0, 1080, 1920); } }
   if (sun > 0) { g.fillStyle = `rgba(255,120,40,${0.12 * sun})`; g.fillRect(0, 0, 1080, 1920); }
