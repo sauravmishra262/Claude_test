@@ -110,7 +110,7 @@ All 62 prompts, copy-paste ready in the Gita format (one complete prompt per ima
 **Thumbnail image prompt (no text; I add the text):**
 > Hand-drawn Indian graphic-novel illustration, bold ink outlines, vivid saturated colours, high contrast, 16:9. On the left, a big chest-up portrait of a 42-year-old North Indian man with a thin mustache, short wavy black hair with grey temples, olive-green kurta, smiling knowingly at the viewer and holding up a mango cut in half: the skin is green with dark hail marks, the inside glows bright golden-orange and juicy. On the right, a mango orchard: the far right under a dark storm with white hailstones falling, the middle lit by golden sunlight; the ground covered with fallen green mangoes and white hailstones; wooden crates of golden mangoes in front. Empty sky across the top third for text. No text, no letters, no watermark.
 
-**Description** (same layout as the reference, see `reference-ship-story-description.md`; the chapter times are estimates and get replaced with the real ones from the final video):
+**Description** (same layout as the reference, see `reference-ship-story-description.md`; the chapter times come from the owner's recorded voice, `voiceover/finance-aam-ka-baag/`, total 9:48; re-check them once the video is built):
 ```
 आम के बाग़ में काम करने वाले ने पत्नी के गहने गिरवी रखकर ₹1.5 करोड़ का ठेका लिया, जब पेड़ों पर सिर्फ़ बौर था। फिर 15 मिनट ओले गिरे, और मंडी ने बोली लगाई ₹80 लाख। तो क्या वो बर्बाद हो गया?
 
@@ -121,16 +121,16 @@ All 62 prompts, copy-paste ready in the Gita format (one complete prompt per ima
 ⏱️ Chapters
 0:00 ₹1.5 करोड़ का बाग़
 0:22 छंटाई वाला
-0:57 ठेका कैसे होता है
-2:13 ओलों की रात
-3:02 ₹70 लाख का गड्ढा
-3:45 दाग़ के अंदर
-5:18 असली परीक्षा
-5:57 हिसाब का दिन
-6:22 दूसरा सीज़न
-7:10 आपके काम की बात
-8:08 फ़ायदे और नुकसान
-8:38 3 सीख
+0:53 ठेका कैसे होता है
+2:17 ओलों की रात
+3:13 ₹70 लाख का गड्ढा
+4:02 दाग़ के अंदर
+5:46 असली परीक्षा
+6:31 हिसाब का दिन
+7:00 दूसरा सीज़न
+7:48 आपके काम की बात
+8:43 फ़ायदे और नुकसान
+9:12 3 सीख
 
 📌 हर हफ़्ते एक नए business की पूरी कहानी। Subscribe कर लो।
 
@@ -140,4 +140,4 @@ Source: National Horticulture Board, ICAR-CISH लखनऊ, FSSAI (कार्
 
 #businessstory #mango #malihabad
 ```
-Before publishing: check that each source really says what the video uses it for (see "Facts to check" above), and put in the real chapter times.
+Before publishing: check that each source really says what the video uses it for (see "Facts to check" above), and check the chapter times against the finished video.
