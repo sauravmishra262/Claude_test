@@ -59,8 +59,16 @@ i = s.index("window.SFX = {"); j = s.index("\n", i)
 s = s[:i] + "window.SFX = { get hits() { return [0.02, WD(4, 8) + 0.4, NWD(1, 0), NWD(1, 10), NWD(5, 9), NWD(6, 8), NWD(7, 10)]; } };" + s[j:]
 s = s.replace("Voice: script v6 (voiceover/day1-warroom/day1w6), so the audio of out/mahabharata-day1-bird.mp4 fits.", "Second-channel copy: voice voiceover/day1-3d-b (built by tools/mk_mahabharata_day1_dots_b.py).")
 R("* (1 - S.broken) * (1 - S.crane), seg(S.crane", "* (1 - S.broken) * (1 - S.crane) * (1 - (S.ret || 0)), seg(S.crane")
+# the bird's wings swing down round the shoulders and strike both Vajra flanks (owner: "make sure that wings attack too")
+R("    let x = hx, y = hy;\n    // landing", "    let x = hx, y = hy;\n    if (part === 4 && S.wk > 0) [x, y] = wingXY(hx, hy, S.wk);\n    // landing")
+R("function state(t) { const S = state0(t);", """function wingXY(x, y, k) { const sd = x < 270 ? -1 : 1, px = 270 + sd * 65, py = 190, dx = x - px, dy = y - py, a = sd * 1.3 * k, c = Math.cos(a), sn = Math.sin(a), w = clamp(Math.abs(dx) / 350);
+  return [px + dx * c - dy * sn - sd * 150 * k * w, py + dx * sn + dy * c]; }
+function state(t) { const S = state0(t);
+  S.wk = ease(seg(t, NWD(1, 6), NB(2) + 0.6)) * (1 - 0.25 * ease(seg(t, NB(4), NB(4) + 1.5))) * (1 - ease(seg(t, NB(8), NB(8) + 2.2)));""")
+R("const al = COVER ? [1, 1, 0] : [seg(t, 0.3, 0.9) *", "const al = COVER ? [1, 1, 0] : [(1 - (S.wk || 0)) * seg(t, 0.3, 0.9) *")
 # Pandavas pull back to their camp at sunset
 R("    if (S.crane > 0) { const k = ease(clamp(S.crane * 1.5 - c1 * 0.5));", "    if (S.ret > 0) y += 70 * S.ret * (0.6 + 0.4 * c1);\n    if (S.crane > 0) { const k = ease(clamp(S.crane * 1.5 - c1 * 0.5));")
 R("const H = heroes(S); for (const e of H) {", "const H = heroes(S); for (const e of H) if (e.side === \"p\" && S.ret > 0 && e.id !== \"ar\") e.y += 70 * S.ret; for (const e of H) {")
+R("const H = heroes(S); for (const e of H) if", "const H = heroes(S); for (const e of H) if (e.side === \"k\" && S.wk > 0 && Math.abs(e.x - 270) > 90 && e.y < 230) [e.x, e.y] = wingXY(e.x, e.y, S.wk); for (const e of H) if")
 open("mahabharata-day1-dots-b.html", "w").write(s)
 print("ok")

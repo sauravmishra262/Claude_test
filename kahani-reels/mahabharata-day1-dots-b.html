@@ -130,7 +130,10 @@ function state0(t) {
   const broken = seg(t, B(14), B(14) + 1.6) * (1 - crane);
   return { t, snap, swoop, cut, fa, form, crane, dive, back, bz, hit, ab, war, broken, sunset: seg(t, B(12), B(12) + 1.4) * (1 - seg(t, B(14), B(14) + 1.2)), night: seg(t, B(14), B(14) + 1.2),
     land: seg(t, -2.4, 0.5), flag: seg(t, cut, cut + 0.8), son1: seg(t, fa - 0.2, fa + 0.3), son2: seg(t, fa + 0.3, fa + 0.8) }; }
+function wingXY(x, y, k) { const sd = x < 270 ? -1 : 1, px = 270 + sd * 65, py = 190, dx = x - px, dy = y - py, a = sd * 1.3 * k, c = Math.cos(a), sn = Math.sin(a), w = clamp(Math.abs(dx) / 350);
+  return [px + dx * c - dy * sn - sd * 150 * k * w, py + dx * sn + dy * c]; }
 function state(t) { const S = state0(t);
+  S.wk = ease(seg(t, NWD(1, 6), NB(2) + 0.6)) * (1 - 0.25 * ease(seg(t, NB(4), NB(4) + 1.5))) * (1 - ease(seg(t, NB(8), NB(8) + 2.2)));
   const fl = ease(seg(t, NB(3) + 0.2, NB(3) + 1.8)) * (1 - ease(seg(t, NB(4) + 1.0, NB(4) + 3.0)));
   S.broken = Math.max(S.broken, 0.75 * fl);
   const f1 = NWD(6, 8), f2 = NWD(7, 10); S.son1 = seg(t, f1 - 0.2, f1 + 0.3); S.son2 = seg(t, f2 - 0.2, f2 + 0.3); S.charge = ease(seg(t, NWD(7, 2), NWD(7, 7)));
@@ -184,6 +187,7 @@ function render(t) {
   const bx = 270, bzz = S.bz;
   for (let i = 0; i < KAU.length; i++) { const [hx, hy, part] = KAU[i], [ph, c1, c2] = KPH[i];
     let x = hx, y = hy;
+    if (part === 4 && S.wk > 0) [x, y] = wingXY(hx, hy, S.wk);
     // landing: dots fall in from above, tail first
     if (S.land < 1) { const k = easeOut(seg(S.land, c1 * 0.5 + (300 - hy) / 300 * 0.35, c1 * 0.5 + (300 - hy) / 300 * 0.35 + 0.45)); y = hy - (1 - k) * (420 + c2 * 300); x = hx + (1 - k) * (hx - 270) * 0.4; if (k <= 0) continue; }
     // Bhishma's swoop: the head and front of the body pour down into the Vajra
@@ -205,7 +209,7 @@ function render(t) {
     const p = P(x, y); if (p[0] < -4 || p[0] > 544 || p[1] < -4 || p[1] > 964) continue;
     pb[(c2 * 4.999) | 0].rect(p[0] * 2, p[1] * 2, dot, dot); }
   { OUTL = OUTL || [outline([MH, MB, MT, MW], [255, 205, 120]), outline([MV], [255, 222, 140]), outline([MC], [255, 222, 140])]; // gold line round each army (owner: cover and reel)
-    const al = COVER ? [1, 1, 0] : [seg(t, 0.3, 0.9) * (1 - 0.75 * S.dive * (1 - S.back)), seg(S.form, 0.85, 1) * (1 - S.hit) * (1 - S.broken) * (1 - S.crane) * (1 - (S.ret || 0)), seg(S.crane, 0.75, 1)];
+    const al = COVER ? [1, 1, 0] : [(1 - (S.wk || 0)) * seg(t, 0.3, 0.9) * (1 - 0.75 * S.dive * (1 - S.back)), seg(S.form, 0.85, 1) * (1 - S.hit) * (1 - S.broken) * (1 - S.crane) * (1 - (S.ret || 0)), seg(S.crane, 0.75, 1)];
     g.save(); g.setTransform(2 * z, 0, 0, 2 * z, 2 * (270 - cx * z), 2 * (OY - cy * z)); g.shadowColor = "rgba(255,190,90,.9)"; g.shadowBlur = 12;
     OUTL.forEach((o, i) => { if (al[i] > 0.01) { g.globalAlpha = al[i]; g.drawImage(o, FX0, FY0, FW, FH); } }); g.restore(); }
   g.save(); if (S.crane > 0.3) { g.shadowColor = "rgba(255,210,120,.9)"; g.shadowBlur = 10 * S.crane; }
@@ -221,7 +225,7 @@ function render(t) {
   if (false) { const k = ease(seg(t, WD(6, 5), WD(6, 9) + 0.2)), a = 1 - seg(t, B(7), B(7) + 0.4), p0 = P(270, 385), p1 = P(270, lerp(385, 205, k)); g.save(); g.globalAlpha = a; g.strokeStyle = "#ffe08a"; g.shadowColor = "#ffb030"; g.shadowBlur = 12; g.lineWidth = 5; g.setLineDash([16, 12]); g.lineDashOffset = -t * 80;
     g.beginPath(); g.moveTo(p0[0] * 2, p0[1] * 2); g.lineTo(p1[0] * 2, p1[1] * 2); g.stroke(); g.setLineDash([]); g.beginPath(); g.moveTo(p1[0] * 2 - 20, p1[1] * 2 + 24); g.lineTo(p1[0] * 2, p1[1] * 2); g.lineTo(p1[0] * 2 + 20, p1[1] * 2 + 24); g.stroke(); g.restore(); }
   // heroes
-  const H = heroes(S); for (const e of H) if (e.side === "p" && S.ret > 0 && e.id !== "ar") e.y += 70 * S.ret; for (const e of H) { if ((e.show ?? 1) <= 0.01) continue; const p = P(e.x, e.y); if (p[0] < -30 || p[0] > 570 || p[1] < -30 || p[1] > 990) continue; token(p[0], p[1], e.s * Math.min(1.25, 0.55 + 0.45 * z), e, t);
+  const H = heroes(S); for (const e of H) if (e.side === "k" && S.wk > 0 && Math.abs(e.x - 270) > 90 && e.y < 230) [e.x, e.y] = wingXY(e.x, e.y, S.wk); for (const e of H) if (e.side === "p" && S.ret > 0 && e.id !== "ar") e.y += 70 * S.ret; for (const e of H) { if ((e.show ?? 1) <= 0.01) continue; const p = P(e.x, e.y); if (p[0] < -30 || p[0] > 570 || p[1] < -30 || p[1] > 990) continue; token(p[0], p[1], e.s * Math.min(1.25, 0.55 + 0.45 * z), e, t);
     if (e.id === "bh" && S.flag > 0) { g.save(); g.translate(p[0] * 2 + 14, p[1] * 2 - 26); g.rotate(S.flag * 1.7); g.fillStyle = "#ff5a3a"; g.fillRect(-2, -30, 4, 30); g.fillRect(2, -30, 18, 10); g.restore(); } }
   // Abhimanyu's arrow at Bhishma's flag; the sons fall
   if (t >= S.cut - 0.5 && t < S.cut + 0.5) { const a = P(226, S.bz + 14), b = P(276, S.bz - 18), u = seg(t, S.cut - 0.45, S.cut); g.strokeStyle = "#cfe6ff"; g.lineWidth = 3; g.beginPath(); g.moveTo(a[0] * 2, a[1] * 2); g.lineTo(lerp(a[0], b[0], u) * 2, lerp(a[1], b[1], u) * 2); g.stroke(); }
