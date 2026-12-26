@@ -246,6 +246,9 @@ R('  P: { col: ["#1f9c8a", "#198a7a", "#28ab98", "#147c6c", "#30b8a4"], light: "
     b: [{ col: ["#5a2a8a", "#4c2278", "#683498", "#40196a", "#7440a6"], light: "#c8a0f0", dark: "#1c0830", flag: "#c8a0f0", ui: "#a874e0" }, { col: ["#f08a1c", "#e07812", "#f89a2c", "#d06a0c", "#ffa83a"], light: "#ffd8a0", dark: "#4a2204", flag: "#ffe24a", ui: "#ff9a2a" }],
     c: [{ col: ["#2a2a30", "#222228", "#34343a", "#1c1c22", "#3c3c44"], light: "#ff8a6a", dark: "#0c0c10", flag: "#e0281c", ui: "#ff5a3a" }, { col: ["#e8b830", "#d8a822", "#f2c640", "#c89818", "#f8d050"], light: "#fff0a0", dark: "#4a3606", flag: "#ffffff", ui: "#ffd23a" }] };
   const pl = PALS[Q.get("pal") || "__PAL__"]; if (pl) { Object.assign(ARMY.K, pl[0]); Object.assign(ARMY.P, pl[1]); } }""")
+# ---- cover (?cv=1): day 2 text
+R('<div class="tag">महाभारत · पहला दिन</div><div class="l1" id="cvl1">भीष्म का पक्षी व्यूह</div><div class="l2" id="cvl2">पांडवों पर टूट पड़ा!</div>', '<div class="tag">महाभारत · दूसरा दिन</div><div class="l1" id="cvl1">भीष्म बनाम अर्जुन</div><div class="l2" id="cvl2">कौन पीछे हटा?</div>')
+R('<div class="red">24 लाख vs 15 लाख 😳</div><div class="bot" id="cvb"><b>कौरव</b> &nbsp;पक्षी व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;वज्र व्यूह</div>', '<div class="red">बाण व्यूह vs क्रौंच व्यूह 😳</div><div class="bot" id="cvb"><b>कौरव</b> &nbsp;बाण व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;क्रौंच व्यूह</div>')
 s = s.replace("__PAL__", PAL)
 s = s.replace('const Q = new URLSearchParams(location.search),', 'const MV = __MV__; const Q = new URLSearchParams(location.search),', 1)
 open("mahabharata-day2-3d-m.html", "w").write(s.replace("__MV__", "true"))
