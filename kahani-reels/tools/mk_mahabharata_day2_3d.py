@@ -76,13 +76,15 @@ const bulge = front;
 function reinf(t) { return ease(seg(t, MEET, B(4))) * (1 - 0.6 * ease(seg(t, B(9), E(9)))); }
 function pincer(t) { return 0; }
 // the crane's wings close in on the arrow's flanks as the Pandavas win the day
-function wings(t) { return ease(seg(t, HIT_GADA() - 0.3, E(6) + 0.6)) * 0.5 + ease(seg(t, PUSH() - 0.3, E(8) + 1.2)) * 0.6; }
+function wings(t) { return 0.62 * ease(seg(t, CON() + 0.2, CON() + 2.8)) + 0.2 * ease(seg(t, HIT_GADA() - 0.3, E(6) + 0.6)) + 0.25 * ease(seg(t, PUSH() - 0.3, E(8) + 1.2)); }
+// after the conch the whole Kaurava army leans in, the reserves close up behind both front lines
+function press(t) { return ease(seg(t, CON(), CON() + 2.4)) * (1 - 0.5 * ease(seg(t, PUSH() - 0.4, E(8) + 1))); }
 function solPos(s, t) { let x = s.x, y = s.y; const F = front(s.x, t), w = warAmt(t);
   if (s.a === "K" && s.kal && KALT) { const ch = ease(seg(t, WD(5, 9) - 1.2, E(5) + 0.6)); if (ch > 0) { const [bx, by] = KALT(Math.min(t, E(5) + 0.6)); x = lerp(x, bx + 40 + (s.x - 850) * 0.75, ch); y = lerp(y, by - 95 + (s.y - 590) * 0.75, ch); } }
-  if (s.a === "K") { y += advK(t) * (0.35 + 0.65 * s.front) + F * (0.75 + 0.25 * s.front) + 30 * (s.rear || 0) * reinf(t) - 40 * ease(seg(t, B(9), B(9) + 2.5));
+  if (s.a === "K") { y += advK(t) * (0.35 + 0.65 * s.front) + F * (0.75 + 0.25 * s.front) + 60 * press(t) * (0.6 + 0.4 * s.front) + (85 * (s.rear || 0) + 45 * (1 - s.front)) * reinf(t) - 40 * ease(seg(t, B(9), B(9) + 2.5));
     if (s.wing === 1 && !s.kal) y -= 30 * ease(seg(t, HIT_GADA(), E(6) + 0.6)); }       // the Kalinga barb reels back
-  else { y += -advP(t) * (0.4 + 0.6 * s.front) + F * (0.8 + 0.2 * s.front) + retreat(t) - 30 * (s.rear || 0) * reinf(t);
-    if (s.wing) { const k = wings(t); x -= s.wing * 70 * k; y -= 150 * k * clamp(Math.abs(s.x - 540) / 360); } }
+  else { y += -advP(t) * (0.4 + 0.6 * s.front) + F * (0.8 + 0.2 * s.front) + retreat(t) - (85 * (s.rear || 0) + 45 * (1 - s.front)) * reinf(t);
+    if (s.wing) { const k = wings(t), d = clamp(Math.abs(s.x - 540) / 300); x -= s.wing * 60 * k * d; y -= 250 * k * d * (0.75 + 0.25 * s.front); } }   // the crane's wings rise and strike the arrow's slanted sides
   if (w > 0 && s.front > 0.35) { const f = (s.front - 0.35) / 0.65 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + t * 0.35) * Math.sin(s.x * 0.007 - t * 0.2);
     y += (s.a === "K" ? 1 : -1) * (10 + 50 * Math.pow(s.mix || 0, 1.4) * mz) * f; x += Math.sin(t * 2.4 + s.ph) * 1.3 * f; y += Math.cos(t * 2.1 + s.ph) * 1.3 * f; }
   return [x, y]; }
@@ -92,6 +94,7 @@ RB("function assignDeaths()", "// heroes: path keys", r'''function assignDeaths(
     ["P", 600, 900, B(4), E(4) + 0.6, 0.45, 0.6],                            // Drona presses the right wing
     ["K", 600, 1080, HIT_GADA() - 0.1, E(6) + 0.4, 0.8, 0.85],                // Bhima smashes the Kalinga barb
     ["K", 300, 780, PUSH() - 0.2, E(8) + 0.6, 0.7, 0.8],                       // Arjuna's arrows clear the Kaurava front
+    ["P", 0, 360, CON() + 2.2, E(8), 0.4, 0.65], ["P", 720, 1080, CON() + 2.2, E(8), 0.4, 0.65], ["K", 0, 400, CON() + 2.2, E(8), 0.45, 0.65], ["K", 680, 1080, CON() + 2.2, E(8), 0.35, 0.6], // the wing fights
     ["K", 0, 1080, MEET + 0.2, E(8), 0.15, 0.4], ["P", 0, 1080, MEET + 0.2, E(8), 0.12, 0.4]];
   for (const s of SOL) { if (s.kal) { if (rnd() < 0.85) s.dieT = HIT_GADA() + 0.05 + rnd() * (E(6) - HIT_GADA() + 0.2); continue; } if (s.grp === 2) continue;
     for (const [a, x0, x1, t0, t1, ch, dep] of Z) { if (s.a !== a || s.x < x0 || s.x > x1) continue; const d = 1 - s.front; if (d > dep) continue;
@@ -177,6 +180,7 @@ function craneGlow(t) { if (COVER || CV) return; const t0 = WD(9, 7) - 0.1, k = 
     g.font = '800 40px "Baloo 2"'; g.lineWidth = 9; g.strokeStyle = "#000"; g.strokeText("कल · तीसरा दिन", 0, -62); g.fillStyle = "#ffd23a"; g.fillText("कल · तीसरा दिन", 0, -62);
     g.font = '800 96px "Baloo 2"'; g.lineWidth = 14; g.strokeStyle = "#5a0a06"; g.strokeText("गरुड़ व्यूह?", 0, 30); g.fillStyle = "#fff"; g.fillText("गरुड़ व्यूह?", 0, 30); g.restore(); } }
 // ---------- render ----------''')
+R("const x0 = (up ? 160 + a * 760 : 90 + a * 900)", "const x0 = 150 + a * 780")
 # cover text
 R("if (CV && !VY) {", "if (false) {")
 R("let R3, SC, CAM, SUN, HEMI, MB, MG, MF;", "let R3, SC, CAM, SUN, HEMI, MB, MG, MF, ME;")
