@@ -13,5 +13,17 @@
 <div class="hook" style="top:80px;text-align:center;left:0;right:0"><div class="name">हनुमान जी</div><div class="l1">कलियुग में भी ज़िंदा</div><div class="l2" style="font-size:84px">तो निशान कहाँ? 😳</div><br><div class="tag2">📍 5 जगहें</div></div>
 <script>
 const c = document.getElementById("cv").getContext("2d"); c.setTransform(2, 0, 0, 2, 0, 0);
-CUT.draw(c, "hanuman", 390, 700, 100, { t: 0.3, face: "smile", pose: "fly", rot: -0.25, look: -0.3, gada: true });
+// flying: body tilted forward toward the top-right, fist up front, speed trails and clouds behind
+const X = 215, Y = 700, A = 0.85, S = 112;
+function cloud(x, y, r, a) { c.save(); c.globalAlpha = a; c.fillStyle = "#fff";
+  for (const [dx, dy, k] of [[-1.1, .2, .7], [-.4, -.25, .95], [.5, -.1, .85], [1.15, .25, .6], [0, .3, .8]]) { c.beginPath(); c.arc(x + dx * r, y + dy * r, k * r, 0, 7); c.fill(); }
+  c.restore(); }
+// trails in the figure's own frame (pivot as in cutout.js: 1.5 units above the feet)
+c.save(); c.translate(X, Y); c.scale(S, S); c.translate(0, -1.5); c.rotate(A); c.translate(0, 1.5); c.lineCap = "round";
+for (let i = 0; i < 7; i++) { const x0 = (i - 3) * 0.22, y0 = -1.2 + Math.abs(i - 3) * 0.15, len = 1.6 + (i % 3) * 0.6;
+  const g = c.createLinearGradient(0, y0, 0, y0 + len); g.addColorStop(0, "rgba(255,236,170,.9)"); g.addColorStop(1, "rgba(255,200,90,0)");
+  c.strokeStyle = g; c.lineWidth = 0.07 - Math.abs(i - 3) * 0.012; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0, y0 + len); c.stroke(); }
+c.restore();
+cloud(70, 880, 46, .85); cloud(30, 820, 26, .55);
+CUT.draw(c, "hanuman", X, Y, S, { t: 0.3, face: "laugh", pose: "fly", rot: A, look: 0.5, gada: true });
 </script>
