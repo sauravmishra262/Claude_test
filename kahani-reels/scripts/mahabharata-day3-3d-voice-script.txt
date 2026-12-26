@@ -1,0 +1,30 @@
+महाभारत तीसरा दिन (3D war-camera reel, same format as the Day 2 3D "wings" reel that got 2.2 lakh views)
+
+Voice style (one line): Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dramatic but clear.
+Voice: Charon (same as Day 1 and Day 2)
+
+---- copy from here ----
+महाभारत का तीसरा दिन। भीष्म ने कौरव सेना को गरुड़ पक्षी की तरह सजाया।
+सामने पांडवों का अर्धचंद्र व्यूह, एक सिरे पर भीम, दूसरे पर अर्जुन।
+शंख बजे, और गरुड़ के पंख पांडवों पर टूट पड़े।
+तभी भीम का एक बाण दुर्योधन को लगा, और वो रथ पर ही बेहोश हो गया।
+राजा को जाते देख पूरी कौरव सेना भागने लगी।
+होश आते ही दुर्योधन ने भीष्म को ताना मारा, आप पांडवों से मिले हुए हैं!
+गुस्से में भीष्म ने ऐसे बाण बरसाए कि पांडव सेना बिखर गई।
+अर्जुन पितामह पर पूरा वार नहीं कर पा रहे थे, तो कृष्ण रथ से कूद पड़े।
+शस्त्र न उठाने की कसम तोड़कर, सुदर्शन चक्र लेकर भीष्म की ओर दौड़े।
+अर्जुन ने उनके पैर पकड़ लिए, और वचन दिया, अब पूरी ताकत से लड़ूँगा।
+फिर अर्जुन के बाणों ने कौरवों को पीछे धकेल दिया।
+तीसरा दिन पांडवों के नाम। पर कल भीम की गदा दुर्योधन के भाइयों को ढूँढेगी, कितने बचेंगे?
+---- end ----
+
+Visual plan (same engine as mahabharata-day2-3d-w.html):
+1. Frame 1: both whole armies march toward each other (Kaurava Garuda: beak, two big wings, tail; Pandava half-moon crescent with Bhima and Arjuna on the two horns), collide at about 2.6 s.
+2. "गरुड़ के पंख टूट पड़े": the Garuda wings swing forward and strike the crescent's horns on the word.
+3. Bhima's arrow (glowing trail) hits Duryodhana's token; his chariot pulls back out of the army.
+4. The whole Kaurava army falls back (retreat), Bhishma's token rallies it.
+5. Bhishma's arrow storm: the Pandava front thins and spreads.
+6. Krishna leaves the chariot as a bright gold light with the Sudarshana disc spinning, running at Bhishma; Arjuna's token catches him (ten steps, a trail of footprints of light).
+7. Arjuna's volley pushes the Kauravas back.
+8. End teaser: camera on the Kaurava half, a gold gada outline over Duryodhana's brothers + "कितने बचेंगे?".
+Source: Mahabharata, Bhishma Parva (day 3).
