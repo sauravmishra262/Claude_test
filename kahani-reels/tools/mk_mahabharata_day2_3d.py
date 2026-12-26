@@ -54,7 +54,7 @@ let KALT = null; // Bhima's path, set by setupHeroes: the grey Kalinga division 
 const CRS = 0.82, CRY = 1008 + 340 * 0.82; // crane scale; its centre (beak tip at y 1008)
 const SOL = []; //''')
 R("for (const s of SOL) { s.mix = rnd(); s.rear = s.grp === 2 ? 1 : 0; s.cav = s.a === \"K\" && (VY ? Math.abs(s.x - 540) > 400 : s.grp === 2 && Math.abs(s.x - 540) > 300) ? Math.sign(s.x - 540) : 0; if (s.cav) s.rear = 0; }",
-  "for (const s of SOL) { s.mix = rnd(); s.rear = s.grp === 2 ? 1 : 0; s.cav = 0; }")
+  "for (const s of SOL) { s.mix = rnd(); s.rear = s.grp === 2 ? 1 : 0; s.cav = 0; } { const top = {}; for (const s of SOL) if (s.a === \"P\" && s.wing) { const c = s.x >> 3; top[c] = Math.min(top[c] ?? 1e9, s.y); } for (const s of SOL) if (s.a === \"P\" && s.wing) s.wf = clamp(1 - (s.y - top[s.x >> 3]) / 70); }")
 
 # ---- motion over the day
 RB("const KF0 = () =>", "function assignDeaths()", r'''const KF0 = () => 872, PF0 = () => 1008; // front edges at rest (arrow tip, crane beak)
@@ -76,27 +76,34 @@ const bulge = front;
 function reinf(t) { return ease(seg(t, MEET, B(4))) * (1 - 0.6 * ease(seg(t, B(9), E(9)))); }
 function pincer(t) { return 0; }
 // the crane's wings close in on the arrow's flanks as the Pandavas win the day
-function wings(t) { return 0.62 * ease(seg(t, CON() + 0.2, CON() + 2.8)) + 0.2 * ease(seg(t, HIT_GADA() - 0.3, E(6) + 0.6)) + 0.25 * ease(seg(t, PUSH() - 0.3, E(8) + 1.2)); }
+function wings(t) { return 0.8 * ease(seg(t, CON() + 0.2, CON() + 3.0)) + 0.12 * ease(seg(t, HIT_GADA() - 0.3, E(6) + 0.6)) + 0.15 * ease(seg(t, PUSH() - 0.3, E(8) + 1.2)); }
+let BSF = null, WCN = {};
 // after the conch the whole Kaurava army leans in, the reserves close up behind both front lines
 function press(t) { return ease(seg(t, CON(), CON() + 2.4)) * (1 - 0.5 * ease(seg(t, PUSH() - 0.4, E(8) + 1))); }
 function solPos(s, t) { let x = s.x, y = s.y; const F = front(s.x, t), w = warAmt(t);
-  if (s.a === "K" && s.kal && KALT) { const ch = ease(seg(t, WD(5, 9) - 1.2, E(5) + 0.6)); if (ch > 0) { const [bx, by] = KALT(Math.min(t, E(5) + 0.6)); x = lerp(x, bx + 40 + (s.x - 850) * 0.75, ch); y = lerp(y, by - 95 + (s.y - 590) * 0.75, ch); } }
+  if (s.a === "K" && s.kal && KALT) { const ch = ease(seg(t, WD(5, 9) - 1.2, E(5) + 0.6)); if (ch > 0) { const [bx, by] = KALT(Math.min(t, E(5) + 0.6)); x = lerp(x, bx + 120 + (s.x - 850) * 0.75, ch); y = lerp(y, by - 80 + (s.y - 590) * 0.75, ch); }
+    const th = easeOut(seg(t, HIT_GADA(), HIT_GADA() + 0.45)); if (th > 0) { const [gx, gy] = KALT(HIT_GADA()), dx = x - gx, dy = y - gy - 40, r = Math.hypot(dx, dy) || 1; x += dx / r * 95 * th * (1 - 0.5 * clamp(r / 260)); y += dy / r * 95 * th * (1 - 0.5 * clamp(r / 260)); } }
+  if (s.a === "K" && s.v !== undefined && BSF && t > HIT_SATYAKI() + 0.4) { const kk = ease(seg(t, HIT_SATYAKI() + 0.4, E(7) + 0.8)), b = BSF(t), ks = (b[1] - (y + advK(t) + 40)) / 430;
+    if (ks >= -0.05 && ks <= kk) { const q = Math.max(0, ks), cx = b[0] + 150 * Math.sin(q * 2.4) * q, dx = x - cx; if (Math.abs(dx) < 30) x += Math.sign(dx || 1) * (30 - Math.abs(dx)) * clamp((kk - ks) * 6) * (1 - ease(seg(t, E(7) + 1.2, PUSH()))); } }
   if (s.a === "K") { y += advK(t) * (0.35 + 0.65 * s.front) + F * (0.75 + 0.25 * s.front) + 60 * press(t) * (0.6 + 0.4 * s.front) + (85 * (s.rear || 0) + 45 * (1 - s.front)) * reinf(t) - 40 * ease(seg(t, B(9), B(9) + 2.5));
     if (s.wing === 1 && !s.kal) y -= 30 * ease(seg(t, HIT_GADA(), E(6) + 0.6)); }       // the Kalinga barb reels back
   else { y += -advP(t) * (0.4 + 0.6 * s.front) + F * (0.8 + 0.2 * s.front) + retreat(t) - (85 * (s.rear || 0) + 45 * (1 - s.front)) * reinf(t);
-    if (s.wing) { const k = wings(t), d = clamp(Math.abs(s.x - 540) / 300); x -= s.wing * 60 * k * d; y -= 250 * k * d * (0.75 + 0.25 * s.front); } }   // the crane's wings rise and strike the arrow's slanted sides
-  if (w > 0 && s.front > 0.35) { const f = (s.front - 0.35) / 0.65 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + t * 0.35) * Math.sin(s.x * 0.007 - t * 0.2);
-    y += (s.a === "K" ? 1 : -1) * (10 + 50 * Math.pow(s.mix || 0, 1.4) * mz) * f; x += Math.sin(t * 2.4 + s.ph) * 1.3 * f; y += Math.cos(t * 2.1 + s.ph) * 1.3 * f; }
+    if (s.wing) { const k = wings(t), px = 540 + s.wing * 80, py = 1180, th = -s.wing * 0.55 * k, c = Math.cos(th), sn = Math.sin(th), rx = s.x - px, ry = s.y - py;   // the wing swings up round the shoulder as one block and marches into the arrow's side
+      x += px + rx * c - ry * sn - s.x - s.wing * 12 * k; y += py + rx * sn + ry * c - s.y - 195 * k;
+      const wf = s.wf || 0, kk = clamp((k - 0.55) / 0.3); if (wf > 0 && kk > 0) { const mz = 0.55 + 0.45 * Math.sin(s.y * 0.03 + t * 0.4), m = (8 + 48 * Math.pow(s.mix || 0, 1.4) * mz) * wf * kk;   // front ranks of the wing push into the enemy
+        x += -s.wing * 0.65 * m + Math.sin(t * 2.4 + s.ph) * 1.3 * wf * kk; y += -0.76 * m + Math.cos(t * 2.1 + s.ph) * 1.3 * wf * kk; } } }
+  if (w > 0 && s.front > 0.3 && !s.wing) { const f = (s.front - 0.3) / 0.7 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + t * 0.35) * Math.sin(s.x * 0.007 - t * 0.2);
+    y += (s.a === "K" ? 1 : -1) * (14 + 78 * Math.pow(s.mix || 0, 1.4) * mz) * f; x += Math.sin(t * 2.4 + s.ph) * 1.3 * f; y += Math.cos(t * 2.1 + s.ph) * 1.3 * f; }
   return [x, y]; }
 ''')
 RB("function assignDeaths()", "// heroes: path keys", r'''function assignDeaths() {
   const Z = [["P", 420, 660, STRIKE(), E(3), 0.6, 0.7],                    // Bhishma's arrows into the beak
     ["P", 600, 900, B(4), E(4) + 0.6, 0.45, 0.6],                            // Drona presses the right wing
     ["K", 600, 1080, HIT_GADA() - 0.1, E(6) + 0.4, 0.8, 0.85],                // Bhima smashes the Kalinga barb
-    ["K", 300, 780, PUSH() - 0.2, E(8) + 0.6, 0.7, 0.8],                       // Arjuna's arrows clear the Kaurava front
+    ["K", 240, 840, PUSH() - 0.2, E(8) + 0.6, 0.85, 0.9],                       // Arjuna's arrows clear the Kaurava front
     ["P", 0, 360, CON() + 2.2, E(8), 0.4, 0.65], ["P", 720, 1080, CON() + 2.2, E(8), 0.4, 0.65], ["K", 0, 400, CON() + 2.2, E(8), 0.45, 0.65], ["K", 680, 1080, CON() + 2.2, E(8), 0.35, 0.6], // the wing fights
     ["K", 0, 1080, MEET + 0.2, E(8), 0.15, 0.4], ["P", 0, 1080, MEET + 0.2, E(8), 0.12, 0.4]];
-  for (const s of SOL) { if (s.kal) { if (rnd() < 0.85) s.dieT = HIT_GADA() + 0.05 + rnd() * (E(6) - HIT_GADA() + 0.2); continue; } if (s.grp === 2) continue;
+  for (const s of SOL) { if (s.kal) { const u = rnd(); if (u < 0.7) s.dieT = HIT_GADA() + 0.08 + rnd() * 0.3; else if (u < 0.88) s.dieT = HIT_GADA() + 0.5 + rnd() * (E(6) - HIT_GADA()); continue; } if (s.grp === 2) continue;
     for (const [a, x0, x1, t0, t1, ch, dep] of Z) { if (s.a !== a || s.x < x0 || s.x > x1) continue; const d = 1 - s.front; if (d > dep) continue;
       if (rnd() < ch * (1 - d / dep * 0.5)) { const dt = t0 + (d / dep) * (t1 - t0) * 0.85 + rnd() * 0.6; if (dt < s.dieT) s.dieT = dt; } } } }
 function losses(t) { const k = ease(seg(t, MEET, E(8) + 0.5)); return [Math.round(lerp(0, 61200, Math.pow(k, 1.3)) / 10) * 10, Math.round(lerp(0, 18600, Math.pow(k, 0.8)) / 10) * 10]; }
@@ -126,8 +133,8 @@ function setupHeroes() {
   const SHOW = { bhishma: t => (t > B(2) - 0.3 && t < E(3) + 0.3) || (t > B(7) - 0.2 && t < E(7) + 0.4), arjuna: t => (t > B(2) - 0.3 && t < E(3) + 0.3) || (t > B(8) - 0.2 && t < E(8) + 0.4),
     drona: t => t > B(4) - 0.3 && t < E(4) + 0.3, dhrishta: t => t > B(4) - 0.3 && t < E(4) + 0.3, bhima: t => t > WD(4, 7) - 0.3 && t < E(6) + 0.4,
     shrutayu: t => t > B(5) - 0.3 && t < E(6) + 0.4, satyaki: t => t > B(7) - 0.3 && t < E(7) + 0.3 };
-  const MOVE = { bhima: bhK, bhishma: bsK, shrutayu: t => { const p0 = F.shrutayu(t), q = bhK(t), k = ease(seg(t, WD(5, 5), E(5) + 0.2)); return [lerp(p0[0], q[0] + 50, k * 0.85), lerp(p0[1], q[1] - 90, k * 0.85)]; } };
-  const DIE = { shrutayu: () => WD(6, 4) }; KALT = bhK;
+  const MOVE = { bhima: bhK, bhishma: bsK, shrutayu: t => { const p0 = F.shrutayu(t), q = bhK(t), k = ease(seg(t, WD(5, 5), E(5) + 0.2)); return [lerp(p0[0], q[0] + 110, k * 0.9), lerp(p0[1], q[1] - 95, k * 0.9)]; } };
+  const DIE = { shrutayu: () => WD(6, 4) }; KALT = bhK; BSF = F.bhishma;
   HEROES = D.map(d => ({ id: d[0], a: d[1], kind: d[2], nm: d[3], lab: d[5], big: d[6] || 1, at: MOVE[d[0]] || F[d[0]], show: SHOW[d[0]] || (t => false), dieT: DIE[d[0]] }));
 }
 // Kalinga elephant herd: waits on the Kaurava right barb, charges at Bhima on "टूटा", falls under the gada
@@ -143,9 +150,15 @@ RB("  const pw = VY ? pincer(t)", "function ring(", r'''  const HB = id => HEROE
     streak(A[0] + (p1 - 0.5) * 30, A[1], Bp[0] + (p2 - 0.5) * 60, Bp[1] + (c - 0.5) * 40, p, 50, col, lw); } };
   duel("bhishma", "arjuna", B(2) - 0.1, E(3) + 0.2, "rgba(255,214,90,.95)", 16); duel("arjuna", "bhishma", B(3) - 0.1, E(3) + 0.2, "rgba(170,255,240,.95)", 16);
   duel("drona", "dhrishta", B(4) - 0.1, E(4) + 0.2, "rgba(255,214,90,.95)", 12);
-  if (t > HIT_SATYAKI() - 0.5 && t < HIT_SATYAKI() + 0.1) { const A = HB("satyaki"), Bp = HB("bhishma"); streak(A[0], A[1], Bp[0], Bp[1], seg(t, HIT_SATYAKI() - 0.5, HIT_SATYAKI()), 80, "rgba(255,255,255,1)", 4); }
-  if (t > PUSH() - 0.6 && t < E(8) + 0.8) { const A = HB("arjuna"), w = clamp((E(8) + 0.8 - t) / 0.6); for (let i = 0; i < 70; i++) { const [a, b, c, d] = ARW[i]; const p = (t * (1.2 + c * 0.5) + d) % 1;
-    const tx = 240 + a * 600, ty = KF0() + advK(t) + front(tx, t) - 40 - b * 220; streak(A[0] + (c - 0.5) * 40, A[1] - 10, tx, ty, p, 90, `rgba(255,226,120,${0.95 * w})`, 2.2); } } }
+  { const HS = HIT_SATYAKI(); if (t > HS - 0.8 && t < HS + 0.6) { const A = HB("satyaki"), Bp = HEROES[0].at(HS), p = seg(t, HS - 0.8, HS);
+    g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round"; const P = q => PJ(lerp(A[0], Bp[0], q), lerp(A[1], Bp[1], q), 12 + Math.sin(q * Math.PI) * 140);
+    if (t < HS) { for (let j = 0; j < 14; j++) { const q0 = p - j * 0.025, q1 = q0 - 0.025; if (q1 < 0) break; const a = P(q0), b = P(q1), f = 1 - j / 14;
+        g.strokeStyle = `rgba(255,${200 + 55 * f | 0},${120 + 135 * f | 0},${0.9 * f})`; g.lineWidth = 2 + 7 * f; g.shadowBlur = 18; g.shadowColor = "#ffe08a"; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+      const h = P(p); g.fillStyle = "#fff"; g.beginPath(); g.arc(h[0], h[1], 7, 0, 7); g.fill(); }
+    else { const u = (t - HS) / 0.6, [sx, sy, k] = PJ(Bp[0], Bp[1], 6); g.fillStyle = `rgba(255,240,200,${0.8 * (1 - u)})`; g.beginPath(); g.arc(sx, sy, (12 + 60 * u) * k, 0, 7); g.fill(); }
+    g.restore(); } }
+  if (t > PUSH() - 0.6 && t < E(8) + 0.8) { const A = HB("arjuna"), w = clamp((E(8) + 0.8 - t) / 0.6); for (let i = 0; i < 140; i++) { const Q = ARW[i % ARW.length], o = (i / ARW.length | 0) * 0.37, a = (Q[0] + o) % 1, b = Q[1], c = Q[2], d = (Q[3] + o * 1.7) % 1; const p = (t * (1.2 + c * 0.5) + d) % 1;
+    const tx = 240 + a * 600, ty = KF0() + advK(t) + front(tx, t) - 40 - b * 220; streak(A[0] + (c - 0.5) * 60, A[1] - 10, tx, ty, p, 110, `rgba(255,226,120,${0.95 * w})`, 2.6); } } }
 ''')
 # ---- render tweaks
 R("for (const [h0, amp] of [[MEET, 5], [STRIKE(), 11]])", "for (const [h0, amp] of [[MEET, 6], [CON(), 5], [HIT_GADA(), 12], [HIT_SATYAKI(), 7], [PUSH(), 9]])")
@@ -164,7 +177,14 @@ R("const ta = COVER ? 1 : clamp((3.0 - t) / 0.3);\n  if (ta > 0) { const A = PJ(
   "const tp = COVER ? 1 : clamp((t - WD(0, 9)) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), tk = COVER ? 1 : clamp((t - B(1) - 0.1) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), ta = Math.max(tp, tk);\n  if (ta > 0) { const A = PJ(540, 470, 20), P = PJ(540, 1300 + retreat(t), 20);")
 # extra drawing: elephants, crane glow, the day-3 teaser
 R("// ---------- render ----------", r'''const eleFall = e => HIT_GADA() + 0.15 + e.fall * (E(6) - HIT_GADA() + 0.3);
-function elephants(t) { for (const e of ELE) { const ft = eleFall(e); if (t < ft || t > ft + 0.6) continue; const [x, y] = eleAt(e, ft), [sx, sy, k] = PJ(x, y, 3), u = (t - ft) / 0.6;
+function fxExtra(t) { if (!KALT) return;
+  const G0 = HIT_GADA(), u = (t - G0) / 0.9; if (u > 0 && u < 1) { const [gx, gy] = KALT(G0), [sx, sy, k] = PJ(gx, gy - 40, 2), r = (20 + 230 * easeOut(u)) * k;
+    g.fillStyle = `rgba(214,180,128,${0.5 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.fill();
+    g.strokeStyle = `rgba(255,236,190,${0.95 * (1 - u)})`; g.lineWidth = 6 * (1 - u) + 1.5; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.stroke(); }
+  const HS = HIT_SATYAKI(), kk = ease(seg(t, HS + 0.4, E(7) + 0.8)), fade = clamp((E(7) + 3 - t) / 1.5); if (kk > 0 && fade > 0 && BSF) { const b = BSF(Math.min(t, E(7) + 0.8));
+    for (let q = 0; q <= kk; q += 0.025) { const age = (kk - q) * 3, x = b[0] + 150 * Math.sin(q * 2.4) * q, y = b[1] - 430 * q, [sx, sy, k] = PJ(x, y, 4), r = (10 + 26 * Math.min(age, 1)) * k;
+      g.fillStyle = `rgba(222,190,140,${0.42 * fade * (1 - Math.min(age, 1) * 0.55)})`; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.fill(); } } }
+function elephants(t) { fxExtra(t); for (const e of ELE) { const ft = eleFall(e); if (t < ft || t > ft + 0.6) continue; const [x, y] = eleAt(e, ft), [sx, sy, k] = PJ(x, y, 3), u = (t - ft) / 0.6;
   g.fillStyle = `rgba(205,172,124,${0.55 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, (14 + 46 * u) * k, (14 + 46 * u) * k * SQ, 0, 0, 7); g.fill(); } }
 // the end: the crane outline lights up in gold over the Pandava army, then the day-3 Garuda question
 // Garuda (eagle) outline, beak toward the Pandavas: right half, mirrored
@@ -183,6 +203,7 @@ function craneGlow(t) { if (COVER || CV) return; const t0 = WD(9, 7) - 0.1, k = 
 R("const x0 = (up ? 160 + a * 760 : 90 + a * 900)", "const x0 = 150 + a * 780")
 # cover text
 R("if (CV && !VY) {", "if (false) {")
+R("if (t >= s.dieT) { [x, y] = solPos(s, s.dieT); const f = easeOut(clamp((t - s.dieT) / 0.35));", "if (t >= s.dieT) { [x, y] = solPos(s, s.kal ? Math.max(s.dieT, HIT_GADA() + 0.45) : s.dieT); const f = easeOut(clamp((t - s.dieT) / 0.35)); if (s.kal) lift = 26 * Math.sin(Math.PI * clamp((t - HIT_GADA()) / 0.45));")
 R("let R3, SC, CAM, SUN, HEMI, MB, MG, MF;", "let R3, SC, CAM, SUN, HEMI, MB, MG, MF, ME;")
 R("  for (const m of [MB, MG, MF]) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; SC.add(m); }\n}",
   """  for (const m of [MB, MG, MF]) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; SC.add(m); }
@@ -205,6 +226,6 @@ R("  MF.count = fi; MB.instanceMatrix.needsUpdate", """  for (let i = 0; i < ELE
   MF.count = fi; MB.instanceMatrix.needsUpdate""")
 s = s.replace("let MB,", "let ME, MB,") if "let MB," in s else s
 s = s.replace("ARMY[s.a].col[s.v % 5]", "COL(s)").replace("const KALC = [\"#c9c6c0\", \"#b5b2ac\", \"#d6d3cd\", \"#aaa7a1\", \"#c0bdb7\"], COL = s => s.kal ? KALC[s.v % 5] : COL(s);", "const KALC = [\"#c9c6c0\", \"#b5b2ac\", \"#d6d3cd\", \"#aaa7a1\", \"#c0bdb7\"], COL = s => s.kal ? KALC[s.v % 5] : ARMY[s.a].col[s.v % 5];")
-R("  const K = [[0, [540, 950, 1.0]], [DURATION, [540, 955, 1.03]]];", "  const K = [[0, [540, 925, 0.8]], [WD(9, 6) - 0.2, [540, 930, 0.83]], [WD(9, 6) + 1.2, [540, 640, 0.86]], [DURATION + 1, [540, 640, 0.87]]];")
+R("  const K = [[0, [540, 950, 1.0]], [DURATION, [540, 955, 1.03]]];", "  const K = [[0, [540, 925, 0.8]], [MEET + 0.2, [540, 935, 0.84]], [B(2) - 0.2, [540, 940, 0.85]], [B(2) + 1.2, [540, 955, 0.95]], [E(3) - 0.1, [540, 955, 0.96]], [B(4) + 1.0, [630, 950, 0.93]], [E(4), [640, 945, 0.94]], [B(5) + 1.0, [740, 880, 0.94]], [E(6) - 0.1, [740, 880, 0.96]], [B(7) + 0.7, [560, 870, 0.9]], [E(7) + 0.4, [560, 840, 0.9]], [B(8) + 0.6, [540, 920, 0.84]], [WD(9, 6) - 0.2, [540, 930, 0.83]], [WD(9, 6) + 1.2, [540, 640, 0.86]], [DURATION + 1, [540, 640, 0.87]]];")
 open("mahabharata-day2-3d.html", "w").write(s)
 print("ok")
