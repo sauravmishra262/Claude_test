@@ -164,11 +164,18 @@ R("// ---------- render ----------", r'''const eleFall = e => HIT_GADA() + 0.15 
 function elephants(t) { for (const e of ELE) { const ft = eleFall(e); if (t < ft || t > ft + 0.6) continue; const [x, y] = eleAt(e, ft), [sx, sy, k] = PJ(x, y, 3), u = (t - ft) / 0.6;
   g.fillStyle = `rgba(205,172,124,${0.55 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, (14 + 46 * u) * k, (14 + 46 * u) * k * SQ, 0, 0, 7); g.fill(); } }
 // the end: the crane outline lights up in gold over the Pandava army, then the day-3 Garuda question
-function craneGlow(t) { if (COVER || CV) return; const q = clamp((t - WD(9, 8) + 0.1) / 0.3); if (q <= 0) return;
-  g.save(); g.globalAlpha = q; g.translate(540, 560); const sc = 1 + 1.2 * (1 - easeOut(clamp((t - WD(9, 8) + 0.1) / 0.18))); g.scale(sc, sc);
-  g.fillStyle = "rgba(10,6,4,.82)"; g.beginPath(); g.roundRect(-300, -112, 600, 196, 22); g.fill(); g.strokeStyle = "#f2b23a"; g.lineWidth = 3; g.stroke();
-  g.textAlign = "center"; g.font = '800 40px "Baloo 2"'; g.fillStyle = "#ffd23a"; g.fillText("कल · तीसरा दिन", 0, -48);
-  g.font = '800 92px "Baloo 2"'; g.lineWidth = 12; g.strokeStyle = "#5a0a06"; g.strokeText("गरुड़ व्यूह?", 0, 52); g.fillStyle = "#fff"; g.fillText("गरुड़ व्यूह?", 0, 52); g.restore(); }
+// Garuda (eagle) outline, beak toward the Pandavas: right half, mirrored
+const GA = (() => { const R = [[0, 236], [14, 222], [24, 196], [40, 176], [46, 150], [36, 124], [30, 108], [70, 96], [170, 118], [280, 110], [370, 80], [440, 30], [472, -10], [430, -2], [456, -46], [410, -30], [424, -76], [378, -54], [384, -96], [330, -70], [250, -70], [160, -60], [90, -40], [56, -70], [70, -150], [92, -212], [50, -196], [34, -234], [0, -216]];
+  const pts = [...R, ...R.slice(1, -1).reverse().map(([x, y]) => [-x, y])]; let L = 0; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; L += Math.hypot(b[0] - a[0], b[1] - a[1]); } return { pts, L }; })();
+function craneGlow(t) { if (COVER || CV) return; const t0 = WD(9, 7) - 0.1, k = ease(seg(t, t0, t0 + 1.6)), dk = seg(t, t0 - 0.4, t0 + 0.3); if (dk <= 0) return;
+  // darken the Kaurava half so the gold lines read
+  const gr = g.createLinearGradient(0, 380, 0, 1350); gr.addColorStop(0, `rgba(8,4,2,${0.7 * dk})`); gr.addColorStop(0.8, `rgba(8,4,2,${0.55 * dk})`); gr.addColorStop(1, "rgba(8,4,2,0)"); g.fillStyle = gr; g.fillRect(0, 380, 1080, 970);
+  const { pts, L } = GA; g.save(); g.translate(540, 980); g.scale(0.92, 0.92); g.lineJoin = "round"; g.lineCap = "round"; g.setLineDash([L * k, 99999]);
+  for (const [lw, col, bl] of [[16, "rgba(255,190,60,.35)", 24], [7, "rgba(255,214,90,.95)", 12], [2.6, "#fff6d0", 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.stroke(); }
+  g.setLineDash([]); if (k > 0.95) { g.fillStyle = "#fff6d0"; g.beginPath(); g.arc(-18, 160, 5, 0, 7); g.arc(18, 160, 5, 0, 7); g.fill(); } g.restore();
+  const q = clamp((t - WD(9, 9) + 0.1) / 0.25); if (q > 0) { g.save(); g.globalAlpha = q; g.translate(540, 600); const sc = 1 + 1.2 * (1 - easeOut(clamp((t - WD(9, 9) + 0.1) / 0.18))); g.scale(sc, sc); g.textAlign = "center";
+    g.font = '800 40px "Baloo 2"'; g.lineWidth = 9; g.strokeStyle = "#000"; g.strokeText("कल · तीसरा दिन", 0, -62); g.fillStyle = "#ffd23a"; g.fillText("कल · तीसरा दिन", 0, -62);
+    g.font = '800 96px "Baloo 2"'; g.lineWidth = 14; g.strokeStyle = "#5a0a06"; g.strokeText("गरुड़ व्यूह?", 0, 30); g.fillStyle = "#fff"; g.fillText("गरुड़ व्यूह?", 0, 30); g.restore(); } }
 // ---------- render ----------''')
 # cover text
 R("if (CV && !VY) {", "if (false) {")
@@ -194,6 +201,6 @@ R("  MF.count = fi; MB.instanceMatrix.needsUpdate", """  for (let i = 0; i < ELE
   MF.count = fi; MB.instanceMatrix.needsUpdate""")
 s = s.replace("let MB,", "let ME, MB,") if "let MB," in s else s
 s = s.replace("ARMY[s.a].col[s.v % 5]", "COL(s)").replace("const KALC = [\"#c9c6c0\", \"#b5b2ac\", \"#d6d3cd\", \"#aaa7a1\", \"#c0bdb7\"], COL = s => s.kal ? KALC[s.v % 5] : COL(s);", "const KALC = [\"#c9c6c0\", \"#b5b2ac\", \"#d6d3cd\", \"#aaa7a1\", \"#c0bdb7\"], COL = s => s.kal ? KALC[s.v % 5] : ARMY[s.a].col[s.v % 5];")
-R("  const K = [[0, [540, 950, 1.0]], [DURATION, [540, 955, 1.03]]];", "  const K = [[0, [540, 925, 0.8]], [DURATION, [540, 930, 0.83]]];")
+R("  const K = [[0, [540, 950, 1.0]], [DURATION, [540, 955, 1.03]]];", "  const K = [[0, [540, 925, 0.8]], [WD(9, 6) - 0.2, [540, 930, 0.83]], [WD(9, 6) + 1.2, [540, 640, 0.86]], [DURATION + 1, [540, 640, 0.87]]];")
 open("mahabharata-day2-3d.html", "w").write(s)
 print("ok")
