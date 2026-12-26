@@ -1,6 +1,6 @@
 # Bhagavad Gita, 18 chapters (14:13): YouTube title, description, tags
 
-Thumbnails: `out/thumbnails/gita15-thumb-a.png` (Arjun + Krishna on the chariot, "अर्जुन ने आख़िर में क्या कहा?"),
+Final thumbnail: `out/thumbnails/gita15-thumb-g.png` (owner's custom image). Earlier options: `out/thumbnails/gita15-thumb-a.png` (Arjun + Krishna on the chariot, "अर्जुन ने आख़िर में क्या कहा?"),
 `-b.png` (Vishwaroop, "हर उलझन का जवाब"), `-c.png` (Arjun in tears, "अर्जुन क्यों रो पड़ा?"). Source: `tools/thumbnails/gita15/make.py`.
 
 ## Title options
@@ -8,21 +8,21 @@ Thumbnails: `out/thumbnails/gita15-thumb-a.png` (Arjun + Krishna on the chariot,
 2. अर्जुन ने आख़िर में क्या कहा? | पूरी गीता 14 मिनट में | 18 Adhyay | Bhagavad Gita in Hindi
 3. गीता का हर अध्याय, एक ज़िंदगी बदलने वाली सीख | Complete Bhagavad Gita in Hindi (18 Chapters)
 
-## Description
+## Description (SEO, ~4.9k of YouTube's 5,000 characters)
 
-पूरी भगवद गीता, सभी 18 अध्याय, सिर्फ़ 14 मिनट में, आसान हिंदी में।
+पूरी भगवद गीता हिंदी में (Bhagavad Gita in Hindi): सभी 18 अध्याय, सिर्फ़ 14 मिनट में। श्रीमद्भगवद्गीता का सार, कृष्ण-अर्जुन संवाद और गीता के श्लोकों का अर्थ, आसान भाषा में। 🙏
 
-कुरुक्षेत्र का युद्ध शुरू होने से ठीक पहले, दुनिया का सबसे बड़ा धनुर्धर अर्जुन अपने ही परिवार को सामने देखकर रथ पर बैठकर रो पड़ा। तब श्रीकृष्ण ने उसे जो ज्ञान दिया, वही है श्रीमद्भगवद्गीता: 700 श्लोक, 18 अध्याय, और एक सवाल का जवाब।
+कुरुक्षेत्र का युद्ध शुरू होने से ठीक पहले, दुनिया का सबसे बड़ा धनुर्धर अर्जुन अपने ही दादा, गुरु और भाइयों को सामने देखकर काँप उठा और रथ पर बैठकर रो पड़ा। तब उसके सारथी श्रीकृष्ण ने उसे जो ज्ञान दिया, वही है श्रीमद्भगवद्गीता: 700 श्लोक, 18 अध्याय, और एक सवाल का जवाब। ये ज्ञान महाभारत के भीष्म पर्व में है, और हस्तिनापुर के महल में बैठे संजय ने दिव्य दृष्टि से इसे देखकर अंधे राजा धृतराष्ट्र को सुनाया था।
 
 इस वीडियो में आप जानेंगे:
 ✅ आत्मा अमर क्यों है, और "कर्मण्येवाधिकारस्ते" का असली मतलब
-✅ कर्म योग, ज्ञान योग, ध्यान और भक्ति, सरल उदाहरणों के साथ
+✅ कर्म योग, ज्ञान योग, ध्यान और भक्ति, रोज़ की ज़िंदगी के उदाहरणों के साथ
 ✅ "यदा यदा हि धर्मस्य", भगवान हर युग में क्यों आते हैं
 ✅ विराट रूप, जिसे अर्जुन और संजय ने देखा
 ✅ सत्व, रज, तम: तीन गुण जो रोज़ आपकी ज़िंदगी चलाते हैं
 ✅ और वो आख़िरी वाक्य, जिसके लिए पूरी गीता कही गई
 
-परीक्षा का डर हो, काम का तनाव हो या मन की उलझन, गीता की ये सीखें आज भी उतनी ही सच्ची हैं जितनी 5000 साल पहले थीं।
+परीक्षा का डर हो, नौकरी का तनाव हो, रिश्तों की उलझन हो या मन की बेचैनी, गीता की ये सीखें आज भी उतनी ही सच्ची हैं जितनी 5000 साल पहले थीं।
 
 ⏱️ अध्याय (Chapters)
 0:00 दुनिया का सबसे बड़ा ज्ञान
@@ -47,12 +47,45 @@ Thumbnails: `out/thumbnails/gita15-thumb-a.png` (Arjun + Krishna on the chariot,
 12:32 अध्याय 18: मोक्ष
 13:12 अर्जुन का आख़िरी वाक्य
 
+📖 18 अध्याय, एक-एक लाइन में
+1. अर्जुन विषाद योग: अपनों को सामने देखकर अर्जुन का डर और दुख।
+2. सांख्य योग: आत्मा न जन्म लेती है, न मरती है। कर्म करो, फल की चिंता छोड़ो।
+3. कर्म योग: कोई एक पल भी बिना कर्म के नहीं रह सकता। सबके लिए किया गया काम यज्ञ है।
+4. ज्ञान कर्म संन्यास योग: जब-जब धर्म घटता है, भगवान आते हैं।
+5. कर्म संन्यास योग: कमल के पत्ते की तरह, दुनिया में रहो पर दुनिया तुम में न रहे।
+6. ध्यान योग: मन ही सबसे अच्छा दोस्त है और सबसे बड़ा दुश्मन। अभ्यास और वैराग्य से वो रुकता है।
+7. ज्ञान विज्ञान योग: जैसे धागे में मोती, वैसे ही सारा संसार भगवान में।
+8. अक्षर ब्रह्म योग: आख़िरी पल में वही याद आता है, जो पूरी ज़िंदगी याद किया।
+9. राजविद्या राजगुह्य योग: प्रेम से दिया एक पत्ता, फूल, फल या पानी भी भगवान स्वीकार करते हैं।
+10. विभूति योग: जहाँ भी कोई चीज़ अपने चरम पर है, वहाँ कृष्ण की शक्ति है।
+11. विश्वरूप दर्शन योग: हज़ारों सूरजों जैसा विराट रूप। "कालोऽस्मि", मैं काल हूँ।
+12. भक्ति योग: जो किसी से नफ़रत नहीं करता, सुख-दुख में एक जैसा रहता है, वो भगवान को प्रिय है।
+13. क्षेत्र क्षेत्रज्ञ योग: शरीर खेत है, आत्मा उसका किसान।
+14. गुणत्रय विभाग योग: सत्व, रज और तम, और उनके पार जाना।
+15. पुरुषोत्तम योग: जड़ें ऊपर, शाखाएँ नीचे, संसार का उल्टा पीपल।
+16. दैवासुर संपद विभाग योग: नरक के तीन दरवाज़े, काम, क्रोध और लोभ।
+17. श्रद्धात्रय विभाग योग: जैसी श्रद्धा, वैसा इंसान। खाना और दान भी तीन तरह के।
+18. मोक्ष संन्यास योग: "सर्वधर्मान्परित्यज्य", सब छोड़कर मेरी शरण में आ जाओ।
+
+🪔 वीडियो के मुख्य श्लोक
+कर्मण्येवाधिकारस्ते मा फलेषु कदाचन (2.47)
+यदा यदा हि धर्मस्य ग्लानिर्भवति भारत (4.7)
+पत्रं पुष्पं फलं तोयं (9.26)
+सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज (18.66)
+नष्टो मोहः स्मृतिर्लब्धा (18.73)
+
 💬 गीता का कौन सा अध्याय आपके दिल को सबसे ज़्यादा छू गया? कमेंट में अध्याय का नंबर लिखिए।
-🔔 ऐसी ही पौराणिक कहानियों के लिए चैनल को सब्सक्राइब करें।
+🔔 महाभारत, रामायण और पौराणिक कहानियों के लिए चैनल को सब्सक्राइब करें और बेल आइकन दबाएँ।
+📤 ये वीडियो उस इंसान को भेजिए, जिसे आज गीता की ज़रूरत है।
 
-Complete Bhagavad Gita in Hindi: all 18 chapters explained simply in 14 minutes. Krishna's teachings to Arjuna on the battlefield of Kurukshetra: the soul, karma yoga, meditation, devotion, the Vishwaroop, the three gunas and moksha.
+English:
+The complete Bhagavad Gita in Hindi, all 18 chapters explained simply in 14 minutes. On the battlefield of Kurukshetra, Arjuna breaks down before the war, and Krishna, his charioteer, answers him: the immortal soul, karma yoga (do your duty, let go of the results), meditation and the restless mind, devotion, the Vishwaroop (cosmic form), the three gunas and moksha. Each chapter comes with an everyday example, from exam fear to a mother's daily work, so the Gita's lessons are easy to understand and apply today.
 
-#भगवदगीता #BhagavadGita #GitaSaar #Krishna #गीता #श्रीकृष्ण #Mahabharat
+🔎 इस वीडियो में: भगवद गीता सार, गीता के 18 अध्याय, श्रीमद्भगवद्गीता हिंदी, गीता ज्ञान, गीता उपदेश, कृष्ण उपदेश, कर्मण्येवाधिकारस्ते का अर्थ, यदा यदा हि धर्मस्य अर्थ, विश्वरूप दर्शन, कर्म योग, भक्ति योग, ध्यान योग। Also searched as: Bhagavad Gita full in Hindi, Bhagwat Geeta saar, Geeta gyan, Shrimad Bhagavad Gita all chapters, Gita updesh, Krishna Arjun samvad, Gita in 15 minutes, Bhagavad Gita summary, Bhagavad Gita explained.
+
+Note: This video is a simple retelling of the Bhagavad Gita for learning and devotion. Visuals are artistic illustrations.
+
+#भगवदगीता #BhagavadGita #GitaSaar #गीतासार #Krishna #श्रीकृष्ण #Mahabharat #गीताज्ञान #KarmaYoga #BhagavadGitaInHindi
 
 ## Tags
 भगवद गीता, पूरी भगवद गीता, भगवद गीता हिंदी, गीता सार, गीता के 18 अध्याय, श्रीमद्भगवद्गीता, गीता ज्ञान, कृष्ण अर्जुन संवाद, कर्मण्येवाधिकारस्ते, यदा यदा हि धर्मस्य, विराट रूप, कर्म योग, bhagavad gita in hindi, bhagavad gita full, gita saar, gita 18 chapters, complete bhagavad gita, krishna arjun, krishna updesh, geeta gyan, bhagwat geeta, shrimad bhagavad gita, mahabharat, kurukshetra, karma yoga, gita in 15 minutes
