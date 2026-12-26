@@ -1,3 +1,4 @@
+PAL = __import__('os').environ.get('PAL', '')
 import re
 s = open("mahabharata-day1-3d.html").read()
 def R(a, b, n=1):
@@ -236,5 +237,14 @@ R("function camSet(cx, cy, z) { const d = 2450 / z; CAM.position.set(cx, d * Mat
   "let CT = TILT, CY = 0; function camSet(cx, cy, z, t) { if (t !== undefined) { CT = tiltAt(t); CY = yawAt(t); SQ = Math.cos(CT); } const d = 2450 / z; CAM.position.set(cx + d * Math.sin(CT) * Math.sin(CY), d * Math.cos(CT), cy + d * Math.sin(CT) * Math.cos(CY)); CAM.lookAt(cx, 0, cy); CAM.updateMatrixWorld(); }\nconst TQ = +(Q.get(\"tilt\") || 0), YQ = +(Q.get(\"yaw\") || 0); const CK = () => [[0, 0.6, 0], [E(1) - 0.2, 0.62, 0], [B(2) + 1.4, 0.95, 0.3], [E(3), 1.0, 0.12], [B(4) + 1.2, 0.95, -0.3], [E(4), 0.95, -0.22], [B(5) + 1.0, 1.02, 0.38], [E(6), 1.05, 0.3], [B(7) + 0.8, 0.88, -0.22], [E(7) + 0.4, 0.86, -0.16], [B(8) + 0.8, 0.98, 0.18], [B(9) + 1.0, 0.9, 0.08], [WD(9, 6) - 0.3, 0.62, 0], [99, 0.6, 0]];\nfunction camK(t, j) { const K = CK(); if (t <= K[0][0]) return K[0][j]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) return lerp(K[i - 1][j], K[i][j], ease(seg(t, K[i - 1][0], K[i][0]))); return K[K.length - 1][j]; }\nfunction tiltAt(t) { return TQ || (COVER ? TILT : camK(t, 1)); } function yawAt(t) { return YQ || (COVER ? 0 : camK(t, 2)); }")
 R("  camSet(cx, cy, z);", "  camSet(cx, cy, z, t);")
 R("const SQ = Math.cos(TILT);", "let SQ = Math.cos(TILT);")
+# ---- army colour palettes (?pal=a|b|c to compare)
+R('  P: { col: ["#1f9c8a", "#198a7a", "#28ab98", "#147c6c", "#30b8a4"], light: "#9ff0de", dark: "#06302a", helm: ["#a8a290", "#989280", "#b8b2a0"], flag: "#1fbfa8", ui: "#34d3bf" } };',
+  """  P: { col: ["#1f9c8a", "#198a7a", "#28ab98", "#147c6c", "#30b8a4"], light: "#9ff0de", dark: "#06302a", helm: ["#a8a290", "#989280", "#b8b2a0"], flag: "#1fbfa8", ui: "#34d3bf" } };
+{ const PALS = {
+    a: [{ col: ["#d0202c", "#b81a24", "#e02c36", "#a8141e", "#ea3a40"], light: "#ff9a9a", dark: "#4a0608", flag: "#ffd23a", ui: "#ff4a50" }, { col: ["#2456d6", "#1c48c0", "#2e64e8", "#183ca8", "#3a72f2"], light: "#a8c4ff", dark: "#061848", flag: "#ffffff", ui: "#5a8cff" }],
+    b: [{ col: ["#5a2a8a", "#4c2278", "#683498", "#40196a", "#7440a6"], light: "#c8a0f0", dark: "#1c0830", flag: "#c8a0f0", ui: "#a874e0" }, { col: ["#f08a1c", "#e07812", "#f89a2c", "#d06a0c", "#ffa83a"], light: "#ffd8a0", dark: "#4a2204", flag: "#ffe24a", ui: "#ff9a2a" }],
+    c: [{ col: ["#2a2a30", "#222228", "#34343a", "#1c1c22", "#3c3c44"], light: "#ff8a6a", dark: "#0c0c10", flag: "#e0281c", ui: "#ff5a3a" }, { col: ["#e8b830", "#d8a822", "#f2c640", "#c89818", "#f8d050"], light: "#fff0a0", dark: "#4a3606", flag: "#ffffff", ui: "#ffd23a" }] };
+  const pl = PALS[Q.get("pal") || "__PAL__"]; if (pl) { Object.assign(ARMY.K, pl[0]); Object.assign(ARMY.P, pl[1]); } }""")
+s = s.replace("__PAL__", PAL)
 open("mahabharata-day2-3d.html", "w").write(s)
 print("ok")

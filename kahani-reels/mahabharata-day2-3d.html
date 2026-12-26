@@ -152,6 +152,11 @@ function fallenSprite(base, dark) { const c = document.createElement("canvas"); 
 const ARMY = {
   K: { col: ["#c43a24", "#b2301c", "#cf4a2e", "#a82a18", "#d65436"], light: "#f59a7a", dark: "#4a0e06", helm: ["#9a8460", "#8a7454", "#a8926c"], flag: "#d2261c", ui: "#e0463a" },
   P: { col: ["#1f9c8a", "#198a7a", "#28ab98", "#147c6c", "#30b8a4"], light: "#9ff0de", dark: "#06302a", helm: ["#a8a290", "#989280", "#b8b2a0"], flag: "#1fbfa8", ui: "#34d3bf" } };
+{ const PALS = {
+    a: [{ col: ["#d0202c", "#b81a24", "#e02c36", "#a8141e", "#ea3a40"], light: "#ff9a9a", dark: "#4a0608", flag: "#ffd23a", ui: "#ff4a50" }, { col: ["#2456d6", "#1c48c0", "#2e64e8", "#183ca8", "#3a72f2"], light: "#a8c4ff", dark: "#061848", flag: "#ffffff", ui: "#5a8cff" }],
+    b: [{ col: ["#5a2a8a", "#4c2278", "#683498", "#40196a", "#7440a6"], light: "#c8a0f0", dark: "#1c0830", flag: "#c8a0f0", ui: "#a874e0" }, { col: ["#f08a1c", "#e07812", "#f89a2c", "#d06a0c", "#ffa83a"], light: "#ffd8a0", dark: "#4a2204", flag: "#ffe24a", ui: "#ff9a2a" }],
+    c: [{ col: ["#2a2a30", "#222228", "#34343a", "#1c1c22", "#3c3c44"], light: "#ff8a6a", dark: "#0c0c10", flag: "#e0281c", ui: "#ff5a3a" }, { col: ["#e8b830", "#d8a822", "#f2c640", "#c89818", "#f8d050"], light: "#fff0a0", dark: "#4a3606", flag: "#ffffff", ui: "#ffd23a" }] };
+  const pl = PALS[Q.get("pal") || ""]; if (pl) { Object.assign(ARMY.K, pl[0]); Object.assign(ARMY.P, pl[1]); } }
 for (const k in ARMY) { const A = ARMY[k]; A.spr = []; for (let i = 0; i < 10; i++) A.spr.push(soldierSprite(A.col[i % 5], A.light, A.dark, A.helm[i % 3], i % 3 !== 2)); A.dead = fallenSprite(A.col[0], A.dark); }
 
 // ---------- armies ----------
