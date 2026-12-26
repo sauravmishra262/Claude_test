@@ -63,6 +63,7 @@ Long 16:9 YouTube videos on money for first-jobbers (22–28, ₹25k–₹60k/mo
 | Video | Format | Page | Video file | Script / voice | Status |
 |---|---|---|---|---|---|
 | First Salary Money System (order problem, 50-30-20, emergency fund, protection, compounding, 3 traps) | Long YouTube 16:9, 5:00 | `investing-video/youtube/first_salary_system.html` (engine `engine16.js`) | `investing-video/youtube/First_Salary_Money_System_16x9.mp4` (music only), `…_VO_Female.mp4`, `…_VO_Male.mp4` (generated English voices, `voiceover_long.py`) | script, title options, description, chapters and Shorts cuts in `investing-video/youtube/VOICEOVER_AND_YOUTUBE.md` | made in an earlier chat (branch `claude/trusting-gauss-5n7h6o`), copied here Dec 2026 |
+| ₹1.5 करोड़ का आम का बाग़ (Business Story in Hindi: Malihabad mango orchard contract, hail, grading, carbide) | Long YouTube 16:9, ~9:00, AI Image Style (owner makes images from my prompts) | not built yet | not made yet | plan and analysis of the 25-lakh-view "₹45 करोड़ का जहाज़" video: `investing-video/youtube/finance-aam-ka-baag-plan.md`; voice script in 4 parts: `…-script.md`; 62 image prompts (`a01`–`a62`): `…-image-prompts.md` | voice received (4 parts, 9:48 total, aligned line by line: `investing-video/youtube/voiceover/finance-aam-ka-baag/`); waiting for the owner's images |
 
 The ~23 Paisa Badhao short reels (`investing-video/series/`) are still only on branch `claude/trusting-gauss-5n7h6o`.
 
