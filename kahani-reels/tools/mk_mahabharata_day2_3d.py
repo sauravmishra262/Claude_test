@@ -125,7 +125,7 @@ function setupHeroes() {
   HEROES = D.map(d => ({ id: d[0], a: d[1], kind: d[2], nm: d[3], lab: d[5], big: d[6] || 1, at: MOVE[d[0]] || F[d[0]], show: SHOW[d[0]] || (t => false), dieT: DIE[d[0]] }));
 }
 // Kalinga elephant herd: waits on the Kaurava right barb, charges at Bhima on "टूटा", falls under the gada
-const ELE = Array.from({ length: 42 }, (_, i) => ({ x: 768 + (i % 7) * 27 + (rnd() - 0.5) * 14, y: 538 + Math.floor(i / 7) * 22 + (rnd() - 0.5) * 10, ph: rnd() * 6, fall: rnd(), side: rnd() < 0.5 ? -1 : 1 }));
+const ELE = Array.from({ length: 15 }, (_, i) => ({ x: 765 + (i % 5) * 42 + (rnd() - 0.5) * 14, y: 540 + Math.floor(i / 5) * 46 + (rnd() - 0.5) * 10, ph: rnd() * 6, fall: rnd(), side: rnd() < 0.5 ? -1 : 1 }));
 function eleAt(e, t) { const ch = ease(seg(t, WD(5, 9) - 1.2, E(5) + 0.6)), b = HEROES.find(h => h.id === "bhima").at(Math.min(t, E(5) + 0.6));
   const tx = b[0] + (e.x - 845) * 0.9, ty = b[1] - 110 - (e.y - 590) * 0.6; const [x0, y0] = solPos({ x: e.x, y: e.y, a: "K", grp: 1, front: 0.2, ph: 0, wing: 1 }, t);
   return [lerp(x0, tx, ch), lerp(y0, ty, ch), ch]; }
@@ -157,17 +157,9 @@ R('armyTag(A[0], A[1], "कौरव सेना", VY ? "पक्षी व्
 R("const ta = COVER ? 1 : clamp((3.0 - t) / 0.3);\n  if (ta > 0) { const A = PJ(540, VY ? 500 : 548, 20), P = PJ(540, (VY ? 1300 : 1165) + bulge(540, t) + retreat(t), 20);",
   "const tp = COVER ? 1 : clamp((t - WD(0, 9)) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), tk = COVER ? 1 : clamp((t - B(1) - 0.1) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), ta = Math.max(tp, tk);\n  if (ta > 0) { const A = PJ(540, 470, 20), P = PJ(540, 1300 + retreat(t), 20);")
 # extra drawing: elephants, crane glow, the day-3 teaser
-R("// ---------- render ----------", r'''function elephants(t) { const fallT = e => HIT_GADA() + 0.15 + e.fall * (E(6) - HIT_GADA() + 0.3);
-  const L = ELE.map(e => { const [x, y, ch] = eleAt(e, Math.min(t, fallT(e))); return [x, y, ch, e]; }).sort((p, q) => p[1] - q[1]);
-  for (const [x, y, ch, e] of L) { const ft = fallT(e), dead = t >= ft, [sx, sy, k] = PJ(x, y, 3); g.save(); if (dead) { g.globalAlpha = 0.75; g.filter = "brightness(.6) grayscale(.6)"; }
-    // a clean grey dot per elephant (no drawn animal): soft shadow, grey body, light top, thin dark rim
-    const r = 8.5 * k, by = sy - (ch > 0 && ch < 1 && !dead ? Math.abs(Math.sin(t * 10 + e.ph)) * 2.5 * k : 0);
-    g.fillStyle = "rgba(30,20,10,.35)"; g.beginPath(); g.ellipse(sx + 3 * k, sy + 3 * k, r, r * SQ, 0, 0, 7); g.fill();
-    if (dead) { g.fillStyle = "#4e4c4a"; g.beginPath(); g.ellipse(sx, sy, r * 1.15, r * 0.7 * SQ, e.side * 0.6, 0, 7); g.fill(); }
-    else { const gr = g.createRadialGradient(sx - r * 0.35, by - r * 0.4, r * 0.1, sx, by, r); gr.addColorStop(0, "#d6d3cf"); gr.addColorStop(1, "#7d7a76"); g.fillStyle = gr;
-      g.beginPath(); g.arc(sx, by, r, 0, 7); g.fill(); g.strokeStyle = "rgba(40,36,32,.8)"; g.lineWidth = 1.2 * k; g.stroke(); }
-    g.restore();
-    if (dead && t < ft + 0.5) { const u = (t - ft) / 0.5; g.fillStyle = `rgba(205,172,124,${0.5 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, (12 + 40 * u) * k, (12 + 40 * u) * k * SQ, 0, 0, 7); g.fill(); } } }
+R("// ---------- render ----------", r'''const eleFall = e => HIT_GADA() + 0.15 + e.fall * (E(6) - HIT_GADA() + 0.3);
+function elephants(t) { for (const e of ELE) { const ft = eleFall(e); if (t < ft || t > ft + 0.6) continue; const [x, y] = eleAt(e, ft), [sx, sy, k] = PJ(x, y, 3), u = (t - ft) / 0.6;
+  g.fillStyle = `rgba(205,172,124,${0.55 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, (14 + 46 * u) * k, (14 + 46 * u) * k * SQ, 0, 0, 7); g.fill(); } }
 // the end: the crane outline lights up in gold over the Pandava army, then the day-3 Garuda question
 function craneGlow(t) { if (COVER || CV) return; const k0 = B(9), k = ease(seg(t, k0 + 0.2, k0 + 2.4)); if (k <= 0) return; const { pts, L } = CR;
   const P2 = pts.map(([x, y]) => { const wx = 540 + x * CRS, wy = CRY + y * CRS; const q = solPos({ x: wx, y: wy, a: "P", grp: 1, front: 0.5, ph: 0, wing: Math.abs(x) > 90 ? Math.sign(x) : 0 }, t); return PJ(q[0], q[1], 6); });
@@ -181,5 +173,26 @@ function craneGlow(t) { if (COVER || CV) return; const k0 = B(9), k = ease(seg(t
 // ---------- render ----------''')
 # cover text
 R("if (CV && !VY) {", "if (false) {")
+R("let R3, SC, CAM, SUN, HEMI, MB, MG, MF;", "let R3, SC, CAM, SUN, HEMI, MB, MG, MF, ME;")
+R("  for (const m of [MB, MG, MF]) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; SC.add(m); }\n}",
+  """  for (const m of [MB, MG, MF]) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; SC.add(m); }
+  // Kalinga war elephants: simple low-poly 3D elephants lit like the soldiers (grey body, ears, trunk, white tusks, red-gold howdah)
+  const EGR = "#8f8a84", EGD = "#77726c";
+  const sph = (r, sx, sy, sz, col, x, y, z) => { const q = new THREE.SphereGeometry(r, 12, 9); q.scale(sx, sy, sz); q.translate(x, y, z); return colGeo(q, col); };
+  const legs = [[-3.6, -4.6], [3.6, -4.6], [-3.6, 4.4], [3.6, 4.4]].map(([x, z]) => PART(new THREE.CylinderGeometry(1.9, 1.7, 7, 8), EGD, x, 3.5, z));
+  const eg = BGU.mergeGeometries([...legs, sph(1, 6.2, 5.6, 9.6, EGR, 0, 10, 0), sph(4.3, 1, 1, 1, EGR, 0, 12, 9.2), sph(1, 0.9, 4.2, 3.6, EGD, -4.4, 12, 8.2), sph(1, 0.9, 4.2, 3.6, EGD, 4.4, 12, 8.2),
+    PART(new THREE.CylinderGeometry(0.9, 1.5, 9, 8), EGR, 0, 6.5, 12.6, 0.15), PART(new THREE.ConeGeometry(0.75, 5, 6), "#f6f1e4", -2, 8.4, 13, 1.25), PART(new THREE.ConeGeometry(0.75, 5, 6), "#f6f1e4", 2, 8.4, 13, 1.25),
+    PART(new THREE.BoxGeometry(7.2, 3.4, 6.4), "#b8321e", 0, 16.6, -0.5), PART(new THREE.BoxGeometry(7.8, 0.9, 7), "#e8b84a", 0, 18.6, -0.5), PART(new THREE.BoxGeometry(9, 0.5, 11), "#c8402a", 0, 15.2, -0.5)]);
+  ME = new THREE.InstancedMesh(eg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }), ELE.length); ME.castShadow = ME.receiveShadow = true; ME.frustumCulled = false;
+  for (let i = 0; i < ELE.length; i++) ME.setColorAt(i, Cc.set("#ffffff")); SC.add(ME);
+}""")
+R("  MF.count = fi; MB.instanceMatrix.needsUpdate", """  for (let i = 0; i < ELE.length; i++) { const e = ELE[i], ft = eleFall(e), dead = t >= ft, tt = Math.min(t, ft); const [x, y, ch] = eleAt(e, tt), [px, py] = eleAt(e, tt - 0.15);
+    const mv = Math.hypot(x - px, y - py); let yaw = 0; if (mv > 0.4) yaw = Math.atan2(x - px, y - py) * clamp(mv / 3);
+    const f = dead ? easeOut(clamp((t - ft) / 0.4)) : 0, bob = !dead && ch > 0 && ch < 1 ? Math.abs(Math.sin(t * 9 + e.ph)) * 1.5 : 0;
+    _M.compose(_P.set(x, bob, y), _Q.setFromEuler(_E.set(0, yaw + Math.sin(t * 0.8 + e.ph) * 0.08, e.side * 1.45 * f, "YXZ")), _S.setScalar(SOLSC * 1.65)); ME.setMatrixAt(i, _M);
+    ME.setColorAt(i, _C.set("#ffffff").multiplyScalar(dead ? 0.6 : 1)); }
+  ME.instanceMatrix.needsUpdate = true; ME.instanceColor.needsUpdate = true;
+  MF.count = fi; MB.instanceMatrix.needsUpdate""")
+s = s.replace("let MB,", "let ME, MB,") if "let MB," in s else s
 open("mahabharata-day2-3d.html", "w").write(s)
 print("ok")
