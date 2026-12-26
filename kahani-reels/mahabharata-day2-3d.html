@@ -90,7 +90,7 @@ body.cv #cv { display: block; } body.cv .band, body.cv #place, body.cv #placesub
 <script type="module">
 import * as THREE from "three";
 import * as BGU from "three/addons/utils/BufferGeometryUtils.js";
-const MV = false; const Q = new URLSearchParams(location.search), COVER = Q.has("cover"), CV = Q.has("cv"); if (CV) document.body.classList.add("cv");
+const MV = false, WE = false; const Q = new URLSearchParams(location.search), COVER = Q.has("cover"), CV = Q.has("cv"); if (CV) document.body.classList.add("cv");
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k, seg = (t, a, b) => clamp((t - a) / (b - a));
 const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, easeOut = k => 1 - Math.pow(1 - k, 3);
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -333,7 +333,7 @@ const bulge = front;
 function reinf(t) { return ease(seg(t, MEET, B(4))) * (1 - 0.6 * ease(seg(t, B(9), E(9)))); }
 function pincer(t) { return 0; }
 // the crane's wings close in on the arrow's flanks as the Pandavas win the day
-function wings(t) { return 0.8 * ease(seg(t, CON() + 0.2, CON() + 3.0)) + 0.12 * ease(seg(t, HIT_GADA() - 0.3, E(6) + 0.6)) + 0.15 * ease(seg(t, PUSH() - 0.3, E(8) + 1.2)); }
+function wings(t) { return 0.8 * ease(seg(t, WE ? 0.5 : CON() + 0.2, WE ? MEET + 0.1 : CON() + 3.0)) + 0.12 * ease(seg(t, HIT_GADA() - 0.3, E(6) + 0.6)) + 0.15 * ease(seg(t, PUSH() - 0.3, E(8) + 1.2)); }
 let BSF = null, WCN = {};
 // after the conch the whole Kaurava army leans in, the reserves close up behind both front lines
 function press(t) { return ease(seg(t, CON(), CON() + 2.4)) * (1 - 0.5 * ease(seg(t, PUSH() - 0.4, E(8) + 1))); }
@@ -357,7 +357,7 @@ function assignDeaths() {
     ["P", 600, 900, B(4), E(4) + 0.6, 0.45, 0.6],                            // Drona presses the right wing
     ["K", 600, 1080, HIT_GADA() - 0.1, E(6) + 0.4, 0.8, 0.85],                // Bhima smashes the Kalinga barb
     ["K", 240, 840, PUSH() - 0.2, E(8) + 0.6, 0.85, 0.9],                       // Arjuna's arrows clear the Kaurava front
-    ["P", 0, 360, CON() + 2.2, E(8), 0.4, 0.65], ["P", 720, 1080, CON() + 2.2, E(8), 0.4, 0.65], ["K", 0, 400, CON() + 2.2, E(8), 0.45, 0.65], ["K", 680, 1080, CON() + 2.2, E(8), 0.35, 0.6], // the wing fights
+    ["P", 0, 360, (WE ? MEET + 0.4 : CON() + 2.2), E(8), 0.4, 0.65], ["P", 720, 1080, (WE ? MEET + 0.4 : CON() + 2.2), E(8), 0.4, 0.65], ["K", 0, 400, (WE ? MEET + 0.4 : CON() + 2.2), E(8), 0.45, 0.65], ["K", 680, 1080, (WE ? MEET + 0.4 : CON() + 2.2), E(8), 0.35, 0.6], // the wing fights
     ["K", 0, 1080, MEET + 0.2, E(8), 0.15, 0.4], ["P", 0, 1080, MEET + 0.2, E(8), 0.12, 0.4]];
   for (const s of SOL) { if (s.kal) { const u = rnd(); if (u < 0.7) s.dieT = HIT_GADA() + 0.08 + rnd() * 0.3; else if (u < 0.88) s.dieT = HIT_GADA() + 0.5 + rnd() * (E(6) - HIT_GADA()); continue; } if (s.grp === 2) continue;
     for (const [a, x0, x1, t0, t1, ch, dep] of Z) { if (s.a !== a || s.x < x0 || s.x > x1) continue; const d = 1 - s.front; if (d > dep) continue;

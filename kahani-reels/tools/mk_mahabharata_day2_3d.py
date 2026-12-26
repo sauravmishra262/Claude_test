@@ -78,7 +78,7 @@ const bulge = front;
 function reinf(t) { return ease(seg(t, MEET, B(4))) * (1 - 0.6 * ease(seg(t, B(9), E(9)))); }
 function pincer(t) { return 0; }
 // the crane's wings close in on the arrow's flanks as the Pandavas win the day
-function wings(t) { return 0.8 * ease(seg(t, CON() + 0.2, CON() + 3.0)) + 0.12 * ease(seg(t, HIT_GADA() - 0.3, E(6) + 0.6)) + 0.15 * ease(seg(t, PUSH() - 0.3, E(8) + 1.2)); }
+function wings(t) { return 0.8 * ease(seg(t, WE ? 0.5 : CON() + 0.2, WE ? MEET + 0.1 : CON() + 3.0)) + 0.12 * ease(seg(t, HIT_GADA() - 0.3, E(6) + 0.6)) + 0.15 * ease(seg(t, PUSH() - 0.3, E(8) + 1.2)); }
 let BSF = null, WCN = {};
 // after the conch the whole Kaurava army leans in, the reserves close up behind both front lines
 function press(t) { return ease(seg(t, CON(), CON() + 2.4)) * (1 - 0.5 * ease(seg(t, PUSH() - 0.4, E(8) + 1))); }
@@ -103,7 +103,7 @@ RB("function assignDeaths()", "// heroes: path keys", r'''function assignDeaths(
     ["P", 600, 900, B(4), E(4) + 0.6, 0.45, 0.6],                            // Drona presses the right wing
     ["K", 600, 1080, HIT_GADA() - 0.1, E(6) + 0.4, 0.8, 0.85],                // Bhima smashes the Kalinga barb
     ["K", 240, 840, PUSH() - 0.2, E(8) + 0.6, 0.85, 0.9],                       // Arjuna's arrows clear the Kaurava front
-    ["P", 0, 360, CON() + 2.2, E(8), 0.4, 0.65], ["P", 720, 1080, CON() + 2.2, E(8), 0.4, 0.65], ["K", 0, 400, CON() + 2.2, E(8), 0.45, 0.65], ["K", 680, 1080, CON() + 2.2, E(8), 0.35, 0.6], // the wing fights
+    ["P", 0, 360, (WE ? MEET + 0.4 : CON() + 2.2), E(8), 0.4, 0.65], ["P", 720, 1080, (WE ? MEET + 0.4 : CON() + 2.2), E(8), 0.4, 0.65], ["K", 0, 400, (WE ? MEET + 0.4 : CON() + 2.2), E(8), 0.45, 0.65], ["K", 680, 1080, (WE ? MEET + 0.4 : CON() + 2.2), E(8), 0.35, 0.6], // the wing fights
     ["K", 0, 1080, MEET + 0.2, E(8), 0.15, 0.4], ["P", 0, 1080, MEET + 0.2, E(8), 0.12, 0.4]];
   for (const s of SOL) { if (s.kal) { const u = rnd(); if (u < 0.7) s.dieT = HIT_GADA() + 0.08 + rnd() * 0.3; else if (u < 0.88) s.dieT = HIT_GADA() + 0.5 + rnd() * (E(6) - HIT_GADA()); continue; } if (s.grp === 2) continue;
     for (const [a, x0, x1, t0, t1, ch, dep] of Z) { if (s.a !== a || s.x < x0 || s.x > x1) continue; const d = 1 - s.front; if (d > dep) continue;
@@ -250,8 +250,10 @@ R('  P: { col: ["#1f9c8a", "#198a7a", "#28ab98", "#147c6c", "#30b8a4"], light: "
 R('<div class="tag">महाभारत · पहला दिन</div><div class="l1" id="cvl1">भीष्म का पक्षी व्यूह</div><div class="l2" id="cvl2">पांडवों पर टूट पड़ा!</div>', '<div class="tag">महाभारत · दूसरा दिन</div><div class="l1" id="cvl1">भीष्म बनाम अर्जुन</div><div class="l2" id="cvl2">कौन पीछे हटा?</div>')
 R('<div class="red">24 लाख vs 15 लाख 😳</div><div class="bot" id="cvb"><b>कौरव</b> &nbsp;पक्षी व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;वज्र व्यूह</div>', '<div class="red">बाण व्यूह vs क्रौंच व्यूह 😳</div><div class="bot" id="cvb"><b>कौरव</b> &nbsp;बाण व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;क्रौंच व्यूह</div>')
 s = s.replace("__PAL__", PAL)
-s = s.replace('const Q = new URLSearchParams(location.search),', 'const MV = __MV__; const Q = new URLSearchParams(location.search),', 1)
-open("mahabharata-day2-3d-m.html", "w").write(s.replace("__MV__", "true"))
+s = s.replace('const Q = new URLSearchParams(location.search),', 'const MV = __MV__, WE = __WE__; const Q = new URLSearchParams(location.search),', 1)
+open("mahabharata-day2-3d-m.html", "w").write(s.replace("__MV__", "true").replace("__WE__", "false"))
+open("mahabharata-day2-3d-w.html", "w").write(s.replace("__MV__", "true").replace("__WE__", "true"))
+s = s.replace("__WE__", "false")
 s = s.replace("__MV__", "false")
 # orange Kauravas vs royal blue Pandavas (the Day 1 look-B colours), everywhere: armies, glows, tags, score bars
 import re as _re
