@@ -1,0 +1,17 @@
+<!-- Cover for the Hanuman 5-places v3 reel: Hanuman flies over the glowing India map with the new south-to-north gold route.
+     Map = a clean still of hanuman-places-v3.html (t=33.6); Hanuman drawn with lib/cutout.js. Shot: node shot.js hanuman-5places-v3 -->
+<link rel="stylesheet" href="v.css"><script src="fx.js"></script><script src="../../../lib/cutout.js"></script>
+<style>.tag2{font-size:64px;font-weight:800;padding:4px 28px 0;display:inline-block;background:#c4121f;color:#fff;border-radius:16px;border:5px solid #fff3c0;transform:rotate(-4deg);box-shadow:0 8px 0 #4a0710;margin-top:18px}</style>
+<div id="scene" class="abs" style="inset:0">
+<div class="abs" style="inset:0;background:url(img/hanuman-5places-v3-map.png) 0 0/1250px auto;background-position:-110px 330px;filter:saturate(1.3) brightness(1.1)"></div>
+<div class="scr godrays" style="left:-200px;top:700px;width:1500px;height:1500px;opacity:.45"></div>
+<div class="grade" style="background:linear-gradient(180deg,rgba(8,6,24,.9) 0%,rgba(8,6,24,.4) 26%,rgba(0,0,0,0) 36%)"></div>
+<canvas id="cv" width="1080" height="1920" class="abs" style="left:0;top:0;filter:drop-shadow(0 0 30px rgba(255,190,80,.9))"></canvas>
+<script>embers(50, 300, 700, 1000, 1500, '#ffe08a', 7, 5);</script>
+<div class="grade" style="background:radial-gradient(ellipse at 540px 1150px,rgba(0,0,0,0) 55%,rgba(10,0,20,.55) 100%)"></div>
+</div>
+<div class="hook" style="top:80px;text-align:center;left:0;right:0"><div class="name">हनुमान जी</div><div class="l1">कलियुग में भी ज़िंदा</div><div class="l2" style="font-size:84px">तो निशान कहाँ? 😳</div><br><div class="tag2">📍 5 जगहें</div></div>
+<script>
+const c = document.getElementById("cv").getContext("2d"); c.setTransform(2, 0, 0, 2, 0, 0);
+CUT.draw(c, "hanuman", 390, 700, 100, { t: 0.3, face: "smile", pose: "fly", rot: -0.25, look: -0.3, gada: true });
+</script>
