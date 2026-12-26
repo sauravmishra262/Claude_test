@@ -329,7 +329,7 @@ let BSF = null, WCN = {};
 // after the conch the whole Kaurava army leans in, the reserves close up behind both front lines
 function press(t) { return ease(seg(t, CON(), CON() + 2.4)) * (1 - 0.5 * ease(seg(t, PUSH() - 0.4, E(8) + 1))); }
 function solPos(s, t) { let x = s.x, y = s.y; const F = front(s.x, t), w = warAmt(t);
-  if (s.a === "K" && s.kal && KALT) { const ch = ease(seg(t, WD(5, 9) - 1.2, E(5) + 0.6)); if (ch > 0) { const [bx, by] = KALT(Math.min(t, E(5) + 0.6)); x = lerp(x, bx + 120 + (s.x - 850) * 0.75, ch); y = lerp(y, by - 80 + (s.y - 590) * 0.75, ch); }
+  if (s.a === "K" && s.kal && KALT) { const ch = ease(seg(t, WD(5, 9) - 1.2, E(5) + 0.6)); if (ch > 0) { const [bx, by] = KALT(Math.min(t, E(5) + 0.6)); x = lerp(x, bx + 40 + (s.x - 850) * 0.62, ch); y = lerp(y, by - 112 + (s.y - 590) * 0.62, ch); }
     const th = easeOut(seg(t, HIT_GADA(), HIT_GADA() + 0.45)); if (th > 0) { const [gx, gy] = KALT(HIT_GADA()), dx = x - gx, dy = y - gy - 40, r = Math.hypot(dx, dy) || 1; x += dx / r * 95 * th * (1 - 0.5 * clamp(r / 260)); y += dy / r * 95 * th * (1 - 0.5 * clamp(r / 260)); } }
   if (s.a === "K" && s.v !== undefined && BSF && t > HIT_SATYAKI() + 0.4) { const kk = ease(seg(t, HIT_SATYAKI() + 0.4, E(7) + 0.8)), b = BSF(t), ks = (b[1] - (y + advK(t) + 40)) / 430;
     if (ks >= -0.05 && ks <= kk) { const q = Math.max(0, ks), cx = b[0] + 150 * Math.sin(q * 2.4) * q, dx = x - cx; if (Math.abs(dx) < 30) x += Math.sign(dx || 1) * (30 - Math.abs(dx)) * clamp((kk - ks) * 6) * (1 - ease(seg(t, E(7) + 1.2, PUSH()))); } }
@@ -374,13 +374,13 @@ function setupHeroes() {
     ["yudhi", "P", "chariot", "युधिष्ठिर", [540, 1400], [1, 1]]];
   const F = {}; for (const d of D) F[d[0]] = hk(d[1], d[4]);
   // Bhima rides across to save Dhrishtadyumna, then stays on that wing and meets the Kalinga charge
-  const bhK = t => { const p0 = F.bhima(t), q = F.dhrishta(t); const k = ease(seg(t, WD(4, 7) - 0.2, E(4) + 0.4)); return [lerp(p0[0], q[0] - 40, k), lerp(p0[1], q[1] - 60, k) - 40 * ease(seg(t, HIT_GADA() - 0.3, HIT_GADA() + 0.3))]; };
+  const bhK = t => { const p0 = F.bhima(t), q = F.dhrishta(t); const k = ease(seg(t, WD(4, 7) - 0.2, E(4) + 0.4)); const o = ease(seg(t, B(5) - 0.2, WD(5, 9))) * (1 - ease(seg(t, E(6) + 0.3, E(6) + 2))); return [lerp(p0[0], q[0] - 40, k) + 120 * o, lerp(p0[1], q[1] - 60, k) - 30 * o - 40 * ease(seg(t, HIT_GADA() - 0.3, HIT_GADA() + 0.3))]; };
   // Bhishma's charioteer falls: the horses bolt and carry his chariot right out of the fight
   const bsK = t => { const p = F.bhishma(t), k = ease(seg(t, HIT_SATYAKI() + 0.4, E(7) + 0.8)); return [p[0] + 150 * Math.sin(k * 2.4) * k, p[1] - 430 * k]; };
   const SHOW = { bhishma: t => (t > B(2) - 0.3 && t < E(3) + 0.3) || (t > B(7) - 0.2 && t < E(7) + 0.4), arjuna: t => (t > B(2) - 0.3 && t < E(3) + 0.3) || (t > B(8) - 0.2 && t < E(8) + 0.4),
     drona: t => t > B(4) - 0.3 && t < E(4) + 0.3, dhrishta: t => t > B(4) - 0.3 && t < E(4) + 0.3, bhima: t => t > WD(4, 7) - 0.3 && t < E(6) + 0.4,
     shrutayu: t => t > B(5) - 0.3 && t < E(6) + 0.4, satyaki: t => t > B(7) - 0.3 && t < E(7) + 0.3 };
-  const MOVE = { bhima: bhK, bhishma: bsK, shrutayu: t => { const p0 = F.shrutayu(t), q = bhK(t), k = ease(seg(t, WD(5, 5), E(5) + 0.2)); return [lerp(p0[0], q[0] + 110, k * 0.9), lerp(p0[1], q[1] - 95, k * 0.9)]; } };
+  const MOVE = { bhima: bhK, bhishma: bsK, shrutayu: t => { const p0 = F.shrutayu(t), q = bhK(t), k = ease(seg(t, WD(5, 5), E(5) + 0.2)); return [lerp(p0[0], q[0] + 30, k), lerp(p0[1], q[1] - 34, k)]; } };
   const DIE = { shrutayu: () => WD(6, 4) }; KALT = bhK; BSF = F.bhishma;
   HEROES = D.map(d => ({ id: d[0], a: d[1], kind: d[2], nm: d[3], lab: d[5], big: d[6] || 1, at: MOVE[d[0]] || F[d[0]], show: SHOW[d[0]] || (t => false), dieT: DIE[d[0]] }));
 }
