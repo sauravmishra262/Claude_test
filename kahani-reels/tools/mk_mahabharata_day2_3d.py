@@ -252,7 +252,7 @@ R('<div class="red">24 लाख vs 15 लाख 😳</div><div class="bot" id="
 s = s.replace("__PAL__", PAL)
 s = s.replace('const Q = new URLSearchParams(location.search),', 'const MV = __MV__, WE = __WE__; const Q = new URLSearchParams(location.search),', 1)
 open("mahabharata-day2-3d-m.html", "w").write(s.replace("__MV__", "true").replace("__WE__", "false"))
-open("mahabharata-day2-3d-w.html", "w").write(s.replace("__MV__", "true").replace("__WE__", "true"))
+open("mahabharata-day2-3d-w.html", "w").write(s.replace("__MV__", "true").replace("__WE__", "true").replace('id="cvl1">भीष्म बनाम अर्जुन', 'id="cvl1">क्रौंच के पंखों ने').replace('id="cvl2">कौन पीछे हटा?', 'id="cvl2">बाण व्यूह को घेरा!').replace('<div class="red">बाण व्यूह vs क्रौंच व्यूह 😳', '<div class="red">23 लाख vs 14 लाख 😳'))
 s = s.replace("__WE__", "false")
 s = s.replace("__MV__", "false")
 # orange Kauravas vs royal blue Pandavas (the Day 1 look-B colours), everywhere: armies, glows, tags, score bars
