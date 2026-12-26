@@ -177,7 +177,11 @@ R("const ta = COVER ? 1 : clamp((3.0 - t) / 0.3);\n  if (ta > 0) { const A = PJ(
   "const tp = COVER ? 1 : clamp((t - WD(0, 9)) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), tk = COVER ? 1 : clamp((t - B(1) - 0.1) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), ta = Math.max(tp, tk);\n  if (ta > 0) { const A = PJ(540, 470, 20), P = PJ(540, 1300 + retreat(t), 20);")
 # extra drawing: elephants, crane glow, the day-3 teaser
 R("// ---------- render ----------", r'''const eleFall = e => HIT_GADA() + 0.15 + e.fall * (E(6) - HIT_GADA() + 0.3);
-function fxExtra(t) { if (!KALT) return;
+function dustFront(t) { const w = warAmt(t); if (w <= 0) return; g.save();
+  for (let i = 0; i < 26; i++) { const u = i / 25, x = 130 + u * 820, yk = KF0() + advK(t) + front(x, t) - 360 * Math.max(0, Math.abs(x - 540) / 420 - 0.12) * (1 - 0.5 * wings(t)), dr = Math.sin(t * 0.35 + i * 1.7);
+    const [sx, sy, k] = PJ(x + dr * 18, yk + 10, 14 + 10 * (0.5 + 0.5 * Math.sin(t * 0.5 + i))), r = (55 + 30 * Math.sin(i * 2.3 + t * 0.2)) * k;
+    const gr = g.createRadialGradient(sx, sy, 0, sx, sy, r); gr.addColorStop(0, `rgba(226,196,150,${0.22 * w})`); gr.addColorStop(1, "rgba(226,196,150,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill(); } g.restore(); }
+function fxExtra(t) { dustFront(t); if (!KALT) return;
   const G0 = HIT_GADA(), u = (t - G0) / 0.9; if (u > 0 && u < 1) { const [gx, gy] = KALT(G0), [sx, sy, k] = PJ(gx, gy - 40, 2), r = (20 + 230 * easeOut(u)) * k;
     g.fillStyle = `rgba(214,180,128,${0.5 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.fill();
     g.strokeStyle = `rgba(255,236,190,${0.95 * (1 - u)})`; g.lineWidth = 6 * (1 - u) + 1.5; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.stroke(); }
@@ -226,6 +230,11 @@ R("  MF.count = fi; MB.instanceMatrix.needsUpdate", """  for (let i = 0; i < ELE
   MF.count = fi; MB.instanceMatrix.needsUpdate""")
 s = s.replace("let MB,", "let ME, MB,") if "let MB," in s else s
 s = s.replace("ARMY[s.a].col[s.v % 5]", "COL(s)").replace("const KALC = [\"#c9c6c0\", \"#b5b2ac\", \"#d6d3cd\", \"#aaa7a1\", \"#c0bdb7\"], COL = s => s.kal ? KALC[s.v % 5] : COL(s);", "const KALC = [\"#c9c6c0\", \"#b5b2ac\", \"#d6d3cd\", \"#aaa7a1\", \"#c0bdb7\"], COL = s => s.kal ? KALC[s.v % 5] : ARMY[s.a].col[s.v % 5];")
-R("  const K = [[0, [540, 950, 1.0]], [DURATION, [540, 955, 1.03]]];", "  const K = [[0, [540, 925, 0.8]], [MEET + 0.2, [540, 935, 0.84]], [B(2) - 0.2, [540, 940, 0.85]], [B(2) + 1.2, [540, 955, 0.95]], [E(3) - 0.1, [540, 955, 0.96]], [B(4) + 1.0, [630, 950, 0.93]], [E(4), [640, 945, 0.94]], [B(5) + 1.0, [740, 880, 0.94]], [E(6) - 0.1, [740, 880, 0.96]], [B(7) + 0.7, [560, 870, 0.9]], [E(7) + 0.4, [560, 840, 0.9]], [B(8) + 0.6, [540, 920, 0.84]], [WD(9, 6) - 0.2, [540, 930, 0.83]], [WD(9, 6) + 1.2, [540, 640, 0.86]], [DURATION + 1, [540, 640, 0.87]]];")
+R("  const K = [[0, [540, 950, 1.0]], [DURATION, [540, 955, 1.03]]];", "  const BM = HEROES.find(h => h.id === \"bhima\").at(E(5)); const K = [[0, [540, 925, 0.8]], [MEET + 0.2, [540, 935, 0.84]], [B(2) - 0.2, [540, 940, 0.85]], [B(2) + 1.2, [540, 955, 0.95]], [E(3) - 0.1, [540, 955, 0.96]], [B(4) + 1.0, [630, 950, 0.93]], [E(4), [640, 945, 0.94]], [B(5) + 1.0, [BM[0] - 50, BM[1] - 30, 1.02]], [E(6) - 0.1, [BM[0] - 50, BM[1] - 30, 1.04]], [B(7) + 0.7, [560, 870, 0.9]], [E(7) + 0.4, [560, 840, 0.9]], [B(8) + 0.6, [540, 920, 0.84]], [WD(9, 6) - 0.2, [540, 930, 0.83]], [WD(9, 6) + 1.2, [540, 640, 0.86]], [DURATION + 1, [540, 640, 0.87]]];")
+# ---- cinematic camera: tilt + yaw vary over time
+R("function camSet(cx, cy, z) { const d = 2450 / z; CAM.position.set(cx, d * Math.cos(TILT), cy + d * Math.sin(TILT)); CAM.lookAt(cx, 0, cy); CAM.updateMatrixWorld(); }",
+  "let CT = TILT, CY = 0; function camSet(cx, cy, z, t) { if (t !== undefined) { CT = tiltAt(t); CY = yawAt(t); SQ = Math.cos(CT); } const d = 2450 / z; CAM.position.set(cx + d * Math.sin(CT) * Math.sin(CY), d * Math.cos(CT), cy + d * Math.sin(CT) * Math.cos(CY)); CAM.lookAt(cx, 0, cy); CAM.updateMatrixWorld(); }\nconst TQ = +(Q.get(\"tilt\") || 0), YQ = +(Q.get(\"yaw\") || 0); const CK = () => [[0, 0.6, 0], [E(1) - 0.2, 0.62, 0], [B(2) + 1.4, 0.95, 0.3], [E(3), 1.0, 0.12], [B(4) + 1.2, 0.95, -0.3], [E(4), 0.95, -0.22], [B(5) + 1.0, 1.02, 0.38], [E(6), 1.05, 0.3], [B(7) + 0.8, 0.88, -0.22], [E(7) + 0.4, 0.86, -0.16], [B(8) + 0.8, 0.98, 0.18], [B(9) + 1.0, 0.9, 0.08], [WD(9, 6) - 0.3, 0.62, 0], [99, 0.6, 0]];\nfunction camK(t, j) { const K = CK(); if (t <= K[0][0]) return K[0][j]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) return lerp(K[i - 1][j], K[i][j], ease(seg(t, K[i - 1][0], K[i][0]))); return K[K.length - 1][j]; }\nfunction tiltAt(t) { return TQ || (COVER ? TILT : camK(t, 1)); } function yawAt(t) { return YQ || (COVER ? 0 : camK(t, 2)); }")
+R("  camSet(cx, cy, z);", "  camSet(cx, cy, z, t);")
+R("const SQ = Math.cos(TILT);", "let SQ = Math.cos(TILT);")
 open("mahabharata-day2-3d.html", "w").write(s)
 print("ok")
