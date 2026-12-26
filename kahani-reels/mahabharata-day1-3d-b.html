@@ -64,7 +64,7 @@ body { background: #000; }
 #br i:nth-child(3) { left: 0; bottom: 0; border-left-width: 1.5px; border-bottom-width: 1.5px; } #br i:nth-child(4) { right: 0; bottom: 0; border-right-width: 1.5px; border-bottom-width: 1.5px; }
 /* ?cv=1: reel cover (full-bleed 3D scene, text in the top) */
 #cv { display: none; position: absolute; inset: 0; pointer-events: none; text-align: center; }
-body.cv #cv { display: block; } body.cv .band, body.cv #place, body.cv #placesub, body.cv #day, body.cv #rec, body.cv .army, body.cv #est, body.cv #bot, body.cv #br { display: none; }
+body.cv #cv { display: block; } body.cv .band, body.cv #place, body.cv #placesub, body.cv #day, body.cv #rec, body.cv .army, body.cv #est, body.cv #bot, body.cv #br, body.cv #tug { display: none; }
 #cv .shade { position: absolute; left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.55) 65%, rgba(0,0,0,0)); }
 #cv .shade2 { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(0deg, rgba(0,0,0,.8), rgba(0,0,0,0)); }
 #cv .tag { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); white-space: nowrap; padding: 6px 20px 1px; font-size: 27px; font-weight: 800; color: #3a0e06; background: linear-gradient(#fff1b0, #f2b23a 60%, #c98a1c); border-radius: 8px; box-shadow: 0 3px 0 #5a2a08, 0 0 22px rgba(255,200,80,.5); }
@@ -91,8 +91,8 @@ body.cv #cv { display: block; } body.cv .band, body.cv #place, body.cv #placesub
 </style></head>
 <body><div id="stage"><canvas id="gl"></canvas><canvas id="out" width="1080" height="1920"></canvas>
 <div id="ov">
-  <div id="cv"><div class="shade"></div><div class="shade2"></div><div class="tag">महाभारत · पहला दिन</div><div class="l1" id="cvl1">भीष्म का पक्षी व्यूह</div><div class="l2" id="cvl2">पांडवों पर टूट पड़ा!</div>
-    <div class="red">24 लाख vs 15 लाख 😳</div><div class="bot" id="cvb"><b>कौरव</b> &nbsp;पक्षी व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;वज्र व्यूह</div></div>
+  <div id="cv"><div class="shade"></div><div class="shade2"></div><div class="tag">महाभारत · पहला दिन</div><div class="l1" id="cvl1">पंख फैलाकर टूटे</div><div class="l2" id="cvl2">24 लाख कौरव! ⚔️</div>
+    <div class="red">भीष्म बनाम अभिमन्यु 😳</div><div class="bot" id="cvb"><b>कौरव</b> &nbsp;पक्षी व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;वज्र व्यूह</div></div>
   <div id="br"><i></i><i></i><i></i><i></i></div>
   <div class="band" id="topb"><div class="edge"></div></div><div class="band" id="botb"><div class="edge"></div></div>
   <div id="place">महाभारत</div><div id="placesub">कुरुक्षेत्र · भीष्म पर्व</div><div id="day">पहला दिन</div><div id="rec"><i></i><span id="clk">06:00</span></div>
