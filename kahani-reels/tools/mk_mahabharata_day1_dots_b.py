@@ -66,6 +66,17 @@ R("function state(t) { const S = state0(t);", """function wingXY(x, y, k) { cons
 function state(t) { const S = state0(t);
   S.wk = ease(seg(t, NWD(1, 6), NB(2) + 0.6)) * (1 - 0.25 * ease(seg(t, NB(4), NB(4) + 1.5))) * (1 - ease(seg(t, NB(8), NB(8) + 2.2)));""")
 R("const al = COVER ? [1, 1, 0] : [seg(t, 0.3, 0.9) *", "const al = COVER ? [1, 1, 0] : [(1 - (S.wk || 0)) * seg(t, 0.3, 0.9) *")
+# cover (?cover=1) for the second channel: the wings closing on the Vajra, Bhishma diving in
+R("function coverState() { const s = state(0); return Object.assign(s, { t: 0, land: 1, form: 1, dive: 0, hit: 0, war: 0,", "function coverState() { const s = state(0); return Object.assign(s, { t: 0, land: 1, form: 1, dive: 0.3, hit: 0, war: 0.7, wk: 0.8, ret: 0,")
+R("bz: 312 }); }", "bz: 362 }); }")
+R("const al = COVER ? [1, 1, 0] :", "const al = COVER ? [0, 1, 0] :")
+i = s.index("function coverText(P) {"); j = s.index("window.render = render;", i)
+s = s[:i] + """function coverText(P) { document.getElementById("stage").classList.add("cover");
+  let h = `<div class="cv1">24 LAKH VS 15 LAKH · BHISHMA'S FIRST ATTACK</div><div class="cv2">MAHABHARATA · DAY 1</div><div class="cv3">पक्षी के पंखों ने पांडवों को घेरा!</div>`;
+  const wl = wingXY(40, 105, 0.8), wr = wingXY(500, 105, 0.8);
+  for (const [n, x, y, dx, dy] of [["Kaurava Wing", wl[0], wl[1], 0, -40], ["Kaurava Wing", wr[0], wr[1], -40, -40], ["Senapati Bhishma", 270, 362, 78, 12], ["Bhima", 270, 398, -60, 22], ["Krishna & Arjun", 270, 452, 76, 10], ["Pandava Army", 270, 720, -48, 10]]) { const p = P(x, y); h += `<div class="lab" style="left:${p[0] + dx}px;top:${p[1] + dy}px">${n}</div>`; }
+  h += `<div class="cv4">Day 1: Bhishma Broke the Pandava Lines — and a 16-Year-Old Struck Back</div><div class="cv5">महाभारत</div>`; ov.innerHTML = h; }
+""" + s[j:]
 # Pandavas pull back to their camp at sunset
 R("    if (S.crane > 0) { const k = ease(clamp(S.crane * 1.5 - c1 * 0.5));", "    if (S.ret > 0) y += 70 * S.ret * (0.6 + 0.4 * c1);\n    if (S.crane > 0) { const k = ease(clamp(S.crane * 1.5 - c1 * 0.5));")
 R("const H = heroes(S); for (const e of H) {", "const H = heroes(S); for (const e of H) if (e.side === \"p\" && S.ret > 0 && e.id !== \"ar\") e.y += 70 * S.ret; for (const e of H) {")

@@ -209,7 +209,7 @@ function render(t) {
     const p = P(x, y); if (p[0] < -4 || p[0] > 544 || p[1] < -4 || p[1] > 964) continue;
     pb[(c2 * 4.999) | 0].rect(p[0] * 2, p[1] * 2, dot, dot); }
   { OUTL = OUTL || [outline([MH, MB, MT, MW], [255, 205, 120]), outline([MV], [255, 222, 140]), outline([MC], [255, 222, 140])]; // gold line round each army (owner: cover and reel)
-    const al = COVER ? [1, 1, 0] : [(1 - (S.wk || 0)) * seg(t, 0.3, 0.9) * (1 - 0.75 * S.dive * (1 - S.back)), seg(S.form, 0.85, 1) * (1 - S.hit) * (1 - S.broken) * (1 - S.crane) * (1 - (S.ret || 0)), seg(S.crane, 0.75, 1)];
+    const al = COVER ? [0, 1, 0] : [(1 - (S.wk || 0)) * seg(t, 0.3, 0.9) * (1 - 0.75 * S.dive * (1 - S.back)), seg(S.form, 0.85, 1) * (1 - S.hit) * (1 - S.broken) * (1 - S.crane) * (1 - (S.ret || 0)), seg(S.crane, 0.75, 1)];
     g.save(); g.setTransform(2 * z, 0, 0, 2 * z, 2 * (270 - cx * z), 2 * (OY - cy * z)); g.shadowColor = "rgba(255,190,90,.9)"; g.shadowBlur = 12;
     OUTL.forEach((o, i) => { if (al[i] > 0.01) { g.globalAlpha = al[i]; g.drawImage(o, FX0, FY0, FW, FH); } }); g.restore(); }
   g.save(); if (S.crane > 0.3) { g.shadowColor = "rgba(255,210,120,.9)"; g.shadowBlur = 10 * S.crane; }
@@ -256,11 +256,12 @@ function caption(t) { const i = TL.paras.findIndex(p => t >= p.start - 0.05 && t
   let s = TL.paras[i].text; for (const k of KEY) s = s.split(k).join(`\u0001${k}\u0002`); s = s.replace(/\u0001/g, "<b>").replace(/\u0002/g, "</b>");
   const a = Math.min(seg(t, TL.paras[i].start - 0.05, TL.paras[i].start + 0.12), 1 - seg(t, TL.paras[i].end, TL.paras[i].end + 0.2)); return `<div class="cap" style="opacity:${a}">${s}</div>`; }
 // cover: both armies drawn up, before the battle, from the same page
-function coverState() { const s = state(0); return Object.assign(s, { t: 0, land: 1, form: 1, dive: 0, hit: 0, war: 0, ab: -1, crane: 0, broken: 0, sunset: 0, night: 0, bz: 312 }); }
+function coverState() { const s = state(0); return Object.assign(s, { t: 0, land: 1, form: 1, dive: 0.3, hit: 0, war: 0.7, wk: 0.8, ret: 0, ab: -1, crane: 0, broken: 0, sunset: 0, night: 0, bz: 362 }); }
 function coverText(P) { document.getElementById("stage").classList.add("cover");
-  let h = `<div class="cv1">PAKSHI VYUHA VS VAJRA VYUHA · BHISHMA'S FIRST STRIKE</div><div class="cv2">MAHABHARATA · DAY 1 · PART 1</div><div class="cv3">भीष्म का पक्षी व्यूह बनाम पांडवों का वज्र!</div>`;
-  for (const [n, x, y, dx, dy] of [["Pakshi Vyuha", 75, 80, 0, 0], ["Senapati Bhishma", 270, 312, 78, 12], ["Duryodhan", 270, 165, 62, 10], ["Guru Drona", 270, 42, 62, 10], ["Bhima (tip)", 270, 398, -64, 10], ["Krishna & Arjun", 270, 452, 76, 10], ["Vajra Vyuha", 400, 700, 0, 0]]) { const p = P(x, y); h += `<div class="lab" style="left:${p[0] + dx}px;top:${p[1] + dy}px">${n}</div>`; }
-  h += `<div class="cv4">The Iron Bird Swooped on Day 1 — and a 16-Year-Old Cut Bhishma's Flag</div><div class="cv5">महाभारत</div>`; ov.innerHTML = h; }
+  let h = `<div class="cv1">24 LAKH VS 15 LAKH · BHISHMA'S FIRST ATTACK</div><div class="cv2">MAHABHARATA · DAY 1</div><div class="cv3">पक्षी के पंखों ने पांडवों को घेरा!</div>`;
+  const wl = wingXY(40, 105, 0.8), wr = wingXY(500, 105, 0.8);
+  for (const [n, x, y, dx, dy] of [["Kaurava Wing", wl[0], wl[1], 0, -40], ["Kaurava Wing", wr[0], wr[1], -40, -40], ["Senapati Bhishma", 270, 362, 78, 12], ["Bhima", 270, 398, -60, 22], ["Krishna & Arjun", 270, 452, 76, 10], ["Pandava Army", 270, 720, -48, 10]]) { const p = P(x, y); h += `<div class="lab" style="left:${p[0] + dx}px;top:${p[1] + dy}px">${n}</div>`; }
+  h += `<div class="cv4">Day 1: Bhishma Broke the Pandava Lines — and a 16-Year-Old Struck Back</div><div class="cv5">महाभारत</div>`; ov.innerHTML = h; }
 window.render = render; window.READY = Promise.all([READY_TL, document.fonts.ready]);
 window.SFX = { get hits() { return [0.02, WD(4, 8) + 0.4, NWD(1, 0), NWD(1, 10), NWD(5, 9), NWD(6, 8), NWD(7, 10)]; } };
 </script></body></html>
