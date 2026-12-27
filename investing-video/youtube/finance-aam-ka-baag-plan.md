@@ -101,7 +101,7 @@ All 62 prompts, copy-paste ready in the Gita format (one complete prompt per ima
 3. आम का बाग़ ख़रीदा, फिर ओले गिरे… | Business Story in Hindi
 
 **Layout (1280×720), following what worked:**
-- **Top: a yellow brush-stroke banner** with "**₹1.5 करोड़** का बाग़" (the amount in red, the rest in black). Below it, a **red banner** with "**बर्बाद या मालामाल?**" in white with a black outline. The question must be one you can only answer by watching.
+- **Top: a yellow brush-stroke banner** with "**₹1.5 करोड़** का आम का बाग़" (the amount in red, the rest in black). Below it, a **red banner** with "**बर्बाद या मालामाल?**" in white with a black outline. The question must be one you can only answer by watching.
 - **Left (35%): DINESH**, big, chest up, a slight knowing smile, holding up a mango **cut in half**: scarred skin outside, glowing golden inside. This is our "cutaway ship": the secret of the story in one picture.
 - **Right (65%):** the orchard split by weather: a dark storm and hail on the far right, golden sunlight in the middle, the ground covered with green mangoes and white hailstones, crates of golden mangoes in front.
 - A **yellow curved arrow** from the hailstones to the cut mango.

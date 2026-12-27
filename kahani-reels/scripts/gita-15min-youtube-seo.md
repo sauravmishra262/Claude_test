@@ -89,3 +89,87 @@ Note: This video is a simple retelling of the Bhagavad Gita for learning and dev
 
 ## Tags
 भगवद गीता, पूरी भगवद गीता, भगवद गीता हिंदी, गीता सार, गीता के 18 अध्याय, श्रीमद्भगवद्गीता, गीता ज्ञान, कृष्ण अर्जुन संवाद, कर्मण्येवाधिकारस्ते, यदा यदा हि धर्मस्य, विराट रूप, कर्म योग, bhagavad gita in hindi, bhagavad gita full, gita saar, gita 18 chapters, complete bhagavad gita, krishna arjun, krishna updesh, geeta gyan, bhagwat geeta, shrimad bhagavad gita, mahabharat, kurukshetra, karma yoga, gita in 15 minutes
+
+## English thumbnail
+`out/thumbnails/gita15-thumb-g-english.png` (source `tools/thumbnails/gita15/g-en.html`).
+
+## English title
+The Complete Bhagavad Gita in 14 Minutes | All 18 Chapters | Krishna's Answer to Every Struggle
+
+## English description
+
+The complete Bhagavad Gita in 14 minutes: all 18 chapters explained in simple words. The essence of the Shrimad Bhagavad Gita, the dialogue of Krishna and Arjuna, and the meaning of its most famous shlokas. 🙏
+
+Just before the Kurukshetra war began, the greatest archer in the world, Arjuna, saw his own grandsire, his teacher and his cousins standing against him. He trembled, put down his bow and sat down in tears on his chariot. The wisdom his charioteer, Lord Krishna, gave him then is the Bhagavad Gita: 700 verses, 18 chapters, and the answer to one question. It is part of the Bhishma Parva of the Mahabharata, and Sanjaya, seeing it with divine sight, narrated it to the blind king Dhritarashtra in Hastinapur.
+
+In this video:
+✅ Why the soul is eternal, and the real meaning of "Karmanye vadhikaraste"
+✅ Karma yoga, jnana yoga, meditation and bhakti, with everyday examples
+✅ "Yada yada hi dharmasya": why God comes in every age
+✅ The Vishwaroop, the cosmic form that Arjuna and Sanjaya saw
+✅ Sattva, rajas and tamas: the three gunas that run your life every day
+✅ And the last line, for which the whole Gita was spoken
+
+Fear before an exam, stress at work, trouble in relationships or a restless mind: the Gita's lessons are as true today as they were 5,000 years ago.
+
+⏱️ Chapters
+0:00 The greatest wisdom in the world
+0:34 Dhritarashtra and Sanjaya
+0:53 Chapter 1: Arjuna's grief
+1:51 Chapter 2: Knowledge of the soul (Karmanye vadhikaraste)
+2:47 Chapter 3: Karma yoga
+3:33 Chapter 4: Knowledge and the avatar (Yada yada hi dharmasya)
+4:21 Chapter 5: Renunciation or action?
+4:59 Chapter 6: Conquering the mind
+5:45 Chapter 7: Everything is in me
+6:16 Chapter 8: The final moment
+6:50 Chapter 9: The most secret knowledge (Patram pushpam phalam toyam)
+7:27 Chapter 10: Divine glories
+8:08 Chapter 11: The cosmic form
+8:59 Chapter 12: Devotion
+9:31 Chapter 13: The field and the farmer
+9:58 Chapter 14: The three gunas
+10:44 Chapter 15: The upside-down tree
+11:13 Chapter 16: Two kinds of people
+11:51 Chapter 17: Faith
+12:32 Chapter 18: Liberation
+13:12 Arjuna's last words
+
+📖 18 chapters, one line each
+1. Arjuna Vishada Yoga: Arjuna's fear and grief at seeing his own family across the field.
+2. Sankhya Yoga: the soul is never born and never dies. Do your work and let go of the results.
+3. Karma Yoga: no one can stay without action even for a moment. Work done for all is a yajna.
+4. Jnana Karma Sannyasa Yoga: whenever dharma declines, God comes.
+5. Karma Sannyasa Yoga: like a lotus leaf, live in the world without the world living in you.
+6. Dhyana Yoga: the mind is your best friend and your worst enemy. Practice and detachment calm it.
+7. Jnana Vijnana Yoga: the whole world rests in God like pearls on a thread.
+8. Akshara Brahma Yoga: in the final moment you remember what you remembered all your life.
+9. Raja Vidya Raja Guhya Yoga: a leaf, a flower, a fruit or water offered with love, God accepts.
+10. Vibhuti Yoga: wherever something is at its peak, there is Krishna's power.
+11. Vishwaroopa Darshana Yoga: a form as bright as a thousand suns. "Kalo'smi", I am Time.
+12. Bhakti Yoga: one who hates no one and stays the same in joy and sorrow is dear to God.
+13. Kshetra Kshetrajna Yoga: the body is the field, the soul is its farmer.
+14. Gunatraya Vibhaga Yoga: sattva, rajas and tamas, and going beyond them.
+15. Purushottama Yoga: roots above, branches below, the upside-down tree of the world.
+16. Daivasura Sampad Vibhaga Yoga: the three gates of hell, desire, anger and greed.
+17. Shraddhatraya Vibhaga Yoga: as your faith, so you are. Food and charity are of three kinds too.
+18. Moksha Sannyasa Yoga: "Sarva dharman parityajya", leave everything and take refuge in me.
+
+🪔 Key shlokas in the video
+Karmanye vadhikaraste ma phaleshu kadachana (2.47)
+Yada yada hi dharmasya glanir bhavati bharata (4.7)
+Patram pushpam phalam toyam (9.26)
+Sarva dharman parityajya mam ekam sharanam vraja (18.66)
+Nashto mohah smritir labdha (18.73)
+
+💬 Which chapter of the Gita touched your heart the most? Write its number in the comments.
+🔔 Subscribe and press the bell for more stories from the Mahabharata, the Ramayana and Indian mythology.
+📤 Share this video with someone who needs the Gita today.
+
+Narration in Hindi with English subtitles (turn on CC).
+
+Also searched as: Bhagavad Gita summary, Bhagavad Gita explained, Bhagavad Gita all 18 chapters, Bhagavad Gita in English subtitles, Gita saar, Krishna Arjuna dialogue, karma yoga explained, Bhagavad Gita for beginners, Bhagavad Gita lessons for life.
+
+Note: This video is a simple retelling of the Bhagavad Gita for learning and devotion. Visuals are artistic illustrations.
+
+#BhagavadGita #Krishna #GitaSaar #KarmaYoga #Mahabharata #Spirituality #IndianMythology
