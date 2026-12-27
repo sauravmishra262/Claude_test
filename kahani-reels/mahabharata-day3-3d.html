@@ -397,7 +397,7 @@ function setupHeroes() {
   const K0 = WD(7, 10), K1 = WD(8, 3), BK = t => F.bhishma(t);
   KRI = t => { const A = F.arjuna(t), Bh = BK(t), k = 0.72 * ease(seg(t, K0 + 0.15, K1)), back = ease(seg(t, WD(8, 5), WD(8, 9) + 0.3)), kk = k * (1 - back); return [lerp(A[0], Bh[0], kk), lerp(A[1] - 20, Bh[1] + 40, kk), kk]; };
   const arK = t => { const A = F.arjuna(t), c = ease(seg(t, WD(7, 14), K1)) * (1 - ease(seg(t, WD(8, 5), WD(8, 9) + 0.3))), q = KRI(Math.min(t, K1)); return [lerp(A[0], q[0] - 30, c), lerp(A[1], q[1] + 34, c)]; };
-  const SHOW = { bhishma: t => t < B(1) + 0.2 || (t > WD(5, 8) + 0.6 && t < E(6) + 0.3), duryo: t => (t > HIT_SATYAKI() - 0.1 && t < E(4) + 0.2) || (t > B(5) - 0.2 && t < WD(5, 8) + 0.6),
+  const SHOW = { bhishma: t => t < B(1) + 0.2 || (t > WD(5, 8) + 0.6 && t < E(6) + 0.3), duryo: t => (t > B(3) + 0.3 && t < E(4) + 0.2) || (t > B(5) - 0.2 && t < WD(5, 8) + 0.6),
     bhima: t => (t > WD(1, 7) - 0.1 && t < WD(1, 9) - 0.1) || (t > B(3) - 0.2 && t < HIT_SATYAKI() - 0.1), arjuna: t => (t > WD(1, 9) - 0.1 && t < E(1) + 0.4) || (t > WD(8, 0) - 0.2 && t < E(8) + 0.4) };
   const MOVE = { duryo: duK, arjuna: arK };
   HEROES = D.map(d => ({ id: d[0], a: d[1], kind: d[2], nm: d[3], lab: d[5], big: d[6] || 1, at: MOVE[d[0]] || F[d[0]], show: SHOW[d[0]] || (t => false) }));
