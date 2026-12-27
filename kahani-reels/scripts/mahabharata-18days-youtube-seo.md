@@ -1,11 +1,16 @@
 # Mahabharata 18 days (18:24): YouTube titles, description, tags
 
-Thumbnail: `out/thumbnails/maha18-thumb-a.png` (source `tools/thumbnails/maha18/a.html`, image `assets/mahabharata/ai/04.jpg`).
+Thumbnails (sources `tools/thumbnails/maha18/a–d.html`): `maha18-thumb-a.png` (Krishna's chakra vs Bhishma, "40 लाख में से बचे सिर्फ़ 10!"), `-b` (Karna's wheel, "कर्ण बनाम अर्जुन / असली विजेता कौन?"), `-c` (bed of arrows, "भीष्म ने अपनी हार का राज़ क्यों बताया?"), `-d` (Chakravyuh drawn in sand, "चक्रव्यूह का रहस्य").
 
 ## Title options
 1. महाभारत का पूरा युद्ध: 18 दिन, 40 लाख योद्धा, बचे सिर्फ़ 10 | Mahabharat Full War in Hindi
 2. कुरुक्षेत्र के 18 दिन: हर दिन क्या हुआ? | महाभारत युद्ध की पूरी कहानी | Mahabharat Yudh
 3. 40 लाख में से बचे सिर्फ़ 10! | महाभारत युद्ध के 18 दिन | Kurukshetra War Explained in Hindi
+4. कर्ण या अर्जुन, असली विजेता कौन? | महाभारत युद्ध के 18 दिन | Mahabharat Full Story in Hindi
+5. भीष्म, द्रोण, कर्ण: एक-एक करके कैसे गिरे? | कुरुक्षेत्र युद्ध के 18 दिन | Mahabharat Yudh
+6. महाभारत युद्ध का हर दिन, हर व्यूह, हर योद्धा | 18 Days of Kurukshetra in Hindi
+7. चक्रव्यूह से गदा युद्ध तक: महाभारत के 18 दिन की पूरी कहानी | Mahabharat War Explained
+8. दुनिया का सबसे बड़ा युद्ध 18 मिनट में | पूरी महाभारत की लड़ाई | Mahabharat in Hindi
 
 ## Description
 
