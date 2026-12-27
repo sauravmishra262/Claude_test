@@ -18,7 +18,7 @@
     -webkit-text-stroke: 1.2px rgba(20,10,4,.9); paint-order: stroke fill; text-shadow: 0 3px 10px rgba(0,0,0,.85); }
   .cap b { color: #ffd23a; font-weight: 800; }
 </style></head><body>
-<div id="stage"><canvas id="gl" width="1080" height="1920"></canvas><div id="ui"></div></div>
+<div id="stage"><canvas id="gl" width="1080" height="1920"></canvas><canvas id="fc" width="1080" height="1920" style="position:absolute;inset:0;width:540px;height:960px"></canvas><div id="ui"></div></div>
 <script>
 const W = 1080, H = 1920, Q = new URLSearchParams(location.search);
 const VO = Q.get("vo") || "voiceover/karna-face/karna-face-timeline.json", IMG = "assets/mahabharata/karna-hanuman/";
@@ -26,7 +26,42 @@ let TL = null; const B = i => TL.paras[i].start, E = i => TL.paras[i].end, WD = 
 const TAIL = 1.0, FOFF = 1.0, FR = "assets/mahabharata/karna-face/frames/", FACE = (at) => ({ face: 1, at, focus: 0, sun: [0.5, 0.5, 0], R: [], pt: [0, 0, 0], cam: [[at, [0.5, 0.57, 1.14, 0, 0]], [at + 4, [0.5, 0.55, 1.2, 0, 0]]] });
 // shots: img, from-time fn, cam keys [[time fn, [x, y, zoom, parallax x, parallax y]]], focus depth, sun [x, y, strength],
 // R regions [type 2 flicker / 3 halo / 5 impact glow, x, y, rx, ry, amp], pt particles [kind 0 dust / 3 embers, count, depth layer]
-function shots() { return [
+const MODE = Q.get("mode") || "v1"; // v1: face 3 times; more: face more often; pip: all images with the face in a corner circle
+function shots() { if (MODE === "pip") return [
+  { img: "k1", at: 0, focus: 0.5, sun: [0.3, 0.17, 1.1], R: [[3, 0.3, 0.18, 0.12, 0.08, 0.5]], pt: [0, 0, 0.55],
+    cam: [[0, [0.46, 0.4, 1.28, -1, 0]], [WD(0, 4), [0.5, 0.42, 1.12, 1, 0]]] },
+  { img: "k2", at: WD(0, 4), focus: 0.55, sun: [0.85, 0.22, 0.9], R: [[5, 0.6, 0.64, 0.12, 0.06, 1.0], [3, 0.24, 0.29, 0.07, 0.05, 0.45]], pt: [0, 0, 0.7], hit: 1,
+    cam: [[WD(0, 4), [0.56, 0.47, 1.3, 1, 0]], [WD(0, 8), [0.6, 0.47, 1.22, 0, 0]], [B(1), [0.66, 0.46, 1.14, -1, 0]]] },
+  { img: "k3", at: B(1), focus: 0.5, sun: [0.62, 0.12, 0.6], R: [[3, 0.36, 0.24, 0.16, 0.1, 0.75]], pt: [0, 0, 0.5],
+    cam: [[B(1), [0.48, 0.4, 1.1, -1, 0]], [B(2), [0.44, 0.34, 1.22, 1, -0.2]]] },
+  { img: "k4", at: B(2), focus: 0.5, sun: [0.85, 0.05, 0.4], R: [[3, 0.42, 0.08, 0.15, 0.08, 0.35]], pt: [0, 0, 0.5],
+    cam: [[B(2), [0.56, 0.42, 1.1, 1, 0]], [B(3), [0.6, 0.33, 1.25, -1, 0]]] },
+  { img: "k5b", at: B(3), focus: 0.45, sun: [0.38, 0.1, 1.3], R: [[3, 0.34, 0.1, 0.12, 0.07, 0.8], [3, 0.27, 0.7, 0.08, 0.05, 0.5]], pt: [0, 0, 0.6],
+    cam: [[B(3), [0.45, 0.72, 1.45, 0, 1]], [WD(3, 7), [0.42, 0.68, 1.42, 0, 0.6]], [WD(3, 11), [0.48, 0.3, 1.18, 0, -0.5]], [E(4), [0.48, 0.36, 1.05, 0, -1]]] },
+  { img: "k6", at: B(5), focus: 0.5, sun: [0.89, 0.4, 0.9], R: [[2, 0.72, 0.56, 0.2, 0.09, 1], [3, 0.8, 0.05, 0.1, 0.06, 0.55]], pt: [3, 22, 0.75], fire: 1,
+    cam: [[B(5), [0.4, 0.55, 1.35, -1, 0]], [WD(5, 5), [0.66, 0.22, 1.3, 0, -0.5]], [WD(5, 10), [0.68, 0.58, 1.22, 1, 0]], [E(5), [0.55, 0.5, 1.04, 0, 0]]] },
+  { img: "k5a", at: B(6), focus: 0.45, sun: [0.47, 0.05, 1.2], R: [[3, 0.4, 0.11, 0.13, 0.07, 0.8], [3, 0.28, 0.55, 0.08, 0.05, 0.45]], pt: [0, 0, 0.6],
+    cam: [[B(6), [0.5, 0.3, 1.35, 0, -1]], [WD(6, 10), [0.48, 0.36, 1.12, 0, 0]], [999, [0.5, 0.42, 1.02, 0, 1]]] },
+]; if (MODE === "more") return [
+  { img: "k1", at: 0, focus: 0.5, sun: [0.3, 0.17, 1.1], R: [[3, 0.3, 0.18, 0.12, 0.08, 0.5]], pt: [0, 0, 0.55],
+    cam: [[0, [0.46, 0.4, 1.28, -1, 0]], [WD(0, 4), [0.5, 0.42, 1.12, 1, 0]]] },
+  { img: "k2", at: WD(0, 4), focus: 0.55, sun: [0.85, 0.22, 0.9], R: [[5, 0.6, 0.64, 0.12, 0.06, 1.0], [3, 0.24, 0.29, 0.07, 0.05, 0.45]], pt: [0, 0, 0.7], hit: 1,
+    cam: [[WD(0, 4), [0.56, 0.47, 1.3, 1, 0]], [WD(0, 8), [0.6, 0.47, 1.22, 0, 0]], [B(1), [0.66, 0.46, 1.14, -1, 0]]] },
+  FACE(B(1) - 0.2),
+  { img: "k3", at: WD(1, 2) - 0.1, focus: 0.5, sun: [0.62, 0.12, 0.6], R: [[3, 0.36, 0.24, 0.16, 0.1, 0.75]], pt: [0, 0, 0.5],
+    cam: [[WD(1, 2) - 0.1, [0.48, 0.4, 1.1, -1, 0]], [B(2), [0.44, 0.34, 1.22, 1, -0.2]]] },
+  { img: "k4", at: B(2), focus: 0.5, sun: [0.85, 0.05, 0.4], R: [[3, 0.42, 0.08, 0.15, 0.08, 0.35]], pt: [0, 0, 0.5],
+    cam: [[B(2), [0.56, 0.42, 1.1, 1, 0]], [B(3), [0.6, 0.33, 1.25, -1, 0]]] },
+  FACE(B(3) - 0.2),
+  { img: "k5b", at: WD(3, 2) - 0.1, focus: 0.45, sun: [0.38, 0.1, 1.3], R: [[3, 0.34, 0.1, 0.12, 0.07, 0.8], [3, 0.27, 0.7, 0.08, 0.05, 0.5]], pt: [0, 0, 0.6],
+    cam: [[WD(3, 2) - 0.1, [0.45, 0.72, 1.45, 0, 1]], [WD(3, 7), [0.42, 0.68, 1.42, 0, 0.6]], [WD(3, 11), [0.48, 0.3, 1.18, 0, -0.5]], [B(4), [0.48, 0.36, 1.08, 0, -1]]] },
+  FACE(B(4) - 0.25),
+  { img: "k6", at: WD(5, 10) - 0.1, focus: 0.5, sun: [0.89, 0.4, 0.9], R: [[2, 0.72, 0.56, 0.2, 0.09, 1], [3, 0.8, 0.05, 0.1, 0.06, 0.55]], pt: [3, 22, 0.75], fire: 1,
+    cam: [[WD(5, 10) - 0.1, [0.66, 0.3, 1.3, 0, -0.5]], [E(5), [0.62, 0.55, 1.12, 1, 0]], [B(6), [0.55, 0.5, 1.04, 0, 0]]] },
+  FACE(B(6) - 0.2),
+  { img: "k5a", at: WD(6, 12) - 0.1, focus: 0.45, sun: [0.47, 0.05, 1.2], R: [[3, 0.4, 0.11, 0.13, 0.07, 0.8], [3, 0.28, 0.55, 0.08, 0.05, 0.45]], pt: [0, 0, 0.6],
+    cam: [[WD(6, 12) - 0.1, [0.5, 0.3, 1.35, 0, -1]], [999, [0.5, 0.42, 1.02, 0, 1]]] },
+]; return [
   { img: "k1", at: 0, focus: 0.5, sun: [0.3, 0.17, 1.1], R: [[3, 0.3, 0.18, 0.12, 0.08, 0.5]], pt: [0, 0, 0.55],
     cam: [[0, [0.46, 0.4, 1.28, -1, 0]], [WD(0, 4), [0.5, 0.42, 1.12, 1, 0]]] },
   { img: "k2", at: WD(0, 4), focus: 0.55, sun: [0.85, 0.22, 0.9], R: [[5, 0.6, 0.64, 0.12, 0.06, 1.0], [3, 0.24, 0.29, 0.07, 0.05, 0.45]], pt: [0, 0, 0.7], hit: 1,
@@ -115,6 +150,11 @@ window.render = async function (t) {
   x += Math.sin(t * 83) * 0.012 * sk; y += Math.cos(t * 71) * 0.01 * sk;
   if (s.face) { const f = Math.min(1025, Math.round((t + FOFF) * 30)); const im = await load(`${FR}f${String(f).padStart(4, "0")}.jpg`);
     gl.bindTexture(gl.TEXTURE_2D, FTX); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); }
+  { const fc = document.getElementById("fc").getContext("2d"); fc.clearRect(0, 0, W, H);
+    if (MODE === "pip") { const f = Math.min(1025, Math.round((t + FOFF) * 30)), im = await load(`${FR}f${String(f).padStart(4, "0")}.jpg`), cx = 880, cy = 1700, r = 165, a = Math.min(1, t / 0.3);
+      fc.save(); fc.globalAlpha = a; fc.shadowBlur = 30; fc.shadowColor = "rgba(0,0,0,.7)"; fc.fillStyle = "#000"; fc.beginPath(); fc.arc(cx, cy, r + 8, 0, 7); fc.fill(); fc.shadowBlur = 0;
+      fc.save(); fc.beginPath(); fc.arc(cx, cy, r, 0, 7); fc.clip(); fc.drawImage(im, 40, 340, 600, 600, cx - r, cy - r, 2 * r, 2 * r); fc.restore();
+      fc.lineWidth = 8; fc.strokeStyle = "#f2c14e"; fc.beginPath(); fc.arc(cx, cy, r + 4, 0, 7); fc.stroke(); fc.restore(); } }
   gl.viewport(0, 0, W, H); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.face ? FTX : s.ti); gl.uniform1i(U("im"), 0);
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, s.face ? FLAT : s.td); gl.uniform1i(U("dp"), 1); gl.uniform1f(U("swf"), s.face ? 0 : 1);
   const hw = 0.5 / z; gl.uniform2f(U("cen"), Math.min(1 - hw - 0.015, Math.max(hw + 0.015, x)), Math.min(1 - hw - 0.015, Math.max(hw + 0.015, y)));
