@@ -33,15 +33,62 @@ const SHOTS = [
   S("a09", 43.2, 46.6, P(.45,.45,1.1), P(.47,.43,1.16)),
   S("a09", 46.6, 50.03, P(.3,.42,1.45), P(.62,.42,1.45)),
   S("a10", 50.03, 53.7, P(.45,.45,1.04), P(.28,.35,1.22)),
-  S("a11", 53.7, 58, P(.5,.45,1.02), P(.5,.5,1.16)),
 ];
-const END = Number(Q.get("end") || 56.6);
-window.DURATION = END;
+const HAND_END = 53.7;
+// picture map from the script: part -> {line: image}
+const PICS = {
+  1: {18:"a11",20:"a12",21:"a13",26:"a14",29:"a15",32:"a16",36:"a17",40:"a18",43:"a19",47:"a20",49:"a21",50:"a22",52:"a23",54:"a24",56:"a25"},
+  2: {1:"a26",4:"a27",7:"a28",8:"a29",10:"a30",11:"a31",13:"a32",14:"a33",17:"a34",19:"a35",21:"a36",24:"a37",29:"a38",34:"a39",40:"a40",43:"a41",44:"a42"},
+  3: {1:"a43",5:"a44",8:"a45",10:"a46",13:"a47",20:"a48",23:"a49",26:"a50",31:"a51",33:"a52",34:"a53",36:"a54",39:"a55"},
+  4: {1:"a56",3:"a57",8:"a58",15:"a59",22:"a60",27:"a61",29:"a62"} };
+const STORM = new Set(["a22", "a23"]);
+// camera framings, cycled per picture: [from, to]
+const FR = [ [P(.5,.5,1.06), P(.5,.44,1.14)], [P(.44,.44,1.12), P(.56,.44,1.12)], [P(.56,.44,1.12), P(.44,.44,1.12)], [P(.5,.42,1.18), P(.5,.48,1.05)] ];
+let END = Number(Q.get("end") || 0);
+function autoShots() {
+  const L = TL.lines, cuts = [];
+  for (const x of L) { const im = PICS[x.part] && PICS[x.part][x.line]; if (im) cuts.push({ t: x.start, im }); }
+  const total = TL.total + 1.2;
+  cuts.forEach((c, k) => {
+    const s0 = c.t, e0 = k + 1 < cuts.length ? cuts[k + 1].t : total;
+    const marks = L.map(x => x.start).filter(t => t > s0 + 0.01 && t < e0 - 0.01);
+    let seg = [s0];
+    for (const m of marks) if (m - seg[seg.length - 1] >= 2.8) seg.push(m);
+    if (e0 - seg[seg.length - 1] < 2 && seg.length > 1) seg.pop();
+    seg.push(e0);
+    const fin = [seg[0]];                       // split anything over 6.5 s evenly
+    for (let i = 1; i < seg.length; i++) { const d = seg[i] - seg[i - 1], n = Math.ceil(d / 6.5); for (let j = 1; j <= n; j++) fin.push(seg[i - 1] + d * j / n); }
+    for (let i = 0; i + 1 < fin.length; i++) { const f = FR[i % FR.length]; SHOTS.push(S(c.im, fin[i], fin[i + 1], f[0], f[1], STORM.has(c.im) ? "storm" : undefined)); }
+  });
+  for (const sh of SHOTS) if (sh.fx === "storm" && sh.t0 > 60) FLASH.push(sh.t0 + .5, sh.t0 + 1.1, sh.t0 + 3.4);
+  if (!END) END = total;
+  window.DURATION = END;
+}
 // number cards: rows appear at their times; the red row slams in
-const CARDS = [{ t0: 14.9, t1: 18.84, rows: [
+const CARDS = [{ t0: 14.9, t1: 18.84, blur: 0, rows: [
   { t: 14.9, k: "ठेका", v: "₹1.5 करोड़", c: "#ffd34d" },
   { t: 15.35, k: "बोली", v: "₹80 लाख", c: "#ffffff" },
-  { t: 16.76, k: "गड्ढा", v: "₹70 लाख", c: "#ff5a4a", big: 1 } ] }];
+  { t: 16.76, k: "गड्ढा", v: "₹70 लाख", c: "#ff5a4a", big: 1 } ] },
+  { t0: 105.68, t1: 112.1, rows: [ { t: 105.68, k: "ठेका", v: "₹1.2 करोड़", c: "#fff" }, { t: 107.72, k: "दवा, पहरा, मज़दूरी", v: "₹30 लाख", c: "#fff" },
+      { t: 110.89, k: "कुल", v: "₹1.5 करोड़", c: "#ffd34d", big: 1, line: 1 } ] },
+  { t0: 115.91, t1: 126.8, rows: [ { t: 115.91, k: "अभी चाहिए", v: "₹90 लाख", c: "#ffd34d" }, { t: 117.93, k: "अपनी बचत", v: "₹20 लाख", c: "#fff" },
+      { t: 119.55, k: "गुप्ता जी (2% महीना)", v: "₹60 लाख", c: "#fff" }, { t: 125.33, k: "बाक़ी", v: "₹10 लाख ?", c: "#ff5a4a", big: 1, line: 1 } ] },
+  { t0: 206.59, t1: 211.8, rows: [ { t: 206.59, k: "पेड़ पर बचे", v: "500 टन", c: "#fff" }, { t: 208.51, k: "भाव", v: "₹16 / किलो", c: "#fff" },
+      { t: 210.04, k: "बोली", v: "₹80 लाख", c: "#ff5a4a", big: 1, line: 1 } ] },
+  { t0: 268.68, t1: 270.3, rows: [ { t: 268.68, k: "ढेर 1 · अचार", v: "₹24 लाख", c: "#5fe08a", big: 1 } ] },
+  { t0: 281.85, t1: 287.4, rows: [ { t: 281.85, k: "ढेर 2 · शहर, एक्सपोर्ट", v: "₹72 लाख", c: "#5fe08a" }, { t: 286.08, k: "ढेर 2 · मंडी", v: "₹24 लाख", c: "#5fe08a" } ] },
+  { t0: 300.9, t1: 304.6, rows: [ { t: 300.9, k: "अचार", v: "₹24 लाख", c: "#fff" }, { t: 300.9, k: "अच्छा माल", v: "₹96 लाख", c: "#fff" },
+      { t: 301.05, k: "दाग़ी पर मीठे", v: "₹66 लाख", c: "#fff" }, { t: 301.9, k: "कुल", v: "₹1.86 करोड़", c: "#ffd34d", big: 1, line: 1 } ] },
+  { t0: 334.2, t1: 339.3, rows: [ { t: 334.2, k: "ज़मीन के कच्चे (अचार)", v: "₹24 लाख", c: "#fff" }, { t: 334.9, k: "दाग़ी पर मीठे", v: "₹66 लाख", c: "#fff" },
+      { t: 336.3, k: "'कूड़े' से", v: "₹90 लाख", c: "#5fe08a", big: 1, line: 1 } ] },
+  { t0: 395.08, t1: 409.6, rows: [ { t: 395.9, k: "ऊपर दिख रहे", v: "₹36 लाख", c: "#5fe08a" }, { t: 398.0, k: "भाव गिरा", v: "− ₹14 लाख", c: "#ff8a7a" },
+      { t: 399.81, k: "चैंबर", v: "− ₹6 लाख", c: "#ff8a7a" }, { t: 401.41, k: "पेटी, गाड़ी, भराई", v: "− ₹9 लाख", c: "#ff8a7a" },
+      { t: 404.12, k: "ब्याज", v: "− ₹5 लाख", c: "#ff8a7a" }, { t: 407.1, k: "हाथ में बचे", v: "₹2 लाख", c: "#ffd34d", big: 1, line: 1 } ] },
+  { t0: 484.51, t1: 501.0, title: "एक किलो आम का सफ़र (अनुमान)", rows: [ { t: 484.51, k: "बाग़ से", v: "₹30", c: "#5fe08a" },
+      { t: 487.42, k: "+ भाड़ा, आढ़त", v: "↑", c: "#fff" }, { t: 489.8, k: "थोक वाला", v: "₹50–60", c: "#fff" },
+      { t: 494.85, k: "रास्ते में ख़राब", v: "10–20%", c: "#ff8a7a" }, { t: 498.0, k: "आपके शहर में", v: "₹100–120", c: "#ffd34d", big: 1, line: 1 } ] },
+  { t0: 514.92, t1: 520.9, rows: [ { t: 515.4, k: "बिक्री", v: "₹1.86 करोड़", c: "#fff" }, { t: 518.3, k: "बचत", v: "₹2 लाख", c: "#ffd34d" },
+      { t: 519.2, k: "यानी", v: "₹100 पर ₹1", c: "#ff8a7a", big: 1, line: 1 } ] } ];
 const POPS = [{ t0: 1.0, t1: 5.6, x: 1450, y: 640, txt: "₹1.5 करोड़" }];
 const TAGS = [ // labels pinned to image points (shown on the "crates" shot)
   { t: 34.85, x: .5, y: .7, txt: "विदेश" }, { t: 35.75, x: .84, y: .72, txt: "मंडी" }, { t: 36.6, x: .16, y: .72, txt: "अचार" } ];
@@ -62,7 +109,9 @@ function place(im, v) { // returns draw rect so that image point (v.x,v.y) is at
 function drawShot(sh, t, alpha) {
   const im = IMG[sh.img], r = place(im, view(sh, t));
   g.save(); g.globalAlpha = alpha;
+  const cb = cardBlur(t);
   if (sh.fx === "blur") g.filter = "blur(14px) brightness(0.5)";
+  else if (cb > 0.01) g.filter = `blur(${(14 * cb).toFixed(1)}px) brightness(${(1 - .5 * cb).toFixed(2)})`;
   let sx = 0, sy = 0;
   if (sh.fx === "storm") { const f = flash(t); sx = f * 14 * Math.sin(t * 90); sy = f * 10 * Math.cos(t * 77); }
   g.drawImage(im, r.dx + sx, r.dy + sy, r.dw, r.dh);
@@ -72,6 +121,11 @@ function drawShot(sh, t, alpha) {
 const FLASH = [8.05, 8.55, 9.75];
 const flash = t => FLASH.reduce((m, f) => Math.max(m, t >= f && t < f + 0.45 ? Math.pow(1 - (t - f) / 0.45, 2) : 0), 0);
 
+function cardBlur(t) {
+  let m = 0;
+  for (const c of CARDS) { if (c.pos === "tl" || c.blur === 0) continue; m = Math.max(m, Math.min(1, (t - c.t0) / 0.35, (c.t1 - t) / 0.35)); }
+  return Math.max(0, m);
+}
 function txt(s, x, y, size, fill, align = "center", stroke = 10) {
   g.font = `700 ${size}px B2`; g.textAlign = align; g.textBaseline = "middle";
   g.lineJoin = "round"; g.lineWidth = stroke; g.strokeStyle = "rgba(0,0,0,.85)"; g.strokeText(s, x, y);
@@ -122,19 +176,21 @@ function drawChapter(t) {
 }
 function drawCard(t) {
   const c = CARDS.find(c => t >= c.t0 && t < c.t1); if (!c) return;
-  const a = Math.min(1, (t - c.t0) / 0.25, (c.t1 - t) / 0.25);
+  const a = Math.min(1, (t - c.t0) / 0.25, (c.t1 - t) / 0.25), n = c.rows.length, tl = c.pos === "tl";
+  const x = tl ? 40 : 520, w = tl ? 660 : 880, rh = tl ? 64 : Math.min(150, 640 / n), fs = tl ? 36 : Math.min(62, rh * .5);
+  const top = tl ? 40 : (H - (rh * n + 80 + (c.title ? 70 : 0))) / 2 - 60, y0 = top + 40 + (c.title ? 70 : 0);
   g.save(); g.globalAlpha = a;
-  const x = 560, w = 800, y0 = 250, rh = 150;
-  g.fillStyle = "rgba(15,8,2,.82)"; rrect(x, y0 - 40, w, rh * 3 + 70, 26); g.fill();
+  g.fillStyle = "rgba(15,8,2,.84)"; rrect(x, top, w, rh * n + 50 + (c.title ? 70 : 0), 26); g.fill();
   g.strokeStyle = "rgba(255,211,77,.7)"; g.lineWidth = 3; g.stroke();
+  if (c.title) txt(c.title, x + w / 2, top + 52, 40, "#ffd34d", "center", 6);
   c.rows.forEach((r, i) => {
     if (t < r.t) return;
     const u = Math.min(1, (t - r.t) / 0.18), s = r.big ? lerp(2.2, 1, ease(u)) : lerp(1.3, 1, ease(u));
-    const y = y0 + 40 + i * rh;
-    g.save(); g.globalAlpha = a * Math.min(1, u * 1.5); g.translate(x + w / 2, y); g.scale(s, s); g.translate(-(x + w / 2), -y);
-    txt(r.k, x + 60, y, 58, "#e8dcc4", "left", 8); txt(r.v, x + w - 60, y, r.big ? 92 : 80, r.c, "right", 10);
+    const y = y0 + rh * (i + .5) - 15, cx = x + w / 2;
+    if (r.line) { g.fillStyle = "rgba(255,255,255,.5)"; g.fillRect(x + 40, y - rh / 2 + 2, w - 80, 3); }
+    g.save(); g.globalAlpha = a * Math.min(1, u * 1.5); g.translate(cx, y); g.scale(s, s); g.translate(-cx, -y);
+    txt(r.k, x + (tl ? 30 : 50), y, fs, "#e8dcc4", "left", 7); txt(r.v, x + w - (tl ? 30 : 50), y, r.big ? fs * 1.45 : fs * 1.3, r.c, "right", 9);
     g.restore();
-    if (i === 1 && t >= c.rows[2].t) { g.fillStyle = "rgba(255,255,255,.5)"; g.fillRect(x + 50, y + 70, w - 100, 3); }
   });
   g.restore();
 }
@@ -192,7 +248,7 @@ window.render = function (t) {
 };
 window.READY = (async () => {
   TL = await (await fetch("voiceover/finance-aam-ka-baag/finance-aam-ka-baag-timeline.json")).json();
-  buildCaps();
+  autoShots(); buildCaps();
   const names = [...new Set(SHOTS.map(s => s.img))];
   await Promise.all(names.map(n => new Promise(ok => { const im = new Image(); im.onload = ok; im.src = `img/aam/${n}.jpg`; IMG[n] = im; })));
   await document.fonts.load("700 40px B2");
