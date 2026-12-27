@@ -94,7 +94,7 @@ Note: This video is a simple retelling of the Bhagavad Gita for learning and dev
 `out/thumbnails/gita15-thumb-g-english.png` (source `tools/thumbnails/gita15/g-en.html`).
 
 ## English title
-The Complete Bhagavad Gita in 14 Minutes | All 18 Chapters Explained Simply | Krishna's Answer to Every Struggle
+The Complete Bhagavad Gita in 14 Minutes | All 18 Chapters | Krishna's Answer to Every Struggle
 
 ## English description
 
