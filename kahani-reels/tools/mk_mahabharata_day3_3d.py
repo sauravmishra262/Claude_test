@@ -77,7 +77,12 @@ const bulge = front;
 function reinf(t) { return ease(seg(t, MEET, B(3))) * (1 - 0.6 * ease(seg(t, B(9), E(9)))); }
 function pincer(t) { return 0; }
 // the Garuda's wings: swing forward as the armies meet, then strike the horns on "टूट पड़े"; they fall back with the army
-function wings(t) { return (0.45 * ease(seg(t, 0.5, MEET + 0.1)) + 0.55 * ease(seg(t, STRIKE() - 0.45, STRIKE() + 0.1))) * (1 - 0.6 * flee(t)) * (1 - 0.5 * ease(seg(t, PUSH() - 0.4, E(8) + 1))); }
+// wing beats: each one pulls the wings back, then slams them down hard on the horns (with overshoot)
+const FLAPS = () => [0.8, 1.7, MEET, STRIKE(), STRIKE() + 0.9, STRIKE() + 1.8, STORM() + 0.1, STORM() + 1.0];
+function flap(t) { let v = 0; for (const T of FLAPS()) { const u = t - T; if (u < -0.6 || u > 0.3) continue;
+    v += u < -0.15 ? -0.6 * ease((u + 0.6) / 0.45) : u < 0 ? -0.6 + 0.9 * Math.pow((u + 0.15) / 0.15, 2) : 0.3 * (1 - ease(u / 0.3)); } return v; }
+function wings(t) { return ((0.45 * ease(seg(t, 0.5, MEET + 0.1)) + 0.55 * ease(seg(t, STRIKE() - 0.45, STRIKE() + 0.1))) + 0.75 * flap(t)) * (1 - 0.6 * flee(t)) * (1 - 0.5 * ease(seg(t, PUSH() - 0.4, E(8) + 1))); }
+function wingPt(sd, t) { return solPos({ x: 540 + sd * 330, y: 600, a: "K", grp: 1, front: 0.5, ph: 0, wing: sd, wf: 0, mix: 0.5 }, t); }
 let BSF = null, WCN = {};
 function press(t) { return ease(seg(t, CON(), CON() + 2.4)) * (1 - 0.5 * ease(seg(t, PUSH() - 0.4, E(8) + 1))); }
 // Pandavas: the horns curl in on the Garuda after the strike; the army scatters under Bhishma's storm; they chase when the Kauravas flee
@@ -85,7 +90,7 @@ function hornIn(t) { return ease(seg(t, STRIKE() + 0.2, E(3))) * (1 - 0.5 * ease
 function scatter(t) { return ease(seg(t, STORM() - 0.1, E(6) + 0.2)) * (1 - ease(seg(t, B(8), E(8)))); }
 function solPos(s, t) { let x = s.x, y = s.y; const F = front(s.x, t), w = warAmt(t);
   if (s.a === "K") { y += advK(t) - MST * (1 - mk(t)) + F * (0.75 + 0.25 * s.front) + 50 * press(t) * (0.6 + 0.4 * s.front) + (85 * (s.rear || 0) + 45 * (1 - s.front)) * reinf(t) - 40 * ease(seg(t, B(9), B(9) + 2.5));
-    if (s.wing) { const k = wings(t), px = 540 + s.wing * 100, py = 560, th = s.wing * 0.78 * k, c = Math.cos(th), sn = Math.sin(th), rx = s.x - px, ry = s.y - py;   // the wing swings down round the shoulder as one block
+    if (s.wing) { const k = wings(t), px = 540 + s.wing * 100, py = 560, th = s.wing * 0.9 * k, c = Math.cos(th), sn = Math.sin(th), rx = s.x - px, ry = s.y - py;   // the wing swings down round the shoulder as one block
       x += px + rx * c - ry * sn - s.x - s.wing * 30 * k; y += py + rx * sn + ry * c - s.y + 60 * k;
       const wf = s.wf || 0, kk = clamp((k - 0.4) / 0.3); if (wf > 0 && kk > 0) { const mz = 0.55 + 0.45 * Math.sin(s.x * 0.03 + t * 0.4), m = (8 + 48 * Math.pow(s.mix || 0, 1.4) * mz) * wf * kk;
         x += -s.wing * 0.35 * m + Math.sin(t * 2.4 + s.ph) * 1.3 * wf * kk; y += 0.9 * m + Math.cos(t * 2.1 + s.ph) * 1.3 * wf * kk; } } }
@@ -161,7 +166,7 @@ R("const fx = front(x0, t), s0 = up ? PF0() - advP(t) + fx + retreat(t) + 10 : K
   "const fx = front(x0, t), ky = 720 + advK(t) + fx * gauss((x0 - 540) / 300), py = 980 - advP(t) + retreat(t) + 120 * gauss((x0 - 540) / 250), s0 = up ? py + 10 : ky - 10, s1 = up ? ky - 60 : py + 60;")
 # ---- rings: Bhishma from frame 1 (like the Day 1 beak), then one at a time on the hero of each beat
 R('ring(...HB("bhishma"), t, CON(), "255,230,170"); ring(...HB("arjuna"), t, CON() + 0.25, "200,255,245"); ring(...HB("bhima"), t, HIT_GADA(), "255,220,150", 2); }',
-  'ring(...HB("bhishma"), t, CON(), "255,230,170"); ring(...HB("duryo"), t, HIT_SATYAKI(), "200,240,255", 2); ring(...HB("bhishma"), t, STORM() - 0.1, "255,150,110"); ring(...HB("arjuna"), t, WD(8, 3), "200,255,245", 2); ring(...HB("arjuna"), t, PUSH(), "200,255,245"); }')
+  'ring(...HB("bhishma"), t, CON(), "255,230,170"); ring(...HB("duryo"), t, HIT_SATYAKI(), "200,240,255", 2); ring(...HB("bhishma"), t, STORM() - 0.1, "255,150,110"); ring(...HB("arjuna"), t, WD(8, 3), "200,255,245", 2); ring(...HB("arjuna"), t, PUSH(), "200,255,245"); for (const T of FLAPS().filter(T => T >= MEET)) for (const sd of [-1, 1]) { const w = wingPt(sd, T); ring(w[0], w[1] + 60, t, T, "240,205,150", 2); } }')
 # Krishna (gold light with the spinning Sudarshana) and the gold gada at the end, in place of the Day 2 crane glow
 RB("const GA = (() =>", "// ---------- render ----------", r'''function krishna(t) { if (COVER || !KRI) return; const t0 = WD(7, 10) - 0.15, t1 = WD(8, 9) + 0.6; if (t < t0 || t > t1) return; const a = clamp((t - t0) / 0.25) * clamp((t1 - t) / 0.4);
   const [x, y, k] = KRI(t), [sx, sy, pk] = PJ(x, y, 24);
@@ -195,7 +200,7 @@ function craneGlow(t) { krishna(t); if (COVER || CV) return; const t0 = WD(9, 9)
 # ---- camera: top-down glide between the beats (the camera the owner liked)
 i = s.index("  const BM = MV ? [790, 940]"); j = s.index("\n", i)
 s = s[:i] + "  const K = [[0, [540, 905, 0.64]], [MEET + 0.2, [540, 920, 0.78]], [B(1) + 0.2, [540, 930, 0.76]], [B(2) + 0.4, [540, 900, 0.8]], [B(3) + 0.1, [720, 780, 0.86]], [B(4) + 0.1, [560, 780, 0.76]], [B(5) + 0.2, [560, 760, 0.95]], [B(6) + 0.1, [540, 960, 0.82]], [B(7) + 0.6, [380, 930, 0.9]], [B(8) + 1.1, [500, 900, 0.86]], [PUSH() - 0.2, [540, 880, 0.82]], [WD(9, 7) - 0.2, [540, 900, 0.8]], [WD(9, 7) + 1.2, [540, 700, 0.84]], [DURATION + 1, [540, 700, 0.85]]];" + s[j:]
-R("for (const [h0, amp] of [[MEET, 6], [CON(), 5], [HIT_GADA(), 12], [HIT_SATYAKI(), 7], [PUSH(), 9]])", "for (const [h0, amp] of [[MEET, 6], [CON(), 5], [HIT_GADA(), 12], [HIT_SATYAKI(), 7], [STORM(), 8], [PUSH(), 9]])")
+R("for (const [h0, amp] of [[MEET, 6], [CON(), 5], [HIT_GADA(), 12], [HIT_SATYAKI(), 7], [PUSH(), 9]])", "for (const [h0, amp] of [[MEET, 6], [CON(), 5], [HIT_GADA(), 12], [HIT_SATYAKI(), 7], [STORM(), 8], [PUSH(), 9], ...FLAPS().filter(T => T !== MEET).map(T => [T, T < MEET ? 4 : 7])])")
 # ---- army tags
 R('armyTag(A[0], A[1], "कौरव सेना", "बाण व्यूह", ARMY.K.ui, tk); armyTag(P[0], P[1], "पांडव सेना", "क्रौंच व्यूह", ARMY.P.ui, tp); }',
   'armyTag(A[0], A[1], "कौरव सेना", "गरुड़ व्यूह", ARMY.K.ui, tp); armyTag(P[0], P[1], "पांडव सेना", "अर्धचंद्र व्यूह", ARMY.P.ui, tk); }')
