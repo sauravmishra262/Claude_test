@@ -2,6 +2,7 @@
 <html lang="hi"><head><meta charset="utf-8"><title>₹1.5 करोड़ का आम का बाग़</title>
 <style>
 @font-face{font-family:B2;src:url(fonts/Baloo2.ttf)}
+@font-face{font-family:TD;src:url(fonts/TiroDevanagariHindi-Regular.ttf)}
 html,body{margin:0;background:#000}
 #stage{width:960px;height:540px;position:relative;overflow:hidden}
 canvas{width:960px;height:540px;display:block}
@@ -33,15 +34,62 @@ const SHOTS = [
   S("a09", 43.2, 46.6, P(.45,.45,1.1), P(.47,.43,1.16)),
   S("a09", 46.6, 50.03, P(.3,.42,1.45), P(.62,.42,1.45)),
   S("a10", 50.03, 53.7, P(.45,.45,1.04), P(.28,.35,1.22)),
-  S("a11", 53.7, 58, P(.5,.45,1.02), P(.5,.5,1.16)),
 ];
-const END = Number(Q.get("end") || 56.6);
-window.DURATION = END;
+const HAND_END = 53.7;
+// picture map from the script: part -> {line: image}
+const PICS = {
+  1: {18:"a11",20:"a12",21:"a13",26:"a14",29:"a15",32:"a16",36:"a17",40:"a18",43:"a19",47:"a20",49:"a21",50:"a22",52:"a23",54:"a24",56:"a25"},
+  2: {1:"a26",4:"a27",7:"a28",8:"a29",10:"a30",11:"a31",13:"a32",14:"a33",17:"a34",19:"a35",21:"a36",24:"a37",29:"a38",34:"a39",40:"a40",43:"a41",44:"a42"},
+  3: {1:"a43",5:"a44",8:"a45",10:"a46",13:"a47",20:"a48",23:"a49",26:"a50",31:"a51",33:"a52",34:"a53",36:"a54",39:"a55"},
+  4: {1:"a56",3:"a57",8:"a58",15:"a59",22:"a60",27:"a61",29:"a62"} };
+const STORM = new Set(["a22", "a23"]);
+// camera framings, cycled per picture: [from, to]
+const FR = [ [P(.5,.5,1.06), P(.5,.44,1.14)], [P(.44,.44,1.12), P(.56,.44,1.12)], [P(.56,.44,1.12), P(.44,.44,1.12)], [P(.5,.42,1.18), P(.5,.48,1.05)] ];
+let END = Number(Q.get("end") || 0);
+function autoShots() {
+  const L = TL.lines, cuts = [];
+  for (const x of L) { const im = PICS[x.part] && PICS[x.part][x.line]; if (im) cuts.push({ t: x.start, im }); }
+  const total = TL.total + 1.2;
+  cuts.forEach((c, k) => {
+    const s0 = c.t, e0 = k + 1 < cuts.length ? cuts[k + 1].t : total;
+    const marks = L.map(x => x.start).filter(t => t > s0 + 0.01 && t < e0 - 0.01);
+    let seg = [s0];
+    for (const m of marks) if (m - seg[seg.length - 1] >= 2.8) seg.push(m);
+    if (e0 - seg[seg.length - 1] < 2 && seg.length > 1) seg.pop();
+    seg.push(e0);
+    const fin = [seg[0]];                       // split anything over 6.5 s evenly
+    for (let i = 1; i < seg.length; i++) { const d = seg[i] - seg[i - 1], n = Math.ceil(d / 6.5); for (let j = 1; j <= n; j++) fin.push(seg[i - 1] + d * j / n); }
+    for (let i = 0; i + 1 < fin.length; i++) { const f = FR[i % FR.length]; SHOTS.push(S(c.im, fin[i], fin[i + 1], f[0], f[1], STORM.has(c.im) ? "storm" : undefined)); }
+  });
+  for (const sh of SHOTS) if (sh.fx === "storm" && sh.t0 > 60) FLASH.push(sh.t0 + .5, sh.t0 + 1.1, sh.t0 + 3.4);
+  if (!END) END = total;
+  window.DURATION = END;
+}
 // number cards: rows appear at their times; the red row slams in
-const CARDS = [{ t0: 14.9, t1: 18.84, rows: [
+const CARDS = [{ t0: 14.9, t1: 18.84, blur: 0, rows: [
   { t: 14.9, k: "ठेका", v: "₹1.5 करोड़", c: "#ffd34d" },
   { t: 15.35, k: "बोली", v: "₹80 लाख", c: "#ffffff" },
-  { t: 16.76, k: "गड्ढा", v: "₹70 लाख", c: "#ff5a4a", big: 1 } ] }];
+  { t: 16.76, k: "गड्ढा", v: "₹70 लाख", c: "#ff5a4a", big: 1 } ] },
+  { t0: 105.68, t1: 112.1, rows: [ { t: 105.68, k: "ठेका", v: "₹1.2 करोड़", c: "#fff" }, { t: 107.72, k: "दवा, पहरा, मज़दूरी", v: "₹30 लाख", c: "#fff" },
+      { t: 110.89, k: "कुल", v: "₹1.5 करोड़", c: "#ffd34d", big: 1, line: 1 } ] },
+  { t0: 115.91, t1: 126.8, rows: [ { t: 115.91, k: "अभी चाहिए", v: "₹90 लाख", c: "#ffd34d" }, { t: 117.93, k: "अपनी बचत", v: "₹20 लाख", c: "#fff" },
+      { t: 119.55, k: "गुप्ता जी (2% महीना)", v: "₹60 लाख", c: "#fff" }, { t: 125.33, k: "बाक़ी", v: "₹10 लाख ?", c: "#ff5a4a", big: 1, line: 1 } ] },
+  { t0: 206.59, t1: 211.8, rows: [ { t: 206.59, k: "पेड़ पर बचे", v: "500 टन", c: "#fff" }, { t: 208.51, k: "भाव", v: "₹16 / किलो", c: "#fff" },
+      { t: 210.04, k: "बोली", v: "₹80 लाख", c: "#ff5a4a", big: 1, line: 1 } ] },
+  { t0: 268.68, t1: 270.3, rows: [ { t: 268.68, k: "ढेर 1 · अचार", v: "₹24 लाख", c: "#5fe08a", big: 1 } ] },
+  { t0: 281.85, t1: 287.4, rows: [ { t: 281.85, k: "ढेर 2 · शहर, एक्सपोर्ट", v: "₹72 लाख", c: "#5fe08a" }, { t: 286.08, k: "ढेर 2 · मंडी", v: "₹24 लाख", c: "#5fe08a" } ] },
+  { t0: 300.9, t1: 304.6, rows: [ { t: 300.9, k: "अचार", v: "₹24 लाख", c: "#fff" }, { t: 300.9, k: "अच्छा माल", v: "₹96 लाख", c: "#fff" },
+      { t: 301.05, k: "दाग़ी पर मीठे", v: "₹66 लाख", c: "#fff" }, { t: 301.9, k: "कुल", v: "₹1.86 करोड़", c: "#ffd34d", big: 1, line: 1 } ] },
+  { t0: 334.2, t1: 339.3, rows: [ { t: 334.2, k: "अचार वाले कच्चे", v: "₹24 लाख", c: "#fff" }, { t: 334.9, k: "दाग़ी पर मीठे", v: "₹66 लाख", c: "#fff" },
+      { t: 336.3, k: "'कूड़े' से", v: "₹90 लाख", c: "#5fe08a", big: 1, line: 1 } ] },
+  { t0: 395.08, t1: 409.6, rows: [ { t: 395.9, k: "ऊपर दिख रहे", v: "₹36 लाख", c: "#5fe08a" }, { t: 398.0, k: "भाव गिरा", v: "− ₹14 लाख", c: "#ff8a7a" },
+      { t: 399.81, k: "चैंबर", v: "− ₹6 लाख", c: "#ff8a7a" }, { t: 401.41, k: "पेटी, गाड़ी, भराई", v: "− ₹9 लाख", c: "#ff8a7a" },
+      { t: 404.12, k: "ब्याज", v: "− ₹5 लाख", c: "#ff8a7a" }, { t: 407.1, k: "हाथ में बचे", v: "₹2 लाख", c: "#ffd34d", big: 1, line: 1 } ] },
+  { t0: 484.51, t1: 501.0, title: "एक किलो आम का सफ़र (अनुमान)", rows: [ { t: 484.51, k: "बाग़ से", v: "₹30", c: "#5fe08a" },
+      { t: 487.42, k: "+ भाड़ा, आढ़त", v: "↑", c: "#fff" }, { t: 489.8, k: "थोक वाला", v: "₹50–60", c: "#fff" },
+      { t: 494.85, k: "रास्ते में ख़राब", v: "10–20%", c: "#ff8a7a" }, { t: 498.0, k: "आपके शहर में", v: "₹100–120", c: "#ffd34d", big: 1, line: 1 } ] },
+  { t0: 514.92, t1: 520.9, rows: [ { t: 515.4, k: "बिक्री", v: "₹1.86 करोड़", c: "#fff" }, { t: 518.3, k: "बचत", v: "₹2 लाख", c: "#ffd34d" },
+      { t: 519.2, k: "यानी", v: "₹100 पर ₹1", c: "#ff8a7a", big: 1, line: 1 } ] } ];
 const POPS = [{ t0: 1.0, t1: 5.6, x: 1450, y: 640, txt: "₹1.5 करोड़" }];
 const TAGS = [ // labels pinned to image points (shown on the "crates" shot)
   { t: 34.85, x: .5, y: .7, txt: "विदेश" }, { t: 35.75, x: .84, y: .72, txt: "मंडी" }, { t: 36.6, x: .16, y: .72, txt: "अचार" } ];
@@ -62,7 +110,9 @@ function place(im, v) { // returns draw rect so that image point (v.x,v.y) is at
 function drawShot(sh, t, alpha) {
   const im = IMG[sh.img], r = place(im, view(sh, t));
   g.save(); g.globalAlpha = alpha;
+  const cb = cardBlur(t);
   if (sh.fx === "blur") g.filter = "blur(14px) brightness(0.5)";
+  else if (cb > 0.01) g.filter = `blur(${(14 * cb).toFixed(1)}px) brightness(${(1 - .5 * cb).toFixed(2)})`;
   let sx = 0, sy = 0;
   if (sh.fx === "storm") { const f = flash(t); sx = f * 14 * Math.sin(t * 90); sy = f * 10 * Math.cos(t * 77); }
   g.drawImage(im, r.dx + sx, r.dy + sy, r.dw, r.dh);
@@ -72,6 +122,11 @@ function drawShot(sh, t, alpha) {
 const FLASH = [8.05, 8.55, 9.75];
 const flash = t => FLASH.reduce((m, f) => Math.max(m, t >= f && t < f + 0.45 ? Math.pow(1 - (t - f) / 0.45, 2) : 0), 0);
 
+function cardBlur(t) {
+  let m = 0;
+  for (const c of CARDS) { if (c.pos === "tl" || c.blur === 0) continue; m = Math.max(m, Math.min(1, (t - c.t0) / 0.35, (c.t1 - t) / 0.35)); }
+  return Math.max(0, m);
+}
 function txt(s, x, y, size, fill, align = "center", stroke = 10) {
   g.font = `700 ${size}px B2`; g.textAlign = align; g.textBaseline = "middle";
   g.lineJoin = "round"; g.lineWidth = stroke; g.strokeStyle = "rgba(0,0,0,.85)"; g.strokeText(s, x, y);
@@ -108,33 +163,103 @@ function drawCaption(t) {
   });
   g.restore();
 }
+// one short fact per picture (bottom-left, above the captions); hidden while a number card or chapter banner is up
+const INFO = {
+  a01:["ठेका","फ़रवरी-मार्च: बौर देखकर पूरी फ़सल का सौदा"], a02:["ओले","अप्रैल: आम की फ़सल का सबसे नाज़ुक वक़्त"],
+  a03:["मंडी की बोली","दाग़ी माल का दाम आधे से भी कम"], a05:["गिरवी","सोना रखकर कर्ज़: ब्याज हर महीने"],
+  a06:["मलीहाबाद","लखनऊ से लगभग 30 किमी, दशहरी का गढ़"], a07:["पैक-हाउस","छंटाई: साइज़, रंग और दाग़ देखकर"],
+  a08:["15 साल","रोज़ हज़ारों आम, एक ही काम"], a09:["असली हुनर","दाम छंटाई की मेज़ पर तय होता है"],
+  a10:["फ़ैसला","नौकरी छोड़कर ठेकेदारी"], a11:["ठेका","ज़मीन मालिक की, फ़सल का जोखिम ठेकेदार का"],
+  a12:["जोखिम","आंधी, ओले, भाव: तीनों ठेकेदार के सिर"], a13:["परख","पेड़ की उम्र, बौर, और पिछले साल की फ़सल"],
+  a14:["5 बाग़","लगभग 3,000 पेड़"], a18:["टिकोरे","अप्रैल-मई: बौर से कच्चे आम"],
+  a19:["रखवाली","बंदर, तोते और चोर: रात भर पहरा"], a20:["गुड़िया","दिनेश की बेटी, 10 साल"],
+  a22:["ओलावृष्टि","सिर्फ़ 15 मिनट, पूरे सीज़न पर असर"], a24:["नुक़सान","ज़मीन पर 200 टन कच्चे आम"],
+  a25:["ओले की चोट","छिलका ख़राब, गूदा ठीक"], a26:["व्यापारी","दाग़ी आम: मंडी में सबसे सस्ता माल"],
+  a29:["कंगन","सुनीता के गहने गिरवी"], a30:["पहला सबक़","हर आम का अलग ख़रीदार"],
+  a32:["जाँच","दाग़ बाहर, अंदर क्या?"], a33:["खोज","अंदर वही मीठा दशहरी"],
+  a34:["कच्चा आम","अचार और अमचूर में कच्चा आम ही चाहिए"], a35:["फ़ैसला","₹80 लाख की बोली ठुकराई"],
+  a36:["ढेर 1","200 टन × ₹12 किलो"], a37:["ढेर 2","120 टन ₹60 पर, 80 टन ₹30 पर"],
+  a38:["ढेर 3","जूस, आम-पापड़ और मिठाई वालों को"], a39:["सैप बर्न","डंठल का रस छिलके पर काले धब्बे छोड़ता है"],
+  a40:["इलाज","लंबा डंठल, आम उल्टा: रस नीचे टपके"], a42:["नतीजा","₹70 लाख का गड्ढा भरा"],
+  a43:["जून","पूरे इलाक़े का आम एक साथ मंडी में"], a44:["कार्बाइड","कैल्शियम कार्बाइड से पकाना क़ानूनन बैन"],
+  a45:["ब्याज","2% महीना = 24% साल"], a46:["एथिलीन चैंबर","सरकार से मंज़ूर तरीक़ा, पर महँगा"],
+  a47:["हिसाब","बिक्री ₹1.86 करोड़, लागत ₹1.5 करोड़"], a48:["बचत","₹1.86 करोड़ बेचे, हाथ में ₹2 लाख"],
+  a49:["वादा","सुनीता के कंगन वापस"], a50:["सीज़न 2","फिर बौर देखने का वक़्त"],
+  a51:["जोखिम बाँटा","4 गाँव: एक जगह ओले गिरें, तो बाक़ी बचें"], a52:["पहले ख़रीदार","ठेके से पहले आधे माल का सौदा"],
+  a53:["भरोसा","बिना कार्बाइड वाला माल, वही ख़रीदार लौटा"], a54:["सीज़न 2","मुनाफ़ा लगभग ₹28 लाख (अनुमान)"],
+  a55:["इज़्ज़त","अब रिश्तेदार हिस्सा माँग रहे"], a56:["भारत","दुनिया का सबसे बड़ा आम उत्पादक"],
+  a58:["पहचान","चकत्तेदार छिलका, अंदर कच्चा, हल्की जलन"], a59:["फ़ायदे-नुक़सान","एक सीज़न में मुनाफ़ा, पर पूरा जोखिम"],
+  a60:["3 सीख","पूरी कहानी का निचोड़"], a62:["आपकी राय","हाँ या ना? कमेंट में बताइए"] };
+function drawInfo(t, sh) {
+  const it = INFO[sh.img]; if (!it || t < 22.35) return;
+  let s0 = sh.t0; for (const x of SHOTS) if (x.img === sh.img && x.t1 >= s0 - .01 && x.t0 < s0) s0 = x.t0;   // start of this picture
+  let e0 = sh.t1; for (const x of SHOTS) if (x.img === sh.img && x.t0 <= e0 + .01 && x.t1 > e0) e0 = x.t1;
+  const busy = CARDS.some(c => t > c.t0 - .4 && t < c.t1 + .4) || TL.chapters.some(c => c.n > 1 && t > c.start && t < c.start + 4.7);
+  const a = Math.max(0, Math.min(1, (t - s0 - .5) / .35, (e0 - t) / .3)) * (busy ? 0 : 1);
+  if (a <= 0) return;
+  // a bahi-khata slip: cream lined paper, red margin, ink text, slightly tilted, pinned
+  g.save(); g.globalAlpha = a;
+  g.font = "46px TD"; const w1 = g.measureText(it[1]).width; g.font = "34px TD"; const w0 = g.measureText(it[0]).width;
+  const w = Math.max(w1, w0) + 120, h = 150, x = 60, y = 760, u = ease(Math.min(1, (t - s0 - .5) / .35));
+  g.translate(x + w / 2, y + h / 2); g.rotate(-0.025 + (1 - u) * -0.06); g.scale(.9 + .1 * u, .9 + .1 * u); g.translate(-w / 2, -h / 2);
+  g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 18; g.shadowOffsetY = 8;
+  g.fillStyle = "#f4e7c8"; g.beginPath(); g.moveTo(0, 6); for (let k = 0; k <= 12; k++) g.lineTo(w * k / 12, (k % 2) * 5); g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fill();
+  g.shadowColor = "transparent";
+  g.strokeStyle = "rgba(70,110,170,.28)"; g.lineWidth = 2; for (let ly = 58; ly < h; ly += 42) { g.beginPath(); g.moveTo(0, ly + 6); g.lineTo(w, ly + 6); g.stroke(); }
+  g.strokeStyle = "rgba(200,40,30,.75)"; g.lineWidth = 3; g.beginPath(); g.moveTo(58, 0); g.lineTo(58, h); g.stroke();
+  g.fillStyle = "#c0392b"; g.beginPath(); g.arc(w / 2, 12, 9, 0, 7); g.fill(); g.fillStyle = "rgba(255,255,255,.6)"; g.beginPath(); g.arc(w / 2 - 3, 9, 3, 0, 7); g.fill();
+  g.textAlign = "left"; g.textBaseline = "alphabetic";
+  g.font = "34px TD"; g.fillStyle = "#a3241a"; g.fillText(it[0], 76, 58);
+  g.fillStyle = "#a3241a"; g.fillRect(76, 66, w0, 2.5);
+  g.font = "46px TD"; g.fillStyle = "#1d2433"; g.fillText(it[1], 76, 120);
+  g.restore();
+}
+// paper look for this video: a page from Dinesh's bahi-khata (cream lined paper, red margin, ink)
+function paper(w, h, margin, pin) {
+  g.save(); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 22; g.shadowOffsetY = 10;
+  g.fillStyle = "#f4e7c8"; g.beginPath(); g.moveTo(0, 6); for (let k = 0; k <= 16; k++) g.lineTo(w * k / 16, (k % 2) * 6); g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fill();
+  g.restore();
+  const grd = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .3, w / 2, h / 2, Math.max(w, h) * .75);
+  grd.addColorStop(0, "rgba(120,80,20,0)"); grd.addColorStop(1, "rgba(120,80,20,.18)"); g.fillStyle = grd; g.fillRect(0, 6, w, h - 6);
+  g.strokeStyle = "rgba(70,110,170,.25)"; g.lineWidth = 2; for (let ly = 50; ly < h - 8; ly += 44) { g.beginPath(); g.moveTo(0, ly); g.lineTo(w, ly); g.stroke(); }
+  if (margin) { g.strokeStyle = "rgba(200,40,30,.75)"; g.lineWidth = 3; g.beginPath(); g.moveTo(margin, 0); g.lineTo(margin, h); g.stroke(); }
+  if (pin) { g.fillStyle = "#c0392b"; g.beginPath(); g.arc(w / 2, 14, 10, 0, 7); g.fill(); g.fillStyle = "rgba(255,255,255,.6)"; g.beginPath(); g.arc(w / 2 - 3, 11, 3.5, 0, 7); g.fill(); }
+}
+const INK = { "#ffd34d": "#1d2433", "#fff": "#1d2433", "#ffffff": "#1d2433", "#5fe08a": "#1f7a3c", "#ff5a4a": "#b3261e", "#ff8a7a": "#b3261e" };
+function ink(s, x, y, size, col, align, bold) {
+  g.font = bold ? `700 ${size}px B2` : `${size}px TD`; g.textAlign = align; g.textBaseline = "middle"; g.fillStyle = col; g.fillText(s, x, y);
+}
 function drawChapter(t) {
   const ch = TL.chapters.find(c => c.n > 1 && t >= c.start + 0.3 && t < c.start + 4.3); if (!ch) return;
-  const u = t - ch.start - 0.3, a = Math.min(1, u / 0.35, (4 - u) / 0.35), dx = (1 - ease(Math.min(1, u / 0.45))) * -80;
-  g.save(); g.globalAlpha = a; g.translate(dx, 0);
-  g.font = "700 64px B2"; const w = Math.max(360, g.measureText(ch.title).width + 110);
-  const grd = g.createLinearGradient(60, 0, 60 + w, 0); grd.addColorStop(0, "rgba(20,10,0,.88)"); grd.addColorStop(1, "rgba(20,10,0,0)");
-  g.fillStyle = grd; rrect(60, 760, w, 130, 14); g.fill();
-  g.fillStyle = "#ffd34d"; g.fillRect(60, 760, 8, 130);
-  txt(`अध्याय ${ch.n}`, 100, 790, 36, "#ffd34d", "left", 6);
-  txt(ch.title, 100, 850, 64, "#ffffff", "left", 8);
+  const u = t - ch.start - 0.3, a = Math.min(1, u / 0.35, (4 - u) / 0.35), e = ease(Math.min(1, u / 0.45));
+  g.font = "62px TD"; const w = Math.max(380, g.measureText(ch.title).width + 150), h = 160, x = 60, y = 740;
+  g.save(); g.globalAlpha = a; g.translate(x + w / 2 + (1 - e) * -60, y + h / 2); g.rotate(-0.03 + (1 - e) * -0.05); g.translate(-w / 2, -h / 2);
+  paper(w, h, 64, true);
+  ink(`अध्याय ${ch.n}`, 84, 52, 36, "#a3241a", "left"); g.fillStyle = "#a3241a"; g.font = "36px TD"; g.fillRect(84, 72, g.measureText(`अध्याय ${ch.n}`).width, 2.5);
+  ink(ch.title, 84, 116, 62, "#1d2433", "left");
   g.restore();
 }
 function drawCard(t) {
   const c = CARDS.find(c => t >= c.t0 && t < c.t1); if (!c) return;
-  const a = Math.min(1, (t - c.t0) / 0.25, (c.t1 - t) / 0.25);
-  g.save(); g.globalAlpha = a;
-  const x = 560, w = 800, y0 = 250, rh = 150;
-  g.fillStyle = "rgba(15,8,2,.82)"; rrect(x, y0 - 40, w, rh * 3 + 70, 26); g.fill();
-  g.strokeStyle = "rgba(255,211,77,.7)"; g.lineWidth = 3; g.stroke();
+  const a = Math.min(1, (t - c.t0) / 0.25, (c.t1 - t) / 0.25), n = c.rows.length, e = ease(Math.min(1, (t - c.t0) / 0.3));
+  const w = 900, rh = Math.min(140, 600 / n), fs = Math.min(58, rh * .48), th = c.title ? 76 : 0;
+  const h = rh * n + 70 + th, x = (W - w) / 2, top = (H - h) / 2 - 70, m = 96;
+  g.save(); g.globalAlpha = a; g.translate(x + w / 2, top + h / 2); g.rotate(-0.012); g.scale(1.06 - .06 * e, 1.06 - .06 * e); g.translate(-w / 2, -h / 2);
+  paper(w, h, 70, true);
+  if (c.title) { ink(c.title, w / 2, 58, 40, "#a3241a", "center"); }
+  const y0 = 40 + th;
   c.rows.forEach((r, i) => {
     if (t < r.t) return;
-    const u = Math.min(1, (t - r.t) / 0.18), s = r.big ? lerp(2.2, 1, ease(u)) : lerp(1.3, 1, ease(u));
-    const y = y0 + 40 + i * rh;
-    g.save(); g.globalAlpha = a * Math.min(1, u * 1.5); g.translate(x + w / 2, y); g.scale(s, s); g.translate(-(x + w / 2), -y);
-    txt(r.k, x + 60, y, 58, "#e8dcc4", "left", 8); txt(r.v, x + w - 60, y, r.big ? 92 : 80, r.c, "right", 10);
+    const u = Math.min(1, (t - r.t) / 0.18), s = r.big ? lerp(1.6, 1, ease(u)) : lerp(1.15, 1, ease(u));
+    const y = y0 + rh * (i + .5);
+    if (r.line) { g.fillStyle = "rgba(179,38,30,.8)"; g.fillRect(m, y - rh / 2 - 2, w - m - 40, 3); g.fillRect(m, y - rh / 2 + 5, w - m - 40, 3); }
+    g.save(); g.globalAlpha = a * Math.min(1, u * 1.5); g.translate(w / 2, y); g.scale(s, s); g.translate(-w / 2, -y);
+    const vf = r.big ? fs * 1.4 : fs * 1.2;
+    g.font = `700 ${vf}px B2`; const vw = g.measureText(r.v).width; g.font = `${fs}px TD`; const kw = g.measureText(r.k).width;
+    const kf = Math.min(fs, fs * (w - m - 40 - vw - 50) / kw);   // shrink a long label so it never touches the number
+    ink(r.k, m, y + 4, kf, "#3a3020", "left"); ink(r.v, w - 40, y + 2, vf, INK[r.c] || "#1d2433", "right", 1);
+    if (r.big) { g.strokeStyle = (INK[r.c] || "#1d2433"); g.globalAlpha *= .55; g.lineWidth = 3; g.beginPath(); g.ellipse(w - 40 - vw / 2, y + 2, vw / 2 + 22, vf * .62, -0.04, 0, 7); g.stroke(); }
     g.restore();
-    if (i === 1 && t >= c.rows[2].t) { g.fillStyle = "rgba(255,255,255,.5)"; g.fillRect(x + 50, y + 70, w - 100, 3); }
   });
   g.restore();
 }
@@ -185,16 +310,16 @@ window.render = function (t) {
   if (prev && prev.img !== sh.img && t < sh.t0 + XF) { drawShot(prev, t, 1 - (t - sh.t0) / XF); }
   if (sh.fx === "storm") { const f = flash(t); if (f) { g.fillStyle = `rgba(220,235,255,${f * .55})`; g.fillRect(0, 0, W, H); } }
   vignette();
-  drawTags(t, sh); drawPops(t); drawCard(t); drawPlace(t); drawChapter(t);
+  drawTags(t, sh); drawInfo(t, sh); drawPops(t); drawCard(t); drawPlace(t); drawChapter(t);
   if (Q.get("cap") !== "0") drawCaption(t);
   drawTag();
   if (t > END - 0.6) { g.fillStyle = `rgba(0,0,0,${(t - END + 0.6) / 0.6})`; g.fillRect(0, 0, W, H); }
 };
 window.READY = (async () => {
   TL = await (await fetch("voiceover/finance-aam-ka-baag/finance-aam-ka-baag-timeline.json")).json();
-  buildCaps();
+  autoShots(); buildCaps();
   const names = [...new Set(SHOTS.map(s => s.img))];
   await Promise.all(names.map(n => new Promise(ok => { const im = new Image(); im.onload = ok; im.src = `img/aam/${n}.jpg`; IMG[n] = im; })));
-  await document.fonts.load("700 40px B2");
+  await document.fonts.load("700 40px B2"); await document.fonts.load("40px TD");
 })();
 </script></body></html>
