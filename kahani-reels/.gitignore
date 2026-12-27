@@ -17,3 +17,7 @@ out/jyotirlinga-9min-youtube.mp4
 out/mahabharata-18days-youtube.mp4
 assets/mahabharata/music/
 out/gita-15min-youtube.mp4
+# owner's own camera recording (face): not pushed to the public repo
+assets/mahabharata/karna-face/
+out/mahabharata-karna-face.mp4
+voiceover/karna-face/*.wav
