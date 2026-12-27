@@ -214,37 +214,51 @@ function drawInfo(t, sh) {
   g.font = "46px TD"; g.fillStyle = "#1d2433"; g.fillText(it[1], 76, 120);
   g.restore();
 }
+// paper look for this video: a page from Dinesh's bahi-khata (cream lined paper, red margin, ink)
+function paper(w, h, margin, pin) {
+  g.save(); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 22; g.shadowOffsetY = 10;
+  g.fillStyle = "#f4e7c8"; g.beginPath(); g.moveTo(0, 6); for (let k = 0; k <= 16; k++) g.lineTo(w * k / 16, (k % 2) * 6); g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fill();
+  g.restore();
+  const grd = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .3, w / 2, h / 2, Math.max(w, h) * .75);
+  grd.addColorStop(0, "rgba(120,80,20,0)"); grd.addColorStop(1, "rgba(120,80,20,.18)"); g.fillStyle = grd; g.fillRect(0, 6, w, h - 6);
+  g.strokeStyle = "rgba(70,110,170,.25)"; g.lineWidth = 2; for (let ly = 50; ly < h - 8; ly += 44) { g.beginPath(); g.moveTo(0, ly); g.lineTo(w, ly); g.stroke(); }
+  if (margin) { g.strokeStyle = "rgba(200,40,30,.75)"; g.lineWidth = 3; g.beginPath(); g.moveTo(margin, 0); g.lineTo(margin, h); g.stroke(); }
+  if (pin) { g.fillStyle = "#c0392b"; g.beginPath(); g.arc(w / 2, 14, 10, 0, 7); g.fill(); g.fillStyle = "rgba(255,255,255,.6)"; g.beginPath(); g.arc(w / 2 - 3, 11, 3.5, 0, 7); g.fill(); }
+}
+const INK = { "#ffd34d": "#1d2433", "#fff": "#1d2433", "#ffffff": "#1d2433", "#5fe08a": "#1f7a3c", "#ff5a4a": "#b3261e", "#ff8a7a": "#b3261e" };
+function ink(s, x, y, size, col, align, bold) {
+  g.font = bold ? `700 ${size}px B2` : `${size}px TD`; g.textAlign = align; g.textBaseline = "middle"; g.fillStyle = col; g.fillText(s, x, y);
+}
 function drawChapter(t) {
   const ch = TL.chapters.find(c => c.n > 1 && t >= c.start + 0.3 && t < c.start + 4.3); if (!ch) return;
-  const u = t - ch.start - 0.3, a = Math.min(1, u / 0.35, (4 - u) / 0.35), dx = (1 - ease(Math.min(1, u / 0.45))) * -80;
-  g.save(); g.globalAlpha = a; g.translate(dx, 0);
-  g.font = "700 64px B2"; const w = Math.max(360, g.measureText(ch.title).width + 110);
-  const grd = g.createLinearGradient(60, 0, 60 + w, 0); grd.addColorStop(0, "rgba(20,10,0,.88)"); grd.addColorStop(1, "rgba(20,10,0,0)");
-  g.fillStyle = grd; rrect(60, 760, w, 130, 14); g.fill();
-  g.fillStyle = "#ffd34d"; g.fillRect(60, 760, 8, 130);
-  txt(`अध्याय ${ch.n}`, 100, 790, 36, "#ffd34d", "left", 6);
-  txt(ch.title, 100, 850, 64, "#ffffff", "left", 8);
+  const u = t - ch.start - 0.3, a = Math.min(1, u / 0.35, (4 - u) / 0.35), e = ease(Math.min(1, u / 0.45));
+  g.font = "62px TD"; const w = Math.max(380, g.measureText(ch.title).width + 150), h = 160, x = 60, y = 740;
+  g.save(); g.globalAlpha = a; g.translate(x + w / 2 + (1 - e) * -60, y + h / 2); g.rotate(-0.03 + (1 - e) * -0.05); g.translate(-w / 2, -h / 2);
+  paper(w, h, 64, true);
+  ink(`अध्याय ${ch.n}`, 84, 52, 36, "#a3241a", "left"); g.fillStyle = "#a3241a"; g.font = "36px TD"; g.fillRect(84, 72, g.measureText(`अध्याय ${ch.n}`).width, 2.5);
+  ink(ch.title, 84, 116, 62, "#1d2433", "left");
   g.restore();
 }
 function drawCard(t) {
   const c = CARDS.find(c => t >= c.t0 && t < c.t1); if (!c) return;
-  const a = Math.min(1, (t - c.t0) / 0.25, (c.t1 - t) / 0.25), n = c.rows.length, tl = c.pos === "tl";
-  const x = tl ? 40 : 520, w = tl ? 660 : 880, rh = tl ? 64 : Math.min(150, 640 / n), fs = tl ? 36 : Math.min(62, rh * .5);
-  const top = tl ? 40 : (H - (rh * n + 80 + (c.title ? 70 : 0))) / 2 - 60, y0 = top + 40 + (c.title ? 70 : 0);
-  g.save(); g.globalAlpha = a;
-  g.fillStyle = "rgba(15,8,2,.84)"; rrect(x, top, w, rh * n + 50 + (c.title ? 70 : 0), 26); g.fill();
-  g.strokeStyle = "rgba(255,211,77,.7)"; g.lineWidth = 3; g.stroke();
-  if (c.title) txt(c.title, x + w / 2, top + 52, 40, "#ffd34d", "center", 6);
+  const a = Math.min(1, (t - c.t0) / 0.25, (c.t1 - t) / 0.25), n = c.rows.length, e = ease(Math.min(1, (t - c.t0) / 0.3));
+  const w = 900, rh = Math.min(140, 600 / n), fs = Math.min(58, rh * .48), th = c.title ? 76 : 0;
+  const h = rh * n + 70 + th, x = (W - w) / 2, top = (H - h) / 2 - 70, m = 96;
+  g.save(); g.globalAlpha = a; g.translate(x + w / 2, top + h / 2); g.rotate(-0.012); g.scale(1.06 - .06 * e, 1.06 - .06 * e); g.translate(-w / 2, -h / 2);
+  paper(w, h, 70, true);
+  if (c.title) { ink(c.title, w / 2, 58, 40, "#a3241a", "center"); }
+  const y0 = 40 + th;
   c.rows.forEach((r, i) => {
     if (t < r.t) return;
-    const u = Math.min(1, (t - r.t) / 0.18), s = r.big ? lerp(2.2, 1, ease(u)) : lerp(1.3, 1, ease(u));
-    const y = y0 + rh * (i + .5) - 15, cx = x + w / 2;
-    if (r.line) { g.fillStyle = "rgba(255,255,255,.5)"; g.fillRect(x + 40, y - rh / 2 + 2, w - 80, 3); }
-    g.save(); g.globalAlpha = a * Math.min(1, u * 1.5); g.translate(cx, y); g.scale(s, s); g.translate(-cx, -y);
-    const vf = r.big ? fs * 1.45 : fs * 1.3, m = tl ? 30 : 50;
-    g.font = `700 ${vf}px B2`; const vw = g.measureText(r.v).width; g.font = `700 ${fs}px B2`; const kw = g.measureText(r.k).width;
-    const kf = Math.min(fs, fs * (w - 2 * m - vw - 50) / kw);   // shrink a long label so it never touches the number
-    txt(r.k, x + m, y, kf, "#e8dcc4", "left", 7); txt(r.v, x + w - m, y, vf, r.c, "right", 9);
+    const u = Math.min(1, (t - r.t) / 0.18), s = r.big ? lerp(1.6, 1, ease(u)) : lerp(1.15, 1, ease(u));
+    const y = y0 + rh * (i + .5);
+    if (r.line) { g.fillStyle = "rgba(179,38,30,.8)"; g.fillRect(m, y - rh / 2 - 2, w - m - 40, 3); g.fillRect(m, y - rh / 2 + 5, w - m - 40, 3); }
+    g.save(); g.globalAlpha = a * Math.min(1, u * 1.5); g.translate(w / 2, y); g.scale(s, s); g.translate(-w / 2, -y);
+    const vf = r.big ? fs * 1.4 : fs * 1.2;
+    g.font = `700 ${vf}px B2`; const vw = g.measureText(r.v).width; g.font = `${fs}px TD`; const kw = g.measureText(r.k).width;
+    const kf = Math.min(fs, fs * (w - m - 40 - vw - 50) / kw);   // shrink a long label so it never touches the number
+    ink(r.k, m, y + 4, kf, "#3a3020", "left"); ink(r.v, w - 40, y + 2, vf, INK[r.c] || "#1d2433", "right", 1);
+    if (r.big) { g.strokeStyle = (INK[r.c] || "#1d2433"); g.globalAlpha *= .55; g.lineWidth = 3; g.beginPath(); g.ellipse(w - 40 - vw / 2, y + 2, vw / 2 + 22, vf * .62, -0.04, 0, 7); g.stroke(); }
     g.restore();
   });
   g.restore();
