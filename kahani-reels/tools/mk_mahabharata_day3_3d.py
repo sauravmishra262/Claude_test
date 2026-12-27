@@ -138,7 +138,7 @@ function setupHeroes() {
   const K0 = WD(7, 10), K1 = WD(8, 3), BK = t => F.bhishma(t);
   KRI = t => { const A = F.arjuna(t), Bh = BK(t), k = 0.72 * ease(seg(t, K0 + 0.15, K1)), back = ease(seg(t, WD(8, 5), WD(8, 9) + 0.3)), kk = k * (1 - back); return [lerp(A[0], Bh[0], kk), lerp(A[1] - 20, Bh[1] + 40, kk), kk]; };
   const arK = t => { const A = F.arjuna(t), c = ease(seg(t, WD(7, 14), K1)) * (1 - ease(seg(t, WD(8, 5), WD(8, 9) + 0.3))), q = KRI(Math.min(t, K1)); return [lerp(A[0], q[0] - 30, c), lerp(A[1], q[1] + 34, c)]; };
-  const SHOW = { bhishma: t => t < B(1) + 0.2 || (t > WD(5, 8) + 0.6 && t < E(6) + 0.3), duryo: t => (t > B(3) + 0.3 && t < E(4) + 0.2) || (t > B(5) - 0.2 && t < WD(5, 8) + 0.6),
+  const SHOW = { bhishma: t => CV || t < B(1) + 0.2 || (t > WD(5, 8) + 0.6 && t < E(6) + 0.3), duryo: t => (t > B(3) + 0.3 && t < E(4) + 0.2) || (t > B(5) - 0.2 && t < WD(5, 8) + 0.6),
     bhima: t => (t > WD(1, 7) - 0.1 && t < WD(1, 9) - 0.1) || (t > B(3) - 0.2 && t < HIT_SATYAKI() - 0.1), arjuna: t => (t > WD(1, 9) - 0.1 && t < E(1) + 0.4) || (t > WD(8, 0) - 0.2 && t < E(8) + 0.4) };
   const MOVE = { duryo: duK, arjuna: arK };
   HEROES = D.map(d => ({ id: d[0], a: d[1], kind: d[2], nm: d[3], lab: d[5], big: d[6] || 1, at: MOVE[d[0]] || F[d[0]], show: SHOW[d[0]] || (t => false) }));
@@ -169,17 +169,17 @@ R('ring(...HB("bhishma"), t, CON(), "255,230,170"); ring(...HB("arjuna"), t, CON
   'ring(...HB("bhishma"), t, CON(), "255,230,170"); ring(...HB("duryo"), t, HIT_SATYAKI(), "200,240,255", 2); ring(...HB("bhishma"), t, STORM() - 0.1, "255,150,110"); ring(...HB("arjuna"), t, WD(8, 3), "200,255,245", 2); ring(...HB("arjuna"), t, PUSH(), "200,255,245"); for (const T of FLAPS().filter(T => T >= MEET)) for (const sd of [-1, 1]) { const w = wingPt(sd, T); ring(w[0], w[1] + 60, t, T, "240,205,150", 2); } }')
 # Krishna (gold light with the spinning Sudarshana) and the gold gada at the end, in place of the Day 2 crane glow
 RB("const GA = (() =>", "// ---------- render ----------", r'''function krishna(t) { if (COVER || !KRI) return; const t0 = WD(7, 10) - 0.15, t1 = WD(8, 9) + 0.6; if (t < t0 || t > t1) return; const a = clamp((t - t0) / 0.25) * clamp((t1 - t) / 0.4);
-  const [x, y, k] = KRI(t), [sx, sy, pk] = PJ(x, y, 24);
+  const [x, y, k] = KRI(t), [sx, sy, pk0] = PJ(x, y, 24), pk = pk0 * (CV ? 2.3 : 1);
   g.save(); g.globalAlpha = a;
   for (let i = 1; i <= 9; i++) { const q = KRI(t - i * 0.12); if (q[2] < 0.01) break; const [fx, fy, fk] = PJ(q[0], q[1], 2); g.fillStyle = `rgba(255,220,120,${0.35 * (1 - i / 10)})`; g.beginPath(); g.ellipse(fx, fy, 9 * fk, 9 * fk * SQ, 0, 0, 7); g.fill(); }  // glowing steps
   const gr = g.createRadialGradient(sx, sy, 0, sx, sy, 120 * pk); gr.addColorStop(0, "rgba(255,236,160,.85)"); gr.addColorStop(0.35, "rgba(255,200,80,.35)"); gr.addColorStop(1, "rgba(255,180,60,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, 120 * pk, 0, 7); g.fill();
-  g.fillStyle = "#2a3c8a"; g.strokeStyle = "#ffe9a0"; g.lineWidth = 3; g.beginPath(); g.arc(sx, sy, 14 * pk, 0, 7); g.fill(); g.stroke();                                   // Krishna's token (blue)
+  g.fillStyle = "#2a3c8a"; g.strokeStyle = "#ffe9a0"; g.lineWidth = 3; g.beginPath(); g.arc(sx, sy, 14 * pk0 * (CV ? 1.4 : 1), 0, 7); g.fill(); g.stroke();                                   // Krishna's token (blue)
   const cx = sx, cy = sy - 46 * pk, R0 = 26 * pk, sp = t * 14; g.save(); g.translate(cx, cy); g.rotate(sp); g.shadowBlur = 22; g.shadowColor = "#ffcc40";        // the Sudarshana, spinning
   g.strokeStyle = "#fff3c0"; g.lineWidth = 4 * pk; g.beginPath(); g.arc(0, 0, R0, 0, 7); g.stroke(); g.lineWidth = 2 * pk; g.beginPath(); g.arc(0, 0, R0 * 0.45, 0, 7); g.stroke();
   for (let i = 0; i < 12; i++) { const an = i * Math.PI / 6; g.beginPath(); g.moveTo(Math.cos(an) * R0 * 0.45, Math.sin(an) * R0 * 0.45); g.lineTo(Math.cos(an) * R0, Math.sin(an) * R0); g.stroke();
     g.fillStyle = "#ffd23a"; g.beginPath(); g.moveTo(Math.cos(an) * R0, Math.sin(an) * R0); g.lineTo(Math.cos(an + 0.13) * R0 * 1.28, Math.sin(an + 0.13) * R0 * 1.28); g.lineTo(Math.cos(an + 0.26) * R0, Math.sin(an + 0.26) * R0); g.fill(); }
   g.restore();
-  g.font = '800 30px "Baloo 2"'; g.textAlign = "center"; g.lineWidth = 7; g.strokeStyle = "rgba(0,0,0,.85)"; g.strokeText("कृष्ण", sx, sy + 52 * pk); g.fillStyle = "#ffe08a"; g.fillText("कृष्ण", sx, sy + 52 * pk); g.restore(); }
+  const ly = sy + (CV ? 62 : 52) * pk0; g.font = CV ? '800 54px "Baloo 2"' : '800 30px "Baloo 2"'; g.textAlign = "center"; g.lineWidth = CV ? 11 : 7; g.strokeStyle = "rgba(0,0,0,.85)"; g.strokeText("कृष्ण", sx, ly); g.fillStyle = "#ffe08a"; g.fillText("कृष्ण", sx, ly); g.restore(); }
 // the end: a gold gada draws itself over the Kaurava army, then the day-4 question
 function craneGlow(t) { krishna(t); if (COVER || CV) return; const t0 = WD(9, 9) - 0.1, k = ease(seg(t, t0, t0 + 1.3)), dk = seg(t, t0 - 0.4, t0 + 0.3); if (dk <= 0) return;
   const gr = g.createLinearGradient(0, 380, 0, 1350); gr.addColorStop(0, `rgba(8,4,2,${0.7 * dk})`); gr.addColorStop(0.8, `rgba(8,4,2,${0.55 * dk})`); gr.addColorStop(1, "rgba(8,4,2,0)"); g.fillStyle = gr; g.fillRect(0, 380, 1080, 970);
