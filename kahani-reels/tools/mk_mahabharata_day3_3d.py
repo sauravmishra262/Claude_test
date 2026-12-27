@@ -78,7 +78,7 @@ function reinf(t) { return ease(seg(t, MEET, B(3))) * (1 - 0.6 * ease(seg(t, B(9
 function pincer(t) { return 0; }
 // the Garuda's wings: swing forward as the armies meet, then strike the horns on "टूट पड़े"; they fall back with the army
 // wing beats: each one pulls the wings back, then slams them down hard on the horns (with overshoot)
-const FLAPS = () => [0.9, 1.75, MEET, STRIKE()];
+const FLAPS = () => [1.4, MEET, STRIKE()];
 function flap(t) { let v = 0; for (const T of FLAPS()) { const u = t - T; if (u < -0.6 || u > 0.3) continue;
     v += u < -0.15 ? -0.6 * ease((u + 0.6) / 0.45) : u < 0 ? -0.6 + 0.9 * Math.pow((u + 0.15) / 0.15, 2) : 0.3 * (1 - ease(u / 0.3)); } return v; }
 function wings(t) { return ((0.45 * ease(seg(t, 0.5, MEET + 0.1)) + 0.55 * ease(seg(t, STRIKE() - 0.45, STRIKE() + 0.1))) + 0.5 * flap(t)) * (1 - 0.6 * flee(t)) * (1 - 0.5 * ease(seg(t, PUSH() - 0.4, E(8) + 1))); }
