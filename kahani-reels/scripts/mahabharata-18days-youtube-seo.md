@@ -3,6 +3,7 @@
 Thumbnails (sources `tools/thumbnails/maha18/a–d.html`): `maha18-thumb-a.png` (Krishna's chakra vs Bhishma, "40 लाख में से बचे सिर्फ़ 10!"), `-b` (Karna's wheel, "कर्ण बनाम अर्जुन / असली विजेता कौन?"), `-c` (bed of arrows, "भीष्म ने अपनी हार का राज़ क्यों बताया?"), `-d` (Chakravyuh drawn in sand, "चक्रव्यूह का रहस्य").
 
 ## Title options
+0. **Chosen:** पूरा महाभारत युद्ध 18 मिनट में | असली विजेता कौन? | Mahabharat in Hindi
 1. महाभारत का पूरा युद्ध: 18 दिन, 40 लाख योद्धा, बचे सिर्फ़ 10 | Mahabharat Full War in Hindi
 2. कुरुक्षेत्र के 18 दिन: हर दिन क्या हुआ? | महाभारत युद्ध की पूरी कहानी | Mahabharat Yudh
 3. 40 लाख में से बचे सिर्फ़ 10! | महाभारत युद्ध के 18 दिन | Kurukshetra War Explained in Hindi
@@ -14,7 +15,7 @@ Thumbnails (sources `tools/thumbnails/maha18/a–d.html`): `maha18-thumb-a.png` 
 
 ## Description
 
-महाभारत का पूरा युद्ध, कुरुक्षेत्र के सभी 18 दिन, एक वीडियो में (Mahabharat Full War in Hindi)। दुनिया का सबसे बड़ा युद्ध: 18 अक्षौहिणी सेना, करीब 40 लाख योद्धा, और आख़िर में बचे सिर्फ़ 10। ⚔️
+पूरा महाभारत युद्ध 18 मिनट में: कुरुक्षेत्र के सभी 18 दिन, एक वीडियो में (Complete Mahabharat War in Hindi)। दुनिया का सबसे बड़ा युद्ध: 18 अक्षौहिणी सेना, करीब 40 लाख योद्धा, और आख़िर में बचे सिर्फ़ 10। ⚔️
 
 एक तरफ़ कौरवों की 11 अक्षौहिणी सेना, दूसरी तरफ़ पांडवों की 7। भाई के सामने भाई, शिष्य के सामने गुरु, और अर्जुन के सारथी ख़ुद भगवान श्रीकृष्ण। इस वीडियो में देखिए हर दिन का व्यूह, हर दिन का सबसे बड़ा योद्धा, और वो पल जिन्होंने पूरे युद्ध का रुख़ बदल दिया।
 
@@ -78,6 +79,8 @@ Thumbnails (sources `tools/thumbnails/maha18/a–d.html`): `maha18-thumb-a.png` 
 
 तो असली विजेता कौन था? जिसने राज्य जीता, या जिसने सब कुछ खोकर भी धर्म नहीं छोड़ा?
 
+🕉️ यदा यदा हि धर्मस्य ग्लानिर्भवति भारत। अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥ (भगवद गीता 4.7)
+
 💬 आपके हिसाब से महाभारत का सबसे बड़ा योद्धा कौन था: भीष्म, कर्ण, अर्जुन या अभिमन्यु? कमेंट में लिखिए।
 🔔 महाभारत, भगवद गीता और पौराणिक कहानियों के लिए चैनल को सब्सक्राइब करें और बेल आइकन दबाएँ।
 📤 ये वीडियो उन लोगों को भेजिए, जिन्हें महाभारत की कहानी पसंद है।
@@ -85,7 +88,7 @@ Thumbnails (sources `tools/thumbnails/maha18/a–d.html`): `maha18-thumb-a.png` 
 English:
 The complete Mahabharata war in Hindi: all 18 days of the Kurukshetra war in one video. Eleven Kaurava akshauhinis against seven Pandava akshauhinis, almost four million warriors, and only ten survivors. Watch every day's battle formation (vyuha) on the war map: the bird, vajra, garuda, crescent, makara, hawk, mandala, kurma and shakata formations and the deadly Chakravyuha. See the Bhagavad Gita and Krishna's Vishwaroop, Bhishma on the bed of arrows, Abhimanyu alone in the Chakravyuha, the killing of Jayadratha, Ghatotkacha's sacrifice, the fall of Drona, Karna vs Arjuna, Duryodhana's last fight and Ashwatthama's night attack.
 
-🔎 इस वीडियो में: महाभारत युद्ध, कुरुक्षेत्र युद्ध के 18 दिन, महाभारत की पूरी कहानी, महाभारत युद्ध हिंदी, चक्रव्यूह, अभिमन्यु, भीष्म पितामह, कर्ण अर्जुन युद्ध, द्रोणाचार्य वध, दुर्योधन वध, अश्वत्थामा। Also searched as: Mahabharat war full story in Hindi, Mahabharat 18 days, Kurukshetra war explained, Mahabharata battle formations, Mahabharat yudh, Mahabharat ki kahani, Karna vs Arjun, Abhimanyu Chakravyuh, Bhishma death, Mahabharat full movie.
+🔎 इस वीडियो में: महाभारत युद्ध, कुरुक्षेत्र युद्ध के 18 दिन, महाभारत की पूरी कहानी, महाभारत युद्ध हिंदी, चक्रव्यूह, अभिमन्यु, भीष्म पितामह, कर्ण अर्जुन युद्ध, द्रोणाचार्य वध, दुर्योधन वध, अश्वत्थामा। Also searched as: complete Mahabharat in 18 minutes, Mahabharat war full story in Hindi, Mahabharat 18 days, Kurukshetra war explained, Mahabharata battle formations, Mahabharat yudh, Mahabharat ki kahani, Karna vs Arjun, Abhimanyu Chakravyuh, Bhishma death, Mahabharat full movie.
 
 Note: This video is a retelling of the Mahabharata based on the epic and popular tradition, for learning and devotion. Visuals are artistic illustrations.
 
