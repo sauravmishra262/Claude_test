@@ -138,7 +138,7 @@ function setupHeroes() {
   const K0 = WD(7, 10), K1 = WD(8, 3), BK = t => F.bhishma(t);
   KRI = t => { const A = F.arjuna(t), Bh = BK(t), k = 0.72 * ease(seg(t, K0 + 0.15, K1)), back = ease(seg(t, WD(8, 5), WD(8, 9) + 0.3)), kk = k * (1 - back); return [lerp(A[0], Bh[0], kk), lerp(A[1] - 20, Bh[1] + 40, kk), kk]; };
   const arK = t => { const A = F.arjuna(t), c = ease(seg(t, WD(7, 14), K1)) * (1 - ease(seg(t, WD(8, 5), WD(8, 9) + 0.3))), q = KRI(Math.min(t, K1)); return [lerp(A[0], q[0] - 30, c), lerp(A[1], q[1] + 34, c)]; };
-  const SHOW = { bhishma: t => t < B(1) + 0.2 || (t > WD(5, 8) + 0.6 && t < E(6) + 0.3), duryo: t => (t > HIT_SATYAKI() - 0.1 && t < E(4) + 0.2) || (t > B(5) - 0.2 && t < WD(5, 8) + 0.6),
+  const SHOW = { bhishma: t => t < B(1) + 0.2 || (t > WD(5, 8) + 0.6 && t < E(6) + 0.3), duryo: t => (t > B(3) + 0.3 && t < E(4) + 0.2) || (t > B(5) - 0.2 && t < WD(5, 8) + 0.6),
     bhima: t => (t > WD(1, 7) - 0.1 && t < WD(1, 9) - 0.1) || (t > B(3) - 0.2 && t < HIT_SATYAKI() - 0.1), arjuna: t => (t > WD(1, 9) - 0.1 && t < E(1) + 0.4) || (t > WD(8, 0) - 0.2 && t < E(8) + 0.4) };
   const MOVE = { duryo: duK, arjuna: arK };
   HEROES = D.map(d => ({ id: d[0], a: d[1], kind: d[2], nm: d[3], lab: d[5], big: d[6] || 1, at: MOVE[d[0]] || F[d[0]], show: SHOW[d[0]] || (t => false) }));
@@ -150,11 +150,11 @@ RB("  const HB = id => HEROES.find(h => h.id === id).at(t);\n  const duel", "fun
   const glowArrow = (A, Bp, HS, dur, arc) => { if (t < HS - dur || t > HS + 0.6) return; const p = seg(t, HS - dur, HS);
     g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round"; const P = q => PJ(lerp(A[0], Bp[0], q), lerp(A[1], Bp[1], q), 12 + Math.sin(q * Math.PI) * arc);
     if (t < HS) { for (let j = 0; j < 14; j++) { const q0 = p - j * 0.025, q1 = q0 - 0.025; if (q1 < 0) break; const a = P(q0), b = P(q1), f = 1 - j / 14;
-        g.strokeStyle = `rgba(200,${235 + 20 * f | 0},255,${0.9 * f})`; g.lineWidth = 2 + 7 * f; g.shadowBlur = 18; g.shadowColor = "#bff4ff"; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
-      const h = P(p); g.fillStyle = "#fff"; g.beginPath(); g.arc(h[0], h[1], 7, 0, 7); g.fill(); }
+        g.strokeStyle = `rgba(200,${235 + 20 * f | 0},255,${0.9 * f})`; g.lineWidth = 3 + 11 * f; g.shadowBlur = 24; g.shadowColor = "#bff4ff"; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+      const h = P(p); g.fillStyle = "#fff"; g.beginPath(); g.arc(h[0], h[1], 11, 0, 7); g.fill(); }
     else { const u = (t - HS) / 0.6, [sx, sy, k] = PJ(Bp[0], Bp[1], 6); g.fillStyle = `rgba(230,250,255,${0.8 * (1 - u)})`; g.beginPath(); g.arc(sx, sy, (12 + 60 * u) * k, 0, 7); g.fill(); }
     g.restore(); };
-  { const HS = HIT_SATYAKI(); glowArrow(HB("bhima"), HEROES.find(h => h.id === "duryo").at(HS), HS, 1.0, 180); }   // Bhima's arrow at Duryodhana
+  { const HS = HIT_SATYAKI(); glowArrow(HB("bhima"), HEROES.find(h => h.id === "duryo").at(HS), HS, 1.2, 140); }   // Bhima's arrow at Duryodhana
   if (t > STORM() - 0.3 && t < E(6) + 0.5) { const A = HB("bhishma"), w = clamp((E(6) + 0.5 - t) / 0.5) * clamp((t - STORM() + 0.3) / 0.3);   // Bhishma's arrow storm over the half-moon
     for (let i = 0; i < 150; i++) { const Q = ARW[i % ARW.length], o = (i / ARW.length | 0) * 0.41, a = (Q[0] + o) % 1, b = Q[1], c = Q[2], d = (Q[3] + o * 1.3) % 1; const p = (t * (1.3 + c * 0.5) + d) % 1;
       const ang = Math.PI * (0.08 + 0.84 * a), tx = 540 - Math.cos(ang) * (300 + b * 110), ty = 1060 + Math.sin(ang) * (300 + b * 110) - 60; streak(A[0] + (c - 0.5) * 40, A[1] + 10, tx, ty, p, 120, `rgba(255,214,90,${0.95 * w})`, 2.5); } }
@@ -199,7 +199,7 @@ function craneGlow(t) { krishna(t); if (COVER || CV) return; const t0 = WD(9, 9)
 ''')
 # ---- camera: top-down glide between the beats (the camera the owner liked)
 i = s.index("  const BM = MV ? [790, 940]"); j = s.index("\n", i)
-s = s[:i] + "  const K = [[0, [540, 905, 0.64]], [MEET + 0.2, [540, 920, 0.78]], [B(1) + 0.2, [540, 930, 0.76]], [B(2) + 0.4, [540, 900, 0.8]], [B(3) + 0.1, [720, 780, 0.86]], [B(4) + 0.1, [560, 780, 0.76]], [B(5) + 0.2, [560, 760, 0.95]], [B(6) + 0.1, [540, 960, 0.82]], [B(7) + 0.6, [380, 930, 0.9]], [B(8) + 1.1, [500, 900, 0.86]], [PUSH() - 0.2, [540, 880, 0.82]], [WD(9, 7) - 0.2, [540, 900, 0.8]], [WD(9, 7) + 1.2, [540, 700, 0.84]], [DURATION + 1, [540, 700, 0.85]]];" + s[j:]
+s = s[:i] + "  const K = [[0, [540, 905, 0.64]], [MEET + 0.2, [540, 920, 0.78]], [B(1) + 0.2, [540, 930, 0.76]], [B(2) + 0.4, [540, 880, 0.68]], [E(3) + 0.3, [540, 870, 0.68]], [B(4) + 0.8, [560, 790, 0.76]], [B(5) + 0.2, [560, 760, 0.95]], [B(6) + 0.1, [540, 960, 0.82]], [B(7) + 0.6, [380, 930, 0.9]], [B(8) + 1.1, [500, 900, 0.86]], [PUSH() - 0.2, [540, 880, 0.82]], [WD(9, 7) - 0.2, [540, 900, 0.8]], [WD(9, 7) + 1.2, [540, 700, 0.84]], [DURATION + 1, [540, 700, 0.85]]];" + s[j:]
 R("for (const [h0, amp] of [[MEET, 6], [CON(), 5], [HIT_GADA(), 12], [HIT_SATYAKI(), 7], [PUSH(), 9]])", "for (const [h0, amp] of [[MEET, 6], [CON(), 5], [HIT_GADA(), 12], [HIT_SATYAKI(), 7], [STORM(), 8], [PUSH(), 9], ...FLAPS().filter(T => T < MEET).map(T => [T, 3])])")
 # ---- army tags
 R('armyTag(A[0], A[1], "कौरव सेना", "बाण व्यूह", ARMY.K.ui, tk); armyTag(P[0], P[1], "पांडव सेना", "क्रौंच व्यूह", ARMY.P.ui, tp); }',
