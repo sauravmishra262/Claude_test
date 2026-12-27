@@ -151,10 +151,11 @@ window.render = async function (t) {
   if (s.face) { const f = Math.min(1025, Math.round((t + FOFF) * 30)); const im = await load(`${FR}f${String(f).padStart(4, "0")}.jpg`);
     gl.bindTexture(gl.TEXTURE_2D, FTX); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); }
   { const fc = document.getElementById("fc").getContext("2d"); fc.clearRect(0, 0, W, H);
-    if (MODE === "pip") { const f = Math.min(1025, Math.round((t + FOFF) * 30)), im = await load(`${FR}f${String(f).padStart(4, "0")}.jpg`), cx = 880, cy = 1700, r = 165, a = Math.min(1, t / 0.3);
-      fc.save(); fc.globalAlpha = a; fc.shadowBlur = 30; fc.shadowColor = "rgba(0,0,0,.7)"; fc.fillStyle = "#000"; fc.beginPath(); fc.arc(cx, cy, r + 8, 0, 7); fc.fill(); fc.shadowBlur = 0;
-      fc.save(); fc.beginPath(); fc.arc(cx, cy, r, 0, 7); fc.clip(); fc.drawImage(im, 40, 340, 600, 600, cx - r, cy - r, 2 * r, 2 * r); fc.restore();
-      fc.lineWidth = 8; fc.strokeStyle = "#f2c14e"; fc.beginPath(); fc.arc(cx, cy, r + 4, 0, 7); fc.stroke(); fc.restore(); } }
+    if (MODE === "pip") { const f = Math.min(1025, Math.round((t + FOFF) * 30)), im = await load(`${FR}f${String(f).padStart(4, "0")}.jpg`), w = 320, h = 569, x = 730, y = 1290, a = Math.min(1, t / 0.3);
+      const rr = (m) => { m.beginPath(); m.roundRect(x, y, w, h, 22); };
+      fc.save(); fc.globalAlpha = a; fc.shadowBlur = 30; fc.shadowColor = "rgba(0,0,0,.75)"; fc.fillStyle = "#000"; rr(fc); fc.fill(); fc.shadowBlur = 0;
+      fc.save(); rr(fc); fc.clip(); fc.drawImage(im, x, y, w, h); fc.restore();
+      fc.lineWidth = 6; fc.strokeStyle = "#f2c14e"; rr(fc); fc.stroke(); fc.restore(); } }
   gl.viewport(0, 0, W, H); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.face ? FTX : s.ti); gl.uniform1i(U("im"), 0);
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, s.face ? FLAT : s.td); gl.uniform1i(U("dp"), 1); gl.uniform1f(U("swf"), s.face ? 0 : 1);
   const hw = 0.5 / z; gl.uniform2f(U("cen"), Math.min(1 - hw - 0.015, Math.max(hw + 0.015, x)), Math.min(1 - hw - 0.015, Math.max(hw + 0.015, y)));
@@ -169,7 +170,7 @@ window.render = async function (t) {
   // text: source tag + 2-3 word captions with the spoken word in gold
   let h = `<div class="tag">लोककथा · कर्ण बनाम अर्जुन</div>`;
   const ch = CH.find(q => t >= q.t[0] - 0.05 && t < q.end);
-  if (ch) { let cur = 0; ch.t.forEach((tt, k) => { if (t >= tt - 0.05) cur = k; }); h += `<div class="cap">${ch.w.map((w, k) => k === cur ? `<b>${w}</b>` : w).join(" ")}</div>`; }
+  if (ch) { let cur = 0; const pipc = MODE === "pip" ? ' style="right:200px"' : ""; ch.t.forEach((tt, k) => { if (t >= tt - 0.05) cur = k; }); h += `<div class="cap"${pipc}>${ch.w.map((w, k) => k === cur ? `<b>${w}</b>` : w).join(" ")}</div>`; }
   ui.innerHTML = h; ui.style.opacity = 1 - fEnd * 0;
 };
 window.SFX = { get hits() { return [0.02, WD(0, 4), WD(5, 10)]; } };
