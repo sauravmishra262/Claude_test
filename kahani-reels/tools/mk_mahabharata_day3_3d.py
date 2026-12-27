@@ -179,7 +179,7 @@ RB("const GA = (() =>", "// ---------- render ----------", r'''function krishna(
   for (let i = 0; i < 12; i++) { const an = i * Math.PI / 6; g.beginPath(); g.moveTo(Math.cos(an) * R0 * 0.45, Math.sin(an) * R0 * 0.45); g.lineTo(Math.cos(an) * R0, Math.sin(an) * R0); g.stroke();
     g.fillStyle = "#ffd23a"; g.beginPath(); g.moveTo(Math.cos(an) * R0, Math.sin(an) * R0); g.lineTo(Math.cos(an + 0.13) * R0 * 1.28, Math.sin(an + 0.13) * R0 * 1.28); g.lineTo(Math.cos(an + 0.26) * R0, Math.sin(an + 0.26) * R0); g.fill(); }
   g.restore();
-  const ly = sy + (CV ? 62 : 52) * pk0; g.font = CV ? '800 54px "Baloo 2"' : '800 30px "Baloo 2"'; g.textAlign = "center"; g.lineWidth = CV ? 11 : 7; g.strokeStyle = "rgba(0,0,0,.85)"; g.strokeText("कृष्ण", sx, ly); g.fillStyle = "#ffe08a"; g.fillText("कृष्ण", sx, ly); g.restore(); }
+  const ly = CV ? sy + 18 : sy + 52 * pk0; g.font = CV ? '800 54px "Baloo 2"' : '800 30px "Baloo 2"'; g.textAlign = CV ? "left" : "center"; const lx = CV ? sx + 46 : sx; g.lineWidth = CV ? 11 : 7; g.strokeStyle = "rgba(0,0,0,.85)"; g.strokeText("कृष्ण", lx, ly); g.fillStyle = "#ffe08a"; g.fillText("कृष्ण", lx, ly); g.restore(); }
 // the end: a gold gada draws itself over the Kaurava army, then the day-4 question
 function craneGlow(t) { krishna(t); if (COVER || CV) return; const t0 = WD(9, 9) - 0.1, k = ease(seg(t, t0, t0 + 1.3)), dk = seg(t, t0 - 0.4, t0 + 0.3); if (dk <= 0) return;
   const gr = g.createLinearGradient(0, 380, 0, 1350); gr.addColorStop(0, `rgba(8,4,2,${0.7 * dk})`); gr.addColorStop(0.8, `rgba(8,4,2,${0.55 * dk})`); gr.addColorStop(1, "rgba(8,4,2,0)"); g.fillStyle = gr; g.fillRect(0, 380, 1080, 970);
@@ -211,5 +211,28 @@ R('id="cvl1">क्रौंच के पंखों ने', 'id="cvl1">क�
 R('id="cvl2">बाण व्यूह को घेरा!', 'id="cvl2">उठाया सुदर्शन चक्र!')
 R('<div class="red">23 लाख vs 14 लाख 😳', '<div class="red">गरुड़ vs अर्धचंद्र 😳')
 R("<b>कौरव</b> &nbsp;बाण व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;क्रौंच व्यूह", "<b>कौरव</b> &nbsp;गरुड़ व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;अर्धचंद्र व्यूह")
+
+# ---- cover (?cv=1): the wings hitting the half-moon, clean formations with gold outlines, Krishna fixed on screen
+R("function warAmt(t) { return ", "function warAmt(t) { if (CV) return 0; return ")
+R("kk = clamp((k - 0.4) / 0.3);", "kk = CV ? 0 : clamp((k - 0.4) / 0.3);")
+R("assignDeaths(); setupHeroes();", "assignDeaths(); if (CV) for (const s of SOL) s.dieT = 1e9; setupHeroes();")
+R("function arrows(t) { ", "function arrows(t) { if (CV) return; ")
+R("  { const HB = id => HEROES.find(h => h.id === id).at(t); ring(", "  if (!CV) { const HB = id => HEROES.find(h => h.id === id).at(t); ring(")
+R("function wings(t) { return", "function wings(t) { if (CV) return 1; return")
+R("if (t < t0 || t > t1) return; const a = clamp((t - t0) / 0.25) * clamp((t1 - t) / 0.4);", "if (!CV && (t < t0 || t > t1)) return; const a = CV ? 1 : clamp((t - t0) / 0.25) * clamp((t1 - t) / 0.4);")
+R("const [x, y, k] = KRI(t), [sx, sy, pk0] = PJ(x, y, 24),", "const [x, y, k] = KRI(t), [sx, sy, pk0] = CV ? CVK : PJ(x, y, 24),")
+R("CV ? [540, VY ? 845 : 930, 1.08]", "CV ? CVCAM")
+R("  for (const h of HEROES) { const dT", r"""  if (CV) armyOutline(t);
+  for (const h of HEROES) { const dT""")
+R("function craneGlow(t) {", r"""const CVCAM = (Q.get("cvcam") || "540,900,0.8").split(",").map(Number), CVK = (Q.get("cvk") || "337,1280,1.75").split(",").map(Number);
+let OLM = null, OLR = null;
+function armyOutline(t) { if (!OLM) { OLM = document.createElement("canvas"); OLM.width = 1080; OLM.height = 1920; OLR = document.createElement("canvas"); OLR.width = 1080; OLR.height = 1920; }
+  const m = OLM.getContext("2d"), r = OLR.getContext("2d");
+  for (const a of ["K", "P"]) { m.clearRect(0, 0, 1080, 1920); m.fillStyle = "#fff"; m.beginPath();
+    for (const s of SOL) { if (s.a !== a) continue; const [x, y] = solPos(s, t), [sx, sy, k] = PJ(x, y, 0), rr = 7 * k; m.moveTo(sx + rr, sy); m.arc(sx, sy, rr, 0, 7); } m.fill();
+    r.globalCompositeOperation = "source-over"; r.clearRect(0, 0, 1080, 1920); for (let i = 0; i < 24; i++) { const an = i / 24 * Math.PI * 2; r.drawImage(OLM, Math.cos(an) * 7, Math.sin(an) * 7); }
+    r.globalCompositeOperation = "source-in"; r.fillStyle = "#ffd75a"; r.fillRect(0, 0, 1080, 1920); r.globalCompositeOperation = "destination-out"; r.drawImage(OLM, 0, 0);
+    g.save(); g.shadowBlur = 22; g.shadowColor = "#ffb22e"; g.drawImage(OLR, 0, 0); g.shadowBlur = 0; g.drawImage(OLR, 0, 0); g.restore(); } }
+function craneGlow(t) {""")
 open("mahabharata-day3-3d.html", "w").write(s)
 print("ok")
