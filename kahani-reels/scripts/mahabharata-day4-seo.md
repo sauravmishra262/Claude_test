@@ -1,6 +1,6 @@
 # Reel: महाभारत · चौथा दिन (3D war-camera, version B, `out/mahabharata-day4-3d-vb.mp4`)
 
-**Cover:** `out/thumbnails/myth-maha-day4-3d-cover.png` (page `?v=b&cv=b&cvcam=640,740,1.35`, still at t 21.2: the version-B cleared space with all eight brothers ringed round the glowing Bhima; owner asked for this scene)
+**Cover:** `out/thumbnails/myth-maha-day4-3d-cover.png` (page `?v=b&cv=b&cvcam=540,690,0.79`, still at t 21.2: both whole armies in frame with gold outlines; the version-B cleared space with all eight brothers ringed round the glowing Bhima; owner asked for this scene)
 
 **Title:** महाभारत · चौथा दिन | भीम ने मारे दुर्योधन के 8 भाई, फिर आसमान से उतरा घटोत्कच! 😳⚔️
 
