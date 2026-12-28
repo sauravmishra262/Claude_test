@@ -24,7 +24,7 @@ Day 4 of the Mahabharata war: Bhima kills eight of Duryodhana's brothers, Arjuna
 
 ## Option B (different cover + description)
 
-**Cover B:** `out/thumbnails/myth-maha-day4-3d-cover-b.png` (page `?v=b&cv=b&cvt=2&cvcam=540,690,0.79`, still at t 29: Ghatotkacha's purple magic in the middle of the field, the Kaurava army breaking apart; text "आसमान से उतरा / घटोत्कच! / भाग खड़ी हुई कौरव सेना 😳")
+**Cover B:** `out/thumbnails/myth-maha-day4-3d-cover-b.png` (page `?v=b&cv=b&cvt=2&cvcam=585,770,0.95`, still at t 29.45: the moment Ghatotkacha lands, a purple shockwave ring blasts the Kaurava army outward, no gold outlines; text "आसमान से उतरा / घटोत्कच! / भाग खड़ी हुई कौरव सेना 😳")
 
 **Title B:** भीम बेहोश… और आसमान से उतरा घटोत्कच! 😱 महाभारत का चौथा दिन
 
