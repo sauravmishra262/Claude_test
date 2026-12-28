@@ -400,7 +400,7 @@ function setupHeroes() {
   // Bhima steps out onto open sand to meet the elephants
   const bhK = t => { const p = F.bhima(t), o = ease(seg(t, B(4), WD(4, 8))) * (1 - ease(seg(t, B(8), E(8)))); return [p[0], p[1] - 60 * o]; };
   KALT = bhK;
-  const SHOW = { bhishma: t => CV || t < B(1) + 0.2, bhima: t => (t > WD(1, 6) - 0.1 && t < WD(1, 8) - 0.1) || (t > B(4) - 0.2 && t < HIT_BH()),
+  const SHOW = { bhishma: t => !CV && t < B(1) + 0.2, bhima: t => CV || (t > WD(1, 6) - 0.1 && t < WD(1, 8) - 0.1) || (t > B(4) - 0.2 && t < HIT_BH()),
     arjuna: t => (t > WD(1, 8) - 0.1 && t < E(1) + 0.3) || (t > B(3) - 0.2 && t < E(3) + 0.3), abhi: t => t > B(2) - 0.2 && t < B(3) - 0.2,
     bhaga: t => t > B(6) - 0.2 && t < HIT_BH() + 0.3 };
   const MOVE = { abhi: abK, bhima: bhK }; FIVE.forEach((id, i) => MOVE[id] = ring5(id, i));
