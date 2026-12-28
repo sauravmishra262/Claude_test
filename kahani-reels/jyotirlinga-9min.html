@@ -25,12 +25,15 @@
   #dim { inset: 0; background: rgba(6,4,12,.62); opacity: 0; }
   #flash { inset: 0; background: radial-gradient(circle at 50% 50%, #fffbe8, #ffd98a 55%, #ffb347); opacity: 0; }
   #hook { left: 0; right: 0; top: 150px; text-align: center; }
+  #hook::before { content: ""; position: absolute; left: 50%; top: 50%; width: 760px; height: 250px; transform: translate(-50%, -50%); z-index: -1;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(8,3,0,.88) 45%, rgba(8,3,0,.6) 70%, rgba(8,3,0,0)); }
   #hook .t1 { font-family: "Rozha"; font-size: 76px; line-height: 1.05; color: #ffd84a; letter-spacing: 1px;
     background: linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 58%) no-repeat, linear-gradient(180deg, #fff3b0 10%, #ffd040 50%, #e89a1a 90%);
     background-size: 300% 100%, 100% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 3px 0 #3a1a00) drop-shadow(0 0 18px rgba(255,190,60,.55)); }
-  #hook .t2 { margin-top: 2px; font-weight: 800; font-size: 31px; color: #fff; text-shadow: 0 3px 0 #2a1238, 0 0 12px rgba(0,0,0,.8); }
-  #hook .t2 b { color: #ff5a4a; }
+    filter: drop-shadow(0 0 1.5px #1a0800) drop-shadow(0 0 1.5px #1a0800) drop-shadow(0 0 1.5px #1a0800) drop-shadow(0 4px 0 #1a0800) drop-shadow(0 0 16px rgba(255,190,60,.45)); }
+  #hook .t2 { display: inline-block; margin-top: 6px; padding: 3px 18px 5px; font-weight: 800; font-size: 31px; color: #fff; background: #b3121b;
+    border: 2px solid #fff; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.7); text-shadow: 0 2px 0 #4a0000; }
+  #hook .t2 b { color: #ffe066; }
   .pl { font-family: "Tiro"; color: #fff3d6; font-size: 17px; line-height: 1; white-space: nowrap; text-shadow: 0 2px 3px #000, 0 0 10px rgba(0,0,0,.9); }
   .pl small { display: block; font-size: 12px; color: #e8c890; margin-top: 3px; letter-spacing: .3px; }
   .pl.big { font-size: 30px; color: #ffe29a; }
