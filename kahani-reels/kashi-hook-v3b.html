@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Kashi v3 new opening</title>
+<!-- New 4.43 s opening for kashi-ghats-v3 (owner: "change the starting scene, fast and interesting").
+     0.00 leaning temple (k08) slams in with a boom + "पीसा से दोगुना झुका मंदिर" spoken at once;
+     1.93 quick cuts through 4 ghat images on "काशी के पंद्रह घाट, पंद्रह अनसुने राज़";
+     then the old video continues from its Assi shot (old 5.233 s = new 4.433 s). -->
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #000; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; font-family: "Baloo 2", sans-serif; }
+  canvas { position: absolute; inset: 0; }
+  .ov { position: absolute; pointer-events: none; }
+  #topfade { left: 0; right: 0; top: 0; height: 300px; background: linear-gradient(rgba(10,6,20,.7), rgba(10,6,20,0)); }
+  #hook { left: 0; right: 0; top: 54px; text-align: center; }
+  #hook .tag { display: inline-block; padding: 3px 22px 0; border-radius: 22px; background: linear-gradient(#ffe680, #ffc21a); border: 3px solid #3a1408; box-shadow: 0 4px 0 #3a1408; color: #7a0c10; font-weight: 800; font-size: 30px; position: relative; overflow: hidden; }
+  #hook .tag i { position: absolute; top: 0; bottom: 0; width: 40px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.85), rgba(255,255,255,0)); transform: skewX(-20deg); }
+  #hook .l1 { margin-top: 8px; font-weight: 800; font-size: 58px; line-height: 1.02; color: #fff; text-shadow: 0 4px 0 #2a0c06, 4px 0 0 #2a0c06, -4px 0 0 #2a0c06, 0 -3px 0 #2a0c06, 3px 3px 0 #2a0c06, -3px 3px 0 #2a0c06, 0 8px 20px rgba(0,0,0,.55); }
+  #hook .l2 { font-weight: 800; font-size: 58px; line-height: 1.02; color: #ffd84a; text-shadow: 0 4px 0 #9a0a12, 4px 0 0 #9a0a12, -4px 0 0 #9a0a12, 0 -3px 0 #9a0a12, 3px 3px 0 #9a0a12, -3px 3px 0 #9a0a12, 0 8px 22px rgba(0,0,0,.55); }
+  #cap { left: 0; right: 0; top: 690px; text-align: center; font-weight: 700; font-size: 40px; line-height: 1.1; color: #fff; padding: 0 24px;
+         text-shadow: 0 2px 3px rgba(0,0,0,.75), 0 0 14px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.9); }
+  #cap .on { color: #f8d23a; }
+  #big { left: 0; right: 0; top: 50px; text-align: center; font-weight: 800; font-size: 120px; line-height: 1; color: #ffd84a;
+         text-shadow: 0 6px 0 #9a0a12, 6px 0 0 #9a0a12, -6px 0 0 #9a0a12, 0 -5px 0 #9a0a12, 0 12px 30px rgba(0,0,0,.6); opacity: 0; }
+  #big small { display: block; font-size: 50px; margin-top: -6px; color: #fff; text-shadow: 0 4px 0 #2a0c06, 4px 0 0 #2a0c06, -4px 0 0 #2a0c06, 0 -3px 0 #2a0c06, 0 8px 20px rgba(0,0,0,.6); }
+  #disc { right: 10px; bottom: 8px; font: 12px sans-serif; color: rgba(255,255,255,.55); }
+  #flash { inset: 0; background: #fff3d0; opacity: 0; }
+</style></head><body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920" style="width:540px;height:960px"></canvas>
+  <div class="ov" id="topfade"></div>
+  <div class="ov" id="hook"><div class="tag">काशी के घाट<i></i></div><div class="l1">पीसा से दोगुना</div><div class="l2">झुका मंदिर! 😳</div></div>
+  <div class="ov" id="big">15<small>घाट · 15 राज़</small></div>
+  <div class="ov" id="cap"></div>
+  <div class="ov" id="disc">Artistic visualization</div>
+  <div class="ov" id="flash"></div>
+</div>
+<script>
+const DUR = 133 / 30;                 // ends on old video frame 157 (5.2333 s)
+window.DURATION = DUR;
+const B0 = 1.925;                     // second line starts (new voice)
+// second line words (new times = old - 0.711 + 1.925 - 0.711 ... computed: old word time - 0.711 + 1.214)
+const OFF = 1.925 - 0.711;
+const W = [["काशी", 0.71], ["के", 1.2], ["पंद्रह", 1.36], ["घाट,", 1.71], ["पंद्रह", 1.97], ["अनसुने", 2.32], ["राज़", 2.68]].map(([w, t]) => [w, t + OFF]);
+const CUTS = [["k07", B0], ["k03", B0 + 0.62], ["k06", B0 + 1.24], ["k05", B0 + 1.86]];
+const imgs = {}; const names = ["k08", "k07", "k03", "k06", "k05"];
+window.READY = Promise.all(names.map(n => new Promise(r => { const im = new Image(); im.onload = r; im.src = `assets/kashi/img/${n}.png`; imgs[n] = im; })));
+const ctx = document.getElementById("c").getContext("2d"); ctx.scale(2, 2);
+const $ = id => document.getElementById(id);
+const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+function cover(im, z, fx, fy, dx, dy, rot) {
+  const s = Math.max(540 / im.width, 960 / im.height) * z, w = im.width * s, h = im.height * s;
+  ctx.save(); ctx.translate(270 + dx, 480 + dy); if (rot) ctx.rotate(rot);
+  ctx.drawImage(im, -fx * w, -fy * h, w, h); ctx.restore();
+}
+window.render = function (t) {
+  ctx.fillStyle = "#000"; ctx.fillRect(0, 0, 540, 960);
+  let sh = 0, flash = 0;
+  if (t < B0) {
+    // slam in: 1.45 -> 1.12 in 0.18 s, then slow push; shake 0.3 s
+    const z = t < 0.18 ? 1.45 - 0.33 * ease(t / 0.18) : 1.12 + 0.05 * (t - 0.18) / (B0 - 0.18);
+    sh = t < 0.35 ? (1 - t / 0.35) * 9 : 0;
+    cover(imgs.k08, z, 0.5, 0.5, Math.sin(t * 90) * sh, Math.cos(t * 77) * sh, 0);
+    flash = t < 0.12 ? 0.75 * (1 - t / 0.12) : 0;
+    // lean guide: dashed true-vertical vs the tilted spire, drawn from 0.55 s
+    const g = ease((t - 0.55) / 0.35);
+    if (g > 0) {
+      const s = Math.max(540 / 941, 960 / 1671) * z;
+      const P = (x, y) => [270 + (x - 470.5) * s, 480 + (y - 835.5) * s];
+      const [bx, by] = P(540, 1245), [tx, ty] = P(770, 420);
+      ctx.save(); ctx.lineWidth = 4; ctx.lineCap = "round";
+      ctx.setLineDash([10, 9]); ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 6;
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by - (by - ty) * g); ctx.stroke();
+      ctx.setLineDash([]); ctx.strokeStyle = "#ffd84a"; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + (tx - bx) * g, by + (ty - by) * g); ctx.stroke();
+      const a0 = -Math.PI / 2, a1 = Math.atan2(ty - by, tx - bx), r = 120;
+      ctx.strokeStyle = "#ff5a3a"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(bx, by, r, a0, a0 + (a1 - a0) * g); ctx.stroke();
+      ctx.restore();
+    }
+    $("hook").style.opacity = 1; $("topfade").style.opacity = 1;
+    const k = t < 0.16 ? 1.9 - 0.9 * ease(t / 0.16) : 1;
+    $("hook").style.transform = `scale(${k})`; $("hook").style.transformOrigin = "50% 60px";
+    $("hook").querySelector("i").style.left = (-60 + ((t * 260) % 560)) + "px";
+    $("big").style.opacity = 0; $("cap").innerHTML = "";
+  } else {
+    let i = 0; for (let j = 0; j < CUTS.length; j++) if (t >= CUTS[j][1]) i = j;
+    const [n, c0] = CUTS[i], u = t - c0;
+    const z = u < 0.12 ? 1.28 - 0.16 * ease(u / 0.12) : 1.12 + 0.06 * u;
+    cover(imgs[n], z, 0.5, 0.5, (i % 2 ? -1 : 1) * 14 * u, 0, 0);
+    flash = u < 0.08 ? 0.45 * (1 - u / 0.08) : 0;
+    $("hook").style.opacity = 0; $("topfade").style.opacity = 0.6;
+    // "15" slams on the spoken "पंद्रह"
+    const b = t - W[2][1];
+    $("big").style.opacity = b < 0 ? 0 : 1;
+    const kb = b < 0.14 ? 2.4 - 1.4 * ease(b / 0.14) : 1;
+    $("big").style.transform = `scale(${kb})`;
+    // caption: 2-3 words, spoken word gold
+    const first = t < W[4][1] - 0.05; const set = first ? W.slice(0, 4) : W.slice(4);
+    $("cap").innerHTML = set.map(([w, tw], j) => {
+      const nx = set[j + 1] ? set[j + 1][1] : tw + 0.6; return `<span class="${t >= tw && t < nx ? "on" : ""}">${w}</span>`;
+    }).join(" ");
+  }
+  $("flash").style.opacity = flash;
+};
+</script></body></html>
