@@ -364,6 +364,7 @@ const tempAt = t => { let n = 1; for (let k = 2; k <= 12; k++) if (t >= TRAVEL[k
 // [start, end, file, from {z, x, y}, to {z, x, y}, keep the info card, hard cut at the end]
 // Hard cut where the next scene starts right after: a fade-out would flash the scene underneath for a few frames (owner caught it after Ravana).   x, y = the image point kept in the middle
 const ART = Q.get("noart") ? [] : [
+  [OP.m0, SUB(3, 1) - 0.12, "j04", { z: 1.16, x: 0.5, y: 0.42 }, { z: 1.04, x: 0.5, y: 0.5 }, 0, 1],   // hook montage: bhasma aarti (pull back)
   [S(1) + 0.7, S(2) + 1.9, "j01", { z: 1.12, x: 0.78, y: 0.25 }, { z: 1.18, x: 0.25, y: 0.55 }, 1],   // swan up, boar down
   [SUB(8, 3) - 0.2, SUB(8, 5) - 0.2, "j02", { z: 1.05, x: 0.45, y: 0.45 }, { z: 1.14, x: 0.5, y: 0.42 }],  // Chandra prays at Somnath
   [SUB(14, 3) - 0.2, S(15) - 0.1, "j03", { z: 1.04, x: 0.5, y: 0.5 }, { z: 1.12, x: 0.45, y: 0.5 }, 0, 1],      // Ganesha circles his parents
@@ -402,7 +403,7 @@ window.render = async t => { await window.READY;
     ui = { ...NOCOUNT, card: t >= OP.b1 && t < OP.b2 ? ["ब्रह्मा", "हंस बनकर ऊपर उड़े"] : t >= OP.b2 ? ["विष्णु", "वराह बनकर नीचे गए"] : null };
     flash(Math.max(0.8 * Math.exp(-(t - 0.35) * 6) * (t > 0.35), seg(t, OP.m0 - 0.3, OP.m0) * 0.8)); }
   else if (t < MI) { const ci = CUTS.findLastIndex(c => t >= c[0]), [a, kind, name, fact] = CUTS[ci], u = t - a;
-    if (kind === "som") SOM.renderSomnath("montage", u, t, { orbit: 4 + u }); else if (kind === "om") SH.renderOm(u, t); else SH.renderShrine(kind, u, t, SH.shrineCam[kind](u));
+    if (kind === "som") SOM.renderSomnath("ruin", 1, t, { mood: 1, fire: 1, ruin: 0.8, orbit: 3 + u * 0.8, d0: 44, d1: 36, az0: -0.1, az1: -0.55, D: 8, shake: 0.4 * (1 - seg(u, 0, 0.5)) });   // burning, not calm (owner: 11-20 s looked weak) else if (kind === "om") SH.renderOm(u, t); else SH.renderShrine(kind, u, t, SH.shrineCam[kind](u));
     ml.style.opacity = 1; ml.querySelector(".tg").textContent = name; ml.querySelector(".fx").textContent = fact;
     ml.style.transform = `scale(${1.25 - 0.25 * easeOut(seg(u, 0, 0.18))})`; flash(0.55 * (1 - seg(u, 0, 0.15))); capOn = false; }
   else if (t < T1) { mapIntro(t); flash(0.7 * (1 - seg(t, MI, MI + 0.3)));

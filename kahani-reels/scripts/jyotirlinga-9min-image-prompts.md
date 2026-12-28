@@ -59,3 +59,25 @@ Grand epic cinematic digital painting, hyper-detailed, like a frame from a big-b
 ```
 Grand epic cinematic digital painting, hyper-detailed, like a frame from a big-budget Indian mythological film, 16:9 widescreen. Dramatic volumetric god rays, glowing golden rim light on the figures, atmospheric dust and haze, deep perspective with a huge sense of scale, ornate engraved gold jewellery, rich silk textures, realistic proportions and expressive faces with eyes open. Close-up of Lord Shiva in deep meditation on the right side of the frame: ash-blue skin, long matted hair with a crescent moon and the Ganga, a third eye mark, a snake around his neck, rudraksha beads, eyes open and calm, a powerful blue-white divine glow. Behind and around him, twelve tall columns of golden light rising from a dark night map of India below, like twelve beams. In front of him at the bottom right, a polished black stone Shivling with tripund, kumkum and bel leaves on a brass base, glowing softly (no face on the Shivling). LEFT 40% of the frame: keep it EMPTY and simple, dark night blue fading to near-black, no characters, no objects, no text (I will add text there). Shiva's face large, sharp and well lit. Clean, not cluttered. Rich detail, warm saffron, maroon, deep blue and gold palette, masterpiece quality, ultra-detailed, no text, no watermark.
 ```
+
+---
+
+## Opening montage (0:11–0:20): 3 more images
+
+The opening line names four temples in 8 seconds ("कहीं भस्म से आरती… कहीं मंदिर बार-बार तोड़ा गया… कहीं पूरा द्वीप ॐ के आकार का… और कहीं शिवलिंग दिखता ही नहीं!"). J04 already covers the bhasma aarti; these three cover the rest. Each is on screen for about 2 seconds, so the picture must read at a glance: one clear subject, big and centred.
+
+**J09. Somnath attacked again and again (0:14)**
+```
+Grand epic cinematic digital painting, hyper-detailed, like a frame from a big-budget Indian mythological film, 16:9 widescreen. Dramatic volumetric god rays, glowing golden rim light, atmospheric dust and haze, deep perspective with a huge sense of scale, rich textures, realistic proportions. Night. The great carved sandstone Somnath temple on the sea shore is on fire: huge orange flames and black smoke pour from its broken shikhara, cracked stones falling, the saffron flag torn but still flying. In the foreground, dark silhouettes of invading horsemen with raised swords, seen from behind. Big waves crashing on the rocks, embers flying across a red sky. Tragic, dramatic, the burning temple fills the centre of the frame. Rich detail, warm saffron, maroon, deep blue and gold palette, masterpiece quality, ultra-detailed, no text, no watermark.
+```
+
+**J10. Omkareshwar: an island shaped like ॐ (0:16)**
+```
+Grand epic cinematic digital painting, hyper-detailed, like a frame from a big-budget Indian mythological film, 16:9 widescreen. Dramatic volumetric god rays, glowing golden rim light, atmospheric dust and haze, deep perspective with a huge sense of scale, rich textures, realistic proportions. Aerial view from high above at golden sunset: the Narmada river, deep blue-green, flowing around a forested island whose shape is clearly the sacred symbol ॐ (Om), its outline traced by a glowing golden line of light. A small white temple with a saffron flag on the island, ghats and steps along the banks, soft mist over the water, warm sun rays. The ॐ-shaped island fills the centre of the frame and reads at a glance. Rich detail, warm saffron, maroon, deep blue and gold palette, masterpiece quality, ultra-detailed, no text, no watermark.
+```
+
+**J11. Trimbakeshwar: the Shivling you cannot see (0:18)**
+```
+Grand epic cinematic digital painting, hyper-detailed, like a frame from a big-budget Indian mythological film, 16:9 widescreen. Dramatic volumetric god rays, glowing golden rim light, atmospheric dust and haze, deep perspective with a huge sense of scale, rich textures, realistic proportions. Inside a dark ancient stone sanctum, a top-down close view of a small round hollow in the floor, set in a polished silver-and-gold ring, filled with clear water. Deep inside the water, three tiny smooth black stones glow softly (the three lingas of Brahma, Vishnu and Shiva). A single shaft of divine golden light falls from above straight into the hollow, marigold petals and bel leaves floating on the water around it, a few brass diyas glowing at the edges, everything else in darkness. Mysterious, sacred; the glowing hollow is the only bright thing in the frame (no face on anything). Rich detail, warm saffron, maroon, deep blue and gold palette, masterpiece quality, ultra-detailed, no text, no watermark.
+```
+
