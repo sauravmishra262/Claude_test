@@ -361,16 +361,17 @@ const tempAt = t => { let n = 1; for (let k = 2; k <= 12; k++) if (t >= TRAVEL[k
 
 // ------------------------------------------------------------------ the owner's AI images (Dec 2026)
 // Short inserts (4-6 s) at story moments between the code-drawn scenes; a slow push/pan from one focus point to another.
-// [start, end, file, from {z, x, y}, to {z, x, y}, keep the info card]   x, y = the image point kept in the middle
+// [start, end, file, from {z, x, y}, to {z, x, y}, keep the info card, hard cut at the end]
+// Hard cut where the next scene starts right after: a fade-out would flash the scene underneath for a few frames (owner caught it after Ravana).   x, y = the image point kept in the middle
 const ART = Q.get("noart") ? [] : [
   [S(1) + 0.7, S(2) + 1.9, "j01", { z: 1.12, x: 0.78, y: 0.25 }, { z: 1.18, x: 0.25, y: 0.55 }, 1],   // swan up, boar down
   [SUB(8, 3) - 0.2, SUB(8, 5) - 0.2, "j02", { z: 1.05, x: 0.45, y: 0.45 }, { z: 1.14, x: 0.5, y: 0.42 }],  // Chandra prays at Somnath
-  [SUB(14, 3) - 0.2, S(15) - 0.15, "j03", { z: 1.04, x: 0.5, y: 0.5 }, { z: 1.12, x: 0.45, y: 0.5 }],      // Ganesha circles his parents
+  [SUB(14, 3) - 0.2, S(15) - 0.1, "j03", { z: 1.04, x: 0.5, y: 0.5 }, { z: 1.12, x: 0.45, y: 0.5 }, 0, 1],      // Ganesha circles his parents
   [SUB(19, 1) - 0.2, SUB(19, 4) - 0.6, "j04", { z: 1.14, x: 0.5, y: 0.45 }, { z: 1.03, x: 0.5, y: 0.5 }],    // bhasma aarti
-  [S(28) - 0.2, E(28) + 0.1, "j05", { z: 1.03, x: 0.5, y: 0.5 }, { z: 1.13, x: 0.45, y: 0.42 }],          // Ravana cannot lift it
+  [S(28) - 0.2, S(29) - 0.1, "j05", { z: 1.03, x: 0.5, y: 0.5 }, { z: 1.13, x: 0.45, y: 0.42 }, 0, 1],          // Ravana cannot lift it
   [S(37) - 0.2, SUB(37, 4) - 0.1, "j06", { z: 1.14, x: 0.35, y: 0.55 }, { z: 1.12, x: 0.68, y: 0.35 }],    // Sita's sand linga, then Hanuman
   [SUB(54, 3) - 0.2, SUB(54, 5) + 0.9, "j07", { z: 1.03, x: 0.5, y: 0.5 }, { z: 1.13, x: 0.5, y: 0.45 }],   // the rock, the temple saved
-  [SUB(58, 2) - 0.2, E(58) + 0.2, "j08", { z: 1.1, x: 0.3, y: 0.5 }, { z: 1.08, x: 0.55, y: 0.45 }]];      // Ghushma, the son returns
+  [SUB(58, 2) - 0.2, S(59) - 0.1, "j08", { z: 1.1, x: 0.3, y: 0.5 }, { z: 1.08, x: 0.55, y: 0.45 }, 0, 1]];      // Ghushma, the son returns
 const ARTIMG = {}; for (const a of ART) { const im = new Image(); im.src = `assets/jyotirlinga/ai/${a[2]}.jpg`; ARTIMG[a[2]] = im.decode().catch(() => {}); }
 const ARTREADY = Promise.all(Object.values(ARTIMG));
 function artAt(t) {
@@ -380,7 +381,7 @@ function artAt(t) {
   const W = 960, H = 540, ox = Math.min(0, Math.max(W - W * z, W / 2 - fx * W * z)), oy = Math.min(0, Math.max(H - H * z, H / 2 - fy * H * z));
   const img = box.querySelector("img"); if (!img.src.endsWith(f + ".jpg")) img.src = `assets/jyotirlinga/ai/${f}.jpg`;
   img.style.transform = `translate(${ox}px, ${oy}px) scale(${z})`;
-  box.style.opacity = seg(t, t0, t0 + 0.3) * (1 - seg(t, t1 - 0.3, t1));
+  box.style.opacity = seg(t, t0, t0 + 0.3) * (a[6] ? 1 : 1 - seg(t, t1 - 0.3, t1));
   flash(0.4 * (1 - seg(t, t0, t0 + 0.25)));
   return a;
 }
