@@ -21,10 +21,11 @@ TR = {"war1": load("war1", -27.5), "war2": load("war2", -27.5), "sad": load("sad
 POS = {k: 0 for k in TR}
 
 # paragraph index -> mood (12 Jyotirlinga v1 timeline)
-CUES = [(0, "fast"), (7, "calm"), (9, "fast"), (12, "calm"), (25, "fast"), (29, "calm"), (31, "fast"), (35, "calm"),
-        (51, "fast"), (55, "calm"), (60, "fast"), (63, "calm")]
+# owner: tabla is right for the opening, the demon scenes and Ravana; divine for the grand moments; calm flute elsewhere
+CUES = [(0, "fast"), (7, "calm"), (9, "divine"), (13, "calm"), (25, "fast"), (29, "calm"), (31, "fast"), (32, "calm"),
+        (40, "fast"), (41, "calm"), (43, "divine"), (47, "calm"), (51, "divine"), (56, "calm"), (60, "divine"), (63, "calm")]
 def day_of(i): return 0
-def pick(mood, day): return ("flute", 1.0) if mood == "calm" else ("tabla", 1.0)
+def pick(mood, day): return {"calm": "flute", "fast": "tabla", "divine": "divine"}[mood], 1.0
 
 XF = 2.5; LX = int(3 * SR)
 def take(name, L):              # L samples from the track, continuing where it left off, looping with a crossfade
