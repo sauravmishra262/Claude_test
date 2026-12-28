@@ -331,18 +331,22 @@ for (let s = -120; s < 900; s += 9 + rnd() * 5) {
   if (rnd() < 0.25) tree(s + 4, 0, 7, -14);
 }
 // dense city behind the bank (instanced boxes)
-{ const n = 2600, im = new THREE.InstancedMesh(BOX, new THREE.MeshStandardMaterial({ roughness: 0.95, map: FACADES[0].map, emissiveMap: FACADES[0].emissiveMap, emissive: 0xffffff, emissiveIntensity: 0 }), n);
+{ const cityTex = wrapT(canvasTex(256, 256, (g, w, h) => { g.fillStyle = "#e8dcc8"; g.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) { const x = rnd() * w, y = rnd() * h, r = 10 + rnd() * 40, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(70,45,25,${0.08 + rnd() * 0.1})`); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (rnd() < 0.8) { g.fillStyle = rnd() < 0.2 ? "#4a6a6a" : "#2a1c14"; g.fillRect(c * 32 + 9, r * 32 + 8, 13, 17); } }));
+  const cityEm = canvasTex(256, 256, (g, w, h) => { g.fillStyle = "#000"; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (rnd() < 0.3) { g.fillStyle = pick(["#ffcf6a", "#ffb84a", "#ffe0a0"]); g.fillRect(c * 32 + 9, r * 32 + 8, 13, 17); } }); cityEm.wrapS = cityEm.wrapT = THREE.RepeatWrapping;
+  const cg = boxG(1, 1, 1); { const uv = cg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 8 * 1.2, uv.getY(i) * 8 * 1.6); }
+  const n = 6000, im = new THREE.InstancedMesh(cg, new THREE.MeshStandardMaterial({ roughness: 0.95, map: cityTex, emissiveMap: cityEm, emissive: 0xffffff, emissiveIntensity: 0 }), n);
   const o = new THREE.Object3D(), col = new THREE.Color(); let k = 0;
-  while (k < n) { const s = -300 + rnd() * 1400, back = 40 + Math.pow(rnd(), 0.8) * 420, h = 6 + rnd() * 16 * (1 - back / 600);
+  while (k < n) { const s = -300 + rnd() * 1400, back = 34 + Math.pow(rnd(), 0.9) * 520, h = 5 + rnd() * 18 * (1 - back / 700);
     const p = L2W(s, 0, 7 + h / 2, -back); if (p.distanceTo(C0) < RAD + 20) continue;
     o.position.copy(p); o.rotation.set(0, frameAt(s).rot + (rnd() - 0.5) * 0.3, 0); o.scale.set(6 + rnd() * 8, h, 6 + rnd() * 8); o.updateMatrix(); im.setMatrixAt(k, o.matrix);
-    im.setColorAt(k, col.set(pick(WALL)).multiplyScalar(0.85 + rnd() * 0.25)); k++; }
+    im.setColorAt(k, col.set(pick(PCOL)).multiplyScalar(0.8 + rnd() * 0.3)); k++; }
   im.castShadow = false; im.receiveShadow = true; scene.add(im); M.city = im.material;
   const gnd = new THREE.Mesh(new THREE.CircleGeometry(2400, 64), new THREE.MeshStandardMaterial({ color: 0xb08a60, roughness: 1 })); gnd.rotation.x = -Math.PI / 2; gnd.position.set(0, 6.9, RAD - 1200); scene.add(gnd);
   // the ground must not cover the river: cut it with the river shape by drawing the water above (water is at 0; ground at 6.9 only behind the bank)
   gnd.geometry = new THREE.RingGeometry(RAD + 14, RAD + 2400, 96, 1); gnd.position.set(0, 6.95, RAD); }
 // trees scattered in the city
-for (let i = 0; i < 80; i++) tree(-200 + rnd() * 1200, 0, 7, -40 - rnd() * 160, 1.2);
+for (let i = 0; i < 220; i++) tree(-200 + rnd() * 1200, 0, 7, -36 - rnd() * 300, 1.1 + rnd() * 0.5);
 
 // ------------------------------------------------------------------ the eight ghats
 // 1 Assi: a red shikhara temple on a red platform, umbrellas, a peepal tree
@@ -397,8 +401,8 @@ function pyre(s, a, h, d, big = 1) { const grp = new THREE.Group();
   for (let i = 0; i < 6; i++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 4 * big, 5), M.wood); l.rotation.z = Math.PI / 2; l.rotation.y = (i % 2) * 0.25; l.position.set(0, 0.3 + i * 0.35, (i % 3 - 1) * 0.6); grp.add(l); }
   place(grp, s, a, h, d); const p = L2W(s, a, h + 1.6, d);
   for (let i = 0; i < 4; i++) { const f = sprite(flameTex, 0xffffff, true); f.position.copy(p); f.position.x += (rnd() - 0.5) * 1.8 * big; scene.add(f); FIRES.push({ s: f, base: p.clone(), ph: rnd() * 6, big }); }
-  const gl = sprite(glowTex, 0xff9a40, true, 0.8); gl.position.copy(p); gl.scale.set(16 * big, 16 * big, 1); scene.add(gl); FIRES.push({ s: gl, glow: true, base: p.clone(), ph: rnd() * 6, big });
-  for (let i = 0; i < 9; i++) { const sm = sprite(smokeTex, 0xd8d0c8, false, 0.5); scene.add(sm); SMOKES.push({ s: sm, base: p.clone(), ph: i / 9, big }); } }
+  const gl = sprite(glowTex, 0xff8a30, true, 0.35); gl.position.copy(p); gl.scale.set(8 * big, 8 * big, 1); scene.add(gl); FIRES.push({ s: gl, glow: true, base: p.clone(), ph: rnd() * 6, big });
+  for (let i = 0; i < 14; i++) { const sm = sprite(smokeTex, 0xc8c0b8, false, 0.5); scene.add(sm); SMOKES.push({ s: sm, base: p.clone(), ph: i / 9, big }); } }
 { const s = GH.hari; steps(s, 0, 26, 8, M.step);
   sign(s, 10, 8.8, -12.9, "हरिश्चंद्र घाट", "#e9dcc0", "#5a2a18", 7);
   const pf = new THREE.Mesh(BOX, M.sand); pf.scale.set(20, 1.2, 10); place(pf, s, 0, 7.6, -8);
@@ -442,7 +446,14 @@ const LAMPS = [], DIYAS = [], BULBS = [];
 const RT = {};
 { const s = GH.ratn; const grp = new THREE.Group(); const base = new THREE.Mesh(new THREE.BoxGeometry(7, 7, 7), M.sandstone); base.position.y = 2.5; base.castShadow = true; grp.add(base);
   const mand = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.4, 5.6), M.sandstone); mand.position.y = 6.6; grp.add(mand);
-  const t = shikhara(20, 3.6, M.sandstone, 12); t.position.y = 7; grp.add(t); FLAGS.push(t.userData.flag);
+  const t = shikhara(20, 3.6, M.sandstone, 22); t.position.y = 7; grp.add(t); FLAGS.push(t.userData.flag);
+  for (let i = 0; i < 8; i++) { const an = i / 8 * 6.283, m = shikhara(6 + (i % 2) * 2.5, 1.35, M.sandstone, 10); m.position.set(Math.cos(an) * 3.1, 7, Math.sin(an) * 3.1); m.remove(m.userData.flag); grp.add(m); }
+  for (let i = 0; i < 4; i++) { const an = i / 4 * 6.283 + 0.785, m = shikhara(11, 1.9, M.sandstone, 12); m.position.set(Math.cos(an) * 2.4, 7, Math.sin(an) * 2.4); m.remove(m.userData.flag); grp.add(m); }
+  for (let k = 0; k < 5; k++) { const band = new THREE.Mesh(new THREE.BoxGeometry(7.4 - k * 0.1, 0.35, 7.4 - k * 0.1), M.sand); band.position.y = -0.5 + k * 1.4; grp.add(band); }
+  { const md = new THREE.Group(); const roof = new THREE.Mesh(new THREE.BoxGeometry(6, 0.6, 5), M.sandstone); roof.position.y = 5.2; md.add(roof);
+    for (const [x, z] of [[-2.6, -2.1], [2.6, -2.1], [-2.6, 2.1], [2.6, 2.1], [0, 2.1], [0, -2.1]]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 5, 8), M.sand); c.position.set(x, 2.5, z); md.add(c); }
+    const sr = shikhara(4, 2.6, M.sandstone, 14); sr.position.y = 5.5; sr.remove(sr.userData.flag); md.add(sr); md.position.set(-6.4, 0, 0); grp.add(md); }
+  grp.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
   const piv = new THREE.Group(); piv.add(grp); place(piv, s, 0, -2, 9); piv.rotateZ(-9 * Math.PI / 180); RT.grp = piv; RT.top = new THREE.Vector3(0, 29, 0); RT.base = new THREE.Vector3(0, 0, 0); }
 
 // 5 Kedar: red-and-white striped steps, a white temple with red stripes
@@ -574,7 +585,7 @@ let TL = null; const READY_TL = fetch(TLURL).then(r => r.json()).then(d => { TL 
 const B = i => TL.paras[i].start, E = i => TL.paras[i].end;
 // a shot: ghat s, camera local (a, h, d) → (a2, h2, d2), look local (la, lh, ld), time of day, label
 const SH = () => [
-  { t: 0, s: 260, c0: [-120, 95, 150], c1: [-30, 85, 140], l: [60, 0, -20], tod: 0.25, fov: 58, hook: 1 },
+  { t: 0, s: 250, c0: [-110, 80, 80], c1: [-30, 72, 72], l: [70, 0, -60], tod: 0.25, fov: 58, hook: 1 },
   { t: B(1), s: GH.assi, c0: [-28, 14, 46], c1: [-16, 13.5, 42], l: [0, 9, -12], tod: 0.35, n: 1, name: "अस्सी घाट", tag: [0, 31, -21] },
   { t: B(2), s: GH.tulsi, c0: [-26, 13, 44], c1: [-14, 13, 41], l: [0, 10, -16], tod: 0.55, n: 2, name: "तुलसी घाट", tag: [0, 24, -21] },
   { t: B(3), s: GH.chet, c0: [-26, 15, 76], c1: [-10, 16, 70], l: [2, 12, -8], tod: 0.8, n: 3, name: "चेत सिंह घाट", tag: [-18, 33, -10] },
@@ -631,9 +642,9 @@ function render(t) {
   for (const f of FLAGS) f.rotation.y = Math.sin(t * 3 + f.userData.ph) * 0.35;
   for (const b of BOATS) { b.g.position.y = 0.15 + Math.sin(t * 1.4 + b.ph) * 0.12; b.g.rotation.z = Math.sin(t * 1.1 + b.ph) * 0.03; }
   const night = clamp((tod - 1.7) / 0.8);
-  for (const f of FIRES) { const fl = 0.85 + 0.15 * Math.sin(t * 17 + f.ph) + 0.1 * Math.sin(t * 29 + f.ph * 2); if (f.glow) { f.s.material.opacity = (0.5 + 0.5 * night) * fl; continue; }
-    f.s.position.set(f.base.x + Math.sin(t * 5 + f.ph) * 0.3, f.base.y + 1.6 * f.big, f.base.z); f.s.scale.set(3.4 * f.big * fl, 5.6 * f.big * fl, 1); }
-  for (const m of SMOKES) { const q = (m.ph + t * 0.12) % 1; m.s.position.set(m.base.x + q * 6 + Math.sin(t + m.ph * 9) * 0.8, m.base.y + 1 + q * 22, m.base.z - q * 3); const sc = (3 + q * 12) * m.big; m.s.scale.set(sc, sc, 1); m.s.material.opacity = 0.55 * Math.sin(q * Math.PI) * (1 - 0.5 * night); }
+  for (const f of FIRES) { const fl = 0.85 + 0.15 * Math.sin(t * 17 + f.ph) + 0.1 * Math.sin(t * 29 + f.ph * 2); if (f.glow) { f.s.material.opacity = (0.2 + 0.25 * night) * fl; continue; }
+    f.s.position.set(f.base.x + Math.sin(t * 5 + f.ph) * 0.3, f.base.y + 1.6 * f.big, f.base.z); f.s.scale.set(2.2 * f.big * fl, 3.6 * f.big * fl, 1); f.s.material.opacity = 0.85; }
+  for (const m of SMOKES) { const q = (m.ph + t * 0.09) % 1; m.s.position.set(m.base.x + q * 6 + Math.sin(t + m.ph * 9) * 0.8, m.base.y + 1 + q * 22, m.base.z - q * 3); const sc = (3 + q * 12) * m.big; m.s.scale.set(sc, sc, 1); m.s.material.opacity = 0.7 * Math.sin(q * Math.PI) * (1 - 0.3 * night); }
   const aar = clamp((tod - 1.75) / 0.2);
   for (const L of LAMPS) { const sw = t * 2.2 + L.ph, p = L2W(L.s, L.a + Math.cos(sw) * 0.9, 12.0 + Math.sin(sw) * 0.9, -3 + 0.6); L.f.position.copy(p); L.f.scale.set(1.5, 2.4, 1); L.f.material.opacity = aar; L.g.position.copy(p); L.g.scale.set(7, 7, 1); L.g.material.opacity = 0.8 * aar; }
   for (const b of BULBS) b.material.opacity = 0.9 * aar * (0.85 + 0.15 * Math.sin(t * 6 + b.userData.ph));
