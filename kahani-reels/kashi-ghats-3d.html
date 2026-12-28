@@ -35,9 +35,9 @@
   <div class="ov" id="flash"></div>
   <div class="ov" id="topfade"></div>
   <div class="ov" id="hook"><div class="tag">काशी के घाट<i></i></div><div class="l1">पीसा से भी ज़्यादा</div><div class="l2">झुका मंदिर! 😳</div></div>
-  <div class="ov" id="stamp"><span>8 घाट · 8 राज़</span></div>
-  <div class="ov" id="count"><b>1</b> / 8</div>
-  <div class="ov" id="endq"><div class="a">आठ घाट, आठ राज़</div><div class="b">आप किस घाट पर गए हैं? 👇</div></div>
+  <div class="ov" id="stamp"><span>15 घाट · 15 राज़</span></div>
+  <div class="ov" id="count"><b>1</b> / 15</div>
+  <div class="ov" id="endq"><div class="a">पंद्रह घाट, पंद्रह राज़</div><div class="b">आप किस घाट पर गए हैं? 👇</div></div>
   <div class="ov" id="cap"></div>
 </div>
 <script type="importmap">
@@ -171,9 +171,9 @@ function house(s, a, w, h, d, matI, back = -16, base = 7) {   // a building on t
   return m;
 }
 function steps(s, a, w, n = 8, mat = M.step, rise = 0.9, run = 1.9, top = 7) {   // stepped ghat going down into the water
-  for (let i = 0; i < n; i++) { const hgt = top - i * rise, m = new THREE.Mesh(BOX, mat); m.scale.set(w, hgt + 3, run + 0.02); m.receiveShadow = true; m.castShadow = i < 2;
+  for (let i = 0; i < n; i++) { const hgt = top - i * rise, m = new THREE.Mesh(BOX, Array.isArray(mat) ? mat[i % mat.length] : mat); m.scale.set(w, hgt + 3, run + 0.02); m.receiveShadow = true; m.castShadow = i < 2;
     place(m, s, a, (hgt - 3) / 2, -(n - i) * run + run / 2 + 0.5); }
-  const pf = new THREE.Mesh(BOX, mat); pf.scale.set(w, top + 3, 18); pf.receiveShadow = true; place(pf, s, a, (top - 3) / 2, -n * run - 9 + 0.5);
+  const pf = new THREE.Mesh(BOX, Array.isArray(mat) ? mat[0] : mat); pf.scale.set(w, top + 3, 18); pf.receiveShadow = true; place(pf, s, a, (top - 3) / 2, -n * run - 9 + 0.5);
 }
 function shikhara(h, r, mat, ribs = 12) {   // a nagara temple spire: bulging lathe profile with vertical ribs, amalaka, kalash, flag
   const grp = new THREE.Group(), pts = [];
@@ -202,9 +202,9 @@ function boat(s, a, d, col, rot = 0, canopy = false) { const grp = new THREE.Gro
   place(grp, s, a, 0.15, d); grp.rotation.y += rot; BOATS.push({ g: grp, ph: rnd() * 6 }); return grp; }
 
 // ------------------------------------------------------------------ the bank: steps + houses all along, then the city behind
-const GH = { assi: 30, tulsi: 95, chet: 160, hari: 225, ahilya: 390, dash: 445, mani: 560, ratn: 548 };
-for (let s = -120; s < 800; s += 14) { if (Math.abs(s - GH.chet) < 22) continue; steps(s, 0, 14.2, 8); }
-for (let s = -120; s < 800; s += 9 + rnd() * 5) {
+const GH = { assi: 30, tulsi: 95, chet: 160, hari: 225, kedar: 285, darb: 340, ahilya: 395, dash: 445, manm: 485, lalita: 522, mani: 560, ratn: 596, panch: 650, namo: 715, adi: 790 };
+for (let s = -120; s < 900; s += 14) { if (Math.abs(s - GH.chet) < 22 || Math.abs(s - GH.kedar) < 16) continue; steps(s, 0, 14.2, 8); }
+for (let s = -120; s < 900; s += 9 + rnd() * 5) {
   const near = Object.values(GH).some(g => Math.abs(s - g) < 16); if (near) continue;
   house(s, 0, 7 + rnd() * 6, 9 + rnd() * 16, 8 + rnd() * 6, Math.floor(rnd() * 99), -16 - rnd() * 4);
   if (rnd() < 0.45) house(s + 3, 0, 6 + rnd() * 5, 18 + rnd() * 18, 7, Math.floor(rnd() * 99), -28 - rnd() * 6);
@@ -213,7 +213,7 @@ for (let s = -120; s < 800; s += 9 + rnd() * 5) {
 // dense city behind the bank (instanced boxes)
 { const n = 2600, im = new THREE.InstancedMesh(BOX, new THREE.MeshStandardMaterial({ roughness: 0.95, map: FACADES[0].map, emissiveMap: FACADES[0].emissiveMap, emissive: 0xffffff, emissiveIntensity: 0 }), n);
   const o = new THREE.Object3D(), col = new THREE.Color(); let k = 0;
-  while (k < n) { const s = -300 + rnd() * 1300, back = 40 + Math.pow(rnd(), 0.8) * 420, h = 6 + rnd() * 16 * (1 - back / 600);
+  while (k < n) { const s = -300 + rnd() * 1400, back = 40 + Math.pow(rnd(), 0.8) * 420, h = 6 + rnd() * 16 * (1 - back / 600);
     const p = L2W(s, 0, 7 + h / 2, -back); if (p.distanceTo(C0) < RAD + 20) continue;
     o.position.copy(p); o.rotation.set(0, frameAt(s).rot + (rnd() - 0.5) * 0.3, 0); o.scale.set(6 + rnd() * 8, h, 6 + rnd() * 8); o.updateMatrix(); im.setMatrixAt(k, o.matrix);
     im.setColorAt(k, col.set(pick(WALL)).multiplyScalar(0.85 + rnd() * 0.25)); k++; }
@@ -222,7 +222,7 @@ for (let s = -120; s < 800; s += 9 + rnd() * 5) {
   // the ground must not cover the river: cut it with the river shape by drawing the water above (water is at 0; ground at 6.9 only behind the bank)
   gnd.geometry = new THREE.RingGeometry(RAD + 14, RAD + 2400, 96, 1); gnd.position.set(0, 6.95, RAD); }
 // trees scattered in the city
-for (let i = 0; i < 70; i++) tree(-200 + rnd() * 1100, 0, 7, -40 - rnd() * 160, 1.2);
+for (let i = 0; i < 80; i++) tree(-200 + rnd() * 1200, 0, 7, -40 - rnd() * 160, 1.2);
 
 // ------------------------------------------------------------------ the eight ghats
 // 1 Assi: a red shikhara temple on a red platform, umbrellas, a peepal tree
@@ -313,9 +313,63 @@ const RT = {};
   const t = shikhara(20, 3.6, M.sandstone, 12); t.position.y = 7; grp.add(t); FLAGS.push(t.userData.flag);
   const piv = new THREE.Group(); piv.add(grp); place(piv, s, 0, -2, 9); piv.rotateZ(-9 * Math.PI / 180); RT.grp = piv; RT.top = new THREE.Vector3(0, 29, 0); RT.base = new THREE.Vector3(0, 0, 0); }
 
+// 5 Kedar: red-and-white striped steps, a white temple with red stripes
+{ const s = GH.kedar; steps(s, 0, 30, 9, [M.stepRed, M.stepW], 0.85, 1.8, 7.6);
+  const stex = canvasTex(256, 256, (g, w, h) => { for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? "#f6efe4" : "#c8402e"; g.fillRect(i * 16, 0, 16, h); } g.fillStyle = "#3a1408"; g.beginPath(); g.moveTo(108, h); g.lineTo(108, 150); g.arc(128, 150, 20, Math.PI, 0); g.lineTo(148, h); g.fill(); });
+  const tm = new THREE.MeshStandardMaterial({ map: stex, roughness: 0.85 }); const b = new THREE.Mesh(BOX, [M.white, M.white, M.white, M.white, tm, M.white]); b.scale.set(22, 12, 10); b.castShadow = b.receiveShadow = true; place(b, s, 0, 7.6 + 6, -23);
+  const t = shikhara(12, 3, M.white, 10); place(t, s, 0, 19.6, -24); FLAGS.push(t.userData.flag);
+  for (const a of [-8, 8]) { const c = shikhara(6, 1.6, M.red, 8); place(c, s, a, 19.6, -22); FLAGS.push(c.userData.flag); }
+  for (let i = 0; i < 4; i++) house(s, -26 + i * 18, 8, 16 + rnd() * 10, 9, 3 + i, -30);
+  for (let i = 0; i < 26; i++) person(s, -13 + rnd() * 26, 0, -1 - rnd() * 14);
+}
+// 6 Darbhanga: a tall sandstone palace with two towers and chhatris
+{ const s = GH.darb; const ftex = canvasTex(256, 512, (g, w, h) => { g.fillStyle = "#d8a878"; g.fillRect(0, 0, w, h); g.fillStyle = "rgba(0,0,0,.1)"; for (let y = 0; y < h; y += 24) g.fillRect(0, y, w, 2);
+    g.fillStyle = "#4a2a18"; for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) { const x = 18 + c * 48, y = 30 + r * 68; g.beginPath(); g.moveTo(x, y + 44); g.lineTo(x, y + 14); g.arc(x + 12, y + 14, 12, Math.PI, 0); g.lineTo(x + 24, y + 44); g.fill(); } g.fillStyle = "#f0d0a0"; for (let r = 1; r < 7; r++) g.fillRect(0, r * 68 + 20, w, 5); });
+  const fm = new THREE.MeshStandardMaterial({ map: ftex, roughness: 0.85 }); const pal = new THREE.Mesh(BOX, [M.sand, M.sand, M.sand, M.sand, fm, M.sand]); pal.scale.set(26, 40, 14); pal.castShadow = pal.receiveShadow = true; place(pal, s, 0, 7 + 20, -22);
+  for (const a of [-15, 15]) { const tw = new THREE.Mesh(new THREE.CylinderGeometry(3, 3.4, 46, 12), M.sandstone); tw.castShadow = true; place(tw, s, a, 7 + 23, -16);
+    const ch = new THREE.Mesh(new THREE.SphereGeometry(3.4, 14, 8, 0, 6.3, 0, 1.6), M.sandstone); place(ch, s, a, 7 + 46, -16); const k = new THREE.Mesh(new THREE.SphereGeometry(0.6, 8, 6), M.gold); place(k, s, a, 7 + 50, -16); }
+  for (let i = 0; i < 12; i++) person(s, -12 + rnd() * 24, 0, -1 - rnd() * 14);
+}
+// 9 Man Mandir: a palace with a stone observatory on the roof (a big triangle gnomon + a half-ring dial)
+{ const s = GH.manm; house(s, 0, 26, 18, 14, 2, -18); for (let i = 0; i < 2; i++) house(s, -24 + i * 48, 9, 22, 10, 7 + i, -18);
+  const sh = new THREE.Shape(); sh.moveTo(-7, 0); sh.lineTo(7, 0); sh.lineTo(7, 10); sh.lineTo(-7, 0);
+  const tri = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 1.6, bevelEnabled: false }), M.white); tri.castShadow = true; const g = new THREE.Group(); tri.position.z = -0.8; g.add(tri);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.5, 8, 24, Math.PI), M.white); ring.position.set(-1, 0, 4); ring.rotation.y = Math.PI / 2; g.add(ring);
+  g.rotation.y = Math.PI / 2; const gg = new THREE.Group(); gg.add(g); place(gg, s, 0, 7 + 18.8, -25);
+  for (let i = 0; i < 16; i++) person(s, -12 + rnd() * 24, 0, -1 - rnd() * 14);
+}
+// 10 Lalita: the Nepali temple, dark wood with stacked tiled roofs
+{ const s = GH.lalita; const wood = new THREE.MeshStandardMaterial({ color: 0x5a2a18, roughness: 0.8 }), roof = new THREE.MeshStandardMaterial({ color: 0x8a3a20, roughness: 0.75, flatShading: true });
+  const g = new THREE.Group(); let y = 0;
+  for (let i = 0; i < 3; i++) { const w = 9 - i * 2.4, b = new THREE.Mesh(BOX, wood); b.scale.set(w, 4, w); b.position.y = y + 2; b.castShadow = true; g.add(b);
+    const r = new THREE.Mesh(new THREE.ConeGeometry(w * 0.95, 2.8, 4), roof); r.rotation.y = Math.PI / 4; r.position.y = y + 5.2; r.castShadow = true; g.add(r); y += 5.4; }
+  const fin = new THREE.Mesh(new THREE.ConeGeometry(0.5, 2.6, 8), M.gold); fin.position.y = y + 1; g.add(fin);
+  place(g, s, -4, 7, -18); for (let i = 0; i < 3; i++) house(s, -24 + i * 16, 9, 14 + rnd() * 10, 9, 4 + i, -26);
+  tree(s, 10, 7, -16, 1.3); for (let i = 0; i < 14; i++) person(s, -12 + rnd() * 24, 0, -1 - rnd() * 14);
+}
+// 13 Panchganga: a long pink palace with domes and two minaret-like pillars
+{ const s = GH.panch; house(s, 0, 30, 16, 12, 9, -18);
+  for (const a of [-10, 0, 10]) { const d = new THREE.Mesh(new THREE.SphereGeometry(a === 0 ? 4.6 : 3.2, 16, 10, 0, 6.3, 0, 1.6), new THREE.MeshStandardMaterial({ color: 0xeac0a8, roughness: 0.8 })); place(d, s, a, 7 + 16.8, -24); }
+  for (const a of [-14, 14]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 22, 10), M.white); place(m, s, a, 7 + 11, -15); }
+  for (let i = 0; i < 12; i++) person(s, -12 + rnd() * 24, 0, -1 - rnd() * 14);
+}
+// 14 Namo: three giant namaste-hands sculptures on a wide new ghat
+{ const s = GH.namo; steps(s, 0, 46, 8, M.stepW);
+  const hs = new THREE.Shape(); hs.moveTo(-1.6, 0); hs.lineTo(1.6, 0); hs.lineTo(1.7, 7); hs.quadraticCurveTo(1.4, 10.8, 0, 11.2); hs.quadraticCurveTo(-1.4, 10.8, -1.7, 7); hs.lineTo(-1.6, 0);
+  const hgeo = new THREE.ExtrudeGeometry(hs, { depth: 0.9, bevelEnabled: true, bevelSize: 0.25, bevelThickness: 0.25, bevelSegments: 2 }), hm = new THREE.MeshStandardMaterial({ color: 0xd8a040, metalness: 0.6, roughness: 0.35 });
+  for (const [a, sc] of [[-14, 0.8], [0, 1.15], [14, 0.8]]) { const g = new THREE.Group(); for (const sd of [-1, 1]) { const h = new THREE.Mesh(hgeo, hm); h.castShadow = true; h.rotation.z = -sd * 0.16; h.position.x = sd * 0.95; h.position.z = -0.45; g.add(h); }
+    g.scale.setScalar(sc * 1.3); place(g, s, a, 7.2, -10); }
+  for (let i = 0; i < 3; i++) house(s, -26 + i * 18, 10, 10 + rnd() * 8, 9, 10 + i, -26);
+  for (let i = 0; i < 18; i++) person(s, -18 + rnd() * 36, 0, -1 - rnd() * 14);
+}
+// 15 Adi Keshav: a small white temple at the northern end
+{ const s = GH.adi; const pl = new THREE.Mesh(BOX, M.white); pl.scale.set(10, 4, 10); pl.castShadow = true; place(pl, s, 0, 9, -16);
+  const t = shikhara(11, 2.8, M.white, 10); place(t, s, 0, 11, -16); FLAGS.push(t.userData.flag); tree(s, -10, 7, -18, 1.5); tree(s, 11, 7, -20, 1.4);
+  for (let i = 0; i < 8; i++) person(s, -10 + rnd() * 20, 0, -1 - rnd() * 12);
+}
 // boats on the river
 const BCOL = [0x2a6ad0, 0xe8343a, 0xf4f0e8, 0x2fa060, 0xffc21a, 0x6a3ad0];
-for (let i = 0; i < 70; i++) { const s = -60 + rnd() * 760, d = rnd() < 0.8 ? 5 + rnd() * 22 : 85 + rnd() * 120; boat(s, 0, d, pick(BCOL), (rnd() - 0.5) * 0.9 + (rnd() < 0.5 ? 0 : Math.PI / 2), rnd() < 0.3); }
+for (let i = 0; i < 85; i++) { const s = -60 + rnd() * 900, d = rnd() < 0.8 ? 5 + rnd() * 22 : 85 + rnd() * 120; boat(s, 0, d, pick(BCOL), (rnd() - 0.5) * 0.9 + (rnd() < 0.5 ? 0 : Math.PI / 2), rnd() < 0.3); }
 // people instanced
 { const n = PEOPLE.length, body = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.42, 0.58, 2.0, 7), new THREE.MeshStandardMaterial({ roughness: 0.8 }), n), head = new THREE.InstancedMesh(new THREE.SphereGeometry(0.36, 8, 6), new THREE.MeshStandardMaterial({ color: 0x7a4a2a }), n);
   const o = new THREE.Object3D(), col = new THREE.Color();
@@ -353,16 +407,23 @@ const B = i => TL.paras[i].start, E = i => TL.paras[i].end;
 // a shot: ghat s, camera local (a, h, d) → (a2, h2, d2), look local (la, lh, ld), time of day, label
 const SH = () => [
   { t: 0, s: GH.ratn, c0: [-34, 4, 74], c1: [-24, 4.5, 68], l: [0, 15, 4], tod: 2.2, fov: 50 },
-  { t: B(1), s: 300, c0: [0, 150, 330], c1: [40, 95, 300], l: [40, 0, -160], tod: 0.25, fov: 55 },
+  { t: B(1), s: 360, c0: [0, 150, 330], c1: [40, 95, 300], l: [40, 0, -160], tod: 0.25, fov: 55 },
   { t: B(2), s: GH.assi, c0: [-14, 5, 42], c1: [-4, 4.5, 38], l: [0, 12, -12], tod: 0.35, n: 1, name: "अस्सी घाट", tag: [0, 31, -21] },
-  { t: B(3), s: GH.tulsi, c0: [-12, 4, 40], c1: [-2, 4, 37], l: [0, 13, -16], tod: 0.65, n: 2, name: "तुलसी घाट", tag: [0, 24, -21] },
-  { t: B(4), s: GH.chet, c0: [-12, 6, 72], c1: [2, 7, 66], l: [2, 15, -8], tod: 0.95, n: 3, name: "चेत सिंह घाट", tag: [-18, 33, -10] },
-  { t: B(5), s: GH.hari, c0: [-12, 4, 38], c1: [-4, 4.5, 34], l: [0, 11, -10], tod: 1.25, n: 4, name: "हरिश्चंद्र घाट", tag: [11, 18, -12] },
-  { t: B(6), s: GH.ahilya, c0: [-14, 5, 58], c1: [-4, 6, 54], l: [0, 17, -14], tod: 1.3, n: 5, name: "अहिल्याबाई घाट", tag: [0, 25, -14] },
-  { t: B(7), s: GH.dash, c0: [-12, 5, 40], c1: [-2, 5, 36], l: [0, 12, -8], tod: 2.05, n: 6, name: "दशाश्वमेध घाट", tag: [16, 24, -14] },
-  { t: B(8), s: GH.mani, c0: [8, 4.5, 42], c1: [16, 4.5, 38], l: [8, 11, -12], tod: 2.75, n: 7, name: "मणिकर्णिका घाट", tag: [8, 13, -8] },
-  { t: B(9), s: GH.ratn, c0: [-26, 3.5, 62], c1: [-16, 4, 56], l: [0, 15, 4], tod: 2.4, n: 8, name: "रत्नेश्वर महादेव", tag: null, tilt: 1 },
-  { t: B(10), s: GH.dash, c0: [-30, 22, 110], c1: [-20, 14, 90], l: [0, 6, -10], tod: 2.85, end: 1 },
+  { t: B(3), s: GH.tulsi, c0: [-12, 4, 40], c1: [-2, 4, 37], l: [0, 13, -16], tod: 0.55, n: 2, name: "तुलसी घाट", tag: [0, 24, -21] },
+  { t: B(4), s: GH.chet, c0: [-12, 6, 72], c1: [2, 7, 66], l: [2, 15, -8], tod: 0.8, n: 3, name: "चेत सिंह घाट", tag: [-18, 33, -10] },
+  { t: B(5), s: GH.hari, c0: [-12, 4, 38], c1: [-4, 4.5, 34], l: [0, 11, -10], tod: 1.0, n: 4, name: "हरिश्चंद्र घाट", tag: [11, 18, -12] },
+  { t: B(6), s: GH.kedar, c0: [-14, 5, 48], c1: [-4, 5.5, 44], l: [0, 14, -14], tod: 1.15, n: 5, name: "केदार घाट", tag: [0, 33, -24] },
+  { t: B(7), s: GH.darb, c0: [-16, 6, 66], c1: [-6, 7, 60], l: [0, 24, -16], tod: 1.3, n: 6, name: "दरभंगा घाट", tag: [0, 48, -22] },
+  { t: B(8), s: GH.ahilya, c0: [-14, 5, 58], c1: [-4, 6, 54], l: [0, 17, -14], tod: 1.45, n: 7, name: "अहिल्याबाई घाट", tag: [0, 25, -14] },
+  { t: B(9), s: GH.dash, c0: [-12, 5, 40], c1: [-2, 5, 36], l: [0, 12, -8], tod: 2.05, n: 8, name: "दशाश्वमेध घाट", tag: [16, 24, -14] },
+  { t: B(10), s: GH.manm, c0: [-14, 8, 54], c1: [-4, 10, 50], l: [0, 22, -20], tod: 2.12, n: 9, name: "मान मंदिर घाट", tag: [0, 34, -25] },
+  { t: B(11), s: GH.lalita, c0: [-14, 5, 46], c1: [-4, 5.5, 42], l: [-4, 15, -16], tod: 2.3, n: 10, name: "ललिता घाट", tag: [-4, 26, -18] },
+  { t: B(12), s: GH.mani, c0: [8, 4.5, 42], c1: [16, 4.5, 38], l: [8, 11, -12], tod: 2.75, n: 11, name: "मणिकर्णिका घाट", tag: [8, 13, -8] },
+  { t: B(13), s: GH.ratn, c0: [-26, 3.5, 62], c1: [-16, 4, 56], l: [0, 15, 4], tod: 2.55, n: 12, name: "सिंधिया घाट", tilt: 1 },
+  { t: B(14), s: GH.panch, c0: [-14, 6, 52], c1: [-4, 6.5, 48], l: [0, 15, -16], tod: 2.8, n: 13, name: "पंचगंगा घाट", tag: [0, 28, -24] },
+  { t: B(15), s: GH.namo, c0: [-16, 5, 50], c1: [-6, 5.5, 46], l: [0, 13, -10], tod: 2.88, n: 14, name: "नमो घाट", tag: [0, 24, -10] },
+  { t: B(16), s: GH.adi, c0: [-14, 5, 44], c1: [-4, 5.5, 40], l: [0, 14, -16], tod: 2.95, n: 15, name: "आदि केशव घाट", tag: [0, 28, -16] },
+  { t: B(17), s: GH.dash, c0: [-30, 22, 110], c1: [-20, 14, 90], l: [0, 6, -10], tod: 2.85, end: 1 },
 ];
 let SHOTS = null;
 function shotAt(t) { let k = 0; for (let i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i].t) k = i; return k; }
@@ -403,7 +464,7 @@ function render(t) {
   for (const b of BOATS) { b.g.position.y = 0.15 + Math.sin(t * 1.4 + b.ph) * 0.12; b.g.rotation.z = Math.sin(t * 1.1 + b.ph) * 0.03; }
   const night = clamp((tod - 1.7) / 0.8);
   for (const f of FIRES) { const fl = 0.85 + 0.15 * Math.sin(t * 17 + f.ph) + 0.1 * Math.sin(t * 29 + f.ph * 2); if (f.glow) { f.s.material.opacity = (0.5 + 0.5 * night) * fl; continue; }
-    f.s.position.set(f.base.x + Math.sin(t * 5 + f.ph) * 0.3, f.base.y + 0.6 * f.big, f.base.z); f.s.scale.set(2.2 * f.big * fl, 3.6 * f.big * fl, 1); }
+    f.s.position.set(f.base.x + Math.sin(t * 5 + f.ph) * 0.3, f.base.y + 1.6 * f.big, f.base.z); f.s.scale.set(3.4 * f.big * fl, 5.6 * f.big * fl, 1); }
   for (const m of SMOKES) { const q = (m.ph + t * 0.12) % 1; m.s.position.set(m.base.x + q * 6 + Math.sin(t + m.ph * 9) * 0.8, m.base.y + 1 + q * 22, m.base.z - q * 3); const sc = (3 + q * 12) * m.big; m.s.scale.set(sc, sc, 1); m.s.material.opacity = 0.55 * Math.sin(q * Math.PI) * (1 - 0.5 * night); }
   const aar = clamp((tod - 1.75) / 0.2);
   for (const L of LAMPS) { const sw = t * 2.2 + L.ph, p = L2W(L.s, L.a + Math.cos(sw) * 0.9, 12.0 + Math.sin(sw) * 0.9, -3 + 0.6); L.f.position.copy(p); L.f.scale.set(1.5, 2.4, 1); L.f.material.opacity = aar; L.g.position.copy(p); L.g.scale.set(7, 7, 1); L.g.material.opacity = 0.8 * aar; }
@@ -415,12 +476,12 @@ function render(t) {
   // ---------------- overlays
   hg.clearRect(0, 0, 1080, 1920);
   const HE = TL.paras[0].end + 0.1, hookOn = (t < HE) && !CLEAN;
-  $("hook").style.opacity = hookOn ? 1 : 0; $("topfade").style.opacity = (hookOn || (S.end && t > B(10) + 0.2) || k === 1) && !CLEAN ? 1 : 0;
+  $("hook").style.opacity = hookOn ? 1 : 0; $("topfade").style.opacity = (hookOn || (S.end && t > SHOTS[SHOTS.length - 1].t + 0.2) || k === 1) && !CLEAN ? 1 : 0;
   { const ph = (t % 2.4) / 2.4; $("hook").querySelector("i").style.left = (-60 + ph * 360) + "px"; $("hook").querySelector(".l2").style.transform = `scale(${1 + 0.02 * Math.sin(t * 3)})`; }
   $("cap").innerHTML = hookOn || CLEAN ? "" : capAt(t);
   $("stamp").style.opacity = !CLEAN && k === 1 ? clamp((t - (B(1) + 0.9)) / 0.12) : 0; $("stamp").style.transform = `scale(${1 + 0.6 * (1 - easeOut((t - (B(1) + 0.9)) / 0.2))})`;
   $("count").style.opacity = !CLEAN && S.n ? 1 : 0; if (S.n) $("count").querySelector("b").textContent = S.n;
-  $("endq").style.opacity = !CLEAN && S.end ? clamp((t - B(10) - 0.2) / 0.2) : 0;
+  $("endq").style.opacity = !CLEAN && S.end ? clamp((t - SHOTS[SHOTS.length - 1].t - 0.2) / 0.2) : 0;
   $("flash").style.opacity = k > 0 ? 0.55 * Math.pow(1 - clamp((t - t0) / 0.18), 2) : 0;
   if (!CLEAN && S.name) { const al = clamp((t - t0 - 0.25) / 0.15), pop = 1 + 0.25 * (1 - easeOut((t - t0 - 0.25) / 0.22));
     if (S.tag) { const [ax, ay] = proj(L2W(S.s, ...S.tag)); tag(clamp(ax, 230, 850), Math.max(330, ay - 210), ax, ay, S.name, S.n, al, pop); }
