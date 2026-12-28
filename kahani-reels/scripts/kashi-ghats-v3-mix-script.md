@@ -6,8 +6,7 @@ The same 15 ghats in the same order as Version 1, the same hook idea (the leanin
 Voice style (one line): Warm, excited Hindi travel storyteller, fast confident pace, no pauses between sentences.
 
 ---- copy from here ----
-ये मंदिर पीसा की मीनार से दोगुना झुका है, और ये है काशी में!
-नाव पर बैठिए, गंगा के पंद्रह घाट, पंद्रह अनसुने राज़।
+चलिए गंगा पर, काशी के पंद्रह घाट, पंद्रह अनसुने राज़, और एक मंदिर जो पीसा से दोगुना झुका है!
 अस्सी घाट, कहते हैं माँ दुर्गा ने यहाँ तलवार फेंकी, और वहीं से अस्सी नदी निकली।
 तुलसी घाट, इसी घाट पर तुलसीदास ने अपने आखिरी दिन बिताए।
 चेत सिंह घाट, अंग्रेज़ों ने किला घेरा, तो राजा पगड़ियाँ जोड़कर रस्सी बनाई और नदी में उतर गए।
@@ -26,7 +25,7 @@ Voice style (one line): Warm, excited Hindi travel storyteller, fast confident p
 पंद्रह घाट, पंद्रह राज़। बताइए, आप किस घाट पर गए हैं?
 ---- end ----
 
-On screen: hook "पीसा से दोगुना / झुका मंदिर! 😳"; the rest as in Version 1 (counter 1/15 … 15/15, gold name tags, captions, 9° guide at the end).
+On screen: frame 1 = the drone glide over the ghats, hook "15 घाट, 15 राज़" + "पीसा से दोगुना झुका मंदिर 😳"; the rest as in Version 1 (counter 1/15 … 15/15, gold name tags, captions, 9° guide at the end).
 
 ## AI image prompts: 8 images (the 8 strongest stories)
 Each image shows on screen for 2–3 s at its ghat, then the 3D ride continues.

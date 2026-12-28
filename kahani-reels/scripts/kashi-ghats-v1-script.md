@@ -2,13 +2,12 @@
 
 Version 3 (mix with AI images) has its own script: `scripts/kashi-ghats-v3-mix-script.md`.
 
-Our own structure (not the reference's): a cold open on the leaning temple, a promise with a countdown "1 / 15", one fact per ghat, the hook paid off at 12 (Scindia Ghat, where the ride reaches the temple), the promise repeated plus a question at the end.
+Our own structure (not the reference's): frame 1 shows the ghats themselves (owner: "start by directly showing the ghats"): a drone glide over the crescent with the promise and the leaning-temple teaser in one line, then a countdown "1 / 15", one fact per ghat, the hook paid off at 12 (Scindia Ghat, where the ride reaches the temple), the promise repeated plus a question at the end.
 
 Voice style (one line): Warm, excited Hindi travel storyteller, fast confident pace, no pauses between sentences.
 
 ---- copy from here ----
-काशी का ये मंदिर, पीसा की मीनार से भी ज़्यादा झुका है!
-नाव पर चलिए, पंद्रह घाट, और हर घाट का एक राज़।
+काशी के पंद्रह घाट, पंद्रह राज़, और एक मंदिर जो पीसा की मीनार से भी ज़्यादा झुका है!
 अस्सी घाट, मान्यता है यहाँ माँ दुर्गा की तलवार गिरी, और एक नदी बह निकली।
 तुलसी घाट, यहीं रहते थे रामचरितमानस वाले तुलसीदास।
 चेत सिंह घाट, अंग्रेज़ों से घिरे राजा पगड़ियों की रस्सी से उतरकर भाग निकले।
@@ -28,8 +27,8 @@ Voice style (one line): Warm, excited Hindi travel storyteller, fast confident p
 ---- end ----
 
 ## Picture plan (one shot per line, south → north, sunrise → night)
-Hook: dusk, the leaning Ratneshwar temple in the river, 9° guide line, gold tag "काशी के घाट" + "पीसा से भी ज़्यादा / झुका मंदिर! 😳". Promise: aerial over the crescent at sunrise, stamp "15 घाट · 15 राज़".
-Then one shot per ghat with a gold name tag and the counter: 1 Assi (red temple, umbrellas), 2 Tulsi (white arcade), 3 Chet Singh (red fort, turban rope), 4 Harishchandra (pyre smoke), 5 Kedar (red-white striped steps), 6 Darbhanga (tall palace), 7 Ahilyabai (tall steps, temple), 8 Dashashwamedh (dusk aarti, diyas), 9 Man Mandir (rooftop stone observatory), 10 Lalita (Nepali tiered wooden temple), 11 Manikarnika (night pyres), 12 Scindia / Ratneshwar (the 9° guide + "पीसा: 4°"), 13 Panchganga (domed palace, night), 14 Namo (giant namaste hands), 15 Adi Keshav (white temple at the Varuna confluence). End: night river with diyas, back to the leaning temple (loop) + "आप किस घाट पर गए हैं?".
+Hook (frame 1): a low drone glide over the crescent of ghats at sunrise, gold tag "काशी के घाट" + "15 घाट, 15 राज़" + "पीसा से ज़्यादा झुका मंदिर 😳".
+Then one shot per ghat with a gold name tag and the counter: 1 Assi (red temple, umbrellas), 2 Tulsi (white arcade), 3 Chet Singh (red fort, turban rope), 4 Harishchandra (pyre smoke), 5 Kedar (red-white striped steps), 6 Darbhanga (tall palace), 7 Ahilyabai (tall steps, temple), 8 Dashashwamedh (dusk aarti, diyas), 9 Man Mandir (rooftop stone observatory), 10 Lalita (Nepali tiered wooden temple), 11 Manikarnika (night pyres), 12 Scindia / Ratneshwar (the 9° guide + "पीसा: 4°"), 13 Panchganga (domed palace, night), 14 Namo (giant namaste hands), 15 Adi Keshav (white temple at the Varuna confluence). End: night river with diyas, back to the opening drone view (loop) + "आप किस घाट पर गए हैं?".
 
 ## Sources for the facts
 Assi (Durga's sword legend, Kashi Khand tradition); Tulsi Ghat (Tulsidas lived and died here); Chet Singh (1781 revolt against Warren Hastings, escape down the cliff on a rope of turbans); Harishchandra (Harishchandra legend); Ahilyabai Holkar rebuilt Kashi Vishwanath in 1780; Dashashwamedh (Brahma's ten horse sacrifices); Manikarnika (the belief that the fire never goes out); Ratneshwar (leans about 9°, Pisa about 4°; floods reach up to its shikhar); Kedar Ghat (Kedareshwar temple, striped steps); Darbhanga Ghat (palace, now a hotel); Man Mandir (Jai Singh II's observatory, about 1737); Lalita Ghat (Nepali wooden temple built for the King of Nepal, modelled on Pashupatinath); Panchganga (five-river legend); Namo Ghat (namaste-hands sculptures, newest ghat); Adi Keshav (Varuna–Ganga confluence, northern end).
