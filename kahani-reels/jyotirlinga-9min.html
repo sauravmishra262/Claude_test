@@ -18,6 +18,7 @@
   .ov { position: absolute; pointer-events: none; }
   #art { left: 0; top: 0; width: 960px; height: 540px; overflow: hidden; opacity: 0; }
   #art img { position: absolute; left: 0; top: 0; width: 960px; height: 540px; transform-origin: 0 0; }
+  #art .disc { position: absolute; right: 10px; bottom: 6px; z-index: 2; font: 600 10px/1 Arial, sans-serif; color: rgba(255,255,255,.7); text-shadow: 0 1px 2px rgba(0,0,0,.9); letter-spacing: .3px; }   /* owner: small disclaimer on every AI image */
   #art::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(10,4,0,.55) 100%); }
   #grain { inset: 0; mix-blend-mode: overlay; opacity: .16; }
   #vig { inset: 0; background: radial-gradient(ellipse 72% 72% at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,.55)); }
@@ -63,7 +64,7 @@
 <body>
 <div id="stage">
   <canvas id="gl"></canvas>
-  <div class="ov" id="art"><img></div>
+  <div class="ov" id="art"><img><div class="disc">Artistic visualization</div></div>
   <div class="ov" id="vig"></div>
   <canvas class="ov" id="grain" width="480" height="270"></canvas>
   <div class="ov" id="dim"></div>
@@ -361,10 +362,13 @@ const tempAt = t => { let n = 1; for (let k = 2; k <= 12; k++) if (t >= TRAVEL[k
 
 // ------------------------------------------------------------------ the owner's AI images (Dec 2026)
 // Short inserts (4-6 s) at story moments between the code-drawn scenes; a slow push/pan from one focus point to another.
-// [start, end, file, from {z, x, y}, to {z, x, y}, keep the info card, hard cut at the end]
+// [start, end, file, from {z, x, y}, to {z, x, y}, keep the info card, hard cut at the end, hard cut at the start]
 // Hard cut where the next scene starts right after: a fade-out would flash the scene underneath for a few frames (owner caught it after Ravana).   x, y = the image point kept in the middle
 const ART = Q.get("noart") ? [] : [
   [OP.m0, SUB(3, 1) - 0.12, "j04", { z: 1.16, x: 0.5, y: 0.42 }, { z: 1.04, x: 0.5, y: 0.5 }, 0, 1],   // hook montage: bhasma aarti (pull back)
+  [SUB(3, 1) - 0.12, SUB(3, 2) - 0.12, "j09", { z: 1.03, x: 0.55, y: 0.45 }, { z: 1.14, x: 0.6, y: 0.42 }, 0, 1, 1],   // Somnath burning
+  [SUB(3, 2) - 0.12, SUB(3, 3) - 0.12, "j10", { z: 1.16, x: 0.55, y: 0.45 }, { z: 1.03, x: 0.5, y: 0.45 }, 0, 1, 1],   // the Om island (pull back)
+  [SUB(3, 3) - 0.12, MI, "j11", { z: 1.04, x: 0.5, y: 0.5 }, { z: 1.2, x: 0.5, y: 0.55 }, 0, 1, 1],                    // the hidden linga (push in)
   [S(1) + 0.7, S(2) + 1.9, "j01", { z: 1.12, x: 0.78, y: 0.25 }, { z: 1.18, x: 0.25, y: 0.55 }, 1],   // swan up, boar down
   [SUB(8, 3) - 0.2, SUB(8, 5) - 0.2, "j02", { z: 1.05, x: 0.45, y: 0.45 }, { z: 1.14, x: 0.5, y: 0.42 }],  // Chandra prays at Somnath
   [SUB(14, 3) - 0.2, S(15) - 0.1, "j03", { z: 1.04, x: 0.5, y: 0.5 }, { z: 1.12, x: 0.45, y: 0.5 }, 0, 1],      // Ganesha circles his parents
@@ -382,7 +386,7 @@ function artAt(t) {
   const W = 960, H = 540, ox = Math.min(0, Math.max(W - W * z, W / 2 - fx * W * z)), oy = Math.min(0, Math.max(H - H * z, H / 2 - fy * H * z));
   const img = box.querySelector("img"); if (!img.src.endsWith(f + ".jpg")) img.src = `assets/jyotirlinga/ai/${f}.jpg`;
   img.style.transform = `translate(${ox}px, ${oy}px) scale(${z})`;
-  box.style.opacity = seg(t, t0, t0 + 0.3) * (a[6] ? 1 : 1 - seg(t, t1 - 0.3, t1));
+  box.style.opacity = (a[7] ? 1 : seg(t, t0, t0 + 0.3)) * (a[6] ? 1 : 1 - seg(t, t1 - 0.3, t1));
   flash(0.4 * (1 - seg(t, t0, t0 + 0.25)));
   return a;
 }
