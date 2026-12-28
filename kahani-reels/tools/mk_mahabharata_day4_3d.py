@@ -243,10 +243,11 @@ R("  const haze = ease(seg(t, WD(7, 10) - 0.2, WD(7, 12)));", """  if (ENH) { co
   const haze = ease(seg(t, WD(7, 10) - 0.2, WD(7, 12)));""")
 # cover "b": the version-B scene frozen while all eight brothers ring Bhima in the cleared space (owner's pick for the cover)
 R('CV = Q.has("cv"); if (CV) document.body.classList.add("cv");', 'CV = Q.has("cv") && Q.get("cv") !== "b", CVB = Q.get("cv") === "b"; if (CV || CVB) document.body.classList.add("cv");')
+R('if (CV || CVB) document.body.classList.add("cv");', 'if (CV || CVB) document.body.classList.add("cv"); if (Q.get("cvt") === "2") addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = "आसमान से उतरा"; document.getElementById("cvl2").textContent = "घटोत्कच!"; document.querySelector("#cv .red").textContent = "भाग खड़ी हुई कौरव सेना 😳"; });')
 R("let [cx, cy, z] = COVER ? [540, 935, 1.05] : CV ? CVCAM : camAt(t);", "let [cx, cy, z] = COVER ? [540, 935, 1.05] : (CV || CVB) ? CVCAM : camAt(t);")
 R("  if (!COVER) for (const [h0, amp]", "  if (!COVER && !CVB) for (const [h0, amp]")
 R("function brothers(t) { if (CV) return; const t0 = WD(5, 2), bh = HEROES.find(h => h.id === \"bhima\");",
-  "function brothers(t) { if (CV) return; const t0 = WD(5, 2), bh = HEROES.find(h => h.id === \"bhima\");\n  if (CVB) { const [bx, by] = bh.at(t); for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283 + 0.39, [x, y, kk] = PJ(bx + Math.cos(a) * 82, by + Math.sin(a) * 82, 14);\n      g.fillStyle = \"#3a0c08\"; g.strokeStyle = \"#ff8a6a\"; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 17 * kk, 0, 7); g.fill(); g.stroke(); g.fillStyle = \"#ffd7c8\"; g.beginPath(); g.arc(x, y, 6 * kk, 0, 7); g.fill(); } return; }")
+  "function brothers(t) { if (CV) return; const t0 = WD(5, 2), bh = HEROES.find(h => h.id === \"bhima\");\n  if (CVB && Q.get(\"cvt\") !== \"2\") { const [bx, by] = bh.at(t); for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283 + 0.39, [x, y, kk] = PJ(bx + Math.cos(a) * 82, by + Math.sin(a) * 82, 14);\n      g.fillStyle = \"#3a0c08\"; g.strokeStyle = \"#ff8a6a\"; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 17 * kk, 0, 7); g.fill(); g.stroke(); g.fillStyle = \"#ffd7c8\"; g.beginPath(); g.arc(x, y, 6 * kk, 0, 7); g.fill(); } return; }")
 R("  if (CV) armyOutline(t); spot(t);", "  if (CV || CVB) armyOutline(t); spot(t);")
 open("mahabharata-day4-3d.html", "w").write(s)
 print("ok")

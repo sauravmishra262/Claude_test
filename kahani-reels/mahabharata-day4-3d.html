@@ -90,7 +90,7 @@ body.cv #cv { display: block; } body.cv .band, body.cv #place, body.cv #placesub
 <script type="module">
 import * as THREE from "three";
 import * as BGU from "three/addons/utils/BufferGeometryUtils.js";
-const MV = true, WE = true; const Q = new URLSearchParams(location.search), COVER = Q.has("cover"), CV = Q.has("cv") && Q.get("cv") !== "b", CVB = Q.get("cv") === "b"; if (CV || CVB) document.body.classList.add("cv");
+const MV = true, WE = true; const Q = new URLSearchParams(location.search), COVER = Q.has("cover"), CV = Q.has("cv") && Q.get("cv") !== "b", CVB = Q.get("cv") === "b"; if (CV || CVB) document.body.classList.add("cv"); if (Q.get("cvt") === "2") addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = "आसमान से उतरा"; document.getElementById("cvl2").textContent = "घटोत्कच!"; document.querySelector("#cv .red").textContent = "भाग खड़ी हुई कौरव सेना 😳"; });
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k, seg = (t, a, b) => clamp((t - a) / (b - a));
 const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, easeOut = k => 1 - Math.pow(1 - k, 3);
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -522,7 +522,7 @@ function elephants(t) { fxExtra(t); for (const e of ELE) { const ft = eleFall(e)
 // the end: the crane outline lights up in gold over the Pandava army, then the day-3 Garuda question
 // Garuda (eagle) outline, beak toward the Pandavas: right half, mirrored
 function brothers(t) { if (CV) return; const t0 = WD(5, 2), bh = HEROES.find(h => h.id === "bhima");
-  if (CVB) { const [bx, by] = bh.at(t); for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283 + 0.39, [x, y, kk] = PJ(bx + Math.cos(a) * 82, by + Math.sin(a) * 82, 14);
+  if (CVB && Q.get("cvt") !== "2") { const [bx, by] = bh.at(t); for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283 + 0.39, [x, y, kk] = PJ(bx + Math.cos(a) * 82, by + Math.sin(a) * 82, 14);
       g.fillStyle = "#3a0c08"; g.strokeStyle = "#ff8a6a"; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 17 * kk, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#ffd7c8"; g.beginPath(); g.arc(x, y, 6 * kk, 0, 7); g.fill(); } return; }   // eight of Duryodhana's brothers charge Bhima and fall, a counter counts them
   for (let k = 0; k < 8; k++) { const T = KILL(k), st = lerp(t0, T - 0.5, 0.25 + 0.1 * (k % 3)); if (t < st || t > T + 0.7) continue; const B0 = bh.at(T), sx0 = 560 + (k % 4) * 55, sy0 = KWAVE(sx0) + advK(t) - 10,
       a = (k / 8 - 0.5) * 2.4, tx = B0[0] + Math.sin(a) * 70, ty = B0[1] - 70 - Math.cos(a) * 20, q = ease(clamp((t - st) / (T - st))), [x, y, kk] = PJ(lerp(sx0, tx, q), lerp(sy0, ty, q), 14);
