@@ -73,3 +73,9 @@ A boat journey along the Ganga through 15 ghats of Banaras, each with a little-k
 ```
 
 **Tip:** post the two versions on different days (or on different channels), so they don't compete with each other.
+
+---
+
+## Second cover option for each version
+- Version 1 (3D): `out/thumbnails/myth-kashi-v1b-cover.png`. Dashashwamedh aarti; "यहीं हुए 10 यज्ञ / ब्रह्मा जी का घाट? 🪔"
+- Version 3 (mix): `out/thumbnails/myth-kashi-v3b-cover.png`. Manikarnika pyres (image k07); "यहाँ की आग / कभी नहीं बुझती! 🔥"
