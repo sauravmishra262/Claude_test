@@ -210,5 +210,36 @@ R('id="cvl1">कृष्ण ने तोड़ी कसम', 'id="cvl1">भ�
 R('id="cvl2">उठाया सुदर्शन चक्र!', 'id="cvl2">दुर्योधन के 8 भाई!')
 R('<div class="red">गरुड़ vs अर्धचंद्र 😳', '<div class="red">फिर आया घटोत्कच 😳')
 R("<b>कौरव</b> &nbsp;गरुड़ व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;अर्धचंद्र व्यूह", "<b>कौरव</b> &nbsp;भीष्म &nbsp;·&nbsp; <i>पांडव</i> &nbsp;धृष्टद्युम्न")
+
+# ---- enhancement versions: ?v=a (arena rings + Ghatotkacha scatter), ?v=b (+ slow-motion hits + light spotlight dim)
+R("const hk = (a, p) => t => solPos({ x: p[0], y: p[1], a, grp: 1,", "const hk = (a, p) => t => solPos({ hero: 1, x: p[0], y: p[1], a, grp: 1,")
+R("function wingPt(sd, t) { return solPos({ x:", "function wingPt(sd, t) { return solPos({ hero: 1, x:")
+R("function solPos(s, t) { let x = s.x, y = s.y; const F = front(s.x, t), w = warAmt(t);", r"""const VV = Q.get("v") || "", ENH = VV === "a" || VV === "b", SLOWV = VV === "b", DIMV = VV === "b";
+// arenas: while a big fight is on, the soldiers round the hero step back and leave a ring of open sand
+const ARENAS = () => [["abhi", B(2) + 0.1, WD(2, 5), BURST() + 0.3, E(3) + 0.6, 125], ["bhima", B(4) - 0.1, WD(4, 5), HIT_BH() + 0.4, B(7) + 0.4, 135]];
+let ARC = { t: -1, a: [] };
+function arenasAt(t) { if (ARC.t === t) return ARC.a; const a = [];
+  for (const [id, t0, t1, t2, t3, R] of ARENAS()) { const k = ease(seg(t, t0, t1)) * (1 - ease(seg(t, t2, t3))); if (k <= 0) continue; const h = HEROES.find(q => q.id === id); if (!h) continue; const [x, y] = h.at(t); a.push([x, y + 10, R * k]); }
+  ARC = { t, a }; return a; }
+const GHC = [600, 830];
+function solPos(s, t) { let [x, y] = solPos0(s, t); if (!ENH || s.hero || CV) return [x, y];
+  if (!s.kal) for (const [cx, cy, R] of arenasAt(t)) { const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) + 1e-6; if (d < R * 1.6) { const nd = d + R * Math.pow(1 - d / (R * 1.6), 1.3) * 1.0; x = cx + dx / d * nd; y = cy + dy / d * nd; } }
+  if (s.a === "K") { const k = easeOut(seg(t, GLAND() - 0.05, GLAND() + 0.9)) * (1 - ease(seg(t, B(8) + 0.4, E(8) + 1.2))); if (k > 0) { const dx = x - GHC[0], dy = y - GHC[1], d = Math.hypot(dx, dy) + 1e-6;
+      const nd = d + k * 240 * clamp(1 - d / 520); x = GHC[0] + dx / d * nd; y = GHC[1] + Math.min(dy, -8) / d * nd + (dy > -8 ? dy + 8 : 0); } }
+  return [x, y]; }
+function solPos0(s, t) { let x = s.x, y = s.y; const F = front(s.x, t), w = warAmt(t);""")
+# slow motion on the three biggest hits: scene time slows to 0.3x round the hit and catches up after, so every hit stays on its word
+R("function render(t) {\n", """const SLOWT = () => [HIT_GADA(), KILL(7), HIT_BH()];
+function slowT(t) { if (!SLOWV) return t; let o = 0; for (const T of SLOWT()) { const w = 0.42, x = (t - T) / w; o += -0.7 * w * x * Math.exp(-x * x); } return t + o; }
+function spot(t) { if (!DIMV) return; for (const [cx, cy, R] of arenasAt(t)) { const k = clamp(R / 125); const [sx, sy, kk] = PJ(cx, cy, 10), r = R * 1.9 * kk;
+    const gr = g.createRadialGradient(sx, sy, r * 0.75, sx, sy, r * 2.6); gr.addColorStop(0, "rgba(10,6,2,0)"); gr.addColorStop(1, `rgba(10,6,2,${0.3 * k})`); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); } }
+function render(t) { const TR = t; t = slowT(t);
+""")
+R("  hud(t);\n}\nfunction hud(t) {", "  hud(TR);\n}\nfunction hud(t) {")
+R("  const labs = [];\n  if (CV) armyOutline(t);", "  const labs = [];\n  if (CV) armyOutline(t); spot(t);")
+# Ghatotkacha's shadow sweeps over the Kauravas before he lands
+R("  const haze = ease(seg(t, WD(7, 10) - 0.2, WD(7, 12)));", """  if (ENH) { const sq = seg(t, t0, L + 0.1); if (sq > 0 && sq < 1) { const [hx, hy, hk2] = PJ(lerp(1100, GHC[0], easeOut(sq)), lerp(380, GHC[1] - 40, easeOut(sq)), 0), rr = 260 * hk2 * (0.6 + 0.4 * sq);
+      const sg = g.createRadialGradient(hx, hy, 0, hx, hy, rr); sg.addColorStop(0, `rgba(20,0,30,${0.55 * Math.sin(Math.PI * sq)})`); sg.addColorStop(1, "rgba(20,0,30,0)"); g.fillStyle = sg; g.beginPath(); g.ellipse(hx, hy, rr, rr * SQ, 0, 0, 7); g.fill(); } }
+  const haze = ease(seg(t, WD(7, 10) - 0.2, WD(7, 12)));""")
 open("mahabharata-day4-3d.html", "w").write(s)
 print("ok")
