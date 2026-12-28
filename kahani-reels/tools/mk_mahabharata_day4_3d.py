@@ -129,7 +129,7 @@ function setupHeroes() {
   // Bhima steps out onto open sand to meet the elephants
   const bhK = t => { const p = F.bhima(t), o = ease(seg(t, B(4), WD(4, 8))) * (1 - ease(seg(t, B(8), E(8)))); return [p[0], p[1] - 60 * o]; };
   KALT = bhK;
-  const SHOW = { bhishma: t => CV || t < B(1) + 0.2, bhima: t => (t > WD(1, 6) - 0.1 && t < WD(1, 8) - 0.1) || (t > B(4) - 0.2 && t < HIT_BH()),
+  const SHOW = { bhishma: t => !CV && t < B(1) + 0.2, bhima: t => CV || (t > WD(1, 6) - 0.1 && t < WD(1, 8) - 0.1) || (t > B(4) - 0.2 && t < HIT_BH()),
     arjuna: t => (t > WD(1, 8) - 0.1 && t < E(1) + 0.3) || (t > B(3) - 0.2 && t < E(3) + 0.3), abhi: t => t > B(2) - 0.2 && t < B(3) - 0.2,
     bhaga: t => t > B(6) - 0.2 && t < HIT_BH() + 0.3 };
   const MOVE = { abhi: abK, bhima: bhK }; FIVE.forEach((id, i) => MOVE[id] = ring5(id, i));
@@ -241,5 +241,12 @@ R("  const labs = [];\n  if (CV) armyOutline(t);", "  const labs = [];\n  if (CV
 R("  const haze = ease(seg(t, WD(7, 10) - 0.2, WD(7, 12)));", """  if (ENH) { const sq = seg(t, t0, L + 0.1); if (sq > 0 && sq < 1) { const [hx, hy, hk2] = PJ(lerp(1100, GHC[0], easeOut(sq)), lerp(380, GHC[1] - 40, easeOut(sq)), 0), rr = 260 * hk2 * (0.6 + 0.4 * sq);
       const sg = g.createRadialGradient(hx, hy, 0, hx, hy, rr); sg.addColorStop(0, `rgba(20,0,30,${0.55 * Math.sin(Math.PI * sq)})`); sg.addColorStop(1, "rgba(20,0,30,0)"); g.fillStyle = sg; g.beginPath(); g.ellipse(hx, hy, rr, rr * SQ, 0, 0, 7); g.fill(); } }
   const haze = ease(seg(t, WD(7, 10) - 0.2, WD(7, 12)));""")
+# cover "b": the version-B scene frozen while all eight brothers ring Bhima in the cleared space (owner's pick for the cover)
+R('CV = Q.has("cv"); if (CV) document.body.classList.add("cv");', 'CV = Q.has("cv") && Q.get("cv") !== "b", CVB = Q.get("cv") === "b"; if (CV || CVB) document.body.classList.add("cv");')
+R("let [cx, cy, z] = COVER ? [540, 935, 1.05] : CV ? CVCAM : camAt(t);", "let [cx, cy, z] = COVER ? [540, 935, 1.05] : (CV || CVB) ? CVCAM : camAt(t);")
+R("  if (!COVER) for (const [h0, amp]", "  if (!COVER && !CVB) for (const [h0, amp]")
+R("function brothers(t) { if (CV) return; const t0 = WD(5, 2), bh = HEROES.find(h => h.id === \"bhima\");",
+  "function brothers(t) { if (CV) return; const t0 = WD(5, 2), bh = HEROES.find(h => h.id === \"bhima\");\n  if (CVB) { const [bx, by] = bh.at(t); for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283 + 0.39, [x, y, kk] = PJ(bx + Math.cos(a) * 82, by + Math.sin(a) * 82, 14);\n      g.fillStyle = \"#3a0c08\"; g.strokeStyle = \"#ff8a6a\"; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 17 * kk, 0, 7); g.fill(); g.stroke(); g.fillStyle = \"#ffd7c8\"; g.beginPath(); g.arc(x, y, 6 * kk, 0, 7); g.fill(); } return; }")
+R("  if (CV) armyOutline(t); spot(t);", "  if (CV || CVB) armyOutline(t); spot(t);")
 open("mahabharata-day4-3d.html", "w").write(s)
 print("ok")
