@@ -30,12 +30,12 @@ R('fetch("voiceover/day3-3d/day3-timeline.json")', 'fetch("voiceover/day4-3d/day
 
 # ---- formations: the Kaurava wave (the ends are the "wings") and the Pandava wall
 RB("const VY = true;", "window.COUNTS", r'''const VY = true;
-const KU = x => Math.min(1.2, Math.abs(x - 540) / 460), KWAVE = x => 740 + 70 * KU(x) * KU(x), KBACK = x => 525 + 125 * KU(x) * KU(x) - 18 * Math.abs(Math.sin((x - 540) / 70));   // the wave: a wide arc whose ends reach forward, a scalloped back edge
+const KU = x => Math.min(1.2, Math.abs(x - 540) / 460), KWAVE = x => 740 + 70 * KU(x) * KU(x), KBACK = x => 470 + 125 * KU(x) * KU(x) - 18 * Math.abs(Math.sin((x - 540) / 70));   // the wave: a wide arc whose ends reach forward, a scalloped back edge
 { SOL.length = 0;
   const wmask = draw => { const c = document.createElement("canvas"); c.width = 1200; c.height = 1200; const m = c.getContext("2d"); m.translate(60, -300); m.fillStyle = "#fff"; m.strokeStyle = "#fff"; m.lineJoin = "round"; draw(m); return m.getImageData(0, 0, 1200, 1200).data; };
   const inW = (M, x, y) => { const ix = Math.round(x + 60), iy = Math.round(y - 300); return ix >= 0 && iy >= 0 && ix < 1200 && iy < 1200 && M[(iy * 1200 + ix) * 4] > 128; };
   const MK = wmask(m => { m.beginPath(); m.moveTo(100, KBACK(100)); for (let x = 100; x <= 985; x += 6) m.lineTo(x, KBACK(x)); for (let x = 985; x >= 100; x -= 6) m.lineTo(x, KWAVE(x)); m.closePath(); m.fill(); });
-  const MP = wmask(m => { m.beginPath(); m.moveTo(125, 870); m.quadraticCurveTo(540, 815, 960, 870); m.lineTo(960, 1020); m.quadraticCurveTo(540, 975, 125, 1020); m.closePath(); m.fill(); m.beginPath(); m.roundRect(280, 1045, 520, 110, 40); m.fill(); });
+  const MP = wmask(m => { m.beginPath(); m.moveTo(125, 870); m.quadraticCurveTo(540, 815, 960, 870); m.lineTo(960, 990); m.quadraticCurveTo(540, 945, 125, 990); m.closePath(); m.fill(); m.beginPath(); m.roundRect(320, 1015, 440, 90, 40); m.fill(); });
   const pE = x => { let y = 800; while (y < 1500 && !inW(MP, x, y)) y += 3; return y; };
   let r = 0; for (let y = 310; y < 1490; y += STEP * 0.87, r++) for (let x = -40 + (r & 1 ? STEP / 2 : 0); x < 1120; x += STEP) { const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2;
     if (inW(MK, xx, yy)) { const wing = xx > 740 ? 1 : xx < 340 ? -1 : 0, d = KWAVE(xx) - yy;
