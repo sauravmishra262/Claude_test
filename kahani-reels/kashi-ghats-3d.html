@@ -32,6 +32,8 @@
 <body>
 <div id="stage">
   <canvas id="hud" width="1080" height="1920"></canvas>
+  <img class="ov" id="ins" style="inset:0;width:540px;height:960px;object-fit:cover;opacity:0;transform-origin:50% 45%">
+  <div class="ov" id="disc" style="right:10px;bottom:150px;opacity:0;font-size:13px;color:rgba(255,255,255,.75);font-weight:600;text-shadow:0 1px 3px #000">Artistic visualization</div>
   <div class="ov" id="flash"></div>
   <div class="ov" id="topfade"></div>
   <div class="ov" id="hook"><div class="tag">काशी के घाट<i></i></div><div class="l1">15 घाट, 15 राज़</div><div class="l2">पीसा से ज़्यादा झुका मंदिर 😳</div></div>
@@ -48,7 +50,12 @@ import * as THREE from "three";
 import { Reflector } from "three/addons/objects/Reflector.js";
 
 const Q = new URLSearchParams(location.search), RENDER = Q.has("render"), CLEAN = Q.has("clean");
-const TLURL = Q.get("tl") || "voiceover/kashi-ghats/plan-timeline.json";
+const VER = Q.get("v") === "3" ? 3 : 1;
+const TLURL = Q.get("tl") || (VER === 3 ? "voiceover/kashi-ghats/v3/kashi-v3-timeline.json" : "voiceover/kashi-ghats/v1/kashi-v1-timeline.json");
+// version 3: the owner's AI images as short inserts at the start of 8 ghat shots (counter number → image)
+const IMG = VER === 3 ? { 1: "k01", 2: "k02", 3: "k03", 4: "k04", 7: "k05", 8: "k06", 11: "k07", 12: "k08" } : {};
+const IMGS = {}; for (const [n, k] of Object.entries(IMG)) { const im = new Image(); im.src = `assets/kashi/img/${k}.png`; IMGS[n] = im; }
+if (VER === 3) document.querySelector("#hook .l2").textContent = "पीसा से दोगुना झुका मंदिर 😳";
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
 const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); }, easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -447,6 +454,7 @@ function render(t) {
   if (!SHOTS) SHOTS = SH();
   const k = shotAt(t), S = SHOTS[k], t0 = S.t, t1 = k + 1 < SHOTS.length ? SHOTS[k + 1].t : window.DURATION, u = clamp((t - t0) / Math.max(1, t1 - t0));
   const uu = ease(u) * 0.6 + u * 0.4;
+  const imL = S.n && IMG[S.n] ? Math.min(2.8, t1 - t0 - 1.0) : 0, tv = t0 + imL;   // the 3D part of the shot starts at tv
   // camera (gliding boat; the end shot returns to the opening frame so the reel loops)
   let c = S.c0.map((v, i) => lerp(v, S.c1[i], uu)), ls = S.s, cs = S.s, l = S.l;
   if (S.end) { const back = ease((t - (window.DURATION - 2.2)) / 1.6), H = SHOTS[0]; if (back > 0) { c = c.map((v, i) => lerp(v, H.c0[i], back)); l = l.map((v, i) => lerp(v, H.l[i], back)); cs = lerp(S.s, H.s, back); ls = cs; } }
@@ -481,25 +489,28 @@ function render(t) {
   $("stamp").style.opacity = false ? clamp((t - (B(1) + 0.9)) / 0.12) : 0; $("stamp").style.transform = `scale(${1 + 0.6 * (1 - easeOut((t - (B(1) + 0.9)) / 0.2))})`;
   $("count").style.opacity = !CLEAN && S.n ? 1 : 0; if (S.n) $("count").querySelector("b").textContent = S.n;
   $("endq").style.opacity = !CLEAN && S.end ? clamp((t - SHOTS[SHOTS.length - 1].t - 0.2) / 0.2) : 0;
-  $("flash").style.opacity = k > 0 ? 0.55 * Math.pow(1 - clamp((t - t0) / 0.18), 2) : 0;
-  if (!CLEAN && S.name) { const al = clamp((t - t0 - 0.25) / 0.15), pop = 1 + 0.25 * (1 - easeOut((t - t0 - 0.25) / 0.22));
+  $("flash").style.opacity = k > 0 ? 0.55 * Math.max(Math.pow(1 - clamp((t - t0) / 0.18), 2), imL ? Math.pow(1 - clamp(Math.abs(t - tv) / 0.16), 2) * 0.6 : 0) : 0;
+  { const ins = $("ins"); if (imL && t < tv + 0.3) { const im = IMGS[S.n]; if (ins.dataset.n != S.n) { ins.src = im.src; ins.dataset.n = S.n; } const q = (t - t0) / (imL + 0.3);
+      ins.style.opacity = 1 - clamp((t - tv) / 0.3); ins.style.transform = `scale(${1.03 + 0.07 * q}) translateY(${-6 * q}px)`; $("disc").style.opacity = ins.style.opacity; }
+    else { ins.style.opacity = 0; $("disc").style.opacity = 0; } }
+  if (!CLEAN && S.name) { const al = clamp((t - tv - 0.25) / 0.15), pop = 1 + 0.25 * (1 - easeOut((t - tv - 0.25) / 0.22));
     if (S.tag) { const [ax, ay] = proj(L2W(S.s, ...S.tag)); tag(clamp(ax, 230, 850), Math.max(330, ay - 210), ax, ay, S.name, S.n, al, pop); }
     else { tag(540, 360, 540, 360, S.name, S.n, al, pop); } }
   const tiltShow = !CLEAN && S.tilt;
   if (tiltShow && RT.grp) { RT.grp.updateMatrixWorld(); const b = RT.grp.localToWorld(RT.base.clone()), tp = RT.grp.localToWorld(RT.top.clone());
-    const [bx, by] = proj(b), [tx, ty] = proj(tp), len = Math.hypot(tx - bx, ty - by), q = S.tilt ? ease((t - t0 - 0.3) / 0.8) : ease((t - 0.4) / 0.8);
+    const [bx, by] = proj(b), [tx, ty] = proj(tp), len = Math.hypot(tx - bx, ty - by), q = S.tilt ? ease((t - tv - 0.3) / 0.8) : ease((t - 0.4) / 0.8);
     hg.save(); hg.lineWidth = 5; hg.setLineDash([16, 12]); hg.strokeStyle = "rgba(255,255,255,.9)"; hg.beginPath(); hg.moveTo(bx, by); hg.lineTo(bx, by - len * q); hg.stroke();
     hg.setLineDash([]); hg.strokeStyle = "#ffd84a"; hg.lineWidth = 6; hg.beginPath(); hg.moveTo(bx, by); hg.lineTo(lerp(bx, tx, q), lerp(by, ty, q)); hg.stroke();
     if (S.tilt) { const a0 = -Math.PI / 2, a1 = Math.atan2(ty - by, tx - bx); hg.strokeStyle = "#ffd84a"; hg.lineWidth = 5; hg.beginPath(); hg.arc(bx, by, len * 0.45, Math.min(a0, a1), Math.max(a0, a1)); hg.stroke();
-      const al = clamp((t - t0 - 1.0) / 0.2); hg.globalAlpha = al; hg.font = '800 110px "Baloo 2"'; hg.textAlign = "left"; hg.lineWidth = 10; hg.strokeStyle = "#3a0806"; hg.fillStyle = "#ffd84a";
+      const al = clamp((t - tv - 1.0) / 0.2); hg.globalAlpha = al; hg.font = '800 110px "Baloo 2"'; hg.textAlign = "left"; hg.lineWidth = 10; hg.strokeStyle = "#3a0806"; hg.fillStyle = "#ffd84a";
       const lx = Math.min(tx + 30, 800), ly = Math.max(ty + len * 0.3, 520); hg.strokeText("9°", lx + 30, ly); hg.fillText("9°", lx + 30, ly);
       hg.font = '800 50px "Baloo 2"'; hg.fillStyle = "#fff"; hg.lineWidth = 10; hg.strokeText("पीसा: 4°", lx + 20, ly + 70); hg.fillText("पीसा: 4°", lx + 20, ly + 70);
-      hg.globalAlpha = 1; tag(540, 360, 540, 360, S.name, S.n, clamp((t - t0 - 0.25) / 0.15), 1 + 0.25 * (1 - easeOut((t - t0 - 0.25) / 0.22))); }
+      hg.globalAlpha = 1; tag(540, 360, 540, 360, S.name, S.n, clamp((t - tv - 0.25) / 0.15), 1 + 0.25 * (1 - easeOut((t - tv - 0.25) / 0.22))); }
     hg.restore(); }
 }
 FLAGS.forEach((f, i) => f.userData.ph = i * 1.7); BULBS.forEach((b, i) => b.userData.ph = i * 0.9);
 window.render = render;
-window.READY = Promise.all([READY_TL, document.fonts.load('800 50px "Baloo 2"')]).then(() => { render(0); });
+window.READY = Promise.all([...Object.values(IMGS).map(im => im.decode().catch(() => 0)), READY_TL, document.fonts.load('800 50px "Baloo 2"')]).then(() => { render(0); });
 if (!RENDER) { const s0 = performance.now(); const loop = () => { render(((performance.now() - s0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; window.READY.then(loop); }
 </script>
 </body>
