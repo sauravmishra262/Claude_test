@@ -90,7 +90,7 @@ body.cv #cv { display: block; } body.cv .band, body.cv #place, body.cv #placesub
 <script type="module">
 import * as THREE from "three";
 import * as BGU from "three/addons/utils/BufferGeometryUtils.js";
-const MV = true, WE = true; const Q = new URLSearchParams(location.search), COVER = Q.has("cover"), CV = Q.has("cv"); if (CV) document.body.classList.add("cv");
+const MV = true, WE = true; const Q = new URLSearchParams(location.search), COVER = Q.has("cover"), CV = Q.has("cv") && Q.get("cv") !== "b", CVB = Q.get("cv") === "b"; if (CV || CVB) document.body.classList.add("cv");
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k, seg = (t, a, b) => clamp((t - a) / (b - a));
 const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, easeOut = k => 1 - Math.pow(1 - k, 3);
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -521,7 +521,9 @@ function elephants(t) { fxExtra(t); for (const e of ELE) { const ft = eleFall(e)
   g.fillStyle = `rgba(205,172,124,${0.55 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, (14 + 46 * u) * k, (14 + 46 * u) * k * SQ, 0, 0, 7); g.fill(); } }
 // the end: the crane outline lights up in gold over the Pandava army, then the day-3 Garuda question
 // Garuda (eagle) outline, beak toward the Pandavas: right half, mirrored
-function brothers(t) { if (CV) return; const t0 = WD(5, 2), bh = HEROES.find(h => h.id === "bhima");   // eight of Duryodhana's brothers charge Bhima and fall, a counter counts them
+function brothers(t) { if (CV) return; const t0 = WD(5, 2), bh = HEROES.find(h => h.id === "bhima");
+  if (CVB) { const [bx, by] = bh.at(t); for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283 + 0.39, [x, y, kk] = PJ(bx + Math.cos(a) * 82, by + Math.sin(a) * 82, 14);
+      g.fillStyle = "#3a0c08"; g.strokeStyle = "#ff8a6a"; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 17 * kk, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#ffd7c8"; g.beginPath(); g.arc(x, y, 6 * kk, 0, 7); g.fill(); } return; }   // eight of Duryodhana's brothers charge Bhima and fall, a counter counts them
   for (let k = 0; k < 8; k++) { const T = KILL(k), st = lerp(t0, T - 0.5, 0.25 + 0.1 * (k % 3)); if (t < st || t > T + 0.7) continue; const B0 = bh.at(T), sx0 = 560 + (k % 4) * 55, sy0 = KWAVE(sx0) + advK(t) - 10,
       a = (k / 8 - 0.5) * 2.4, tx = B0[0] + Math.sin(a) * 70, ty = B0[1] - 70 - Math.cos(a) * 20, q = ease(clamp((t - st) / (T - st))), [x, y, kk] = PJ(lerp(sx0, tx, q), lerp(sy0, ty, q), 14);
     if (t < T) { g.fillStyle = "#3a0c08"; g.strokeStyle = "#ff8a6a"; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 17 * kk, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#ffd7c8"; g.beginPath(); g.arc(x, y, 6 * kk, 0, 7); g.fill(); }
@@ -574,8 +576,8 @@ function spot(t) { if (!DIMV) return; for (const [cx, cy, R] of arenasAt(t)) { c
     const gr = g.createRadialGradient(sx, sy, r * 0.75, sx, sy, r * 2.6); gr.addColorStop(0, "rgba(10,6,2,0)"); gr.addColorStop(1, `rgba(10,6,2,${0.3 * k})`); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); } }
 function render(t) { const TR = t; t = slowT(t);
   if (!PROG) { const p = document.getElementById("prog"); p.innerHTML = TITLES.map(() => "<b></b>").join(""); PROG = [...p.children]; }
-  let [cx, cy, z] = COVER ? [540, 935, 1.05] : CV ? CVCAM : camAt(t);
-  if (!COVER) for (const [h0, amp] of [[MEET, 6], [STRIKE(), 10], [BURST(), 6], [HIT_GADA(), 12], [KILL(7), 7], [HIT_BH(), 7], [GLAND(), 12]]) { const u = (t - h0) / 0.55; if (u >= 0 && u < 1) { cx += Math.sin(t * 83) * amp * (1 - u); cy += Math.cos(t * 71) * amp * (1 - u); } }
+  let [cx, cy, z] = COVER ? [540, 935, 1.05] : (CV || CVB) ? CVCAM : camAt(t);
+  if (!COVER && !CVB) for (const [h0, amp] of [[MEET, 6], [STRIKE(), 10], [BURST(), 6], [HIT_GADA(), 12], [KILL(7), 7], [HIT_BH(), 7], [GLAND(), 12]]) { const u = (t - h0) / 0.55; if (u >= 0 && u < 1) { cx += Math.sin(t * 83) * amp * (1 - u); cy += Math.cos(t * 71) * amp * (1 - u); } }
   const sun = ease(seg(t, B(8) - 0.3, B(8) + 2.0));
   updateGL(t, cx, cy, z, sun);
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
