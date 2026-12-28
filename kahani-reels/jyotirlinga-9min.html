@@ -16,6 +16,9 @@
   #stage { width: 960px; height: 540px; position: relative; overflow: hidden; background: #000; font-family: "Baloo 2", sans-serif; }
   #stage canvas#gl { position: absolute; inset: 0; width: 960px !important; height: 540px !important; }
   .ov { position: absolute; pointer-events: none; }
+  #art { left: 0; top: 0; width: 960px; height: 540px; overflow: hidden; opacity: 0; }
+  #art img { position: absolute; left: 0; top: 0; width: 960px; height: 540px; transform-origin: 0 0; }
+  #art::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(10,4,0,.55) 100%); }
   #grain { inset: 0; mix-blend-mode: overlay; opacity: .16; }
   #vig { inset: 0; background: radial-gradient(ellipse 72% 72% at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,.55)); }
   #dim { inset: 0; background: rgba(6,4,12,.62); opacity: 0; }
@@ -60,6 +63,7 @@
 <body>
 <div id="stage">
   <canvas id="gl"></canvas>
+  <div class="ov" id="art"><img></div>
   <div class="ov" id="vig"></div>
   <canvas class="ov" id="grain" width="480" height="270"></canvas>
   <div class="ov" id="dim"></div>
@@ -354,9 +358,36 @@ function resetFx() { T.vlinga.position.set(0, 0, 24); T.flood.visible = false; T
 function rest(t) { resetFx(); let i = -1; for (let k = 0; k < SEGS.length; k++) if (t >= SEGS[k][0]) i = k; const ui = SEGS[i][1](t) || {}; return ui; }
 const tempAt = t => { let n = 1; for (let k = 2; k <= 12; k++) if (t >= TRAVEL[k - 1][0]) n = k; return n; };
 
+
+// ------------------------------------------------------------------ the owner's AI images (Dec 2026)
+// Short inserts (4-6 s) at story moments between the code-drawn scenes; a slow push/pan from one focus point to another.
+// [start, end, file, from {z, x, y}, to {z, x, y}, keep the info card]   x, y = the image point kept in the middle
+const ART = Q.get("noart") ? [] : [
+  [S(1) + 0.7, S(2) + 1.9, "j01", { z: 1.12, x: 0.78, y: 0.25 }, { z: 1.18, x: 0.25, y: 0.55 }, 1],   // swan up, boar down
+  [SUB(8, 3) - 0.2, SUB(8, 5) - 0.2, "j02", { z: 1.05, x: 0.45, y: 0.45 }, { z: 1.14, x: 0.5, y: 0.42 }],  // Chandra prays at Somnath
+  [SUB(14, 3) - 0.2, S(15) - 0.15, "j03", { z: 1.04, x: 0.5, y: 0.5 }, { z: 1.12, x: 0.45, y: 0.5 }],      // Ganesha circles his parents
+  [SUB(19, 1) - 0.2, SUB(19, 4) - 0.6, "j04", { z: 1.14, x: 0.5, y: 0.45 }, { z: 1.03, x: 0.5, y: 0.5 }],    // bhasma aarti
+  [S(28) - 0.2, E(28) + 0.1, "j05", { z: 1.03, x: 0.5, y: 0.5 }, { z: 1.13, x: 0.45, y: 0.42 }],          // Ravana cannot lift it
+  [S(37) - 0.2, SUB(37, 4) - 0.1, "j06", { z: 1.14, x: 0.35, y: 0.55 }, { z: 1.12, x: 0.68, y: 0.35 }],    // Sita's sand linga, then Hanuman
+  [SUB(54, 3) - 0.2, SUB(54, 5) + 0.9, "j07", { z: 1.03, x: 0.5, y: 0.5 }, { z: 1.13, x: 0.5, y: 0.45 }],   // the rock, the temple saved
+  [SUB(58, 2) - 0.2, E(58) + 0.2, "j08", { z: 1.1, x: 0.3, y: 0.5 }, { z: 1.08, x: 0.55, y: 0.45 }]];      // Ghushma, the son returns
+const ARTIMG = {}; for (const a of ART) { const im = new Image(); im.src = `assets/jyotirlinga/ai/${a[2]}.jpg`; ARTIMG[a[2]] = im.decode().catch(() => {}); }
+const ARTREADY = Promise.all(Object.values(ARTIMG));
+function artAt(t) {
+  const box = $("art"), a = ART.find(a => t >= a[0] - 0.01 && t < a[1]);
+  if (!a) { box.style.opacity = 0; return null; }
+  const [t0, t1, f, A, B] = a, k = ease(seg(t, t0, t1)), z = lerp(A.z, B.z, k), fx = lerp(A.x, B.x, k), fy = lerp(A.y, B.y, k);
+  const W = 960, H = 540, ox = Math.min(0, Math.max(W - W * z, W / 2 - fx * W * z)), oy = Math.min(0, Math.max(H - H * z, H / 2 - fy * H * z));
+  const img = box.querySelector("img"); if (!img.src.endsWith(f + ".jpg")) img.src = `assets/jyotirlinga/ai/${f}.jpg`;
+  img.style.transform = `translate(${ox}px, ${oy}px) scale(${z})`;
+  box.style.opacity = seg(t, t0, t0 + 0.3) * (1 - seg(t, t1 - 0.3, t1));
+  flash(0.4 * (1 - seg(t, t0, t0 + 0.25)));
+  return a;
+}
+
 // ------------------------------------------------------------------ the frame
 window.DURATION = TL.duration + 2.5;
-window.READY = Promise.all([MAP.READY, JUI.READY, document.fonts.ready]);
+window.READY = Promise.all([MAP.READY, JUI.READY, document.fonts.ready, ARTREADY]);
 let gsd = 1; const grng = () => (gsd = (gsd * 16807) % 2147483647) / 2147483647;
 function grainFrame(t) { const c = $("grain"), g = c.getContext("2d"), im = g.createImageData(480, 270); gsd = 1 + (Math.floor(t * 12) % 97) * 131;
   for (let i = 0; i < im.data.length; i += 4) { const n = 128 + (grng() - 0.5) * 120; im.data[i] = im.data[i + 1] = im.data[i + 2] = n; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }
@@ -382,6 +413,8 @@ window.render = async t => { await window.READY;
   else { const n = tempAt(t), tr = TRAVEL[n - 1];
     if (n <= 12 && t >= tr[0] && t < tr[1]) { mapTravel(n - 1, t); ui = t >= S(num[n - 1]) ? COUNT(n - 1, { mini: null }) : COUNT(n - 2, { mini: null }); }
     else { const r = rest(t); ui = r.hide && r.hide.count ? { ...NOCOUNT, ...r } : { ...COUNT(n - 1), ...r }; if (r.nocap) capOn = false; if (t < tr[1] + 0.6) flash(0.8 * (1 - seg(t, tr[1], tr[1] + 0.6))); } }
+  const art = artAt(t);
+  if (art) { stamp.style.opacity = 0; proof.style.opacity = 0; $("dim").style.opacity = 0; ui = { ...ui, hide: { ...(ui.hide || {}), mini: 1, count: 1, card: !art[5] } }; }
   JUI.set({ ...ui, ...(capOn ? capAt(t) : {}) }, t);
 };
 render(Number(Q.get("t") || 2));
