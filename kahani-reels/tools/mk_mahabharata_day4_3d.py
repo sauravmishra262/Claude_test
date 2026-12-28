@@ -30,12 +30,12 @@ R('fetch("voiceover/day3-3d/day3-timeline.json")', 'fetch("voiceover/day4-3d/day
 
 # ---- formations: the Kaurava wave (the ends are the "wings") and the Pandava wall
 RB("const VY = true;", "window.COUNTS", r'''const VY = true;
-const KU = x => Math.min(1.2, Math.abs(x - 540) / 560), KWAVE = x => 740 + 70 * KU(x) * KU(x), KBACK = x => 440 + 150 * KU(x) * KU(x) - 22 * Math.abs(Math.sin((x - 540) / 70));   // the wave: a wide arc whose ends reach forward, a scalloped back edge
+const KU = x => Math.min(1.2, Math.abs(x - 540) / 460), KWAVE = x => 740 + 70 * KU(x) * KU(x), KBACK = x => 525 + 125 * KU(x) * KU(x) - 18 * Math.abs(Math.sin((x - 540) / 70));   // the wave: a wide arc whose ends reach forward, a scalloped back edge
 { SOL.length = 0;
   const wmask = draw => { const c = document.createElement("canvas"); c.width = 1200; c.height = 1200; const m = c.getContext("2d"); m.translate(60, -300); m.fillStyle = "#fff"; m.strokeStyle = "#fff"; m.lineJoin = "round"; draw(m); return m.getImageData(0, 0, 1200, 1200).data; };
   const inW = (M, x, y) => { const ix = Math.round(x + 60), iy = Math.round(y - 300); return ix >= 0 && iy >= 0 && ix < 1200 && iy < 1200 && M[(iy * 1200 + ix) * 4] > 128; };
-  const MK = wmask(m => { m.beginPath(); m.moveTo(-20, KBACK(-20)); for (let x = -20; x <= 1100; x += 6) m.lineTo(x, KBACK(x)); for (let x = 1100; x >= -20; x -= 6) m.lineTo(x, KWAVE(x)); m.closePath(); m.fill(); });
-  const MP = wmask(m => { m.beginPath(); m.moveTo(90, 880); m.quadraticCurveTo(540, 820, 990, 880); m.lineTo(990, 1000); m.quadraticCurveTo(540, 960, 90, 1000); m.closePath(); m.fill(); m.beginPath(); m.roundRect(290, 1040, 500, 90, 40); m.fill(); });
+  const MK = wmask(m => { m.beginPath(); m.moveTo(100, KBACK(100)); for (let x = 100; x <= 985; x += 6) m.lineTo(x, KBACK(x)); for (let x = 985; x >= 100; x -= 6) m.lineTo(x, KWAVE(x)); m.closePath(); m.fill(); });
+  const MP = wmask(m => { m.beginPath(); m.moveTo(125, 870); m.quadraticCurveTo(540, 815, 960, 870); m.lineTo(960, 1020); m.quadraticCurveTo(540, 975, 125, 1020); m.closePath(); m.fill(); m.beginPath(); m.roundRect(280, 1045, 520, 110, 40); m.fill(); });
   const pE = x => { let y = 800; while (y < 1500 && !inW(MP, x, y)) y += 3; return y; };
   let r = 0; for (let y = 310; y < 1490; y += STEP * 0.87, r++) for (let x = -40 + (r & 1 ? STEP / 2 : 0); x < 1120; x += STEP) { const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2;
     if (inW(MK, xx, yy)) { const wing = xx > 740 ? 1 : xx < 340 ? -1 : 0, d = KWAVE(xx) - yy;
@@ -80,7 +80,7 @@ function solPos(s, t) { let x = s.x, y = s.y; const F = front(s.x, t), w = warAm
       const bb = clamp((Math.abs(s.x - 540) - 200) / 160); x += px + rx * c - ry * sn - s.x - s.wing * 30 * k * bb; y += py + rx * sn + ry * c - s.y + 60 * k * bb;
       const wf = s.wf || 0, kk = CV ? 0 : clamp((k - 0.4) / 0.3); if (wf > 0 && kk > 0) { const mz = 0.55 + 0.45 * Math.sin(s.x * 0.03 + t * 0.4), m = (8 + 48 * Math.pow(s.mix || 0, 1.4) * mz) * wf * kk;
         x += -s.wing * 0.35 * m + Math.sin(t * 2.4 + s.ph) * 1.3 * wf * kk; y += 0.9 * m + Math.cos(t * 2.1 + s.ph) * 1.3 * wf * kk; } }
-    if (s.kal && KALT) { const ch = ease(seg(t, WD(4, 4), HIT_GADA() + 0.1)); if (ch > 0) { const [bx, by] = KALT(Math.min(t, HIT_GADA() + 0.1)); x = lerp(x, bx + (s.x - 670) * 0.6, ch); y = lerp(y, by - 95 + (s.y - 500) * 0.6, ch); } } }
+    if (s.kal && KALT) { const ch = ease(seg(t, WD(4, 4), HIT_GADA() + 0.1)); if (ch > 0) { const [bx, by] = KALT(Math.min(t, HIT_GADA() + 0.1)); x = lerp(x, bx + (s.x - 670) * 0.6, ch); y = lerp(y, by - 95 + (s.y - 590) * 0.6, ch); } } }
   else { y += -advP(t) + MST * (1 - mk(t)) - (85 * (s.rear || 0) + 45 * (1 - s.front)) * reinf(t) - 40 * ease(seg(t, FLEE(), E(7) + 0.8)) * (0.5 + 0.5 * s.front); }
   if (w > 0 && s.front > 0.3 && !s.wing && !s.kal) { const f = (s.front - 0.3) / 0.7 * w * (1 - 0.8 * flee(t)), mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + t * 0.35) * Math.sin(s.x * 0.007 - t * 0.2);
     y += (s.a === "K" ? 1 : -1) * (10 + 50 * Math.pow(s.mix || 0, 1.4) * mz) * f; x += Math.sin(t * 2.4 + s.ph) * 1.3 * f; y += Math.cos(t * 2.1 + s.ph) * 1.3 * f; }
@@ -107,8 +107,8 @@ function setupHeroes() {
   const D = [ // id, army, kind, name, place, label side, size
     ["bhishma", "K", "chariot", "भीष्म", [540, 700], [-1, -1], 1.25],
     ["drona", "K", "chariot", "द्रोण", [420, 560], [-1, -1]],
-    ["duryo", "K", "chariot", "दुर्योधन", [540, 480], [1, -1], 1.1],
-    ["bhaga", "K", "elephant", "भगदत्त", [700, 540], [1, -1], 1.1],
+    ["duryo", "K", "chariot", "दुर्योधन", [540, 565], [1, -1], 1.1],
+    ["bhaga", "K", "elephant", "भगदत्त", [700, 575], [1, -1], 1.1],
     ["ashva", "K", "chariot", "अश्वत्थामा", [370, 640], [-1, -1]],
     ["shalya", "K", "chariot", "शल्य", [430, 600], [-1, 1]],
     ["bhuri", "K", "chariot", "भूरिश्रवा", [610, 640], [1, -1]],
@@ -203,7 +203,7 @@ R("const sun = ease(seg(t, B(9) - 0.3, B(9) + 2.0));", "const sun = ease(seg(t, 
 # ---- army tags
 R('armyTag(A[0], A[1], "कौरव सेना", "गरुड़ व्यूह", ARMY.K.ui, tp); armyTag(P[0], P[1], "पांडव सेना", "अर्धचंद्र व्यूह", ARMY.P.ui, tk); }',
   'armyTag(A[0], A[1], "कौरव सेना", "सेनापति भीष्म", ARMY.K.ui, tp); armyTag(P[0], P[1], "पांडव सेना", "सेनापति धृष्टद्युम्न", ARMY.P.ui, tk); }')
-R("const A = PJ(540, 400 + advK(t) - MST * (1 - mk(t)), 20), P = PJ(540, 1420 - advP(t) + MST * (1 - mk(t)), 20);", "const A = PJ(540, 380 + advK(t) - MST * (1 - mk(t)), 20), P = PJ(540, 1200 - advP(t) + MST * (1 - mk(t)), 20);")
+R("const A = PJ(540, 400 + advK(t) - MST * (1 - mk(t)), 20), P = PJ(540, 1420 - advP(t) + MST * (1 - mk(t)), 20);", "const A = PJ(540, 450 + advK(t) - MST * (1 - mk(t)), 20), P = PJ(540, 1200 - advP(t) + MST * (1 - mk(t)), 20);")
 # ---- cover (?cv=1)
 R('<div class="tag">महाभारत · तीसरा दिन</div>', '<div class="tag">महाभारत · चौथा दिन</div>')
 R('id="cvl1">कृष्ण ने तोड़ी कसम', 'id="cvl1">भीम ने मारे')
