@@ -330,10 +330,23 @@ const bulge = front;
 function reinf(t) { return ease(seg(t, MEET, B(3))) * (1 - 0.6 * ease(seg(t, B(8), E(8)))); }
 function pincer(t) { return 0; }
 function wings(t) { if (CV) return 1; return (0.45 * ease(seg(t, 0.5, MEET + 0.1)) + 0.55 * ease(seg(t, STRIKE() - 0.45, STRIKE() + 0.1)) + 0.65 * flap(t)) * (1 - 0.7 * flee(t)); }
-function wingPt(sd, t) { return solPos({ x: 540 + sd * 400, y: 600, a: "K", grp: 1, front: 0.5, ph: 0, wing: sd, wf: 0, mix: 0.5 }, t); }
+function wingPt(sd, t) { return solPos({ hero: 1, x: 540 + sd * 400, y: 600, a: "K", grp: 1, front: 0.5, ph: 0, wing: sd, wf: 0, mix: 0.5 }, t); }
 let BSF = null, WCN = {};
 function press(t) { return ease(seg(t, CON(), CON() + 2.4)) * (1 - 0.6 * flee(t)); }
-function solPos(s, t) { let x = s.x, y = s.y; const F = front(s.x, t), w = warAmt(t);
+const VV = Q.get("v") || "", ENH = VV === "a" || VV === "b", SLOWV = VV === "b", DIMV = VV === "b";
+// arenas: while a big fight is on, the soldiers round the hero step back and leave a ring of open sand
+const ARENAS = () => [["abhi", B(2) + 0.1, WD(2, 5), BURST() + 0.3, E(3) + 0.6, 125], ["bhima", B(4) - 0.1, WD(4, 5), HIT_BH() + 0.4, B(7) + 0.4, 135]];
+let ARC = { t: -1, a: [] };
+function arenasAt(t) { if (ARC.t === t) return ARC.a; const a = [];
+  for (const [id, t0, t1, t2, t3, R] of ARENAS()) { const k = ease(seg(t, t0, t1)) * (1 - ease(seg(t, t2, t3))); if (k <= 0) continue; const h = HEROES.find(q => q.id === id); if (!h) continue; const [x, y] = h.at(t); a.push([x, y + 10, R * k]); }
+  ARC = { t, a }; return a; }
+const GHC = [600, 830];
+function solPos(s, t) { let [x, y] = solPos0(s, t); if (!ENH || s.hero || CV) return [x, y];
+  if (!s.kal) for (const [cx, cy, R] of arenasAt(t)) { const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) + 1e-6; if (d < R * 1.6) { const nd = d + R * Math.pow(1 - d / (R * 1.6), 1.3) * 1.0; x = cx + dx / d * nd; y = cy + dy / d * nd; } }
+  if (s.a === "K") { const k = easeOut(seg(t, GLAND() - 0.05, GLAND() + 0.9)) * (1 - ease(seg(t, B(8) + 0.4, E(8) + 1.2))); if (k > 0) { const dx = x - GHC[0], dy = y - GHC[1], d = Math.hypot(dx, dy) + 1e-6;
+      const nd = d + k * 240 * clamp(1 - d / 520); x = GHC[0] + dx / d * nd; y = GHC[1] + Math.min(dy, -8) / d * nd + (dy > -8 ? dy + 8 : 0); } }
+  return [x, y]; }
+function solPos0(s, t) { let x = s.x, y = s.y; const F = front(s.x, t), w = warAmt(t);
   if (s.a === "K") { y += advK(t) - MST * (1 - mk(t)) + F * (0.75 + 0.25 * s.front) + 50 * press(t) * (0.6 + 0.4 * s.front) + (85 * (s.rear || 0) + 45 * (1 - s.front)) * reinf(t);
     if (s.wing) { const k = wings(t), px = 540 + s.wing * 200, py = 600, th = s.wing * 0.7 * k * clamp((Math.abs(s.x - 540) - 200) / 160), c = Math.cos(th), sn = Math.sin(th), rx = s.x - px, ry = s.y - py;   // the wave's end curls down round its shoulder as one block
       const bb = clamp((Math.abs(s.x - 540) - 200) / 160); x += px + rx * c - ry * sn - s.x - s.wing * 30 * k * bb; y += py + rx * sn + ry * c - s.y + 60 * k * bb;
@@ -361,7 +374,7 @@ function path(K, t) { if (t <= K[0][0]) return [K[0][1], K[0][2]]; for (let i = 
 let HEROES = [];
 const FIVE = ["ashva", "shalya", "bhuri", "chitra", "shalaj"];
 function setupHeroes() {
-  const hk = (a, p) => t => solPos({ x: p[0], y: p[1], a, grp: 1, front: 0, ph: 0, wing: 0, horn: 0, mix: 0.5 }, t);
+  const hk = (a, p) => t => solPos({ hero: 1, x: p[0], y: p[1], a, grp: 1, front: 0, ph: 0, wing: 0, horn: 0, mix: 0.5 }, t);
   const D = [ // id, army, kind, name, place, label side, size
     ["bhishma", "K", "chariot", "भीष्म", [540, 700], [-1, -1], 1.25],
     ["drona", "K", "chariot", "द्रोण", [420, 560], [-1, -1]],
@@ -521,6 +534,8 @@ function brothers(t) { if (CV) return; const t0 = WD(5, 2), bh = HEROES.find(h =
 function ghatot(t) { if (CV) return; const t0 = WD(7, 4) - 0.1, L = GLAND(), t1 = E(7) + 1.0; if (t < t0 || t > t1) return;   // Ghatotkacha: a huge purple light-form comes down from the sky
   const a = clamp((t - t0) / 0.2) * clamp((t1 - t) / 0.6), q = easeOut(clamp((t - t0) / (L - t0))), W0 = [600, 830], [gx, gy, k] = PJ(W0[0], W0[1] - 60 * advK(t) / 60, lerp(900, 30, q));
   g.save(); g.globalAlpha = a;
+  if (ENH) { const sq = seg(t, t0, L + 0.1); if (sq > 0 && sq < 1) { const [hx, hy, hk2] = PJ(lerp(1100, GHC[0], easeOut(sq)), lerp(380, GHC[1] - 40, easeOut(sq)), 0), rr = 260 * hk2 * (0.6 + 0.4 * sq);
+      const sg = g.createRadialGradient(hx, hy, 0, hx, hy, rr); sg.addColorStop(0, `rgba(20,0,30,${0.55 * Math.sin(Math.PI * sq)})`); sg.addColorStop(1, "rgba(20,0,30,0)"); g.fillStyle = sg; g.beginPath(); g.ellipse(hx, hy, rr, rr * SQ, 0, 0, 7); g.fill(); } }
   const haze = ease(seg(t, WD(7, 10) - 0.2, WD(7, 12))); if (haze > 0) { const [hx, hy] = PJ(540, 560, 0), gr = g.createRadialGradient(hx, hy, 0, hx, hy, 620 * haze + 1);
     gr.addColorStop(0, "rgba(80,20,120,.5)"); gr.addColorStop(0.6, "rgba(60,10,90,.32)"); gr.addColorStop(1, "rgba(40,0,60,0)"); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); }
   for (let i = 0; i < 10; i++) { const tt = t - i * 0.05, qq = easeOut(clamp((tt - t0) / (L - t0))), [tx, ty] = PJ(W0[0], W0[1], lerp(900, 30, qq)); g.fillStyle = `rgba(190,120,255,${0.18 * (1 - i / 10)})`; g.beginPath(); g.arc(tx, ty, (60 - 4 * i) * k, 0, 7); g.fill(); }
@@ -553,7 +568,11 @@ function craneGlow(t) { brothers(t); ghatot(t); if (COVER || CV) return; const t
 // ---------- render ----------
 function fmtIN(n) { const s = String(n), l3 = s.slice(-3), r = s.slice(0, -3); return (r ? r.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," : "") + l3; }
 let PROG = null;
-function render(t) {
+const SLOWT = () => [HIT_GADA(), KILL(7), HIT_BH()];
+function slowT(t) { if (!SLOWV) return t; let o = 0; for (const T of SLOWT()) { const w = 0.42, x = (t - T) / w; o += -0.7 * w * x * Math.exp(-x * x); } return t + o; }
+function spot(t) { if (!DIMV) return; for (const [cx, cy, R] of arenasAt(t)) { const k = clamp(R / 125); const [sx, sy, kk] = PJ(cx, cy, 10), r = R * 1.9 * kk;
+    const gr = g.createRadialGradient(sx, sy, r * 0.75, sx, sy, r * 2.6); gr.addColorStop(0, "rgba(10,6,2,0)"); gr.addColorStop(1, `rgba(10,6,2,${0.3 * k})`); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); } }
+function render(t) { const TR = t; t = slowT(t);
   if (!PROG) { const p = document.getElementById("prog"); p.innerHTML = TITLES.map(() => "<b></b>").join(""); PROG = [...p.children]; }
   let [cx, cy, z] = COVER ? [540, 935, 1.05] : CV ? CVCAM : camAt(t);
   if (!COVER) for (const [h0, amp] of [[MEET, 6], [STRIKE(), 10], [BURST(), 6], [HIT_GADA(), 12], [KILL(7), 7], [HIT_BH(), 7], [GLAND(), 12]]) { const u = (t - h0) / 0.55; if (u >= 0 && u < 1) { cx += Math.sin(t * 83) * amp * (1 - u); cy += Math.cos(t * 71) * amp * (1 - u); } }
@@ -570,7 +589,7 @@ function render(t) {
       if (al <= 0.01) continue; const gr = g.createRadialGradient(sx, sy, 0, sx, sy, r); gr.addColorStop(0, `rgba(205,172,124,${al})`); gr.addColorStop(1, "rgba(205,172,124,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill(); } }
   // heroes: ground light (stepped sun discs, squashed by the tilt) + token floating over the chariot
   const labs = [];
-  if (CV) armyOutline(t);
+  if (CV) armyOutline(t); spot(t);
   for (const h of HEROES) { const dT = h.dieT ? h.dieT() : 1e9; const [x, y] = h.at(Math.min(t, dT + 0.2)); const dead = t >= dT;
     const lit = dead ? 0 : (h.show(t - 0.3) + h.show(t) + h.show(t + 0.3)) / 3, rr = ROSTER(t);
     if (lit > 0) { const [gx, gy, gk] = PJ(x, y, 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "K" ? "255,128,96" : "110,240,220", lit * (h.id === "bhishma" ? 1 : 0.9), 0, t, h.big); g.restore(); }
@@ -589,7 +608,7 @@ function render(t) {
   const tp = COVER ? 1 : clamp((t - WD(0, 9)) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), tk = COVER ? 1 : clamp((t - B(1) - 0.1) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), ta = Math.max(tp, tk);
   if (ta > 0) { const A = PJ(540, 450 + advK(t) - MST * (1 - mk(t)), 20), P = PJ(540, 1200 - advP(t) + MST * (1 - mk(t)), 20);
     armyTag(A[0], A[1], "कौरव सेना", "सेनापति भीष्म", ARMY.K.ui, tp); armyTag(P[0], P[1], "पांडव सेना", "सेनापति धृष्टद्युम्न", ARMY.P.ui, tk); }
-  hud(t);
+  hud(TR);
 }
 function hud(t) {
   const i = Math.max(0, TL.paras.findIndex((p, k) => t < (TL.paras[k + 1]?.start ?? 1e9))); const bi = COVER ? 0 : i;
