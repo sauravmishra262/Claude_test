@@ -221,3 +221,59 @@ Two lines carry a little licence:
 5:00 श्वेत बनाम भीष्म
 5:55 एक पिता, दो बेटे, और क्रौंच व्यूह
 ```
+
+---
+
+## Competitor packaging (Maya Yug, 1.4 lakh views): what to learn, what to avoid
+
+**What works:**
+- **Thumbnail:** both formations glow big on black, with only two name tags (Bhishma, Bhima) and one short line ("11 vs 7 Akshauhini"). It's simple and readable on a phone.
+- **Title:** the topic comes first ("Mahabharata Day 1"), then one face-off ("Bhishma vs Bhima").
+- **Description:** a source line plus a disclaimer that the visuals are artistic.
+
+**What to avoid:**
+- Their thumbnail says "DAY 2" over "पहला दिन", a mistake viewers notice.
+- They name the Kaurava formation "Sarvatomukhi", which I can't tie to the text for Day 1. Our voice doesn't name a Kaurava formation.
+- Their thumbnail has no curiosity gap. It shows what happens, not a question. Ours should raise a question.
+
+## Our title, description and thumbnail (draft, finalised after the render)
+
+**Title (Hindi):**
+```
+महाभारत युद्ध का पहला दिन: भीष्म ने कसम निभाई, फिर भी पांडव हार के किनारे क्यों? | कुरुक्षेत्र दिन 1
+```
+**Title (English):**
+```
+Mahabharata War Day 1: Bhishma Kept His Vow, So Why Were the Pandavas Nearly Defeated? | Kurukshetra
+```
+
+**Description (Hindi + a short English paragraph):**
+```
+भीष्म ने कसम खाई थी कि किसी पांडव को नहीं मारेंगे। फिर भी पहले ही दिन की शाम, पांडव सेना हार के किनारे खड़ी थी। कैसे?
+
+देखिए कुरुक्षेत्र युद्ध का पूरा पहला दिन: 11 अक्षौहिणी बनाम 7, अर्जुन का वज्र व्यूह, कर्ण युद्ध से बाहर क्यों रहा, 16 साल के अभिमन्यु ने भीष्म का ध्वज कैसे गिराया, और राजा विराट ने एक ही दिन में अपने दो बेटे कैसे खोए।
+
+आप युधिष्ठिर होते तो दूसरे दिन भीष्म के सामने किसे भेजते? कमेंट में लिखिए।
+
+अध्याय:
+0:00 भीष्म की कसम
+(final chapter times after the voice is recorded)
+
+हर दिन की कहानी, दिन 1 से दिन 18 तक। अगला भाग: दिन 2, क्रौंचारुण व्यूह।
+
+स्रोत: महाभारत (वेद व्यास), भीष्म पर्व; उद्योग पर्व।
+Disclaimer: यह वीडियो शिक्षा और कथा-वाचन के लिए है। सेनाओं और व्यूहों के दृश्य कलात्मक प्रस्तुति हैं। आवाज़ AI की मदद से बनी है।
+
+Day 1 of the Kurukshetra war, from the Bhishma Parva: 11 vs 7 akshauhinis, Arjuna's Vajra formation, why Karna stayed out, how 16-year-old Abhimanyu cut down Bhishma's banner, and how King Virata lost two sons before sunset.
+
+#महाभारत #Mahabharata #Kurukshetra
+```
+
+**Tags:** महाभारत, महाभारत युद्ध पहला दिन, कुरुक्षेत्र युद्ध, भीष्म पितामह, अभिमन्यु, वज्र व्यूह, mahabharata day 1, kurukshetra war, bhishma, mahabharat in hindi
+
+**Thumbnail options:** 1280×720, built from our own 3D scene. Each has one curiosity gap, 3–6 big words and a small gold pill "महाभारत · दिन 1".
+- **A:** Bhishma's glowing chariot in front, with the Pandava army dim behind him. Text: "कसम निभाई… / [red box] फिर भी पांडव हारे?"
+- **B:** a small Abhimanyu token and the five-star palm banner falling in a light burst. Text: "16 साल का लड़का / [red box] भीष्म का ध्वज गिरा!"
+- **C:** a gold balance scale over the two armies, tipped hard to the Kaurava side. Text: "पहला दिन / [red box] किसका पलड़ा भारी?"
+
+I'll make all three ready for Test & Compare once the video is rendered.
