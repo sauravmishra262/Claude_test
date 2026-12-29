@@ -26,7 +26,7 @@ def fill(t):
 # (id, short title, script line it goes with, scene)
 P = [
  # ---------------- Part 1
- ("C01","Frame 1: the king orders him out","धक्के मारकर निकालो इसे!","Dramatic low-angle close-up of {NA}, leaning forward on a massive golden lion throne, shouting in rage with his mouth open, one ringed hand pointing straight at the viewer. Red and gold drapes and tall oil lamps behind him, warm firelight on his face."),
+ ("C01","Frame 1: Chanakya, the moment the king shouts","धक्के मारकर निकालो इसे!","Dramatic close-up of {CH}, standing alone in the middle of the grand royal court of Pataliputra at night, his face big and clear in the centre of the frame: proud, unafraid, jaw tight, eyes burning straight ahead, the instant the king shouts at him; warm firelight from tall oil lamps on his face, a faint rim of gold light around his shaved head and tied shikha. Behind him, softly out of focus, {NA} on a massive golden lion throne points at him and shouts in rage, courtiers laughing on both sides between polished sandstone pillars, red and gold drapes."),
  ("C02","The court laughs","भरा दरबार ठहाकों से गूँज उठा","Wide shot of the grand royal court of Pataliputra at night: rows of richly dressed courtiers on both sides of a long red carpet, all laughing loudly and pointing, tall polished sandstone pillars, hanging oil lamps, incense smoke. In the middle of the carpet stands {CH}, alone, back straight, seen from the side. At the far end {NA} laughs on his golden throne on a high stepped platform."),
  ("C03","The guard grabs his shikha","सैनिक ने चोटी पकड़ी","Close-up: {GU} stands behind Chanakya and grabs his long black shikha in his fist, yanking his head back. {CH} shows shock and pain, eyes wide, teeth clenched. Blurred laughing courtiers and warm lamplight behind."),
  ("C04","Dragged across the court","घसीटते हुए","Dynamic side view: {GU} walks toward the open palace doors, dragging {CH} by his shikha across the polished stone floor, Chanakya's heels scraping, his hands reaching up to his hair, the saffron cloth slipping off his shoulder. Courtiers on both sides laughing. Dark blue stormy night visible through the doors ahead."),
@@ -107,7 +107,7 @@ out = ["""# चाणक्य: full video, copy-paste file (Mahabharata long-vi
 | A6 | Part 3, "मगध चारों तरफ़ से घिर चुका था" | Siege: armies close in from every side around the walls of Pataliputra |
 | A7 | Ending, "मौर्य साम्राज्य" | The Maurya empire spreads in gold over the whole map of India |
 
-**How to make the images:** 16:9 landscape, save as `c01.png` … `c60.png` and `t1.png`. If a face or costume doesn't match, regenerate. (If you already made C01–C12 from the earlier file, keep them: they are the same.)
+**How to make the images:** 16:9 landscape, save as `c01.png` … `c60.png` and `t1.png`. If a face or costume doesn't match, regenerate. (C01 is new: it now starts on Chanakya. If you already made C02–C12 from the earlier file, keep them: they are the same.)
 
 **Paste this first in ChatGPT (once, at the start of the chat):**
 ```

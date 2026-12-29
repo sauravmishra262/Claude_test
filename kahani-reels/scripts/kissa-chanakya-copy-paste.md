@@ -13,7 +13,7 @@
 | A6 | Part 3, "मगध चारों तरफ़ से घिर चुका था" | Siege: armies close in from every side around the walls of Pataliputra |
 | A7 | Ending, "मौर्य साम्राज्य" | The Maurya empire spreads in gold over the whole map of India |
 
-**How to make the images:** 16:9 landscape, save as `c01.png` … `c60.png` and `t1.png`. If a face or costume doesn't match, regenerate. (If you already made C01–C12 from the earlier file, keep them: they are the same.)
+**How to make the images:** 16:9 landscape, save as `c01.png` … `c60.png` and `t1.png`. If a face or costume doesn't match, regenerate. (C01 is new: it now starts on Chanakya. If you already made C02–C12 from the earlier file, keep them: they are the same.)
 
 **Paste this first in ChatGPT (once, at the start of the chat):**
 ```
@@ -22,9 +22,9 @@ I will send you prompts one by one for a grand historical Indian film about Chan
 
 ## Part 1 images (C01–C17)
 
-**C01. Frame 1: the king orders him out** (voice: धक्के मारकर निकालो इसे!)
+**C01. Frame 1: Chanakya, the moment the king shouts** (voice: धक्के मारकर निकालो इसे!)
 ```
-Grand epic cinematic digital painting, hyper-detailed, like a frame from a big-budget Indian historical film, 16:9 widescreen. Ancient India, 4th century BCE (Magadha and the Mauryas): polished sandstone pillars with lotus and bell capitals, carved dark wooden beams, thatched villages, no Mughal domes or arches, no stirrups. Dramatic volumetric light, glowing rim light on the figures, atmospheric haze, deep perspective with a huge sense of scale, rich textures, realistic proportions and expressive faces. Dramatic low-angle close-up of King Dhana Nanda (a heavy-set arrogant king in his forties with fat cheeks, a thick curled black moustache, a tall jewelled gold crown, heavy gold necklaces and rings on every finger, and deep purple and gold silk robes), leaning forward on a massive golden lion throne, shouting in rage with his mouth open, one ringed hand pointing straight at the viewer. Red and gold drapes and tall oil lamps behind him, warm firelight on his face. Faces clear, nothing important in the bottom fifth of the frame. Masterpiece quality, ultra-detailed, no text, no watermark.
+Grand epic cinematic digital painting, hyper-detailed, like a frame from a big-budget Indian historical film, 16:9 widescreen. Ancient India, 4th century BCE (Magadha and the Mauryas): polished sandstone pillars with lotus and bell capitals, carved dark wooden beams, thatched villages, no Mughal domes or arches, no stirrups. Dramatic volumetric light, glowing rim light on the figures, atmospheric haze, deep perspective with a huge sense of scale, rich textures, realistic proportions and expressive faces. Dramatic close-up of Chanakya (a lean Brahmin teacher in his thirties with dark brown skin, a shaved head with one long thick black shikha (tuft of hair) at the back of the crown, sharp intense eyes, a thin face with high cheekbones, three horizontal white ash lines with a red dot on his forehead, a white sacred thread across his bare chest, a plain off-white cotton dhoti and a simple saffron cloth over one shoulder, no jewellery), standing alone in the middle of the grand royal court of Pataliputra at night, his face big and clear in the centre of the frame: proud, unafraid, jaw tight, eyes burning straight ahead, the instant the king shouts at him; warm firelight from tall oil lamps on his face, a faint rim of gold light around his shaved head and tied shikha. Behind him, softly out of focus, King Dhana Nanda (a heavy-set arrogant king in his forties with fat cheeks, a thick curled black moustache, a tall jewelled gold crown, heavy gold necklaces and rings on every finger, and deep purple and gold silk robes) on a massive golden lion throne points at him and shouts in rage, courtiers laughing on both sides between polished sandstone pillars, red and gold drapes. Faces clear, nothing important in the bottom fifth of the frame. Masterpiece quality, ultra-detailed, no text, no watermark.
 ```
 
 **C02. The court laughs** (voice: भरा दरबार ठहाकों से गूँज उठा)
