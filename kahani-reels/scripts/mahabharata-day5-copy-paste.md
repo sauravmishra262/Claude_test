@@ -34,6 +34,29 @@ Mahabharata war Day 5 explained in Hindi: Bhishma's Makara Vyuha (crocodile form
 #महाभारत #Mahabharata #MahabharataDay5 #Kurukshetra #Bhishma #Bhima #Arjun #MakaraVyuha #Shorts
 ```
 
+## Description 2 (another option)
+
+```
+भीम मगरमच्छ के मुँह में, और जबड़ा बंद! 😳 महाभारत युद्ध का पाँचवाँ दिन (Mahabharat Day 5) 3D नक्शे पर।
+
+पाँचवें दिन भीष्म पितामह ने कौरव सेना को मकर व्यूह (Makara Vyuha) यानी मगरमच्छ के आकार में खड़ा किया। पांडवों का जवाब था श्येन व्यूह (Shyena Vyuha), एक झपटता बाज़, जिसके पंख मगरमच्छ के दोनों ओर टूट पड़े।
+🐊 भीम मकर के खुले जबड़े में घुसे और भीष्म के बाणों में घिर गए
+🏹 अर्जुन के गांडीव ने जबड़ा चीरकर भीम को निकाला
+❓ शिखंडी को देखते ही भीष्म ने बाण नीचे क्यों कर दिए?
+💔 भूरिश्रवा ने सात्यकि के दसों बेटों को मार डाला
+🔥 सूरज ढलते-ढलते अर्जुन ने 25,000 रथी गिरा दिए
+
+कौन सा व्यूह जीता, मकर या श्येन? कमेंट में अपना जवाब लिखिए 👇
+👉 Follow करें, महाभारत के 18 दिन, एक-एक दिन करके। अगला: छठा दिन!
+
+📖 स्रोत: महाभारत, भीष्म पर्व (दिन 5)
+⚠️ सेना की संख्या अनुमानित है; युद्ध के नक्शे का दृश्य पुनर्निर्माण।
+
+Mahabharata Day 5 in Hindi on a 3D battle map: the Kaurava crocodile formation (Makara Vyuha) faces the Pandava hawk formation (Shyena Vyuha). Bhima is trapped in the crocodile's jaws until Arjuna frees him, Bhishma will not fight Shikhandi, Satyaki loses his ten sons to Bhurishrava, and Arjuna brings down 25,000 chariot warriors. Source: Mahabharata, Bhishma Parva.
+
+#महाभारत #Mahabharat #MahabharataDay5 #MakaraVyuha #ShyenaVyuha #Bhishma #Bhima #Arjun #Shorts
+```
+
 ## Tags (YouTube tag box)
 
 ```
