@@ -1,24 +1,27 @@
-# महाभारत · पहला दिन: long video (16:9, for TV, about 6:30–7:00), script v3
+# महाभारत · पहला दिन: long video (16:9, for TV, about 6:30–7:00), script v4 (fact-checked)
 
-v3 is a fresh rewrite. I compared v2 line by line with the competitor's script and found 6 lines that were too close to theirs (the Yuyutsu teaser, "यह है कुरुक्षेत्र का पहला दिन", Krishna's reply, Uttara's and Shveta's deaths, "first prince on the first day"). All of them are rewritten.
+v4 keeps the v3 idea: a balance scale (तराजू) that tips all day, Bhishma's vow as the hook, and a cliffhanger at the end of every part. Every event is now checked against the Mahabharata. Anything I could not tie to the text is gone, even if it sounded good.
 
-**Our own spine: a balance scale (तराजू).** One pan holds the Pandavas, the other the Kauravas, and it tips all day. The voice comes back to it at every turn ("पलड़ा…"). On screen, a small gold scale tips with it. The competitor has nothing like this.
+**Removed from v3, because the text doesn't say it:**
+- The Kaurava wings turning to grip the Vajra (that was a picture idea, not a fact).
+- Arjuna and Bhishma's arrows clashing at noon.
+- Exact Kaurava positions (Shakuni's horsemen on the edges, Bhagadatta in the centre).
+- Warriors calling out names in the dust.
+- Grief in Virata's camp that night.
+- Duryodhana "panicking".
+- Shankha's rescue: I'm not sure of its order, so it's out.
+- "For the first time Kurukshetra saw Bhishma on foot" is now simply "Bhishma had to jump from his chariot".
 
-**Our own hook:** Bhishma vowed never to kill a Pandava, yet by evening the Pandava army was on the edge of defeat. The ending pays it off: he kept his vow and still dealt the deepest wound.
+**Artistic freedom kept, used only for:**
+- the scale image;
+- comparisons that are clearly comparisons ("like crops before a sickle");
+- the narrator's own questions.
 
-**What keeps people watching:**
-- three teasers in the first 15 s, each one paid off later;
-- every part ends on a cliffhanger ("…एक ऐसा योद्धा निकला, जिसकी किसी को उम्मीद नहीं थी");
-- stories the competitor doesn't tell:
-  - why Karna sat out (Bhishma called him an ardharathi);
-  - Uttara, the boy who once wanted to run from the Kauravas, now charging them on an elephant;
-  - the father who lost two sons in one day;
-  - Yuyutsu, the only son left to perform Dhritarashtra's last rites.
-- A new ending question: "अगर आप युधिष्ठिर होते, तो कल भीष्म के सामने किसे भेजते?"
+None of them adds an event.
 
-**One choice for you:** Yudhishthira's walk and Yuyutsu are 3 lines in Part 1, marked ⚠️. You asked for battle only in the reels, so leave them out if you want the same here.
+**The competitor video (7:05), for storytelling only:** a teaser hook, armies facing east and west, one turn of the scale per scene, a closing tally of the fallen, then the next day's formation. We have our own hook (Bhishma's vow), our own spine (the scale) and our own stories (Karna, the ardharathi, sitting out, and Uttara's past). There's no tally card copy.
 
-Source on screen, the same as Day 5: white text in 2 lines, flat, top-right of the battlefield. It stays the whole video:
+Source on screen, the same as Day 5 (white, 2 lines, flat, top-right of the battlefield, the whole video):
 ```
 स्रोत
 महाभारत, भीष्म पर्व (दिन 1)
@@ -32,101 +35,124 @@ Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dram
 
 ## Part 1 (copy)
 ```
-महाभारत का पहला दिन। भीष्म ने कसम खाई थी कि किसी पांडव की जान नहीं लेंगे।
-फिर भी उस शाम तक, पांडव सेना हार के किनारे खड़ी थी।
-इसी दिन एक सोलह साल के लड़के ने भीष्म का ध्वज धूल में मिला दिया।
-इसी दिन कुरुक्षेत्र में पहली बार भीष्म को रथ छोड़कर ज़मीन पर कूदना पड़ा।
-और सूरज ढलते-ढलते, एक पिता ने अपने दो बेटे खो दिए।
-तराजू के एक पलड़े पर पांडव, दूसरे पर कौरव, और पूरे दिन ये पलड़ा ऊपर-नीचे होता रहा।
-भोर हुई, और कुरुक्षेत्र का मैदान एक छोर से दूसरे छोर तक भालों से भर गया।
-एक तरफ़ ग्यारह अक्षौहिणी, करीब चौबीस लाख कौरव।
+महाभारत का पहला दिन। भीष्म ने कसम खाई थी कि वो किसी पांडव को नहीं मारेंगे।
+फिर भी उस शाम, पांडव सेना हार के किनारे खड़ी थी।
+इसी दिन एक सोलह साल के लड़के ने भीष्म का ध्वज काट गिराया।
+इसी दिन एक गदा ने पितामह का रथ चूर कर दिया, और भीष्म को रथ से कूदना पड़ा।
+और सूरज ढलने से पहले, एक राजा ने अपने दो बेटे खो दिए।
+इस दिन को समझना है तो एक तराजू सोचिए, एक पलड़े पर पांडव, दूसरे पर कौरव।
+भोर हुई, और कुरुक्षेत्र का मैदान एक छोर से दूसरे छोर तक सेनाओं से भर गया।
+एक तरफ़ ग्यारह अक्षौहिणी, करीब चौबीस लाख कौरव योद्धा।
 सामने सात अक्षौहिणी, करीब पंद्रह लाख पांडव।
-सिर्फ़ एक अक्षौहिणी में इक्कीस हज़ार से ज़्यादा रथ, उतने ही हाथी, और एक लाख से ज़्यादा पैदल सैनिक।
+एक अक्षौहिणी यानी इक्कीस हज़ार से ज़्यादा रथ, उतने ही हाथी, पैंसठ हज़ार घोड़े और एक लाख से ज़्यादा पैदल सैनिक।
 पहली नज़र में पलड़ा साफ़ कौरवों का था।
-उनके आगे पितामह भीष्म, कुरु वंश के सबसे बड़े योद्धा, और रथ पर ताड़ के पेड़ वाला ध्वज, जिस पर पाँच तारे चमक रहे थे।
-सेनापति बनते वक्त उन्होंने दुर्योधन से कहा था, रोज़ दस हज़ार योद्धा गिराऊँगा, पर पांडवों को नहीं मारूँगा।
-और दुर्योधन की सबसे बड़ी उम्मीद कर्ण, उस दिन मैदान से दूर था।
-भीष्म ने उसे अर्धरथी कहा था, और गुस्से में कर्ण ने कसम खा ली, जब तक भीष्म लड़ेंगे, मैं नहीं लड़ूँगा।
-भीष्म के पीछे द्रोण और कृप, बीच में सुप्रतीक हाथी पर भगदत्त, किनारों पर शकुनि के घुड़सवार, और सबके बीच, भाइयों से घिरा दुर्योधन।
+उनके आगे थे पितामह भीष्म, कौरव सेना के सेनापति, और उनके रथ पर ताड़ के पेड़ वाला ध्वज, जिस पर पाँच तारे बने थे।
+सेनापति बनते वक्त उन्होंने दुर्योधन से कहा था, मैं रोज़ दस हज़ार योद्धाओं को मारूँगा, पर पांडवों को नहीं।
+और दुर्योधन का सबसे बड़ा भरोसा कर्ण, उस दिन मैदान में था ही नहीं।
+योद्धाओं की गिनती करते समय भीष्म ने कर्ण को अर्धरथी कहा था, यानी आधा योद्धा।
+अपमान से जलते कर्ण ने कसम खा ली, जब तक भीष्म लड़ेंगे, मैं हथियार नहीं उठाऊँगा।
 पांडवों के पास संख्या नहीं थी, तो अर्जुन ने धार चुनी।
-वज्र व्यूह, इंद्र के वज्र जैसा, और उसकी नोक पर गदाधारी भीम।
-पीछे सेनापति धृष्टद्युम्न, किनारों पर नकुल और सहदेव, बीच में अर्जुन का रथ, ध्वज पर हनुमान, और लगाम कृष्ण के हाथ में।
-सबसे सुरक्षित घेरे में युधिष्ठिर, साथ में विराट, द्रुपद और घटोत्कच।
-⚠️ शंख से पहले युधिष्ठिर ने कुछ ऐसा किया कि दोनों सेनाएँ चौंक गईं, वो हथियार रखकर पैदल दुश्मन की ओर चल दिए।
-⚠️ गुरुजनों का आशीर्वाद लेकर लौटे, और कौरवों से कहा, जिसका मन धर्म के साथ है, वो इधर आ सकता है।
-⚠️ उसी पल दुर्योधन का सौतेला भाई युयुत्सु रथ घुमाकर पांडवों की ओर चला आया, और अठारह दिन बाद धृतराष्ट्र का अंतिम संस्कार करने वाला वही अकेला बेटा बचा।
-शंख उठे, और चौबीस लाख योद्धाओं की साँसें थम गईं।
+उन्होंने बनाया वज्र व्यूह, इंद्र के वज्र जैसा, और उसकी नोक पर खड़े थे गदाधारी भीम।
+सेनापति धृष्टद्युम्न, अर्जुन का रथ, ध्वज पर हनुमान, और घोड़ों की लगाम कृष्ण के हाथ में।
+⚠️ शंख बजने से पहले युधिष्ठिर ने कुछ ऐसा किया कि दोनों सेनाएँ चौंक गईं, वो कवच उतारकर, हथियार रखकर, पैदल कौरव सेना की ओर चल दिए।
+⚠️ भीष्म, द्रोण, कृप और शल्य से युद्ध की आज्ञा और आशीर्वाद लेकर लौटे, और पुकारा, जो हमारे साथ आना चाहे, आ जाए।
+⚠️ और दुर्योधन का सौतेला भाई युयुत्सु, कौरवों को छोड़कर पांडवों की ओर चला आया।
+⚠️ युद्ध के बाद धृतराष्ट्र के सौ बेटों में से जीवित बचने वाला वही अकेला बेटा था।
+फिर शंख उठे, और लाखों योद्धाओं की साँसें थम गईं।
 ```
 
 ## Part 2 (copy)
 ```
-सबसे पहले भीष्म का शंख गूँजा, शेर की दहाड़ जैसा।
-जवाब में कृष्ण का पांचजन्य, अर्जुन का देवदत्त, और भीम का पौंड्र, जिसकी गूँज से कौरवों के दिल दहल गए।
-और फिर दोनों सेनाएँ एक-दूसरे में धँस गईं।
-कौरव सेना के दोनों छोर घूमे, और वज्र को किनारों से दबोचने लगे।
-इतनी धूल उठी कि सूरज धुँधला गया, और योद्धा अपना-पराया पहचानने के लिए नाम पुकार-पुकारकर लड़ने लगे।
-सुबह के ये घंटे बराबरी के थे।
-भीम दुर्योधन से भिड़े, धृष्टद्युम्न अपने ही गुरु द्रोण से, शिखंडी अश्वत्थामा से, और घटोत्कच मायावी अलंबुष से।
-उस दिन नियम भी ज़िंदा थे, रथी रथी से, घुड़सवार घुड़सवार से, और जो हथियार डाल दे, उस पर वार नहीं।
-पलड़ा बीच में अटका था।
-फिर दोपहर आई, और भीष्म ने धनुष उठाया।
-उनके बाल सफ़ेद थे, पर बाण सबसे तेज़।
+सबसे पहले भीष्म का शंख गूँजा, जैसे कोई शेर दहाड़ा हो।
+जवाब में कृष्ण का पांचजन्य, अर्जुन का देवदत्त, और भीम का पौंड्र।
+उस गूँज से धरती और आसमान काँप उठे, और कौरवों के दिल दहल गए।
+और फिर दोनों सेनाएँ एक-दूसरे से टकरा गईं।
+रथ रथ से भिड़े, हाथी हाथी से, और इतनी धूल उठी कि सूरज छिप गया।
+जोड़ियाँ बनती गईं, अर्जुन के सामने भीष्म, भीम के सामने दुर्योधन, युधिष्ठिर के सामने शल्य।
+धृष्टद्युम्न अपने ही गुरु द्रोण से लड़ा, और सात्यकि कृतवर्मा से।
+उस दिन युद्ध के नियम अभी ज़िंदा थे, बराबर वाले से लड़ो, और जो हथियार डाल दे, उस पर वार नहीं।
+सुबह के ये घंटे बराबरी के थे, पलड़ा बीच में अटका था।
+फिर दिन ढलने लगा, और भीष्म पांडव सेना के बीच घुस गए।
+उम्र में सबसे बड़े, पर बाणों में सबसे तेज़।
 उनका रथ जिधर मुड़ता, उधर पांडवों की कतारें ऐसे गिरतीं, जैसे दरांती के आगे फसल।
-रथ खाली हो गए, बिना सवार के घोड़े भागने लगे, और घायल हाथी अपनी ही सेना रौंदने लगे।
-अर्जुन सामने आए, और दादा-पोते के बाण हवा में टकराए।
-पर भीष्म एक जगह नहीं थे, वो हर तरफ़ थे।
-वज्र की धार मुड़ने लगी, और पलड़ा तेज़ी से कौरवों की ओर झुक गया।
+रथ खाली हो गए, बिना सवार के घोड़े भागने लगे, और घायल हाथी चीखते हुए इधर-उधर दौड़ने लगे।
+पांडव सैनिक जिसे भी देखते, उसे भीष्म के बाणों से घिरा पाते।
+पलड़ा तेज़ी से कौरवों की ओर झुकने लगा।
 और ठीक तभी, पांडव सेना से एक ऐसा योद्धा निकला, जिसकी किसी को उम्मीद नहीं थी।
 ```
 
 ## Part 3 (copy)
 ```
 अभिमन्यु, अर्जुन और सुभद्रा का बेटा, उम्र सिर्फ़ सोलह साल।
-जहाँ से बड़े-बड़े महारथी लौट रहे थे, उसका रथ ठीक उसी ओर दौड़ा, भीष्म की ओर।
-कृतवर्मा, कृपाचार्य और शल्य उसे रोकने आए, पर अभिमन्यु ने तीनों को उलझाए रखा।
+जिस भीष्म के सामने बड़े-बड़े योद्धा पीछे हट रहे थे, उसका रथ सीधा उन्हीं की ओर दौड़ा।
+कृतवर्मा, कृपाचार्य और शल्य उसे रोकने आए, अभिमन्यु ने तीनों को बाणों से बींध दिया।
 फिर उसने निशाना साधा, भीष्म के ध्वज पर।
-बाण छूटा, और पाँच तारों वाला ताड़ का ध्वज टूटकर धूल में जा गिरा।
-सेनापति का ध्वज गिरना, किसी भी सेना के लिए सबसे बुरा शगुन था।
+बाण छूटा, और पाँच तारों वाला ताड़ का ध्वज कटकर नीचे गिरा।
 पांडव सेना में जयकार उठी, और पलड़ा पहली बार वापस हिला।
-भीष्म ने बालक को घेरा, पर भीम, विराट और धृष्टद्युम्न आँधी की तरह पहुँचे, और उसे सुरक्षित निकाल लाए।
-अब कहानी मुड़ती है मैदान के दाहिने छोर पर, जहाँ लड़ रहे थे राजा विराट के तीन बेटे, उत्तर, श्वेत और शंख।
-ये वही विराट थे, जिनके राज्य में पांडवों ने अपना छिपा हुआ तेरहवाँ साल काटा था।
-और उत्तर वही राजकुमार था, जो एक साल पहले कौरव सेना देखकर डर के मारे भागना चाहता था।
-तब बृहन्नला बने अर्जुन ने उसे सारथी बनाया, और अकेले पूरी कौरव सेना को हरा दिया था।
+पर अब भीष्म के बाण उस बालक पर बरसने लगे।
+तभी दस महारथी एक साथ दौड़े, भीम, विराट और उनका बेटा, धृष्टद्युम्न, सात्यकि और पाँच केकय भाई, और अभिमन्यु को घेरे से बचा लाए।
+अब कहानी मुड़ती है राजा विराट के बेटों की ओर, उत्तर और श्वेत।
+ये वही विराट थे, जिनके महल में पांडवों ने छिपकर वनवास का आख़िरी साल काटा था।
+और उत्तर वही राजकुमार था, जो कौरव सेना को गायें ले जाते देखकर डर के मारे भागना चाहता था।
+तब बृहन्नला बने अर्जुन ने उसे सारथी बनाया था, और अकेले पूरी कौरव सेना को हरा दिया था।
 आज वही उत्तर, एक विशाल हाथी पर बैठकर, सीधा शल्य पर टूट पड़ा।
-हाथी के पैरों तले शल्य के चारों घोड़े दब गए।
-पर शल्य ने रथ नहीं छोड़ा, उन्होंने लोहे की एक शक्ति उठाई, और पूरी ताकत से फेंकी।
-उत्तर का साहस उस शक्ति से हार गया, वो हाथी से गिरा, और फिर कभी नहीं उठा।
-विराट का बेटा शंख भाई का बदला लेने लपका, भीष्म ने उसे घेरा, और आख़िरी पल में अर्जुन ने आकर उसकी जान बचाई।
+हाथी ने शल्य के रथ के चारों घोड़े कुचल डाले।
+पर शल्य उसी टूटे रथ पर डटे रहे, और उन्होंने साँप जैसी एक लोहे की शक्ति पूरी ताकत से फेंकी।
+शक्ति उत्तर के कवच को चीरती हुई निकल गई, वो हाथी से गिरा, और फिर नहीं उठा।
 पलड़ा फिर कौरवों की ओर।
-ये युद्ध अठारह दिन चलेगा, और हम हर दिन ऐसे ही दिखाएँगे, पूरी कहानी के लिए चैनल अभी सब्सक्राइब कीजिए।
-और विराट का सबसे बड़ा बेटा श्वेत, अब शांत रहने वाला नहीं था।
+ये युद्ध अठारह दिन चला, और हम हर दिन की कहानी ऐसे ही लाएँगे, पूरी कहानी के लिए चैनल अभी सब्सक्राइब कीजिए।
+और अपने छोटे भाई को गिरते देख, विराट का बड़ा बेटा श्वेत, क्रोध से जल उठा।
 ```
 
 ## Part 4 (copy)
 ```
-अपने भाई को गिरते देख श्वेत सीधा शल्य की ओर दौड़ा।
-शल्य को बचाने सात महारथी एक साथ आगे आए, और श्वेत ने अकेले सातों के धनुष काट डाले।
-उसके आगे कौरवों की कतारें टूटने लगीं, और पहली बार दुर्योधन घबराया।
-उसने भीष्म को भेजा, और अब मुकाबला था, बूढ़े पितामह और जवान श्वेत का।
-श्वेत ने पहले भीष्म का धनुष काटा, फिर अपनी भारी गदा घुमाकर फेंकी।
-गदा भीष्म के रथ पर गिरी, और रथ टुकड़ों में बिखर गया।
-भीष्म ने आख़िरी पल में छलांग लगाई, और कुरुक्षेत्र ने पहली बार पितामह को ज़मीन पर खड़ा देखा।
+श्वेत सीधा शल्य की ओर दौड़ा।
+शल्य को बचाने सात कौरव महारथी आगे आए, और श्वेत ने अकेले सातों के धनुष काट डाले।
+उसके आगे कौरवों की कतारें टूटने लगीं, और कौरव सेना में हाहाकार मच गया।
+तब भीष्म ख़ुद श्वेत के सामने आए, बूढ़े पितामह और जवान राजकुमार आमने-सामने।
+श्वेत ने भीष्म का धनुष काट दिया, फिर अपनी भारी गदा घुमाकर पूरी ताकत से फेंकी।
+भीष्म ने गदा को आते देखा, और रथ से नीचे कूद गए।
+अगले ही पल गदा रथ पर गिरी, और रथ, घोड़े और सारथी, सब चूर-चूर हो गए।
 एक पल के लिए पूरी कौरव सेना की साँस अटक गई।
-पर भीष्म दूसरे रथ पर चढ़े, और इस बार धनुष पर जो बाण चढ़ा, उसमें दिव्य मंत्र की शक्ति थी।
-बाण छूटा, श्वेत को पार करता हुआ ज़मीन में गहरा उतर गया, और विराट का दूसरा बेटा भी गिर गया।
+पर भीष्म संभले, और इस बार उन्होंने धनुष पर जो बाण चढ़ाया, उसमें ब्रह्मास्त्र की शक्ति थी।
+बाण श्वेत के कवच और छाती को चीरता हुआ धरती में समा गया, और विराट का दूसरा बेटा भी गिर गया।
 पलड़ा अब पूरी तरह कौरवों की ओर था।
-श्वेत के गिरते ही पांडव सेना का हौसला टूटा, और शाम तक मैदान पर बस भीष्म का राज रहा।
-भीष्म ने अपनी कसम निभाई, किसी पांडव की जान नहीं ली।
+श्वेत के गिरते ही पांडव सेना का हौसला टूट गया, और भीष्म के बाणों के आगे वो पीछे हटने लगी।
+सूरज डूबा, और युधिष्ठिर ने उस दिन का युद्ध रोक दिया।
+भीष्म ने अपनी कसम निभाई, किसी पांडव को नहीं मारा।
 फिर भी पांडवों को सबसे गहरा घाव, उन्हीं ने दिया।
-सूरज डूबा, शंख बजे, और पांडव सेना पीछे हटी।
-उस रात राजा विराट के शिविर में दो बेटों का शोक था।
-और युधिष्ठिर के मन में बस एक सवाल, भीष्म को रोकेगा कौन?
-कृष्ण ने उन्हें हिम्मत दी, और रात में ही रणनीति बदल दी गई।
-अगले दिन के लिए धृष्टद्युम्न ने चुना सारस पक्षी जैसा क्रौंच व्यूह।
+राजा विराट एक ही दिन में अपने दो बेटे खो चुके थे।
+उस रात युधिष्ठिर ने कृष्ण से कहा, भीष्म को कोई नहीं रोक सकता, जैसे सूखे जंगल में आग, वो हमारी सेना जला रहे हैं।
+कृष्ण ने उन्हें हिम्मत दी, याद दिलाया कि उनके पास भीम, अर्जुन और धृष्टद्युम्न जैसे योद्धा हैं।
+और अगले दिन के लिए धृष्टद्युम्न को बनाना था, क्रौंच पक्षी के आकार का, क्रौंचारुण व्यूह।
 पहला दिन भीष्म का था, क्या दूसरे दिन तराजू पलटेगा?
 और आपसे एक सवाल, अगर आप युधिष्ठिर होते, तो कल भीष्म के सामने किसे भेजते? कमेंट में लिखिए।
 ```
+
+## Fact check (where each event comes from)
+Sources are the Mahabharata, Ganguli's English translation. The section numbers are from memory: I couldn't open the text from this machine (those sites are blocked), so treat them as approximate.
+
+| Line | Source |
+|---|---|
+| Bhishma kills 10,000 a day but won't kill the Pandavas; Karna won't fight while Bhishma does | Udyoga Parva, Bhishma made commander (~156) |
+| Bhishma calls Karna an ardharathi | Udyoga Parva, count of warriors (~168) |
+| 11 vs 7 akshauhini; size of one akshauhini | Adi Parva 2 |
+| Bhishma's palm standard with five stars | Bhishma Parva (army description) |
+| Vajra vyuha by Arjuna, Bhima at the tip | Bhishma Parva ~19 |
+| Conches: Bhishma first, then Panchajanya, Devadatta, Paundra; hearts of Dhritarashtra's sons torn | Bhagavad Gita 1.12–19 |
+| ⚠️ Yudhishthira's walk, blessings, Yuyutsu crosses over | Bhishma Parva ~43 |
+| Rules of war | Bhishma Parva 1 |
+| Day-1 duel pairs (Bhishma–Arjuna, Bhima–Duryodhana, Yudhishthira–Shalya, Dhrishtadyumna–Drona, Satyaki–Kritavarma) | Bhishma Parva ~45 |
+| Bhishma tears through the Pandavas in the afternoon | Bhishma Parva ~46–47 |
+| Abhimanyu pierces Kritavarma, Kripa, Shalya; cuts Bhishma's standard; ten warriors rescue him (Bhima, Virata and his son, Dhrishtadyumna, Satyaki, the 5 Kekayas) | Bhishma Parva ~47 |
+| Uttara on an elephant kills Shalya's 4 horses; Shalya's snake-like dart kills him | Bhishma Parva ~47 |
+| Uttara's fear and Brihannala (Arjuna) as his charioteer | Virata Parva (cattle raid) |
+| Shveta cuts the bows of 7 warriors guarding Shalya; fights Bhishma; cuts his bow; mace crushes chariot, horses and driver as Bhishma jumps; Brahma-charged arrow pierces him and enters the earth | Bhishma Parva ~48 |
+| Sunset, Yudhishthira withdraws; night talk with Krishna; Krauncharuna vyuha by Dhrishtadyumna | Bhishma Parva ~49–50 |
+
+Two lines carry a little licence:
+- "सूखे जंगल में आग" is a comparison in Yudhishthira's words: he does compare Bhishma to a fire consuming the army.
+- "हार के किनारे" is the narrator's summary of the evening.
 
 ---
 
@@ -161,20 +187,20 @@ Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dram
 
 **Part 1**
 1. **Frame 1:** a flash-forward of the collision and the dust wall.
-2. **The 3 teasers:** about 1.5 s each, in slow motion: the banner falls; Bhishma leaps from his broken chariot; two small teal lights go out on the right (Virata's sons).
+2. **The 3 teasers:** about 1.5 s each, in slow motion: the banner falls; Bhishma leaps from his broken chariot; two small lights go out (Virata's sons).
 3. **Morning:** a low sweep along both fronts in golden haze, then a crane-up to the top-down view. "24 लाख" and "15 लाख" slam in, and the scale tips toward the Kauravas.
 4. **Who stands where:** on each name the camera glides there and the token lights with a name tag. Karna's token stands greyed out far behind the Kaurava camp, with the tag "अर्धरथी?".
 5. **(Optional)** Yudhishthira's small token walks alone across the open ground and back; one gold token crosses from the Kauravas to the Pandavas.
 
 **Part 2**
-6. Conch rings, then the collision. The wings swing once and slam on "दबोचने" (brisk, like Days 2–5).
+6. Conch rings, then the collision. The armies meet on "टकरा गईं" (brisk, like Days 2–5).
 7. A dust haze dims the sun; the duel pairs light up; the scale sits level.
 8. **Noon:** Bhishma's lane cuts through the Pandavas ("दरांती के आगे फसल": rows fall front-first in a sweep), and the Vajra tip bends. The scale tips hard.
 9. **Cliffhanger:** a single small teal token leaves the Pandava line; freeze for a beat.
 
 **Part 3**
 10. **Abhimanyu:** the banner falls in slow motion, the scale bounces back, and the rescue follows.
-11. **Uttara:** a grey elephant unit charges and Shalya's horses fall. The shakti flies with a trail, and Uttara falls. Arjuna saves Shankha. Shveta's token lights up (the cliffhanger).
+11. **Uttara:** a grey elephant unit charges and Shalya's horses fall. The shakti flies with a trail, and Uttara falls. Shveta's token lights up (the cliffhanger).
 
 **Part 4**
 12. **Shveta vs Bhishma:** seven rings break, the bow breaks, the gada smashes the chariot, and Bhishma leaps down, all in slow motion. Then the divine arrow goes into the ground with a light burst.
