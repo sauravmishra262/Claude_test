@@ -228,9 +228,8 @@ const _R = new THREE.Vector3();
 function groundAt(px, py) { _R.set(px / 540 - 1, 1 - py / 960, 0.5).unproject(CAM).sub(CAM.position).normalize(); const k = -CAM.position.y / _R.y; return [CAM.position.x + _R.x * k, CAM.position.z + _R.z * k]; }
 function srcSand(t) { if (CV || CVB || COVER) return; const [wx, wy] = groundAt(1012, 452), O = PJ(wx, wy, 0), X = PJ(wx + 100, wy, 0), Y = PJ(wx, wy + 100, 0);
   g.save(); g.setTransform((X[0] - O[0]) / 100, (X[1] - O[1]) / 100, (Y[0] - O[0]) / 100, (Y[1] - O[1]) / 100, O[0], O[1]); g.textAlign = "right"; g.textBaseline = "top";
-  const L = [['700 34px "Baloo 2"', "स्रोत"], ['800 48px "Baloo 2"', "महाभारत, भीष्म पर्व"], ['800 42px "Baloo 2"', "(दिन 5)"]]; let y = 0;
-  for (const [f, tx] of L) { g.font = f; g.fillStyle = "rgba(255,244,222,.55)"; g.fillText(tx, 1.6, y + 1.8); g.fillStyle = "rgba(62,34,12,.86)"; g.fillText(tx, 0, y); y += parseInt(f.split(" ")[1]) + 6; }
-  g.strokeStyle = "rgba(62,34,12,.6)"; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-370, y + 4); g.lineTo(0, y + 4); g.stroke(); g.restore(); }
+  const L = [['800 44px "Baloo 2"', "स्रोत: महाभारत, भीष्म पर्व"], ['800 40px "Baloo 2"', "(दिन 5)"]]; let y = 0;
+  for (const [f, tx] of L) { g.font = f; g.lineJoin = "round"; g.lineWidth = 7; g.strokeStyle = "rgba(30,16,4,.7)"; g.strokeText(tx, 0, y); g.fillStyle = "rgba(30,16,4,.5)"; g.fillText(tx, 2.5, y + 3); g.fillStyle = "#fff"; g.fillText(tx, 0, y); y += parseInt(f.split(" ")[1]) + 6; } g.restore(); }
 function jawFx(t) { if (CV || CVB) return; jawLines(t); bhimaTrail(t); const u = (t - SNAP()) / 0.8; if (u > 0 && u < 1) { const m = HEROES.find(h => h.id === "bhima").at(SNAP()), [sx, sy, k] = PJ(m[0], m[1], 2), r = (20 + 170 * easeOut(u)) * k;
     g.fillStyle = `rgba(214,180,128,${0.45 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.fill(); g.strokeStyle = `rgba(255,236,190,${0.9 * (1 - u)})`; g.lineWidth = 6 * (1 - u) + 1.5; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.stroke(); }
   const f = Math.max(0, 1 - (t - SNAP()) / 0.3), f2 = Math.max(0, 1 - (t - BREAK()) / 0.3); if (t >= SNAP() && f > 0) { g.fillStyle = `rgba(255,190,110,${0.28 * f})`; g.fillRect(0, 0, 1080, 1920); } if (t >= BREAK() && f2 > 0) { g.fillStyle = `rgba(190,255,240,${0.2 * f2})`; g.fillRect(0, 0, 1080, 1920); } }
@@ -261,6 +260,7 @@ R('id="cvl2">दुर्योधन के 8 भाई!', 'id="cvl2">में
 R('<div class="red">फिर आया घटोत्कच 😳', '<div class="red">मकर vs श्येन 😳')
 R("<b>कौरव</b> &nbsp;भीष्म &nbsp;·&nbsp; <i>पांडव</i> &nbsp;धृष्टद्युम्न", "<b>कौरव</b> &nbsp;मकर व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;श्येन व्यूह")
 R('if (Q.get("cvt") === "2") addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = "आसमान से उतरा"; document.getElementById("cvl2").textContent = "घटोत्कच!"; document.querySelector("#cv .red").textContent = "भाग खड़ी हुई कौरव सेना 😳"; });', '')
-R("  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);\n", "  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); srcSand(t); crocEyes(t);\n")
+R("  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);\n", "  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); crocEyes(t);\n")
+R("  for (const [x, y, h, dead, a, small] of labs) label(", "  srcSand(t); for (const [x, y, h, dead, a, small] of labs) label(")
 open("mahabharata-day5-3d.html", "w").write(s)
 print("ok")

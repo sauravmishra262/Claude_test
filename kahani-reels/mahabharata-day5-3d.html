@@ -576,9 +576,8 @@ const _R = new THREE.Vector3();
 function groundAt(px, py) { _R.set(px / 540 - 1, 1 - py / 960, 0.5).unproject(CAM).sub(CAM.position).normalize(); const k = -CAM.position.y / _R.y; return [CAM.position.x + _R.x * k, CAM.position.z + _R.z * k]; }
 function srcSand(t) { if (CV || CVB || COVER) return; const [wx, wy] = groundAt(1012, 452), O = PJ(wx, wy, 0), X = PJ(wx + 100, wy, 0), Y = PJ(wx, wy + 100, 0);
   g.save(); g.setTransform((X[0] - O[0]) / 100, (X[1] - O[1]) / 100, (Y[0] - O[0]) / 100, (Y[1] - O[1]) / 100, O[0], O[1]); g.textAlign = "right"; g.textBaseline = "top";
-  const L = [['700 34px "Baloo 2"', "स्रोत"], ['800 48px "Baloo 2"', "महाभारत, भीष्म पर्व"], ['800 42px "Baloo 2"', "(दिन 5)"]]; let y = 0;
-  for (const [f, tx] of L) { g.font = f; g.fillStyle = "rgba(255,244,222,.55)"; g.fillText(tx, 1.6, y + 1.8); g.fillStyle = "rgba(62,34,12,.86)"; g.fillText(tx, 0, y); y += parseInt(f.split(" ")[1]) + 6; }
-  g.strokeStyle = "rgba(62,34,12,.6)"; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-370, y + 4); g.lineTo(0, y + 4); g.stroke(); g.restore(); }
+  const L = [['800 44px "Baloo 2"', "स्रोत: महाभारत, भीष्म पर्व"], ['800 40px "Baloo 2"', "(दिन 5)"]]; let y = 0;
+  for (const [f, tx] of L) { g.font = f; g.lineJoin = "round"; g.lineWidth = 7; g.strokeStyle = "rgba(30,16,4,.7)"; g.strokeText(tx, 0, y); g.fillStyle = "rgba(30,16,4,.5)"; g.fillText(tx, 2.5, y + 3); g.fillStyle = "#fff"; g.fillText(tx, 0, y); y += parseInt(f.split(" ")[1]) + 6; } g.restore(); }
 function jawFx(t) { if (CV || CVB) return; jawLines(t); bhimaTrail(t); const u = (t - SNAP()) / 0.8; if (u > 0 && u < 1) { const m = HEROES.find(h => h.id === "bhima").at(SNAP()), [sx, sy, k] = PJ(m[0], m[1], 2), r = (20 + 170 * easeOut(u)) * k;
     g.fillStyle = `rgba(214,180,128,${0.45 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.fill(); g.strokeStyle = `rgba(255,236,190,${0.9 * (1 - u)})`; g.lineWidth = 6 * (1 - u) + 1.5; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.stroke(); }
   const f = Math.max(0, 1 - (t - SNAP()) / 0.3), f2 = Math.max(0, 1 - (t - BREAK()) / 0.3); if (t >= SNAP() && f > 0) { g.fillStyle = `rgba(255,190,110,${0.28 * f})`; g.fillRect(0, 0, 1080, 1920); } if (t >= BREAK() && f2 > 0) { g.fillStyle = `rgba(190,255,240,${0.2 * f2})`; g.fillRect(0, 0, 1080, 1920); } }
@@ -617,7 +616,7 @@ function render(t) { const TR = t; t = slowT(t);
   if (!COVER && !CVB) for (const [h0, amp] of [[MEET, 6], [STRIKE(), 9], [SNAP(), 12], [BREAK(), 10], [SON(9), 7], [PULL(), 6], [RATHI(), 8]]) { const u = (t - h0) / 0.55; if (u >= 0 && u < 1) { cx += Math.sin(t * 83) * amp * (1 - u); cy += Math.cos(t * 71) * amp * (1 - u); } }
   const sun = ease(seg(t, B(8) - 0.3, B(8) + 2.0));
   updateGL(t, cx, cy, z, sun);
-  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); srcSand(t); crocEyes(t);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); crocEyes(t);
   // a puff of dust where a soldier falls
   for (const s of SOL) if (t >= s.dieT && t < s.dieT + 0.5) { const [x, y] = solPos(s, s.dieT), [sx, sy, k] = PJ(x, y, 4), u = (t - s.dieT) / 0.5;
     g.fillStyle = `rgba(${s.a === "K" ? "150,70,40" : "110,90,60"},${0.4 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, (4 + 12 * u) * k, (4 + 12 * u) * k * SQ, 0, 0, 7); g.fill(); }
@@ -643,7 +642,7 @@ function render(t) { const TR = t; t = slowT(t);
   if (!COVER) { const f = Math.max(0, 1 - (t - HIT_GADA()) / 0.35); if (t >= HIT_GADA() && f > 0) { g.fillStyle = `rgba(255,190,110,${0.3 * f})`; g.fillRect(0, 0, 1080, 1920); } }
   if (sun > 0) { g.fillStyle = `rgba(255,120,40,${0.12 * sun})`; g.fillRect(0, 0, 1080, 1920); }
   const vg = g.createRadialGradient(540, 940, 420, 540, 940, 1150); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.62)"); g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
-  for (const [x, y, h, dead, a, small] of labs) label(x, y, h.nm, ARMY[h.a].ui, h.lab, dead, a, small);
+  srcSand(t); for (const [x, y, h, dead, a, small] of labs) label(x, y, h.nm, ARMY[h.a].ui, h.lab, dead, a, small);
   const tp = COVER ? 1 : clamp((t - WD(0, 8)) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), tk = COVER ? 1 : clamp((t - B(1) - 0.1) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), ta = Math.max(tp, tk);
   if (ta > 0) { const A = PJ(540, 400 + advK(t) - MST * (1 - mk(t)), 20), P = PJ(540, 1180 - advP(t) + MST * (1 - mk(t)), 20);
     armyTag(A[0], A[1], "कौरव सेना", "मकर व्यूह", ARMY.K.ui, tp); armyTag(P[0], P[1], "पांडव सेना", "श्येन व्यूह", ARMY.P.ui, tk); }
