@@ -30,7 +30,7 @@ Source on screen, the same as Day 5 (white, 2 lines, flat, top-right of the batt
 ## Voice (normal pace)
 Voice: **Charon**. Record the 4 parts separately (about 90–110 s each).
 
-**v6, for a normal pace:** about 1,000 words for about 6:30–7:00. Every line carries one idea in simple words, none packs in two. It brings back the parts of v4 that told the story (the three teasers, Uttar's past, the rescue), without long lists.
+**v6, for a normal pace:** about 1,150 words for about 7 minutes. Every line carries one idea in simple words, none packs in two. It brings back the parts of v4 that told the story (the three teasers, Uttar's past, the rescue), without long lists.
 ```
 Hindi storyteller, natural normal speaking pace like a TV documentary, brief pause only at the end of each sentence, dramatic but clear.
 ```
