@@ -1,9 +1,14 @@
-# महाभारत · पहला दिन: long video (16:9, about 6:30)
+# महाभारत · पहला दिन: long video (16:9, for TV, about 6:30–7:00), script v2
 
-The same format as the Day 1–5 3D war-camera reels: both armies on screen from frame 1, short lines, one event per line, a big moment on the spoken word, and a next-day question at the end. Lessons applied:
-- The Day 1 reel felt slow, so this script is brisk, with no "…" and no setup lines. The wings swing and strike fast, like Days 2–5.
-- Battle only, with no side stories before the conch.
-- More detail than the reel, because there is room: the akshauhini counts, who stands where, the conches, the duel pairs, Abhimanyu, Uttara, and Shveta's fight with Bhishma, the war rules, Bhishma's daily vow, and Karna sitting out (an open loop).
+v2 is rewritten after reading the competitor's Day 1 script (1.4 lakh views). Nothing is copied; these are the lessons I used:
+1. **A thesis in the first line, paid off at the end.** Ours: "by evening the Pandavas had lost two princes, and the Kauravas not one great warrior". The ending answers it.
+2. **Three short teasers before the story starts**, each one a moment that comes later in the video.
+3. **The day moves by the clock:** morning, noon, sunset, night. The viewer always knows where they are.
+4. **Turns with "पर", "तभी", "फिर"**, so each beat pushes into the next one. No lists: the akshauhini numbers and the duel pairs are much shorter than in v1.
+5. **Reactions:** the army falls silent, Duryodhana relaxes, the Kaurava camp panics.
+6. **An emotional night scene** (Yudhishthira and Krishna, from the Bhishma Parva) leads into the Day 2 teaser.
+
+**One choice for you:** the competitor used Yudhishthira's walk to the elders and Yuyutsu changing sides before the conch. Before this, you asked for battle only in the reels. For this long video I've kept it as a **3-line optional block** in Part 1, marked ⚠️. If you still want battle only, just don't record those 3 lines.
 
 Source on screen, the same as Day 5: white text in 2 lines, flat, top-right of the battlefield. It stays the whole video:
 ```
@@ -12,189 +17,160 @@ Source on screen, the same as Day 5: white text in 2 lines, flat, top-right of t
 ```
 
 ## Voice (same as Days 1–5)
-Voice: **Charon**. Record the 4 parts separately (about 95–105 s each, about 6:30 in all).
+Voice: **Charon**. Record the 4 parts separately (about 95–105 s each).
 ```
 Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dramatic but clear.
 ```
 
 ## Part 1 (copy)
 ```
-महाभारत का पहला दिन। चौबीस लाख कौरव, सामने पंद्रह लाख पांडव।
-और सूरज ढलने से पहले, एक सोलह साल का लड़का भीष्म का झंडा गिरा देगा।
-पर उसी शाम, राजा विराट के दो बेटे कभी घर नहीं लौटेंगे।
-अठारह दिन चलने वाले युद्ध का ये पहला दिन था, और कुरुक्षेत्र का मैदान सन्नाटे में खड़ा था।
-चौबीस लाख का ये हिसाब आता है अक्षौहिणी से।
-एक अक्षौहिणी में इक्कीस हज़ार आठ सौ सत्तर रथ।
-उतने ही हाथी।
-पैंसठ हज़ार छह सौ दस घोड़े।
-और एक लाख नौ हज़ार तीन सौ पचास पैदल सैनिक।
-यानी एक अक्षौहिणी, करीब दो लाख अठारह हज़ार योद्धा।
-कौरवों के पास ग्यारह अक्षौहिणी, पांडवों के पास सिर्फ़ सात।
-हर सात पांडवों के सामने, ग्यारह कौरव।
-सेनापति बनते समय भीष्म ने कहा था, मैं रोज़ दस हज़ार योद्धा मारूँगा।
-पर एक शर्त के साथ, किसी पांडव पर हाथ नहीं उठाऊँगा।
-और कर्ण? वो आज मैदान में नहीं था।
-उसने कसम खाई थी, जब तक भीष्म सेनापति हैं, मैं हथियार नहीं उठाऊँगा।
-कौरव सेना के सबसे आगे, सेनापति भीष्म।
-सफ़ेद घोड़े, सफ़ेद कवच, और रथ पर पाँच तारों वाला ताड़ का झंडा।
-उनके पीछे गुरु द्रोण और कृपाचार्य।
-बीच में हाथियों की दीवार, और सबसे बड़े हाथी सुप्रतीक पर राजा भगदत्त।
-दोनों पंखों पर घुड़सवारों की लहर, जिनके सरदार थे शकुनि।
-साथ में मद्र के राजा शल्य, सिंधु के राजा जयद्रथ, और द्रोण के बेटे अश्वत्थामा।
-यादव वीर कृतवर्मा, कृष्ण की नारायणी सेना के साथ, अब कौरवों की तरफ़ था।
-और इस सेना के दिल में, अपने भाइयों से घिरा, दुर्योधन।
-सामने पांडवों का वज्र व्यूह, अर्जुन की चुनी रचना, इंद्र के वज्र जैसी नुकीली।
-नोक पर गदा उठाए भीम।
-उनके पीछे पांडवों के सेनापति धृष्टद्युम्न।
-दोनों धारों पर नकुल और सहदेव।
+महाभारत का पहला दिन। शाम तक पांडव अपने दो राजकुमार खो चुके थे, और कौरवों का एक भी महारथी नहीं गिरा था।
+उसी दिन एक सोलह साल के लड़के ने भीष्म का झंडा काट गिराया।
+उसी दिन भीष्म को अपने टूटे रथ से नीचे कूदना पड़ा।
+और पहला बाण चलने से पहले ही, दुर्योधन का एक भाई पाला बदल चुका था।
+ये है कुरुक्षेत्र का पहला दिन, सुबह के शंख से रात के सन्नाटे तक।
+सुबह की धुंध में दो सेनाएँ आमने-सामने खड़ी थीं, बीच में बस धूल भरा मैदान।
+एक तरफ़ ग्यारह अक्षौहिणी कौरव, करीब चौबीस लाख योद्धा।
+दूसरी तरफ़ सिर्फ़ सात अक्षौहिणी पांडव, करीब पंद्रह लाख।
+एक अक्षौहिणी में इक्कीस हज़ार से ज़्यादा रथ, उतने ही हाथी, पैंसठ हज़ार घोड़े, और एक लाख से ज़्यादा पैदल सैनिक।
+कौरवों के सबसे आगे सेनापति भीष्म, सफ़ेद घोड़े, सफ़ेद कवच, और रथ पर पाँच तारों वाला ताड़ का झंडा।
+सेनापति बनते समय उन्होंने कहा था, मैं रोज़ दस हज़ार योद्धा मारूँगा, पर किसी पांडव पर हाथ नहीं उठाऊँगा।
+और कर्ण उस दिन मैदान में था ही नहीं, उसकी कसम थी कि भीष्म के सेनापति रहते वो हथियार नहीं उठाएगा।
+भीष्म के पीछे द्रोण और कृपाचार्य, बीच में सुप्रतीक हाथी पर राजा भगदत्त, और पंखों पर शकुनि के घुड़सवार।
+और इस विशाल सेना के दिल में, अपने भाइयों से घिरा दुर्योधन।
+इतनी बड़ी सेना से सीधी टक्कर, पांडवों के लिए हार थी।
+इसलिए अर्जुन ने चुना वज्र व्यूह, इंद्र के वज्र जैसा, छोटा पर बेहद नुकीला।
+नोक पर गदा उठाए भीम, उनके पीछे सेनापति धृष्टद्युम्न, और दोनों धारों पर नकुल और सहदेव।
 बीच में अर्जुन, रथ पर हनुमान का ध्वज, और सारथी खुद कृष्ण।
-अर्जुन के साथ सात्यकि और अभिमन्यु।
-और हाथियों के घेरे में, धर्मराज युधिष्ठिर।
-साथ में पांचाल के राजा द्रुपद, मत्स्य के राजा विराट, और द्रौपदी के पाँचों बेटे।
-और पीछे, भीम का बेटा घटोत्कच, अपनी राक्षस सेना के साथ।
+हाथियों के घेरे में युधिष्ठिर, और साथ में द्रुपद, विराट और भीम का बेटा घटोत्कच।
+⚠️ शंख से ठीक पहले, युधिष्ठिर कवच उतारकर निहत्थे कौरव सेना की ओर चल पड़े।
+⚠️ भीष्म, द्रोण, कृप और शल्य से लड़ने की आज्ञा लेकर लौटे, और जाते-जाते एक पुकार दे आए, धर्म के साथ जो आना चाहे, आ जाए।
+⚠️ उस पुकार पर दुर्योधन का भाई युयुत्सु अपनी सेना छोड़कर पांडवों में आ मिला, और युद्ध के बाद धृतराष्ट्र के बेटों में बस वही ज़िंदा बचा।
 ```
 
 ## Part 2 (copy)
 ```
-सुबह की पहली किरण के साथ दोनों सेनाएँ आगे बढ़ीं।
-सबसे पहले भीष्म ने शंख फूँका, शेर की दहाड़ जैसा।
-जवाब में कृष्ण का पांचजन्य गूँजा।
-फिर अर्जुन का देवदत्त।
-और भीम का पौंड्र, इतना भारी कि धरती काँप उठी।
-युधिष्ठिर का अनंतविजय, नकुल का सुघोष, सहदेव का मणिपुष्पक।
-शंख थमे, और दोनों सेनाएँ पूरी ताकत से टकरा गईं।
+सूरज चढ़ा, और भीष्म ने अपना शंख फूँका, जैसे शेर दहाड़ा हो।
+जवाब में कृष्ण का पांचजन्य, अर्जुन का देवदत्त, और भीम का पौंड्र एक साथ गरजे।
+शंख थमे, और दोनों सेनाएँ दो पहाड़ों की तरह टकरा गईं।
 कौरव सेना के दोनों पंख घूमे, और वज्र के किनारों पर टूट पड़े।
-धूल इतनी उठी कि दिन में भी सूरज छिप गया।
-पिता बेटे को नहीं पहचान रहा था, भाई भाई को नहीं।
-युद्ध से पहले नियम बने थे।
-रथी रथी से लड़ेगा, घुड़सवार घुड़सवार से, पैदल पैदल से।
-जो हथियार डाल दे, उस पर वार नहीं होगा।
-पहले दिन ये नियम निभाए गए, और पूरे मैदान में जोड़ियाँ बन गईं।
-भीम सीधे दुर्योधन पर।
-सात्यकि कृतवर्मा पर।
-नकुल दुःशासन पर, सहदेव दुर्मुख पर।
-युधिष्ठिर मामा शल्य पर।
-धृष्टद्युम्न अपने ही गुरु द्रोण पर।
-शिखंडी अश्वत्थामा पर।
-और घटोत्कच राक्षस अलंबुष पर।
-राजा द्रुपद जयद्रथ पर, विराट भगदत्त पर।
-और अभिमन्यु, कोसल के राजा बृहद्बल पर।
-हर जोड़ी बराबरी की थी, कोई पीछे नहीं हटा।
-पर फिर मैदान में उतरे भीष्म।
+धूल इतनी उठी कि दिन में अँधेरा छा गया, और अपने-पराए की पहचान मिट गई।
+भीम सीधे दुर्योधन पर टूटे, धृष्टद्युम्न अपने ही गुरु द्रोण पर, शिखंडी अश्वत्थामा पर, और घटोत्कच राक्षस अलंबुष पर।
+युद्ध से पहले नियम बने थे, रथी रथी से लड़ेगा, घुड़सवार घुड़सवार से, पैदल पैदल से।
+पहले दिन सबने ये नियम निभाए, और सुबह भर लड़ाई बराबरी की रही।
+पर सूरज सिर पर आया, और मैदान में अपनी पूरी ताकत से उतरे भीष्म।
 उनका रथ पांडव सेना में ऐसे घुसा, जैसे आग सूखे जंगल में।
-उनके बाण कतार की कतार चीरते चले गए।
-रथ खाली होने लगे, घोड़े बिना सवार भागने लगे।
-घायल हाथी चिंघाड़ते हुए अपनी ही सेना कुचलने लगे।
-अर्जुन ने भीष्म को रोका, और दोनों के बाण आसमान में टकराए।
-पर भीष्म की रफ़्तार नहीं रुकी।
-पांडवों के दोनों पंख पीछे खिसकने लगे।
-और वज्र की नोक पहली बार कुंद पड़ने लगी।
+रथ खाली होने लगे, घोड़े बिना सवार भागने लगे, और घायल हाथी अपनी ही सेना को कुचलने लगे।
+अर्जुन ने भीष्म का रास्ता रोका, दोनों के बाण आसमान में टकराते रहे, पर कोई नहीं झुका।
+बाकी मैदान के लिए भीष्म अकेले काफ़ी थे।
+वज्र की नोक कुंद पड़ने लगी, और पांडवों के दोनों पंख पीछे खिसकने लगे।
+दुर्योधन ने ये देखा, और पहली बार उसके चेहरे पर चैन आया।
 ```
 
 ## Part 3 (copy)
 ```
-तभी पांडव सेना से एक छोटा सा रथ निकला।
-उस पर था अर्जुन का बेटा अभिमन्यु, सिर्फ़ सोलह साल का।
-वो सीधा उस ओर गया, जहाँ से कोई लौट नहीं रहा था, भीष्म की ओर।
-उसे घेरने कृतवर्मा, कृपाचार्य और शल्य भी आ गए।
-अभिमन्यु ने अकेले सबको जवाब दिया।
-फिर एक बाण चला, सीधा भीष्म के रथ की ओर।
-और भीष्म का ताड़ वाला झंडा कटकर ज़मीन पर गिरा।
-पूरी कौरव सेना सन्न रह गई।
+तभी पांडव सेना से एक छोटा रथ तेज़ी से बाहर निकला।
+उस पर था अर्जुन का बेटा अभिमन्यु, सिर्फ़ सोलह साल का, और उसका रुख सीधा भीष्म की ओर था।
+जिस रथ के सामने बड़े-बड़े महारथी पीछे हट रहे थे, एक लड़का उसके सामने आ डटा।
+कृतवर्मा, कृपाचार्य और शल्य उसे घेरने आए, पर अभिमन्यु ने अकेले सबको जवाब दिया।
+फिर उसका एक बाण भीष्म के रथ पर लगा, और पाँच तारों वाला ताड़ का झंडा कटकर ज़मीन पर गिरा।
+एक पल को पूरे मैदान में सन्नाटा छा गया, और फिर पांडव सेना गरज उठी।
 भीष्म ने अभिमन्यु को घेरा, तो भीम, विराट और धृष्टद्युम्न दौड़े, और उसे निकाल लाए।
-पहला झटका कौरवों को लगा था।
-पर अब बारी थी दाहिनी ओर की, जहाँ खड़े थे राजा विराट के बेटे।
+दिन का पहला झटका कौरवों को लगा था।
+पर दाहिनी ओर, राजा विराट के बेटे लड़ रहे थे।
 विराट वही राजा, जिनके महल में पांडवों ने अज्ञातवास का साल छिपकर बिताया था।
-उनका बेटा उत्तर, वही जो कभी अर्जुन का सारथी बना था।
-जब कौरवों ने विराट की गायें चुराई थीं, तब बृहन्नला बने अर्जुन ने उत्तर के रथ से ही पूरी कौरव सेना को हराया था।
-आज वही उत्तर, उन्हीं कौरवों के सामने था।
-आज वो एक विशाल हाथी पर सवार होकर शल्य पर टूटा।
-हाथी ने शल्य के रथ के घोड़े कुचल डाले।
-पर शल्य रथ पर डटे रहे, और उन्होंने उत्तर पर एक शक्ति फेंकी।
-शक्ति कवच चीरती हुई निकल गई, और उत्तर हाथी से नीचे गिरा।
-पहले ही दिन, पांडवों का पहला बड़ा नुकसान।
-विराट का एक और बेटा शंख भी शल्य से भिड़ा।
-भीष्म ने शंख को घेरा, तो अर्जुन ने आकर उसे बचा लिया।
-पर असली तूफ़ान अभी बाकी था।
-उत्तर का बड़ा भाई श्वेत, अपने भाई का बदला लेने निकल पड़ा था।
-अगर आप चाहते हैं कि अठारहों दिन ऐसे ही दिखें, तो चैनल को अभी सब्सक्राइब कीजिए।
+उनका छोटा बेटा उत्तर, जिसके रथ पर बैठकर बृहन्नला बने अर्जुन ने कभी पूरी कौरव सेना को हराया था।
+आज वही उत्तर एक विशाल हाथी पर बैठकर शल्य पर टूटा, और हाथी ने शल्य के रथ के घोड़े कुचल डाले।
+पर शल्य रथ पर डटे रहे, और उनकी फेंकी शक्ति उत्तर का कवच चीरती हुई निकल गई।
+उत्तर हाथी से नीचे गिरा, पांडवों का पहला राजकुमार, पहले ही दिन।
+विराट का एक और बेटा शंख भी शल्य से भिड़ा, और जब भीष्म ने उसे घेरा, तो अर्जुन ने आकर उसे बचाया।
+और अब मैदान में उतरा उत्तर का बड़ा भाई श्वेत, आँखों में बदले की आग लिए।
+अगर आप चाहते हैं कि अठारहों दिन ऐसे ही देखें, तो चैनल को अभी सब्सक्राइब कीजिए।
 ```
 
 ## Part 4 (copy)
 ```
-श्वेत गुस्से में सीधा शल्य की ओर बढ़ा।
-शल्य को बचाने सात महारथी आगे आए।
-श्वेत ने अकेले सातों के धनुष काट दिए।
-उसके बाणों से कौरवों की कतारें बिखरने लगीं।
-घबराकर दुर्योधन ने भीष्म को आगे भेजा।
-अब आमने-सामने थे, श्वेत और भीष्म।
-श्वेत ने भीष्म का धनुष काट दिया।
-फिर उसकी गदा से भीष्म का रथ चकनाचूर हो गया।
-भीष्म को रथ से नीचे कूदना पड़ा।
-कुरुक्षेत्र में पहली बार, भीष्म ज़मीन पर थे।
-पर भीष्म ने दूसरा रथ लिया, और धनुष पर एक दिव्य बाण चढ़ाया।
-बाण चला, और श्वेत का कवच, सीना, सब चीरता हुआ धरती में समा गया।
+श्वेत सीधा शल्य की ओर बढ़ा, और शल्य को बचाने सात महारथी आगे आए।
+श्वेत ने अकेले सातों के धनुष काट दिए, और कौरवों की कतारें उसके आगे सूखे पत्तों की तरह बिखर गईं।
+घबराकर दुर्योधन ने भीष्म को भेजा, और अब आमने-सामने थे, श्वेत और भीष्म।
+श्वेत ने भीष्म का धनुष काटा, और फिर अपनी गदा से उनका रथ चकनाचूर कर दिया।
+भीष्म को रथ से कूदना पड़ा, कुरुक्षेत्र में पहली बार, पितामह ज़मीन पर थे।
+कौरव सेना में हाहाकार मच गया।
+पर भीष्म दूसरे रथ पर चढ़े, और धनुष पर एक दिव्य बाण चढ़ाया।
+वो बाण श्वेत का कवच और सीना चीरता हुआ धरती में समा गया।
 राजा विराट ने एक ही दिन में अपने दो बेटे खो दिए।
-श्वेत के गिरते ही पांडव सेना का हौसला टूट गया।
-भीष्म अब रुके नहीं, उनके रथ के आगे जो आया, गिरा।
-पांडव सेना की अगली कतारें ऐसे गिरीं, जैसे हवा में सूखे पत्ते।
-अर्जुन ने बार-बार रास्ता रोका, पर भीष्म की आग फैलती रही।
-आख़िर सूरज ढला, शंख बजे, और युद्ध रुका।
-पांडव सेना पीछे हटी।
-पहले दिन का हिसाब साफ़ था।
-कौरवों की ग्यारह अक्षौहिणी में बस हल्की खरोंच।
-पांडवों की सात अक्षौहिणी में गहरे घाव।
-अभिमन्यु ने भीष्म का झंडा गिराया, पर भीष्म ने पांडवों का हौसला।
-उत्तर गिरे, श्वेत गिरे, और हज़ारों पांडव सैनिक।
-पहला दिन भीष्म के नाम।
-और कर्ण अब भी अपने शिविर में बैठा था। वो मैदान में कब उतरेगा, ये कहानी आगे आएगी।
-उस रात पांडव शिविर में एक ही सवाल था, भीष्म को रोकेगा कौन?
-कल, दूसरे दिन, पांडव बनाएँगे सारस पक्षी जैसा क्रौंच व्यूह।
+श्वेत के गिरते ही पांडव सेना का हौसला टूटा, और भीष्म की आग फिर फैलने लगी।
+जो उनके रथ के आगे आया, गिरा, और अर्जुन के रोकने पर भी पांडव पीछे खिसकते रहे।
+आख़िर सूरज ढला, शाम के शंख बजे, और युद्ध रुका।
+सुबह की बात अब सच थी, पांडवों के दो राजकुमार गिरे, और कौरवों का एक भी महारथी नहीं।
+उस रात दुर्योधन के शिविर में जीत के ढोल बजे, और पांडव शिविर में चिंता।
+युधिष्ठिर ने कृष्ण से कहा, जिन्हें देवता भी नहीं हरा सकते, उन भीष्म को हम कैसे रोकेंगे?
+कृष्ण ने कहा, हिम्मत मत हारिए, आपके साथ अर्जुन हैं, भीम हैं, सात्यकि और धृष्टद्युम्न हैं, जीत आपकी ही होगी।
+और उसी रात तय हुआ, कल पांडव बनाएँगे सारस पक्षी जैसा क्रौंच व्यूह।
 क्या क्रौंच, भीष्म का तूफ़ान रोक पाएगा?
 कमेंट में बताइए, पहले दिन का असली हीरो कौन था, अभिमन्यु, श्वेत, या भीष्म?
 ```
 
 ---
 
-## Visual plan (for me; 16:9, 1920×1080, same 3D engine and look as the Day 1–5 reels)
+## Made for TV: grander than the reels, sharp, no distortion (my build notes)
 
-The 16:9 frame is wider, so the whole of both armies fits side by side with room around them. Captions sit on the lower band and the source sits top-right on the sand.
+- **Native 16:9 at 1920×1080.** It's built and framed for 16:9 from the start, not a stretched or cropped reel. Every element keeps its true shape: no non-uniform scaling and no upscaled reel frames. Text is drawn at full resolution, so it stays sharp on a big screen.
+- **Encode:** H.264 at about 6.5 Mb/s, 30 fps, a high-quality preset. About 7 minutes comes to around 350 MB, under the 400 MB chat limit, so I can still send it to you here. (4K would be over that limit.)
+- **Scale:** about 3× more soldiers than the reels, so the armies stretch past the frame edges. There are rows of banners, chariots and elephants inside the formations, and the Kurukshetra plain runs to a far horizon with hills, the river and a big sky.
+- **Cinematic camera, the grand shots the reels never had:**
+  - a low sweeping shot along the front line at the start, with banners in the foreground;
+  - a slow crane-up from the ground to the full top-down war view;
+  - wide aerial glides between the beats.
+  - The top-down war camera of the reels stays for the formation and attack moments (your favourite part).
+- **Light and atmosphere:**
+  - Morning: golden haze with sun rays through the dust.
+  - Noon: hard light with long dust clouds along the front.
+  - Sunset: an orange sky.
+  - Night: a blue-dark camp with torches for the Yudhishthira and Krishna scene.
+  - Soft bloom on the gold, depth of field in close shots, and a film grade.
+- **Big moments in slow motion:**
+  - the palm-tree banner falling;
+  - Shalya's shakti;
+  - Shveta's gada smashing the chariot, with Bhishma leaping down;
+  - the divine arrow through Shveta.
+  Each hit comes with a boom, a short shake and a warm flash, timed to the spoken word.
+- **Wings:** brisk, like Days 2–5. One swing on the march, a slam at the collision, and a strike on "टूट पड़े". Nothing slow or drawn out.
+- **Before the full render, a sample first:** about 40 s (the hook and the first collision) plus stills of every big moment, checked at full size for sharpness and distortion.
 
-**Part 1 (about 0:00–1:40)**
-1. **Frame 1 (cold open):** both whole armies march in and collide at about 2.6 s, with a boom, shake and dust. This flash-forward shows the fight from Part 2 under lines 1–3. Big gold numbers "24 लाख" and "15 लाख" slam in on the spoken words.
-2. "सोलह साल का लड़का": a 1-s flash of the falling palm-tree banner. "दो बेटे": two small teal tokens dim on the right. Then a warm flash cuts back to the start: armies standing face to face.
-3. **Akshauhini:** one akshauhini block builds up out of the army, with counters for chariots, elephants, horses and foot soldiers, each landing on its spoken number. Then the block multiplies ×11 vs ×7.
-4. **Bhishma's vow and Karna:** "10,000 / रोज़" slams in over Bhishma's token; Karna's token stands dark and greyed out at the back of the Kaurava camp with a small "?".
-5. **Who stands where:** on every name the camera glides to that spot and a token lights up with a name tag. Earlier tags shrink to gold dots. The Kauravas are drawn as the bird shape of the chosen Day 1 reel, with wings, and the Pandavas as the Vajra with Bhima at the tip.
+## Visual plan per part
 
-**Part 2 (about 1:40–3:15)**
-5. **Conches:** rings spread from each hero's token as his conch is named (no chime or bell sounds).
-6. **Collision:** a fast march, and the wings swing once and slam the Vajra flanks on "टूट पड़े" (brisk, like Days 2–5). A dust haze dims the sun.
-7. **Duel pairs:** a quick glide to each pair, with two tokens and a thin line between them. A new pair comes about every 2 s.
-8. **Bhishma's charge:** his token cuts a burning lane into the Pandavas, rows fall front-first, and both Pandava wings bend back.
+**Part 1**
+1. **Frame 1:** a flash-forward of the collision and the dust wall, with "दो राजकुमार / एक भी महारथी नहीं" landing on the spoken words. Then three 1-s teaser flashes: the falling banner, Bhishma leaping from his broken chariot, and one gold token crossing between the armies (Yuyutsu, only if that block is recorded).
+2. **Morning:** the low sweep along both fronts in golden haze, then the crane-up to the top-down view. "24 लाख" and "15 लाख" slam in.
+3. **Akshauhini:** one block lights up, with counters for chariots, elephants, horses and foot soldiers.
+4. **Who stands where:** on each name the camera glides there and the token lights with a name tag. "10,000 / रोज़" appears over Bhishma; Karna's token stands greyed out at the back with a "?".
+5. **(Optional)** Yudhishthira's small token walks alone across the open ground and back; one gold token leaves the Kaurava line and joins the Pandavas.
 
-**Part 3 (about 3:15–4:50)**
-9. **Abhimanyu:** a small teal token runs out to Bhishma, red rings close around him, then his glowing arrow drops the palm banner in slow motion. Bhima, Virata and Dhrishtadyumna arrive and pull him out.
-10. **Uttara:** a grey elephant unit charges Shalya and his horse tokens fall. Shalya's shakti flies with a glowing trail and Uttara's token falls.
-11. **Mid-video teaser + subscribe:** Shveta's token lights up on the right with the subscribe line (small, bottom).
+**Part 2**
+6. Conch rings from each hero's token, then the collision with the wings slamming. A dust haze dims the sun, and the duel pairs light up.
+7. **Noon:** Bhishma's token cuts a burning lane, rows fall front-first, and both Pandava wings bend back. Arjuna and Bhishma's arrows meet in the air.
 
-**Part 4 (about 4:50–6:30)**
-12. **Shveta:** seven red rings around Shalya break in turn, and the Kaurava rows scatter.
-13. **Shveta vs Bhishma:** Bhishma's bow breaks, then a gada shockwave smashes his chariot, and Bhishma's token jumps to the sand (gentle zoom, z ≤ 0.76). Then the divine arrow in slow motion goes through Shveta into the ground with a light burst.
-14. **Bhishma's rampage:** a moving lane of falling Pandava soldiers, Arjuna's teal volleys against it.
-15. **Sunset:** the screen turns orange, conch rings, and the Pandavas pull back. A tally card shows: झंडा गिरा, उत्तर ✝, श्वेत ✝, पहला दिन: भीष्म.
-16. **End teaser:** the camera moves over the Pandava half, a gold crane (Krauncha) outline draws, and the text "कल · दूसरा दिन / क्रौंच व्यूह?" appears. The comment question shows at the end.
+**Part 3**
+8. **Abhimanyu:** a small teal token races out, and the banner falls in slow motion. Bhima, Virata and Dhrishtadyumna pull him out.
+9. **Uttara:** the elephant charges and Shalya's horses fall. Then the shakti, and Uttara falls. Arjuna saves Shankha. Shveta's token lights up for the subscribe line.
 
-**YouTube chapters** (rough; final times come from the recording):
+**Part 4**
+10. **Shveta:** seven rings break, then the chariot smash, Bhishma on foot, and the divine arrow, all in slow motion.
+11. **Sunset:** the field turns orange, the conch rings sound and the Pandavas pull back. A tally card shows "पांडव: 2 राजकुमार ✝ / कौरव: 0 महारथी".
+12. **Night camp:** torches, Yudhishthira and Krishna as two glowing light-forms in a tent.
+13. **End teaser:** a gold crane (Krauncha) outline draws over the Pandava half, with "कल · दूसरा दिन / क्रौंच व्यूह?". The comment question shows at the end.
+
+**YouTube chapters** (rough; final times come from your recording):
 ```
-0:00 पहला दिन: 24 लाख बनाम 15 लाख
-0:15 अक्षौहिणी का हिसाब
-0:40 कौन कहाँ खड़ा था
-1:40 शंखनाद और पहली टक्कर
-2:25 मैदान की जोड़ियाँ
+0:00 पहला दिन: 2 राजकुमार बनाम 0 महारथी
+0:30 24 लाख बनाम 15 लाख
+1:00 भीष्म, कर्ण की कसम और वज्र व्यूह
+1:40 युयुत्सु ने पाला बदला
+1:55 शंखनाद और टक्कर
 2:50 भीष्म का तूफ़ान
-3:15 अभिमन्यु ने गिराया भीष्म का झंडा
-3:55 उत्तर का अंत
-4:50 श्वेत बनाम भीष्म
-5:45 सूर्यास्त और पहले दिन का हिसाब
+3:20 अभिमन्यु ने गिराया भीष्म का झंडा
+4:10 उत्तर का अंत
+5:00 श्वेत बनाम भीष्म
+5:50 सूर्यास्त, और उस रात कृष्ण की बात
 ```
