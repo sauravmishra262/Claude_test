@@ -1,5 +1,8 @@
 # Reel: महाभारत · पाँचवाँ दिन (3D war-camera, version-B look, `out/mahabharata-day5-3d.mp4`)
 
+**Cover A:** `out/thumbnails/myth-maha-day5-3d-cover.png` (page `?cv=b&ol=1&cvw=1.15&cvj=-0.45&cvcam=540,730,0.92`, still t 1.6: crocodile and hawk about to meet, wings raised ready to strike, gold outlines; text "मगरमच्छ के मुँह / में कूदे भीम!")
+**Cover B:** `out/thumbnails/myth-maha-day5-3d-cover-b.png` (same scene + `&cvt=3`; text "मगरमच्छ vs बाज़! / कौन किसे निगलेगा?")
+
 **Title:** महाभारत · पाँचवाँ दिन | मगरमच्छ के मुँह में कूदे भीम, और जबड़ा बंद! 😳🐊
 
 **Description:**

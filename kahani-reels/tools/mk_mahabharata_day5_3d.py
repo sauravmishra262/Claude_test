@@ -81,12 +81,12 @@ function front(x, t) { return 12 * Math.sin(t * 0.45 + x * 0.0045) * warAmt(t) -
 const bulge = front;
 function reinf(t) { return ease(seg(t, MEET, B(3))) * (1 - 0.6 * ease(seg(t, B(9), E(9)))); }
 function pincer(t) { return 0; }
-function wings(t) { if (CV) return 1; return 0.75 * Math.sin(Math.PI * 2 * t / 0.85) * ease(seg(t, 0.05, 0.3)) * (1 - ease(seg(t, MEET - 0.5, MEET - 0.05))) + 0.5 * ease(seg(t, 0.5, MEET + 0.1)) + 0.9 * ease(seg(t, STRIKE() - 0.45, STRIKE() + 0.1)) + 0.65 * flap(t) + 0.14 * Math.sin(Math.PI * 2 * t / 1.5) * ease(seg(t, MEET + 0.4, MEET + 1.2)) - 0.8 * ease(seg(t, B(9), E(9))); }
+function wings(t) { if (CV) return 1; if (CVB && Q.has("cvw")) return +Q.get("cvw"); return 0.75 * Math.sin(Math.PI * 2 * t / 0.85) * ease(seg(t, 0.05, 0.3)) * (1 - ease(seg(t, MEET - 0.5, MEET - 0.05))) + 0.5 * ease(seg(t, 0.5, MEET + 0.1)) + 0.9 * ease(seg(t, STRIKE() - 0.45, STRIKE() + 0.1)) + 0.65 * flap(t) + 0.14 * Math.sin(Math.PI * 2 * t / 1.5) * ease(seg(t, MEET + 0.4, MEET + 1.2)) - 0.8 * ease(seg(t, B(9), E(9))); }
 function wingHit(t) { if (CV) return 0; return ease(seg(t, STRIKE() - 0.25, STRIKE() + 0.35)) * (1 - ease(seg(t, B(9), E(9)))); }
 // the jaws: gape wider as Bhima dives in, snap shut on "बंद", are torn open by Arjuna, then settle
 function chomp(t) { if (CV) return 0; const a = Math.pow(Math.sin(Math.PI * t / 0.9), 2) * 0.85 * ease(seg(t, 0.1, 0.4)) * (1 - ease(seg(t, MEET + 0.3, MEET + 1.1)));
   const b = Math.pow(Math.sin(Math.PI * (t - MEET) / 1.5), 2) * 0.5 * ease(seg(t, MEET + 0.9, MEET + 1.6)) * (1 - ease(seg(t, B(2) - 1.2, B(2) - 0.3))); return a + b; }
-function jaw(t) { if (CV) return 0; return chomp(t) - 0.38 * ease(seg(t, DIVE0(), DIVE() - 0.2)) * (1 - ease(seg(t, SNAP() - 0.3, SNAP()))) + ease(seg(t, SNAP() - 0.3, SNAP())) * (1 - 1.35 * ease(seg(t, BREAK() - 0.15, BREAK() + 0.25))) + 0.35 * ease(seg(t, BREAK() + 0.25, BREAK() + 1.6)); }
+function jaw(t) { if (CV) return 0; if (CVB && Q.has("cvj")) return +Q.get("cvj"); return chomp(t) - 0.38 * ease(seg(t, DIVE0(), DIVE() - 0.2)) * (1 - ease(seg(t, SNAP() - 0.3, SNAP()))) + ease(seg(t, SNAP() - 0.3, SNAP())) * (1 - 1.35 * ease(seg(t, BREAK() - 0.15, BREAK() + 0.25))) + 0.35 * ease(seg(t, BREAK() + 0.25, BREAK() + 1.6)); }
 function wingPt(sd, t) { return solPos({ hero: 1, x: 540 + sd * 330, y: 905, a: "P", grp: 1, front: 0.5, ph: 0, pw: sd, mix: 0.5 }, t); }
 let BSF = null, WCN = {};
 function press(t) { return ease(seg(t, CON(), CON() + 2.4)) * (1 - backK(t)); }
@@ -275,5 +275,6 @@ R('if (Q.get("cvt") === "2") addEventListener("DOMContentLoaded", () => { docume
 R("  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);\n", "  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); crocEyes(t);\n")
 R("  for (const [x, y, h, dead, a, small] of labs) label(", "  srcSand(t); for (const [x, y, h, dead, a, small] of labs) label(")
 R('COL = s => s.kal ? KALC[s.v % 5] : ARMY[s.a].col[s.v % 5];', 'COL = s => s.kal ? KALC[s.v % 5] : s.sc === 2 ? ["#d9a640", "#c8922e", "#e6b954", "#cf9c38", "#deaf4a"][s.v % 5] : s.sc === 1 ? ["#3c120b", "#4a170e", "#331009", "#451510", "#2e0e08"][s.v % 5] : ARMY[s.a].col[s.v % 5];')
+s = s.replace("</script></body></html>", 'if (Q.get("cvt") === "3") addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = "मगरमच्छ vs बाज़!"; document.getElementById("cvl2").textContent = "कौन किसे निगलेगा?"; document.querySelector("#cv .red").textContent = "भीष्म का मकर व्यूह 🐊"; });\n</script></body></html>')
 open("mahabharata-day5-3d.html", "w").write(s)
 print("ok")
