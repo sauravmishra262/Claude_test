@@ -201,9 +201,9 @@ let KFR = [], PFR = [];
   let r = 0; for (let y = 262; y < 1200; y += STEP * 0.87, r++) for (let x = -40 + (r & 1 ? STEP / 2 : 0); x < 1120; x += STEP) { const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2;
     const jw = inW(MJ, xx, yy);
     if (jw || inW(MK, xx, yy)) { const d = KFR[clamp((xx + 40) >> 3, 0, 150)] - yy, leg = yy > 590 && Math.abs(xx - 540) > 165 ? Math.sign(xx - 540) : 0;
-      SOL.push({ x: xx, y: yy, a: "K", grp: d < 50 ? 0 : yy < 440 ? 2 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, wing: 0, jaw: jw ? Math.sign(xx - 540) : 0, leg, kal: 0 }); }
+      SOL.push({ x: xx, y: yy, a: "K", grp: d < 50 ? 0 : yy < 440 ? 2 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, wing: 0, jaw: jw ? Math.sign(xx - 540) : 0, leg, kal: 0, mix: Math.pow(rnd(), 0.7) }); }
     else if (inW(MP, xx, yy)) { const d = yy - PFR[clamp((xx + 40) >> 3, 0, 150)], pw = Math.abs(xx - 540) > 100 && yy < 1040 ? Math.sign(xx - 540) : 0;
-      SOL.push({ x: xx, y: yy, a: "P", grp: d < 50 ? 0 : yy > 1080 ? 2 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, wing: 0, pw, horn: 0 }); } } }
+      SOL.push({ x: xx, y: yy, a: "P", grp: d < 50 ? 0 : yy > 1080 ? 2 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, wing: 0, pw, horn: 0, mix: Math.pow(rnd(), 0.7) }); } } }
 window.COUNTS = () => ["K", "P"].map(a => SOL.filter(s => s.a === a).length);
 for (const s of SOL) { s.mix = rnd(); s.rear = s.grp === 2 ? 1 : 0; s.cav = 0; } { const bot = {}; for (const s of SOL) if (s.a === "K" && s.wing) { const c = s.x >> 3; bot[c] = Math.max(bot[c] ?? -1e9, s.y); } for (const s of SOL) if (s.a === "K" && s.wing) s.wf = clamp(1 - (bot[s.x >> 3] - s.y) / 70); }
 SOL.sort((p, q) => p.y - q.y);
