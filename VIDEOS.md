@@ -110,6 +110,13 @@ Lesser-known Panchatantra-style fables (**not mythological**) for an **adult** a
 |---|---|---|---|---|---|
 | (none yet) | | | | | |
 
+## Topic: Kisse Kahani long videos
+Long story videos for YouTube, 16:9, about 8–10 min, told as **pure story** (no "real life" lines or lessons to the viewer), tempo only rising, cold open on the most dramatic scene. This topic has its own chat. File prefix: `kissa-`.
+
+| Video | Format | Page | Video file | Script / voice | Status |
+|---|---|---|---|---|---|
+| चाणक्य — एक अपमान, एक प्रतिज्ञा (insult and vow, Chandragupta, kusha grass, khichdi, fall of the Nandas, Rakshasa won over, choti tied) | Long YouTube 16:9, ~8.5 min, 3D Toon Style | — | — | `scripts/kissa-chanakya-script.md` (4 parts, 1,300 words) | script sent, waiting for approval |
+
 ## Style tests (not for upload)
 | Test | Page | Video file | Result |
 |---|---|---|---|
