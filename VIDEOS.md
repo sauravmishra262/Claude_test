@@ -115,7 +115,7 @@ Long story videos for YouTube, 16:9, about 8–10 min, told as **pure story** (n
 
 | Video | Format | Page | Video file | Script / voice | Status |
 |---|---|---|---|---|---|
-| चाणक्य — एक अपमान, एक प्रतिज्ञा (insult and vow, Chandragupta, kusha grass, khichdi, fall of the Nandas, Rakshasa won over, choti tied) | Long YouTube 16:9, ~8.5 min, **Mahabharata long-video style**: owner's AI images C01–C60 + my animations A1–A7 (map with Alexander at the border, routes, 3D armies, edges-first conquest map, siege, Maurya empire map) | — | — | `scripts/kissa-chanakya-script.md` (4 parts, no "…"); all prompts + thumbnail T1 + 4 voice parts: `scripts/kissa-chanakya-copy-paste.md` (generator `tools/kissa/chanakya_prompts.py`) | prompts sent; waiting for the owner's 60 images + voice |
+| चाणक्य — एक अपमान, एक प्रतिज्ञा (insult at the alms hall and vow, boy-king Chandragupta, lotus pond, hot porridge, fall of the Nandas, Rakshasa won over, choti tied; every event checked against Buddhist, Jain and Mudrarakshasa sources) | Long YouTube 16:9, ~8.5 min, **Mahabharata long-video style**: owner's AI images C01–C60 + my animations A1–A7 (map with Alexander at the border, routes, 3D armies, edges-first conquest map, siege, Maurya empire map) | — | — | `scripts/kissa-chanakya-script.md` (4 parts, no "…"); all prompts + thumbnail T1 + 4 voice parts: `scripts/kissa-chanakya-copy-paste.md` (generator `tools/kissa/chanakya_prompts.py`) | prompts sent; waiting for the owner's 60 images + voice |
 
 ## Style tests (not for upload)
 | Test | Page | Video file | Result |
