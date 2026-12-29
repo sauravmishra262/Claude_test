@@ -349,11 +349,6 @@ function chomp(t) { if (CV) return 0; const a = Math.pow(Math.sin(Math.PI * t / 
   const b = Math.pow(Math.sin(Math.PI * (t - MEET) / 1.5), 2) * 0.5 * ease(seg(t, MEET + 0.9, MEET + 1.6)) * (1 - ease(seg(t, B(2) - 1.2, B(2) - 0.3))); return a + b; }
 function jaw(t) { if (CV) return 0; if (CVB && Q.has("cvj")) return +Q.get("cvj"); return chomp(t) - 0.38 * ease(seg(t, DIVE0(), DIVE() - 0.2)) * (1 - ease(seg(t, SNAP() - 0.3, SNAP()))) + ease(seg(t, SNAP() - 0.3, SNAP())) * (1 - 1.35 * ease(seg(t, BREAK() - 0.15, BREAK() + 0.25))) + 0.35 * ease(seg(t, BREAK() + 0.25, BREAK() + 1.6)); }
 const THR = () => [[STRIKE() + 0.05, 0.2], [SNAP(), 0.12], [BREAK(), 0.16], [SON(5), 0.1], [VOLLEY() + 0.4, 0.14], [RATHI() + 0.2, 0.16]];
-const CLAWS = () => [STRIKE() + 0.1, SNAP() + 0.2, WD(4, 6), SON(3), PULL() + 0.2, VOLLEY()];
-function claw(t, fr) { let v = 0; for (const T0 of CLAWS()) { const T = T0 + (fr ? 0 : 0.18), u = t - T; if (u < -0.35 || u > 1.3) continue;
-    v += u < 0 ? -0.35 * ease((u + 0.35) / 0.35) : u < 0.12 ? -0.35 + 1.35 * easeOut(u / 0.12) : u < 0.5 ? 1 : 1 - ease((u - 0.5) / 0.8); } return v * (1 - ease(seg(t, B(9), E(9)))); }
-function thrash(t) { let v = 0.045 * Math.sin(t * 2.3) * ease(seg(t, MEET, MEET + 1.2)) * (1 - ease(seg(t, B(9), E(9))));
-  for (const [T, A] of THR()) { const u = t - T; if (u < 0 || u > 2.2) continue; v += A * Math.sin(Math.PI * 2 * u / 0.6) * Math.exp(-u / 0.6) * ease(Math.min(1, u / 0.08)); } return v; }
 function wingPt(sd, t) { return solPos({ hero: 1, x: 540 + sd * 330, y: 905, a: "P", grp: 1, front: 0.5, ph: 0, pw: sd, mix: 0.5 }, t); }
 let BSF = null, WCN = {};
 function press(t) { return ease(seg(t, CON(), CON() + 2.4)) * (1 - backK(t)); }
@@ -370,16 +365,15 @@ function solPos(s, t) { let [x, y] = solPos0(s, t); if (!ENH || s.hero || CV) re
   return [x, y]; }
 const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), rx = x - px, ry = y - py; return [px + rx * c - ry * sn, py + rx * sn + ry * c]; };
 function solPos0(s, t) { let x = s.x, y = s.y; const w = warAmt(t);
+  if (s.a === "K" && s.so && !CV && !CVB) { const [T0, tx, ty] = s.so, k = ease(seg(t, T0, T0 + 1.3)); if (k > 0) { x = lerp(x, tx, k); y = lerp(y, ty, k);
+      x += k * 3 * Math.sin(t * 3.1 + s.ph); y += k * 3 * Math.cos(t * 2.7 + s.ph) + 3 * Math.sin(t * 9 + s.ph) * (k < 1 ? 1 : 0); } }
   if (s.a === "K") { if (s.jaw) { [x, y] = rot(x, y, 540 + s.jaw * 40, 690, s.jaw * 0.52 * jaw(t)); }
     { const m = 0.5 + 0.5 * (1 - ease(seg(t, MEET - 0.2, MEET + 0.4))), sd = Math.sign(s.x - 540); if (s.leg) y += 13 * Math.sin(t * 7 + (sd > 0 ? 0 : 3.14)) * m;
       if (!s.leg && s.y > 400 && s.y < 560 && Math.abs(s.x - 540) > 140) y += 13 * Math.sin(t * 7 + (sd > 0 ? 3.14 : 0)) * m;
       if (s.y < 440) x += (14 * m + 6) * Math.sin(t * 2.6) * Math.pow((440 - s.y) / 170, 1.4);
       // the whole body ripples like a swimming crocodile (stronger toward the tail), and lunges at every big blow
-      x += 9 * Math.sin(0.016 * s.y - 3.0 * t) * clamp((700 - s.y) / 260) * (CV ? 0 : 1);
-      if (!s.jaw && !CV && !CVB) { const th = thrash(t) * clamp((660 - s.y) / 300); if (th) [x, y] = rot(x, y, 540, 660, th); }
       for (const T of LUNGES()) { const u = t - T; if (u > -0.25 && u < 1.6) y += 20 * (u < 0 ? ease((u + 0.25) / 0.25) : 1 - ease(u / 1.6)) * clamp((s.y - 300) / 300); } }
     if (Math.abs(s.x - 540) > 120 && s.y > 440) { const h = wingHit(t) * (s.mix || 0) * clamp((Math.abs(s.x - 540) - 120) / 160); x += Math.sign(s.x - 540) * 26 * h; y += 18 * h; }
-    if (s.leg && !CV && !CVB) { const sd = Math.sign(s.x - 540), fr = s.y > 590, c = claw(t, fr) * (fr ? 1 : 0.7); if (c) [x, y] = rot(x, y, 540 + sd * 150, fr ? 640 : 495, sd * 0.5 * c); }
     if (s.leg && s.y > 600) y += 22 * ease(seg(t, 0.8, MEET + 0.2)) * (1 - backK(t));   // the front legs reach forward into the hawk's wings
     y += advK(t) - MST * (1 - mk(t)) + front(s.x, t) * (0.75 + 0.25 * s.front) + 28 * press(t) * (0.6 + 0.4 * s.front) + (85 * (s.rear || 0) + 45 * (1 - s.front)) * reinf(t); }
   else { if (s.pw) { const k = wings(t), bb = clamp((Math.abs(s.x - 540) - 100) / 200); [x, y] = rot(x, y, 540 + s.pw * 95, 960, -s.pw * 0.4 * k * bb);
@@ -395,6 +389,15 @@ function assignDeaths() {
     ["P", 480, 600, WD(3, 4), E(3) + 0.3, 0.4, 0.5],                                                           // Bhishma's arrows on the beak
     ["K", 140, 940, VOLLEY(), E(8) + 0.4, 0.62, 0.75],                                                          // Arjuna's evening volley
     ["K", 0, 1080, MEET + 0.2, E(8), 0.12, 0.4], ["P", 0, 1080, MEET + 0.2, E(8), 0.12, 0.4]];
+  const SO = [ // when, who (base positions), target centre, spread
+    [STRIKE() + 0.15, q => Math.abs(q.x - 540) > 75 && q.y > 545 && q.y < 690, q => [540 + Math.sign(q.x - 540) * 250, 700], 0.42],
+    [SNAP() - 0.4, q => Math.abs(q.x - 540) < 75 && q.y > 560 && q.y < 690, q => [540, 770], 0.35],
+    [WD(4, 6), q => Math.abs(q.x - 540) > 70 && q.y > 440 && q.y < 545, q => [540 + Math.sign(q.x - 540) * 230, 660], 0.42],
+    [SON(0) - 0.6, q => q.x > 600 && q.y > 400 && q.y < 640, q => [790, 770], 0.35]];
+  for (const [T, who, tgt, sp] of SO) { const C = SOL.filter(q => q.a === "K" && !q.jaw && !q.leg && q.sc !== 2 && !q.so && who(q) && rnd() < 0.6); if (!C.length) continue;
+    const cx = C.reduce((a, q) => a + q.x, 0) / C.length, cy = C.reduce((a, q) => a + q.y, 0) / C.length;
+    for (const q of C) { const [tx, ty] = tgt(q), d = Math.hypot(q.x - tx, q.y - ty); q.so = [T + clamp((d - 120) / 260) * 0.9 + rnd() * 0.15, tx + (q.x - cx) * sp + (rnd() - 0.5) * 20, ty + (q.y - cy) * sp * 0.8 + (rnd() - 0.5) * 20];
+      if (rnd() < 0.3) q.dieT = Math.min(q.dieT, q.so[0] + 1.5 + rnd() * 6); } }
   for (const s of SOL) { if (s.jaw < 0 && rnd() < 0.55) { s.dieT = BREAK() - 0.15 + rnd() * 0.55; continue; } if (s.grp === 2) continue;
     for (const [a, x0, x1, t0, t1, ch, dep] of Z) { if (s.a !== a || s.x < x0 || s.x > x1) continue; const d = 1 - s.front; if (d > dep) continue;
       if (rnd() < ch * (1 - d / dep * 0.5)) { const dt = t0 + (d / dep) * (t1 - t0) * 0.85 + rnd() * 0.6; if (dt < s.dieT) s.dieT = dt; } } } }
