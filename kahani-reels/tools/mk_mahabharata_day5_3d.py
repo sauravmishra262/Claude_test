@@ -87,6 +87,9 @@ function wingHit(t) { if (CV) return 0; return ease(seg(t, STRIKE() - 0.25, STRI
 function chomp(t) { if (CV) return 0; const a = Math.pow(Math.sin(Math.PI * t / 0.9), 2) * 0.85 * ease(seg(t, 0.1, 0.4)) * (1 - ease(seg(t, MEET + 0.3, MEET + 1.1)));
   const b = Math.pow(Math.sin(Math.PI * (t - MEET) / 1.5), 2) * 0.5 * ease(seg(t, MEET + 0.9, MEET + 1.6)) * (1 - ease(seg(t, B(2) - 1.2, B(2) - 0.3))); return a + b; }
 function jaw(t) { if (CV) return 0; if (CVB && Q.has("cvj")) return +Q.get("cvj"); return chomp(t) - 0.38 * ease(seg(t, DIVE0(), DIVE() - 0.2)) * (1 - ease(seg(t, SNAP() - 0.3, SNAP()))) + ease(seg(t, SNAP() - 0.3, SNAP())) * (1 - 1.35 * ease(seg(t, BREAK() - 0.15, BREAK() + 0.25))) + 0.35 * ease(seg(t, BREAK() + 0.25, BREAK() + 1.6)); }
+const THR = () => [[STRIKE() + 0.05, 0.2], [SNAP(), 0.12], [BREAK(), 0.16], [SON(5), 0.1], [VOLLEY() + 0.4, 0.14], [RATHI() + 0.2, 0.16]];
+function thrash(t) { let v = 0.045 * Math.sin(t * 2.3) * ease(seg(t, MEET, MEET + 1.2)) * (1 - ease(seg(t, B(9), E(9))));
+  for (const [T, A] of THR()) { const u = t - T; if (u < 0 || u > 2.2) continue; v += A * Math.sin(Math.PI * 2 * u / 0.6) * Math.exp(-u / 0.6) * ease(Math.min(1, u / 0.08)); } return v; }
 function wingPt(sd, t) { return solPos({ hero: 1, x: 540 + sd * 330, y: 905, a: "P", grp: 1, front: 0.5, ph: 0, pw: sd, mix: 0.5 }, t); }
 let BSF = null, WCN = {};
 function press(t) { return ease(seg(t, CON(), CON() + 2.4)) * (1 - backK(t)); }
@@ -109,6 +112,7 @@ function solPos0(s, t) { let x = s.x, y = s.y; const w = warAmt(t);
       if (s.y < 440) x += (14 * m + 6) * Math.sin(t * 2.6) * Math.pow((440 - s.y) / 170, 1.4);
       // the whole body ripples like a swimming crocodile (stronger toward the tail), and lunges at every big blow
       x += 9 * Math.sin(0.016 * s.y - 3.0 * t) * clamp((700 - s.y) / 260) * (CV ? 0 : 1);
+      if (!s.jaw && !CV && !CVB) { const th = thrash(t) * clamp((660 - s.y) / 300); if (th) [x, y] = rot(x, y, 540, 660, th); }
       for (const T of LUNGES()) { const u = t - T; if (u > -0.25 && u < 1.6) y += 20 * (u < 0 ? ease((u + 0.25) / 0.25) : 1 - ease(u / 1.6)) * clamp((s.y - 300) / 300); } }
     if (Math.abs(s.x - 540) > 120 && s.y > 440) { const h = wingHit(t) * (s.mix || 0) * clamp((Math.abs(s.x - 540) - 120) / 160); x += Math.sign(s.x - 540) * 26 * h; y += 18 * h; }
     if (s.leg && s.y > 600) y += 22 * ease(seg(t, 0.8, MEET + 0.2)) * (1 - backK(t));   // the front legs reach forward into the hawk's wings
@@ -191,7 +195,23 @@ i = s.index('  if (!CV) { const HB = id => HEROES.find(h => h.id === id).at(t); 
 s = s[:i] + '''  if (!CV) { const HB = id => HEROES.find(h => h.id === id).at(t); ring(...HB("bhishma"), t, MEET, "255,230,170"); ring(...HB("bhima"), t, SNAP(), "255,150,110", 2); ring(...HB("bhima"), t, BREAK(), "200,255,245");
     ring(...HB("satyaki"), t, PULL(), "200,255,245", 2); for (const sd of [-1, 1]) { const w = wingPt(sd, STRIKE()); ring(w[0], w[1] - 40, t, STRIKE(), "240,205,150", 2); } }''' + s[j:]
 # ---- Day 5 events and the end teaser
-RB("function brothers(t)", "const CVCAM", r'''function sons(t) { if (CV || CVB) return; const t0 = B(6) - 0.1, t1 = E(7) + 0.8; if (t < t0 || t > t1) return; const S = HEROES.find(h => h.id === "satyaki").home(t), al = clamp((t - t0) / 0.3) * clamp((t1 - t) / 0.5);
+RB("function brothers(t)", "const CVCAM", r'''const hh = i => { const v = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); };
+let BVW = null;
+function bvInit() { if (BVW) return; BVW = []; const W = []; for (let T = MEET + 0.9; T < B(8) - 0.4; T += 1.55) W.push(T);
+  const KB = SOL.filter(q => q.a === "K" && !q.jaw && !q.leg && q.y > 400 && q.y < 680 && Math.abs(q.x - 540) < 150 && q.sc !== 2), PT = SOL.filter(q => q.a === "P" && q.front > 0.35 && q.y < 1060);
+  let n = 0; for (const T of W) for (let i = 0; i < 38; i++, n++) { const a = KB[(hh(n) * KB.length) | 0], b = PT[(hh(n + 7.3) * PT.length) | 0], t0 = T + hh(n + 3.1) * 0.25, T1 = t0 + 0.7 + hh(n + 1.7) * 0.15;
+    if (hh(n + 5.5) < 0.3 && b.dieT > T1) b.dieT = T1; BVW.push([a, b, t0, T1, hh(n + 9.9)]); } BVW.W = W; }
+function bodyFx(t) { bvInit(); if (CV || CVB || COVER) return; const dimEnd = 1 - ease(seg(t, B(9) - 0.5, B(9)));
+  for (const T of BVW.W) { const u = (t - (T - 0.55)) / 0.6; if (u < 0 || u > 1.15) continue;   // gold pulse down the back, tail to body
+    const y = lerp(270, 600, clamp(u)), [x1, y1] = solPos({ hero: 1, x: 540, y, a: "K", grp: 1, front: 0, ph: 0, jaw: 0, mix: 0.5 }, t), [sx, sy, k] = PJ(x1, y1, 12), al = (u > 1 ? 1 - (u - 1) / 0.15 : 1) * dimEnd;
+    const gr = g.createRadialGradient(sx, sy, 0, sx, sy, 90 * k); gr.addColorStop(0, `rgba(255,236,150,${0.95 * al})`); gr.addColorStop(0.4, `rgba(255,180,60,${0.35 * al})`); gr.addColorStop(1, "rgba(255,150,40,0)"); g.fillStyle = gr; g.beginPath(); g.ellipse(sx, sy, 90 * k, 90 * k * SQ + 14, 0, 0, 7); g.fill(); }
+  g.lineCap = "round";
+  for (const [a, b, t0, T1, c] of BVW) { const p = (t - t0) / (T1 - t0); if (p < -0.05 || t - T1 > 0.35) continue; const [ax, ay] = solPos(a, t0), [bx, by] = solPos(b, T1);
+    if (p < 0) continue;
+    if (p < 0.12) { const [sx, sy, k] = PJ(ax, ay, 8); g.fillStyle = `rgba(255,220,150,${0.9 * (1 - p / 0.12)})`; g.beginPath(); g.arc(sx, sy, 10 * k, 0, 7); g.fill(); }
+    if (p < 1) { streak(ax, ay, bx, by, p, 170 + 60 * c, "rgba(255,150,60,.35)", 10); streak(ax, ay, bx, by, p, 170 + 60 * c, "rgba(255,240,210,1)", 3.4); }
+    else { const u = (t - T1) / 0.35, [sx, sy, k] = PJ(bx, by, 4); g.strokeStyle = `rgba(255,210,150,${0.9 * (1 - u)})`; g.lineWidth = 2; g.beginPath(); g.ellipse(sx, sy, (4 + 16 * u) * k, (4 + 16 * u) * k * SQ, 0, 0, 7); g.stroke(); } } }
+function sons(t) { if (CV || CVB) return; const t0 = B(6) - 0.1, t1 = E(7) + 0.8; if (t < t0 || t > t1) return; const S = HEROES.find(h => h.id === "satyaki").home(t), al = clamp((t - t0) / 0.3) * clamp((t1 - t) / 0.5);
   g.save(); g.globalAlpha = al;
   for (let k = 0; k < 10; k++) { const a = Math.PI * (1.12 + k * 0.085), x = S[0] + Math.cos(a) * 92 + 20, y = S[1] + Math.sin(a) * 62 - 20, [sx, sy, kk] = PJ(x, y, 14), T = SON(k);
     if (t < T) { g.fillStyle = "rgba(8,32,30,.9)"; g.strokeStyle = "#6ef0dc"; g.lineWidth = 2.6; g.beginPath(); g.arc(sx, sy, 13 * kk, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#e8fffb"; g.beginPath(); g.arc(sx, sy, 4.5 * kk, 0, 7); g.fill(); }
@@ -246,7 +266,7 @@ function jawFx(t) { if (CV || CVB) return; jawLines(t); bhimaTrail(t); const u =
     g.fillStyle = `rgba(214,180,128,${0.45 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.fill(); g.strokeStyle = `rgba(255,236,190,${0.9 * (1 - u)})`; g.lineWidth = 6 * (1 - u) + 1.5; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.stroke(); }
   const f = Math.max(0, 1 - (t - SNAP()) / 0.3), f2 = Math.max(0, 1 - (t - BREAK()) / 0.3); if (t >= SNAP() && f > 0) { g.fillStyle = `rgba(255,190,110,${0.28 * f})`; g.fillRect(0, 0, 1080, 1920); } if (t >= BREAK() && f2 > 0) { g.fillStyle = `rgba(190,255,240,${0.2 * f2})`; g.fillRect(0, 0, 1080, 1920); } }
 ''')
-RB("function craneGlow(t) {", "// ---------- render ----------", r'''function craneGlow(t) { gvolley(t); sons(t); why(t); rathi(t); jawFx(t); if (COVER || CV || CVB) return; const t0 = WD(9, 3) + 0.4, k = ease(seg(t, t0, t0 + 1.4)), dk = seg(t, t0 - 0.4, t0 + 0.3); if (dk <= 0) return;
+RB("function craneGlow(t) {", "// ---------- render ----------", r'''function craneGlow(t) { bodyFx(t); gvolley(t); sons(t); why(t); rathi(t); jawFx(t); if (COVER || CV || CVB) return; const t0 = WD(9, 3) + 0.4, k = ease(seg(t, t0, t0 + 1.4)), dk = seg(t, t0 - 0.4, t0 + 0.3); if (dk <= 0) return;
   const gr = g.createLinearGradient(0, 600, 0, 1500); gr.addColorStop(0, "rgba(8,4,2,0)"); gr.addColorStop(0.2, `rgba(8,4,2,${0.55 * dk})`); gr.addColorStop(1, `rgba(8,4,2,${0.7 * dk})`); g.fillStyle = gr; g.fillRect(0, 600, 1080, 900);
   // the same Makara, now gold over the PANDAVA half with its snout toward the Kauravas (tomorrow the Pandavas take it)
   const RH = [[0, 330], [22, 300], [34, 220], [48, 160], [72, 118], [76, 70], [58, 40], [92, 10], [178, 52], [196, 30], [118, -20], [116, -120], [118, -190], [196, -232], [184, -258], [100, -246], [70, -300], [44, -380], [26, -460], [0, -540]];
