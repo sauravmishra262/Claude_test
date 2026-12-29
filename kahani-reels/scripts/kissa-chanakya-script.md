@@ -1,6 +1,6 @@
 # Kisse Kahani long video: चाणक्य — एक अपमान, एक प्रतिज्ञा (Hindi)
 
-**Format:** 16:9 (1920×1080), about 8.5 minutes, 3D Toon Style (like the Gita 10-min video).
+**Format:** 16:9 (1920×1080), about 8.5 minutes, Mahabharata long-video style: the owner's AI images (C01–C60, `kissa-chanakya-copy-paste.md`) + my map and army animations (A1–A7).
 **Pure story:** no "real life" lines, no lessons spoken to the viewer. Lessons are only what characters say inside the story.
 **Tempo only rises:** Part 1 is slow and heavy, Part 2 quicker, Part 3 is war, Part 4 is a thriller (attack after attack, short sentences), then one calm final image.
 **Opening:** cold open on the insult itself — action and sound at frame 1, no intro, no title until after the vow.
@@ -149,7 +149,7 @@
 
 Captions on from frame 1 (2–3 words, spoken word in gold). No hook ribbon or text other than captions until the title, so the face stays clear.
 
-## Visual plan (rest of the video)
+## Visual plan (first draft; the image list in `kissa-chanakya-copy-paste.md` replaces it)
 | Part | Scenes |
 |---|---|
 | 1 | Court flashback with the Greek army on a map; torch-lit night chase through Pataliputra lanes; the disguised sage reveal; dawn outside the city walls |
