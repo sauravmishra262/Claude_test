@@ -39,7 +39,7 @@ let KFR = [], PFR = [];
   const MK = wmask(m => { poly(m, [[534, 262], [546, 262], [604, 440], [476, 440]]); m.beginPath(); m.ellipse(540, 535, 165, 150, 0, 0, 7); m.fill(); poly(m, [[466, 610], [614, 610], [610, 694], [470, 694]]);
     for (const mir of [0, 1]) { poly(m, LEGF, mir); poly(m, LEGR, mir); } });
   const MJ = wmask(m => { poly(m, JL); poly(m, JR); });
-  const WL = [[466, 938], [322, 890], [144, 852], [106, 908], [296, 984], [462, 1044]];
+  const WL = [[466, 936], [330, 880], [190, 820], [112, 776], [102, 820], [130, 900], [296, 984], [462, 1044]];
   const MP = wmask(m => { poly(m, [[540, 846], [510, 906], [570, 906]]); m.beginPath(); m.ellipse(540, 936, 64, 50, 0, 0, 7); m.fill(); m.beginPath(); m.ellipse(540, 1010, 104, 84, 0, 0, 7); m.fill();
     poly(m, WL); poly(m, WL, 1); poly(m, [[482, 1068], [598, 1068], [650, 1160], [430, 1160]]); });
   const kE = x => { let y = 880; while (y > 262 && !inW(MK, x, y) && !inW(MJ, x, y)) y -= 3; return y; }, pE = x => { let y = 800; while (y < 1200 && !inW(MP, x, y)) y += 3; return y; };
@@ -81,7 +81,8 @@ function front(x, t) { return 12 * Math.sin(t * 0.45 + x * 0.0045) * warAmt(t) -
 const bulge = front;
 function reinf(t) { return ease(seg(t, MEET, B(3))) * (1 - 0.6 * ease(seg(t, B(9), E(9)))); }
 function pincer(t) { return 0; }
-function wings(t) { if (CV) return 1; return 0.75 * Math.sin(Math.PI * 2 * t / 0.85) * ease(seg(t, 0.05, 0.3)) * (1 - ease(seg(t, MEET - 0.5, MEET - 0.05))) + 0.5 * ease(seg(t, 0.5, MEET + 0.1)) + 0.5 * ease(seg(t, STRIKE() - 0.45, STRIKE() + 0.1)) + 0.65 * flap(t) + 0.14 * Math.sin(Math.PI * 2 * t / 1.5) * ease(seg(t, MEET + 0.4, MEET + 1.2)) - 0.4 * ease(seg(t, B(9), E(9))); }
+function wings(t) { if (CV) return 1; return 0.75 * Math.sin(Math.PI * 2 * t / 0.85) * ease(seg(t, 0.05, 0.3)) * (1 - ease(seg(t, MEET - 0.5, MEET - 0.05))) + 0.5 * ease(seg(t, 0.5, MEET + 0.1)) + 0.9 * ease(seg(t, STRIKE() - 0.45, STRIKE() + 0.1)) + 0.65 * flap(t) + 0.14 * Math.sin(Math.PI * 2 * t / 1.5) * ease(seg(t, MEET + 0.4, MEET + 1.2)) - 0.8 * ease(seg(t, B(9), E(9))); }
+function wingHit(t) { if (CV) return 0; return ease(seg(t, STRIKE() - 0.25, STRIKE() + 0.35)) * (1 - ease(seg(t, B(9), E(9)))); }
 // the jaws: gape wider as Bhima dives in, snap shut on "बंद", are torn open by Arjuna, then settle
 function chomp(t) { if (CV) return 0; const a = Math.pow(Math.sin(Math.PI * t / 0.9), 2) * 0.85 * ease(seg(t, 0.1, 0.4)) * (1 - ease(seg(t, MEET + 0.3, MEET + 1.1)));
   const b = Math.pow(Math.sin(Math.PI * (t - MEET) / 1.5), 2) * 0.5 * ease(seg(t, MEET + 0.9, MEET + 1.6)) * (1 - ease(seg(t, B(2) - 1.2, B(2) - 0.3))); return a + b; }
@@ -109,9 +110,11 @@ function solPos0(s, t) { let x = s.x, y = s.y; const w = warAmt(t);
       // the whole body ripples like a swimming crocodile (stronger toward the tail), and lunges at every big blow
       x += 9 * Math.sin(0.016 * s.y - 3.0 * t) * clamp((700 - s.y) / 260) * (CV ? 0 : 1);
       for (const T of LUNGES()) { const u = t - T; if (u > -0.25 && u < 1.6) y += 20 * (u < 0 ? ease((u + 0.25) / 0.25) : 1 - ease(u / 1.6)) * clamp((s.y - 300) / 300); } }
+    if (Math.abs(s.x - 540) > 120 && s.y > 440) { const h = wingHit(t) * (s.mix || 0) * clamp((Math.abs(s.x - 540) - 120) / 160); x += Math.sign(s.x - 540) * 26 * h; y += 18 * h; }
     if (s.leg && s.y > 600) y += 22 * ease(seg(t, 0.8, MEET + 0.2)) * (1 - backK(t));   // the front legs reach forward into the hawk's wings
     y += advK(t) - MST * (1 - mk(t)) + front(s.x, t) * (0.75 + 0.25 * s.front) + 28 * press(t) * (0.6 + 0.4 * s.front) + (85 * (s.rear || 0) + 45 * (1 - s.front)) * reinf(t); }
-  else { if (s.pw) { const k = wings(t), bb = clamp((Math.abs(s.x - 540) - 100) / 200); [x, y] = rot(x, y, 540 + s.pw * 95, 960, -s.pw * 0.3 * k * bb); }
+  else { if (s.pw) { const k = wings(t), bb = clamp((Math.abs(s.x - 540) - 100) / 200); [x, y] = rot(x, y, 540 + s.pw * 95, 960, -s.pw * 0.4 * k * bb);
+      const h = wingHit(t) * bb * (0.35 + 0.65 * (s.mix || 0)); x -= s.pw * 46 * h; y -= 52 * h; }   // the wing tips drive into the crocodile's flanks and mix with it
     if (Math.abs(s.x - 540) < 90 && s.y < 960) y += 60 * ease(seg(t, MEET - 0.6, MEET + 0.4)) * (1 - ease(seg(t, B(9), E(9))));
     y += -advP(t) + MST * (1 - mk(t)) - (85 * (s.rear || 0) + 45 * (1 - s.front)) * reinf(t); }
   if (w > 0 && s.front > 0.3 && !s.jaw) { const f = (s.front - 0.3) / 0.7 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + t * 0.35) * Math.sin(s.x * 0.007 - t * 0.2);
