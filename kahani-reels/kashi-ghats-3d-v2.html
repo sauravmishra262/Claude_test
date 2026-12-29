@@ -19,6 +19,9 @@
   #cap { left: 0; right: 0; top: 690px; text-align: center; font-weight: 700; font-size: 40px; line-height: 1.1; color: #fff; padding: 0 24px;
          text-shadow: 0 2px 3px rgba(0,0,0,.75), 0 0 14px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.9); }
   #cap .on { color: #f8d23a; }
+  #big { left: 0; right: 0; top: 60px; text-align: center; font-weight: 800; font-size: 120px; line-height: 1; color: #ffd84a; opacity: 0;
+         text-shadow: 0 6px 0 #9a0a12, 6px 0 0 #9a0a12, -6px 0 0 #9a0a12, 0 -5px 0 #9a0a12, 0 12px 30px rgba(0,0,0,.6); }
+  #big small { display: block; font-size: 50px; margin-top: -6px; color: #fff; text-shadow: 0 4px 0 #2a0c06, 4px 0 0 #2a0c06, -4px 0 0 #2a0c06, 0 -3px 0 #2a0c06, 0 8px 20px rgba(0,0,0,.6); }
   #count { left: 22px; top: 70px; opacity: 0; padding: 2px 14px 0; border-radius: 10px; background: rgba(22,26,32,.85); border: 1px solid rgba(255,255,255,.3); color: #fff; font-weight: 700; font-size: 24px; }
   #count b { color: #ffd84a; }
   #stamp { left: 0; right: 0; top: 150px; text-align: center; opacity: 0; }
@@ -40,6 +43,7 @@
   <div class="ov" id="stamp"><span>15 घाट · 15 राज़</span></div>
   <div class="ov" id="count"><b>1</b> / 15</div>
   <div class="ov" id="endq"><div class="a">पंद्रह घाट, पंद्रह राज़</div><div class="b">आप किस घाट पर गए हैं? 👇</div></div>
+  <div class="ov" id="big">15<small>घाट · 15 राज़</small></div>
   <div class="ov" id="cap"></div>
 </div>
 <script type="importmap">
@@ -59,11 +63,13 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 const Q = new URLSearchParams(location.search), RENDER = Q.has("render"), CLEAN = Q.has("clean");
 const VER = Q.get("v") === "3" ? 3 : 1;
-const TLURL = Q.get("tl") || (VER === 3 ? "voiceover/kashi-ghats/v3/kashi-v3-timeline.json" : "voiceover/kashi-ghats/v1/kashi-v1-timeline.json");
+const OPENB = Q.get("open") === "b";   // fast opening (owner: V1 start had a very high skip rate)
+const TLURL = Q.get("tl") || (OPENB ? "voiceover/kashi-ghats/v3/kashi-v3b-timeline.json" : VER === 3 ? "voiceover/kashi-ghats/v3/kashi-v3-timeline.json" : "voiceover/kashi-ghats/v1/kashi-v1-timeline.json");
 // version 3: the owner's AI images as short inserts at the start of 8 ghat shots (counter number → image)
 const IMG = VER === 3 ? { 1: "k01", 2: "k02", 3: "k03", 4: "k04", 7: "k05", 8: "k06", 11: "k07", 12: "k08" } : {};
 const IMGS = {}; for (const [n, k] of Object.entries(IMG)) { const im = new Image(); im.src = `assets/kashi/img/${k}.png`; IMGS[n] = im; }
 if (VER === 3) document.querySelector("#hook .l2").textContent = "पीसा से दोगुना झुका मंदिर 😳";
+if (OPENB) { document.querySelector("#hook .l1").textContent = "पीसा से दोगुना"; const l2 = document.querySelector("#hook .l2"); l2.textContent = "झुका मंदिर! 😳"; l2.style.fontSize = "64px"; document.getElementById("hook").style.top = "70px"; }
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
 const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); }, easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -603,6 +609,15 @@ const SH = () => [
   { t: B(15), s: GH.adi, c0: [-28, 14, 48], c1: [-16, 14.5, 44], l: [0, 11, -16], tod: 2.95, n: 15, name: "आदि केशव घाट", tag: [0, 28, -16] },
   { t: B(16), s: GH.dash, c0: [-30, 22, 110], c1: [-20, 14, 90], l: [0, 6, -10], tod: 2.85, end: 1 },
 ];
+// open=b: the contradiction first (leaning Ratneshwar + tilt guide), then 0.63 s cuts through four ghats, then Assi
+const OB = 1.925, OC = 0.63;
+const SHB = () => { const a = SH(); a[0] = { t: 0, s: GH.ratn, c0: [-30, 4, 74], c1: [-24, 4.5, 66], l: [0, 21, 4], tod: 2.15, tilt: 1, ob: 1, hook: 1 };
+  a.splice(1, 0,
+    { t: OB, s: GH.dash, c0: [-20, 14, 42], c1: [-12, 14, 39], l: [0, 9, -8], tod: 2.05, ob: 2 },
+    { t: OB + OC, s: GH.mani, c0: [12, 13.5, 44], c1: [18, 13.5, 41], l: [8, 8, -12], tod: 2.45, ob: 2 },
+    { t: OB + 2 * OC, s: GH.chet, c0: [-20, 15, 72], c1: [-12, 16, 68], l: [2, 12, -8], tod: 0.8, ob: 2 },
+    { t: OB + 3 * OC, s: GH.darb, c0: [-24, 15, 66], c1: [-16, 16, 62], l: [0, 21, -16], tod: 1.3, ob: 2 });
+  return a; };
 let SHOTS = null;
 function shotAt(t) { let k = 0; for (let i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i].t) k = i; return k; }
 
@@ -623,8 +638,8 @@ function capAt(t) { let sub = null; for (const p of TL.paras) for (const s of p.
 
 // ------------------------------------------------------------------ render
 function render(t) {
-  if (!SHOTS) SHOTS = SH();
-  const k = shotAt(t), S = SHOTS[k], t0 = S.t, t1 = k + 1 < SHOTS.length ? SHOTS[k + 1].t : window.DURATION, u = clamp((t - t0) / Math.max(1, t1 - t0));
+  if (!SHOTS) SHOTS = OPENB ? SHB() : SH();
+  const k = shotAt(t), S = SHOTS[k], t0 = S.t, t1 = k + 1 < SHOTS.length ? SHOTS[k + 1].t : window.DURATION, u = clamp((t - t0) / Math.max(S.ob ? 0.3 : 1, t1 - t0));
   const uu = ease(u) * 0.6 + u * 0.4;
   const imL = S.n && IMG[S.n] ? Math.min(2.8, t1 - t0 - 1.0) : 0, tv = t0 + imL;   // the 3D part of the shot starts at tv
   // camera (gliding boat; the end shot returns to the opening frame so the reel loops)
@@ -633,7 +648,8 @@ function render(t) {
   const bob = Math.sin(t * 1.3) * 0.25;
   cam.position.copy(L2W(cs, c[0], c[1] + bob, c[2])); cam.lookAt(L2W(ls, l[0], l[1], l[2]));
   cam.rotateZ(Math.sin(t * 0.9) * 0.008);
-  const punch = 1 - 0.08 * Math.pow(1 - clamp((t - t0) / 0.35), 2) * (k > 0 ? 1 : 0); cam.fov = (S.fov || 52) * punch; cam.updateProjectionMatrix();
+  if (S.ob === 1 && t < 0.35) { const sh = (1 - t / 0.35) * 0.012; cam.rotateX(Math.sin(t * 90) * sh); cam.rotateY(Math.cos(t * 77) * sh); }
+  const punch = 1 - 0.08 * Math.pow(1 - clamp((t - t0) / 0.35), 2) * (k > 0 ? 1 : 0) - (S.ob === 1 ? 0.22 * Math.pow(1 - clamp(t / 0.2), 2) : 0); cam.fov = (S.fov || 52) * punch; cam.updateProjectionMatrix();
   let tod = S.tod; if (S.end) tod = lerp(S.tod, SHOTS[0].tod, ease((t - (window.DURATION - 2.2)) / 1.6));
   const { az, el } = setTod(tod);
   const tgt = L2W(S.s, 0, 8, -10); fill.target.position.copy(tgt); fill.position.copy(L2W(S.s, -40, 60, 120)); fill.intensity = 1.3 * clamp((tod - 1.5) / 0.5) - 0.4 * clamp(tod - 2.5); fill.color.set(tod < 2.5 ? 0xffb880 : 0xa8b8ff); sun.target.position.copy(tgt); { const e = Math.max(el, 0.32), hz = L2W(S.s, -70, 0, 60).sub(L2W(S.s, 0, 0, 0)).setY(0).normalize(); sun.position.copy(tgt).addScaledVector(hz, 300 * Math.cos(e)).setY(tgt.y + 300 * Math.sin(e)); }
@@ -655,14 +671,17 @@ function render(t) {
 
   // ---------------- overlays
   hg.clearRect(0, 0, 1080, 1920);
-  const HE = TL.paras[0].end + 0.1, hookOn = (t < HE) && !CLEAN;
+  const HE = OPENB ? OB : TL.paras[0].end + 0.1, hookOn = (t < HE) && !CLEAN;
   $("hook").style.opacity = hookOn ? 1 : 0; $("topfade").style.opacity = (hookOn || (S.end && t > SHOTS[SHOTS.length - 1].t + 0.2) ) && !CLEAN ? 1 : 0;
-  { const ph = (t % 2.4) / 2.4; $("hook").querySelector("i").style.left = (-60 + ph * 360) + "px"; $("hook").querySelector(".l2").style.transform = `scale(${1 + 0.02 * Math.sin(t * 3)})`; }
+  { const ph = (t % 2.4) / 2.4; $("hook").querySelector("i").style.left = (-60 + ph * 360) + "px"; $("hook").querySelector(".l2").style.transform = `scale(${1 + 0.02 * Math.sin(t * 3)})`;
+    if (OPENB) { $("hook").style.transform = `scale(${t < 0.16 ? 1.9 - 0.9 * easeOut(t / 0.16) : 1})`; $("hook").style.transformOrigin = "50% 60px"; } }
+  if (OPENB) { const b = TL.paras[0].subs[1].words[2], on = t >= b && t < B(1); $("big").style.opacity = on && !CLEAN ? 1 : 0; $("big").style.transform = `scale(${t - b < 0.14 ? 2.4 - 1.4 * easeOut((t - b) / 0.14) : 1})`;
+    if (S.ob === 2 && !CLEAN) $("topfade").style.opacity = 0.7; }
   $("cap").innerHTML = hookOn || CLEAN ? "" : capAt(t);
   $("stamp").style.opacity = false ? clamp((t - (B(1) + 0.9)) / 0.12) : 0; $("stamp").style.transform = `scale(${1 + 0.6 * (1 - easeOut((t - (B(1) + 0.9)) / 0.2))})`;
   $("count").style.opacity = !CLEAN && S.n ? 1 : 0; if (S.n) $("count").querySelector("b").textContent = S.n;
   $("endq").style.opacity = !CLEAN && S.end ? clamp((t - SHOTS[SHOTS.length - 1].t - 0.2) / 0.2) : 0;
-  $("flash").style.opacity = k > 0 ? 0.55 * Math.max(Math.pow(1 - clamp((t - t0) / 0.18), 2), imL ? Math.pow(1 - clamp(Math.abs(t - tv) / 0.16), 2) * 0.6 : 0) : 0;
+  $("flash").style.opacity = OPENB && k === 0 && t < 0.15 ? 0.75 * (1 - t / 0.15) : k > 0 ? 0.55 * Math.max(Math.pow(1 - clamp((t - t0) / 0.18), 2), imL ? Math.pow(1 - clamp(Math.abs(t - tv) / 0.16), 2) * 0.6 : 0) : 0;
   { const ins = $("ins"); if (imL && t < tv + 0.3) { const im = IMGS[S.n]; if (ins.dataset.n != S.n) { ins.src = im.src; ins.dataset.n = S.n; } const q = (t - t0) / (imL + 0.3);
       ins.style.opacity = 1 - clamp((t - tv) / 0.3); ins.style.transform = `scale(${1.03 + 0.07 * q}) translateY(${-6 * q}px)`; $("disc").style.opacity = ins.style.opacity; }
     else { ins.style.opacity = 0; $("disc").style.opacity = 0; } }
@@ -676,9 +695,9 @@ function render(t) {
     hg.setLineDash([]); hg.strokeStyle = "#ffd84a"; hg.lineWidth = 6; hg.beginPath(); hg.moveTo(bx, by); hg.lineTo(lerp(bx, tx, q), lerp(by, ty, q)); hg.stroke();
     if (S.tilt) { const a0 = -Math.PI / 2, a1 = Math.atan2(ty - by, tx - bx); hg.strokeStyle = "#ffd84a"; hg.lineWidth = 5; hg.beginPath(); hg.arc(bx, by, len * 0.45, Math.min(a0, a1), Math.max(a0, a1)); hg.stroke();
       const al = clamp((t - tv - 1.0) / 0.2); hg.globalAlpha = al; hg.font = '800 110px "Baloo 2"'; hg.textAlign = "left"; hg.lineWidth = 10; hg.strokeStyle = "#3a0806"; hg.fillStyle = "#ffd84a";
-      const lx = Math.min(tx + 30, 800), ly = Math.max(ty + len * 0.3, 520); hg.strokeText("9°", lx + 30, ly); hg.fillText("9°", lx + 30, ly);
+      const lx = Math.min(tx + 30, 800), ly = Math.max(ty + len * 0.3, S.ob ? 600 : 520); hg.strokeText("9°", lx + 30, ly); hg.fillText("9°", lx + 30, ly);
       hg.font = '800 50px "Baloo 2"'; hg.fillStyle = "#fff"; hg.lineWidth = 10; hg.strokeText("पीसा: 4°", lx + 20, ly + 70); hg.fillText("पीसा: 4°", lx + 20, ly + 70);
-      hg.globalAlpha = 1; tag(540, 360, 540, 360, S.name, S.n, clamp((t - tv - 0.25) / 0.15), 1 + 0.25 * (1 - easeOut((t - tv - 0.25) / 0.22))); }
+      hg.globalAlpha = 1; if (S.name) tag(540, 360, 540, 360, S.name, S.n, clamp((t - tv - 0.25) / 0.15), 1 + 0.25 * (1 - easeOut((t - tv - 0.25) / 0.22))); }
     hg.restore(); }
 }
 FLAGS.forEach((f, i) => f.userData.ph = i * 1.7); BULBS.forEach((b, i) => b.userData.ph = i * 0.9);
