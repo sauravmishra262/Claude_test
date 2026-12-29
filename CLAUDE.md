@@ -244,4 +244,5 @@ The owner keeps **one chat session per topic** (e.g. one for Gita, one for Hanum
 - **Pure story, no "real life" lines** (owner, Dec 2026): asides to the viewer break the flow. Lessons may appear only as dialogue inside the story.
 - **Tempo must only rise** from start to end: slow and heavy at first, then quicker, then war or a thriller run of events, with one calm closing image. Shorter sentences in later parts.
 - **The opening scene matters most:** cold open on the most dramatic moment with action and sound at frame 1, no intro, title only after the first big beat. Plan the first 15 s shot by shot.
-- Chanakya script: `kahani-reels/scripts/kissa-chanakya-script.md`.
+- **Style for Chanakya: AI Image Style** (owner, Dec 2026: "don't want it in this style" about 3D Toon; picked the AI-image mix of the Mahabharata/Gita long videos). Prompts follow `scripts/gita-15min-image-prompts.md` (setup message, one self-contained prompt per image, same character description every time).
+- Chanakya script: `kahani-reels/scripts/kissa-chanakya-script.md`; copy-paste file (prompts + voice): `kahani-reels/scripts/kissa-chanakya-copy-paste.md`.
