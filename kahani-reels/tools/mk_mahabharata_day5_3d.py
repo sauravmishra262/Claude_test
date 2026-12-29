@@ -47,7 +47,8 @@ let KFR = [], PFR = [];
   let r = 0; for (let y = 262; y < 1200; y += STEP * 0.87, r++) for (let x = -40 + (r & 1 ? STEP / 2 : 0); x < 1120; x += STEP) { const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2;
     const jw = inW(MJ, xx, yy);
     if (jw || inW(MK, xx, yy)) { const d = KFR[clamp((xx + 40) >> 3, 0, 150)] - yy, leg = yy > 590 && Math.abs(xx - 540) > 165 ? Math.sign(xx - 540) : 0;
-      SOL.push({ x: xx, y: yy, a: "K", grp: d < 50 ? 0 : yy < 440 ? 2 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, wing: 0, jaw: jw ? Math.sign(xx - 540) : 0, leg, kal: 0, mix: Math.pow(rnd(), 0.7) }); }
+      const ax = Math.abs(xx - 540), back = !jw && yy < 640 && !leg && (yy > 400 ? ax < 112 : ax < 8 + (yy - 262) * 0.2);
+      SOL.push({ sc: back ? (ax < 10 ? 2 : (((yy - 262) % 36) < 11 && ax > 18) ? 1 : 0) : 0, x: xx, y: yy, a: "K", grp: d < 50 ? 0 : yy < 440 ? 2 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, wing: 0, jaw: jw ? Math.sign(xx - 540) : 0, leg, kal: 0, mix: Math.pow(rnd(), 0.7) }); }
     else if (inW(MP, xx, yy)) { const d = yy - PFR[clamp((xx + 40) >> 3, 0, 150)], pw = Math.abs(xx - 540) > 100 && yy < 1040 ? Math.sign(xx - 540) : 0;
       SOL.push({ x: xx, y: yy, a: "P", grp: d < 50 ? 0 : yy > 1080 ? 2 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, wing: 0, pw, horn: 0, mix: Math.pow(rnd(), 0.7) }); } } }
 ''')
@@ -65,6 +66,7 @@ const PULL = () => WD(7, 3);                          // "भीम": Bhima cuts
 const VOLLEY = () => WD(8, 3), RATHI = () => WD(8, 5); // Arjuna's evening volley; "पच्चीस हज़ार"
 const HIT_GADA = () => 1e9, GLAND = () => 1e9, FLEE = () => 1e9, HIT_BH = () => 1e9, BURST = BREAK, KILL = SON;
 const HIT_SATYAKI = () => 1e9, PUSH = BREAK, STORM = () => 1e9;
+const LUNGES = () => [STRIKE(), DIVE(), SNAP(), WD(6, 2), PULL()];
 const FLAPS = () => [MEET, STRIKE(), WD(2, 1)];
 function flap(t) { let v = 0; for (const T of FLAPS()) { const u = t - T; if (u < -0.6 || u > 0.3) continue;
     v += u < -0.15 ? -0.6 * ease((u + 0.6) / 0.45) : u < 0 ? -0.6 + 0.9 * Math.pow((u + 0.15) / 0.15, 2) : 0.3 * (1 - ease(u / 0.3)); } return v; }
@@ -79,7 +81,7 @@ function front(x, t) { return 12 * Math.sin(t * 0.45 + x * 0.0045) * warAmt(t) -
 const bulge = front;
 function reinf(t) { return ease(seg(t, MEET, B(3))) * (1 - 0.6 * ease(seg(t, B(9), E(9)))); }
 function pincer(t) { return 0; }
-function wings(t) { if (CV) return 1; return 0.75 * Math.sin(Math.PI * 2 * t / 0.85) * ease(seg(t, 0.05, 0.3)) * (1 - ease(seg(t, MEET - 0.5, MEET - 0.05))) + 0.5 * ease(seg(t, 0.5, MEET + 0.1)) + 0.5 * ease(seg(t, STRIKE() - 0.45, STRIKE() + 0.1)) + 0.65 * flap(t) - 0.4 * ease(seg(t, B(9), E(9))); }
+function wings(t) { if (CV) return 1; return 0.75 * Math.sin(Math.PI * 2 * t / 0.85) * ease(seg(t, 0.05, 0.3)) * (1 - ease(seg(t, MEET - 0.5, MEET - 0.05))) + 0.5 * ease(seg(t, 0.5, MEET + 0.1)) + 0.5 * ease(seg(t, STRIKE() - 0.45, STRIKE() + 0.1)) + 0.65 * flap(t) + 0.14 * Math.sin(Math.PI * 2 * t / 1.5) * ease(seg(t, MEET + 0.4, MEET + 1.2)) - 0.4 * ease(seg(t, B(9), E(9))); }
 // the jaws: gape wider as Bhima dives in, snap shut on "बंद", are torn open by Arjuna, then settle
 function chomp(t) { if (CV) return 0; const a = Math.pow(Math.sin(Math.PI * t / 0.9), 2) * 0.85 * ease(seg(t, 0.1, 0.4)) * (1 - ease(seg(t, MEET + 0.3, MEET + 1.1)));
   const b = Math.pow(Math.sin(Math.PI * (t - MEET) / 1.5), 2) * 0.5 * ease(seg(t, MEET + 0.9, MEET + 1.6)) * (1 - ease(seg(t, B(2) - 1.2, B(2) - 0.3))); return a + b; }
@@ -101,9 +103,12 @@ function solPos(s, t) { let [x, y] = solPos0(s, t); if (!ENH || s.hero || CV) re
 const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), rx = x - px, ry = y - py; return [px + rx * c - ry * sn, py + rx * sn + ry * c]; };
 function solPos0(s, t) { let x = s.x, y = s.y; const w = warAmt(t);
   if (s.a === "K") { if (s.jaw) { [x, y] = rot(x, y, 540 + s.jaw * 40, 690, s.jaw * 0.52 * jaw(t)); }
-    { const m = 1 - ease(seg(t, MEET - 0.2, MEET + 0.4)), sd = Math.sign(s.x - 540); if (s.leg) y += 13 * Math.sin(t * 7 + (sd > 0 ? 0 : 3.14)) * m;
+    { const m = 0.5 + 0.5 * (1 - ease(seg(t, MEET - 0.2, MEET + 0.4))), sd = Math.sign(s.x - 540); if (s.leg) y += 13 * Math.sin(t * 7 + (sd > 0 ? 0 : 3.14)) * m;
       if (!s.leg && s.y > 400 && s.y < 560 && Math.abs(s.x - 540) > 140) y += 13 * Math.sin(t * 7 + (sd > 0 ? 3.14 : 0)) * m;
-      if (s.y < 440) x += (14 * m + 6) * Math.sin(t * 2.6) * Math.pow((440 - s.y) / 170, 1.4); }
+      if (s.y < 440) x += (14 * m + 6) * Math.sin(t * 2.6) * Math.pow((440 - s.y) / 170, 1.4);
+      // the whole body ripples like a swimming crocodile (stronger toward the tail), and lunges at every big blow
+      x += 9 * Math.sin(0.016 * s.y - 3.0 * t) * clamp((700 - s.y) / 260) * (CV ? 0 : 1);
+      for (const T of LUNGES()) { const u = t - T; if (u > -0.25 && u < 1.6) y += 20 * (u < 0 ? ease((u + 0.25) / 0.25) : 1 - ease(u / 1.6)) * clamp((s.y - 300) / 300); } }
     if (s.leg && s.y > 600) y += 22 * ease(seg(t, 0.8, MEET + 0.2)) * (1 - backK(t));   // the front legs reach forward into the hawk's wings
     y += advK(t) - MST * (1 - mk(t)) + front(s.x, t) * (0.75 + 0.25 * s.front) + 28 * press(t) * (0.6 + 0.4 * s.front) + (85 * (s.rear || 0) + 45 * (1 - s.front)) * reinf(t); }
   else { if (s.pw) { const k = wings(t), bb = clamp((Math.abs(s.x - 540) - 100) / 200); [x, y] = rot(x, y, 540 + s.pw * 95, 960, -s.pw * 0.3 * k * bb); }
@@ -262,5 +267,6 @@ R("<b>कौरव</b> &nbsp;भीष्म &nbsp;·&nbsp; <i>पांडव</
 R('if (Q.get("cvt") === "2") addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = "आसमान से उतरा"; document.getElementById("cvl2").textContent = "घटोत्कच!"; document.querySelector("#cv .red").textContent = "भाग खड़ी हुई कौरव सेना 😳"; });', '')
 R("  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);\n", "  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); crocEyes(t);\n")
 R("  for (const [x, y, h, dead, a, small] of labs) label(", "  srcSand(t); for (const [x, y, h, dead, a, small] of labs) label(")
+R('COL = s => s.kal ? KALC[s.v % 5] : ARMY[s.a].col[s.v % 5];', 'COL = s => s.kal ? KALC[s.v % 5] : s.sc === 2 ? ["#d9a640", "#c8922e", "#e6b954", "#cf9c38", "#deaf4a"][s.v % 5] : s.sc === 1 ? ["#3c120b", "#4a170e", "#331009", "#451510", "#2e0e08"][s.v % 5] : ARMY[s.a].col[s.v % 5];')
 open("mahabharata-day5-3d.html", "w").write(s)
 print("ok")
