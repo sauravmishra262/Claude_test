@@ -553,17 +553,21 @@ function sons(t) { if (CV || CVB) return; const t0 = B(6) - 0.1, t1 = E(7) + 0.8
 function why(t) { if (CV || CVB) return; const t0 = WHY() - 0.05, t1 = E(5) + 0.7; if (t < t0 || t > t1) return; const b = HEROES.find(h => h.id === "bhishma").at(t), [sx, sy, k] = PJ(b[0] + 70, b[1] - 20, 40);
   const pop = 1 + 1.4 * (1 - easeOut(clamp((t - t0) / 0.18))), al = clamp((t1 - t) / 0.3); g.save(); g.globalAlpha = al; g.translate(sx, sy); g.scale(pop, pop); g.textAlign = "center";
   g.font = '800 96px "Baloo 2"'; g.lineWidth = 12; g.strokeStyle = "#5a0a06"; g.strokeText("?", 0, 0); g.fillStyle = "#ffd23a"; g.fillText("?", 0, 0); g.restore(); }
-const GVA = Array.from({ length: 240 }, () => [rnd(), rnd(), rnd()]);
-const WAVES = () => [VOLLEY() - 0.35, VOLLEY() + 0.3, RATHI() - 0.12];
-function gvolley(t) { if (CV || CVB) return; const W = WAVES(); if (t < W[0] - 0.2 || t > E(8) + 1) return; const A = HEROES.find(h => h.id === "arjuna").at(t);
-  { const k = clamp((t - W[0] + 0.3) / 0.3) * clamp((E(8) + 0.8 - t) / 0.5), [gx, gy, gk] = PJ(A[0], A[1], 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, "110,240,220", k, 0, t, 2.1); g.restore(); }
+const NGV = 330, WAVES = () => [VOLLEY() - 0.35, VOLLEY() + 0.3, RATHI() - 0.12];
+let GVT = null;   // every arrow of the evening volley is aimed at a real Kaurava soldier, who falls when it lands
+function gvInit() { if (GVT) return; const W = WAVES(), C = SOL.filter(s => s.a === "K" && !s.jaw && s.grp !== 2 && s.y > 380 && s.dieT > VOLLEY()); for (let i = C.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [C[i], C[j]] = [C[j], C[i]]; }
+  GVT = []; for (let i = 0; i < NGV && i < C.length; i++) { const t0 = W[i % 3] + (i / NGV) * 0.5, T = t0 + 0.62 + rnd() * 0.12; C[i].dieT = Math.min(C[i].dieT, T); GVT.push([C[i], t0, T, rnd()]); } }
+function gvolley(t) { gvInit(); if (CV || CVB) return; const W = WAVES(); if (t < W[0] - 0.4 || t > E(8) + 1) return; const A = HEROES.find(h => h.id === "arjuna").at(t);
+  const dk = ease(seg(t, W[0] - 0.4, W[0])) * (1 - ease(seg(t, E(8) + 0.2, E(8) + 1))); g.fillStyle = `rgba(6,10,20,${0.32 * dk})`; g.fillRect(0, 0, 1080, 1920);   // the sky darkens under the arrows
+  { const k = dk, [gx, gy, gk] = PJ(A[0], A[1], 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, "110,240,220", k, 0, t, 1.55 + 0.15 * Math.sin(t * 9)); g.restore();
+    const [sx, sy] = PJ(A[0], A[1], 16), gr = g.createRadialGradient(sx, sy, 0, sx, sy, 150); gr.addColorStop(0, `rgba(170,255,240,${0.5 * k})`); gr.addColorStop(1, "rgba(170,255,240,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, 150, 0, 7); g.fill(); }
   g.lineCap = "round";
-  GVA.forEach(([a, b, c], i) => { const w = W[i % 3], t0 = w + (i / 240) * 0.45, p = (t - t0) / 0.62; const tx = 150 + a * 780, ty = KWAVE(tx) + advK(t) - 25 - b * 110 - 80 * backK(t);
-    if (p > 0 && p < 1) { const x0 = A[0] + (c - 0.5) * 30, y0 = A[1] - 10; streak(x0, y0, tx, ty, p, 240, "rgba(150,255,240,.35)", 7); streak(x0, y0, tx, ty, p, 240, "rgba(235,255,252,.95)", 2.6); }
-    else if (p >= 1 && p < 1.55) { const u = (p - 1) / 0.55, [sx, sy, k] = PJ(tx, ty, 6); g.fillStyle = `rgba(200,255,245,${0.75 * (1 - u)})`; g.beginPath(); g.arc(sx, sy, (5 + 22 * u) * k, 0, 7); g.fill();
-      g.strokeStyle = `rgba(255,255,255,${1 - u})`; g.lineWidth = 2; for (let r = 0; r < 4; r++) { const an = r * 1.57 + a * 3; g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx + Math.cos(an) * 18 * k * (0.4 + u), sy + Math.sin(an) * 18 * k * (0.4 + u) * SQ); g.stroke(); } } });
-  for (const w of W) ring(A[0], A[1], t, w, "170,255,240", 2);
-  const f = Math.max(0, 1 - (t - RATHI()) / 0.35); if (t >= RATHI() && f > 0) { g.fillStyle = `rgba(190,255,240,${0.24 * f})`; g.fillRect(0, 0, 1080, 1920); } }
+  for (const [s, t0, T, c] of GVT) { const p = (t - t0) / (T - t0), [tx, ty] = solPos(s, T);
+    if (p > 0 && p < 1) { const x0 = A[0] + (c - 0.5) * 30, y0 = A[1] - 10; streak(x0, y0, tx, ty, p, 300, "rgba(120,255,235,.3)", 9); streak(x0, y0, tx, ty, p, 300, "rgba(240,255,252,.98)", 3); }
+    else if (p >= 1 && t - T < 0.5) { const u = (t - T) / 0.5, [sx, sy, k] = PJ(tx, ty, 6); g.fillStyle = `rgba(200,255,245,${0.8 * (1 - u)})`; g.beginPath(); g.arc(sx, sy, (6 + 26 * u) * k, 0, 7); g.fill();
+      g.strokeStyle = `rgba(255,255,255,${1 - u})`; g.lineWidth = 2; for (let r = 0; r < 4; r++) { const an = r * 1.57 + c * 3; g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx + Math.cos(an) * 20 * k * (0.4 + u), sy + Math.sin(an) * 20 * k * (0.4 + u) * SQ); g.stroke(); } } }
+  for (const w of W) ring(A[0], A[1], t, w, "170,255,240", 3);
+  const f = Math.max(0, 1 - (t - RATHI()) / 0.4); if (t >= RATHI() && f > 0) { g.fillStyle = `rgba(190,255,240,${0.18 * f})`; g.fillRect(0, 0, 1080, 1920); } }
 function rathi(t) { if (CV || CVB) return; const t0 = RATHI() - 0.05, t1 = E(8) + 0.9; if (t < t0 || t > t1) return; const pop = 1 + 1.2 * (1 - easeOut(clamp((t - t0) / 0.16))), al = clamp((t1 - t) / 0.35);
   g.save(); g.globalAlpha = al; g.translate(400, 540); g.textAlign = "center"; g.font = '800 34px "Baloo 2"'; g.lineWidth = 8; g.strokeStyle = "#000"; g.strokeText("अर्जुन के बाण", 0, -92); g.fillStyle = "#fff"; g.fillText("अर्जुन के बाण", 0, -92);
   const nn = (Math.round(25000 * easeOut(clamp((t - t0) / 0.55)) / 100) * 100).toLocaleString("en-IN") + " रथी"; g.scale(pop, pop); g.font = '800 112px "Baloo 2"'; g.lineWidth = 15; g.strokeStyle = "#5a0a06"; g.strokeText(nn, 0, 26); g.fillStyle = "#ffd23a"; g.fillText(nn, 0, 26); g.restore(); }
@@ -598,7 +602,7 @@ function armyOutline(t) { if (!OLM) { OLM = document.createElement("canvas"); OL
     r.globalCompositeOperation = "source-over"; r.clearRect(0, 0, 1080, 1920); for (let i = 0; i < 24; i++) { const an = i / 24 * Math.PI * 2; r.drawImage(OLM, Math.cos(an) * 7, Math.sin(an) * 7); }
     r.globalCompositeOperation = "source-in"; r.fillStyle = "#ffd75a"; r.fillRect(0, 0, 1080, 1920); r.globalCompositeOperation = "destination-out"; r.drawImage(OLM, 0, 0);
     g.save(); g.shadowBlur = 22; g.shadowColor = "#ffb22e"; g.drawImage(OLR, 0, 0); g.shadowBlur = 0; g.drawImage(OLR, 0, 0); g.restore(); } }
-function craneGlow(t) { sons(t); why(t); rathi(t); jawFx(t); gvolley(t); if (COVER || CV || CVB) return; const t0 = WD(9, 3) + 0.4, k = ease(seg(t, t0, t0 + 1.4)), dk = seg(t, t0 - 0.4, t0 + 0.3); if (dk <= 0) return;
+function craneGlow(t) { gvolley(t); sons(t); why(t); rathi(t); jawFx(t); if (COVER || CV || CVB) return; const t0 = WD(9, 3) + 0.4, k = ease(seg(t, t0, t0 + 1.4)), dk = seg(t, t0 - 0.4, t0 + 0.3); if (dk <= 0) return;
   const gr = g.createLinearGradient(0, 600, 0, 1500); gr.addColorStop(0, "rgba(8,4,2,0)"); gr.addColorStop(0.2, `rgba(8,4,2,${0.55 * dk})`); gr.addColorStop(1, `rgba(8,4,2,${0.7 * dk})`); g.fillStyle = gr; g.fillRect(0, 600, 1080, 900);
   // the same Makara, now gold over the PANDAVA half with its snout toward the Kauravas (tomorrow the Pandavas take it)
   const RH = [[0, 330], [22, 300], [34, 220], [48, 160], [72, 118], [76, 70], [58, 40], [92, 10], [178, 52], [196, 30], [118, -20], [116, -120], [118, -190], [196, -232], [184, -258], [100, -246], [70, -300], [44, -380], [26, -460], [0, -540]];
