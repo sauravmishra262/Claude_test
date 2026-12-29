@@ -13,27 +13,27 @@
 
 "धक्के मारकर निकालो इसे!"
 
-पाटलिपुत्र के राजमहल में दान-सभा चल रही थी। ब्राह्मणों के लिए सबसे ऊँचा आसन सजा था। और उस आसन पर, बिना पूछे, एक अनजान ब्राह्मण आकर बैठ गया।
+पाटलिपुत्र के राजमहल की दान-सभा ठहाकों से गूँज उठी। ब्राह्मणों के सबसे ऊँचे आसन पर बैठा एक दुबला-पतला ब्राह्मण, अचानक पूरे दरबार की हँसी का निशाना बन गया था।
 
-दुबला शरीर। टेढ़े पैर। टूटे दाँत। राजा धनानंद ने उसे देखा, और उसका चेहरा घृणा से भर गया।
+उसका कसूर? बस इतना, कि वो उस आसन पर बैठ गया था। टेढ़े पैर, टूटे दाँत। राजा धनानंद ने उसे देखा, और घृणा से मुँह फेर लिया।
 
-सेवकों ने उस ब्राह्मण को आसन से उठाया, और धक्के देकर सभा से बाहर निकाल दिया।
+सैनिकों ने उसे आसन से घसीटा, और महल की सीढ़ियों से नीचे धकेल दिया।
 
-ब्राह्मण मुड़ा। उसने सिंहासन की ओर देखा, और अपनी चोटी खोल दी।
+ब्राह्मण धीरे-धीरे उठा। होंठ से खून बह रहा था। उसने सिंहासन की ओर देखा, और अपनी चोटी खोल दी।
 
 "सुन ले धनानंद! जब तक तेरे वंश का नाश नहीं कर दूँगा, तब तक यह चोटी नहीं बाँधूँगा!"
 
-राजा के लिए यह एक भिखारी ब्राह्मण का ग़ुस्सा था। उसे नहीं पता था, कि यह अपमान नंद वंश को कितना महँगा पड़ने वाला है।
+दरबार फिर हँसा। राजा भी हँसा। किसी को नहीं पता था, कि यह नंद वंश की आख़िरी हँसी थी।
 
 उस ब्राह्मण का नाम था विष्णुगुप्त। दुनिया उसे जानती है, चाणक्य के नाम से।
 
 वो तक्षशिला से आया था। वेदों का ज्ञाता, राजनीति का पंडित। पर राजा ने उसका ज्ञान नहीं देखा, सिर्फ़ उसका चेहरा देखा।
 
-उसी दिन राजा का हुक्म निकला, "पकड़ो उस ब्राह्मण को!" सैनिक पाटलिपुत्र की गलियों में दौड़ पड़े।
+उसी रात राजा का हुक्म निकला, "उस ब्राह्मण को पकड़ो!" मशालें लिए सैनिक पाटलिपुत्र की गलियों में दौड़ पड़े। हर गली छानी गई, हर घर की तलाशी हुई।
 
-पर चाणक्य ने भेस बदल लिया। सिर झुकाए, एक आजीवक साधु बनकर, वो सैनिकों के बीच से निकल गया। किसी ने उसे नहीं पहचाना।
+एक मोड़ पर सैनिक एक साधु के पास से गुज़रे। राख से लिपटा शरीर, झुका हुआ सिर, हाथ में भिक्षा-पात्र। सैनिक आगे बढ़ गए। साधु ने सिर उठाया। वो चाणक्य था।
 
-शहर पीछे छूट गया। चाणक्य पहुँचे विंध्य के घने जंगलों में। वहाँ उन्होंने धन जुटाया, अस्सी करोड़ सिक्के, और उसे ज़मीन में गाड़ दिया।
+सुबह होने से पहले वह शहर से बाहर था। कई दिन चलकर वो पहुँचा विंध्य के घने जंगलों में। वहाँ, एक पुराने बरगद की जड़ों में, उसने गाड़ दिया एक ख़ज़ाना। अस्सी करोड़ सिक्के।
 
 क्योंकि एक राजा को गिराने के लिए, सिर्फ़ धन नहीं, एक नया राजा भी चाहिए था। और चाणक्य को वो राजा मिला, एक गाँव की धूल में।
 
@@ -59,7 +59,7 @@
 
 फिर शुरू हुए सात कठिन साल। शस्त्र विद्या, घुड़सवारी, युद्ध की चालें, और राज चलाने के गुर। चंद्रगुप्त गिरता, उठता, फिर गिरता। चाणक्य उसे एक दिन भी रुकने नहीं देते।
 
-सात साल बाद, चाणक्य उसे विंध्य के जंगल में ले गए। उसी जगह, जहाँ धन गड़ा था। मिट्टी हटी, और सिक्कों की चमक से अँधेरा जगमगा उठा।
+सात साल बाद, एक अँधेरी रात, चाणक्य उसे विंध्य के जंगल में उसी बरगद के नीचे ले गए। मिट्टी हटी, और सिक्कों की चमक से अँधेरा जगमगा उठा।
 
 "ये धन तुम्हारी सेना का है, चंद्रगुप्त। अब तुम्हें राजा बनना है।"
 
@@ -71,15 +71,15 @@
 
 वो सीधे राजधानी पर टूट पड़े। और यहीं उनसे सबसे बड़ी भूल हुई।
 
-नंद की सेना उस समय की सबसे बड़ी सेनाओं में थी। दो लाख पैदल सैनिक। बीस हज़ार घुड़सवार। दो हज़ार रथ। और हज़ारों युद्ध-हाथी। चंद्रगुप्त की छोटी सी सेना बुरी तरह हार गई।
+नंद की सेना उस समय की सबसे बड़ी सेनाओं में थी। दो लाख पैदल सैनिक। बीस हज़ार घुड़सवार। दो हज़ार रथ। और हज़ारों युद्ध-हाथी। हाथियों की चिंघाड़ से ज़मीन काँप उठी। चंद्रगुप्त की छोटी सी सेना देखते ही देखते बिखर गई।
 
-चाणक्य और चंद्रगुप्त जान बचाकर भागे। पीछे नंद के घुड़सवार।
+चाणक्य और चंद्रगुप्त जान बचाकर भागे। पीछे नंद के घुड़सवार। तीर सिर के ऊपर से सनसनाते हुए निकल रहे थे।
 
 एक तालाब के पास चाणक्य ने कहा, "कूद जाओ!" चंद्रगुप्त कमल के पत्तों के बीच पानी में छिप गया। और चाणक्य किनारे पर आँखें मूँदकर बैठ गए, जैसे कोई योगी ध्यान में हो।
 
 एक घुड़सवार आया। "योगी! कोई लड़का इधर से भागा?" चाणक्य ने चुपचाप तालाब की ओर इशारा कर दिया।
 
-घुड़सवार घोड़े से उतरा, और पानी में उतरने के लिए अपना कवच खोलने लगा। उसी पल चाणक्य ने उसकी तलवार उठाई, और एक वार में उसे ख़त्म कर दिया।
+घुड़सवार घोड़े से उतरा। पानी के अंदर चंद्रगुप्त की साँस रुक गई। सैनिक ने तलवार ज़मीन पर रखी, और अपना कवच खोलने लगा। उसी पल चाणक्य ने उसकी तलवार उठाई, और एक वार में उसे ख़त्म कर दिया।
 
 कई दिन दोनों भूखे-प्यासे भटकते रहे। एक शाम, भेस बदलकर, वो एक गाँव में एक घर के बाहर रुके। अंदर एक माँ ने अपने बेटे को गरम-गरम दलिया परोसा।
 
@@ -97,7 +97,7 @@
 
 धीरे-धीरे मगध चारों तरफ़ से घिर गया।
 
-फिर पाटलिपुत्र घेरा गया। किनारों से कटा हुआ नंद का राज इस बार टिक नहीं पाया। धनानंद हारा, और नंद वंश का अंत हो गया।
+फिर पाटलिपुत्र घेरा गया। दीवारों पर आग बरसी, दरवाज़ों पर हाथी टकराए। किनारों से कटा हुआ नंद का राज इस बार टिक नहीं पाया। धनानंद हारा, और नंद वंश का अंत हो गया।
 
 चाणक्य उसी महल में खड़े थे, जहाँ से उन्हें धक्के देकर निकाला गया था। सबको लगा, अब चोटी बँधेगी।
 
@@ -107,9 +107,9 @@
 
 ## Part 4 — शह और मात (about 6:30–8:30)
 
-पहला वार आया एक तोहफ़े के रूप में। एक बेहद सुंदर लड़की, चंद्रगुप्त के लिए। पर चाणक्य ने भेद जान लिया। विषकन्या। जिसका स्पर्श ही मौत था।
+पहला वार आया एक तोहफ़े के रूप में। एक बेहद सुंदर लड़की, चंद्रगुप्त के लिए। चाणक्य ने उसे एक नज़र देखा, और पहचान लिया। विषकन्या। जिसका स्पर्श ही मौत था।
 
-चाणक्य ने चाल पलट दी। वो लड़की पहुँची पर्वतक के पास, वही पर्वतक, जिससे आधे राज्य का वादा था। और पर्वतक की मौत हो गई।
+चाणक्य ने चाल पलट दी। वो लड़की पहुँची पर्वतक के पास, वही पर्वतक, जिससे आधे राज्य का वादा था। सुबह तक पर्वतक मर चुका था।
 
 दूसरा वार। चंद्रगुप्त के शयनकक्ष में चाणक्य ने कुछ अजीब देखा। दीवार की एक दरार से चींटियों की क़तार निकल रही थी, मुँह में भात के दाने लिए। दीवार के अंदर भात? वहाँ कोई छिपा था।
 
@@ -121,7 +121,7 @@
 
 रानी को बचाने का समय नहीं था। पर बच्चे को बचाया जा सकता था। चाणक्य ने एक पल भी नहीं गँवाया, और रानी के गर्भ से बच्चे को निकाल लिया।
 
-बच्चा ज़िंदा था। बस उसके सिर पर ज़हर की एक बूँद, एक बिंदु लग गया था। इसलिए उसका नाम पड़ा, बिंदुसार।
+बच्चा ज़िंदा था। बस उसके सिर पर ज़हर की एक नीली बूँद, एक बिंदु लग गया था। इसलिए उसका नाम पड़ा, बिंदुसार।
 
 अब आख़िरी चाल। राक्षस ने अपना परिवार अपने मित्र, जौहरी चंदनदास के घर छिपा रखा था। वहीं राक्षस की पत्नी की उँगली से उसकी मुहर वाली अँगूठी गिरी, और चाणक्य का जासूस उसे उठा लाया।
 
@@ -133,11 +133,11 @@
 
 सामने चाणक्य खड़े थे। सबको लगा, अब राक्षस का अंत है।
 
-पर चाणक्य ने एक शर्त रखी। "चंदनदास जिएगा, अगर आप चंद्रगुप्त के मंत्री की तलवार उठा लें।"
+पर चाणक्य ने सिर झुकाया, और मंत्री की तलवार आगे बढ़ा दी। "चंदनदास जिएगा, अगर आप चंद्रगुप्त के मंत्री बनें, अमात्य राक्षस।"
 
 राक्षस ने अपने मित्र के लिए तलवार उठा ली। और वो समझ गया, ये खेल उसे मारने का था ही नहीं। ये खेल उसे जीतने का था।
 
-उसी दिन चाणक्य ने धीरे-धीरे अपनी चोटी बाँधी। प्रतिज्ञा पूरी हुई।
+उस रात, सूने दरबार में, उन्हीं सीढ़ियों पर, चाणक्य अकेले खड़े थे। उन्होंने धीरे-धीरे अपनी चोटी बाँधी। प्रतिज्ञा पूरी हुई।
 
 एक अपमान से शुरू हुई कहानी, एक विशाल साम्राज्य पर ख़त्म हुई, मौर्य साम्राज्य। और उसे बनाने वाला ब्राह्मण? सबसे ताक़तवर मंत्री होकर भी, वो रहता रहा एक साधारण कुटिया में।
 
@@ -166,26 +166,20 @@ Almost nothing about Chanakya is documented history: his life is known from four
 | Rakshasa's signet ring falls from his wife's finger at Chandanadasa's house; forged letter; Malayaketu drives Rakshasa away; Chandanadasa sentenced to impalement; Rakshasa gives himself up; takes the minister's sword to save his friend; Chanakya ties his shikha | Mudrarakshasa (Acts 1, 5, 7) |
 | Chanakya lives in a humble hut even as chief minister | Mudrarakshasa (Act 3) |
 
-**Removed in the fact-check (not in any old source):**
-- Chanakya warning Nanda about Alexander and asking him to "unite Bharat" (a modern TV-serial idea).
-- Being dragged by his shikha, thrown down the palace steps, blood on his forehead, a storm.
-- Soldiers breaking down doors.
-- The kusha grass with buttermilk and ants (only the Kashmiri version has a grass episode, and there it happens before the insult, without Chandragupta).
-- The gates of Pataliputra opened from inside; Nanda's generals bought.
-- Breaking the wall to find the assassins (the play says the room was burned).
-- A blue mark on Bindusara; "khichdi" (the source says hot porridge).
-- Chanakya tying the shikha on the palace steps; "India's biggest empire".
+**The rule (owner, Dec 2026):** every *event* comes from the sources above; *how* it is shown is artistic liberty: night, storm, the laughing court, being dragged and pushed down the steps, blood on the lip, torches, arrows in the chase, the banyan tree, a blue drop, the steps at the end, and dialogue worded for drama.
+
+**Events not used (they are inventions, not in any old text):** Chanakya warning Nanda about Alexander and asking him to unite Bharat; the kusha grass with buttermilk (the Kashmiri grass episode happens before the insult, without Chandragupta); Pataliputra's gates opened by traitors; breaking the wall to find the assassins (the play says the room was burned).
 
 ## Opening scene (first 15 seconds, shot by shot)
 | Time | Shot | Sound |
 |---|---|---|
 | 0.0 s | Hard cut: Chanakya on the chief seat, face big and clear; behind him, out of focus, Nanda points and shouts | "धक्के मारकर निकालो इसे!" at frame 1, drum hit |
-| 1.5 s | Wide: the alms assembly, Brahmins in rows, the high seat | Murmur of the hall |
+| 1.5 s | Wide: the whole court laughing, Chanakya alone on the high seat | Court laughter |
 | 3.5 s | Nanda's face twisting with disgust | Low hit |
-| 5.0 s | Servants lift Chanakya from the seat and push him out through the doors | Scuffle, thud |
-| 7.5 s | He turns and pulls the knot; the shikha falls open | Single deep drum |
-| 9.0 s | Big close-up, eyes burning, the vow; the camera pushes in | Hit on "नहीं बाँधूँगा!" |
-| 13.0 s | Nanda turns away, careless; the camera pulls back fast | Music swells |
+| 5.0 s | Guards drag him off the seat; slow motion as he is pushed down the palace steps into the stormy night | Whoosh, heavy thud, then silence |
+| 7.5 s | He rises, blood on his lip, and pulls the knot; the shikha falls open in the wind | Single deep drum |
+| 9.0 s | Big close-up, eyes burning, the vow; lightning behind him; the camera pushes in | Thunder on "नहीं बाँधूँगा!" |
+| 13.0 s | Reverse: Nanda and the court laughing; the camera pulls back fast | Laughter echoes and fades |
 | 15.0 s | Title card over Chanakya's silhouette: "चाणक्य" | Music hit |
 
 Captions on from frame 1 (2–3 words, spoken word in gold). No hook ribbon or text other than captions until the title, so the face stays clear. A small source tag per part (e.g. "बौद्ध व जैन कथाएँ", "मुद्राराक्षस") sits top-left, like the reference reels.
