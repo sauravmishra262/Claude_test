@@ -27,12 +27,12 @@ Source on screen, the same as Day 5 (white, 2 lines, flat, top-right of the batt
 महाभारत, भीष्म पर्व (दिन 1)
 ```
 
-## Voice (slower than the reels)
+## Voice (normal pace)
 Voice: **Charon**. Record the 4 parts separately (about 90–110 s each).
 
 **v5 is slower:** about 830 words instead of 1,150 for the same 6:30–7:00. The lists of names and numbers are cut, there's one idea per line, and a beat after each turn of the scale. The voice line is calmer too.
 ```
-Deep Hindi storyteller, steady unhurried pace, a short natural pause after every sentence, dramatic but clear.
+Hindi storyteller, natural normal speaking pace like a TV documentary, brief pause only at the end of each sentence, dramatic but clear.
 ```
 
 ## Part 1 (copy)
