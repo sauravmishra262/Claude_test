@@ -235,7 +235,7 @@ function crocEyes(t) { if (CV || COVER) return; const al = 1 - ease(seg(t, B(9),
 const _R = new THREE.Vector3();
 function groundAt(px, py) { _R.set(px / 540 - 1, 1 - py / 960, 0.5).unproject(CAM).sub(CAM.position).normalize(); const k = -CAM.position.y / _R.y; return [CAM.position.x + _R.x * k, CAM.position.z + _R.z * k]; }
 function srcSand(t) { if (CV || CVB || COVER) return; const [wx, wy] = groundAt(1012, 452), O = PJ(wx, wy, 0), X = PJ(wx + 100, wy, 0), Y = PJ(wx, wy + 100, 0);
-  g.save(); g.globalAlpha = 1 - ease(seg(t, WD(9, 10) - 0.6, WD(9, 10) - 0.1)); g.setTransform((X[0] - O[0]) / 100, (X[1] - O[1]) / 100, (Y[0] - O[0]) / 100, (Y[1] - O[1]) / 100, O[0], O[1]); g.textAlign = "right"; g.textBaseline = "top";
+  g.save(); g.globalAlpha = 1 - ease(seg(t, WD(9, 10) - 0.6, WD(9, 10) - 0.1)); g.setTransform(1, 0, 0, 1, 1030, 410); g.textAlign = "right"; g.textBaseline = "top";
   const L = [['800 44px "Baloo 2"', "स्रोत: महाभारत, भीष्म पर्व"], ['800 40px "Baloo 2"', "(दिन 5)"]]; let y = 0;
   for (const [f, tx] of L) { g.font = f; g.lineJoin = "round"; g.lineWidth = 7; g.strokeStyle = "rgba(30,16,4,.7)"; g.strokeText(tx, 0, y); g.fillStyle = "rgba(30,16,4,.5)"; g.fillText(tx, 2.5, y + 3); g.fillStyle = "#fff"; g.fillText(tx, 0, y); y += parseInt(f.split(" ")[1]) + 6; } g.restore(); }
 function jawFx(t) { if (CV || CVB) return; jawLines(t); bhimaTrail(t); const u = (t - SNAP()) / 0.8; if (u > 0 && u < 1) { const m = HEROES.find(h => h.id === "bhima").at(SNAP()), [sx, sy, k] = PJ(m[0], m[1], 2), r = (20 + 170 * easeOut(u)) * k;
