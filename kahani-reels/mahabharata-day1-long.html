@@ -190,20 +190,27 @@ function solPos0(s, st) { let x = s.x, y = s.y;
       else y -= ml * (1 - s.front) * (15 + 25 * q); } }
   // the whole mass heaves: slow waves of pushing and giving way run along both armies all through the fight
   if (ml > 0 && !s.hero && !s.kal) { const sg = s.a === "K" ? 1 : -1, hv = Math.sin(s.x * 0.0055 - st * 0.55 + (s.a === "K" ? 0 : 1.3)) * Math.sin(s.x * 0.0021 + st * 0.23 + 0.8);
-    x += Math.sin(s.y * 0.004 + st * 0.4) * 4 * ml; y += sg * ml * hv * (9 + 16 * s.front); }
+    x += Math.sin(s.y * 0.004 + st * 0.4) * 4 * ml; y += sg * ml * hv * (9 + 16 * s.front);
+    const zx = s.wing ? s.y : s.x, su = Math.pow(Math.max(0, Math.sin(zx * 0.0075 - st * 0.75 + (s.a === "K" ? 0 : 2.2))), 4) * Math.pow(Math.max(0, Math.sin(st * 0.31 + zx * 0.0016 + (s.a === "K" ? 0 : 1.6))), 2), A = ml * su * (14 + 46 * s.front) * (0.5 + 0.5 * s.mix);
+    if (s.a === "K" && s.wing) { const th = wingTh(st); x -= s.wing * Math.sin(th) * A; y += Math.cos(th) * A; }
+    else if (s.a === "K") y += A;
+    else { const dx = s.x - 540, out = clamp((Math.abs(dx) - 260) / 300); x += Math.sign(dx) * out * A; y -= (1 - out) * A; } }
   // a whole day of fighting wears the formations down: regiments drift, lines go ragged, the fronts bend into each other
   const wd = wear(st); if (wd > 0 && !s.hero && !s.kal) { const fr = 0.3 + 0.7 * s.front, sg = s.a === "K" ? 1 : -1;
     const n1 = Math.sin(s.x * 0.011 + 1.3) * Math.cos(s.y * 0.017 + s.x * 0.003), n2 = Math.sin(s.y * 0.009 - s.x * 0.007 + 2.1), n3 = Math.sin(s.x * 0.004 + 0.7);
     const fr2 = 0.55 + 0.45 * s.front; x += wd * fr2 * (40 * n1 + 26 * (s.mix - 0.5) + 12 * Math.sin(s.ph * 3.1)); y += wd * fr2 * (32 * n2 + 22 * (((s.ph * 1.7) % 1) - 0.5)) + sg * wd * (0.3 + s.front) * (25 + 45 * Math.max(0, n3)); }
   if (s.cav) { const [cx, cy] = cavAt(s.cav, st); if (cx !== null) { const k = cavK(st), ox = (s.x - CAV[s.cav].x) * 0.8, oy = (s.y - CAV[s.cav].y) * 0.8, eng = cavEng(st);
-      x = lerp(x, cx + ox + eng * Math.sin(st * 1.9 + s.ph) * 5 - s.cav * eng * (6 + 30 * s.mix) * (0.6 + 0.4 * Math.sin(st * 0.5 + s.ph)), k); y = lerp(y, cy + oy + eng * Math.cos(st * 1.7 + s.ph) * 5, k); } }
+      const sv = Math.pow(Math.max(0, Math.sin(st * 0.8 + s.ph * 0.3)), 3);   // charge, fall back, charge again
+      x = lerp(x, cx + ox + eng * Math.sin(st * 1.9 + s.ph) * 5, k); y = lerp(y, cy + oy + eng * Math.cos(st * 1.7 + s.ph) * 5 - eng * (10 + 45 * s.mix) * (0.5 + 0.8 * sv), k); } }
+  // the Pandava rear head turns round to meet the riders coming from behind
+  if (s.a === "P" && s.y > 1440 && !s.hero) { const e = cavEng(st), sd = Math.sign(s.x - 540) || 1, near = clamp((Math.abs(s.x - 540) - 40) / 200); if (e > 0) y += e * near * (8 + 30 * s.mix) * (0.7 + 0.5 * Math.pow(Math.max(0, Math.sin(st * 0.8 + 1.2)), 3)); }
   // after Yudhishthira stops the battle both armies leave their formations and walk back to camp to rest round the fires
   const ck = st > T.STOP ? ease(seg(st, T.STOP + 0.8 + s.ph * 0.36, T.STOP + 6.8 + s.ph * 0.36)) : 0;
   if (ck > 0 && !s.hero) { const c = campOf(s); x = lerp(x, c[0], ck); y = lerp(y, c[1], ck); }
   return [x, y]; }
 // squad centre path (world px, after the march): out round the far side of the wing, down the flank, in to the Vajra's rear head
-const CAVP = sd => { const X = x => 540 + sd * (x - 540); return [[X(1010), 390], [X(1330), 330], [X(1760), 560], [X(1820), 1100], [X(1540), 1560], [X(1075), 1455]]; };
-const cavT = () => [T.COL + 2.6, T.COL + 12, T.RET - 11, T.RET - 2.5];
+const CAVP = sd => { const X = x => 540 + sd * (x - 540); return [[X(1010), 390], [X(1360), 330], [X(1800), 620], [X(1880), 1250], [X(1620), 1830], [X(1040), 1900], [X(650), 1640]]; };
+const cavT = () => [T.COL + 2.6, T.COL + 13, T.RET - 12, T.RET - 2.5];
 const cavK = st => { const [a, b, c, d] = cavT(); return bump(st, a - 0.3, a + 0.8, d - 0.8, d + 0.3); };
 const cavEng = st => { const [a, b, c, d] = cavT(); return bump(st, b - 0.8, b + 0.8, c, c + 1.2); };
 function cavAt(sd, st) { const [a, b, c, d] = cavT(); if (st < a - 0.3 || st > d + 0.3) return [null, null]; const P = CAVP(sd), C = CAV[sd], home = [C.x, C.y + KADV];
@@ -400,7 +407,7 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(B(19) + 0.5, [540, 1110], 1.15, 0.64, 0), K(E(20), [540, 1130], 1.2, 0.66, 0), K(B(21) + 0.6, ["bhima", 0, 30], 2.2, 0.8, 0.15), K(B(22) + 0.3, ["dhrishta"], 2.2, 0.8, 0.1), K(B(23) + 0.5, ["arjuna"], 2.3, 0.84, -0.18),
     K(B(24) + 0.6, [540, 900], 1.3, 0.72, 0.15), K(T.YW1, ["yudhi", 0, 40], 1.7, 0.8, 0.25), K(T.YW3, ["yudhi", 0, -60], 1.5, 0.74, 0.1), K(B(27) + 0.5, ["yuyutsu", 0, 120], 1.45, 0.74, -0.2), K(E(27) + 0.5, ["yuyutsu", 0, 60], 1.45, 0.72, -0.15),
     K(B(28) + 0.8, [540, 820], 0.92, 0.62, 0), K(T.CON1 + 0.6, ["bhishma", 0, 90], 1.3, 1.32, 0.12), K(E(29), ["bhishma", 0, 70], 1.45, 1.36, 0.2), K(E(30), [540, 820], 1.05, 0.64, 0), K(T.MARCH, [540, 800], 0.98, 0.66, 0), K(T.COL + 0.2, [540, 790], 1.08, 0.86, 0.12),
-    K(B(33) + 0.6, [560, 1000], 0.74, 0.72, 0.06), K(E(34), [560, 1040], 0.72, 0.68, 0), K(E(35), [540, 1000], 0.8, 0.66, 0), K(B(36) + 0.5, [540, 800], 1.15, 0.66, 0), K(E(37), [500, 820], 1.15, 0.66, 0), K(B(38) + 0.6, [1010, 1330], 2.3, 1.27, 0.42), K(E(39) - 0.4, [960, 1360], 2.55, 1.3, 0.25), K(E(40), [540, 820], 0.95, 0.62, 0),
+    K(B(33) + 0.6, [560, 1000], 0.74, 0.72, 0.06), K(E(34), [560, 1040], 0.72, 0.68, 0), K(E(35), [560, 1180], 0.7, 0.6, 0), K(B(36) + 0.5, [540, 800], 1.15, 0.66, 0), K(E(37), [500, 820], 1.15, 0.66, 0), K(B(38) + 0.6, [700, 1640], 2.1, 1.26, 0.18), K(E(39) - 0.4, [560, 1600], 2.35, 1.3, -0.08), K(E(40), [540, 820], 0.95, 0.62, 0),
     K(T.R0 + 0.5, ["bhishma", 0, 40], 1.6, 0.84, 0.22), K(E(43), ["bhishma", 0, 20], 1.75, 0.88, 0.32), K(E(46), ["bhishma", 40, 20], 1.55, 0.8, 0.18), K(T.ABH + 0.8, ["abhi", 0, -20], 2.0, 0.8, -0.1),
     K(B(49) + 0.8, ["abfight", 0, 20], 1.9, 0.82, -0.15), K(T.FLAGSHOT - 0.4, ["bhishma", 20, 10], 2.5, 0.88, -0.25), K(T.FLAG + 1.5, ["abfight"], 2.2, 0.84, -0.2), K(E(54), ["abfight", 0, 20], 1.7, 0.78, -0.1),
     K(T.RESC + 1.5, ["abhi", 0, 0], 1.6, 0.8, 0.05), K(E(57) + 0.3, [620, 900], 1.25, 0.7, 0), K(B(59) + 1, ["uttar", 0, -20], 1.6, 0.74, 0.1), K(E(61), ["uttar", 20, -40], 1.75, 0.78, 0.18),
@@ -410,7 +417,8 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(B(82) + 1.2, [470, 820], 1.55, 1.46, 0.5), K(E(82), [500, 840], 1.4, 1.42, 0.42), K(B(83) + 0.5, ["bhishma", 0, 30], 1.6, 0.74, 0.1), K(E(84), ["bhishma", 0, 30], 1.7, 0.76, 0.15), K(B(85) + 0.5, ["virata", -60, -40], 1.6, 0.76, 0),
     K(T.NIGHT + 1.5, [540, 1400], 1.9, 1.4, 0.05), K(E(87), [545, 1420], 2.1, 1.42, 0.1), K(B(88) + 0.6, [540, 1200], 1.05, 0.62, 0), K(E(88), [540, 1150], 1.0, 0.62, 0), K(B(89) + 0.8, [540, 900], 0.9, 0.6, 0), K(1e4, [540, 900], 0.9, 0.6, 0)]; }
 let CK = null;
-function camAt(t, st) { const c = clipAt(t);
+function camAt(t, st) { if (Q.get("topcam")) return [540, 900, 0.5, 0.35, 0];   // debug: whole field from above
+  const c = clipAt(t);
   if (c) { const u = seg(t, c[0], c[1]), f = focus([c[4]], st); return [f[0], f[1] + 20, c[5] * (1 + 0.06 * u), c[6], lerp(c[7], c[8], u)]; }
   if (!CK) CK = camKeys(); const K = CK; let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const a = K[i - 1], b = K[i], k = ease(seg(t, a[0], b[0]));
   const fa = focus(a[1], st), fb = focus(b[1], st);
