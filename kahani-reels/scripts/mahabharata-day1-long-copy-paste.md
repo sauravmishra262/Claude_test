@@ -221,7 +221,7 @@ Two lines carry a little licence:
 14. **Night camp:** torches, Virata's tent dark, and Yudhishthira and Krishna as two glowing light-forms.
 15. **End:** a gold Krauncha outline draws over the Pandava half, with the text "कल · दूसरा दिन / क्या तराजू पलटेगा?". The comment question shows at the end.
 
-**YouTube chapters** (rough; final times come from your recording):
+**YouTube chapters** (rough plan; the final times from the recording are in the description below):
 ```
 0:00 भीष्म की कसम, और पांडवों की हार
 0:30 24 लाख बनाम 15 लाख
@@ -270,7 +270,17 @@ Mahabharata War Day 1: Bhishma Kept His Vow, So Why Were the Pandavas Nearly Def
 
 अध्याय:
 0:00 भीष्म की कसम
-(final chapter times after the voice is recorded)
+0:31 भोर: 24 लाख बनाम 15 लाख
+1:14 कर्ण क्यों नहीं लड़ा?
+1:33 अर्जुन का वज्र व्यूह
+1:57 युधिष्ठिर और युयुत्सु
+2:29 शंखनाद और टक्कर
+3:18 भीष्म का तूफ़ान
+3:55 अभिमन्यु ने गिराया भीष्म का ध्वज
+4:43 उत्तर
+5:39 श्वेत बनाम भीष्म
+6:47 सूर्यास्त
+7:05 रात, और क्रौंच व्यूह
 
 हर दिन की कहानी, दिन 1 से दिन 18 तक। अगला भाग: दिन 2, क्रौंचारुण व्यूह।
 
