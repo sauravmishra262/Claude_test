@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>काशी के घाट: 8 घाट, 8 राज़ (3D toon boat ride, 9:16)</title>
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+  html, body { margin: 0; background: #111; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  #stage { width: 540px; height: 960px; position: relative; overflow: hidden; font-family: "Baloo 2", sans-serif; }
+  #stage canvas { position: absolute; inset: 0; width: 540px !important; height: 960px !important; }
+  .ov { position: absolute; pointer-events: none; }
+  #topfade { left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(rgba(10,6,20,.72), rgba(10,6,20,0)); opacity: 0; }
+  #hook { left: 0; right: 0; top: 96px; text-align: center; opacity: 0; }
+  #hook .tag { display: inline-block; padding: 3px 22px 0; border-radius: 22px; background: linear-gradient(#ffe680, #ffc21a); border: 3px solid #3a1408; box-shadow: 0 4px 0 #3a1408; color: #7a0c10; font-weight: 800; font-size: 30px; position: relative; overflow: hidden; }
+  #hook .tag i { position: absolute; top: 0; bottom: 0; width: 40px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.85), rgba(255,255,255,0)); transform: skewX(-20deg); }
+  #hook .l1 { margin-top: 12px; font-weight: 800; font-size: 64px; line-height: 1.05; color: #fff; text-shadow: 0 4px 0 #2a0c06, 4px 0 0 #2a0c06, -4px 0 0 #2a0c06, 0 -3px 0 #2a0c06, 3px 3px 0 #2a0c06, -3px 3px 0 #2a0c06, 0 8px 20px rgba(0,0,0,.55); }
+  #hook .l2 { font-weight: 800; font-size: 40px; white-space: nowrap; line-height: 1.08; color: #ffd84a; text-shadow: 0 4px 0 #9a0a12, 4px 0 0 #9a0a12, -4px 0 0 #9a0a12, 0 -3px 0 #9a0a12, 3px 3px 0 #9a0a12, -3px 3px 0 #9a0a12, 0 8px 22px rgba(0,0,0,.55); }
+  #cap { left: 0; right: 0; top: 690px; text-align: center; font-weight: 700; font-size: 40px; line-height: 1.1; color: #fff; padding: 0 24px;
+         text-shadow: 0 2px 3px rgba(0,0,0,.75), 0 0 14px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.9); }
+  #cap .on { color: #f8d23a; }
+  #big { left: 0; right: 0; top: 60px; text-align: center; font-weight: 800; font-size: 120px; line-height: 1; color: #ffd84a; opacity: 0;
+         text-shadow: 0 6px 0 #9a0a12, 6px 0 0 #9a0a12, -6px 0 0 #9a0a12, 0 -5px 0 #9a0a12, 0 12px 30px rgba(0,0,0,.6); }
+  #big small { display: block; font-size: 50px; margin-top: -6px; color: #fff; text-shadow: 0 4px 0 #2a0c06, 4px 0 0 #2a0c06, -4px 0 0 #2a0c06, 0 -3px 0 #2a0c06, 0 8px 20px rgba(0,0,0,.6); }
+  #count { left: 22px; top: 70px; opacity: 0; padding: 2px 14px 0; border-radius: 10px; background: rgba(22,26,32,.85); border: 1px solid rgba(255,255,255,.3); color: #fff; font-weight: 700; font-size: 24px; }
+  #count b { color: #ffd84a; }
+  #stamp { left: 0; right: 0; top: 150px; text-align: center; opacity: 0; }
+  #stamp span { display: inline-block; padding: 6px 26px 0; border-radius: 16px; background: linear-gradient(#e8343a, #a00a1a); border: 4px solid #ffd84a; color: #fff; font-weight: 800; font-size: 52px; box-shadow: 0 6px 0 #3a0806, 0 10px 30px rgba(0,0,0,.5); transform: rotate(-3deg); }
+  #endq { left: 0; right: 0; top: 140px; text-align: center; opacity: 0; }
+  #endq .a { font-weight: 800; font-size: 50px; color: #ffd84a; text-shadow: 0 4px 0 #9a0a12, 4px 0 0 #9a0a12, -4px 0 0 #9a0a12, 0 -3px 0 #9a0a12, 0 8px 22px rgba(0,0,0,.55); }
+  #endq .b { display: inline-block; margin-top: 8px; padding: 4px 20px 0; border-radius: 14px; background: #fff6e2; border: 3px solid #7a1c10; color: #3a1408; font-weight: 800; font-size: 34px; box-shadow: 0 4px 0 #3a1408; }
+  #flash { inset: 0; background: #fff1d6; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="hud" width="1080" height="1920"></canvas>
+  <img class="ov" id="ins" style="inset:0;width:540px;height:960px;object-fit:cover;opacity:0;transform-origin:50% 45%">
+  <div class="ov" id="disc" style="right:10px;bottom:150px;opacity:0;font-size:13px;color:rgba(255,255,255,.75);font-weight:600;text-shadow:0 1px 3px #000">Artistic visualization</div>
+  <div class="ov" id="flash"></div>
+  <div class="ov" id="topfade"></div>
+  <div class="ov" id="hook"><div class="tag">काशी के घाट<i></i></div><div class="l1">15 घाट, 15 राज़</div><div class="l2">पीसा से ज़्यादा झुका मंदिर 😳</div></div>
+  <div class="ov" id="stamp"><span>15 घाट · 15 राज़</span></div>
+  <div class="ov" id="count"><b>1</b> / 15</div>
+  <div class="ov" id="endq"><div class="a">पंद्रह घाट, पंद्रह राज़</div><div class="b">आप किस घाट पर गए हैं? 👇</div></div>
+  <div class="ov" id="big">15<small>घाट · 15 राज़</small></div>
+  <div class="ov" id="cap"></div>
+</div>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { Reflector } from "three/addons/objects/Reflector.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+
+const Q = new URLSearchParams(location.search), RENDER = Q.has("render"), CLEAN = Q.has("clean");
+const VER = Q.get("v") === "3" ? 3 : 1;
+const OPENB = Q.get("open") === "b";   // fast opening (owner: V1 start had a very high skip rate)
+const TLURL = Q.get("tl") || (OPENB ? "voiceover/kashi-ghats/v3/kashi-v3b-timeline.json" : VER === 3 ? "voiceover/kashi-ghats/v3/kashi-v3-timeline.json" : "voiceover/kashi-ghats/v1/kashi-v1-timeline.json");
+// version 3: the owner's AI images as short inserts at the start of 8 ghat shots (counter number → image)
+const IMG = VER === 3 ? { 1: "k01", 2: "k02", 3: "k03", 4: "k04", 7: "k05", 8: "k06", 11: "k07", 12: "k08" } : {};
+const IMGS = {}; for (const [n, k] of Object.entries(IMG)) { const im = new Image(); im.src = `assets/kashi/img/${k}.png`; IMGS[n] = im; }
+if (VER === 3) document.querySelector("#hook .l2").textContent = "पीसा से दोगुना झुका मंदिर 😳";
+if (OPENB) { document.querySelector("#hook .l1").textContent = "पीसा से दोगुना"; const l2 = document.querySelector("#hook .l2"); l2.textContent = "झुका मंदिर! 😳"; l2.style.fontSize = "64px"; document.getElementById("hook").style.top = "70px"; }
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); }, easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd() * a.length)];
+
+// ------------------------------------------------------------------ renderer, scene
+const stage = document.getElementById("stage");
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(2); R.setSize(540, 960); R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.insertBefore(R.domElement, stage.firstChild);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(52, 540 / 960, 0.5, 4000);
+scene.fog = new THREE.FogExp2(0xe0b080, 0.0013);
+// v2 look: ambient occlusion, soft bloom, depth of field, warm film grade + vignette + grain
+const NOPOST = Q.has("nopost");
+const composer = new EffectComposer(R); composer.setPixelRatio(2); composer.setSize(540, 960);
+composer.addPass(new RenderPass(scene, cam));
+const ao = new GTAOPass(scene, cam, 540, 960); ao.updateGtaoMaterial({ radius: 2.2, distanceExponent: 1.4, thickness: 2.5, scale: 1.2, samples: 12 }); ao.blendIntensity = 0.9;
+// sprites (flames, glows, smoke, diyas) must not enter the AO normal pass or the depth-of-field depth pass, or they show up as dark squares
+ao._overrideVisibility = function () { const c = this._visibilityCache; this.scene.traverse(o => { if ((o.isPoints || o.isLine || o.isSprite) && o.visible) { o.visible = false; c.push(o); } }); }; if (!Q.has("noao")) composer.addPass(ao);
+const bokeh = new BokehPass(scene, cam, { focus: 60, aperture: 0.00012, maxblur: 0.006 }); { const r0 = bokeh.render.bind(bokeh); bokeh.render = function (...a) { const hid = []; scene.traverse(o => { if (o.isSprite && o.visible) { hid.push(o); } });
+    const om = this.scene; const orig = this.renderTargetDepth; const rr = a[0]; const sr = rr.render.bind(rr);
+    rr.render = (sc, cm) => { if (sc.overrideMaterial) { for (const o of hid) o.visible = false; sr(sc, cm); for (const o of hid) o.visible = true; } else sr(sc, cm); };
+    r0(...a); rr.render = sr; }; }
+if (!Q.has("nodof")) composer.addPass(bokeh);
+const bloom = new UnrealBloomPass(new THREE.Vector2(540, 960), 0.18, 0.5, 0.9); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, time: { value: 0 }, warm: { value: 1 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float time, warm; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
+    void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
+      float l = dot(c, vec3(0.299,0.587,0.114)); c = mix(vec3(l), c, 0.86);                 // a little less saturated, like film
+      c = mix(c, c * vec3(1.06, 1.0, 0.9), warm);                                           // warm grade
+      c = (c - 0.5) * 1.06 + 0.5;                                                            // gentle contrast
+      vec2 q = vUv - 0.5; q.y *= 1.4; c *= 1.0 - 0.42 * smoothstep(0.25, 0.85, length(q));   // vignette
+      c += (h(vUv * 960.0 + time) - 0.5) * 0.025;                                            // grain
+      gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }` });
+composer.addPass(grade);
+const hemi = new THREE.HemisphereLight(0xbfd8ff, 0x8a5a30, 1.0); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffd0a0, 2.4); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 1, far: 700 }); sun.shadow.bias = -0.0006;
+scene.add(sun, sun.target);
+const fill = new THREE.DirectionalLight(0xffb880, 0); scene.add(fill, fill.target);
+
+// sky dome: vertical gradient + a soft sun glow
+const skyU = { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, bot: { value: new THREE.Color() }, sunDir: { value: new THREE.Vector3() }, sunCol: { value: new THREE.Color() }, glow: { value: 1 } };
+const sky = new THREE.Mesh(new THREE.SphereGeometry(3000, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyU,
+  vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `uniform vec3 top, mid, bot, sunCol, sunDir; uniform float glow; varying vec3 vD;
+    void main(){ float h = vD.y; vec3 c = h > 0.0 ? mix(mid, top, pow(clamp(h*2.2,0.0,1.0),0.7)) : mix(mid, bot, clamp(-h*6.0,0.0,1.0));
+      float s = max(dot(normalize(vD), normalize(sunDir)), 0.0); c += sunCol * (pow(s, 900.0) * 3.0 + pow(s, 24.0) * 0.45 * glow + pow(s, 4.0) * 0.18 * glow);
+      gl_FragColor = vec4(c, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }` }));
+sky.renderOrder = -1; scene.add(sky);
+// stars at night
+const starG = new THREE.BufferGeometry(); { const p = []; for (let i = 0; i < 700; i++) { const a = rnd() * 6.28, e = 0.08 + rnd() * 1.3; p.push(2600 * Math.cos(e) * Math.cos(a), 2600 * Math.sin(e), 2600 * Math.cos(e) * Math.sin(a)); } starG.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); }
+const stars = new THREE.Points(starG, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false })); scene.add(stars);
+
+// ------------------------------------------------------------------ the river bank: a crescent (ghats on the outer bank, the river inside)
+const RAD = 620, C0 = new THREE.Vector3(0, 0, RAD), S0 = 330;   // bank coordinate s runs from Assi (south, s≈0) to Adi Keshav (north)
+function frameAt(s) { const th = (s - S0) / RAD; return { p: new THREE.Vector3(RAD * Math.sin(th), 0, RAD - RAD * Math.cos(th)), rot: -th }; }
+function L2W(s, a, h, d) { const f = frameAt(s + a), th = -f.rot; const n = new THREE.Vector3(-Math.sin(th), 0, Math.cos(th)); return f.p.clone().addScaledVector(n, d).setY(h); }
+function place(obj, s, a = 0, h = 0, d = 0) { const f = frameAt(s + a); obj.position.copy(L2W(s, a, h, d)); obj.rotation.y = f.rot; scene.add(obj); return obj; }
+
+// ------------------------------------------------------------------ textures drawn in code
+function canvasTex(w, h, fn, srgb = true) { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+const WALL = ["#e9c49a", "#f0d7b0", "#d99a6c", "#e6b07a", "#f2e2c4", "#d98a6a", "#c97a52", "#ead2a8", "#f0c890", "#e0a0a0", "#cfd8c0", "#f4e8d8"];
+function facade(col, kind, lit) {   // kind: 0 rect windows, 1 arches, 2 jharokha balconies
+  return canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = lit ? "#000" : col; g.fillRect(0, 0, w, h);
+    if (!lit) { g.fillStyle = "rgba(0,0,0,.07)"; for (let i = 0; i < 40; i++) g.fillRect(rnd() * w, rnd() * h, 6 + rnd() * 30, 3 + rnd() * 10);
+      g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(0, 0, w, 5); g.fillStyle = "rgba(0,0,0,.14)"; for (let y = 64; y < h; y += 64) g.fillRect(0, y - 3, w, 4); }
+    const rows = 4, cols = kind === 1 ? 4 : 5;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const cx = (c + 0.5) * w / cols, cy = r * 64 + 36, ww = w / cols * 0.42, hh = 30, on = rnd() < 0.55;
+      if (lit) { if (!on) continue; g.fillStyle = pick(["#ffcf6a", "#ffb84a", "#ffe0a0"]); }
+      else g.fillStyle = kind === 2 ? "#5a2e1a" : "#3a2418";
+      g.beginPath();
+      if (kind === 1) { g.moveTo(cx - ww / 2, cy + hh / 2); g.lineTo(cx - ww / 2, cy - hh / 4); g.arc(cx, cy - hh / 4, ww / 2, Math.PI, 0); g.lineTo(cx + ww / 2, cy + hh / 2); }
+      else g.rect(cx - ww / 2, cy - hh / 2, ww, hh);
+      g.fill();
+      if (!lit && kind === 2) { g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(cx - ww / 2 - 4, cy + hh / 2, ww + 8, 4); }
+    }
+  });
+}
+const FACADES = []; for (let i = 0; i < 14; i++) { const col = WALL[i % WALL.length], kind = i % 3, s = seed; const map = facade(col, kind, false); seed = s; const em = facade(col, kind, true);
+  FACADES.push(new THREE.MeshStandardMaterial({ map, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0, roughness: 0.9 })); }
+const stoneTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = "#c9a37a"; g.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(${90 + rnd() * 60},${60 + rnd() * 40},${40 + rnd() * 30},${0.08 + rnd() * 0.1})`; g.fillRect(rnd() * w, rnd() * h, 4 + rnd() * 20, 2 + rnd() * 6); }
+  g.fillStyle = "rgba(60,30,10,.25)"; for (let y = 0; y < h; y += 32) g.fillRect(0, y, w, 3); });
+stoneTex.wrapS = stoneTex.wrapT = THREE.RepeatWrapping;
+const M = {
+  step: new THREE.MeshStandardMaterial({ map: stoneTex, color: 0xe0b890, roughness: 0.95 }),
+  stepRed: new THREE.MeshStandardMaterial({ map: stoneTex, color: 0xd06048, roughness: 0.9 }),
+  stepW: new THREE.MeshStandardMaterial({ map: stoneTex, color: 0xf4ece0, roughness: 0.9 }),
+  red: new THREE.MeshStandardMaterial({ color: 0xc8402e, roughness: 0.8 }), redDark: new THREE.MeshStandardMaterial({ color: 0x8e2418, roughness: 0.85 }),
+  sand: new THREE.MeshStandardMaterial({ color: 0xc8a070, roughness: 0.95, map: stoneTex }), white: new THREE.MeshStandardMaterial({ color: 0xf6efe4, roughness: 0.85 }),
+  gold: new THREE.MeshStandardMaterial({ color: 0xffc23a, roughness: 0.35, metalness: 0.7, emissive: 0x4a2a00 }), saffron: new THREE.MeshStandardMaterial({ color: 0xff7a1a, roughness: 0.7, side: THREE.DoubleSide }),
+  leaf: new THREE.MeshStandardMaterial({ color: 0x4f8a3a, roughness: 0.9, flatShading: true }), leaf2: new THREE.MeshStandardMaterial({ color: 0x3c7430, roughness: 0.9, flatShading: true }),
+  trunk: new THREE.MeshStandardMaterial({ color: 0x5a3a22 }), wood: new THREE.MeshStandardMaterial({ color: 0x6a4024, roughness: 0.9 }), dark: new THREE.MeshStandardMaterial({ color: 0x2a1a10 }),
+  green: new THREE.MeshStandardMaterial({ color: 0x2f8a6a, roughness: 0.7 }), sandstone: new THREE.MeshStandardMaterial({ color: 0xc89870, roughness: 0.9, map: stoneTex, flatShading: true }),
+};
+const glowTex = canvasTex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.2, "rgba(255,240,200,.9)"); gr.addColorStop(0.5, "rgba(255,180,80,.25)"); gr.addColorStop(1, "rgba(255,150,50,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); });
+const flameTex = canvasTex(64, 128, (g) => { const gr = g.createRadialGradient(32, 92, 2, 32, 80, 60); gr.addColorStop(0, "rgba(255,255,220,1)"); gr.addColorStop(0.25, "rgba(255,200,60,.95)"); gr.addColorStop(0.6, "rgba(255,90,10,.6)"); gr.addColorStop(1, "rgba(200,30,0,0)");
+  g.fillStyle = gr; g.beginPath(); g.moveTo(32, 4); g.bezierCurveTo(58, 50, 60, 120, 32, 124); g.bezierCurveTo(4, 120, 6, 50, 32, 4); g.fill(); });
+const smokeTex = canvasTex(128, 128, (g) => { for (let i = 0; i < 9; i++) { const x = 40 + rnd() * 48, y = 40 + rnd() * 48, r = 22 + rnd() * 26, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, "rgba(235,230,225,.35)"); gr.addColorStop(1, "rgba(235,230,225,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); } });
+const sprite = (tex, col = 0xffffff, add = true, op = 1) => new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: col, transparent: true, opacity: op, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, fog: !add }));
+
+// ------------------------------------------------------------------ water with reflections and ripples
+const water = new Reflector(new THREE.PlaneGeometry(3000, 3000), { textureWidth: 540, textureHeight: 960, clipBias: 0.003,
+  shader: { name: "RiverShader", uniforms: { color: { value: new THREE.Color(0xffffff) }, tDiffuse: { value: null }, textureMatrix: { value: null }, time: { value: 0 }, deep: { value: new THREE.Color(0x2a6a78) }, shallow: { value: new THREE.Color(0x5aa0a0) } },
+    vertexShader: `uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vW;
+      void main(){ vUv = textureMatrix * vec4(position, 1.0); vW = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform vec3 color, deep, shallow; uniform sampler2D tDiffuse; uniform float time; varying vec4 vUv; varying vec3 vW;
+      void main(){
+        float t = time;
+        vec2 d = vec2(sin(vW.x*0.31 + t*1.3) + sin(vW.z*0.53 - t*0.9) + 0.5*sin((vW.x+vW.z)*1.3 + t*2.1),
+                      cos(vW.z*0.37 + t*1.1) + sin(vW.x*0.23 + vW.z*0.29 + t) + 0.5*cos((vW.x-vW.z)*1.1 - t*1.7));
+        float dist = length(cameraPosition - vW);
+        vec4 uv = vUv; uv.xy += d * (0.010 + 0.004 * clamp(dist/200.0,0.0,1.0)) * uv.w;
+        vec3 refl = texture2DProj(tDiffuse, uv).rgb;
+        vec3 v = normalize(cameraPosition - vW); float fr = 0.42 + 0.55 * pow(1.0 - clamp(v.y,0.0,1.0), 3.0);
+        float band = 0.5 + 0.5*sin(vW.x*0.9 + vW.z*0.7 + d.x*2.0 + t*1.5) * 0.4;
+        vec3 base = mix(deep, shallow, 0.4 + 0.08*band);
+        vec3 c = mix(base, refl * color, fr);
+        c += vec3(1.0,0.95,0.85) * pow(band, 24.0) * 0.025;
+        gl_FragColor = vec4(c, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }` } });
+water.rotation.x = -Math.PI / 2; water.position.y = 0; scene.add(water);
+// sandy far bank (east side) across the river: a low strip
+{ const g = new THREE.Mesh(new THREE.RingGeometry(RAD - 480, RAD - 430, 96, 1, Math.PI * 0.15, Math.PI * 0.7), new THREE.MeshStandardMaterial({ color: 0xd8b888, roughness: 1 }));
+  g.rotation.x = -Math.PI / 2; g.rotation.z = Math.PI; g.position.set(0, 0.6, RAD); scene.add(g); }
+
+// ------------------------------------------------------------------ building blocks
+const BOX = new THREE.BoxGeometry(1, 1, 1);
+function shikhara(h, r, mat, ribs = 12) {   // a nagara temple spire: bulging lathe profile with vertical ribs, amalaka, kalash, flag
+  const grp = new THREE.Group(), pts = [];
+  for (let i = 0; i <= 24; i++) { const k = i / 24, rr = r * (1 - Math.pow(k, 1.7)) * (1 + 0.12 * Math.sin(k * Math.PI)); pts.push(new THREE.Vector2(Math.max(rr, r * 0.12), k * h)); }
+  const g = new THREE.LatheGeometry(pts, ribs * 4); const pa = g.attributes.position;
+  for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), z = pa.getZ(i), y = pa.getY(i), an = Math.atan2(z, x), m = 1 + 0.09 * Math.abs(Math.cos(an * ribs / 2)) - 0.03 * (Math.floor(y / (h / 9)) % 2);
+    pa.setX(i, x * m); pa.setZ(i, z * m); } g.computeVertexNormals();
+  const sp = new THREE.Mesh(g, mat); sp.castShadow = true; grp.add(sp);
+  const am = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.32, r * 0.32, h * 0.05, 16), mat); am.position.y = h * 0.97; grp.add(am);
+  const ka = new THREE.Mesh(new THREE.SphereGeometry(r * 0.13, 10, 8), M.gold); ka.position.y = h * 1.05; grp.add(ka);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, h * 0.25, 5), M.dark); pole.position.y = h * 1.15; grp.add(pole);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(h * 0.16, h * 0.09), M.saffron); fl.position.set(h * 0.08, h * 1.22, 0); grp.add(fl); grp.userData.flag = fl;
+  return grp;
+}
+function tree(s, a, h, d, sc = 1) { const grp = new THREE.Group(); const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.4 * sc, 0.6 * sc, 5 * sc, 6), M.trunk); tr.position.y = 2.5 * sc; grp.add(tr);
+  for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry((2.2 + rnd() * 1.6) * sc, 0), rnd() < 0.5 ? M.leaf : M.leaf2); b.position.set((rnd() - 0.5) * 4 * sc, (5 + rnd() * 3) * sc, (rnd() - 0.5) * 4 * sc); b.castShadow = true; grp.add(b); }
+  return place(grp, s, a, h, d); }
+const FLAGS = [];
+// people: instanced little figures (body + head) on the steps
+const PEOPLE = []; function person(s, a, h, d, col) { for (let i = 0; i < 3; i++) PEOPLE.push([s, a + (rnd() - 0.5) * 3, h, d + (rnd() - 0.5) * 2, col]); }
+const BOATS = [];
+const boatGeo = (() => { const g = new THREE.BoxGeometry(6.4, 0.75, 1.7, 12, 1, 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), k = Math.abs(x) / 3.5; p.setZ(i, p.getZ(i) * (1 - 0.8 * k * k)); if (p.getY(i) > 0) p.setY(i, p.getY(i) + 0.6 * k * k * k); else p.setY(i, p.getY(i) * (1 - 0.6 * k)); } g.computeVertexNormals(); return g; })();
+function boat(s, a, d, col, rot = 0, canopy = false) { const grp = new THREE.Group(); const m = new THREE.Mesh(boatGeo, new THREE.MeshStandardMaterial({ color: new THREE.Color(col).lerp(new THREE.Color(0x6a4a30), 0.35), roughness: 0.75 })); m.castShadow = true; grp.add(m);
+  const inner = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.2, 1.2), M.wood); inner.position.y = 0.5; grp.add(inner);
+  if (canopy) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 2.4, 10, 1, true, 0, Math.PI), new THREE.MeshStandardMaterial({ color: 0xf2e6c8, side: THREE.DoubleSide })); c.rotation.z = Math.PI / 2; c.position.y = 0.6; grp.add(c); }
+  place(grp, s, a, 0.15, d); grp.rotation.y += rot; BOATS.push({ g: grp, ph: rnd() * 6 }); return grp; }
+
+// ------------------------------------------------------------------ v2 detail kit: weathered plaster, real windows/balconies/cornices, fine stone steps, human-size people
+// every detail piece goes into a batch per material and is merged once at the end (few draw calls)
+const BATCH = new Map(); function bat(mat) { if (!BATCH.has(mat)) BATCH.set(mat, []); return BATCH.get(mat); }
+const TILE = 8;
+function boxG(w, h, d) { const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv;   // world-scale UVs so textures don't stretch
+  const S = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]]; for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) { const i = f * 4 + k; uv.setXY(i, uv.getX(i) * S[f][0] / TILE, uv.getY(i) * S[f][1] / TILE); } return g; }
+function frameM(s, a) { const o = new THREE.Object3D(); o.position.copy(L2W(s, a, 0, 0)); o.rotation.y = frameAt(s + a).rot; o.updateMatrix(); return o.matrix; }
+function bx(F, mat, x, y, z, w, h, d) { const g = boxG(w, h, d); g.translate(x, y, z); g.applyMatrix4(F); bat(mat).push(g); }
+function gx(F, mat, g, x, y, z, ry = 0, rx = 0, rz = 0) { g = g.clone(); if (rx) g.rotateX(rx); if (rz) g.rotateZ(rz); if (ry) g.rotateY(ry); g.translate(x, y, z); g.applyMatrix4(F); if (g.index) g = g.toNonIndexed(); if (!g.attributes.uv) g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); bat(mat).push(g); }
+function plaster(col, streak = 1) { return canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = col; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 70; i++) { const x = rnd() * w, y = rnd() * h, r = 20 + rnd() * 90, gr = g.createRadialGradient(x, y, 0, x, y, r), dk = rnd() < 0.6;
+    gr.addColorStop(0, dk ? `rgba(70,45,25,${0.06 + rnd() * 0.08})` : `rgba(255,250,235,${0.05 + rnd() * 0.07})`); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 26 * streak; i++) { const x = rnd() * w, len = 60 + rnd() * 260, y0 = rnd() * h, gr = g.createLinearGradient(0, y0, 0, y0 + len); gr.addColorStop(0, `rgba(50,35,25,${0.1 + rnd() * 0.14})`); gr.addColorStop(1, "rgba(50,35,25,0)"); g.fillStyle = gr; g.fillRect(x, y0, 2 + rnd() * 9, len); }
+  for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? "0,0,0" : "255,255,255"},${rnd() * 0.06})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
+  g.strokeStyle = "rgba(40,25,15,.18)"; g.lineWidth = 1.2; for (let i = 0; i < 8; i++) { let x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (rnd() - 0.5) * 30; y += 8 + rnd() * 16; g.lineTo(x, y); } g.stroke(); } }); }
+function wrapT(t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
+const PCOL = ["#d9b48a", "#e6cfa8", "#c99a74", "#d8a888", "#e2c49c", "#cfa080", "#e8d8bc", "#c8b090", "#d6a070", "#d8b8a8", "#bfae94", "#e0c0a0", "#c89878", "#dcc8a4"];
+const PLASTER = PCOL.map((c, i) => { const m = wrapT(plaster(c)); const mat = new THREE.MeshStandardMaterial({ map: m, bumpMap: m, bumpScale: 0.6, roughness: 0.95 }); return { mat, col: c }; });
+const TRIM = [new THREE.MeshStandardMaterial({ map: wrapT(plaster("#efe4cc", 0.5)), roughness: 0.9 }), new THREE.MeshStandardMaterial({ map: wrapT(plaster("#bf9a70", 0.5)), roughness: 0.9 }), new THREE.MeshStandardMaterial({ map: wrapT(plaster("#a87a58", 0.5)), roughness: 0.9 })];
+const WIN = new THREE.MeshStandardMaterial({ color: 0x1c130e, roughness: 0.6 }), WINLIT = new THREE.MeshStandardMaterial({ color: 0x1c130e, emissive: 0xffb860, emissiveIntensity: 0, roughness: 0.6 });
+const SHUT = [0x3d6a5a, 0x4a6a8a, 0x6a3a22, 0x7a5a2a, 0x2f5a6a].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 }));
+const RAIL = new THREE.MeshStandardMaterial({ color: 0x3a2a20, roughness: 0.7 });
+const HALFDISC = new THREE.CylinderGeometry(1, 1, 1, 12, 1, false, 0, Math.PI);
+const DOME = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), POST = new THREE.CylinderGeometry(0.12, 0.14, 1, 6), TANK = new THREE.CylinderGeometry(1, 1, 1, 12);
+// a detailed building: front faces the river (local +z), floors with cornices, framed windows (some arched, some shuttered, some lit at night), balconies, jharokhas, parapet, chhatri
+function house(s, a, w, h, d, matI, back = -16, base = 7) {
+  const P = PLASTER[matI % PLASTER.length], tr = TRIM[matI % TRIM.length], F = frameM(s, a), zf = back;
+  bx(F, P.mat, 0, base + h / 2, zf - d / 2, w, h, d);
+  const floors = Math.max(2, Math.round(h / 3.3)), fh = h / floors, nW = Math.max(1, Math.floor(w / 2.5)), arch = rnd() < 0.35, shut = rnd() < 0.4, sh = pick(SHUT);
+  for (let j = 0; j < floors; j++) { const y0 = base + j * fh;
+    if (j > 0) bx(F, tr, 0, y0, zf + 0.2, w + 0.3, 0.28, 0.45);
+    const bal = j > 0 && rnd() < 0.22;
+    for (let i = 0; i < nW; i++) { const x = -w / 2 + (i + 0.5) * w / nW, ww = Math.min(1.15, w / nW * 0.5), wh = fh * 0.48, y = y0 + fh * 0.5;
+      if (j === 0 && i === Math.floor(nW / 2) && rnd() < 0.7) { bx(F, WIN, x, y0 + 1.1, zf + 0.04, 1.3, 2.2, 0.1); bx(F, tr, x, y0 + 2.35, zf + 0.15, 1.8, 0.25, 0.3); continue; }
+      const lit = rnd() < 0.35; bx(F, lit ? WINLIT : WIN, x, y, zf + 0.04, ww, wh, 0.1);
+      if (arch) gx(F, lit ? WINLIT : WIN, HALFDISC.clone().scale(ww / 2, 0.1, ww / 2), x, y + wh / 2, zf + 0.04, 0, Math.PI / 2);
+      bx(F, tr, x, y + wh / 2 + (arch ? ww / 2 : 0) + 0.12, zf + 0.13, ww + 0.4, 0.2, 0.26); bx(F, tr, x, y - wh / 2 - 0.08, zf + 0.15, ww + 0.3, 0.14, 0.32);
+      if (shut && !arch) { bx(F, sh, x - ww * 0.78, y, zf + 0.08, ww * 0.5, wh, 0.08); bx(F, sh, x + ww * 0.78, y, zf + 0.08, ww * 0.5, wh, 0.08); } }
+    if (bal) { const bw = Math.min(w * 0.7, 6 + rnd() * 4); bx(F, tr, 0, y0 + 0.1, zf + 0.65, bw, 0.22, 1.3); bx(F, RAIL, 0, y0 + 0.65, zf + 1.25, bw, 0.08, 0.08); bx(F, RAIL, 0, y0 + 0.3, zf + 1.25, bw, 0.05, 0.05);
+      for (let q = 0; q <= Math.floor(bw / 0.6); q++) bx(F, RAIL, -bw / 2 + q * 0.6, y0 + 0.42, zf + 1.25, 0.05, 0.6, 0.05); }
+    else if (j > 0 && rnd() < 0.12) { const x = (rnd() - 0.5) * w * 0.5; bx(F, P.mat, x, y0 + fh * 0.5, zf + 0.5, 1.8, fh * 0.7, 1.0); bx(F, tr, x, y0 + fh * 0.88, zf + 0.6, 2.2, 0.25, 1.3); bx(F, WIN, x, y0 + fh * 0.5, zf + 1.02, 1.0, fh * 0.4, 0.05); } }
+  // parapet + roof pieces
+  bx(F, tr, 0, base + h + 0.1, zf + 0.15, w + 0.4, 0.3, 0.5); bx(F, P.mat, 0, base + h + 0.55, zf - 0.1, w, 0.7, 0.25);
+  if (rnd() < 0.3) for (let q = 0; q < Math.floor(w / 1.2); q++) bx(F, P.mat, -w / 2 + 0.6 + q * 1.2, base + h + 1.1, zf - 0.1, 0.6, 0.45, 0.25);
+  if (rnd() < 0.22) { const x = (rnd() - 0.5) * w * 0.5, z = zf - 2, r = 1.3; for (const [px, pz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) gx(F, tr, POST.clone().scale(1, 2.2, 1), x + px * r * 0.8, base + h + 1.1, z + pz * r * 0.8);
+    bx(F, tr, x, base + h + 2.3, z, r * 2.2, 0.25, r * 2.2); gx(F, tr, DOME.clone().scale(r, r * 0.9, r), x, base + h + 2.4, z); }
+  if (rnd() < 0.25) gx(F, pick([RAIL, SHUT[1], TRIM[0]]), TANK.clone().scale(1.1, 1.6, 1.1), (rnd() - 0.5) * w * 0.6, base + h + 0.8, zf - d * 0.6);
+  return null;
+}
+// fine stone steps (about 45 cm each), block joints, the lowest steps darker and wet
+const stepTex = wrapT(canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#cdb08a"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 60; i++) { const x = rnd() * w, y = rnd() * h, r = 20 + rnd() * 80, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${rnd() < 0.5 ? "90,60,35" : "240,225,200"},${0.06 + rnd() * 0.08})`); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 3000; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? "0,0,0" : "255,255,255"},${rnd() * 0.07})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
+  g.fillStyle = "rgba(60,40,25,.35)"; for (let r = 0; r < 8; r++) { g.fillRect(0, r * 64, w, 2); const off = (r % 2) * 48; for (let x = off; x < w; x += 96 + rnd() * 30) g.fillRect(x, r * 64, 2, 64); } }));
+const STEPM = new THREE.MeshStandardMaterial({ map: stepTex, bumpMap: stepTex, bumpScale: 0.5, roughness: 0.92 });
+const STEPWET = new THREE.MeshStandardMaterial({ map: stepTex, color: 0x8a7a68, roughness: 0.55 });
+const STEPDEF = [];
+function steps(s, a, w, n = 8, mat = M.step, rise = 0.9, run = 1.9, top = 7) {
+  const N = Math.round(n * rise / 0.45), rs = top / N * (n * rise / top > 0 ? 1 : 1), rn = (n * run) / N, F = frameM(s, a);
+  const tinted = mat !== M.step; STEPDEF.push({ s0: s + a - w / 2, s1: s + a + w / 2, N, rs: top / N, rn, top });
+  for (let i = 0; i < N; i++) { const hgt = top - i * (top / N), m = Array.isArray(mat) ? mat[i % mat.length] : (tinted ? mat : (i > N - 4 ? STEPWET : STEPM));
+    bx(F, m, 0, (hgt - 3) / 2, -(N - i) * rn + rn / 2 + 0.5, w, hgt + 3, rn + 0.02); }
+  bx(F, Array.isArray(mat) ? mat[0] : (tinted ? mat : STEPM), 0, (top - 3) / 2, -N * rn - 9 + 0.5, w, top + 3, 18);
+}
+function groundY(s, a, d) { for (const D of STEPDEF) if (s + a >= D.s0 && s + a <= D.s1) { const i = D.N - Math.ceil((0.5 - d) / D.rn); return i < 0 ? D.top : Math.max(0.1, D.top - i * D.rs); } return 7; }
+
+// weathered versions of the landmark materials
+const PL = (c, extra = {}) => new THREE.MeshStandardMaterial(Object.assign({ map: wrapT(plaster(c)), roughness: 0.92 }, extra));
+for (const [k, c] of [["red", "#b25a40"], ["redDark", "#8a3e2c"], ["white", "#e9e0cf"], ["sand", "#cdb08c"], ["sandstone", "#c39a72"], ["stepRed", "#b8634a"], ["stepW", "#e6dccb"]]) { const m = PL(c); m.bumpMap = m.map; m.bumpScale = 0.5; M[k] = m; }
+M.step = STEPM;
+function arches(F, pier, x0, x1, y, z, h, n, depth = 0.6) {   // a row of arched openings with piers and a cornice
+  const w = (x1 - x0) / n; for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * w, ow = w * 0.62; bx(F, WIN, x, y + h * 0.4, z + 0.03, ow, h * 0.8 - ow / 2, 0.1); gx(F, WIN, HALFDISC.clone().scale(ow / 2, 0.1, ow / 2), x, y + h * 0.8 - ow / 2, z + 0.03, 0, Math.PI / 2);
+    bx(F, pier, x0 + i * w, y + h / 2, z + depth / 2, 0.5, h, depth); }
+  bx(F, pier, x1, y + h / 2, z + depth / 2, 0.5, h, depth); bx(F, pier, (x0 + x1) / 2, y + h + 0.2, z + depth / 2, x1 - x0 + 0.6, 0.4, depth + 0.3); }
+function chhatri(F, mat, x, y, z, r) { for (const [px, pz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) gx(F, mat, POST.clone().scale(r * 0.25, r * 1.6, r * 0.25), x + px * r * 0.75, y + r * 0.8, z + pz * r * 0.75);
+  bx(F, mat, x, y + 0.1, z, r * 2, 0.25, r * 2); bx(F, mat, x, y + r * 1.65, z, r * 2.3, 0.25, r * 2.3); gx(F, mat, DOME.clone().scale(r, r * 0.95, r), x, y + r * 1.75, z); gx(F, M.gold, new THREE.SphereGeometry(r * 0.14, 8, 6), x, y + r * 2.75, z); }
+const SIGNS = [];
+function sign(s, a, h, d, txt, bg = "#a8342a", fg = "#f6efe2", w = 9, en = "") {   // painted ghat name on a wall, drawn once the font has loaded
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 256; const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 4), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9, transparent: !bg })); place(m, s, a, h, d); SIGNS.push({ c, tx, txt, bg, fg, en }); return m; }
+function drawSigns() { for (const S of SIGNS) { const g = S.c.getContext("2d"); g.clearRect(0, 0, 1024, 256);
+  if (S.bg) { g.fillStyle = S.bg; g.fillRect(0, 0, 1024, 256); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? "0,0,0" : "255,255,255"},${rnd() * 0.08})`; g.fillRect(rnd() * 1024, rnd() * 256, 3, 3); } g.strokeStyle = "rgba(40,20,10,.5)"; g.lineWidth = 10; g.strokeRect(5, 5, 1014, 246); }
+  g.fillStyle = S.fg; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `800 ${S.en ? 120 : 150}px "Baloo 2"`; g.fillText(S.txt, 512, S.en ? 105 : 140);
+  if (S.en) { g.font = '800 64px "Baloo 2"'; g.fillText(S.en, 512, 205); } S.tx.needsUpdate = true; } }
+const BUNT = []; function bunting(s, a0, a1, h, d, n = 26) { const F = frameM(s, 0); for (let i = 0; i < n; i++) { const k = i / (n - 1), x = lerp(a0, a1, k), y = h - 1.6 * Math.sin(k * Math.PI);
+    const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.35, 0, 0), new THREE.Vector3(0.35, 0, 0), new THREE.Vector3(0, -0.8, 0)]); g.computeVertexNormals(); g.translate(x, y, d); g.applyMatrix4(F);
+    BUNT.push([g, pick([0xff7a1a, 0xe8343a, 0xffd23a, 0xf4f0e8])]); } }
+function plant(s, a, h, d, sc = 1) { const F = frameM(s, a); gx(F, M.redDark, new THREE.CylinderGeometry(0.5 * sc, 0.35 * sc, 0.8 * sc, 8), 0, h + 0.4 * sc, d);
+  for (let i = 0; i < 4; i++) gx(F, rnd() < 0.5 ? M.leaf : M.leaf2, new THREE.IcosahedronGeometry((0.55 + rnd() * 0.3) * sc, 0), (rnd() - 0.5) * 0.7 * sc, h + (1.2 + rnd() * 0.6) * sc, d + (rnd() - 0.5) * 0.7 * sc); }
+
+// ------------------------------------------------------------------ the bank: steps + houses all along, then the city behind
+const GH = { assi: 30, tulsi: 95, chet: 160, hari: 225, kedar: 285, darb: 340, ahilya: 395, dash: 445, manm: 485, lalita: 522, mani: 560, ratn: 596, panch: 650, namo: 715, adi: 790 };
+for (let s = -120; s < 900; s += 14) { if (Math.abs(s - GH.chet) < 22 || Math.abs(s - GH.kedar) < 16) continue; steps(s, 0, 14.2, 8); }
+for (let s = -120; s < 900; s += 9 + rnd() * 5) {
+  const near = Object.values(GH).some(g => Math.abs(s - g) < 16); if (near) continue;
+  house(s, 0, 7 + rnd() * 6, 9 + rnd() * 16, 8 + rnd() * 6, Math.floor(rnd() * 99), -16 - rnd() * 4);
+  if (rnd() < 0.45) house(s + 3, 0, 6 + rnd() * 5, 18 + rnd() * 18, 7, Math.floor(rnd() * 99), -28 - rnd() * 6);
+  if (rnd() < 0.25) tree(s + 4, 0, 7, -14);
+}
+// dense city behind the bank (instanced boxes)
+{ const cityTex = wrapT(canvasTex(256, 256, (g, w, h) => { g.fillStyle = "#e8dcc8"; g.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) { const x = rnd() * w, y = rnd() * h, r = 10 + rnd() * 40, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(70,45,25,${0.08 + rnd() * 0.1})`); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (rnd() < 0.8) { g.fillStyle = rnd() < 0.2 ? "#4a6a6a" : "#2a1c14"; g.fillRect(c * 32 + 9, r * 32 + 8, 13, 17); } }));
+  const cityEm = canvasTex(256, 256, (g, w, h) => { g.fillStyle = "#000"; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (rnd() < 0.3) { g.fillStyle = pick(["#ffcf6a", "#ffb84a", "#ffe0a0"]); g.fillRect(c * 32 + 9, r * 32 + 8, 13, 17); } }); cityEm.wrapS = cityEm.wrapT = THREE.RepeatWrapping;
+  const cg = boxG(1, 1, 1); { const uv = cg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 8 * 1.2, uv.getY(i) * 8 * 1.6); }
+  const n = 6000, im = new THREE.InstancedMesh(cg, new THREE.MeshStandardMaterial({ roughness: 0.95, map: cityTex, emissiveMap: cityEm, emissive: 0xffffff, emissiveIntensity: 0 }), n);
+  const o = new THREE.Object3D(), col = new THREE.Color(); let k = 0;
+  while (k < n) { const s = -300 + rnd() * 1400, back = 34 + Math.pow(rnd(), 0.9) * 520, h = 5 + rnd() * 18 * (1 - back / 700);
+    const p = L2W(s, 0, 7 + h / 2, -back); if (p.distanceTo(C0) < RAD + 20) continue;
+    o.position.copy(p); o.rotation.set(0, frameAt(s).rot + (rnd() - 0.5) * 0.3, 0); o.scale.set(6 + rnd() * 8, h, 6 + rnd() * 8); o.updateMatrix(); im.setMatrixAt(k, o.matrix);
+    im.setColorAt(k, col.set(pick(PCOL)).multiplyScalar(0.8 + rnd() * 0.3)); k++; }
+  im.castShadow = false; im.receiveShadow = true; scene.add(im); M.city = im.material;
+  const gnd = new THREE.Mesh(new THREE.CircleGeometry(2400, 64), new THREE.MeshStandardMaterial({ color: 0xb08a60, roughness: 1 })); gnd.rotation.x = -Math.PI / 2; gnd.position.set(0, 6.9, RAD - 1200); scene.add(gnd);
+  // the ground must not cover the river: cut it with the river shape by drawing the water above (water is at 0; ground at 6.9 only behind the bank)
+  gnd.geometry = new THREE.RingGeometry(RAD + 14, RAD + 2400, 96, 1); gnd.position.set(0, 6.95, RAD); }
+// trees scattered in the city
+for (let i = 0; i < 220; i++) tree(-200 + rnd() * 1200, 0, 7, -36 - rnd() * 300, 1.1 + rnd() * 0.5);
+
+// ------------------------------------------------------------------ the eight ghats
+// 1 Assi: a red shikhara temple on a red platform, umbrellas, a peepal tree
+{ const s = GH.assi; steps(s, 0, 30, 8); const plat = new THREE.Mesh(BOX, M.red); plat.scale.set(18, 5, 9); plat.castShadow = true; place(plat, s, 0, 9.5, -19.5); sign(s, 0, 9.6, -14.9, "अस्सी घाट", "#a8342a", "#f6efe2", 12);
+  bunting(s, -16, 16, 16, -13); for (const a of [-14, 14]) plant(s, a, 7, -13, 1.2); { const F = frameM(s, 0); for (let i = 0; i < 6; i++) bx(F, M.red, -12.5 + i * 5, 7.4, -9, 3.6, 0.8, 3.6); }
+  const t = shikhara(18, 4.6, M.red, 12); place(t, s, 0, 12, -21); FLAGS.push(t.userData.flag);
+  const t2 = shikhara(8, 2, M.white, 8); place(t2, s, 8, 12, -20); FLAGS.push(t2.userData.flag);
+  tree(s, -12, 7, -20, 1.4); tree(s, 13, 7, -24, 1.3);
+  for (let i = 0; i < 6; i++) { const u = new THREE.Group(), c = new THREE.Mesh(new THREE.ConeGeometry(2, 0.8, 10), new THREE.MeshStandardMaterial({ color: pick([0xf4ead8, 0xe8d4a8, 0xf0e0b8]) })), st = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3), M.dark);
+    c.position.y = 3; st.position.y = 1.5; u.add(c, st); c.castShadow = true; place(u, s, [-15, -11, -7, 7, 11, 15][i], 7, -4); }
+  for (let i = 0; i < 6; i++) house(s, -24 + i * 9, 8, 12 + rnd() * 10, 8, Math.floor(rnd() * 99), -30);
+  for (let i = 0; i < 40; i++) person(s, -14 + rnd() * 28, 0, -1 - rnd() * 14);
+}
+// 2 Tulsi: a long white arcade building, a small temple
+{ const s = GH.tulsi; const b = new THREE.Mesh(BOX, [M.white, M.white, M.white, M.white, new THREE.MeshStandardMaterial({ map: canvasTex(512, 128, (g, w, h) => { g.fillStyle = "#f6efe2"; g.fillRect(0, 0, w, h); g.fillStyle = "#3a2a20"; for (let i = 0; i < 12; i++) { const x = 20 + i * 41; g.beginPath(); g.moveTo(x, h - 10); g.lineTo(x, 60); g.arc(x + 14, 60, 14, Math.PI, 0); g.lineTo(x + 28, h - 10); g.fill(); } g.fillStyle = "#d8c8a8"; g.fillRect(0, 0, w, 14); g.fillRect(0, h - 10, w, 10); }), roughness: 0.85 }), M.white]);
+  sign(s, -8, 8.8, -16.4, "तुलसी घाट", "#e9e0cf", "#7a2a18", 7);
+  b.scale.set(30, 9, 9); b.castShadow = b.receiveShadow = true; place(b, s, 0, 11.5, -21);
+  const up = new THREE.Mesh(BOX, FACADES[4]); up.scale.set(22, 7, 8); up.castShadow = true; place(up, s, -2, 19.5, -23);
+  const t = shikhara(9, 2.2, M.white, 8); place(t, s, 12, 16, -22); FLAGS.push(t.userData.flag);
+  tree(s, -16, 7, -18, 1.3);
+  for (let i = 0; i < 24; i++) person(s, -14 + rnd() * 28, 0, -1 - rnd() * 14);
+}
+// 3 Chet Singh: a red fort with round bastions, the turban rope hanging from a window down to a boat
+const ROPE = {};
+{ const s = GH.chet; steps(s, 0, 44, 5, M.step, 0.9, 1.9, 4);
+  { const F = frameM(s, 0), W = M.red, D = M.redDark;
+    bx(F, W, 0, 4 + 11, -12, 34, 22, 14);
+    bx(F, D, 0, 4 + 0.6, -4.7, 35, 1.2, 0.6);
+    arches(F, M.red, -14, -4, 4 + 12, -4.95, 5, 4, 0.5); arches(F, M.red, 4, 14, 4 + 12, -4.95, 5, 4, 0.5);
+    for (let i = 0; i < 9; i++) { const x = -14 + i * 3.5; bx(F, WIN, x, 4 + 7.2, -4.96, 0.9, 1.6, 0.1); bx(F, D, x, 4 + 8.2, -4.85, 1.4, 0.25, 0.3); }
+    bx(F, WIN, 0, 4 + 3.4, -4.95, 5, 6.8, 0.1); gx(F, WIN, HALFDISC.clone().scale(2.5, 0.1, 2.5), 0, 4 + 6.8, -4.95, 0, Math.PI / 2);
+    bx(F, D, -3.2, 4 + 5, -4.6, 1.2, 10, 1.0); bx(F, D, 3.2, 4 + 5, -4.6, 1.2, 10, 1.0); bx(F, D, 0, 4 + 10.4, -4.6, 7.6, 1.0, 1.0);
+    bx(F, D, 0, 4 + 22.3, -5.2, 35, 0.6, 1.0); for (let i = 0; i < 15; i++) bx(F, W, -16 + i * 2.3, 4 + 23.3, -5.3, 1.2, 1.5, 0.8);
+    chhatri(F, M.red, -8, 4 + 22.6, -8, 1.6); chhatri(F, M.red, 8, 4 + 22.6, -8, 1.6); chhatri(F, M.red, 0, 4 + 22.6, -10, 2.2);
+    for (const a of [-18.5, 18.5]) { gx(F, W, new THREE.CylinderGeometry(4.4, 5, 26, 8), a, 4 + 13, -10); gx(F, D, new THREE.CylinderGeometry(5.1, 5.1, 0.8, 8), a, 4 + 26.4, -10);
+      for (let i = 0; i < 8; i++) { const an = i / 8 * 6.283 + 0.39; gx(F, W, new THREE.BoxGeometry(1.3, 1.5, 0.8), a + Math.cos(an) * 4.7, 4 + 27.5, -10 + Math.sin(an) * 4.7, -an); }
+      chhatri(F, M.red, a, 4 + 26.8, -10, 1.8);
+      for (let r = 0; r < 3; r++) { bx(F, WIN, a, 4 + 8 + r * 6, -5.2, 0.9, 1.8, 0.4); } } }
+  sign(s, -8, 4 + 1.9, -4.6, "चेत सिंह घाट", "", "#f2e2c6", 9);
+  tree(s, -26, 7, -18, 1.4); tree(s, 26, 7, -22, 1.3);
+  // the rope of turbans: coloured stripes from a high window down the wall
+  const top = L2W(s, 4, 22, -4.8), bot = L2W(s, 7, 0.8, 3.5), mid = L2W(s, 6, 10, -3.6);
+  const curve = new THREE.QuadraticBezierCurve3(top, mid, bot);
+  const rtex = canvasTex(32, 256, (g, w, h) => { const cs = ["#e8343a", "#ffc21a", "#2a7ad8", "#ffffff", "#2fa060", "#ff7a1a", "#c83aa0"]; for (let i = 0; i < 16; i++) { g.fillStyle = cs[i % cs.length]; g.fillRect(0, i * 16, w, 16); } });
+  rtex.wrapT = THREE.RepeatWrapping; rtex.repeat.set(1, 2);
+  ROPE.mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.6, 8), new THREE.MeshStandardMaterial({ map: rtex, roughness: 0.7 })); ROPE.mesh.castShadow = true; scene.add(ROPE.mesh);
+  ROPE.boat = boat(s, 9, 6, 0x2a6ad0, 0.3);
+}
+// 4 Harishchandra: a cremation platform, a pyre, a small temple, smoke
+const FIRES = [], SMOKES = [];
+function pyre(s, a, h, d, big = 1) { const grp = new THREE.Group();
+  for (let i = 0; i < 6; i++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 4 * big, 5), M.wood); l.rotation.z = Math.PI / 2; l.rotation.y = (i % 2) * 0.25; l.position.set(0, 0.3 + i * 0.35, (i % 3 - 1) * 0.6); grp.add(l); }
+  place(grp, s, a, h, d); const p = L2W(s, a, h + 1.6, d);
+  for (let i = 0; i < 4; i++) { const f = sprite(flameTex, 0xffffff, true); f.position.copy(p); f.position.x += (rnd() - 0.5) * 1.8 * big; scene.add(f); FIRES.push({ s: f, base: p.clone(), ph: rnd() * 6, big }); }
+  const gl = sprite(glowTex, 0xff8a30, true, 0.35); gl.position.copy(p); gl.scale.set(8 * big, 8 * big, 1); scene.add(gl); FIRES.push({ s: gl, glow: true, base: p.clone(), ph: rnd() * 6, big });
+  for (let i = 0; i < 14; i++) { const sm = sprite(smokeTex, 0xc8c0b8, false, 0.5); scene.add(sm); SMOKES.push({ s: sm, base: p.clone(), ph: i / 9, big }); } }
+{ const s = GH.hari; steps(s, 0, 26, 8, M.step);
+  sign(s, 10, 8.8, -12.9, "हरिश्चंद्र घाट", "#e9dcc0", "#5a2a18", 7);
+  const pf = new THREE.Mesh(BOX, M.sand); pf.scale.set(20, 1.2, 10); place(pf, s, 0, 7.6, -8);
+  pyre(s, -3, 8.2, -8, 1); house(s, -8, 12, 10, 10, 6, -18); house(s, 7, 10, 14, 10, 9, -18);
+  const t = shikhara(8, 2.2, M.sandstone, 8); place(t, s, 11, 7, -12); FLAGS.push(t.userData.flag);
+  for (let i = 0; i < 10; i++) person(s, -10 + rnd() * 20, 0, -1 - rnd() * 12, pick([0xf4f0e8, 0xe8e0d0]));
+}
+// 5 Ahilyabai: tall stepped ghat, a temple and tall palace walls
+{ const s = GH.ahilya; steps(s, 0, 30, 12, M.step, 0.9, 1.6, 10.5);
+  sign(s, -9, 12.2, -14.9, "अहिल्याबाई घाट", "#efe2b8", "#5a1a10", 7);
+  for (let i = 0; i < 4; i++) { const b = house(s, -12 + i * 8, 8, 22 + (i % 2) * 6, 10, 2 + i, -20, 10.5); }
+  const t = shikhara(12, 3, M.red, 10); place(t, s, 0, 10.5, -14); FLAGS.push(t.userData.flag);
+  const pl = new THREE.Mesh(BOX, M.red); pl.scale.set(8, 2, 8); place(pl, s, 0, 10.5, -14);
+  for (let i = 0; i < 26; i++) person(s, -14 + rnd() * 28, 0, -1 - rnd() * 18);
+}
+// 6 Dashashwamedh: platforms with priests and flame lamps, string lights, floating diyas
+const LAMPS = [], DIYAS = [], BULBS = [];
+{ const s = GH.dash; steps(s, 0, 44, 8, M.step);
+  sign(s, -12, 9.0, -12.9, "दशाश्वमेध घाट", "#a8342a", "#f6efe2", 7);
+  for (let i = 0; i < 7; i++) { const a = -18 + i * 6; const pf = new THREE.Mesh(BOX, M.wood); pf.scale.set(4.4, 1.2, 4.4); pf.castShadow = true; place(pf, s, a, 7.6, -3);
+    const pr = new THREE.Group(); const body = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.75, 2.6, 8), M.saffron); body.position.y = 1.3; const head = new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 8), new THREE.MeshStandardMaterial({ color: 0x8a5a3a })); head.position.y = 2.95; pr.add(body, head); place(pr, s, a, 8.2, -3);
+    const lamp = sprite(flameTex, 0xffffff, true); scene.add(lamp); const glo = sprite(glowTex, 0xffa040, true, 0.9); scene.add(glo); LAMPS.push({ s, a, f: lamp, g: glo, ph: i * 0.6 });
+    const um = new THREE.Group(), c = new THREE.Mesh(new THREE.ConeGeometry(2.6, 1, 10), new THREE.MeshStandardMaterial({ color: 0xf0e2c0 })), st = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 4.4), M.dark); c.position.y = 4.4; st.position.y = 2.2; um.add(c, st); place(um, s, a + 2.6, 8.2, -5.5); }
+  for (let i = 0; i < 5; i++) house(s, -20 + i * 10, 9, 18 + rnd() * 8, 10, 5 + i, -18);
+  const t = shikhara(14, 3.2, M.red, 10); place(t, s, 16, 7, -14); FLAGS.push(t.userData.flag);
+  for (let i = 0; i < 46; i++) { const k = i / 45, a = -24 + k * 48, sag = 2.2 * Math.sin(k * Math.PI); const b = sprite(glowTex, pick([0xffd060, 0xff9040, 0xffe8a0]), true, 0.9); b.position.copy(L2W(s, a, 17 - sag, -7)); b.scale.set(1.3, 1.3, 1); scene.add(b); BULBS.push(b); }
+  for (let i = 0; i < 70; i++) { const d = sprite(glowTex, 0xffb050, true, 0.95); scene.add(d); DIYAS.push({ d, s: s - 30 + rnd() * 120, a: 0, dd: 3 + rnd() * 40, ph: rnd() * 6, v: 0.4 + rnd() * 0.6 }); }
+  for (let i = 0; i < 60; i++) person(s, -22 + rnd() * 44, 0, -6 - rnd() * 10, pick([0xff7a1a, 0xe8343a, 0xffd23a, 0xf4f0e8, 0x2a7ad8, 0xc83aa0]));
+}
+// 7 Manikarnika: several pyres, wood stacks, an old tower
+{ const s = GH.mani; steps(s, 0, 40, 6, M.step, 0.9, 1.9, 5.5);
+  sign(s, 0, 8.0, -12.9, "मणिकर्णिका घाट", "#3a2a22", "#f2e2c6", 7);
+  const pf = new THREE.Mesh(BOX, M.sand); pf.scale.set(36, 1, 12); place(pf, s, 4, 6, -8);
+  for (const [a, d] of [[-8, -6], [0, -8], [8, -6], [15, -9]]) pyre(s, a, 6.5, d, 1.1);
+  for (let i = 0; i < 6; i++) { const w = new THREE.Mesh(BOX, M.wood); w.scale.set(3, 2 + rnd() * 2, 2.4); place(w, s, -16 + i * 6, 7.5, -13); }
+  const tw = new THREE.Mesh(BOX, FACADES[11]); tw.scale.set(6, 30, 6); tw.castShadow = true; place(tw, s, -14, 6 + 15, -20);
+  const t = shikhara(14, 3.4, M.sandstone, 10); place(t, s, 10, 6, -22); FLAGS.push(t.userData.flag);
+  for (let i = 0; i < 4; i++) house(s, -4 + i * 9, 9, 14 + rnd() * 10, 9, 8 + i, -26);
+}
+// 8 Ratneshwar: the leaning temple standing in the river, south of Manikarnika
+const RT = {};
+{ const s = GH.ratn; const grp = new THREE.Group(); const base = new THREE.Mesh(new THREE.BoxGeometry(7, 7, 7), M.sandstone); base.position.y = 2.5; base.castShadow = true; grp.add(base);
+  const mand = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.4, 5.6), M.sandstone); mand.position.y = 6.6; grp.add(mand);
+  const t = shikhara(20, 3.6, M.sandstone, 22); t.position.y = 7; grp.add(t); FLAGS.push(t.userData.flag);
+  for (let i = 0; i < 8; i++) { const an = i / 8 * 6.283, m = shikhara(6 + (i % 2) * 2.5, 1.35, M.sandstone, 10); m.position.set(Math.cos(an) * 3.1, 7, Math.sin(an) * 3.1); m.remove(m.userData.flag); grp.add(m); }
+  for (let i = 0; i < 4; i++) { const an = i / 4 * 6.283 + 0.785, m = shikhara(11, 1.9, M.sandstone, 12); m.position.set(Math.cos(an) * 2.4, 7, Math.sin(an) * 2.4); m.remove(m.userData.flag); grp.add(m); }
+  for (let k = 0; k < 5; k++) { const band = new THREE.Mesh(new THREE.BoxGeometry(7.4 - k * 0.1, 0.35, 7.4 - k * 0.1), M.sand); band.position.y = -0.5 + k * 1.4; grp.add(band); }
+  { const md = new THREE.Group(); const roof = new THREE.Mesh(new THREE.BoxGeometry(6, 0.6, 5), M.sandstone); roof.position.y = 5.2; md.add(roof);
+    for (const [x, z] of [[-2.6, -2.1], [2.6, -2.1], [-2.6, 2.1], [2.6, 2.1], [0, 2.1], [0, -2.1]]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 5, 8), M.sand); c.position.set(x, 2.5, z); md.add(c); }
+    const sr = shikhara(4, 2.6, M.sandstone, 14); sr.position.y = 5.5; sr.remove(sr.userData.flag); md.add(sr); md.position.set(-6.4, 0, 0); grp.add(md); }
+  grp.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  const piv = new THREE.Group(); piv.add(grp); place(piv, s, 0, -2, 9); piv.rotateZ(-9 * Math.PI / 180); RT.grp = piv; RT.top = new THREE.Vector3(0, 29, 0); RT.base = new THREE.Vector3(0, 0, 0); }
+
+// 5 Kedar: red-and-white striped steps, a white temple with red stripes
+{ const s = GH.kedar; steps(s, 0, 30, 9, [M.stepRed, M.stepW], 0.85, 1.8, 7.6);
+  const stex = canvasTex(256, 256, (g, w, h) => { for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? "#ece3d2" : "#b25a40"; g.fillRect(i * 16, 0, 16, h); } g.fillStyle = "#3a1408"; g.beginPath(); g.moveTo(108, h); g.lineTo(108, 150); g.arc(128, 150, 20, Math.PI, 0); g.lineTo(148, h); g.fill(); });
+  { const F = frameM(s, 0); bx(F, M.white, 0, 7.6 + 6, -23, 22, 12, 10); for (let i = 0; i < 11; i++) bx(F, M.red, -10 + i * 2, 7.6 + 2.2, -17.9, 1.0, 4.4, 0.25);
+    arches(F, M.red, -10, 10, 7.6 + 5.2, -18.1, 5.2, 7, 0.5); bx(F, M.red, 0, 7.6 + 11.7, -17.8, 22.6, 0.6, 0.9); }
+  sign(s, -6, 7.6 + 2.4, -17.6, "केदार घाट", "#e8b830", "#8a1a10", 7);
+  const t = shikhara(12, 3, M.white, 10); place(t, s, 0, 19.6, -24); FLAGS.push(t.userData.flag);
+  for (const a of [-8, 8]) { const c = shikhara(6, 1.6, M.red, 8); place(c, s, a, 19.6, -22); FLAGS.push(c.userData.flag); }
+  for (let i = 0; i < 4; i++) house(s, -26 + i * 18, 8, 16 + rnd() * 10, 9, 3 + i, -30);
+  for (let i = 0; i < 26; i++) person(s, -13 + rnd() * 26, 0, -1 - rnd() * 14);
+}
+// 6 Darbhanga: a tall sandstone palace with two towers and chhatris
+{ const s = GH.darb; const ftex = canvasTex(256, 512, (g, w, h) => { g.fillStyle = "#d8a878"; g.fillRect(0, 0, w, h); g.fillStyle = "rgba(0,0,0,.1)"; for (let y = 0; y < h; y += 24) g.fillRect(0, y, w, 2);
+    g.fillStyle = "#4a2a18"; for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) { const x = 18 + c * 48, y = 30 + r * 68; g.beginPath(); g.moveTo(x, y + 44); g.lineTo(x, y + 14); g.arc(x + 12, y + 14, 12, Math.PI, 0); g.lineTo(x + 24, y + 44); g.fill(); } g.fillStyle = "#f0d0a0"; for (let r = 1; r < 7; r++) g.fillRect(0, r * 68 + 20, w, 5); });
+  { const F = frameM(s, 0); bx(F, M.sandstone, 0, 7 + 20, -22, 26, 40, 14);
+    for (let r = 0; r < 7; r++) { arches(F, M.sand, -11, 11, 7 + 2 + r * 5.5, -14.95, 4.6, 6, 0.6); }
+    for (let i = 0; i < 5; i++) bx(F, M.sand, -10 + i * 5, 7 + 20, -14.6, 1.1, 40, 0.8); bx(F, M.sand, 0, 7 + 40.4, -14.6, 27, 0.9, 1.6);
+    for (let i = 0; i < 4; i++) chhatri(F, M.sandstone, -9 + i * 6, 7 + 40.8, -17, 1.4); }
+  sign(s, 0, 8.6, -13.9, "दरभंगा घाट", "#e9dcc0", "#5a2a18", 8);
+  for (const a of [-15, 15]) { const tw = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.5, 46, 8), M.sandstone); tw.castShadow = true; place(tw, s, a, 7 + 23, -16);
+    const ch = new THREE.Mesh(new THREE.SphereGeometry(2.4, 14, 8, 0, 6.3, 0, 1.6), M.sandstone); place(ch, s, a, 7 + 46.3, -16); chhatri(frameM(s, 0), M.sandstone, a, 7 + 46, -16, 1.7); const k = new THREE.Mesh(new THREE.SphereGeometry(0.6, 8, 6), M.gold); place(k, s, a, 7 + 50, -16); }
+  for (let i = 0; i < 12; i++) person(s, -12 + rnd() * 24, 0, -1 - rnd() * 14);
+}
+// 9 Man Mandir: a palace with a stone observatory on the roof (a big triangle gnomon + a half-ring dial)
+{ const s = GH.manm; house(s, 0, 26, 18, 14, 2, -18); for (let i = 0; i < 2; i++) house(s, -24 + i * 48, 9, 22, 10, 7 + i, -18);
+  sign(s, 0, 9.0, -17.9, "मान मंदिर घाट", "#e9dcc0", "#5a2a18", 7);
+  const sh = new THREE.Shape(); sh.moveTo(-7, 0); sh.lineTo(7, 0); sh.lineTo(7, 10); sh.lineTo(-7, 0);
+  const tri = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 1.6, bevelEnabled: false }), M.white); tri.castShadow = true; const g = new THREE.Group(); tri.position.z = -0.8; g.add(tri);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.5, 8, 24, Math.PI), M.white); ring.position.set(-1, 0, 4); ring.rotation.y = Math.PI / 2; g.add(ring);
+  g.rotation.y = Math.PI / 2; const gg = new THREE.Group(); gg.add(g); place(gg, s, 0, 7 + 18.8, -25);
+  for (let i = 0; i < 16; i++) person(s, -12 + rnd() * 24, 0, -1 - rnd() * 14);
+}
+// 10 Lalita: the Nepali temple, dark wood with stacked tiled roofs
+{ const s = GH.lalita; const wood = new THREE.MeshStandardMaterial({ color: 0x5a2a18, roughness: 0.8 }), roof = new THREE.MeshStandardMaterial({ color: 0x8a3a20, roughness: 0.75, flatShading: true });
+  sign(s, 8, 9.0, -12.9, "ललिता घाट", "#e9dcc0", "#5a2a18", 7);
+  const g = new THREE.Group(); let y = 0;
+  for (let i = 0; i < 3; i++) { const w = 9 - i * 2.4, b = new THREE.Mesh(BOX, wood); b.scale.set(w, 4, w); b.position.y = y + 2; b.castShadow = true; g.add(b);
+    const r = new THREE.Mesh(new THREE.ConeGeometry(w * 0.95, 2.8, 4), roof); r.rotation.y = Math.PI / 4; r.position.y = y + 5.2; r.castShadow = true; g.add(r); y += 5.4; }
+  const fin = new THREE.Mesh(new THREE.ConeGeometry(0.5, 2.6, 8), M.gold); fin.position.y = y + 1; g.add(fin);
+  place(g, s, -4, 7, -18); for (let i = 0; i < 3; i++) house(s, -24 + i * 16, 9, 14 + rnd() * 10, 9, 4 + i, -26);
+  tree(s, 10, 7, -16, 1.3); for (let i = 0; i < 14; i++) person(s, -12 + rnd() * 24, 0, -1 - rnd() * 14);
+}
+// 13 Panchganga: a long pink palace with domes and two minaret-like pillars
+{ const s = GH.panch; house(s, 0, 30, 16, 12, 9, -18);
+  sign(s, 0, 9.0, -17.9, "पंचगंगा घाट", "#e9dcc0", "#5a2a18", 7);
+  for (const a of [-10, 0, 10]) { const d = new THREE.Mesh(new THREE.SphereGeometry(a === 0 ? 4.6 : 3.2, 16, 10, 0, 6.3, 0, 1.6), new THREE.MeshStandardMaterial({ color: 0xeac0a8, roughness: 0.8 })); place(d, s, a, 7 + 16.8, -24); }
+  for (const a of [-14, 14]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 22, 10), M.white); place(m, s, a, 7 + 11, -15); }
+  for (let i = 0; i < 12; i++) person(s, -12 + rnd() * 24, 0, -1 - rnd() * 14);
+}
+// 14 Namo: three giant namaste-hands sculptures on a wide new ghat
+{ const s = GH.namo; steps(s, 0, 46, 8, M.stepW);
+  sign(s, -12, 8.6, -12.9, "नमो घाट", "#e9e0cf", "#7a2a18", 7);
+  const hs = new THREE.Shape(); hs.moveTo(-1.6, 0); hs.lineTo(1.6, 0); hs.lineTo(1.7, 7); hs.quadraticCurveTo(1.4, 10.8, 0, 11.2); hs.quadraticCurveTo(-1.4, 10.8, -1.7, 7); hs.lineTo(-1.6, 0);
+  const hgeo = new THREE.ExtrudeGeometry(hs, { depth: 0.9, bevelEnabled: true, bevelSize: 0.25, bevelThickness: 0.25, bevelSegments: 2 }), hm = new THREE.MeshStandardMaterial({ color: 0xd8a040, metalness: 0.6, roughness: 0.35 });
+  for (const [a, sc] of [[-14, 0.8], [0, 1.15], [14, 0.8]]) { const g = new THREE.Group(); for (const sd of [-1, 1]) { const h = new THREE.Mesh(hgeo, hm); h.castShadow = true; h.rotation.z = -sd * 0.16; h.position.x = sd * 0.95; h.position.z = -0.45; g.add(h); }
+    g.scale.setScalar(sc * 1.3); place(g, s, a, 7.2, -10); }
+  for (let i = 0; i < 3; i++) house(s, -26 + i * 18, 10, 10 + rnd() * 8, 9, 10 + i, -26);
+  for (let i = 0; i < 18; i++) person(s, -18 + rnd() * 36, 0, -1 - rnd() * 14);
+}
+// 15 Adi Keshav: a small white temple at the northern end
+{ const s = GH.adi; const pl = new THREE.Mesh(BOX, M.white); pl.scale.set(10, 4, 10); pl.castShadow = true; place(pl, s, 0, 9, -16);
+  sign(s, 0, 8.8, -11.0, "आदि केशव घाट", "#e9dcc0", "#5a2a18", 7);
+  const t = shikhara(11, 2.8, M.white, 10); place(t, s, 0, 11, -16); FLAGS.push(t.userData.flag); tree(s, -10, 7, -18, 1.5); tree(s, 11, 7, -20, 1.4);
+  for (let i = 0; i < 8; i++) person(s, -10 + rnd() * 20, 0, -1 - rnd() * 12);
+}
+// boats on the river
+const BCOL = [0x3a6aa0, 0xb84a3a, 0xe8e0d0, 0x3a7a5a, 0xc8a040, 0x7a5a3a, 0x7a5a3a];
+for (let i = 0; i < 160; i++) { const s = -60 + rnd() * 900, d = rnd() < 0.8 ? 4 + rnd() * 14 : 95 + rnd() * 120; boat(s, 0, d, pick(BCOL), (rnd() - 0.5) * 0.9 + (rnd() < 0.5 ? 0 : Math.PI / 2), rnd() < 0.3); }
+// people instanced
+{ const mk = (parts) => mergeGeometries(parts.map(([g, x, y, z, rz]) => { g = g.toNonIndexed ? (g.index ? g.toNonIndexed() : g) : g; if (rz) g.rotateZ(rz); g.translate(x, y, z); g.deleteAttribute("uv"); return g; }));
+  const cl = (t0, t1, h, r = 7) => new THREE.CylinderGeometry(t0, t1, h, r);
+  const manC = mk([[new THREE.BoxGeometry(0.13, 0.82, 0.15), -0.09, 0.41, 0], [new THREE.BoxGeometry(0.13, 0.82, 0.15), 0.09, 0.41, 0], [cl(0.2, 0.24, 0.42), 0, 0.62, 0], [cl(0.17, 0.2, 0.6), 0, 1.15, 0]]);
+  const manS = mk([[new THREE.SphereGeometry(0.115, 8, 6), 0, 1.57, 0], [cl(0.045, 0.04, 0.58, 5), -0.25, 1.15, 0, 0.12], [cl(0.045, 0.04, 0.58, 5), 0.25, 1.15, 0, -0.12], [new THREE.SphereGeometry(0.12, 8, 4, 0, 6.3, 0, 1.3), 0, 1.6, -0.01]]);
+  const womC = mk([[cl(0.13, 0.3, 0.95, 9), 0, 0.47, 0], [cl(0.16, 0.18, 0.55), 0, 1.15, 0], [cl(0.11, 0.2, 0.3, 8), 0, 1.52, -0.02]]);
+  const womS = mk([[new THREE.SphereGeometry(0.11, 8, 6), 0, 1.52, 0.02], [cl(0.04, 0.035, 0.55, 5), -0.22, 1.1, 0, 0.12], [cl(0.04, 0.035, 0.55, 5), 0.22, 1.1, 0, -0.12]]);
+  // skin + hair as vertex colours (hair = the last sphere cap of the man)
+  for (const [g, hairFrom] of [[manS, manS.attributes.position.count - new THREE.SphereGeometry(0.12, 8, 4, 0, 6.3, 0, 1.3).toNonIndexed().attributes.position.count], [womS, 1e9]]) { const c = [], n = g.attributes.position.count; for (let i = 0; i < n; i++) i >= hairFrom ? c.push(0.08, 0.06, 0.05) : c.push(0.55, 0.36, 0.24); g.setAttribute("color", new THREE.Float32BufferAttribute(c, 3)); }
+  const n = PEOPLE.length, nm = Math.ceil(n * 0.55);
+  const body = new THREE.InstancedMesh(manC, new THREE.MeshStandardMaterial({ roughness: 0.85 }), n), head = new THREE.InstancedMesh(manS, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 }), n);
+  const bodyW = new THREE.InstancedMesh(womC, new THREE.MeshStandardMaterial({ roughness: 0.85 }), n), headW = new THREE.InstancedMesh(womS, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 }), n);
+  let im = 0, iw = 0; const o = new THREE.Object3D(), col = new THREE.Color();
+  const CL = [0xf2ede2, 0xf2ede2, 0xe8e0cc, 0xd8541e, 0xc23a2a, 0xe8a020, 0x2a5a9a, 0x7a2a5a, 0x2f7a5a, 0xd86a8a, 0x8a6a3a, 0xf0c040];
+  PEOPLE.forEach(([s, a, h, d, c]) => { const yy = groundY(s, a, d), wom = rnd() < 0.45;
+    o.position.copy(L2W(s, a, yy, d)); o.rotation.set(0, frameAt(s + a).rot + (rnd() - 0.5) * 2.4, 0); const sc = 0.92 + rnd() * 0.14; o.scale.set(sc, sc, sc); o.updateMatrix();
+    col.set(c && rnd() < 0.7 ? c : pick(CL));
+    if (wom) { bodyW.setMatrixAt(iw, o.matrix); bodyW.setColorAt(iw, col); headW.setMatrixAt(iw, o.matrix); iw++; } else { body.setMatrixAt(im, o.matrix); body.setColorAt(im, col); head.setMatrixAt(im, o.matrix); im++; } });
+  body.count = head.count = im; bodyW.count = headW.count = iw;
+  for (const m of [body, head, bodyW, headW]) { m.castShadow = true; scene.add(m); } }
+if (false) { const n = 0, body = null, head = null;
+  const o = new THREE.Object3D(), col = new THREE.Color();
+  PEOPLE.forEach(([s, a, h, d, c], i) => { const run = 1.9, idx = Math.max(0, Math.floor(-d / run)), y = h || Math.max(0.2, 7 - (8 - idx) * 0.9 + 0.0);
+    const yy = d < -14 ? 7 : clamp(7 - (8 - Math.min(8, Math.floor((-d + 0.5) / 1.9))) * 0.9, 0.3, 7);
+    o.position.copy(L2W(s, a, yy + 1.0, d)); o.rotation.set(0, 0, 0); o.scale.set(1, 0.9 + rnd() * 0.25, 1); o.updateMatrix(); body.setMatrixAt(i, o.matrix);
+    body.setColorAt(i, col.set(c || pick([0xff7a1a, 0xe8343a, 0xffd23a, 0xf4f0e8, 0x2a7ad8, 0xc83aa0, 0x2fa060, 0xf4f0e8])));
+    o.position.y += 1.35 * o.scale.y; o.scale.set(1, 1, 1); o.updateMatrix(); head.setMatrixAt(i, o.matrix); });
+  body.castShadow = true; scene.add(body, head); }
+if (BUNT.length) { const g = mergeGeometries(BUNT.map(([g, c]) => { const n = g.attributes.position.count, cc = new THREE.Color(c), a = []; for (let i = 0; i < n; i++) a.push(cc.r, cc.g, cc.b); g.setAttribute("color", new THREE.Float32BufferAttribute(a, 3)); return g; }));
+  scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.8 }))); }
+scene.traverse(o => { if (o.isMesh && o.geometry === BOX && !Array.isArray(o.material)) { o.geometry = boxG(o.scale.x, o.scale.y, o.scale.z); o.scale.set(1, 1, 1); o.castShadow = o.receiveShadow = true; } });
+// merge the detail batches
+for (const [mat, list] of BATCH) { const g = mergeGeometries(list.map(x => { if (x.index) x = x.toNonIndexed(); for (const k of Object.keys(x.attributes)) if (!["position", "normal", "uv"].includes(k)) x.deleteAttribute(k); return x; }));
+  const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; scene.add(m); }
+// birds
+const BIRDS = []; for (let i = 0; i < 14; i++) { const b = new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.9, 0.3, 0), new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.9, 0.3, 0)]), new THREE.MeshBasicMaterial({ color: 0x2a1a10 }));
+  const l = new THREE.Line(b.geometry, new THREE.LineBasicMaterial({ color: 0x2a1a10 })); scene.add(l); BIRDS.push({ l, ph: rnd() * 6, s: rnd() * 700, h: 30 + rnd() * 30, d: 10 + rnd() * 40 }); }
+
+// ------------------------------------------------------------------ time of day: 0 sunrise, 1 day, 2 dusk, 3 night
+const TOD = [
+  { skyT: "#3d78c8", skyM: "#ffc890", skyB: "#f0b080", sun: "#ffc080", si: 3.0, hemi: 0.85, hs: "#bcd0f0", hg: "#9a6a40", az: 1.9, el: 0.12, fog: "#e8c098", deep: "#1c5560", sh: "#3a8a90", glow: 1.0, em: 0.0, exp: 1.0 },
+  { skyT: "#2f6cc0", skyM: "#9cc4e8", skyB: "#f0d0a8", sun: "#ffe0b0", si: 3.4, hemi: 0.95, hs: "#c8e0ff", hg: "#a07850", az: 1.2, el: 0.5, fog: "#d8c8b0", deep: "#1c5a66", sh: "#3a8a92", glow: 0.4, em: 0.0, exp: 1.0 },
+  { skyT: "#3a3a88", skyM: "#ff9a60", skyB: "#e07a6a", sun: "#ff9a50", si: 2.6, hemi: 1.0, hs: "#b098d0", hg: "#7a4a3a", az: -1.9, el: 0.08, fog: "#c07878", deep: "#2a3a5a", sh: "#6a5a7a", glow: 1.2, em: 0.6, exp: 1.0 },
+  { skyT: "#16245a", skyM: "#4a4488", skyB: "#6a4a72", sun: "#ff9a50", si: 0.5, hemi: 0.85, hs: "#7080c8", hg: "#3a2a3a", az: -1.9, el: 0.3, fog: "#2a2a50", deep: "#0e1a34", sh: "#22345a", glow: 0.2, em: 1.4, exp: 1.3 },
+];
+const cA = new THREE.Color(), cB = new THREE.Color();
+const mixC = (a, b, k, out) => out.set(a).lerp(cB.set(b), k);
+let EM = 0;
+function setTod(x) { const i = Math.min(2, Math.floor(clamp(x, 0, 2.999))), k = clamp(x - i), A = TOD[i], B = TOD[i + 1], L = (p) => lerp(A[p], B[p], k);
+  mixC(A.skyT, B.skyT, k, skyU.top.value); mixC(A.skyM, B.skyM, k, skyU.mid.value); mixC(A.skyB, B.skyB, k, skyU.bot.value); mixC(A.sun, B.sun, k, skyU.sunCol.value); skyU.glow.value = L("glow");
+  const az = L("az"), el = L("el"); skyU.sunDir.value.set(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el));
+  mixC(A.sun, B.sun, k, sun.color); sun.intensity = L("si"); hemi.intensity = L("hemi"); mixC(A.hs, B.hs, k, hemi.color); mixC(A.hg, B.hg, k, hemi.groundColor);
+  mixC(A.fog, B.fog, k, scene.fog.color); water.material.uniforms.deep.value.set(A.deep).lerp(cB.set(B.deep), k); water.material.uniforms.shallow.value.set(A.sh).lerp(cB.set(B.sh), k);
+  EM = L("em"); for (const m of FACADES) m.emissiveIntensity = EM; WINLIT.emissiveIntensity = EM * 1.6; M.city.emissiveIntensity = EM * 0.8; R.toneMappingExposure = L("exp");
+  stars.material.opacity = clamp((x - 2.3) / 0.6) * 0.9; return { az, el }; }
+
+// ------------------------------------------------------------------ timeline + shots
+let TL = null; const READY_TL = fetch(TLURL).then(r => r.json()).then(d => { TL = d; window.DURATION = d.duration + 0.6; });
+const B = i => TL.paras[i].start, E = i => TL.paras[i].end;
+// a shot: ghat s, camera local (a, h, d) → (a2, h2, d2), look local (la, lh, ld), time of day, label
+const SH = () => [
+  { t: 0, s: 250, c0: [-110, 80, 80], c1: [-30, 72, 72], l: [70, 0, -60], tod: 0.25, fov: 58, hook: 1 },
+  { t: B(1), s: GH.assi, c0: [-28, 14, 46], c1: [-16, 13.5, 42], l: [0, 9, -12], tod: 0.35, n: 1, name: "अस्सी घाट", tag: [0, 31, -21] },
+  { t: B(2), s: GH.tulsi, c0: [-26, 13, 44], c1: [-14, 13, 41], l: [0, 10, -16], tod: 0.55, n: 2, name: "तुलसी घाट", tag: [0, 24, -21] },
+  { t: B(3), s: GH.chet, c0: [-26, 15, 76], c1: [-10, 16, 70], l: [2, 12, -8], tod: 0.8, n: 3, name: "चेत सिंह घाट", tag: [-18, 33, -10] },
+  { t: B(4), s: GH.hari, c0: [-26, 13, 42], c1: [-16, 13.5, 38], l: [0, 8, -10], tod: 1.0, n: 4, name: "हरिश्चंद्र घाट", tag: [11, 18, -12] },
+  { t: B(5), s: GH.kedar, c0: [-28, 14, 52], c1: [-16, 14.5, 48], l: [0, 11, -14], tod: 1.15, n: 5, name: "केदार घाट", tag: [0, 33, -24] },
+  { t: B(6), s: GH.darb, c0: [-30, 15, 70], c1: [-18, 16, 64], l: [0, 21, -16], tod: 1.3, n: 6, name: "दरभंगा घाट", tag: [0, 48, -22] },
+  { t: B(7), s: GH.ahilya, c0: [-28, 14, 62], c1: [-16, 15, 58], l: [0, 14, -14], tod: 1.45, n: 7, name: "अहिल्याबाई घाट", tag: [0, 25, -14] },
+  { t: B(8), s: GH.dash, c0: [-26, 14, 44], c1: [-14, 14, 40], l: [0, 9, -8], tod: 2.05, n: 8, name: "दशाश्वमेध घाट", tag: [16, 24, -14] },
+  { t: B(9), s: GH.manm, c0: [-28, 17, 58], c1: [-16, 19, 54], l: [0, 19, -20], tod: 2.12, n: 9, name: "मान मंदिर घाट", tag: [0, 34, -25] },
+  { t: B(10), s: GH.lalita, c0: [-28, 14, 50], c1: [-16, 14.5, 46], l: [-4, 12, -16], tod: 2.3, n: 10, name: "ललिता घाट", tag: [-4, 26, -18] },
+  { t: B(11), s: GH.mani, c0: [8, 13.5, 46], c1: [16, 13.5, 42], l: [8, 8, -12], tod: 2.45, n: 11, name: "मणिकर्णिका घाट", tag: [8, 13, -8] },
+  { t: B(12), s: GH.ratn, c0: [-26, 3.5, 62], c1: [-16, 4, 56], l: [0, 15, 4], tod: 2.15, n: 12, name: "सिंधिया घाट", tilt: 1 },
+  { t: B(13), s: GH.panch, c0: [-28, 15, 56], c1: [-16, 15.5, 52], l: [0, 12, -16], tod: 2.8, n: 13, name: "पंचगंगा घाट", tag: [0, 28, -24] },
+  { t: B(14), s: GH.namo, c0: [-30, 14, 54], c1: [-18, 14.5, 50], l: [0, 10, -10], tod: 2.88, n: 14, name: "नमो घाट", tag: [0, 24, -10] },
+  { t: B(15), s: GH.adi, c0: [-28, 14, 48], c1: [-16, 14.5, 44], l: [0, 11, -16], tod: 2.95, n: 15, name: "आदि केशव घाट", tag: [0, 28, -16] },
+  { t: B(16), s: GH.dash, c0: [-30, 22, 110], c1: [-20, 14, 90], l: [0, 6, -10], tod: 2.85, end: 1 },
+];
+// open=b: the contradiction first (leaning Ratneshwar + tilt guide), then 0.63 s cuts through four ghats, then Assi
+const OB = 1.925, OC = 0.63;
+const SHB = () => { const a = SH(); a[0] = { t: 0, s: GH.ratn, c0: [-30, 4, 74], c1: [-24, 4.5, 66], l: [0, 21, 4], tod: 2.15, tilt: 1, ob: 1, hook: 1 };
+  a.splice(1, 0,
+    { t: OB, s: GH.dash, c0: [-20, 14, 42], c1: [-12, 14, 39], l: [0, 9, -8], tod: 2.05, ob: 2 },
+    { t: OB + OC, s: GH.mani, c0: [12, 13.5, 44], c1: [18, 13.5, 41], l: [8, 8, -12], tod: 2.45, ob: 2 },
+    { t: OB + 2 * OC, s: GH.chet, c0: [-20, 15, 72], c1: [-12, 16, 68], l: [2, 12, -8], tod: 0.8, ob: 2 },
+    { t: OB + 3 * OC, s: GH.darb, c0: [-24, 15, 66], c1: [-16, 16, 62], l: [0, 21, -16], tod: 1.3, ob: 2 });
+  return a; };
+let SHOTS = null;
+function shotAt(t) { let k = 0; for (let i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i].t) k = i; return k; }
+
+// ------------------------------------------------------------------ overlays
+const hud = document.getElementById("hud"), hg = hud.getContext("2d");
+const $ = id => document.getElementById(id);
+function proj(v) { const p = v.clone().project(cam); return [(p.x + 1) / 2 * 1080, (1 - p.y) / 2 * 1920, p.z < 1]; }
+function tag(x, y, ax, ay, txt, n, al, pop) {   // gold name tag with a leader line to the building
+  hg.save(); hg.globalAlpha = al; hg.strokeStyle = "#e8c440"; hg.lineWidth = 3; hg.beginPath(); hg.moveTo(ax, ay); hg.lineTo(x, y + 34); hg.stroke();
+  hg.fillStyle = "#f2c83a"; hg.beginPath(); hg.arc(ax, ay, 9, 0, 7); hg.fill(); hg.strokeStyle = "rgba(20,20,24,.9)"; hg.lineWidth = 3; hg.stroke();
+  hg.translate(x, y); hg.scale(pop, pop); hg.font = '700 48px "Baloo 2"'; const w = hg.measureText(txt).width + 56;
+  hg.shadowColor = "rgba(0,0,0,.45)"; hg.shadowBlur = 14; hg.fillStyle = "rgba(22,26,32,.88)"; hg.beginPath(); hg.roundRect(-w / 2, -36, w, 72, 14); hg.fill(); hg.shadowBlur = 0;
+  hg.strokeStyle = "rgba(255,255,255,.28)"; hg.lineWidth = 2; hg.stroke(); hg.fillStyle = "#fff"; hg.textAlign = "center"; hg.textBaseline = "middle"; hg.fillText(txt, 0, 5); hg.restore(); }
+function capAt(t) { let sub = null; for (const p of TL.paras) for (const s of p.subs) if (t >= s.start - 0.05 && t < s.end + 0.25) sub = s; if (!sub) return "";
+  const w = sub.text.split(/\s+/), ts = sub.words, chunks = []; let i = 0; while (i < w.length) { const n = w.length - i <= 4 ? Math.min(w.length - i, w.length - i === 4 ? 2 : 3) : 3; chunks.push([i, i + n]); i += n; }
+  let wi = 0; for (let j = 0; j < ts.length; j++) if (t >= ts[j]) wi = j; const ch = chunks.find(([a, b]) => wi >= a && wi < b) || chunks[0];
+  return w.slice(ch[0], ch[1]).map((x, j) => ch[0] + j === wi ? `<span class="on">${x}</span>` : x).join(" "); }
+
+// ------------------------------------------------------------------ render
+function render(t) {
+  if (!SHOTS) SHOTS = OPENB ? SHB() : SH();
+  const k = shotAt(t), S = SHOTS[k], t0 = S.t, t1 = k + 1 < SHOTS.length ? SHOTS[k + 1].t : window.DURATION, u = clamp((t - t0) / Math.max(S.ob ? 0.3 : 1, t1 - t0));
+  const uu = ease(u) * 0.6 + u * 0.4;
+  const imL = S.n && IMG[S.n] ? Math.min(2.8, t1 - t0 - 1.0) : 0, tv = t0 + imL;   // the 3D part of the shot starts at tv
+  // camera (gliding boat; the end shot returns to the opening frame so the reel loops)
+  let c = S.c0.map((v, i) => lerp(v, S.c1[i], uu)), ls = S.s, cs = S.s, l = S.l;
+  if (S.end) { const back = ease((t - (window.DURATION - 2.2)) / 1.6), H = SHOTS[0]; if (back > 0) { c = c.map((v, i) => lerp(v, H.c0[i], back)); l = l.map((v, i) => lerp(v, H.l[i], back)); cs = lerp(S.s, H.s, back); ls = cs; } }
+  const bob = Math.sin(t * 1.3) * 0.25;
+  cam.position.copy(L2W(cs, c[0], c[1] + bob, c[2])); cam.lookAt(L2W(ls, l[0], l[1], l[2]));
+  cam.rotateZ(Math.sin(t * 0.9) * 0.008);
+  if (S.ob === 1 && t < 0.35) { const sh = (1 - t / 0.35) * 0.012; cam.rotateX(Math.sin(t * 90) * sh); cam.rotateY(Math.cos(t * 77) * sh); }
+  const punch = 1 - 0.08 * Math.pow(1 - clamp((t - t0) / 0.35), 2) * (k > 0 ? 1 : 0) - (S.ob === 1 ? 0.22 * Math.pow(1 - clamp(t / 0.2), 2) : 0); cam.fov = (S.fov || 52) * punch; cam.updateProjectionMatrix();
+  let tod = S.tod; if (S.end) tod = lerp(S.tod, SHOTS[0].tod, ease((t - (window.DURATION - 2.2)) / 1.6));
+  const { az, el } = setTod(tod);
+  const tgt = L2W(S.s, 0, 8, -10); fill.target.position.copy(tgt); fill.position.copy(L2W(S.s, -40, 60, 120)); fill.intensity = 1.3 * clamp((tod - 1.5) / 0.5) - 0.4 * clamp(tod - 2.5); fill.color.set(tod < 2.5 ? 0xffb880 : 0xa8b8ff); sun.target.position.copy(tgt); { const e = Math.max(el, 0.32), hz = L2W(S.s, -70, 0, 60).sub(L2W(S.s, 0, 0, 0)).setY(0).normalize(); sun.position.copy(tgt).addScaledVector(hz, 300 * Math.cos(e)).setY(tgt.y + 300 * Math.sin(e)); }
+  // life
+  water.material.uniforms.time.value = t;
+  for (const f of FLAGS) f.rotation.y = Math.sin(t * 3 + f.userData.ph) * 0.35;
+  for (const b of BOATS) { b.g.position.y = 0.15 + Math.sin(t * 1.4 + b.ph) * 0.12; b.g.rotation.z = Math.sin(t * 1.1 + b.ph) * 0.03; }
+  const night = clamp((tod - 1.7) / 0.8);
+  for (const f of FIRES) { const fl = 0.85 + 0.15 * Math.sin(t * 17 + f.ph) + 0.1 * Math.sin(t * 29 + f.ph * 2); if (f.glow) { f.s.material.opacity = (0.2 + 0.25 * night) * fl; continue; }
+    f.s.position.set(f.base.x + Math.sin(t * 5 + f.ph) * 0.3, f.base.y + 1.6 * f.big, f.base.z); f.s.scale.set(2.2 * f.big * fl, 3.6 * f.big * fl, 1); f.s.material.opacity = 0.85; }
+  for (const m of SMOKES) { const q = (m.ph + t * 0.09) % 1; m.s.position.set(m.base.x + q * 6 + Math.sin(t + m.ph * 9) * 0.8, m.base.y + 1 + q * 22, m.base.z - q * 3); const sc = (3 + q * 12) * m.big; m.s.scale.set(sc, sc, 1); m.s.material.opacity = 0.7 * Math.sin(q * Math.PI) * (1 - 0.3 * night); }
+  const aar = clamp((tod - 1.75) / 0.2);
+  for (const L of LAMPS) { const sw = t * 2.2 + L.ph, p = L2W(L.s, L.a + Math.cos(sw) * 0.9, 12.0 + Math.sin(sw) * 0.9, -3 + 0.6); L.f.position.copy(p); L.f.scale.set(1.5, 2.4, 1); L.f.material.opacity = aar; L.g.position.copy(p); L.g.scale.set(7, 7, 1); L.g.material.opacity = 0.8 * aar; }
+  for (const b of BULBS) b.material.opacity = 0.9 * aar * (0.85 + 0.15 * Math.sin(t * 6 + b.userData.ph));
+  for (const d of DIYAS) { const p = L2W(d.s + t * d.v, 0, 0.35, d.dd); d.d.position.copy(p); d.d.scale.set(1.6, 1.6, 1); d.d.material.opacity = aar * (0.75 + 0.25 * Math.sin(t * 7 + d.ph)); }
+  for (const b of BIRDS) { const s = b.s + t * 6; b.l.position.copy(L2W(s, 0, b.h + Math.sin(t + b.ph) * 2, b.d)); b.l.scale.setScalar(1.5); b.l.scale.y = 1.5 * (0.6 + 0.8 * Math.abs(Math.sin(t * 8 + b.ph))); b.l.lookAt(cam.position); b.l.visible = tod < 2.4; }
+  { const fd = cam.position.distanceTo(L2W(ls, l[0], l[1], l[2])); bokeh.uniforms.focus.value = fd; grade.uniforms.time.value = t * 30 % 100; }
+  if (NOPOST) R.render(scene, cam); else composer.render();
+
+  // ---------------- overlays
+  hg.clearRect(0, 0, 1080, 1920);
+  const HE = OPENB ? OB : TL.paras[0].end + 0.1, hookOn = (t < HE) && !CLEAN;
+  $("hook").style.opacity = hookOn ? 1 : 0; $("topfade").style.opacity = (hookOn || (S.end && t > SHOTS[SHOTS.length - 1].t + 0.2) ) && !CLEAN ? 1 : 0;
+  { const ph = (t % 2.4) / 2.4; $("hook").querySelector("i").style.left = (-60 + ph * 360) + "px"; $("hook").querySelector(".l2").style.transform = `scale(${1 + 0.02 * Math.sin(t * 3)})`;
+    if (OPENB) { $("hook").style.transform = `scale(${t < 0.16 ? 1.9 - 0.9 * easeOut(t / 0.16) : 1})`; $("hook").style.transformOrigin = "50% 60px"; } }
+  if (OPENB) { const b = TL.paras[0].subs[1].words[2], on = t >= b && t < B(1); $("big").style.opacity = on && !CLEAN ? 1 : 0; $("big").style.transform = `scale(${t - b < 0.14 ? 2.4 - 1.4 * easeOut((t - b) / 0.14) : 1})`;
+    if (S.ob === 2 && !CLEAN) $("topfade").style.opacity = 0.7; }
+  $("cap").innerHTML = hookOn || CLEAN ? "" : capAt(t);
+  $("stamp").style.opacity = false ? clamp((t - (B(1) + 0.9)) / 0.12) : 0; $("stamp").style.transform = `scale(${1 + 0.6 * (1 - easeOut((t - (B(1) + 0.9)) / 0.2))})`;
+  $("count").style.opacity = !CLEAN && S.n ? 1 : 0; if (S.n) $("count").querySelector("b").textContent = S.n;
+  $("endq").style.opacity = !CLEAN && S.end ? clamp((t - SHOTS[SHOTS.length - 1].t - 0.2) / 0.2) : 0;
+  $("flash").style.opacity = OPENB && k === 0 && t < 0.15 ? 0.75 * (1 - t / 0.15) : k > 0 ? 0.55 * Math.max(Math.pow(1 - clamp((t - t0) / 0.18), 2), imL ? Math.pow(1 - clamp(Math.abs(t - tv) / 0.16), 2) * 0.6 : 0) : 0;
+  { const ins = $("ins"); if (imL && t < tv + 0.3) { const im = IMGS[S.n]; if (ins.dataset.n != S.n) { ins.src = im.src; ins.dataset.n = S.n; } const q = (t - t0) / (imL + 0.3);
+      ins.style.opacity = 1 - clamp((t - tv) / 0.3); ins.style.transform = `scale(${1.03 + 0.07 * q}) translateY(${-6 * q}px)`; $("disc").style.opacity = ins.style.opacity; }
+    else { ins.style.opacity = 0; $("disc").style.opacity = 0; } }
+  if (!CLEAN && S.name) { const al = clamp((t - tv - 0.25) / 0.15), pop = 1 + 0.25 * (1 - easeOut((t - tv - 0.25) / 0.22));
+    if (S.tag) { const [ax, ay] = proj(L2W(S.s, ...S.tag)); tag(clamp(ax, 230, 850), Math.max(330, ay - 210), ax, ay, S.name, S.n, al, pop); }
+    else { tag(540, 360, 540, 360, S.name, S.n, al, pop); } }
+  const tiltShow = !CLEAN && S.tilt;
+  if (tiltShow && RT.grp) { RT.grp.updateMatrixWorld(); const b = RT.grp.localToWorld(RT.base.clone()), tp = RT.grp.localToWorld(RT.top.clone());
+    const [bx, by] = proj(b), [tx, ty] = proj(tp), len = Math.hypot(tx - bx, ty - by), q = S.tilt ? ease((t - tv - 0.3) / 0.8) : ease((t - 0.4) / 0.8);
+    hg.save(); hg.lineWidth = 5; hg.setLineDash([16, 12]); hg.strokeStyle = "rgba(255,255,255,.9)"; hg.beginPath(); hg.moveTo(bx, by); hg.lineTo(bx, by - len * q); hg.stroke();
+    hg.setLineDash([]); hg.strokeStyle = "#ffd84a"; hg.lineWidth = 6; hg.beginPath(); hg.moveTo(bx, by); hg.lineTo(lerp(bx, tx, q), lerp(by, ty, q)); hg.stroke();
+    if (S.tilt) { const a0 = -Math.PI / 2, a1 = Math.atan2(ty - by, tx - bx); hg.strokeStyle = "#ffd84a"; hg.lineWidth = 5; hg.beginPath(); hg.arc(bx, by, len * 0.45, Math.min(a0, a1), Math.max(a0, a1)); hg.stroke();
+      const al = clamp((t - tv - 1.0) / 0.2); hg.globalAlpha = al; hg.font = '800 110px "Baloo 2"'; hg.textAlign = "left"; hg.lineWidth = 10; hg.strokeStyle = "#3a0806"; hg.fillStyle = "#ffd84a";
+      const lx = Math.min(tx + 30, 800), ly = Math.max(ty + len * 0.3, S.ob ? 600 : 520); hg.strokeText("9°", lx + 30, ly); hg.fillText("9°", lx + 30, ly);
+      hg.font = '800 50px "Baloo 2"'; hg.fillStyle = "#fff"; hg.lineWidth = 10; hg.strokeText("पीसा: 4°", lx + 20, ly + 70); hg.fillText("पीसा: 4°", lx + 20, ly + 70);
+      hg.globalAlpha = 1; if (S.name) tag(540, 360, 540, 360, S.name, S.n, clamp((t - tv - 0.25) / 0.15), 1 + 0.25 * (1 - easeOut((t - tv - 0.25) / 0.22))); }
+    hg.restore(); }
+}
+FLAGS.forEach((f, i) => f.userData.ph = i * 1.7); BULBS.forEach((b, i) => b.userData.ph = i * 0.9);
+window.render = render;
+window.READY = Promise.all([document.fonts.load('800 50px "Baloo 2"').then(drawSigns), ...Object.values(IMGS).map(im => im.decode().catch(() => 0)), READY_TL, document.fonts.load('800 50px "Baloo 2"')]).then(() => { render(0); });
+if (!RENDER) { const s0 = performance.now(); const loop = () => { render(((performance.now() - s0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; window.READY.then(loop); }
+</script>
+</body>
+</html>

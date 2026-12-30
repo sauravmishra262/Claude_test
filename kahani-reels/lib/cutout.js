@@ -15,6 +15,9 @@
     man:     { skin: "#c98a58", skinD: "#a86a3c", hair: "#1a1220", dhoti: "#f4f0e6", dhotiP: "#e08a2a", top: "#2e9a5a", crown: "hair", beads: 0, h: 0.92 },
     ravana:  { skin: "#c98a58", skinD: "#a86a3c", hair: "#1a1220", dhoti: "#5a2070", dhotiP: "#f2b632", crown: "band", sash: "#f2b632", beads: 2, must: 1, heads: 4, h: 1.05, wide: 1.1 },
     shiva:   { skin: "#6ea4e4", skinD: "#4a80c8", hair: "#2a1a30", dhoti: "#f0a030", dhotiP: "#2a1a10", stripes: 1, crown: "jata", sash: null, beads: 2, rudra: 1, snake: 1, tripund: 1, h: 1 },
+    krishna: { skin: "#3a7ad8", skinD: "#2a5cb4", hair: "#1a1220", dhoti: "#f6c21a", dhotiP: "#d8262e", crown: "mor", sash: "#2e9a5a", beads: 2, tilak: 1, h: 1 },
+    barbarika: { skin: "#c08050", skinD: "#9a6034", hair: "#1a1220", dhoti: "#8a1a2a", dhotiP: "#f2b632", crown: "band", sash: "#f2b632", beads: 1, bow: 1, quiver: 1, h: 1.02, tilak: 1 },
+    brahmin: { skin: "#e0a678", skinD: "#c08458", hair: "#d8d4d0", dhoti: "#f6efe0", dhotiP: "#e08a2a", crown: "sagebun", sash: "#e08a2a", beads: 1, beard: 1, stick: 1, tilak: 1, h: 0.95 },
     woman:   { skin: "#d89a68", skinD: "#b87a48", hair: "#1a1220", dhoti: "#c8206a", dhotiP: P.gold, crown: "bunW", sash: P.gold, beads: 1, h: 0.9, lashes: 1 },
   };
   const blink = t => { const q = (t * 0.37 + 0.13) % 1; return q < 0.03; };
@@ -65,6 +68,11 @@
       c.strokeStyle = "rgba(255,255,255,.18)"; c.lineWidth = 0.03; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(0, -2.95 + i * 0.12, 0.22 - i * 0.03, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }
       c.beginPath(); c.arc(0.2, -3.1, 0.14, Math.PI * 0.6, Math.PI * 1.9); c.arc(0.26, -3.13, 0.1, Math.PI * 1.9, Math.PI * 0.6, true); c.closePath(); c.fillStyle = "#fffbe8"; c.fill(); c.lineWidth = 0.025; c.strokeStyle = INK; c.stroke();
       c.beginPath(); c.moveTo(-0.12, -3.3); c.quadraticCurveTo(-0.3, -3.6, -0.1, -3.75); c.lineWidth = 0.05; c.strokeStyle = "#bfe6ff"; c.stroke(); }
+    else if (k.crown === "mor") {   // Krishna: gold mukut with a peacock feather
+      c.beginPath(); c.moveTo(-0.42, -2.6); c.lineTo(-0.3, -3.05); c.lineTo(0, -3.18); c.lineTo(0.3, -3.05); c.lineTo(0.42, -2.6); c.closePath(); outlineFill(c, P.gold, lw);
+      c.fillStyle = P.red; c.beginPath(); c.arc(0, -2.86, 0.07, 0, 7); c.fill(); c.fillStyle = "#fff4c8"; for (const x of [-0.22, 0.22]) { c.beginPath(); c.arc(x, -2.78, 0.035, 0, 7); c.fill(); }
+      c.save(); c.translate(0.12, -3.1); c.rotate(0.35); c.beginPath(); c.ellipse(0, -0.42, 0.17, 0.42, 0, 0, 7); outlineFill(c, "#1e8a6a", lw * 0.8);
+      c.beginPath(); c.ellipse(0, -0.55, 0.1, 0.14, 0, 0, 7); c.fillStyle = "#f2c23a"; c.fill(); c.beginPath(); c.ellipse(0, -0.55, 0.06, 0.09, 0, 0, 7); c.fillStyle = "#1a3a9a"; c.fill(); c.restore(); }
     else if (k.crown === "sagebun") { c.beginPath(); c.arc(0, -2.92, 0.2, 0, 7); outlineFill(c, k.hair, lw); }
     else if (k.crown === "bunW") { c.beginPath(); c.arc(0, -2.9, 0.22, 0, 7); outlineFill(c, k.hair, lw); c.fillStyle = "#fff"; for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(-0.18 + i * 0.09, -2.97 + Math.abs(i - 2) * 0.04, 0.03, 0, 7); c.fill(); } } }
   function head(c, k, kind, o, lw) {
@@ -110,6 +118,10 @@
     tail(c, k, t, lw, o.fire);
     if (!sitting) { c.lineCap = "round"; for (const s2 of [-1, 1]) { c.strokeStyle = INK; c.lineWidth = 0.1 + lw; c.beginPath(); c.moveTo(s2 * 0.17, -0.4); c.lineTo(s2 * 0.2, -0.04 + LEG); c.stroke(); c.strokeStyle = skin; c.lineWidth = 0.08; c.beginPath(); c.moveTo(s2 * 0.17, -0.4); c.lineTo(s2 * 0.2, -0.04 + LEG); c.stroke();
       c.beginPath(); c.ellipse(s2 * 0.26, -0.02 + LEG, 0.13, 0.06, 0, 0, 7); outlineFill(c, skin, lw * 0.8); } }
+    if (k.quiver) { c.save(); c.translate(-0.42 * w, -1.4); c.rotate(-0.35); const cols = ["#ff4a3a", "#ffd23a", "#4ab0ff"];
+      for (let i = 0; i < 3; i++) { const x = -0.07 + i * 0.07; c.lineWidth = 0.035; c.strokeStyle = INK; c.beginPath(); c.moveTo(x, -0.4); c.lineTo(x, -1.05); c.stroke();
+        c.beginPath(); c.moveTo(x - 0.06, -1.0); c.lineTo(x, -1.16); c.lineTo(x + 0.06, -1.0); c.closePath(); outlineFill(c, cols[i], lw * 0.6); }
+      c.beginPath(); c.rect(-0.14, -0.55, 0.28, 0.95); outlineFill(c, "#7a4a22", lw); c.fillStyle = P.gold; c.fillRect(-0.14, -0.5, 0.28, 0.06); c.fillRect(-0.14, 0.25, 0.28, 0.06); c.restore(); }
     // arms behind the body for some poses come after; body first
     bodyPath(c, w); c.fillStyle = k.dhoti; c.fill(); c.save(); bodyPath(c, w); c.clip();
     c.fillStyle = k.top || skin; c.fillRect(-1, -2.1, 2, 0.9); if (k.top) { c.fillStyle = "rgba(255,255,255,0.18)"; c.fillRect(-1, -2.1, 2, 0.12); }

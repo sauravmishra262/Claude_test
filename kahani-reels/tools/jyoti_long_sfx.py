@@ -1,8 +1,8 @@
 """Sound effects for the 12 Jyotirlinga long video, timed from the voice timeline (same times as jyotirlinga-9min.html).
 python3 tools/jyoti_long_sfx.py <timeline.json> <out.wav> [duration]
 Opening: rumble, boom, fire roar, whooshes; montage taiko + damru; map: thunder per bolt, taiko + conch on the title;
-Somnath: bells, sea, moon chime, hits on each attack, a rising shimmer on the rebuild, the arrow whoosh;
-every journey on the map: a whoosh out and a soft boom on the dive."""
+Somnath: sea, hits on each attack, a rising shimmer on the rebuild, the arrow whoosh;
+every journey on the map: a whoosh out and a soft boom on the dive. No bells or chimes (owner, Dec 2026)."""
 import json, sys, wave
 import numpy as np
 TL = json.load(open(sys.argv[1])); sr = 48000
@@ -60,16 +60,14 @@ while m0 + k / 7 < MI: put(tick(420 if k % 2 else 520), m0 + k / 7, 0.18, -0.2 i
 put(whoosh(0.8, False), MI - 0.3, 0.4)
 for i in range(12): at = S(4) + 1.2 + i * 0.17; put(crack(0.4), at, 0.4, (i % 3 - 1) * 0.4); put(boom(1.0), at, 0.3)
 put(taiko(1.8), S(5), 1.0); put(boom(2.0), S(5), 0.55); put(conch(2.8), S(5) + 0.05, 0.5)
-put(whoosh(3.0, True), S(6) + 0.5, 0.3); put(chime(2.5), SUB(6, 2), 0.25)
+put(whoosh(3.0, True), S(6) + 0.5, 0.3)
 T1 = SUB(7, 1) - 0.4; put(whoosh(1.6, True), T1 - 1.5, 0.5); put(boom(1.6), T1, 0.55)
 # ---- 1. Somnath
-put(bell(4, 520), T1 + 0.3, 0.4, -0.3); put(bell(4, 690), T1 + 2.2, 0.3, 0.3)
 put(bed(S(9) - T1, 500), T1, 0.1)                                              # the sea
-put(chime(3.0), SUB(8, 4) - 0.1, 0.35)                                          # the moon's glow comes back
 H = [SUB(9, 2) + 0.1, SUB(9, 4) + 0.1, SUB(9, 4) + 0.9, SUB(9, 4) + 1.7]
 for h, vol in zip(H, [1.0, 0.7, 0.7, 0.8]): put(boom(1.8), h, vol); put(crack(0.5), h, 0.4 * vol); put(taiko(), h, 0.5 * vol)
 put(crackle(E(10) + 0.3 - H[0]), H[0], 0.16)
-reb = SUB(11, 1) - 0.4; put(whoosh(2.2, True), reb - 0.4, 0.45); put(chime(3.0), reb + 1.2, 0.35); put(bell(4, 520), reb + 1.8, 0.35)
+reb = SUB(11, 1) - 0.4; put(whoosh(2.2, True), reb - 0.4, 0.45)
 put(taiko(1.6), SUB(11, 4), 0.8)
 put(bed(E(12) - S(12), 500), S(12), 0.1)
 put(whoosh(2.5, False), SUB(12, 1) - 0.1, 0.5); put(crack(0.3), SUB(12, 1), 0.3)
@@ -78,7 +76,7 @@ num = [i for i, p in enumerate(P) if p["text"].startswith("नंबर")]
 for a, b in zip(num, num[1:]):
     t0, t1 = E(b - 1) + 0.3, E(b) + 0.35
     if t1 > D: break
-    put(whoosh(1.4, True), t0 - 0.2, 0.4); put(whoosh(1.4, True), t1 - 1.6, 0.4); put(boom(1.4), t1, 0.45); put(bell(3.5, 600), t1 + 0.2, 0.25)
+    put(whoosh(1.4, True), t0 - 0.2, 0.4); put(whoosh(1.4, True), t1 - 1.6, 0.4); put(boom(1.4), t1, 0.45)
 st = np.stack([L, R], 1); st = st / max(1.0, abs(st).max() / 0.95)
 w = wave.open(sys.argv[2], "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((st * 32767).astype(np.int16).tobytes()); w.close()
 print("sfx", round(D, 1), "s")
