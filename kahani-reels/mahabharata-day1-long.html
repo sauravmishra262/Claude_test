@@ -85,7 +85,7 @@ function buildGround() { const b = GR.getContext("2d"); b.translate(-GX0, -GY0);
 }
 
 // ---------- armies (world px; Kauravas on top facing down, Pandavas below facing up) ----------
-const PAL = Q.get("pal") || "a";
+const PAL = Q.get("pal") || "b";   // owner chose the big-screen palette (b); ?pal=a is the reel colours
 const ARMY = {
   K: { col: ["#c43a24", "#b2301c", "#cf4a2e", "#a82a18", "#d65436"], flag: "#d2261c", ui: "#ff5a4a", rgb: "255,110,86" },
   P: { col: ["#1f9c8a", "#198a7a", "#28ab98", "#147c6c", "#30b8a4"], flag: "#1fbfa8", ui: "#3ee0cc", rgb: "110,240,220" } };
