@@ -291,5 +291,6 @@ R('<div class="red">मकर vs श्येन 😳', '<div class="red">मक
 R("<b>कौरव</b> &nbsp;मकर व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;श्येन व्यूह", "<b>कौरव</b> &nbsp;क्रौंच व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;मकर व्यूह")
 R('if (Q.get("cvt") === "3") addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = "मगरमच्छ vs बाज़!"; document.getElementById("cvl2").textContent = "कौन किसे निगलेगा?"; document.querySelector("#cv .red").textContent = "भीष्म का मकर व्यूह 🐊"; });\n', '')
 R('s.sc === 1 ? ["#3c120b", "#4a170e", "#331009", "#451510", "#2e0e08"][s.v % 5]', 's.sc === 1 ? (s.a === "P" ? ["#06302a", "#0a3a32", "#052a24", "#083630", "#04241f"] : ["#3c120b", "#4a170e", "#331009", "#451510", "#2e0e08"])[s.v % 5]')
+s = s.replace("</body>", '<script>{ const T = { 3: ["भीम को घेरा,", "और सब बेहोश!", "कौन-सा अस्त्र चला? 😳"], 4: ["सारस vs मगरमच्छ!", "कौन किसे निगलेगा?", "महाभारत का उल्टा दाँव 😳"], 5: ["एक अस्त्र से बेहोश,", "दूसरे से होश!", "द्रोण vs धृष्टद्युम्न 😳"] }[new URLSearchParams(location.search).get("cvt")];\n  if (T) { document.getElementById("cvl1").textContent = T[0]; document.getElementById("cvl2").textContent = T[1]; document.querySelector("#cv .red").textContent = T[2]; } }</script>\n</body>', 1)
 open("mahabharata-day6-3d.html", "w").write(s)
 print("ok")
