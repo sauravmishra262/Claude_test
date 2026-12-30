@@ -87,15 +87,25 @@ Also searched as: mango business in India, mango orchard contract, mango farming
 business story in hindi, आम का बाग़, mango business, आम का ठेका, mango orchard business, malihabad mango, dussehri aam, business ideas hindi, agriculture business india, farming business, आम का व्यापार, mango farming profit, hindi kahani, business case study hindi, carbide mango, कार्बाइड आम पहचान, ओले से नुकसान, mandi bhav aam
 
 ## Shorts trailer (9:16, 44 s): `out/finance-aam-ka-baag-trailer.mp4`
-You can still set the long video as this Short's "Related video" in YouTube Studio; the end card itself only says "चैनल में देखिए".
+Cover: `out/finance-aam-ka-baag-trailer-cover.png` (1080×1920). In YouTube Studio you can also set the long video as this Short's "Related video".
 
 Title:
 ```
-₹1.5 करोड़ लगाए, पेड़ पर सिर्फ़ बौर था! 😳 #shorts #businessstory
+₹1.5 करोड़ का आम का बाग़, 15 मिनट के ओलों में ₹70 लाख डूबे 😳 #shorts
 ```
 Description:
 ```
-₹90 लाख कमाए… फिर हाथ में सिर्फ़ ₹2 लाख क्यों बचे? पूरी कहानी चैनल में देखिए: ₹1.5 करोड़ का आम का बाग़।
+बाग़ के ठेके में ₹1.5 करोड़ लगाए, जब पेड़ों पर सिर्फ़ बौर था। फिर 15 मिनट ओले गिरे, और व्यापारी ने आम को "कूड़ा" कह दिया। दिनेश ने ₹90 लाख कमाए… फिर भी हाथ में सिर्फ़ ₹2 लाख क्यों बचे? पूरी कहानी चैनल में देखिए: "₹1.5 करोड़ का आम का बाग़: बर्बाद या मालामाल?"
+
+👇 आप होते, तो ये दांव लगाते? हाँ या ना, comment करो।
+
+English: He put ₹1.5 crore into a mango orchard contract when the trees had only blossoms. Then 15 minutes of hail, and the trader called the mangoes junk. Watch the full business story on the channel.
+
 कहानी काल्पनिक है, आँकड़े अनुमान हैं। तस्वीरें और आवाज़ AI की मदद से बनी हैं।
-#businessstory #mango #shorts
+
+#shorts #businessstory #mango
+```
+Tags:
+```
+business story in hindi, aam ka bagh, mango business, आम का ठेका, mango orchard business, malihabad mango, business shorts, hindi kahani, farming business india
 ```
