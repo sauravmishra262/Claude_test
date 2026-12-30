@@ -58,3 +58,52 @@ mahabharata day 6, mahabharat chhatha din, महाभारत छठा द�
 ```
 मंडल व्यूह में हर हाथी के साथ सात रथ! इसे कौन तोड़ेगा? अपना जवाब कमेंट में लिखिए 👇 जवाब दिन 7 में मिलेगा!
 ```
+
+---
+
+# More options, not centred on Bhima
+
+Thumbnail 3: `out/thumbnails/myth-maha-day6-3d-cover-c.png` ("सारस vs मगरमच्छ! / कौन किसे निगलेगा?" + "महाभारत का उल्टा दाँव 😳"; query `&cvt=4`)
+Thumbnail 4: `out/thumbnails/myth-maha-day6-3d-cover-d.png` ("एक अस्त्र से बेहोश, / दूसरे से होश!" + "द्रोण vs धृष्टद्युम्न 😳"; query `&cvt=5`)
+
+## Title options
+```
+महाभारत · छठा दिन | सारस vs मगरमच्छ! कौन किसे निगलेगा? 😳 #shorts
+```
+```
+महाभारत · छठा दिन | एक अस्त्र से बेहोश, दूसरे से होश! द्रोण vs धृष्टद्युम्न 😳 #shorts
+```
+
+## Description 3 (the formations: उल्टा दाँव)
+```
+कल तक जो मगरमच्छ कौरवों का था, आज वही पांडवों का हथियार बन गया! 🐊
+
+महाभारत के छठे दिन युद्ध का पूरा खेल उलट गया। पांडवों ने रचा मकर व्यूह, मगरमच्छ जैसा, खुले जबड़ों वाला। जवाब में पितामह भीष्म ने कौरवों को सजाया क्रौंच व्यूह में, एक विशाल सारस, जिसके पंख दूर तक फैले थे।
+शंख बजे, सारस के पंख नीचे झपटे और मगरमच्छ के दोनों किनारों से जा भिड़े। दिन भर दोनों व्यूह एक-दूसरे में धँसते रहे, अस्त्र चले, घेरे बने और टूटे, और सूरज ढलने तक कोई पीछे नहीं हटा।
+शाम होते-होते दुर्योधन खुद रथ पर बेहोश पड़ा था, और कृपाचार्य उसे युद्ध से निकाल ले गए।
+
+और कल? भीष्म रचेंगे मंडल व्यूह, जहाँ हर हाथी के साथ सात रथ। उसे कौन तोड़ेगा? 👇
+📖 स्रोत: महाभारत, भीष्म पर्व (दिन 6) · नक्शे पर व्यूह के आकार कलात्मक प्रस्तुति हैं।
+👉 Follow करें, दिन 7 अगले पार्ट में!
+
+Day 6 of the Mahabharata war turned the tables: the Pandavas took the crocodile formation (Makara vyuha) and Bhishma answered with the crane (Krauncha vyuha), its wings sweeping down on the crocodile's flanks. By dusk Duryodhana lay unconscious on his chariot and Kripa carried him away. Source: Bhishma Parva (day 6).
+
+#महाभारत #Mahabharata #MahabharataDay6 #MakaraVyuha #KrounchaVyuha #Bhishma #Kurukshetra #Shorts
+```
+
+## Description 4 (the weapons and the rescue)
+```
+एक अस्त्र चला और पूरा घेरा बेहोश हो गया। फिर दूसरा अस्त्र चला, और सब फिर उठ खड़े हुए! 😳
+
+महाभारत के छठे दिन पांडव सेनापति धृष्टद्युम्न ने चलाया प्रमोहन अस्त्र, जिससे घेरा डालने वाले कौरव योद्धा मूर्छित होकर गिर पड़े। पर गुरु द्रोणाचार्य पहुँचे और प्रज्ञा अस्त्र से सबको फिर होश में ले आए। गुरु और सेनापति का ये आमना-सामना उस दिन का सबसे अनोखा पल था।
+फिर युधिष्ठिर ने भेजे बारह रथी, सुई जैसी नोक में, और सबसे आगे था सोलह साल का अभिमन्यु। उस नोक ने कौरवों का घेरा चीर दिया।
+और शाम को खुद दुर्योधन रथ पर बेहोश हुआ, कृपाचार्य उसे उठाकर ले भागे।
+
+आपके हिसाब से छठे दिन का असली हीरो कौन था: धृष्टद्युम्न, द्रोण या अभिमन्यु? कमेंट में लिखिए 👇
+📖 स्रोत: महाभारत, भीष्म पर्व (दिन 6) · नक्शे पर व्यूह के आकार कलात्मक प्रस्तुति हैं।
+👉 18 दिन की पूरी सीरीज़ के लिए Follow करें!
+
+Day 6 of the Mahabharata war was a duel of divine weapons: Dhrishtadyumna's Pramohana astra made the encircling Kaurava warriors faint, and Drona's Prajna astra revived them. Twelve chariot warriors led by young Abhimanyu then broke the encirclement, and at dusk Duryodhana fell unconscious and was carried away by Kripa. Source: Bhishma Parva (day 6).
+
+#महाभारत #Mahabharata #MahabharataDay6 #Drona #Dhrishtadyumna #Abhimanyu #Kurukshetra #Shorts
+```

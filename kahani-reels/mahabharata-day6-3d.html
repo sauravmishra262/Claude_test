@@ -695,5 +695,6 @@ if (false) { document.getElementById("cvl1").textContent = "24 लाख कौ�
   document.getElementById("cvb").innerHTML = "<b>कौरव</b> &nbsp;11 अक्षौहिणी &nbsp;·&nbsp; <i>पांडव</i> &nbsp;7 अक्षौहिणी"; document.querySelector("#cv .red").textContent = "भीष्म का पहला धावा ⚔️"; }
 window.READY = Promise.all([READY_TL, document.fonts.ready, document.fonts.load('800 27px "Baloo 2"')]).then(() => { buildGround(); buildGL(); assignDeaths(); if (CV) for (const s of SOL) s.dieT = 1e9; setupHeroes(); render(0); });
 if (!navigator.webdriver) READY.then(() => { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; loop(); });
-</script><script>if (new URLSearchParams(location.search).get("cvt") === "3") { document.getElementById("cvl1").textContent = "भीम को घेरा,"; document.getElementById("cvl2").textContent = "और सब बेहोश!"; document.querySelector("#cv .red").textContent = "कौन-सा अस्त्र चला? 😳"; }</script>
+</script><script>{ const T = { 3: ["भीम को घेरा,", "और सब बेहोश!", "कौन-सा अस्त्र चला? 😳"], 4: ["सारस vs मगरमच्छ!", "कौन किसे निगलेगा?", "महाभारत का उल्टा दाँव 😳"], 5: ["एक अस्त्र से बेहोश,", "दूसरे से होश!", "द्रोण vs धृष्टद्युम्न 😳"] }[new URLSearchParams(location.search).get("cvt")];
+  if (T) { document.getElementById("cvl1").textContent = T[0]; document.getElementById("cvl2").textContent = T[1]; document.querySelector("#cv .red").textContent = T[2]; } }</script>
 </body></html>
