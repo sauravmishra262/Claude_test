@@ -1,5 +1,7 @@
 # Mahabharata Day 6: 3D war-camera reel (copy-paste)
 
+SEO + cover: `scripts/mahabharata-day6-seo.md`, `out/thumbnails/myth-maha-day6-3d-cover.png`
+
 Same format and look as the Day 2–5 reels (Day 5 v2 page: same camera, colours, HUD, War 1 music, booms only).
 Source: Mahabharata, Bhishma Parva (day 6). Voice: **Charon**, one file.
 

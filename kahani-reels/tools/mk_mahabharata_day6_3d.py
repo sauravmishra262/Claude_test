@@ -282,6 +282,8 @@ R("const A = PJ(540, 400 + advK(t) - MST * (1 - mk(t)), 20), P = PJ(540, 1180 - 
 R("const tp = COVER ? 1 : clamp((t - WD(0, 8)) / 0.25)", "const tp = COVER ? 1 : clamp((t - WD(0, 9)) / 0.25)")
 R("const sun = ease(seg(t, B(8) - 0.3, B(8) + 2.0));", "const sun = ease(seg(t, B(7) - 0.3, B(7) + 2.0));")
 # cover
+OUTLINE = 'let OLM = null, OLR = null;\nfunction armyOutline(t) { if (!OLM) { OLM = document.createElement("canvas"); OLM.width = 1080; OLM.height = 1920; OLR = document.createElement("canvas"); OLR.width = 1080; OLR.height = 1920; }\n  const m = OLM.getContext("2d"), r = OLR.getContext("2d");\n  for (const a of ["K", "P"]) { m.clearRect(0, 0, 1080, 1920); m.fillStyle = "#fff"; m.beginPath();\n    for (const s of SOL) { if (s.a !== a) continue; const [x, y] = solPos(s, t), [sx, sy, k] = PJ(x, y, 0), rr = 7 * k; m.moveTo(sx + rr, sy); m.arc(sx, sy, rr, 0, 7); } m.fill();\n    r.globalCompositeOperation = "source-over"; r.clearRect(0, 0, 1080, 1920); for (let i = 0; i < 24; i++) { const an = i / 24 * Math.PI * 2; r.drawImage(OLM, Math.cos(an) * 7, Math.sin(an) * 7); }\n    r.globalCompositeOperation = "source-in"; r.fillStyle = "#ffd75a"; r.fillRect(0, 0, 1080, 1920); r.globalCompositeOperation = "destination-out"; r.drawImage(OLM, 0, 0);\n    g.save(); g.shadowBlur = 22; g.shadowColor = "#ffb22e"; g.drawImage(OLR, 0, 0); g.shadowBlur = 0; g.drawImage(OLR, 0, 0); g.restore(); } }'
+R("function camAt(t) {", 'const CVCAM = (Q.get("cvcam") || "540,760,0.86").split(",").map(Number);\n' + OUTLINE + '\nfunction camAt(t) {')
 R('<div class="tag">महाभारत · पाँचवाँ दिन</div>', '<div class="tag">महाभारत · छठा दिन</div>')
 R('id="cvl1">मगरमच्छ के मुँह', 'id="cvl1">अकेले कौरव सेना')
 R('id="cvl2">में कूदे भीम!', 'id="cvl2">में घुसे भीम!')

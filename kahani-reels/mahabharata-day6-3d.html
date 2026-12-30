@@ -446,6 +446,15 @@ function eleAt(e, t) { const ch = 0, b = [0, 0];
 const ROSTER = t => COVER ? 1 : clamp((t - B(1) - 0.2) / 0.3) * clamp((E(1) + 0.3 - t) / 0.4);
 
 // ---------- camera ----------
+const CVCAM = (Q.get("cvcam") || "540,760,0.86").split(",").map(Number);
+let OLM = null, OLR = null;
+function armyOutline(t) { if (!OLM) { OLM = document.createElement("canvas"); OLM.width = 1080; OLM.height = 1920; OLR = document.createElement("canvas"); OLR.width = 1080; OLR.height = 1920; }
+  const m = OLM.getContext("2d"), r = OLR.getContext("2d");
+  for (const a of ["K", "P"]) { m.clearRect(0, 0, 1080, 1920); m.fillStyle = "#fff"; m.beginPath();
+    for (const s of SOL) { if (s.a !== a) continue; const [x, y] = solPos(s, t), [sx, sy, k] = PJ(x, y, 0), rr = 7 * k; m.moveTo(sx + rr, sy); m.arc(sx, sy, rr, 0, 7); } m.fill();
+    r.globalCompositeOperation = "source-over"; r.clearRect(0, 0, 1080, 1920); for (let i = 0; i < 24; i++) { const an = i / 24 * Math.PI * 2; r.drawImage(OLM, Math.cos(an) * 7, Math.sin(an) * 7); }
+    r.globalCompositeOperation = "source-in"; r.fillStyle = "#ffd75a"; r.fillRect(0, 0, 1080, 1920); r.globalCompositeOperation = "destination-out"; r.drawImage(OLM, 0, 0);
+    g.save(); g.shadowBlur = 22; g.shadowColor = "#ffb22e"; g.drawImage(OLR, 0, 0); g.shadowBlur = 0; g.drawImage(OLR, 0, 0); g.restore(); } }
 function camAt(t) {
   const bh = HEROES[0].at(t);
   const K = [[0, [540, 800, 0.64]], [MEET + 0.2, [540, 800, 0.7]], [B(2), [540, 760, 0.72]], [JUMP(), [540, 720, 0.76]], [E(5), [540, 720, 0.76]], [B(6) + 0.3, [540, 740, 0.74]], [E(6), [540, 760, 0.72]], [B(7) + 0.4, [540, 790, 0.76]], [E(8), [540, 760, 0.74]], [WD(9, 3) - 0.2, [540, 760, 0.66]], [WD(9, 3) + 1.2, [540, 560, 0.8]], [DURATION + 1, [540, 560, 0.82]]];
