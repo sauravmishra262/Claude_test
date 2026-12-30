@@ -5,6 +5,8 @@
 2. 15 मिनट के ओले, ₹70 लाख का गड्ढा | आम के बाग़ के ठेके की असली कहानी
 3. ₹80 लाख की बोली ठुकराई, फिर? | आम का बाग़ | Business Story in Hindi
 
+English thumbnail: `out/finance-aam-ka-baag-thumb-en.png` (goes with the English title below). English subtitles: `voiceover/finance-aam-ka-baag/finance-aam-ka-baag-en.srt`.
+
 Thumbnails: A `out/finance-aam-ka-baag-thumb.png` (goes with title 1), B `-thumb-b.png` (title 2), C `-thumb-c.png` (title 3).
 
 ## Description
