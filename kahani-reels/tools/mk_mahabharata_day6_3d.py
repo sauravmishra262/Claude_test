@@ -71,8 +71,8 @@ const FLAPS = () => [MEET, STRIKE()];
 function flap(t) { let v = 0; for (const T of FLAPS()) { const u = t - T; if (u < -0.6 || u > 0.3) continue;
     v += u < -0.15 ? -0.6 * ease((u + 0.6) / 0.45) : u < 0 ? -0.6 + 0.9 * Math.pow((u + 0.15) / 0.15, 2) : 0.3 * (1 - ease(u / 0.3)); } return v; }
 const MST = 130, mk = t => 1 - Math.pow(1 - seg(t, 0, MEET), 2);
-function advP(t) { return 30 * mk(t); }
-function advK(t) { return 55 * mk(t); }
+function advP(t) { return 30 * mk(t) + 40 * ease(seg(t, STRIKE() - 0.2, STRIKE() + 3.5)); }
+function advK(t) { return 55 * mk(t) + 55 * ease(seg(t, STRIKE() - 0.2, STRIKE() + 3.5)); }
 function retreat(t) { return 0; }
 function warAmt(t) { if (CV) return 0; return ease(seg(t, MEET - 0.6, MEET + 0.4)) * (1 - 0.7 * ease(seg(t, B(9), B(9) + 2.2))); }
 function flee(t) { return 0; }
@@ -82,8 +82,8 @@ const bulge = front;
 function reinf(t) { return ease(seg(t, MEET, B(3))) * (1 - 0.6 * ease(seg(t, B(9), E(9)))); }
 function pincer(t) { return 0; }
 // the crane's wings: beat while marching, swing down at the collision, slam into the crocodile's flanks on "फैलाए", one more slam
-function wings(t) { if (CV) return 1; if (CVB && Q.has("cvw")) return +Q.get("cvw"); return 0.7 * Math.sin(Math.PI * 2 * t / 0.85) * ease(seg(t, 0.05, 0.3)) * (1 - ease(seg(t, MEET - 0.5, MEET - 0.05))) + 0.6 * ease(seg(t, 0.5, MEET + 0.1)) + 0.75 * ease(seg(t, STRIKE() - 0.45, STRIKE() + 0.1)) * (1 - 0.6 * ease(seg(t, STRIKE() + 0.6, STRIKE() + 1.8))) - 0.25 * ease(seg(t, STRIKE() + 0.8, STRIKE() + 2.2)) + 0.6 * flap(t) + 0.12 * Math.sin(Math.PI * 2 * t / 1.5) * ease(seg(t, STRIKE() + 0.4, STRIKE() + 1.2)) - 0.9 * ease(seg(t, B(9), E(9))); }
-function wingHit(t) { if (CV) return 0; return ease(seg(t, STRIKE() - 0.25, STRIKE() + 0.35)) * (1 - ease(seg(t, B(9), E(9)))); }
+function wings(t) { if (CV) return 1; if (CVB && Q.has("cvw")) return +Q.get("cvw"); return 0.7 * Math.sin(Math.PI * 2 * t / 0.85) * ease(seg(t, 0.05, 0.3)) * (1 - ease(seg(t, MEET - 0.5, MEET - 0.05))) + 0.6 * ease(seg(t, 0.5, MEET + 0.1)) + 0.65 * ease(seg(t, STRIKE() - 0.45, STRIKE() + 0.1)) + 0.6 * flap(t) + 0.07 * Math.sin(Math.PI * 2 * t / 1.3) * ease(seg(t, STRIKE() + 0.4, STRIKE() + 1.2)); }   // owner: once the wings strike they stay locked on the crocodile
+function wingHit(t) { if (CV) return 0; return ease(seg(t, STRIKE() - 0.25, STRIKE() + 0.35)); }
 // the crocodile's jaws keep snapping while it marches, gape as Bhima leaps out, then settle
 function chomp(t) { if (CV) return 0; const a = Math.pow(Math.sin(Math.PI * t / 0.9), 2) * 0.85 * ease(seg(t, 0.1, 0.4)) * (1 - ease(seg(t, MEET + 0.3, MEET + 1.1)));
   const b = Math.pow(Math.sin(Math.PI * (t - MEET) / 1.5), 2) * 0.45 * ease(seg(t, MEET + 0.9, MEET + 1.6)) * (1 - ease(seg(t, JUMP0() - 1.0, JUMP0() - 0.3))); return a + b; }
