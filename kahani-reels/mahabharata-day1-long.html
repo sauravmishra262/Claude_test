@@ -35,6 +35,7 @@ let T = {};
 function initTimes() {
   T.CUT = B(5) - 0.3;                                    // end of the flash-forward teasers
   T.DAWN = B(7);
+  T.AS0 = T.DAWN - 2.5; T.ASP = T.DAWN + 0.5; T.ASM1 = T.DAWN + 14;               // both armies march in from the horizons and form up
   T.VF0 = WF(19, "धार");                                   // the Pandavas pour into the Vajra
   T.YW0 = WF(25, "पैदल") - 1.0; T.YW1 = B(26) + 1.2; T.YW2 = E(26) - 2.2; T.YW3 = E(26) + 1.0;   // Yudhishthira walks over and back
   T.YY0 = WF(27, "युयुत्सु"); T.YY1 = E(27) - 0.4;           // Yuyutsu crosses over
@@ -116,7 +117,8 @@ const SOL = [];
 const UHOME = [905, 1035];
 for (const s of SOL) if (s.a === "P" && Math.hypot((s.x - UHOME[0]) / 1.5, s.y - UHOME[1]) < 46) { s.kal = 1; s.kw = 1 - 0.3 * Math.hypot((s.x - UHOME[0]) / 1.5, s.y - UHOME[1]) / 46; }
 // before the Vajra: the Pandavas stand in a loose rectangle; each soldier then walks to his place in the shape
-{ const P = SOL.filter(s => s.a === "P" && !s.kal), n = P.length, x0 = 40, x1 = 1040, h = n * STEP * STEP * 0.87 * 1.45 / (x1 - x0), y0 = 1150 - h / 2;
+let PY0 = 1000;
+{ const P = SOL.filter(s => s.a === "P" && !s.kal), n = P.length, x0 = 40, x1 = 1040, h = n * STEP * STEP * 0.87 * 1.45 / (x1 - x0), y0 = 1150 - h / 2; PY0 = y0;
   const R = Array.from({ length: n }, () => [x0 + rnd() * (x1 - x0), y0 + rnd() * h]);
   P.sort((a, b) => a.x - b.x); R.sort((a, b) => a[0] - b[0]);
   for (let i = 0; i < n; i += 40) { const pa = P.slice(i, i + 40).sort((a, b) => a.y - b.y), ra = R.slice(i, i + 40).sort((a, b) => a[1] - b[1]);
@@ -138,11 +140,22 @@ const wear = st => st < T.COL ? 0 : 0.45 * ease(seg(st, T.COL + 3, B(48))) + 0.5
 const warAmt = st => ease(seg(st, T.COL - 0.4, T.COL + 0.6)) * (1 - 0.75 * retreat(st));
 const press = st => ease(seg(st, T.COL, T.COL + 2.4)) * (1 - retreat(st));
 const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), rx = x - px, ry = y - py; return [px + rx * c - ry * sn, py + rx * sn + ry * c]; };
+// dawn: each regiment marches in from its own horizon as a long narrow column (centre regiments first), then opens out into its block
+const ASQ = 0.42, ASD = 950;
+function asmCol(a, x) { const K = a === "K", cw = K ? 232 : 125, ox = K ? KX0 : 40, nc = K ? 10 : 8, c = clamp(Math.floor((x - ox) / cw), -1, nc);
+  const ord = Math.abs(c + 0.5 - nc / 2) / (nc / 2); return [ox + (c + 0.5) * cw, (K ? T.AS0 : T.ASP) + ord * (K ? 3.0 : 2.6) + ((c * 0.618) % 1) * 0.5]; }
+function assemble(x, y, a, st, hero) { if (st >= T.ASM1) return [x, y];
+  const K = a === "K", [cx, ta0] = asmCol(a, x), ta = ta0, yf = K ? kFront(x) : PY0, d = Math.max(0, K ? yf - y : y - yf);
+  const u = seg(st, ta, ta + 6), e1 = 1 - Math.pow(1 - u, 2.2), e2 = ease(seg(st, ta + 3.8, ta + 6.6)), f = lerp(1 / ASQ, 1, e2), sq = lerp(ASQ, 1, e2);
+  const off = ASD * (1 - e1) + Math.sin(st * 6.3 + x * 0.05 + y * 0.03) * 1.2 * (1 - e2);
+  return [cx + (x - cx) * sq, K ? yf - d * f - off : yf + d * f + off]; }
 function solPos0(s, st) { let x = s.x, y = s.y;
   if (s.a === "P") { if (s.rx !== undefined) { const k = ease(seg(st, T.VF0 + s.md, T.VF0 + s.md + s.mdur)); x = lerp(s.rx, s.x, k); y = lerp(s.ry, s.y, k); }
+    if (st < T.ASM1) [x, y] = assemble(x, y, "P", st, s.hero);
     if (s.kal) { const d = uttarDelta(st); x += d[0] * s.kw; y += d[1] * s.kw; }
     y += -PADV * mk(st) + 170 * retreat(st); }
-  else { if (s.wing) { [x, y] = rot(x, y, 540 + s.wing * 600, 440, s.wing * wingAng(st)); const h = wingIn(st) * clamp((Math.abs(s.x - 540) - 600) / 320); x -= s.wing * 330 * h; y += 110 * h; }
+  else { if (st < T.ASM1) [x, y] = assemble(x, y, "K", st, s.hero);
+    if (s.wing) { [x, y] = rot(x, y, 540 + s.wing * 600, 440, s.wing * wingAng(st)); const h = wingIn(st) * clamp((Math.abs(s.x - 540) - 600) / 320); x -= s.wing * 330 * h; y += 110 * h; }
     y += KADV * mk(st) + 26 * press(st) * (0.6 + 0.4 * s.front) - 50 * retreat(st); }
   const w = warAmt(st); if (w > 0 && s.front > 0.3 && !s.kal && !s.hero) { const f = (s.front - 0.3) / 0.7 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + st * 0.35) * Math.sin(s.x * 0.007 - st * 0.2);
     y += (s.a === "K" ? 1 : -1) * (10 + 50 * Math.pow(s.mix, 1.4) * mz) * f; x += Math.sin(st * 2.4 + s.ph) * 1.3 * f; y += Math.cos(st * 2.1 + s.ph) * 1.3 * f; }
@@ -407,6 +420,17 @@ function label(sx, sy, txt, col, side, dead, alpha) { g.save(); g.globalAlpha = 
   if (dead) { g.strokeStyle = "#ff5a4a"; g.lineWidth = 3.5; g.beginPath(); g.moveTo(lx + 8, ly + bh / 2 + 1); g.lineTo(lx + bw - 8, ly + bh / 2 + 1); g.stroke(); }
   g.restore(); }
 function outlineText(txt, x, y, font, fill, stroke, lw, align = "center") { g.font = font; g.textAlign = align; g.lineJoin = "round"; g.lineWidth = lw; g.strokeStyle = stroke; g.strokeText(txt, x, y); g.fillStyle = fill; g.fillText(txt, x, y); }
+// army name banners that ride over the marching columns while the armies come in
+function armyBanner(a, st, t) { const K = a === "K", t0 = K ? T.DAWN + 0.2 : T.ASP + 0.8, t1 = K ? WF(8, "चौबीस") - 0.3 : WF(9, "पंद्रह") - 0.3; if (t < t0 || t > t1) return;
+  const al = clamp((t - t0) / 0.5) * clamp((t1 - t) / 0.4), nc = K ? 10 : 8, cw = K ? 232 : 125, ox = K ? KX0 : 40; let n = 0, sx = 0, sy = 0;
+  for (let c = 0; c < nc; c++) { const x0 = ox + (c + 0.5) * cw, [x, y] = assemble(x0, K ? kFront(x0) : PY0, a, st, 0), [px, py] = PJ(x, K ? y - 330 : y, 70); if (px > 160 && px < 1760 && py > 150 && py < 940) { n++; sx += px; sy += py; } }
+  if (!n) { const [x, y] = assemble(540, K ? kFront(540) : PY0, a, st, 0); [sx, sy] = PJ(x, y, 70); n = 1; }
+  const x = clamp(sx / n, 240, 1680), y = clamp(sy / n - (K ? 40 : 120), 170, 880), col = ARMY[a].ui, txt = K ? "कौरव सेना" : "पांडव सेना", sub = K ? "दुर्योधन की ओर से" : "युधिष्ठिर की ओर से";
+  g.save(); g.globalAlpha = al; g.textAlign = "center"; g.font = '800 46px "Baloo 2"'; const w = Math.max(g.measureText(txt).width, 200) + 70, h = 92, bx = x - w / 2, by = y - h / 2;
+  g.shadowColor = "rgba(0,0,0,0.6)"; g.shadowBlur = 18; g.fillStyle = "rgba(14,10,8,0.82)"; g.beginPath(); g.roundRect(bx, by, w, h, 10); g.fill(); g.shadowBlur = 0;
+  g.fillStyle = col; g.fillRect(bx, by, 10, h); g.fillRect(bx + w - 10, by, 10, h); g.strokeStyle = "#e8c45a"; g.lineWidth = 2.5; g.beginPath(); g.roundRect(bx, by, w, h, 10); g.stroke();
+  g.beginPath(); g.moveTo(x - 12, by + h); g.lineTo(x + 12, by + h); g.lineTo(x, by + h + 16); g.closePath(); g.fillStyle = "#e8c45a"; g.fill();
+  g.fillStyle = col; g.fillText(txt, x, by + 52); g.font = '600 22px "Baloo 2"'; g.fillStyle = "#f3e6c8"; g.fillText(sub, x, by + 80); g.restore(); g.textAlign = "left"; }
 function slam(txt, sub, x, y, t, t0, t1, col = "#ffd23a") { if (t < t0 - 0.05 || t > t1) return; const pop = 1 + 1.6 * (1 - easeOut(clamp((t - t0) / 0.16))), al = clamp((t - t0 + 0.05) / 0.1) * clamp((t1 - t) / 0.4);
   g.save(); g.globalAlpha = al; g.translate(x, y); if (sub) outlineText(sub, 0, -78, '800 38px "Baloo 2"', "#fff", "#000", 9); g.scale(pop, pop); outlineText(txt, 0, 26, '800 118px "Baloo 2"', col, "#4a0a06", 16); g.restore(); }
 
@@ -467,7 +491,14 @@ function sunFx(st, cam) { const L = tod(st); if (L.h > 400) return; const hn = M
     const lg = g.createLinearGradient(sx, sy, sx + Math.cos(an) * 1300, sy + Math.sin(an) * 1300); lg.addColorStop(0, `rgba(${warm},${0.16 * k})`); lg.addColorStop(1, `rgba(${warm},0)`); g.fillStyle = lg;
     g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx + Math.cos(an - w) * 1400, sy + Math.sin(an - w) * 1400); g.lineTo(sx + Math.cos(an + w) * 1400, sy + Math.sin(an + w) * 1400); g.fill(); }
   g.restore(); gr = g.createRadialGradient(sx, sy, 0, sx, sy, 60); gr.addColorStop(0, `rgba(255,250,230,${k})`); gr.addColorStop(0.5, `rgba(255,230,170,${0.9 * k})`); gr.addColorStop(1, `rgba(255,200,120,0)`); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, 60, 0, 7); g.fill(); }
-function dustFx(st) { const w = warAmt(st), m = Math.max(0, 1 - Math.abs(st - T.COL - 0.2) / 1.0), mr = bump(st, T.MARCH, T.MARCH + 0.6, T.COL, T.COL + 1.5);
+function asmDust(st) { if (st < T.AS0 - 0.5 || st > T.ASM1) return;
+  for (const a of ["K", "P"]) { const K = a === "K", nc = K ? 10 : 8, cw = K ? 232 : 125, ox = K ? KX0 : 40;
+    for (let c = 0; c < nc; c++) { const x0 = ox + (c + 0.5) * cw, [cx, ta] = asmCol(a, x0), u = seg(st, ta, ta + 6), e1 = 1 - Math.pow(1 - u, 2.2), e2 = ease(seg(st, ta + 3.8, ta + 6.6));
+      const mv = bump(st, ta - 0.3, ta + 0.8, ta + 4.5, ta + 7); if (mv <= 0) continue; const yf = K ? kFront(cx) : PY0, off = ASD * (1 - e1), len = (K ? 280 : 340) * lerp(1 / ASQ, 1, e2);
+      for (let i = 0; i < 9; i++) { const [p, q, r] = ARW[(c * 9 + i + (K ? 0 : 90)) % 160], yy = K ? yf - off - p * len : yf + off + p * len, xx = cx + (q - 0.5) * cw * lerp(ASQ, 1, e2) * 1.2;
+        const [sx, sy, k] = PJ(xx, yy, 10 + r * 18), rr = (45 + r * 55) * k, al = 0.2 * mv * (0.6 + 0.4 * Math.sin(st * 1.5 + i + c));
+        const gr = g.createRadialGradient(sx, sy, 0, sx, sy, rr); gr.addColorStop(0, `rgba(214,182,136,${al})`); gr.addColorStop(1, "rgba(214,182,136,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, rr, 0, 7); g.fill(); } } } }
+function dustFx(st) { asmDust(st); const w = warAmt(st), m = Math.max(0, 1 - Math.abs(st - T.COL - 0.2) / 1.0), mr = bump(st, T.MARCH, T.MARCH + 0.6, T.COL, T.COL + 1.5);
   if (mr > 0) for (let i = 0; i < 70; i++) { const [a, b, c, d] = ARW[i], kk = i & 1, xx = -400 + a * 1900, yy = kk ? kFront(xx) + KADV * mk(st) - 20 - b * 200 : pFront(xx) - PADV * mk(st) + 20 + b * 300;
     if (!kk && pFront(xx) > 1600) continue; const [sx, sy, k] = PJ(xx, yy, 12 + c * 20), r = (40 + c * 50) * k, al = 0.18 * mr * (0.6 + 0.4 * Math.sin(st * 1.7 + i));
     const gr = g.createRadialGradient(sx, sy, 0, sx, sy, r); gr.addColorStop(0, `rgba(214,182,136,${al})`); gr.addColorStop(1, "rgba(214,182,136,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill(); }
@@ -545,6 +576,7 @@ function hud(t, st) {
   // cards (top-left, under the clock)
   for (const [a, b, ti, li, col] of CARDS()) { const al = clamp((t - a) / 0.35) * clamp((b - t) / 0.4); if (al > 0) card(48, 158, al, ti, li, col); }
   // army slams
+  if (t > T.AS0 && t < T.ASM1) { armyBanner("K", st, t); armyBanner("P", st, t); }
   if (t > B(7)) { const A = PJ(540, 380), P = PJ(540, 1170); slam("24 लाख", "कौरव · 11 अक्षौहिणी", 960, Math.max(330, A[1]), t, WF(8, "चौबीस"), E(8) + 0.7, ARMY.K.ui); slam("15 लाख", "पांडव · 7 अक्षौहिणी", 960, Math.min(720, P[1]), t, WF(9, "पंद्रह"), E(9) + 0.7, ARMY.P.ui); }
   // subscribe pill
   { const al = bump(t, WF(67, "सब्सक्राइब") - 0.3, WF(67, "सब्सक्राइब"), E(67) + 0.8, E(67) + 1.2); if (al > 0) { g.save(); g.globalAlpha = al; g.fillStyle = "#d42a1e"; g.beginPath(); g.roundRect(1580, 770, 290, 66, 33); g.fill(); outlineText("🔔 सब्सक्राइब", 1725, 815, '800 36px "Baloo 2"', "#fff", "#7a0a06", 3); g.restore(); } }

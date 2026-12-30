@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:B2;src:url(fonts/Baloo2.ttf)}
+html,body{margin:0}
+#stage{width:1280px;height:720px;position:relative;overflow:hidden;font-family:B2;background:#000}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%;filter:saturate(1.12) contrast(1.05)}
+#shade{position:absolute;inset:0;background:linear-gradient(200deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 28%,rgba(0,0,0,0) 45%)}
+.b1{position:absolute;right:22px;top:26px;padding:6px 28px 0;background:#ffd21f;transform:rotate(-2deg);
+  clip-path:polygon(2% 8%,99% 0,100% 88%,97% 100%,0 96%);font-weight:800;font-size:70px;line-height:1.25;color:#111;white-space:nowrap}
+.b1 b{color:#d0180b}
+.b2{position:absolute;right:44px;top:150px;padding:4px 30px 0;background:#d0180b;border:5px solid #fff;border-radius:10px;transform:rotate(1.5deg);
+  font-weight:800;font-size:76px;line-height:1.3;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+svg{position:absolute;inset:0}
+
+#l{position:absolute;right:0;top:0;width:46%;height:100%;overflow:hidden;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+#l img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;filter:saturate(1.1) brightness(.85)}
+#r{position:absolute;inset:0}
+#r img{position:absolute;left:0;top:0;width:895px;height:720px;filter:saturate(1.12)}
+#seam{position:absolute;inset:0}
+.t1{position:absolute;right:34px;text-align:right;top:40px;font-weight:800;color:#fff;font-size:82px;line-height:1.15;-webkit-text-stroke:4px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.7)}
+.t1 span{color:#ffd21f}
+.b2{right:36px;top:262px;font-size:74px;transform:rotate(-1.5deg)}
+.lab{position:absolute;font-weight:800;font-size:46px;padding:4px 20px 0;border-radius:8px}
+</style></head><body>
+<div id="stage">
+  <div id="r"><img src="img/aam/thumb-c-left.jpg"></div>
+  <div id="l"><img src="img/aam/a02.jpg"></div>
+  <svg width="1280" height="720" id="seam"><path d="M820,0 L691,720" stroke="#ffd21f" stroke-width="10"/><path d="M820,0 L691,720" stroke="#000" stroke-width="3"/></svg>
+  <div class="t1" style="font-size:78px">मंडी: <span>₹80 लाख</span></div>
+  <div class="t1" style="top:140px;font-size:62px">पर उसने मना कर दिया</div>
+  <div class="b2">पागल या होशियार?</div>
+  
+  <div class="lab" style="left:40px;bottom:36px;background:#ffd21f;color:#111;transform:rotate(-2deg)">दाग़ी आम, अंदर सोना</div>
+</div></body></html>
