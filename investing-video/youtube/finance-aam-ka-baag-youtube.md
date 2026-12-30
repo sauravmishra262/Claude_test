@@ -38,7 +38,7 @@ A worker from a mango pack-house pawns his wife's jewellery to take a ₹1.5 cro
 
 🔎 इस वीडियो में: आम का बाग़, आम का ठेका, आम का व्यापार, मलीहाबाद दशहरी, ओले से नुकसान, कार्बाइड वाला आम। Also searched as: mango business in India, mango orchard contract business, mango farming profit, Malihabad Dussehri mango, aam ka bagh, business story in Hindi, agriculture business case study, how to identify carbide mango.
 
-Source: National Horticulture Board, ICAR-CISH लखनऊ, FSSAI (कार्बाइड पर रोक), APEDA, NABCONS post-harvest loss study 2022
+Source: National Horticulture Board, ICAR-CISH लखनऊ, FSSAI (कार्बाइड पर रोक), APEDA, NABCONS post-harvest loss study 2022 (फलों में 6–15%)
 
 #businessstory #mango #malihabad
 ```
@@ -74,7 +74,7 @@ Narration in Hindi with English subtitles (turn on CC).
 
 ⚠️ The story and characters are fictional. The orchard figures are estimates (5 orchards, 3,000 Dussehri trees, 2026 mandi prices). This is not investment or business advice. Pictures and voice made with the help of AI.
 
-Source: National Horticulture Board, ICAR-CISH Lucknow, FSSAI (carbide ban), APEDA, NABCONS post-harvest loss study 2022
+Source: National Horticulture Board, ICAR-CISH Lucknow, FSSAI (carbide ban), APEDA, NABCONS post-harvest loss study 2022 (फलों में 6–15%)
 
 Also searched as: mango business in India, mango orchard contract, mango farming profit, Malihabad Dussehri mango, business story in Hindi, how to identify carbide mango.
 
