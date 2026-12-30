@@ -238,18 +238,28 @@ function crocEyes(t) { if (CV || COVER) return; const al = 1 - ease(seg(t, B(9),
   for (const sd of [-1, 1]) { const [x, y] = solPos({ hero: 1, x: 0, y: 0, ox: 540 + sd * 38, oy: 650, a: "P", grp: 1, front: 0.6, ph: 0, jaw: 0, mix: 0.5 }, t), [sx, sy, k] = PJ(x, y, 18), pu = 0.8 + 0.2 * Math.sin(t * 3);
     const gr = g.createRadialGradient(sx, sy, 0, sx, sy, 24 * k); gr.addColorStop(0, `rgba(120,255,230,${0.85 * al * pu})`); gr.addColorStop(1, "rgba(60,200,180,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, 24 * k, 0, 7); g.fill();
     g.fillStyle = `rgba(230,255,250,${al})`; g.beginPath(); g.ellipse(sx, sy, 6.5 * k, 4.4 * k, 0, 0, 7); g.fill(); g.fillStyle = `rgba(0,20,20,${al})`; g.beginPath(); g.ellipse(sx, sy, 1.6 * k, 4 * k, 0, 0, 7); g.fill(); } }
-function jawLines(t) { const al = 0.85 * clamp((MEET + 1.8 - t) / 0.6); if (al <= 0 || CV || CVB) return;
-  g.save(); g.lineCap = "round"; g.lineJoin = "round";
-  for (const sd of [-1, 1]) { const P = []; for (let q = 0; q <= 1.0001; q += 0.125) { const [x, y] = solPos({ hero: 1, x: 0, y: 0, ox: lerp(540 + sd * 13, 540 + sd * 111, q), oy: lerp(717, 862, q), a: "P", grp: 1, front: 0.7, ph: 0, jaw: sd, mix: 0.5 }, t); P.push(PJ(x, y, 16)); }
-    for (const [lw, col, bl] of [[14, `rgba(110,240,220,${0.3 * al})`, 18], [5, `rgba(160,255,240,${0.95 * al})`, 10], [2, `rgba(240,255,252,${al})`, 0]]) { g.shadowBlur = bl; g.shadowColor = "#40e0c8"; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }
-    g.shadowBlur = 0; g.strokeStyle = `rgba(220,255,250,${0.9 * al})`; g.lineWidth = 2.4; for (let i = 2; i < P.length; i += 1) { const [x, y] = P[i], [px, py] = P[i - 1], nx = -(y - py), ny = x - px, L = Math.hypot(nx, ny) || 1, d = sd * 11; g.beginPath(); g.moveTo(x, y); g.lineTo(x + nx / L * d, y + ny / L * d); g.stroke(); } }
+// gold edges like Day 5: the crocodile's jaws (with teeth) and the crane's wing edges (with feather ticks); they stay on through the fight
+function goldLine(P, al, ticks, hot = 0) { g.save(); g.lineCap = "round"; g.lineJoin = "round";
+  for (const [lw, col, bl] of [[14, `rgba(255,190,60,${0.3 * al})`, 18], [5 + 3 * hot, `rgba(255,214,90,${0.95 * al})`, 10], [2, `rgba(255,246,208,${al})`, 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }
+  g.shadowBlur = 0; g.strokeStyle = `rgba(255,236,190,${0.9 * al})`; g.lineWidth = 2.4; if (ticks) for (let i = 1; i < P.length; i++) { const [x, y] = P[i], [px, py] = P[i - 1], nx = -(y - py), ny = x - px, L = Math.hypot(nx, ny) || 1, d = ticks; g.beginPath(); g.moveTo(x, y); g.lineTo(x + nx / L * d, y + ny / L * d); g.stroke(); }
   g.restore(); }
+function edgeAl(t) { return (CV || CVB) ? 0 : 0.9 * clamp(t / 0.3) * (1 - ease(seg(t, STRIKE() + 1.0, STRIKE() + 1.6))); }   // owner: not throughout; only march, collision and the wing strike
+function jawLines(t) { const al = Math.max(edgeAl(t), 0.9 * clamp((t - JUMP0() + 0.4) / 0.2) * clamp((JUMP0() + 0.9 - t) / 0.3)), hot = Math.max(0, 1 - Math.abs(t - JUMP0()) / 0.6); if (al <= 0) return;
+  for (const sd of [-1, 1]) { const P = []; for (let q = 0; q <= 1.0001; q += 0.125) { const [x, y] = solPos({ hero: 1, x: 0, y: 0, ox: lerp(540 + sd * 13, 540 + sd * 111, q), oy: lerp(717, 862, q), a: "P", grp: 1, front: 0.7, ph: 0, jaw: sd, mix: 0.5 }, t); P.push(PJ(x, y, 16)); }
+    goldLine(P, al, sd * 11, hot); } }
+const WEDGE = [[210, 628], [184, 646], [140, 672], [112, 662], [92, 640], [100, 594], [112, 548], [134, 524]];   // only the wing tips
+function wingLines(t) { const al = edgeAl(t), hot = Math.max(0, 1 - Math.abs(t - STRIKE()) / 0.6); if (al <= 0) return;
+  for (const sd of [-1, 1]) { const P = WEDGE.map(([x, y]) => { const X = sd < 0 ? x : 1080 - x, [wx, wy] = solPos({ hero: 1, x: X, y, a: "K", grp: 1, front: 0.5, ph: 0, cw: sd, mix: 0.5 }, t); return PJ(wx, wy, 16); });
+    goldLine(P, al, -sd * 10, hot); }
+  // the crane's beak: two gold edges meeting at the point
+  const BK = [[528, 714], [532, 742], [536, 772], [540, 808], [544, 772], [548, 742], [552, 714]].map(([x, y]) => { const [wx, wy] = solPos({ hero: 1, x, y, a: "K", grp: 1, front: 1, ph: 0, cw: 0, mix: 0.5 }, t); return PJ(wx, wy, 16); });
+  goldLine(BK, al, 0, Math.max(0, 1 - Math.abs(t - MEET) / 0.6)); }
 const _R = new THREE.Vector3();
 function srcSand(t) { if (CV || CVB || COVER) return;
   g.save(); g.globalAlpha = 1 - ease(seg(t, WD(9, 3) - 0.6, WD(9, 3) - 0.1)); g.setTransform(1, 0, 0, 1, 1030, 468); g.textAlign = "right"; g.textBaseline = "top";
   const L = [['800 44px "Baloo 2"', "स्रोत: महाभारत, भीष्म पर्व"], ['800 40px "Baloo 2"', "(दिन 6)"]]; let y = 0;
   for (const [f, tx] of L) { g.font = f; g.lineJoin = "round"; g.lineWidth = 7; g.strokeStyle = "rgba(30,16,4,.7)"; g.strokeText(tx, 0, y); g.fillStyle = "rgba(30,16,4,.5)"; g.fillText(tx, 2.5, y + 3); g.fillStyle = "#fff"; g.fillText(tx, 0, y); y += parseInt(f.split(" ")[1]) + 6; } g.restore(); }
-function craneGlow(t) { t_ = t; jawLines(t); brothers(t); needle(t); trail("bhima", [[JUMP0() - 0.1, JUMP() + 0.3], [SAVED() - 0.1, E(6) + 0.8]]); trail("abhi", [[NEEDLE0(), BREAK() + 0.3]]); duel(t);
+function craneGlow(t) { t_ = t; wingLines(t); jawLines(t); brothers(t); needle(t); trail("bhima", [[JUMP0() - 0.1, JUMP() + 0.3], [SAVED() - 0.1, E(6) + 0.8]]); trail("abhi", [[NEEDLE0(), BREAK() + 0.3]]); duel(t);
   const BH = HEROES.find(h => h.id === "bhima"), DH = HEROES.find(h => h.id === "dhrishta"), DR = HEROES.find(h => h.id === "drona");
   if (!CV && !CVB) { wave(t, FAINT(), DH.at(FAINT()), "120,170,255", 330, "प्रमोहन अस्त्र"); wave(t, WAKE(), DR.at(WAKE()), "255,214,90", 360, "प्रज्ञा अस्त्र"); }
   if (COVER || CV || CVB) return; const t0 = WD(9, 3) + 0.4, k = ease(seg(t, t0, t0 + 1.4)), dk = seg(t, t0 - 0.4, t0 + 0.3); if (dk <= 0) return;
