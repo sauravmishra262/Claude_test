@@ -143,15 +143,15 @@ function solPos0(s, st) { let x = s.x, y = s.y;
     y += (s.a === "K" ? 1 : -1) * (10 + 50 * Math.pow(s.mix, 1.4) * mz) * f; x += Math.sin(st * 2.4 + s.ph) * 1.3 * f; y += Math.cos(st * 2.1 + s.ph) * 1.3 * f; }
   // the whole of both armies engages: wings drive into the side-lobes, lobe tips turn out to meet them, rear ranks press in
   const ml = warAmt(st) * (0.55 + 0.45 * wear(st)); if (ml > 0 && !s.hero && !s.kal) { const q = Math.pow(s.mix, 1.3), wob = Math.sin(st * 0.5 + s.ph) * 0.12;
-    if (s.a === "K") { if (s.wing) { const inner = clamp(1 - (Math.abs(s.x - 540) - 600) / 520); x -= s.wing * ml * (50 + 170 * q) * (0.35 + 0.65 * inner) * (1 + wob); y += ml * (40 + 130 * q) * (0.4 + 0.6 * inner); }
-      else y += ml * (1 - s.front) * (30 + 55 * q); }
+    if (s.a === "K") { if (s.wing) { const inner = clamp(1 - (Math.abs(s.x - 540) - 600) / 520); x -= s.wing * ml * (25 + 85 * q) * (0.35 + 0.65 * inner) * (1 + wob); y += ml * (20 + 60 * q) * (0.4 + 0.6 * inner); }
+      else y += ml * (1 - s.front) * (20 + 30 * q); }
     else { const dx = s.x - 540, side = Math.sign(dx), out = clamp((Math.abs(dx) - 260) / 300);
-      if (out > 0) { x += side * ml * out * (30 + 140 * q) * (1 + wob); y -= ml * out * (20 + 90 * q) * (s.y < 1150 ? 1 : 0.6); }
-      else y -= ml * (1 - s.front) * (25 + 45 * q); } }
+      if (out > 0) { x += side * ml * out * (15 + 65 * q) * (1 + wob); y -= ml * out * (10 + 40 * q) * (s.y < 1150 ? 1 : 0.6); }
+      else y -= ml * (1 - s.front) * (15 + 25 * q); } }
   // a whole day of fighting wears the formations down: regiments drift, lines go ragged, the fronts bend into each other
   const wd = wear(st); if (wd > 0 && !s.hero && !s.kal) { const fr = 0.3 + 0.7 * s.front, sg = s.a === "K" ? 1 : -1;
     const n1 = Math.sin(s.x * 0.011 + 1.3) * Math.cos(s.y * 0.017 + s.x * 0.003), n2 = Math.sin(s.y * 0.009 - s.x * 0.007 + 2.1), n3 = Math.sin(s.x * 0.004 + 0.7);
-    const fr2 = 0.55 + 0.45 * s.front; x += wd * fr2 * (85 * n1 + 60 * (s.mix - 0.5) + 30 * Math.sin(s.ph * 3.1)); y += wd * fr2 * (70 * n2 + 50 * (((s.ph * 1.7) % 1) - 0.5)) + sg * wd * (0.3 + s.front) * (40 + 80 * Math.max(0, n3)); }
+    const fr2 = 0.55 + 0.45 * s.front; x += wd * fr2 * (40 * n1 + 26 * (s.mix - 0.5) + 12 * Math.sin(s.ph * 3.1)); y += wd * fr2 * (32 * n2 + 22 * (((s.ph * 1.7) % 1) - 0.5)) + sg * wd * (0.3 + s.front) * (25 + 45 * Math.max(0, n3)); }
   // after Yudhishthira stops the battle both armies leave their formations and walk back to camp to rest round the fires
   const ck = st > T.STOP ? ease(seg(st, T.STOP + 0.8 + s.ph * 0.36, T.STOP + 6.8 + s.ph * 0.36)) : 0;
   if (ck > 0 && !s.hero) { const c = campOf(s); x = lerp(x, c[0], ck); y = lerp(y, c[1], ck); }
