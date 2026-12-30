@@ -139,7 +139,7 @@ let PY0 = 1000;
 SOL.sort((p, q) => p.y - q.y);
 // Kaurava cavalry: the rear regiments at both ends of the main block ride round the outside of the field and hit the Pandava rear
 const CAV = { "-1": { n: 0, x: 0, y: 0 }, "1": { n: 0, x: 0, y: 0 } };
-for (const s of SOL) if (s.a === "K" && !s.wing && kFront(s.x) - s.y > 150 && (s.x < 250 || s.x > 830)) { s.cav = s.x < 540 ? -1 : 1; const c = CAV[s.cav]; c.n++; c.x += s.x; c.y += s.y; }
+for (const s of SOL) if (s.a === "K" && !s.wing && kFront(s.x) - s.y > 110 && (s.x < 300 || s.x > 780)) { s.cav = s.x < 540 ? -1 : 1; const c = CAV[s.cav]; c.n++; c.x += s.x; c.y += s.y; }
 for (const k in CAV) { CAV[k].x /= CAV[k].n; CAV[k].y /= CAV[k].n; }
 window.COUNTS = () => ["K", "P"].map(a => SOL.filter(s => s.a === a).length);
 
@@ -200,7 +200,7 @@ function solPos0(s, st) { let x = s.x, y = s.y;
   return [x, y]; }
 // squad centre path (world px, after the march): out round the far side of the wing, down the flank, in to the Vajra's rear head
 const CAVP = sd => { const X = x => 540 + sd * (x - 540); return [[X(1010), 390], [X(1330), 330], [X(1760), 560], [X(1820), 1100], [X(1540), 1560], [X(1075), 1455]]; };
-const cavT = () => [T.COL + 6, T.COL + 18, T.RET - 11, T.RET - 2.5];
+const cavT = () => [T.COL + 2.6, T.COL + 12, T.RET - 11, T.RET - 2.5];
 const cavK = st => { const [a, b, c, d] = cavT(); return bump(st, a - 0.3, a + 0.8, d - 0.8, d + 0.3); };
 const cavEng = st => { const [a, b, c, d] = cavT(); return bump(st, b - 0.8, b + 0.8, c, c + 1.2); };
 function cavAt(sd, st) { const [a, b, c, d] = cavT(); if (st < a - 0.3 || st > d + 0.3) return [null, null]; const P = CAVP(sd), C = CAV[sd], home = [C.x, C.y + KADV];
@@ -209,8 +209,8 @@ function cavAt(sd, st) { const [a, b, c, d] = cavT(); if (st < a - 0.3 || st > d
   return [cr(p0[0], p1[0], p2[0], p3[0]), cr(p0[1], p1[1], p2[1], p3[1])]; }
 function cavDust(st) { const k = cavK(st); if (k <= 0) return; const [a, b, c, d] = cavT(), mv = Math.max(bump(st, a, a + 1, b - 1.2, b + 0.5), bump(st, c, c + 1, d - 1.2, d + 0.5)), eng = cavEng(st);
   for (const sd of [-1, 1]) { const [cx, cy] = cavAt(sd, st); if (cx === null) continue;
-    for (let i = 0; i < 14; i++) { const [p, q, r] = ARW[(i * 5 + (sd > 0 ? 3 : 77)) % 160], [bx, by] = cavAt(sd, st - 0.25 - p * 1.4);
-      const xx = (bx ?? cx) + (q - 0.5) * 120, yy = (by ?? cy) + (r - 0.5) * 90, [sx, sy, kk] = PJ(xx, yy, 14 + r * 22), rr = (55 + r * 70) * kk, al = (0.24 * mv + 0.12 * eng) * (0.6 + 0.4 * Math.sin(st * 1.3 + i));
+    for (let i = 0; i < 22; i++) { const [p, q, r] = ARW[(i * 5 + (sd > 0 ? 3 : 77)) % 160], [bx, by] = cavAt(sd, st - 0.2 - p * 1.8);
+      const xx = (bx ?? cx) + (q - 0.5) * 200, yy = (by ?? cy) + (r - 0.5) * 140, [sx, sy, kk] = PJ(xx, yy, 14 + r * 22), rr = (55 + r * 70) * kk, al = (0.42 * mv + 0.14 * eng) * (0.6 + 0.4 * Math.sin(st * 1.3 + i));
       if (al < 0.01) continue; const gr = g.createRadialGradient(sx, sy, 0, sx, sy, rr); gr.addColorStop(0, `rgba(214,182,136,${al})`); gr.addColorStop(1, "rgba(214,182,136,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, rr, 0, 7); g.fill(); } } }
 const fireXY = i => { const [a, b] = ARW[i]; return i < 34 ? [-500 + a * 2100, 160 - b * 140] : [-500 + a * 2100, 1500 + b * 160]; };
 function campOf(s) { if (s.camp) return s.camp; const i0 = s.a === "K" ? 0 : 34, i1 = s.a === "K" ? 34 : 70; let best = [], x0 = s.x;
@@ -397,7 +397,7 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(B(19) + 0.5, [540, 1110], 1.15, 0.64, 0), K(E(20), [540, 1130], 1.2, 0.66, 0), K(B(21) + 0.6, ["bhima", 0, 30], 2.2, 0.8, 0.15), K(B(22) + 0.3, ["dhrishta"], 2.2, 0.8, 0.1), K(B(23) + 0.5, ["arjuna"], 2.3, 0.84, -0.18),
     K(B(24) + 0.6, [540, 900], 1.3, 0.72, 0.15), K(T.YW1, ["yudhi", 0, 40], 1.7, 0.8, 0.25), K(T.YW3, ["yudhi", 0, -60], 1.5, 0.74, 0.1), K(B(27) + 0.5, ["yuyutsu", 0, 120], 1.45, 0.74, -0.2), K(E(27) + 0.5, ["yuyutsu", 0, 60], 1.45, 0.72, -0.15),
     K(B(28) + 0.8, [540, 820], 0.92, 0.62, 0), K(T.CON1 + 0.6, ["bhishma", 0, 90], 1.3, 1.32, 0.12), K(E(29), ["bhishma", 0, 70], 1.45, 1.36, 0.2), K(E(30), [540, 820], 1.05, 0.64, 0), K(T.MARCH, [540, 800], 0.98, 0.66, 0), K(T.COL + 0.2, [540, 790], 1.08, 0.86, 0.12),
-    K(B(33) + 0.5, [540, 800], 0.92, 0.74, 0.1), K(E(34), [540, 810], 0.95, 0.68, -0.05), K(B(36) + 0.5, [540, 800], 1.15, 0.66, 0), K(E(37), [500, 820], 1.15, 0.66, 0), K(B(38) + 0.6, [1010, 1330], 2.3, 1.27, 0.42), K(E(39) - 0.4, [960, 1360], 2.55, 1.3, 0.25), K(E(40), [540, 820], 0.95, 0.62, 0),
+    K(B(33) + 0.6, [560, 1000], 0.74, 0.72, 0.06), K(E(34), [560, 1040], 0.72, 0.68, 0), K(E(35), [540, 1000], 0.8, 0.66, 0), K(B(36) + 0.5, [540, 800], 1.15, 0.66, 0), K(E(37), [500, 820], 1.15, 0.66, 0), K(B(38) + 0.6, [1010, 1330], 2.3, 1.27, 0.42), K(E(39) - 0.4, [960, 1360], 2.55, 1.3, 0.25), K(E(40), [540, 820], 0.95, 0.62, 0),
     K(T.R0 + 0.5, ["bhishma", 0, 40], 1.6, 0.84, 0.22), K(E(43), ["bhishma", 0, 20], 1.75, 0.88, 0.32), K(E(46), ["bhishma", 40, 20], 1.55, 0.8, 0.18), K(T.ABH + 0.8, ["abhi", 0, -20], 2.0, 0.8, -0.1),
     K(B(49) + 0.8, ["abfight", 0, 20], 1.9, 0.82, -0.15), K(T.FLAGSHOT - 0.4, ["bhishma", 20, 10], 2.5, 0.88, -0.25), K(T.FLAG + 1.5, ["abfight"], 2.2, 0.84, -0.2), K(E(54), ["abfight", 0, 20], 1.7, 0.78, -0.1),
     K(T.RESC + 1.5, ["abhi", 0, 0], 1.6, 0.8, 0.05), K(E(57) + 0.3, [620, 900], 1.25, 0.7, 0), K(B(59) + 1, ["uttar", 0, -20], 1.6, 0.74, 0.1), K(E(61), ["uttar", 20, -40], 1.75, 0.78, 0.18),
@@ -477,19 +477,22 @@ function slam(txt, sub, x, y, t, t0, t1, col = "#ffd23a") { if (t < t0 - 0.05 ||
 // ---------- effects on the battlefield (story time) ----------
 // rear archer divisions loose big arcing volleys deep into the other army, one side then the other
 const VOLS = () => { if (VOLS.c) return VOLS.c; const v = []; let i = 0;
-  for (let t = T.COL + 4.5; t < T.RET - 2; t += 5.2, i++) { const Q = ARW[(i * 7) % 160]; v.push({ t, a: i & 1 ? "P" : "K", x: -150 + Q[0] * 1380, d: 110 + Q[1] * 170 }); } return (VOLS.c = v); };
+  for (let t = T.COL + 4.5; t < T.RET - 2; t += 5.2, i++) { const Q = ARW[(i * 7) % 160]; v.push({ t, a: i & 1 ? "P" : "K", x: 540 + (Q[0] - 0.5) * 560, d: 90 + Q[1] * 140 }); } return (VOLS.c = v); };
 function volleysFx(st) { const FL = 1.7, ky = x => kFront(x) + KADV * mk(st), py = x => pFront(x) - PADV * mk(st);
-  for (const V of VOLS()) { const u0 = st - V.t; if (u0 < -0.1 || u0 > FL + 1.2) continue; const K = V.a === "K";
-    for (let i = 0; i < 150; i++) { const Q = ARW[i], R = ARW[(i * 3 + 11) % 160], lag = Q[4] * 0.35, u = (u0 - lag) / FL;
-      const sx = V.x + (Q[0] - 0.5) * 260, sy = K ? ky(V.x) - 230 - Q[1] * 60 : py(V.x) + 260 + Q[1] * 80;
-      const tx = V.x + (R[0] - 0.5) * 300 + (Q[2] - 0.5) * 60, ty = K ? py(tx) + V.d + (R[1] - 0.5) * 120 : ky(tx) - V.d - (R[1] - 0.5) * 120;
-      if (u > 0 && u < 1) { const p0 = PJ(lerp(sx, tx, u), lerp(sy, ty, u), 330 * 4 * u * (1 - u) + 6), u2 = Math.min(1, u + 0.035), p1 = PJ(lerp(sx, tx, u2), lerp(sy, ty, u2), 330 * 4 * u2 * (1 - u2) + 6);
+  for (const V of VOLS()) { const u0 = st - V.t; if (u0 < -0.1 || u0 > FL + 2) continue; const K = V.a === "K";
+    for (let i = 0; i < 150; i++) { const Q = ARW[i], R = ARW[(i * 3 + 11) % 160], lag = Q[4] * 1.0, u = (u0 - lag) / FL;
+      // archers stand in the rear of their own army; every arrow lands inside the other army (Vajra mask / Kaurava centre block)
+      const sx = K ? clamp(V.x + (Q[0] - 0.5) * 420, -20, 1100) : 540 + (Q[0] - 0.5) * 360, sy = K ? ky(sx) - 200 - Q[1] * 50 : 1290 + 60 + Q[1] * 120 - PADV * mk(st);
+      let tx = V.x + (R[0] - 0.5) * 420 + (Q[2] - 0.5) * 80, ty;
+      if (K) { let dd = V.d + (R[1] - 0.5) * 100; for (let j = 0; j < 8 && !inV(tx, pFront(tx) + dd); j++) { tx = lerp(tx, 540, 0.35); dd *= 0.9; } ty = py(tx) + dd; }
+      else { tx = clamp(tx, -20, 1100); ty = ky(tx) - clamp(V.d + (R[1] - 0.5) * 100, 30, 230); }
+      if (u > 0 && u < 1) { const AH = 200 + 60 * R[2], p0 = PJ(lerp(sx, tx, u), lerp(sy, ty, u), AH * 4 * u * (1 - u) + 6), u2 = Math.min(1, u + 0.03), p1 = PJ(lerp(sx, tx, u2), lerp(sy, ty, u2), AH * 4 * u2 * (1 - u2) + 6);
         g.strokeStyle = K ? "rgba(60,20,12,.85)" : "rgba(10,40,36,.85)"; g.lineWidth = 1.6 * p0[2] + 0.4; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.stroke(); }
       else if (u >= 1 && u < 1.6 && i % 3 === 0) { const [qx, qy, k] = PJ(tx, ty, 4), r = (10 + 22 * (u - 1)) * k, al = 0.35 * (1 - (u - 1) / 0.6);
         const gr = g.createRadialGradient(qx, qy, 0, qx, qy, r); gr.addColorStop(0, `rgba(222,196,150,${al})`); gr.addColorStop(1, "rgba(222,196,150,0)"); g.fillStyle = gr; g.beginPath(); g.arc(qx, qy, r, 0, 7); g.fill(); } } } }
 function arrowsFx(st) { volleysFx(st); const w = warAmt(st); g.lineCap = "round";
   if (w > 0.05) { const n = Math.round(110 * w); for (let i = 0; i < n; i++) { const [a, b, c, d, e] = ARW[i]; const p = (st * (1.0 + c * 0.6) + d) % 1, up = e < 0.45, x0 = -300 + a * 1700, x1 = x0 + (b - 0.5) * 160;
-    const ky = kFront(x0) + KADV * mk(st) - 50 * retreat(st), py = pFront(x0) - PADV * mk(st) + 170 * retreat(st); if (py > 1600) continue;
+    if (pFront(x0) > 1600 || pFront(x1) > 1600) continue; const ky = kFront(x0) + KADV * mk(st) - 50 * retreat(st), py = pFront(x0) - PADV * mk(st) + 170 * retreat(st);
     streak(x0, up ? py + 10 : ky - 10, x1, up ? ky - 60 : py + 60, p, 70, up ? "rgba(190,255,240,.75)" : "rgba(255,228,190,.75)", 1.6); } }
   const volley = (A, Tt, t0, t1, n, sp, col, lw, arc = 90) => { if (st < t0 || st > t1) return; const w = clamp((st - t0) / 0.2) * clamp((t1 - st) / 0.3);
     for (let i = 0; i < n; i++) { const Q = ARW[i % ARW.length], a = Q[0], c = Q[2], d = Q[3]; const p = (st * (1.4 + c * 0.6) + d) % 1, an = a * Math.PI * 2;
