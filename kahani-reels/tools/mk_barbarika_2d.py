@@ -52,10 +52,10 @@ function peepal(cx, cy, rx, ry, t, t0) {   // a giant peepal: thick trunk, heart
     c.lineCap = "round"; for (let k = 1; k < tail.length; k++) { c.strokeStyle = `rgba(255,220,120,${0.8 * (1 - k / 10)})`; c.lineWidth = 10 * (1 - k / 10); c.beginPath(); c.moveTo(...tail[k - 1]); c.lineTo(...tail[k]); c.stroke(); }
     const [ax, ay] = tail[0], [bx, by] = tail[1]; arrowG(ax, ay, Math.atan2(ay - by, ax - bx), 70, ACOL[1]); } }
 const BB = {
-  field(t, mood = 0) {   // Kurukshetra: dawn sky, two far armies with flags, golden sand
+  field(t, mood = 0, empty = 0) {   // Kurukshetra: dawn sky, two far armies with flags, golden sand
     back(2.2, () => { c.fillStyle = lin(0, 700, mood ? ["#3a1a40", "#a83a3a", "#f08a4a"] : ["#ff8a4a", "#ffb870", "#ffe6b0"]); c.fillRect(0, 0, W, H); rays(270, 560, 18, 800, "rgba(255,240,190,.14)", t); sunDisc(270, 560, 54, "#fff0b0");
       ridge(600, 50, 7, mood ? "#6a3a5a" : "#c88a6a", null, 2);
-      soldiers(-10, 230, 610, 4, "#a8282e", "#ff5a3a", 16, t, 5); soldiers(310, 560, 610, 4, "#1f7a8a", "#3ad8c8", 16, t, 6); });
+      if (!empty) { soldiers(-10, 230, 610, 4, "#a8282e", "#ff5a3a", 16, t, 5); soldiers(310, 560, 610, 4, "#1f7a8a", "#3ad8c8", 16, t, 6); } });
     ground(690, "#d8a868", "#f2cc8a", sandItem, 31, 160); },
   forest(t) {   // a forest path in soft morning light
     back(2.6, () => { c.fillStyle = lin(0, 760, ["#7ac8e8", "#b8e4e8", "#eaf6d8"]); c.fillRect(0, 0, W, H); rays(420, 120, 14, 900, "rgba(255,255,220,.14)", t);
@@ -89,9 +89,50 @@ function jumpers(t, t0) {   // Barbarika jumps to whichever side is losing; both
   const keepL = Math.max(0.05, 1 - u * 0.26), keepR = Math.max(0.05, 1 - u * 0.24);
   soldiers(10, 250, 720, 6, "#a8282e", "#ff5a3a", 11, t, 5, keepL); soldiers(300, 540, 720, 6, "#1f7a8a", "#3ad8c8", 11, t, 6, keepR);
   const x = lerp(x0, x1, ease(ph)), y = 740 - Math.sin(ph * Math.PI) * 170; shadow(x, 760, 30); who("barbarika", x, y, 70, { face: "wow", pose: "point", flip: side === 1, look: 1 }); }
-function hookArt(lt, t) { BB.field(t); shadow(250, 930, 110); who("barbarika", 230, 930, 178, { face: "smile", pose: "idle", look: 0.4 }); threeArrows(420, 640, t, 1.6); }
+// ---- hook v2 (owner: "very slow and very weak"): three cuts in 3.8 s, the arrows wipe out both armies on screen
+function soldier(x, y, s, col, flag, t, i, fl) {
+  c.strokeStyle = "rgba(60,40,30,.85)"; c.lineWidth = 1.6 * s; c.beginPath(); c.moveTo(x + 5 * s, y); c.lineTo(x + 7 * s, y - 28 * s); c.stroke();
+  c.fillStyle = col; c.beginPath(); c.arc(x, y, 6.5 * s, Math.PI, 0); c.lineTo(x + 6.5 * s, y + 11 * s); c.lineTo(x - 6.5 * s, y + 11 * s); c.closePath(); c.fill(); c.lineWidth = 1.2 * s; c.strokeStyle = INK; c.stroke();
+  c.fillStyle = "#e8b880"; c.beginPath(); c.arc(x, y - 2.5 * s, 4 * s, 0, 7); c.fill(); c.fillStyle = col; c.beginPath(); c.arc(x, y - 4.5 * s, 4.6 * s, Math.PI, 0); c.fill();
+  if (fl) { const w = Math.sin(t * 5 + i) * 3 * s; c.fillStyle = flag; c.beginPath(); c.moveTo(x + 7 * s, y - 28 * s); c.quadraticCurveTo(x + 16 * s, y - 26 * s + w, x + 25 * s, y - 23 * s); c.lineTo(x + 7 * s, y - 17 * s); c.closePath(); c.fill(); } }
+const LANE = [[0.0, ACOL[0]], [0.2, ACOL[1]], [0.4, ACOL[2]]], LSPAN = 0.75;   // arrow start (s into the shot), colour; each crosses the screen in LSPAN
+const laneX = (i, lt) => -120 + (lt - LANE[i][0]) / LSPAN * 800;
+function wipeArmy(lt, t) {   // two big armies in the foreground, three lanes of rows; a soldier falls when his lane's arrow passes him
+  const q = RNG(91), rows = 9;
+  for (let r = 0; r < rows; r++) { const y = 690 + r * 30, s = 1.0 + r * 0.16, lane = Math.min(2, Math.floor(r / 3)), n = Math.round(15 - r * 0.6);
+    for (let i = 0; i < n; i++) { const x = (i + (r % 2) * 0.5 + 0.2) * 560 / n + (q() - 0.5) * 6, red = x < 270, fl = q() < 0.1, dt = lt - (LANE[lane][0] + (x + 120) / 800 * LSPAN);
+      if (dt < 0) soldier(x, y, s, red ? "#a8282e" : "#1f7a8a", red ? "#ff5a3a" : "#3ad8c8", t, i, fl);
+      else if (dt < 0.4) { const k = dt / 0.4; glow(x, y - 4 * s, (14 + 26 * k) * s, "rgba(225,175,110,A)", 0.85 * (1 - k)); glow(x, y - 4 * s, 10 * s, "rgba(255,230,150,A)", 0.9 * (1 - k) * (1 - k)); } } }
+  for (let i = 0; i < 3; i++) { const ax = laneX(i, lt), ay = 690 + (i * 3 + 1) * 30 - 30; if (ax < -100 || ax > 700) continue;
+    c.lineCap = "round"; for (let k = 1; k <= 8; k++) { c.strokeStyle = `rgba(${LANE[i][1]},${0.5 * (1 - k / 9)})`; c.lineWidth = 14 * (1 - k / 9); c.beginPath(); c.moveTo(ax - (k - 1) * 22, ay); c.lineTo(ax - k * 22, ay); c.stroke(); }
+    arrowG(ax, ay, 0, 170, LANE[i][1]); } }
+function hookA(lt, t) {   // Barbarika draws: huge, three glowing arrows charge, then shoot off to the right on "मिनट"
+  BB.field(t); const go = 0.62, pull = easeOut(seg(lt, 0, 0.5));
+  shadow(190, 1180, 140); who("barbarika", 190, 1180, 260, { face: "wow", pose: "point", look: 1 });
+  if (lt < go) { glow(440, 715, 150 + 40 * pull, "rgba(255,220,140,A)", 0.5 + 0.4 * pull); threeArrows(445 - 30 * pull, 730, t, 1.7, 1); }
+  else for (let i = 0; i < 3; i++) { const u = (lt - go) / 0.22, ax = 400 + u * 700, ay = 680 + (i - 1) * 50 - u * 60 * (i - 1);
+    for (let k = 1; k <= 6; k++) { c.strokeStyle = `rgba(${ACOL[i]},${0.55 * (1 - k / 7)})`; c.lineWidth = 16 * (1 - k / 7); c.beginPath(); c.moveTo(ax - (k - 1) * 40, ay); c.lineTo(ax - k * 40, ay); c.stroke(); }
+    arrowG(ax, ay, 0, 130, ACOL[i]); }
+  SHAKE = 9 * (1 - seg(lt, 0, 0.35)) + (lt > go ? 7 * (1 - seg(lt, go, go + 0.3)) : 0); }
+function hookB(lt, t) { BB.field(t); wipeArmy(lt, t); SHAKE = 5 + 4 * Math.sin(lt * 40) * (lt < 1.15 ? 1 : 0); if (lt > 1.15) SHAKE = 0; FLASH = 0.55 * (1 - seg(lt, 0, 0.18)); }
+function hookC(lt, t) {   // the field is empty: dust drifts, dropped spears and flags, Barbarika stands alone, the arrows fly back to his quiver
+  BB.field(t, 0, 1); const q = RNG(13);
+  for (let i = 0; i < 22; i++) { const x = q() * 540, y = 720 + q() * 220, a = (q() - 0.5) * 0.8, L = 30 + q() * 30; c.strokeStyle = "rgba(70,45,30,.8)"; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x - Math.cos(a) * L / 2, y - Math.sin(a) * L / 2); c.lineTo(x + Math.cos(a) * L / 2, y + Math.sin(a) * L / 2); c.stroke();
+    if (q() < 0.35) { c.fillStyle = q() < 0.5 ? "#ff5a3a" : "#3ad8c8"; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 14, y + 4); c.lineTo(x + 2, y + 10); c.closePath(); c.fill(); } }
+  for (let i = 0; i < 6; i++) glow(60 + i * 90 + Math.sin(t + i) * 20 + lt * 25, 760 + (i % 3) * 50, 120, "rgba(225,185,130,A)", 0.45 * (1 - 0.5 * seg(lt, 0, 1.4)));
+  shadow(270, 940, 80); who("barbarika", 270, 940, 160, { face: "smile", pose: "idle" });
+  for (let i = 0; i < 3; i++) { const u = easeOut(seg(lt, 0.1 + i * 0.12, 0.75 + i * 0.12)); if (u >= 1) continue; const ax = lerp(560 + i * 40, 300, u), ay = lerp(420 - i * 60, 760, u); arrowG(ax, ay, Math.atan2(760 - (420 - i * 60), 300 - (560 + i * 40)), 90, ACOL[i]); }
+  FLASH = 0.6 * (1 - seg(lt, 0, 0.18)); }
+function hookD(lt, t) {   // close-up: he smiles, the three arrows glow back in his quiver
+  BB.field(t, 0, 1); glow(200, 640, 260, "rgba(255,215,130,A)", 0.55); rays(200, 640, 16, 520, "rgba(255,236,180,.16)", t);
+  shadow(230, 1180, 140); who("barbarika", 230, 1180, 260, { face: "smile", pose: "idle", look: 0.4 });
+  for (let i = 0; i < 3; i++) glow(62 + i * 12, 548, 26, `rgba(${ACOL[i]},A)`, 0.6 + 0.3 * Math.sin(t * 6 + i)); }
+function hookArt(lt, t) { hookA(lt, t); }
 const SHOTDEFS = () => [
-  [0, { art: (lt, t) => hookArt(lt, t), zoom: [1.0, 1.06] }],
+  [0, { art: (lt, t) => hookA(lt, t), zoom: [1.0, 1.12] }],
+  [1.0, { art: (lt, t) => hookB(lt, t), zoom: [1.06, 1.0] }],
+  [2.2, { art: (lt, t) => hookC(lt, t), zoom: [1.0, 1.12] }],
+  [2.95, { art: (lt, t) => hookD(lt, t), zoom: [1.0, 1.1] }],
   // 2: Bhima's grandson; Shiva's three arrows
   [B(1), { art: (lt, t) => { BB.field(t); shadow(170, 900, 90); who("bhima", 170, 900, 158, { face: "smile", pose: "idle", look: 1, gada: true }); shadow(390, 900, 60); who("barbarika", 390, 900, 108, { face: "smile", pose: "idle", flip: true, look: 1 });
     CARD = ["बर्बरीक", "भीम का पोता, घटोत्कच का बेटा"]; FLASH = 0.5 * (1 - seg(lt, 0, 0.25)); }, zoom: [1.0, 1.08] }],
@@ -125,8 +166,13 @@ const SHOTDEFS = () => [
   // 10: today he is Khatu Shyam
   [B(9), { art: (lt, t) => { BB.khatu(t); for (let i = 0; i < 5; i++) { const x = 60 + i * 105, k = i % 2 ? "woman" : "man"; shadow(x, 930, 34); who(k, x, 930, 62, { face: "smile", pose: i === 2 ? "namaste" : "lift", look: 0 }); } CARD = ["आज", "खाटू श्याम जी, राजस्थान"]; }, zoom: [1.0, 1.05] }],
   [T(9, 0.55), { art: (lt, t) => { BB.khatu(t); for (let i = 0; i < 5; i++) { const x = 60 + i * 105, k = i % 2 ? "woman" : "man"; shadow(x, 930, 34); who(k, x, 930, 62, { face: "laugh", pose: "lift", look: 0 }); } STAMP = ["हारे का सहारा!", seg(lt, 0.05, 0.3)]; }, zoom: [1.15, 1.22] }],
-  [TL.duration - 0.55, { art: (lt, t) => hookArt(lt, t), zoom: [1.0, 1.0] }],
+  [TL.duration - 0.55, { art: (lt, t) => { hookA(0, t); SHAKE = 0; }, zoom: [1.0, 1.0] }],
 ];
 ''')
+R("let TL = null, SUBS = []", "let SHAKE = 0, TL = null, SUBS = []")
+R("TAG = null; CARD = null; STAMP = null; LABELS = []; FLASH = 0; FACEBOX = [];", "TAG = null; CARD = null; STAMP = null; LABELS = []; FLASH = 0; FACEBOX = []; SHAKE = 0;")
+R("x.art(lt, t); c.restore();", "x.art(lt, t); c.restore(); if (SHAKE > 0.2) { const sx = Math.sin(t * 97) * SHAKE, sy = Math.cos(t * 71) * SHAKE; const im = c.getImageData(0, 0, c.canvas.width, c.canvas.height); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#000'; c.fillRect(0, 0, c.canvas.width, c.canvas.height); c.putImageData(im, Math.round(sx * 2), Math.round(sy * 2)); c.setTransform(2, 0, 0, 2, 0, 0); }")
+R("  hookEl.style.opacity = hv; hookBg.style.opacity = hv; ", "  hookEl.style.opacity = hv; hookBg.style.opacity = hv; const pulse = (a) => { const d = t - a; return d < 0 || d > 0.5 ? 0 : Math.sin(Math.min(1, d / 0.08) * Math.PI / 2) * Math.exp(-d * 7); };\n  hookEl.querySelector('.tl').style.transform = `scale(${(1 + 0.22 * pulse(0.86)).toFixed(3)})`; hookEl.querySelector('.tl2').style.transform = `scale(${(1 + 0.16 * pulse(1.7) + 0.2 * pulse(2.2)).toFixed(3)})`; ")
+R("  #hook .tl2 {", "  #hook .tl { font-size: 66px !important; color: #fff; }\n  #hook .tl2 { font-size: 54px !important; }\n  #hook .tl, #hook .tl2 { transform-origin: 50% 60%; }\n  #hook .tl2 {")
 open("barbarika-2d.html", "w").write(s)
 print("ok")
