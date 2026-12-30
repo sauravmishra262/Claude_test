@@ -74,7 +74,7 @@ Narration in Hindi with English subtitles (turn on CC).
 
 ⚠️ The story and characters are fictional. The orchard figures are estimates (5 orchards, 3,000 Dussehri trees, 2026 mandi prices). This is not investment or business advice. Pictures and voice made with the help of AI.
 
-Source: National Horticulture Board, ICAR-CISH Lucknow, FSSAI (carbide ban), APEDA, NABCONS post-harvest loss study 2022 (फलों में 6–15%)
+Source: National Horticulture Board, ICAR-CISH Lucknow, FSSAI (carbide ban), APEDA, NABCONS post-harvest loss study 2022 (fruits: 6–15%)
 
 Also searched as: mango business in India, mango orchard contract, mango farming profit, Malihabad Dussehri mango, business story in Hindi, how to identify carbide mango.
 
