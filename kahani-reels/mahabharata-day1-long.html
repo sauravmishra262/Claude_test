@@ -165,9 +165,10 @@ const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), r
 const ASQ = 0.42, ASD = 950;
 function asmCol(a, x) { const K = a === "K", cw = K ? 232 : 125, ox = K ? KX0 : 40, nc = K ? 10 : 8, c = clamp(Math.floor((x - ox) / cw), -1, nc);
   const ord = Math.abs(c + 0.5 - nc / 2) / (nc / 2); return [ox + (c + 0.5) * cw, (K ? T.AS0 : T.ASP) + ord * (K ? 3.0 : 2.6) + ((c * 0.618) % 1) * 0.5]; }
+// columns ease into the march (u0 < 0.2 ramps up) so nothing starts with a sudden jump to full speed
 function assemble(x, y, a, st, hero) { if (st >= T.ASM1) return [x, y];
   const K = a === "K", [cx, ta0] = asmCol(a, x), ta = ta0, yf = K ? kFront(x) : PY0, d = Math.max(0, K ? yf - y : y - yf);
-  const u = seg(st, ta, ta + 6), e1 = 1 - Math.pow(1 - u, 2.2), e2 = ease(seg(st, ta + 3.8, ta + 6.6)), f = lerp(1 / ASQ, 1, e2), sq = lerp(ASQ, 1, e2);
+  const u0 = seg(st, ta, ta + 6), u = u0 < 0.2 ? u0 * u0 / 0.4 / 0.9 : (u0 - 0.1) / 0.9, e1 = 1 - Math.pow(1 - u, 2.2), e2 = ease(seg(st, ta + 3.8, ta + 6.6)), f = lerp(1 / ASQ, 1, e2), sq = lerp(ASQ, 1, e2);
   const off = ASD * (1 - e1) + Math.sin(st * 6.3 + x * 0.05 + y * 0.03) * 1.2 * (1 - e2);
   return [cx + (x - cx) * sq, K ? yf - d * f - off : yf + d * f + off]; }
 function solPos0(s, st) { let x = s.x, y = s.y;
@@ -468,8 +469,8 @@ function armyBanner(a, st, t) { const K = a === "K", t0 = K ? T.DAWN + 0.2 : T.A
   // anchor = the column head under the camera's focus point, blended between neighbouring columns: it moves as smoothly as the camera and the march
   const head = c => { const x0 = ox + (c + 0.5) * cw; return assemble(x0, K ? kFront(x0) : PY0, a, st, 0); };
   const ci = clamp((camAt(t, st)[0] - ox) / cw - 0.5, 0, nc - 1), c0 = Math.floor(ci), c1 = Math.min(nc - 1, c0 + 1), fr = ci - c0, h0 = head(c0), h1 = head(c1);
-  const wx = lerp(h0[0], h1[0], fr), wy = lerp(h0[1], h1[1], fr), [sx, sy] = PJ(wx, K ? wy - 330 : wy, 70), n = 1;
-  const x = clamp(sx / n, 240, 1680), y = clamp(sy / n - (K ? 40 : 120), 170, 880), col = ARMY[a].ui, txt = K ? "कौरव सेना" : "पांडव सेना", sub = K ? "दुर्योधन की ओर से" : "युधिष्ठिर की ओर से";
+  const wx = lerp(h0[0], h1[0], fr), wy = lerp(h0[1], h1[1], fr), [sx, sy] = PJ(wx, K ? wy - 330 : wy + 300, 70), n = 1;
+  const x = clamp(sx / n, 240, 1680), y = clamp(sy / n - 40, 170, 880), col = ARMY[a].ui, txt = K ? "कौरव सेना" : "पांडव सेना", sub = K ? "दुर्योधन की ओर से" : "युधिष्ठिर की ओर से";
   g.save(); g.globalAlpha = al; g.textAlign = "center"; g.font = '800 46px "Baloo 2"'; const w = Math.max(g.measureText(txt).width, 200) + 70, h = 92, bx = x - w / 2, by = y - h / 2;
   g.shadowColor = "rgba(0,0,0,0.6)"; g.shadowBlur = 18; g.fillStyle = "rgba(14,10,8,0.82)"; g.beginPath(); g.roundRect(bx, by, w, h, 10); g.fill(); g.shadowBlur = 0;
   g.fillStyle = col; g.fillRect(bx, by, 10, h); g.fillRect(bx + w - 10, by, 10, h); g.strokeStyle = "#e8c45a"; g.lineWidth = 2.5; g.beginPath(); g.roundRect(bx, by, w, h, 10); g.stroke();
