@@ -12,7 +12,7 @@ canvas{width:540px;height:960px;display:block}
 // Layout: blurred copy of the picture fills the frame; the picture itself sits in a big card (1080x1110) in the middle;
 // hook / topic pill on top, captions under the card (above the Shorts UI), bahi-khata paper stamps for the numbers.
 const W = 1080, H = 1920, g = document.getElementById("c").getContext("2d");
-const CY = 370, CH = 1060;                         // picture card top and height
+const CY = 410, CH = 1010;                         // picture card top and height
 let TL = null, END = 44.4; const IMG = {};
 // shots: [img, line# it starts on (or absolute time with "@"), focus x, focus y, zoom from, zoom to]
 const PLAN = [
@@ -104,15 +104,21 @@ function drawTop(t) {
   if (t < hookEnd) {
     g.font = "800 46px B2"; const pill = "आम का बाग़", pw = g.measureText(pill).width + 60;
     g.fillStyle = "#ffd21f"; rrect(W / 2 - pw / 2, 40, pw, 72, 36); g.fill(); txt(pill, W / 2, 80, 46, "#111", "center", 0, "800");
-    txt("₹1.5 करोड़ लगाए", W / 2, 178, 92, "#ffffff", "center", 16, "800");
+    txt("₹1.5 करोड़ लगाए", W / 2, 168, 92, "#ffffff", "center", 16, "800");
     const k = 1 + 0.03 * Math.sin(t * 5);
-    g.save(); g.translate(W / 2, 290); g.scale(k, k);
+    g.save(); g.translate(W / 2, 262); g.scale(k, k);
     g.font = "800 100px B2"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = 18; g.strokeStyle = "#b3130b"; g.strokeText("पेड़ पर सिर्फ़ बौर!", 0, 0);
     g.fillStyle = "#ffd21f"; g.fillText("पेड़ पर सिर्फ़ बौर!", 0, 0); g.restore();
   } else if (t < TL.voice_end) {
     g.font = "800 44px B2"; const s = "₹1.5 करोड़ का आम का बाग़", w = g.measureText(s).width + 60;
-    g.fillStyle = "rgba(255,210,31,.95)"; rrect(W / 2 - w / 2, 220, w, 76, 38); g.fill(); txt(s, W / 2, 262, 44, "#111", "center", 0, "800");
+    g.fillStyle = "rgba(255,210,31,.95)"; rrect(W / 2 - w / 2, 196, w, 76, 38); g.fill(); txt(s, W / 2, 238, 44, "#111", "center", 0, "800");
   }
+}
+function drawFull(t) {      // owner: "from start till end mention full video on channel"
+  if (t > TL.voice_end + 0.1) return;
+  g.font = "800 42px B2"; const s = "▶ पूरी वीडियो चैनल में", w = g.measureText(s).width + 56;
+  g.fillStyle = "#c4160c"; rrect(W / 2 - w / 2, 322, w, 66, 12); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 4; g.stroke();
+  txt(s, W / 2, 357, 42, "#fff", "center", 0, "800");
 }
 function drawEnd(t) {
   const t0 = TL.voice_end + 0.1; if (t < t0) return;
@@ -142,7 +148,7 @@ window.render = function (t) {
   if (sh.img === "a02" || sh.img === "a23") { const f = (Math.sin(t * 23) > .96 || Math.abs(t - sh.t0 - .3) < .05) ? .4 : 0; if (f) { g.fillStyle = `rgba(220,235,255,${f})`; g.fillRect(0, CY, W, CH); } }
   const fl = flash(t); if (fl) { g.fillStyle = `rgba(255,230,180,${fl})`; g.fillRect(0, 0, W, H); }
   g.setTransform(1, 0, 0, 1, 0, 0);
-  drawTop(t); drawStamps(t); if (t < TL.voice_end) drawCaption(t);
+  drawTop(t); drawFull(t); drawStamps(t); if (t < TL.voice_end) drawCaption(t);
   drawEnd(t);
   g.save(); g.globalAlpha = .75; g.font = "600 28px B2"; g.fillStyle = "#f3e6c8"; g.textAlign = "center"; g.fillText("कहानी काल्पनिक · आँकड़े अनुमान", W / 2, CY + CH + 190); g.restore();
 };
