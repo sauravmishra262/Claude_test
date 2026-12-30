@@ -420,6 +420,17 @@ function label(sx, sy, txt, col, side, dead, alpha) { g.save(); g.globalAlpha = 
   if (dead) { g.strokeStyle = "#ff5a4a"; g.lineWidth = 3.5; g.beginPath(); g.moveTo(lx + 8, ly + bh / 2 + 1); g.lineTo(lx + bw - 8, ly + bh / 2 + 1); g.stroke(); }
   g.restore(); }
 function outlineText(txt, x, y, font, fill, stroke, lw, align = "center") { g.font = font; g.textAlign = align; g.lineJoin = "round"; g.lineWidth = lw; g.strokeStyle = stroke; g.strokeText(txt, x, y); g.fillStyle = fill; g.fillText(txt, x, y); }
+// army name banners that ride over the marching columns while the armies come in
+function armyBanner(a, st, t) { const K = a === "K", t0 = K ? T.DAWN + 0.2 : T.ASP + 0.8, t1 = K ? WF(8, "चौबीस") - 0.3 : WF(9, "पंद्रह") - 0.3; if (t < t0 || t > t1) return;
+  const al = clamp((t - t0) / 0.5) * clamp((t1 - t) / 0.4), nc = K ? 10 : 8, cw = K ? 232 : 125, ox = K ? KX0 : 40; let n = 0, sx = 0, sy = 0;
+  for (let c = 0; c < nc; c++) { const x0 = ox + (c + 0.5) * cw, [x, y] = assemble(x0, K ? kFront(x0) : PY0, a, st, 0), [px, py] = PJ(x, K ? y - 330 : y, 70); if (px > 160 && px < 1760 && py > 150 && py < 940) { n++; sx += px; sy += py; } }
+  if (!n) { const [x, y] = assemble(540, K ? kFront(540) : PY0, a, st, 0); [sx, sy] = PJ(x, y, 70); n = 1; }
+  const x = clamp(sx / n, 240, 1680), y = clamp(sy / n - (K ? 40 : 120), 170, 880), col = ARMY[a].ui, txt = K ? "कौरव सेना" : "पांडव सेना", sub = K ? "दुर्योधन की ओर से" : "युधिष्ठिर की ओर से";
+  g.save(); g.globalAlpha = al; g.textAlign = "center"; g.font = '800 46px "Baloo 2"'; const w = Math.max(g.measureText(txt).width, 200) + 70, h = 92, bx = x - w / 2, by = y - h / 2;
+  g.shadowColor = "rgba(0,0,0,0.6)"; g.shadowBlur = 18; g.fillStyle = "rgba(14,10,8,0.82)"; g.beginPath(); g.roundRect(bx, by, w, h, 10); g.fill(); g.shadowBlur = 0;
+  g.fillStyle = col; g.fillRect(bx, by, 10, h); g.fillRect(bx + w - 10, by, 10, h); g.strokeStyle = "#e8c45a"; g.lineWidth = 2.5; g.beginPath(); g.roundRect(bx, by, w, h, 10); g.stroke();
+  g.beginPath(); g.moveTo(x - 12, by + h); g.lineTo(x + 12, by + h); g.lineTo(x, by + h + 16); g.closePath(); g.fillStyle = "#e8c45a"; g.fill();
+  g.fillStyle = col; g.fillText(txt, x, by + 52); g.font = '600 22px "Baloo 2"'; g.fillStyle = "#f3e6c8"; g.fillText(sub, x, by + 80); g.restore(); g.textAlign = "left"; }
 function slam(txt, sub, x, y, t, t0, t1, col = "#ffd23a") { if (t < t0 - 0.05 || t > t1) return; const pop = 1 + 1.6 * (1 - easeOut(clamp((t - t0) / 0.16))), al = clamp((t - t0 + 0.05) / 0.1) * clamp((t1 - t) / 0.4);
   g.save(); g.globalAlpha = al; g.translate(x, y); if (sub) outlineText(sub, 0, -78, '800 38px "Baloo 2"', "#fff", "#000", 9); g.scale(pop, pop); outlineText(txt, 0, 26, '800 118px "Baloo 2"', col, "#4a0a06", 16); g.restore(); }
 
@@ -565,6 +576,7 @@ function hud(t, st) {
   // cards (top-left, under the clock)
   for (const [a, b, ti, li, col] of CARDS()) { const al = clamp((t - a) / 0.35) * clamp((b - t) / 0.4); if (al > 0) card(48, 158, al, ti, li, col); }
   // army slams
+  if (t > T.AS0 && t < T.ASM1) { armyBanner("K", st, t); armyBanner("P", st, t); }
   if (t > B(7)) { const A = PJ(540, 380), P = PJ(540, 1170); slam("24 लाख", "कौरव · 11 अक्षौहिणी", 960, Math.max(330, A[1]), t, WF(8, "चौबीस"), E(8) + 0.7, ARMY.K.ui); slam("15 लाख", "पांडव · 7 अक्षौहिणी", 960, Math.min(720, P[1]), t, WF(9, "पंद्रह"), E(9) + 0.7, ARMY.P.ui); }
   // subscribe pill
   { const al = bump(t, WF(67, "सब्सक्राइब") - 0.3, WF(67, "सब्सक्राइब"), E(67) + 0.8, E(67) + 1.2); if (al > 0) { g.save(); g.globalAlpha = al; g.fillStyle = "#d42a1e"; g.beginPath(); g.roundRect(1580, 770, 290, 66, 33); g.fill(); outlineText("🔔 सब्सक्राइब", 1725, 815, '800 36px "Baloo 2"', "#fff", "#7a0a06", 3); g.restore(); } }
