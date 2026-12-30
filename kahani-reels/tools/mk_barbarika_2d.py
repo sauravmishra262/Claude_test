@@ -128,7 +128,12 @@ function hookD(lt, t) {   // close-up: he smiles, the three arrows glow back in 
   shadow(230, 1180, 140); who("barbarika", 230, 1180, 260, { face: "smile", pose: "idle", look: 0.4 });
   for (let i = 0; i < 3; i++) glow(62 + i * 12, 548, 26, `rgba(${ACOL[i]},A)`, 0.6 + 0.3 * Math.sin(t * 6 + i)); }
 function hookArt(lt, t) { hookA(lt, t); }
-const SHOTDEFS = () => [
+function coverArt(lt, t) {   // cover (?cover=1&clean=1): big Barbarika, Shiva's three arrows blazing round his head like a halo, both armies behind
+  BB.field(1.2); const hx = 270, hy = 560; glow(hx, hy, 360, "rgba(255,215,130,A)", 0.85); rays(hx, hy, 24, 760, "rgba(255,236,180,.24)", 1.2);
+  for (let i = 0; i < 3; i++) { const ang = -Math.PI / 2 + (i - 1) * 0.62, r = 255, x = hx + Math.cos(ang) * r, y = hy + Math.sin(ang) * r;
+    glow(x, y, 120, `rgba(${ACOL[i]},A)`, 0.55); arrowG(x, y, ang, 230, ACOL[i], 1); }
+  shadow(270, 1190, 160); who("barbarika", 270, 1180, 232, { face: "smile", pose: "idle", look: 0 }); }
+const SHOTDEFS = () => Q.get("cover") ? [[0, { art: coverArt, zoom: [1, 1] }]] : [
   [0, { art: (lt, t) => hookA(lt, t), zoom: [1.0, 1.12] }],
   [1.0, { art: (lt, t) => hookB(lt, t), zoom: [1.06, 1.0] }],
   [2.2, { art: (lt, t) => hookC(lt, t), zoom: [1.0, 1.12] }],
