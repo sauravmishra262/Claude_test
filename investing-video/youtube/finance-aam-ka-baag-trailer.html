@@ -125,10 +125,9 @@ function drawEnd(t) {
   g.restore();
   if (t > t0 + 0.5) {
     const b = Math.min(1, (t - t0 - 0.5) / 0.3); g.save(); g.globalAlpha = b;
-    g.font = "800 56px B2"; const s = "पूरी कहानी: लंबी वीडियो में", w = g.measureText(s).width + 80;
+    g.font = "800 56px B2"; const s = "पूरी कहानी चैनल में देखिए", w = g.measureText(s).width + 80;
     g.fillStyle = "#b3130b"; rrect(W / 2 - w / 2, 860, w, 104, 16); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 6; g.stroke();
     txt(s, W / 2, 916, 56, "#fff", "center", 0, "800");
-    txt("👇 नीचे लिंक पर देखिए", W / 2, 1060, 60, "#ffffff", "center", 12, "800");
     g.restore();
   }
 }

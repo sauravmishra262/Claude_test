@@ -87,7 +87,7 @@ Also searched as: mango business in India, mango orchard contract, mango farming
 business story in hindi, आम का बाग़, mango business, आम का ठेका, mango orchard business, malihabad mango, dussehri aam, business ideas hindi, agriculture business india, farming business, आम का व्यापार, mango farming profit, hindi kahani, business case study hindi, carbide mango, कार्बाइड आम पहचान, ओले से नुकसान, mandi bhav aam
 
 ## Shorts trailer (9:16, 44 s): `out/finance-aam-ka-baag-trailer.mp4`
-In YouTube Studio, link the long video to this Short ("Related video"), so the link shows under the Short.
+You can still set the long video as this Short's "Related video" in YouTube Studio; the end card itself only says "चैनल में देखिए".
 
 Title:
 ```
@@ -95,7 +95,7 @@ Title:
 ```
 Description:
 ```
-₹90 लाख कमाए… फिर हाथ में सिर्फ़ ₹2 लाख क्यों बचे? पूरी कहानी ऊपर दिए link पर देखिए: ₹1.5 करोड़ का आम का बाग़।
+₹90 लाख कमाए… फिर हाथ में सिर्फ़ ₹2 लाख क्यों बचे? पूरी कहानी चैनल में देखिए: ₹1.5 करोड़ का आम का बाग़।
 कहानी काल्पनिक है, आँकड़े अनुमान हैं। तस्वीरें और आवाज़ AI की मदद से बनी हैं।
 #businessstory #mango #shorts
 ```
