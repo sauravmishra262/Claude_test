@@ -35,6 +35,7 @@ let T = {};
 function initTimes() {
   T.CUT = B(5) - 0.3;                                    // end of the flash-forward teasers
   T.DAWN = B(7);
+  T.AS0 = T.DAWN - 2.5; T.ASP = T.DAWN + 0.5; T.ASM1 = T.DAWN + 14;               // both armies march in from the horizons and form up
   T.VF0 = WF(19, "धार");                                   // the Pandavas pour into the Vajra
   T.YW0 = WF(25, "पैदल") - 1.0; T.YW1 = B(26) + 1.2; T.YW2 = E(26) - 2.2; T.YW3 = E(26) + 1.0;   // Yudhishthira walks over and back
   T.YY0 = WF(27, "युयुत्सु"); T.YY1 = E(27) - 0.4;           // Yuyutsu crosses over
@@ -116,7 +117,8 @@ const SOL = [];
 const UHOME = [905, 1035];
 for (const s of SOL) if (s.a === "P" && Math.hypot((s.x - UHOME[0]) / 1.5, s.y - UHOME[1]) < 46) { s.kal = 1; s.kw = 1 - 0.3 * Math.hypot((s.x - UHOME[0]) / 1.5, s.y - UHOME[1]) / 46; }
 // before the Vajra: the Pandavas stand in a loose rectangle; each soldier then walks to his place in the shape
-{ const P = SOL.filter(s => s.a === "P" && !s.kal), n = P.length, x0 = 40, x1 = 1040, h = n * STEP * STEP * 0.87 * 1.45 / (x1 - x0), y0 = 1150 - h / 2;
+let PY0 = 1000;
+{ const P = SOL.filter(s => s.a === "P" && !s.kal), n = P.length, x0 = 40, x1 = 1040, h = n * STEP * STEP * 0.87 * 1.45 / (x1 - x0), y0 = 1150 - h / 2; PY0 = y0;
   const R = Array.from({ length: n }, () => [x0 + rnd() * (x1 - x0), y0 + rnd() * h]);
   P.sort((a, b) => a.x - b.x); R.sort((a, b) => a[0] - b[0]);
   for (let i = 0; i < n; i += 40) { const pa = P.slice(i, i + 40).sort((a, b) => a.y - b.y), ra = R.slice(i, i + 40).sort((a, b) => a[1] - b[1]);
@@ -138,11 +140,22 @@ const wear = st => st < T.COL ? 0 : 0.45 * ease(seg(st, T.COL + 3, B(48))) + 0.5
 const warAmt = st => ease(seg(st, T.COL - 0.4, T.COL + 0.6)) * (1 - 0.75 * retreat(st));
 const press = st => ease(seg(st, T.COL, T.COL + 2.4)) * (1 - retreat(st));
 const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), rx = x - px, ry = y - py; return [px + rx * c - ry * sn, py + rx * sn + ry * c]; };
+// dawn: each regiment marches in from its own horizon as a long narrow column (centre regiments first), then opens out into its block
+const ASQ = 0.42, ASD = 950;
+function asmCol(a, x) { const K = a === "K", cw = K ? 232 : 125, ox = K ? KX0 : 40, nc = K ? 10 : 8, c = clamp(Math.floor((x - ox) / cw), -1, nc);
+  const ord = Math.abs(c + 0.5 - nc / 2) / (nc / 2); return [ox + (c + 0.5) * cw, (K ? T.AS0 : T.ASP) + ord * (K ? 3.0 : 2.6) + ((c * 0.618) % 1) * 0.5]; }
+function assemble(x, y, a, st, hero) { if (st >= T.ASM1) return [x, y];
+  const K = a === "K", [cx, ta0] = asmCol(a, x), ta = ta0, yf = K ? kFront(x) : PY0, d = Math.max(0, K ? yf - y : y - yf);
+  const u = seg(st, ta, ta + 6), e1 = 1 - Math.pow(1 - u, 2.2), e2 = ease(seg(st, ta + 3.8, ta + 6.6)), f = lerp(1 / ASQ, 1, e2), sq = lerp(ASQ, 1, e2);
+  const off = ASD * (1 - e1) + Math.sin(st * 6.3 + x * 0.05 + y * 0.03) * 1.2 * (1 - e2);
+  return [cx + (x - cx) * sq, K ? yf - d * f - off : yf + d * f + off]; }
 function solPos0(s, st) { let x = s.x, y = s.y;
   if (s.a === "P") { if (s.rx !== undefined) { const k = ease(seg(st, T.VF0 + s.md, T.VF0 + s.md + s.mdur)); x = lerp(s.rx, s.x, k); y = lerp(s.ry, s.y, k); }
+    if (st < T.ASM1) [x, y] = assemble(x, y, "P", st, s.hero);
     if (s.kal) { const d = uttarDelta(st); x += d[0] * s.kw; y += d[1] * s.kw; }
     y += -PADV * mk(st) + 170 * retreat(st); }
-  else { if (s.wing) { [x, y] = rot(x, y, 540 + s.wing * 600, 440, s.wing * wingAng(st)); const h = wingIn(st) * clamp((Math.abs(s.x - 540) - 600) / 320); x -= s.wing * 330 * h; y += 110 * h; }
+  else { if (st < T.ASM1) [x, y] = assemble(x, y, "K", st, s.hero);
+    if (s.wing) { [x, y] = rot(x, y, 540 + s.wing * 600, 440, s.wing * wingAng(st)); const h = wingIn(st) * clamp((Math.abs(s.x - 540) - 600) / 320); x -= s.wing * 330 * h; y += 110 * h; }
     y += KADV * mk(st) + 26 * press(st) * (0.6 + 0.4 * s.front) - 50 * retreat(st); }
   const w = warAmt(st); if (w > 0 && s.front > 0.3 && !s.kal && !s.hero) { const f = (s.front - 0.3) / 0.7 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + st * 0.35) * Math.sin(s.x * 0.007 - st * 0.2);
     y += (s.a === "K" ? 1 : -1) * (10 + 50 * Math.pow(s.mix, 1.4) * mz) * f; x += Math.sin(st * 2.4 + s.ph) * 1.3 * f; y += Math.cos(st * 2.1 + s.ph) * 1.3 * f; }
@@ -467,7 +480,14 @@ function sunFx(st, cam) { const L = tod(st); if (L.h > 400) return; const hn = M
     const lg = g.createLinearGradient(sx, sy, sx + Math.cos(an) * 1300, sy + Math.sin(an) * 1300); lg.addColorStop(0, `rgba(${warm},${0.16 * k})`); lg.addColorStop(1, `rgba(${warm},0)`); g.fillStyle = lg;
     g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx + Math.cos(an - w) * 1400, sy + Math.sin(an - w) * 1400); g.lineTo(sx + Math.cos(an + w) * 1400, sy + Math.sin(an + w) * 1400); g.fill(); }
   g.restore(); gr = g.createRadialGradient(sx, sy, 0, sx, sy, 60); gr.addColorStop(0, `rgba(255,250,230,${k})`); gr.addColorStop(0.5, `rgba(255,230,170,${0.9 * k})`); gr.addColorStop(1, `rgba(255,200,120,0)`); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, 60, 0, 7); g.fill(); }
-function dustFx(st) { const w = warAmt(st), m = Math.max(0, 1 - Math.abs(st - T.COL - 0.2) / 1.0), mr = bump(st, T.MARCH, T.MARCH + 0.6, T.COL, T.COL + 1.5);
+function asmDust(st) { if (st < T.AS0 - 0.5 || st > T.ASM1) return;
+  for (const a of ["K", "P"]) { const K = a === "K", nc = K ? 10 : 8, cw = K ? 232 : 125, ox = K ? KX0 : 40;
+    for (let c = 0; c < nc; c++) { const x0 = ox + (c + 0.5) * cw, [cx, ta] = asmCol(a, x0), u = seg(st, ta, ta + 6), e1 = 1 - Math.pow(1 - u, 2.2), e2 = ease(seg(st, ta + 3.8, ta + 6.6));
+      const mv = bump(st, ta - 0.3, ta + 0.8, ta + 4.5, ta + 7); if (mv <= 0) continue; const yf = K ? kFront(cx) : PY0, off = ASD * (1 - e1), len = (K ? 280 : 340) * lerp(1 / ASQ, 1, e2);
+      for (let i = 0; i < 9; i++) { const [p, q, r] = ARW[(c * 9 + i + (K ? 0 : 90)) % 160], yy = K ? yf - off - p * len : yf + off + p * len, xx = cx + (q - 0.5) * cw * lerp(ASQ, 1, e2) * 1.2;
+        const [sx, sy, k] = PJ(xx, yy, 10 + r * 18), rr = (45 + r * 55) * k, al = 0.2 * mv * (0.6 + 0.4 * Math.sin(st * 1.5 + i + c));
+        const gr = g.createRadialGradient(sx, sy, 0, sx, sy, rr); gr.addColorStop(0, `rgba(214,182,136,${al})`); gr.addColorStop(1, "rgba(214,182,136,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, rr, 0, 7); g.fill(); } } } }
+function dustFx(st) { asmDust(st); const w = warAmt(st), m = Math.max(0, 1 - Math.abs(st - T.COL - 0.2) / 1.0), mr = bump(st, T.MARCH, T.MARCH + 0.6, T.COL, T.COL + 1.5);
   if (mr > 0) for (let i = 0; i < 70; i++) { const [a, b, c, d] = ARW[i], kk = i & 1, xx = -400 + a * 1900, yy = kk ? kFront(xx) + KADV * mk(st) - 20 - b * 200 : pFront(xx) - PADV * mk(st) + 20 + b * 300;
     if (!kk && pFront(xx) > 1600) continue; const [sx, sy, k] = PJ(xx, yy, 12 + c * 20), r = (40 + c * 50) * k, al = 0.18 * mr * (0.6 + 0.4 * Math.sin(st * 1.7 + i));
     const gr = g.createRadialGradient(sx, sy, 0, sx, sy, r); gr.addColorStop(0, `rgba(214,182,136,${al})`); gr.addColorStop(1, "rgba(214,182,136,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill(); }
