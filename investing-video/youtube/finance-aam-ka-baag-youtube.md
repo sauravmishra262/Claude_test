@@ -33,7 +33,50 @@ Thumbnails: A `out/finance-aam-ka-baag-thumb.png` (goes with title 1), B `-thumb
 
 ⚠️ कहानी और किरदार काल्पनिक हैं। बाग़ का हिसाब अनुमान है (5 बाग़, 3,000 दशहरी पेड़, 2026 के मंडी भाव पर)। ये निवेश या business की सलाह नहीं है। तस्वीरें और आवाज़ AI की मदद से बनी हैं।
 
+English:
+A worker from a mango pack-house pawns his wife's jewellery to take a ₹1.5 crore contract on five mango orchards, when the trees have only blossoms. Then a 15-minute hailstorm hits, and the mandi trader offers just ₹80 lakh. Through Dinesh's story from Malihabad near Lucknow, understand the full mango orchard contract (theka) business model: how a crop is bought before it grows, where the money gets stuck, how even hail-marked mangoes can earn money, and how big the risk is. Plus: how to spot a mango ripened with carbide.
+
+🔎 इस वीडियो में: आम का बाग़, आम का ठेका, आम का व्यापार, मलीहाबाद दशहरी, ओले से नुकसान, कार्बाइड वाला आम। Also searched as: mango business in India, mango orchard contract business, mango farming profit, Malihabad Dussehri mango, aam ka bagh, business story in Hindi, agriculture business case study, how to identify carbide mango.
+
 Source: National Horticulture Board, ICAR-CISH लखनऊ, FSSAI (कार्बाइड पर रोक), APEDA, NABCONS post-harvest loss study 2022
+
+#businessstory #mango #malihabad
+```
+
+## English title
+₹1.5 Crore Mango Orchard: Ruined or Rich? | Business Story in Hindi
+
+## English description
+```
+He pawned his wife's jewellery to take a ₹1.5 crore contract on mango orchards, when the trees had only blossoms. Then hail fell for 15 minutes, and the mandi offered just ₹80 lakh. So was he ruined?
+
+This is the business story of Dinesh, who sorted mangoes for 15 years in a pack-house in Malihabad, near Lucknow. Through his story, understand the full mango orchard contract business model: how a crop is bought before it grows, where the money gets stuck, how even hail-marked mangoes can earn money, and how big the risk is. Plus: how to spot a mango ripened with carbide.
+
+👇 Would you pawn your wife's jewellery to take an orchard contract? Yes or no, tell us in the comments.
+
+⏱️ Chapters
+0:00 The ₹1.5 crore mango orchard
+0:22 The mango sorter
+0:53 How an orchard contract works
+2:17 The night of hail
+3:13 A ₹70 lakh hole
+4:02 Inside the marks
+5:46 The real test
+6:31 Day of reckoning
+7:00 The second season
+7:48 Useful for you
+8:43 Pros and cons
+9:12 3 lessons
+
+📌 A new business, the full story, every week. Subscribe.
+
+Narration in Hindi with English subtitles (turn on CC).
+
+⚠️ The story and characters are fictional. The orchard figures are estimates (5 orchards, 3,000 Dussehri trees, 2026 mandi prices). This is not investment or business advice. Pictures and voice made with the help of AI.
+
+Source: National Horticulture Board, ICAR-CISH Lucknow, FSSAI (carbide ban), APEDA, NABCONS post-harvest loss study 2022
+
+Also searched as: mango business in India, mango orchard contract, mango farming profit, Malihabad Dussehri mango, business story in Hindi, how to identify carbide mango.
 
 #businessstory #mango #malihabad
 ```
