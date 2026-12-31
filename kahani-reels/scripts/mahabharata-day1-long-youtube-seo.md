@@ -4,8 +4,9 @@
 | File | Hook | Pays off at |
 |---|---|---|
 | `out/thumbnails/maha-day1-long-thumb-a.png` | **16 साल का लड़का vs भीष्म / ध्वज काट गिराया!** (Abhimanyu's arrow snaps Bhishma's palm-tree banner over the Kaurava army) | 3:56 |
-| `out/thumbnails/maha-day1-long-thumb-b.png` | **भीष्म की कसम: पांडव को नहीं मारूँगा / फिर भी पांडव हारने लगे?** (Bhishma's crimson light over his army) | 0:00 and 6:48 |
+| `out/thumbnails/maha-day1-long-thumb-b.png` | **भीष्म की कसम: पांडव को नहीं मारूँगा / फिर भी पांडव हारने लगे?** (Bhishma's palm-tree banner over his army) | 0:00 and 6:48 |
 | `out/thumbnails/maha-day1-long-thumb-d.png` | **अर्जुन का वज्र व्यूह vs 24 लाख / क्या ये काम आया?** (neat Kaurava blocks behind, the Vajra in front, clean daylight) | 1:33 |
+| `out/thumbnails/maha-day1-long-thumb-e.png` | **भोर होते ही 24 लाख vs 15 लाख / किसका पलड़ा भारी?** (dawn, both armies closing in, the scale between them) | 0:23 and 0:32 |
 | `out/thumbnails/maha-day1-long-thumb-c.png` | **पहले ही दिन किसका पलड़ा भारी? / 24 लाख vs 15 लाख** (the video's golden scale) | 0:32 and 6:37 |
 
 Recommended to test: all three. **a** has the strongest gap (a boy beating the grandsire).
