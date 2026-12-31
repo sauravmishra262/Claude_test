@@ -10,12 +10,8 @@ Corner tag for the whole reel: **कहानी काल्पनिक · आ
 - Picture: Raju alone at his steaming stall, an empty mountain road, an empty bench. His face is worried.
 - Hook check: one idea (big margin, but he is losing money); text = first spoken line = picture; 2 text pieces; the ending answers it (it was the location, not the Maggi).
 
-## New last line (Dec 2026, owner: no question just for the sake of it)
-Re-record only this line, same voice and style, and send it as one short file:
-```
-आपने पहाड़ों पर मैगी कहाँ खाई है? कमेंट में जगह का नाम लिखिए।
-```
-On screen (English): "Where did you have your Pahado Wali Maggi? / Drop the place in the comments."
+## Record the whole script again (Dec 2026)
+Only the last line changed, but a single re-recorded line sounds different, so record **all 13 lines again in one file**, same voice and the style line below. On screen the new last line shows as "Where did you have Maggi in the mountains? / Drop the place in the comments."
 
 ## Voice style (one line)
 Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dramatic but clear.
