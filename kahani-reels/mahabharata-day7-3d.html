@@ -200,8 +200,8 @@ const KWAVE = x => KFR[clamp((x + 40) >> 3, 0, 150)] || 740;
   const prong = (sd, bx, by, tx, ty, bulge, w0) => { const C = u => [bx + (tx - bx) * u + sd * bulge * Math.pow(Math.sin(Math.PI * u), 0.9), by + (ty - by) * u], L = [], Rr = [];
     for (let u = 0; u <= 1.0001; u += 0.04) { const [cx, cy] = C(u), [ax2, ay2] = C(Math.min(1, u + 0.01)), [bx2, by2] = C(Math.max(0, u - 0.01)), dx = ax2 - bx2, dy = ay2 - by2, n = Math.hypot(dx, dy) || 1, w = w0 * (1 - 0.4 * u) / 2;
       L.push([cx - dy / n * w, cy + dx / n * w]); Rr.push([cx + dy / n * w, cy - dx / n * w]); } return L.concat(Rr.reverse()); };
-  const MP = wmask(m => { poly(m, [[540, 770], [582, 860], [578, 990], [502, 990], [498, 860]]);   // owner: Pandavas thicker
-    for (const sd of [-1, 1]) { poly(m, prong(sd, 540 + sd * 70, 984, 540 + sd * 14, 794, 102, 68)); poly(m, prong(sd, 540 + sd * 50, 1126, 540 + sd * 10, 1240, 60, 46)); }
+  const MP = wmask(m => { poly(m, [[540, 744], [551, 780], [564, 830], [578, 900], [578, 990], [502, 990], [502, 900], [516, 830], [529, 780]]);   // owner: Pandavas thicker
+    for (const sd of [-1, 1]) { poly(m, prong(sd, 540 + sd * 70, 984, 540 + sd * 20, 824, 100, 68)); poly(m, prong(sd, 540 + sd * 50, 1126, 540 + sd * 10, 1240, 60, 46)); }
     m.beginPath(); m.ellipse(540, 992, 112, 38, 0, 0, 7); m.fill(); poly(m, [[504, 1010], [576, 1010], [576, 1112], [504, 1112]]);
     m.beginPath(); m.ellipse(540, 1061, 58, 44, 0, 0, 7); m.fill(); m.beginPath(); m.ellipse(540, 1124, 94, 32, 0, 0, 7); m.fill();
     poly(m, [[540, 1252], [562, 1190], [560, 1135], [520, 1135], [518, 1190]]); });
@@ -618,7 +618,7 @@ function goldLine(P, al, ticks, hot = 0) { g.save(); g.lineCap = "round"; g.line
 // gold only on the tips, during the march, the collision and the strike (owner, Day 6)
 function edgeAl(t) { return (CV || CVB) ? 0 : 0.9 * clamp(t / 0.3) * (1 - ease(seg(t, STRIKE() + 1.0, STRIKE() + 1.6))); }
 function tipLines(t) { const al = edgeAl(t); if (al <= 0) return; const P = (x, y, o) => { const [wx, wy] = solPos({ hero: 1, x, y, a: "P", grp: 1, front: 1, ph: 0, mix: 0.5, ...o }, t); return PJ(wx, wy, 16); };
-  goldLine([[500, 850], [512, 826], [526, 800], [540, 780], [554, 800], [568, 826], [580, 850]].map(([x, y]) => P(x, y, {})), al, 0, Math.max(0, 1 - Math.abs(t - MEET) / 0.6));   // the central prong
+  goldLine([[512, 846], [520, 816], [529, 784], [540, 748], [551, 784], [560, 816], [568, 846]].map(([x, y]) => P(x, y, {})), al, 0, Math.max(0, 1 - Math.abs(t - MEET) / 0.6));   // the central prong
   }   // owner: gold only on the Vajra's central tip (not on the Mandala, not on the side prongs)
 function crocEyes(t) {}
 const _R = new THREE.Vector3();
