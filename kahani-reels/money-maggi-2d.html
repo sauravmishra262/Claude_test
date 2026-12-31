@@ -446,7 +446,7 @@ const READY_TL = Promise.all([fetch(VO + "-timeline.json").then(r => r.json())])
   TL = d; window.DURATION = Math.round((d.duration + 0.8) * 10) / 10;
   // caption chunks of up to 3 words, each word keeps its spoken time
   let si = 0; for (const p of d.paras) for (const s of p.subs) { let w = s.text.split(" "), tm = s.words;
-    if (EN) { w = EN_SUBS[si].split(" "); const a = s.words[0], b = Math.max(s.end - 0.15, a + 0.3); tm = w.map((_, i) => a + (b - a) * i / w.length); } si++;
+    if (EN && Q.get("cap") !== "hi") { w = EN_SUBS[si].split(" "); const a = s.words[0], b = Math.max(s.end - 0.15, a + 0.3); tm = w.map((_, i) => a + (b - a) * i / w.length); } si++;
     for (let i = 0; i < w.length; i += 3) SUBS.push({ words: w.slice(i, i + 3), times: tm.slice(i, i + 3) }); }
   SUBS.forEach((s, i) => { s.start = s.times[0] - 0.05; s.end = i + 1 < SUBS.length ? Math.min(SUBS[i + 1].times[0] - 0.05, s.times[s.times.length - 1] + 0.8) : d.duration; });
   SHOTS = SHOTDEFS().map(([a, x]) => ({ t0: a, x })); SHOTS.forEach((s, i) => s.t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : window.DURATION);
