@@ -162,7 +162,7 @@ const warAmt = st => ease(seg(st, T.COL - 0.4, T.COL + 0.6)) * (1 - 0.75 * retre
 const press = st => ease(seg(st, T.COL, T.COL + 2.4)) * (1 - retreat(st));
 const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), rx = x - px, ry = y - py; return [px + rx * c - ry * sn, py + rx * sn + ry * c]; };
 // dawn: each regiment marches in from its own horizon as a long narrow column (centre regiments first), then opens out into its block
-const ASQ = 0.42, ASD = 950;
+const ASQ = +(Q.get("asq") || 0.42), ASD = 950, KTH = +(Q.get("kthick") || 1);   // ?asq= wider dawn columns, ?kthick= deeper Kaurava blocks (thumbnail shots only)
 function asmCol(a, x) { const K = a === "K", cw = K ? 232 : 125, ox = K ? KX0 : 40, nc = K ? 10 : 8, c = clamp(Math.floor((x - ox) / cw), -1, nc);
   const ord = Math.abs(c + 0.5 - nc / 2) / (nc / 2); return [ox + (c + 0.5) * cw, (K ? T.AS0 : T.ASP) + ord * (K ? 3.0 : 2.6) + ((c * 0.618) % 1) * 0.5]; }
 // columns ease into the march (u0 < 0.2 ramps up) so nothing starts with a sudden jump to full speed
@@ -178,6 +178,7 @@ function solPos0(s, st) { let x = s.x, y = s.y;
     if (s.kal) { const d = uttarDelta(st); x += d[0] * s.kw; y += d[1] * s.kw; }
     y += -PADV * mk(st) + 170 * retreat(st); }
   else { if (st < T.ASM1) [x, y] = assemble(x, y, "K", st, s.hero);
+    if (KTH !== 1) y = kFront(x) - (kFront(x) - y) * KTH;
     if (s.wing) { [x, y] = rot(x, y, 540 + s.wing * 600, 600, s.wing * wingTh(st)); x -= s.wing * 345 * wingDx(st); y += 200 * wingDy(st); }
     y += KADV * mk(st) + 26 * press(st) * (0.6 + 0.4 * s.front) - 50 * retreat(st); }
   const w = warAmt(st); if (w > 0 && s.front > 0.3 && !s.kal && !s.hero) { const f = (s.front - 0.3) / 0.7 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + st * 0.35) * Math.sin(s.x * 0.007 - st * 0.2);
@@ -361,7 +362,7 @@ function camSet(cx, cy, z, tilt, yaw) { const d = CAMD = 2450 / z; SQ = Math.cos
   CAM.position.set(cx + d * Math.sin(tilt) * Math.sin(yaw), d * Math.cos(tilt), cy + d * Math.sin(tilt) * Math.cos(yaw)); CAM.lookAt(cx, 0, cy); CAM.updateMatrixWorld(); }
 // time of day: [story time, sun colour, sun power, sky light, haze/horizon, sky top, sun height]
 function tod(st) { if (Q.get("tod")) st = +Q.get("tod");   // ?tod=<story time>: lighting override for thumbnail shots
-  const K = [[-1e9, "#9ab0ff", 1.3, 0.85, "#3c3a52", "#0c1430", 60, 560, -920], [T.DAWN - 0.5, "#9ab0ff", 1.3, 0.85, "#4a4060", "#141c40", 60, 560, -920], [T.DAWN + 3, "#ffb878", 3.2, 1.0, "#f0b888", "#5a7ab8", 140, 560, -920],
+  const K = [[-1e9, "#c8d4ff", 2.3, 1.05, "#8a88a8", "#3a4468", 60, 560, -920], [T.DAWN - 0.5, "#d0d4f8", 2.5, 1.05, "#9a90a8", "#46507a", 60, 560, -920], [T.DAWN + 3, "#ffb878", 3.2, 1.0, "#f0b888", "#5a7ab8", 140, 560, -920],
     [B(10), "#fff0d6", 3.3, 1.15, "#d8c8a8", "#6a92c8", 900, -820, -640], [B(41), "#fff0d6", 3.3, 1.15, "#d8c8a8", "#6a92c8", 900, -820, -640], [B(72), "#ffe0b0", 3.1, 1.05, "#e0c098", "#7290c0", 600, -700, -760],
     [T.SUNSET + 3, "#ff8a40", 2.8, 0.8, "#d49a78", "#4a4a80", 90, -500, -920], [T.NIGHT, "#ff7a3a", 1.6, 0.55, "#7a4a40", "#1a1838", 60, -500, -920], [T.NIGHT + 3, "#8aa0ff", 0.55, 0.38, "#1a2238", "#05070f", 600, -820, -640]];
   if (PAL === "b") { K[6][1] = "#ff9448"; K[6][4] = "#e0a070"; K[6][5] = "#3e4884"; K[7][4] = "#7a4a40"; }
@@ -401,7 +402,7 @@ const HP = (id, st) => id === "bhishma0" ? (p => [p[0] + 10, p[1] - 170])(HB.bhi
 function focus(f, st) { if (typeof f[0] === "string") { const p = f[0] === "flag" ? HP("bhishma", st) : f[0] === "sons" ? HP("shveta", st) : f[0] === "duel" ? (() => { const a = HP("bhishma", st), b = HP("shveta", st); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; })()
   : f[0] === "abfight" ? (() => { const a = HP("bhishma", st), b = HP("abhi", st); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; })() : HP(f[0], st); return [p[0] + (f[1] || 0), p[1] + (f[2] || 0)]; } return f; }
 function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
-  return [K(T.CUT, [520, 1950], 1.7, 1.3, 0.16), K(E(5) + 0.3, [540, 1700], 1.3, 1.26, 0.1), K(B(6) + 0.6, [540, 820], 0.6, 1.18, 0.02), K(E(6), [540, 760], 0.64, 1.2, -0.04), K(T.DAWN + 0.3, [60, 800], 1.75, 1.47, -0.55), K(WF(7, "छोर") + 0.6, [380, 790], 1.45, 1.42, -0.35), K(B(8) - 0.2, [540, 800], 0.92, 0.66, 0),
+  return [K(T.CUT, [520, 1950], 1.7, 1.3, 0.16), K(E(5) + 0.3, [540, 1700], 1.3, 1.26, 0.1), K(B(6) + 0.6, [540, 760], 0.95, 1.33, 0.02), K(E(6), [540, 700], 1.0, 1.35, -0.04), K(T.DAWN + 0.3, [60, 800], 1.75, 1.47, -0.55), K(WF(7, "छोर") + 0.6, [380, 790], 1.45, 1.42, -0.35), K(B(8) - 0.2, [540, 800], 0.92, 0.66, 0),
     K(WF(8, "चौबीस") - 0.6, [540, 470], 1.2, 0.66, 0), K(B(9) - 0.2, [540, 470], 1.22, 0.66, 0), K(WF(9, "पंद्रह") - 0.4, [540, 1130], 1.2, 0.66, 0), K(B(10), [540, 1100], 1.05, 0.64, 0), K(E(11), [540, 820], 0.9, 0.62, 0),
     K(B(12) + 0.6, ["bhishma", 0, 20], 2.3, 0.82, 0.18), K(E(13), ["bhishma", 0, 10], 2.6, 0.9, 0.3), K(E(15), ["bhishma", 40, -40], 1.9, 0.78, 0.2),
     K(B(16) + 0.4, [540, 420], 1.05, 0.66, 0.05), K(WF(16, "मैदान") , [1300, 260], 1.35, 0.7, 0), K(E(18), [1380, 230], 1.5, 0.72, -0.1),
@@ -692,12 +693,14 @@ function render(t) {
   dustFx(st); campFx(st);
   // heroes
   const labs = [], nt = 1 - night(st);
-  for (const h of HEROES) { if (!h.vis(st) || nt <= 0.02 || Q.get("clean") === "2") continue;   // clean=2 also hides hero tokens const dead = st >= h.dieT, [x, y] = h.at(Math.min(st, h.dieT + 0.3)); const grey = dead || h.id === "karna";
+  // ?clean=2 also hides the hero tokens (thumbnail shots)
+  const HF = Q.get("heroes") ? Q.get("heroes").split(",") : null;   // ?heroes=a,b: only these tokens, always labelled (thumbnail shots)
+  for (const h of HEROES) { if (!h.vis(st) || nt <= 0.02 || (Q.get("clean") === "2" && !HF) || (HF && !HF.includes(h.id))) continue; const dead = st >= h.dieT, [x, y] = h.at(Math.min(st, h.dieT + 0.3)); const grey = dead || h.id === "karna";
     const lit = dead ? 0 : (+h.show(st - 0.3) + +h.show(st) + +h.show(st + 0.3)) / 3;
     if (lit > 0) { const [gx, gy, gk] = PJ(x, y, 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "K" ? "255,128,96" : "110,240,220", lit * 0.95 * nt, st, h.big); g.restore(); }
     const [sx, sy, k] = PJ(x, y, 16); g.save(); g.globalAlpha = nt * (grey ? 0.7 : 1); if (grey) g.filter = "grayscale(1)"; g.translate(sx, sy); g.scale(k * 1.15, k * 1.15); token(0, 0, h, st, h.foot(st), grey); g.restore();
     if (h.id === "bhishma") palmFlag(sx, sy, k * 1.15, st);
-    if (h.show(st) || (dead && st < h.dieT + 3)) labs.push([sx, sy, h, dead, nt]); }
+    if (h.show(st) || HF || (dead && st < h.dieT + 3)) labs.push([sx, sy, h, dead, nt]); }
   arrowsFx(st); heroFx(st); krauncha(st); vajraLine(st);
   // Yudhishthira and Krishna as lights in the night camp
   { const n = bump(st, B(86) - 0.3, B(86) + 0.5, E(87) + 0.3, E(87) + 1.2); if (n > 0) for (const [x, nm, col] of [[505, "युधिष्ठिर", "110,240,220"], [585, "कृष्ण", "120,170,255"]]) { const [sx, sy, k] = PJ(x, 1450, 10);
@@ -709,7 +712,7 @@ function render(t) {
   { const n = night(st); if (n > 0) { g.fillStyle = `rgba(10,18,50,${0.32 * n})`; g.fillRect(0, 0, W, H); } }
   { const p = st < T.DAWN ? 1 - ease(seg(st, T.DAWN - 0.5, T.DAWN + 3)) : 0; if (p > 0 && t > T.CUT) { g.fillStyle = `rgba(8,14,40,${0 * p})`; g.fillRect(0, 0, W, H); } }
   const vg = g.createRadialGradient(960, 560, 520, 960, 560, 1180); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)"); g.fillStyle = vg; g.fillRect(0, 0, W, H);
-  if (!Q.get("clean")) for (const [x, y, h, dead, a] of labs) label(x, y, h.nm, ARMY[h.a].ui, h.lab, dead, a);
+  if (!Q.get("clean") || HF) for (const [x, y, h, dead, a] of labs) label(x, y, h.nm, ARMY[h.a].ui, h.lab, dead, a);
   // warm flash on every teaser cut and the big hits
   for (const f0 of [B(2) - 0.15, B(3) - 0.15, B(4) - 0.15, T.CUT, T.COL, T.FLAG, T.GHIT, T.BHIT]) { const f = 1 - (t - f0) / 0.3; if (t >= f0 && f > 0) { g.fillStyle = `rgba(255,214,150,${0.45 * f})`; g.fillRect(0, 0, W, H); } }
   if (!Q.get("clean")) hud(t, st);   // ?clean=1: no HUD or labels (thumbnails)
