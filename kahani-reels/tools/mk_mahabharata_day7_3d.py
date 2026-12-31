@@ -45,11 +45,11 @@ const KWAVE = x => KFR[clamp((x + 40) >> 3, 0, 150)] || 740;
   const prong = (sd, bx, by, tx, ty, bulge, w0) => { const C = u => [bx + (tx - bx) * u + sd * bulge * Math.pow(Math.sin(Math.PI * u), 0.9), by + (ty - by) * u], L = [], Rr = [];
     for (let u = 0; u <= 1.0001; u += 0.04) { const [cx, cy] = C(u), [ax2, ay2] = C(Math.min(1, u + 0.01)), [bx2, by2] = C(Math.max(0, u - 0.01)), dx = ax2 - bx2, dy = ay2 - by2, n = Math.hypot(dx, dy) || 1, w = w0 * (1 - 0.4 * u) / 2;
       L.push([cx - dy / n * w, cy + dx / n * w]); Rr.push([cx + dy / n * w, cy - dx / n * w]); } return L.concat(Rr.reverse()); };
-  const MP = wmask(m => { poly(m, [[540, 776], [566, 860], [562, 988], [518, 988], [514, 860]]);
-    for (const sd of [-1, 1]) { poly(m, prong(sd, 540 + sd * 64, 982, 540 + sd * 12, 796, 96, 46)); poly(m, prong(sd, 540 + sd * 46, 1128, 540 + sd * 8, 1236, 52, 32)); }
-    m.beginPath(); m.ellipse(540, 990, 96, 30, 0, 0, 7); m.fill(); poly(m, [[514, 1010], [566, 1010], [566, 1112], [514, 1112]]);
-    m.beginPath(); m.ellipse(540, 1061, 48, 36, 0, 0, 7); m.fill(); m.beginPath(); m.ellipse(540, 1124, 80, 26, 0, 0, 7); m.fill();
-    poly(m, [[540, 1246], [555, 1190], [552, 1135], [528, 1135], [525, 1190]]); });
+  const MP = wmask(m => { poly(m, [[540, 770], [582, 860], [578, 990], [502, 990], [498, 860]]);   // owner: Pandavas thicker
+    for (const sd of [-1, 1]) { poly(m, prong(sd, 540 + sd * 70, 984, 540 + sd * 14, 794, 102, 68)); poly(m, prong(sd, 540 + sd * 50, 1126, 540 + sd * 10, 1240, 60, 46)); }
+    m.beginPath(); m.ellipse(540, 992, 112, 38, 0, 0, 7); m.fill(); poly(m, [[504, 1010], [576, 1010], [576, 1112], [504, 1112]]);
+    m.beginPath(); m.ellipse(540, 1061, 58, 44, 0, 0, 7); m.fill(); m.beginPath(); m.ellipse(540, 1124, 94, 32, 0, 0, 7); m.fill();
+    poly(m, [[540, 1252], [562, 1190], [560, 1135], [520, 1135], [518, 1190]]); });
   const kE = x => { let y = 900; while (y > 200 && !inW(MK, x, y)) y -= 3; return y; }, pE = x => { let y = 700; while (y < 1260 && !inW(MP, x, y)) y += 3; return y; };
   for (let c = 0; c <= 150; c++) { const x = c * 8 - 40; KFR[c] = kE(x); PFR[c] = pE(x); }
   let r = 0; for (let y = 230; y < 1250; y += STEP * 0.87, r++) for (let x = -40 + (r & 1 ? STEP / 2 : 0); x < 1120; x += STEP) { const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2;
@@ -58,7 +58,7 @@ const KWAVE = x => KFR[clamp((x + 40) >> 3, 0, 150)] || 740;
       const d = KFR[clamp((xx + 40) >> 3, 0, 150)] - yy;
       SOL.push({ sc: dc < 26 || (onRing && (seg30 || Math.abs(dc - ERR) < 5) && !kal) || (dc > MR2I && dc < MR2O && Math.abs(dc - (MR2I + MR2O) / 2) < 5) ? 2 : 0, x: xx, y: yy, a: "K", grp: d < 50 ? 0 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < (onRing ? 0.06 : 0.03), wing: 0, cw: 0, kal, dc, an, mix: Math.pow(rnd(), 0.7) }); }
     else if (inW(MP, xx, yy)) { const d = yy - PFR[clamp((xx + 40) >> 3, 0, 150)], ax = Math.abs(xx - 540);
-      const pw = yy < 972 && ax > 30 ? Math.sign(xx - 540) : 0;   // side prongs (the Vajra's "wings")
+      const pw = yy < 972 && ax > 42 ? Math.sign(xx - 540) : 0;   // side prongs (the Vajra's "wings")
       SOL.push({ sc: ax < 9 && yy < 1230 ? 2 : (yy > 1015 && yy < 1115 && ax < 34) ? 1 : 0, x: xx, y: yy, a: "P", grp: d < 50 ? 0 : yy > 1120 ? 2 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, wing: 0, pw, mix: Math.pow(rnd(), 0.7) }); } } }
 ''')
 R("for (const s of SOL) { s.mix = rnd();", "for (const s of SOL) { s.mix = s.mix ?? rnd();")
