@@ -337,10 +337,13 @@ function buildGL() {
     M4.compose(new THREE.Vector3(x, r * 0.15, y), Qr.setFromEuler(Er.set(rnd() * 3, rnd() * 3, rnd() * 3)), new THREE.Vector3(r * (0.8 + rnd() * 0.6), r * (0.45 + rnd() * 0.3), r * (0.8 + rnd() * 0.6)));
     rock.setMatrixAt(i, M4); rock.setColorAt(i, Cc.set(["#8a7a62", "#6e6250", "#9c8b70", "#5e5446", "#a8987c"][i % 5])); }
   rock.castShadow = rock.receiveShadow = true; SC.add(rock);
+  // ?tidy=1 (thumbnail shots): no rocks, scrub or dust, for a cleaner ground
+  if (Q.get("tidy")) rock.visible = false;
   const bush = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), 1100);
   for (let i = 0; i < 1100; i++) { const y = GY0 + rnd() * GH, near = i < 500, x = near ? riverX(y) + (rnd() < 0.5 ? -1 : 1) * (70 + rnd() * 80) : GX0 + rnd() * GW, r = 2.5 + rnd() * (near ? 7 : 4);
     M4.compose(new THREE.Vector3(x, r * 0.35, y), Qr.setFromEuler(Er.set(0, rnd() * 3, 0)), new THREE.Vector3(r, r * 0.6, r)); bush.setMatrixAt(i, M4); bush.setColorAt(i, Cc.set(["#5d6632", "#6f7238", "#4e5a2c", "#7a7442"][i % 4])); }
   bush.castShadow = true; bush.receiveShadow = true; SC.add(bush);
+  if (Q.get("tidy")) bush.visible = false;
   { const pos = [], idx = []; let i = 0; for (let y = GY0; y <= GY0 + GH; y += 30, i++) { pos.push(riverX(y) - 48, 0.6, y, riverX(y) + 48, 0.6, y); if (i) idx.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i - 1, 2 * i + 1, 2 * i); }
     const wg = new THREE.BufferGeometry(); wg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); wg.setIndex(idx); wg.computeVertexNormals();
     SC.add(new THREE.Mesh(wg, new THREE.MeshStandardMaterial({ color: "#2f5f66", roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.75, side: THREE.DoubleSide }))); }
@@ -690,10 +693,13 @@ function render(t) {
   sunFx(st, cam);
   for (const s of SOL) if (st >= s.dieT && st < s.dieT + 0.5) { const [x, y] = solPos(s, s.dieT), [sx, sy, k] = PJ(x, y, 4), u = (st - s.dieT) / 0.5;
     g.fillStyle = `rgba(${s.a === "K" ? "150,70,40" : "110,90,60"},${0.4 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, (4 + 12 * u) * k, (4 + 12 * u) * k * SQ, 0, 0, 7); g.fill(); }
-  dustFx(st); campFx(st);
+  if (!Q.get("tidy")) dustFx(st); campFx(st);
   // heroes
   const labs = [], nt = 1 - night(st);
   // ?clean=2 also hides the hero tokens (thumbnail shots)
+  // ?glow=a,b (thumbnail shots): a big stepped light at these heroes' places, no token
+  if (Q.get("glow")) for (const id of Q.get("glow").split(",")) { const h = HB[id]; if (!h) continue; const [x, y] = h.at(st), [gx, gy, gk] = PJ(x, y, 1);
+    g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "K" ? "255,196,120" : "120,245,225", h.a === "K" ? 1.65 : 1, st, 1.7); g.restore(); }
   const HF = Q.get("heroes") ? Q.get("heroes").split(",") : null;   // ?heroes=a,b: only these tokens, always labelled (thumbnail shots)
   for (const h of HEROES) { if (!h.vis(st) || nt <= 0.02 || (Q.get("clean") === "2" && !HF) || (HF && !HF.includes(h.id))) continue; const dead = st >= h.dieT, [x, y] = h.at(Math.min(st, h.dieT + 0.3)); const grey = dead || h.id === "karna";
     const lit = dead ? 0 : (+h.show(st - 0.3) + +h.show(st) + +h.show(st + 0.3)) / 3;
