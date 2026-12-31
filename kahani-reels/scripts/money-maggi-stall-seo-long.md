@@ -1,6 +1,6 @@
 # Pahado Wali Maggi (Maggi stall reel): titles, long descriptions, tags
 Covers: `out/thumbnails/money-maggi-cover-hien.png` (Hindi tag "पहाड़ों वाली मैगी", English line, Hindi question) and `out/thumbnails/money-maggi-cover-enhi.png` (English tag, Hindi line, English question). Video: `out/money-maggi-ai-en-hicap.mp4` (Hindi subtitles) or the cut-out version.
-Layout follows the Mahabharata Day 1 long-video description: hook paragraph, "what you'll learn" ticks, the story in short, the numbers, FAQ, comment question, series line, disclaimer, hashtags. Shorts descriptions can be up to 5,000 characters; these are about 3,800 (Hindi + English) and 3,300 (English).
+Layout follows the Mahabharata Day 1 long-video description: hook paragraph, "what you'll learn" ticks, the story in short, the numbers, FAQ, comment question, series line, disclaimer, hashtags. Shorts descriptions can be up to 5,000 characters; these are about 4,000 (Hindi + English) and 2,800 (English) characters.
 
 ## Title (Hindi + English)
 **Recommended** (fits both covers):
