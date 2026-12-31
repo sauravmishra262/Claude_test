@@ -788,4 +788,4 @@ if (false) { document.getElementById("cvl1").textContent = "24 लाख कौ�
 window.READY = Promise.all([READY_TL, document.fonts.ready, document.fonts.load('800 27px "Baloo 2"')]).then(() => { buildGround(); buildGL(); assignDeaths(); if (CV) for (const s of SOL) s.dieT = 1e9; setupHeroes(); render(0); });
 if (!navigator.webdriver) READY.then(() => { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; loop(); });
 </script>
-</body></html>
+<script>{ const T = { 3: ["भांजों ने मामा को", "किया बेहोश!", "नकुल-सहदेव vs शल्य 😳"] }[new URLSearchParams(location.search).get("cvt")]; if (T) addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = T[0]; document.getElementById("cvl2").textContent = T[1]; document.querySelector("#cv .red").textContent = T[2]; }); }</script></body></html>

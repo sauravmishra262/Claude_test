@@ -385,5 +385,6 @@ R('<div class="red">मकर vs क्रौंच 😳', '<div class="red">भ
 R("<b>कौरव</b> &nbsp;क्रौंच व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;मकर व्यूह", "<b>कौरव</b> &nbsp;मंडल व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;वज्र व्यूह")
 i = s.index('<script>{ const T = { 3: ['); j = s.index("</script>", i) + len("</script>")
 s = s[:i] + s[j:]
+s = s.replace("</body>", '<script>{ const T = { 3: ["भांजों ने मामा को", "किया बेहोश!", "नकुल-सहदेव vs शल्य 😳"] }[new URLSearchParams(location.search).get("cvt")]; if (T) addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = T[0]; document.getElementById("cvl2").textContent = T[1]; document.querySelector("#cv .red").textContent = T[2]; }); }</script></body>', 1)
 open("mahabharata-day7-3d.html", "w").write(s)
 print("ok")
