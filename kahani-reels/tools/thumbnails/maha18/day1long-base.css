@@ -1,0 +1,13 @@
+@font-face { font-family: B; src: url(Baloo2.ttf); font-weight: 400 800; }
+*{margin:0;box-sizing:border-box} body{width:1280px;height:720px;overflow:hidden;position:relative;font-family:B;background:#140604}
+.ab{position:absolute;inset:0;background-repeat:no-repeat}
+.t{position:absolute;font-weight:800;white-space:nowrap;line-height:1.15;padding-top:12px;
+ text-shadow:5px 0 0 #1a0408,-5px 0 0 #1a0408,0 5px 0 #1a0408,0 -5px 0 #1a0408,4px 4px 0 #1a0408,-4px 4px 0 #1a0408,4px -4px 0 #1a0408,-4px -4px 0 #1a0408,0 10px 24px rgba(0,0,0,.85)}
+.gold{background:linear-gradient(180deg,#fff6c0 0,#ffd23a 45%,#e08a10 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(5px 0 0 #1a0408) drop-shadow(-5px 0 0 #1a0408) drop-shadow(0 5px 0 #1a0408) drop-shadow(0 -5px 0 #1a0408) drop-shadow(0 10px 18px rgba(0,0,0,.8));text-shadow:none}
+.pill{position:absolute;left:30px;top:24px;padding:8px 22px 2px;border-radius:40px;background:linear-gradient(180deg,#ffe27a,#d99a1c);color:#2a0c02;font-weight:800;font-size:34px;border:3px solid #fff3c4;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+.q{position:absolute;padding:14px 24px 4px;background:#e01e24;border:5px solid #fff;border-radius:18px;color:#fff;font-weight:800;line-height:1.1;box-shadow:0 8px 0 #1a0408,0 14px 30px rgba(0,0,0,.6);transform:rotate(-2deg)}
+.rays{background:repeating-conic-gradient(from 0deg at var(--x) var(--y),rgba(255,220,140,.16) 0 3deg,rgba(255,220,140,0) 3deg 11deg);-webkit-mask-image:radial-gradient(circle at var(--x) var(--y),#000 0,transparent 70%);mask-image:radial-gradient(circle at var(--x) var(--y),#000 0,transparent 70%);mix-blend-mode:screen}
+.glow{background:radial-gradient(circle at var(--x) var(--y),rgba(255,230,160,.95) 0,rgba(255,170,60,.55) 6%,rgba(255,120,40,.18) 22%,rgba(0,0,0,0) 45%);mix-blend-mode:screen}
+.vig{background:radial-gradient(ellipse at 60% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.emb i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffc85a;box-shadow:0 0 10px 3px rgba(255,150,40,.8)}
+.disc{position:absolute;right:10px;bottom:6px;font-size:15px;color:rgba(255,255,255,.75);font-weight:600;text-shadow:0 1px 3px #000}
