@@ -16,7 +16,7 @@ Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dram
 पर द्रोण के बाणों से विराट का बेटा शंख मारा गया, पिता की आँखों के सामने।
 नकुल और सहदेव अपने ही मामा शल्य से भिड़े, और बाणों से घायल शल्य को उनका सारथी रण से ले भागा।
 कृपाचार्य और चेकितान लड़ते-लड़ते दोनों बेहोश होकर गिर पड़े।
-और कल? इरावान और राक्षस अलंबुष फिर आमने-सामने। कौन बचेगा?
+पर कल का दिन अर्जुन कभी नहीं भूलेंगे। क्यों? कमेंट में बताइए।
 ```
 
 ## Fact check (Mahabharata, Bhishma Parva, day 7)
@@ -27,7 +27,15 @@ Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dram
 - Drona kills Shankha, Virata's son, as Virata comes up to his side.
 - Nakula and Sahadeva fight Shalya, their maternal uncle (Madri's brother); afflicted by the twins' arrows, Shalya loses consciousness on his chariot and his charioteer carries him off the field (Bhishma Parva, Ganguli section 84).
 - Kripa and Chekitana fight until both fall senseless (Chekitana fought on foot with a mace).
-- Teaser: on Day 8 Alambusha and Iravan meet again (Iravan is killed that day).
+- Teaser: on Day 8 Arjuna's son Iravan is killed by Alambusha, and Arjuna grieves for him; the same day Bhima kills eight of Duryodhana's brothers.
+
+## Other ending lines (swap in if you prefer)
+```
+पर कल, अर्जुन का एक बेटा लौटकर नहीं आएगा। कौन?
+```
+```
+और कल? भीम एक ही दिन में दुर्योधन के आठ भाइयों को गिरा देंगे।
+```
 - Artistic: the shapes of the formations on the map, the effects, and the army counters are illustrative.
 
 ## Visual plan (for me)
@@ -35,4 +43,4 @@ Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dram
 - Collision at 2.6 s: the Vajra's tip drives into the ring; the two side prongs act as the wings and slam into the ring's flanks on "टकराई", then stay locked. The ring closes round the tip and the two bodies keep pressing together.
 - Gold edges only on the Vajra's tip and prong tips and on the ring's front arc, during the march and the strike.
 - Duels as open-sand rings with tokens and labels: Arjuna's Indra weapon volley across the front, Satyaki burning Alambusha's illusion (a dark cloud that burns away), Iravan vs Vinda + Anuvinda, Drona's arrow on Shankha (Virata reaching him), the twins' arrows on Shalya and his chariot pulling away, Kripa and Chekitana both fainting.
-- End: the camera pulls up, a gold outline of Iravan vs Alambusha over the Pandava half, with "कल · आठवाँ दिन / कौन बचेगा?".
+- End: the camera pulls up, Arjuna's token alone in a soft gold light over the Pandava half, with "कल · आठवाँ दिन / अर्जुन का सबसे बड़ा दुख?".
