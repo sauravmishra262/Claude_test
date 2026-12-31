@@ -22,7 +22,7 @@ My pick: **1** for Shorts (it speaks to the viewer's own memory, then opens the 
 
 सबक: दुकान वहाँ लगाओ, जहाँ लोग रुकते हैं 📍
 
-आप होते तो दुकान हटाते, या इंतज़ार करते? कमेंट में बताइए 👇
+आपने पहाड़ों पर मैगी कहाँ खाई है? जगह का नाम कमेंट में लिखिए 👇
 Follow करें, हर हफ़्ते एक नई बिज़नेस कहानी के लिए 💰
 
 (कहानी काल्पनिक है, आँकड़े अनुमान हैं। तस्वीरें और आवाज़ AI की मदद से बनी हैं।)
@@ -35,7 +35,7 @@ Instagram works best with 3–5 hashtags; the five above are enough.
 ```
 पहाड़ों की मैगी तो आपने खाई होगी 🍜 पर इसके पीछे के नंबर? ₹15 का पैकेट, ₹80 की प्लेट, फिर भी राजू घाटे में था। जानिए मनाली रोड के एक मैगी स्टॉल का पूरा हिसाब: लागत, बचत, सीज़न का किराया, और वो एक चाल जिसने सीज़न में ₹4 लाख बचाए।
 
-आप होते तो दुकान हटाते या इंतज़ार करते? कमेंट करें 👇
+आपने पहाड़ों पर मैगी कहाँ खाई है? जगह का नाम कमेंट करें 👇
 
 कहानी काल्पनिक है, आँकड़े अनुमान हैं (लागत ≈ ₹30/प्लेट, बिक्री ≈ ₹80/प्लेट)। यह शिक्षा के लिए है, निवेश या बिज़नेस सलाह नहीं। तस्वीरें और आवाज़ AI की मदद से बनी हैं।
 
@@ -80,7 +80,7 @@ Raju's story shows the full math of a mountain Maggi stall:
 
 The lesson: set up where people stop, not where they pass 📍
 
-Would you have moved the stall, or waited it out? Tell me in the comments 👇
+Where did you have your Pahado Wali Maggi? Drop the place in the comments 👇
 Follow for a new business story every week 💰
 
 (Fictional story, estimated numbers. Images and voice made with the help of AI.)
@@ -92,7 +92,7 @@ Follow for a new business story every week 💰
 ```
 You've had Pahado Wali Maggi 🍜, but do you know the numbers behind it? A ₹15 packet, an ₹80 plate, and Raju was still losing money. The full math of one Maggi stall on the Manali road: cost per plate, profit per plate, the season's rent, and the one move that saved him ₹4 lakh in a season.
 
-Would you have moved the stall or waited? Comment below 👇
+Where did you have your Pahado Wali Maggi? Drop the place in the comments 👇
 
 Fictional story, estimated numbers (cost ≈ ₹30 a plate, price ≈ ₹80 a plate). For education only, not investment or business advice. Images and voice made with the help of AI.
 

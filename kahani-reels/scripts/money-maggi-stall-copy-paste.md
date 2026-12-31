@@ -10,6 +10,9 @@ Corner tag for the whole reel: **कहानी काल्पनिक · आ
 - Picture: Raju alone at his steaming stall, an empty mountain road, an empty bench. His face is worried.
 - Hook check: one idea (big margin, but he is losing money); text = first spoken line = picture; 2 text pieces; the ending answers it (it was the location, not the Maggi).
 
+## Record the whole script again (Dec 2026)
+Only the last line changed, but a single re-recorded line sounds different, so record **all 13 lines again in one file**, same voice and the style line below. On screen the new last line shows as "Where did you have Maggi in the mountains? / Drop the place in the comments."
+
 ## Voice style (one line)
 Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dramatic but clear.
 
@@ -27,7 +30,7 @@ Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dram
 औसतन रोज़ सौ प्लेट, हर प्लेट पर पचास रुपये बचत।
 सीज़न ख़त्म हुआ, तो हाथ में चार लाख।
 दुकान वहाँ लगाओ, जहाँ लोग रुकते हैं, वहाँ नहीं जहाँ से गुज़रते हैं।
-आप होते तो दुकान हटाते, या इंतज़ार करते? कमेंट करो।
+आपने पहाड़ों पर मैगी कहाँ खाई है? कमेंट में जगह का नाम लिखिए।
 ```
 About 105 words, which is about 36 s at this pace.
 
