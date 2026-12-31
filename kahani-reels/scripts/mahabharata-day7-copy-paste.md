@@ -14,7 +14,7 @@ Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dram
 राक्षस अलंबुष ने माया फैलाई, पर सात्यकि के इंद्र अस्त्र ने माया जला दी, और अलंबुष भाग गया।
 अर्जुन के बेटे इरावान ने अवंती के दो राजाओं, विंद और अनुविंद, को हरा दिया।
 पर द्रोण के बाणों से विराट का बेटा शंख मारा गया, पिता की आँखों के सामने।
-भगदत्त ने घटोत्कच का अस्त्र तीन टुकड़ों में काट दिया, और इस बार घटोत्कच को पीछे हटना पड़ा।
+नकुल और सहदेव अपने ही मामा शल्य से भिड़े, और बाणों से घायल शल्य को उनका सारथी रण से ले भागा।
 कृपाचार्य और चेकितान लड़ते-लड़ते दोनों बेहोश होकर गिर पड़े।
 और कल? इरावान और राक्षस अलंबुष फिर आमने-सामने। कौन बचेगा?
 ```
@@ -25,7 +25,7 @@ Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dram
 - Alambusha's illusion is burnt away by Satyaki's Aindra weapon (received from Arjuna), and Alambusha flees.
 - Iravan, Arjuna's son, defeats Vinda and Anuvinda, the two kings of Avanti (kills Anuvinda's horses, breaks his bow).
 - Drona kills Shankha, Virata's son, as Virata comes up to his side.
-- Bhagadatta cuts Ghatotkacha's weapon into three pieces and Ghatotkacha withdraws from the field ("this time": the two met again later in the war). Several sources agree on this (Wisdom Library's chapter summary, Wikipedia's Bhagadatta article, Greenmesg's chapter index: "Bhagadatta defeating Ghatotkacha").
+- Nakula and Sahadeva fight Shalya, their maternal uncle (Madri's brother); afflicted by the twins' arrows, Shalya loses consciousness on his chariot and his charioteer carries him off the field (Bhishma Parva, Ganguli section 84).
 - Kripa and Chekitana fight until both fall senseless (Chekitana fought on foot with a mace).
 - Teaser: on Day 8 Alambusha and Iravan meet again (Iravan is killed that day).
 - Artistic: the shapes of the formations on the map, the effects, and the army counters are illustrative.
@@ -34,5 +34,5 @@ Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dram
 - Frame 1: both armies already marching: the Kaurava **Mandala** as a huge ring of maroon soldiers (an inner ring and spokes), the Pandava **Vajra** in teal as a thunderbolt with a long tip and two side prongs.
 - Collision at 2.6 s: the Vajra's tip drives into the ring; the two side prongs act as the wings and slam into the ring's flanks on "टकराई", then stay locked. The ring closes round the tip and the two bodies keep pressing together.
 - Gold edges only on the Vajra's tip and prong tips and on the ring's front arc, during the march and the strike.
-- Duels as open-sand rings with tokens and labels: Arjuna's Indra weapon volley across the front, Satyaki burning Alambusha's illusion (a dark cloud that burns away), Iravan vs Vinda + Anuvinda, Drona's arrow on Shankha (Virata reaching him), Bhagadatta's arrows cutting Ghatotkacha's weapon, Ghatotkacha pulling back, Kripa and Chekitana both fainting.
+- Duels as open-sand rings with tokens and labels: Arjuna's Indra weapon volley across the front, Satyaki burning Alambusha's illusion (a dark cloud that burns away), Iravan vs Vinda + Anuvinda, Drona's arrow on Shankha (Virata reaching him), the twins' arrows on Shalya and his chariot pulling away, Kripa and Chekitana both fainting.
 - End: the camera pulls up, a gold outline of Iravan vs Alambusha over the Pandava half, with "कल · आठवाँ दिन / कौन बचेगा?".
