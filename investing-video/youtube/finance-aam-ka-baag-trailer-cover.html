@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:B2;src:url(fonts/Baloo2.ttf)}
+html,body{margin:0}
+#stage{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:B2;background:#000}
+.bg{position:absolute;left:-80px;top:-80px;width:1240px;height:2080px;object-fit:cover;object-position:20% 0%;filter:blur(40px) brightness(.55)}
+.pic{position:absolute;left:0;top:470px;width:1080px;height:1450px;object-fit:cover;object-position:17% 30%;filter:saturate(1.12) contrast(1.04);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 140px)}
+.tag{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:linear-gradient(180deg,#ffe26a,#f4b800);color:#2a1600;font-weight:800;font-size:58px;padding:8px 40px 0;border-radius:44px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.l1,.l2{position:absolute;left:0;right:0;text-align:center;font-weight:800;white-space:nowrap;paint-order:stroke fill}
+.l1{top:170px;font-size:108px;color:#fff;-webkit-text-stroke:16px #000}
+.l2{top:300px;font-size:120px;color:#ffd21f;-webkit-text-stroke:18px #b3130b}
+.red{position:absolute;right:40px;top:1300px;background:#c4160c;border:6px solid #fff;border-radius:14px;color:#fff;font-weight:800;font-size:72px;padding:6px 30px 0;transform:rotate(-3deg);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+</style></head><body>
+<div id="stage">
+  <img class="bg" src="img/aam/thumb.jpg">
+  <img class="pic" src="img/aam/thumb.jpg">
+  <div class="tag">₹1.5 करोड़ का आम का बाग़</div>
+  <div class="l1">ओले गिरे, ₹70 लाख डूबे</div>
+  <div class="l2">फिर भी जीत गया?</div>
+</div></body></html>

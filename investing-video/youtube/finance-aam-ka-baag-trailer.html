@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>आम का बाग़: trailer (9:16)</title>
+<style>
+@font-face{font-family:B2;src:url(fonts/Baloo2.ttf)}
+@font-face{font-family:TD;src:url(fonts/TiroDevanagariHindi-Regular.ttf)}
+html,body{margin:0;background:#000}
+canvas{width:540px;height:960px;display:block}
+</style></head><body>
+<div id="stage" style="width:540px;height:960px;overflow:hidden"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script>
+// 9:16 Shorts trailer for the long mango story. Voice = lines cut from the owner's recording (tools/aam_trailer_voice.py).
+// Layout: blurred copy of the picture fills the frame; the picture itself sits in a big card (1080x1110) in the middle;
+// hook / topic pill on top, captions under the card (above the Shorts UI), bahi-khata paper stamps for the numbers.
+const W = 1080, H = 1920, g = document.getElementById("c").getContext("2d");
+const CY = 410, CH = 1010;                         // picture card top and height
+let TL = null, END = 44.4; const IMG = {};
+// shots: [img, line# it starts on (or absolute time with "@"), focus x, focus y, zoom from, zoom to]
+const PLAN = [
+  ["a11", 1, .52, .45, 1.0, 1.12], ["a18", 2, .5, .45, 1.08, 1.2],
+  ["a02", 3, .6, .45, 1.0, 1.14], ["a23", 4, .32, .45, 1.1, 1.2],
+  ["a26", 59, .4, .45, 1.02, 1.12], ["a24", "@13.2", .52, .4, 1.05, 1.15],
+  ["a04", 6, .38, .38, 1.06, 1.16], ["a05", 7, .48, .45, 1.0, 1.1],
+  ["a29", 64, .45, .42, 1.04, 1.14],
+  ["a32", 69, .4, .45, 1.04, 1.16], ["a33", 70, .44, .5, 1.1, 1.22],
+  ["a35", 75, .38, .45, 1.04, 1.12], ["a38", 99, .5, .5, 1.02, 1.12], ["a41", "@34.4", .32, .45, 1.04, 1.14],
+  ["a43", 103, .36, .42, 1.04, 1.14], ["a47", 123, .5, .45, 1.04, 1.14],
+  ["thumb", "@41.25", .3, .45, 1.0, 1.08] ];
+let SHOTS = [];
+// number stamps on a paper slip, slammed in on the spoken word: [line#, word index, text, ink colour]
+const STAMPS = [ [4, 1, "15 मिनट", "#b3261e"], [59, 15, "कूड़ा?", "#b3261e"],
+  [6, 0, "₹70 लाख का गड्ढा", "#b3261e"], [99, 9, "₹90 लाख", "#1f7a3c"], [123, 3, "₹2 लाख ?", "#b3261e"] ];
+let ST = [], HITS = [];
+const lineOf = n => TL.lines.find(l => l.n === n);
+function wordTimes(L) {
+  const words = L.text.replace(/[“”"]/g, "").split(/\s+/).filter(Boolean), lens = words.map(w => w.length + 2), tot = lens.reduce((a, b) => a + b, 0);
+  let acc = 0; return { words, ts: words.map((w, i) => { const s = L.start + (L.end - L.start) * acc / tot; acc += lens[i]; return s; }) };
+}
+function txt(s, x, y, size, fill, align = "center", stroke = 12, font = "700") {
+  g.font = `${font} ${size}px B2`; g.textAlign = align; g.textBaseline = "middle"; g.lineJoin = "round";
+  if (stroke) { g.lineWidth = stroke; g.strokeStyle = "rgba(0,0,0,.9)"; g.strokeText(s, x, y); }
+  g.fillStyle = fill; g.fillText(s, x, y);
+}
+const ease = u => 1 - Math.pow(1 - u, 3), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function rrect(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+
+function view(sh, t) {       // source rect of the image for this shot at time t
+  const im = IMG[sh.img], u = clamp((t - sh.t0) / (sh.t1 - sh.t0), 0, 1), z = sh.z0 + (sh.z1 - sh.z0) * u;
+  const ar = W / CH, sh0 = im.height / z, sw = sh0 * ar;
+  const cx = clamp(sh.fx * im.width, sw / 2, im.width - sw / 2), cy = clamp(sh.fy * im.height, sh0 / 2, im.height - sh0 / 2);
+  return [im, cx - sw / 2, cy - sh0 / 2, sw, sh0];
+}
+function punch(sh, t) { const u = (t - sh.t0) / 0.22; return u < 1 ? 1 + 0.06 * (1 - ease(Math.max(0, u))) : 1; }
+function drawShot(sh, t, a) {
+  const [im, sx, sy, sw, shh] = view(sh, t), p = punch(sh, t);
+  g.save(); g.globalAlpha = a;
+  // blurred fill
+  g.filter = "blur(36px) brightness(.45) saturate(1.2)"; const bz = 1.25, bw = im.height * W / H;
+  g.drawImage(im, clamp(sh.fx * im.width - bw / 2, 0, im.width - bw), 0, bw, im.height, -W * (bz - 1) / 2, -H * (bz - 1) / 2, W * bz, H * bz);
+  g.filter = "none";
+  // card
+  g.save(); g.translate(W / 2, CY + CH / 2); g.scale(p, p); g.translate(-W / 2, -(CY + CH / 2));
+  g.shadowColor = "rgba(0,0,0,.6)"; g.shadowBlur = 40; g.fillStyle = "#000"; g.fillRect(0, CY, W, CH); g.shadowColor = "transparent";
+  g.beginPath(); g.rect(0, CY, W, CH); g.clip();
+  g.drawImage(im, sx, sy, sw, shh, 0, CY, W, CH);
+  g.restore(); g.restore();
+}
+function paper(w, h) {
+  g.fillStyle = "#f4e7c8"; g.beginPath(); g.moveTo(0, 6); for (let k = 0; k <= 12; k++) g.lineTo(w * k / 12, (k % 2) * 6); g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fill();
+  g.strokeStyle = "rgba(70,110,170,.25)"; g.lineWidth = 2; for (let ly = 44; ly < h - 6; ly += 44) { g.beginPath(); g.moveTo(0, ly); g.lineTo(w, ly); g.stroke(); }
+  g.strokeStyle = "rgba(200,40,30,.75)"; g.lineWidth = 3; g.beginPath(); g.moveTo(44, 0); g.lineTo(44, h); g.stroke();
+}
+function drawStamps(t) {
+  for (const s of ST) {
+    if (t < s.t || t > s.t1) continue;
+    const u = Math.min(1, (t - s.t) / 0.16), sc = 2.4 - 1.4 * ease(u), a = Math.min(1, u * 2, (s.t1 - t) / 0.2);
+    g.font = "800 118px B2"; const w = g.measureText(s.txt).width + 120, h = 190, y = CY + CH - 120;
+    g.save(); g.globalAlpha = a; g.translate(W / 2, y); g.rotate(-0.04); g.scale(sc, sc); g.translate(-w / 2, -h / 2);
+    g.shadowColor = "rgba(0,0,0,.55)"; g.shadowBlur = 30; g.shadowOffsetY = 12; paper(w, h); g.shadowColor = "transparent";
+    g.font = "800 118px B2"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = s.col; g.fillText(s.txt, w / 2 + 14, h / 2 + 12);
+    g.restore();
+  }
+}
+let CAP = [];
+function buildCaps() {
+  for (const L of TL.lines) {
+    const { words, ts } = wordTimes(L);
+    for (let i = 0; i < words.length; i += 3) {
+      const n = (words.length - i === 4) ? 2 : 3, ws = words.slice(i, i + n), tt = ts.slice(i, i + n);
+      CAP.push({ t0: tt[0], t1: i + n < words.length ? ts[i + n] : L.end + 0.2, ws, ts: tt }); if (n === 2) i -= 1;
+    }
+  }
+}
+function drawCaption(t) {
+  const c = CAP.find(c => t >= c.t0 && t < c.t1); if (!c) return;
+  g.font = "700 84px B2"; const sp = g.measureText(" ").width, wsz = c.ws.map(w => g.measureText(w).width), tw = wsz.reduce((a, b) => a + b, 0) + sp * (c.ws.length - 1);
+  const y = CY + CH + 95, sc = Math.min(1, W * .9 / tw); let x = W / 2 - tw / 2;
+  g.save(); g.translate(W / 2, y); g.scale(sc * (0.94 + 0.06 * Math.min(1, (t - c.t0) / 0.1)), sc); g.translate(-W / 2, -y);
+  c.ws.forEach((w, i) => { const on = t >= c.ts[i] && (i === c.ws.length - 1 || t < c.ts[i + 1]); txt(w, x, y, 84, on ? "#ffd34d" : "#fff", "left", 14); x += wsz[i] + sp; });
+  g.restore();
+}
+function drawTop(t) {
+  // hook (frame 1, held while lines 1-2 are spoken, still), then a small topic pill
+  const hookEnd = lineOf(2).end + 0.15;
+  if (t < hookEnd) {
+    g.font = "800 46px B2"; const pill = "आम का बाग़", pw = g.measureText(pill).width + 60;
+    g.fillStyle = "#ffd21f"; rrect(W / 2 - pw / 2, 40, pw, 72, 36); g.fill(); txt(pill, W / 2, 80, 46, "#111", "center", 0, "800");
+    txt("₹1.5 करोड़ लगाए", W / 2, 168, 92, "#ffffff", "center", 16, "800");
+    const k = 1 + 0.03 * Math.sin(t * 5);
+    g.save(); g.translate(W / 2, 262); g.scale(k, k);
+    g.font = "800 100px B2"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = 18; g.strokeStyle = "#b3130b"; g.strokeText("पेड़ पर सिर्फ़ बौर!", 0, 0);
+    g.fillStyle = "#ffd21f"; g.fillText("पेड़ पर सिर्फ़ बौर!", 0, 0); g.restore();
+  } else if (t < TL.voice_end) {
+    g.font = "800 44px B2"; const s = "₹1.5 करोड़ का आम का बाग़", w = g.measureText(s).width + 60;
+    g.fillStyle = "rgba(255,210,31,.95)"; rrect(W / 2 - w / 2, 196, w, 76, 38); g.fill(); txt(s, W / 2, 238, 44, "#111", "center", 0, "800");
+  }
+}
+function drawFull(t) {      // owner: "from start till end mention full video on channel"
+  if (t > TL.voice_end + 0.1) return;
+  g.font = "800 42px B2"; const s = "▶ पूरी वीडियो चैनल में", w = g.measureText(s).width + 56;
+  g.fillStyle = "#c4160c"; rrect(W / 2 - w / 2, 322, w, 66, 12); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 4; g.stroke();
+  txt(s, W / 2, 357, 42, "#fff", "center", 0, "800");
+}
+function drawEnd(t) {
+  const t0 = TL.voice_end + 0.1; if (t < t0) return;
+  const a = Math.min(1, (t - t0) / 0.3);
+  g.save(); g.globalAlpha = a; g.filter = "blur(40px)"; g.drawImage(g.canvas, 0, 0); g.filter = "none"; g.fillStyle = "rgba(10,6,2,.6)"; g.fillRect(0, 0, W, H);
+  const k = 2.2 - 1.2 * ease(Math.min(1, (t - t0) / 0.18));
+  g.translate(W / 2, 640); g.scale(k, k); g.translate(-W / 2, -640);
+  txt("₹90 लाख कमाए…", W / 2, 560, 96, "#ffffff", "center", 16, "800");
+  txt("हाथ में सिर्फ़ ₹2 लाख?", W / 2, 690, 96, "#ffd21f", "center", 16, "800");
+  g.restore();
+  if (t > t0 + 0.5) {
+    const b = Math.min(1, (t - t0 - 0.5) / 0.3); g.save(); g.globalAlpha = b;
+    g.font = "800 56px B2"; const s = "पूरी कहानी चैनल में देखिए", w = g.measureText(s).width + 80;
+    g.fillStyle = "#b3130b"; rrect(W / 2 - w / 2, 860, w, 104, 16); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 6; g.stroke();
+    txt(s, W / 2, 916, 56, "#fff", "center", 0, "800");
+    g.restore();
+  }
+}
+function flash(t) { let f = 0; for (const h of HITS) { const d = t - h; if (d >= 0 && d < 0.25) f = Math.max(f, 0.35 * (1 - d / 0.25)); } return f; }
+function shake(t) { let s = 0; for (const h of HITS) { const d = t - h; if (d >= 0 && d < 0.3) s = Math.max(s, 14 * (1 - d / 0.3)); } return s; }
+window.render = function (t) {
+  g.filter = "none"; g.globalAlpha = 1; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+  const s = shake(t); if (s) g.translate(Math.sin(t * 90) * s, Math.cos(t * 77) * s * 0.6);
+  const i = SHOTS.findIndex(x => t >= x.t0 && t < x.t1), sh = SHOTS[i < 0 ? SHOTS.length - 1 : i];
+  drawShot(sh, t, 1);
+  const pv = SHOTS[i - 1]; if (pv && t < sh.t0 + 0.12) drawShot(pv, t, 1 - (t - sh.t0) / 0.12);
+  if (sh.img === "a02" || sh.img === "a23") { const f = (Math.sin(t * 23) > .96 || Math.abs(t - sh.t0 - .3) < .05) ? .4 : 0; if (f) { g.fillStyle = `rgba(220,235,255,${f})`; g.fillRect(0, CY, W, CH); } }
+  const fl = flash(t); if (fl) { g.fillStyle = `rgba(255,230,180,${fl})`; g.fillRect(0, 0, W, H); }
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  drawTop(t); drawFull(t); drawStamps(t); if (t < TL.voice_end) drawCaption(t);
+  drawEnd(t);
+  g.save(); g.globalAlpha = .75; g.font = "600 28px B2"; g.fillStyle = "#f3e6c8"; g.textAlign = "center"; g.fillText("कहानी काल्पनिक · आँकड़े अनुमान", W / 2, CY + CH + 190); g.restore();
+};
+window.READY = (async () => {
+  TL = await (await fetch("voiceover/finance-aam-ka-baag-trailer/timeline.json")).json();
+  END = TL.voice_end + 3.4; window.DURATION = END;
+  const st = p => typeof p === "string" ? +p.slice(1) : (p === 1 ? 0 : lineOf(p).start - 0.05);
+  SHOTS = PLAN.map((p, k) => ({ img: p[0], t0: st(p[1]), fx: p[2], fy: p[3], z0: p[4], z1: p[5] }));
+  SHOTS.forEach((s, k) => s.t1 = k + 1 < SHOTS.length ? SHOTS[k + 1].t0 : END);
+  for (const [n, wi, tx, col] of STAMPS) { const L = lineOf(n), w = wordTimes(L); const t = w.ts[Math.min(wi, w.ts.length - 1)]; ST.push({ t, t1: L.end + 0.9, txt: tx, col }); HITS.push(t); }
+  ST.forEach((s, k) => { const nx = ST[k + 1]; if (nx && s.t1 > nx.t - 0.1) s.t1 = nx.t - 0.1; });
+  HITS.push(lineOf(3).start + 1.6);            // hail
+  window.HITS = HITS; window.CUTS = SHOTS.map(s => s.t0);
+  buildCaps();
+  await Promise.all([...new Set(SHOTS.map(s => s.img))].map(n => new Promise(ok => { const im = new Image(); im.onload = ok; im.src = `img/aam/${n}.jpg`; IMG[n] = im; })));
+  await document.fonts.load("700 40px B2"); await document.fonts.load("800 40px B2");
+})();
+</script></body></html>

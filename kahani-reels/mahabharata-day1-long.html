@@ -101,8 +101,21 @@ function inK(x, y) { if (x < KX0 || x > KX1) return false; const f = kFront(x), 
   const u = ((x - KX0) % 232 + 232) % 232; if (u < 15) return false; const r = f - y; if ((r > 86 && r < 100) || (r > 196 && r < 208)) return false; return true; }
 const VM = (() => { const c = document.createElement("canvas"); c.width = 2480; c.height = 900; const m = c.getContext("2d"); m.translate(700, -800); m.fillStyle = "#fff";
   const el = (x, y, rx, ry, r) => { m.beginPath(); m.ellipse(x, y, rx, ry, r, 0, 7); m.fill(); };
-  el(540, 1012, 64, 128, 0); el(540, 1288, 64, 128, 0); m.beginPath(); m.arc(540, 1150, 108, 0, 7); m.fill(); m.fillRect(290, 1126, 500, 48);
-  for (const s of [-1, 1]) { el(540 + s * 250, 1035, 262, 84, -s * 0.42); el(540 + s * 250, 1265, 262, 84, s * 0.42); }
+  // Vajra (Indra's thunderbolt): a round grip in the middle, a lotus bulb on each side of it, and at each end three prongs:
+  // a straight central prong and two side prongs that bow outwards and curve back in to meet it at the tip. The top tip points at the Kauravas.
+  const VC = 1290, VW = 330, VT = 455;
+  for (const e of [-1, 1]) { const Y = d => VC + e * d;
+    el(540, Y(125), 250, 76, 0); m.fillRect(540 - 92, Math.min(Y(0), Y(130)), 184, 130);
+    // the head: solid pointed bud (outer edge of the two side prongs) ...
+    m.globalCompositeOperation = "source-over"; m.beginPath(); m.moveTo(540 - 170, Y(140));
+    m.bezierCurveTo(540 - VW - 70, Y(185), 540 - VW + 10, Y(360), 540, Y(VT)); m.bezierCurveTo(540 + VW - 10, Y(360), 540 + VW + 70, Y(185), 540 + 170, Y(140)); m.closePath(); m.fill();
+    // ... split into three prongs by two thin seams that run from the base to just under the tip
+    m.globalCompositeOperation = "destination-out"; m.lineWidth = 30; m.lineCap = "round";
+    for (const s of [-1, 1]) { m.beginPath(); m.moveTo(540 + s * 58, Y(192)); m.bezierCurveTo(540 + s * 135, Y(252), 540 + s * 100, Y(347), 540 + s * 22, Y(410)); m.stroke(); }
+    // a notch on each side of the tip, so the side prongs read as curling in to the point
+    m.lineWidth = 22; for (const s of [-1, 1]) { m.beginPath(); m.moveTo(540 + s * 245, Y(398)); m.lineTo(540 + s * 96, Y(430)); m.stroke(); }
+    m.globalCompositeOperation = "source-over"; }
+  m.beginPath(); m.arc(540, VC, 150, 0, 7); m.fill();
   return m.getImageData(0, 0, 2480, 900).data; })();
 const inV = (x, y) => { const ix = Math.round(x + 700), iy = Math.round(y - 800); return ix >= 0 && iy >= 0 && ix < 2480 && iy < 900 && VM[(iy * 2480 + ix) * 4] > 128; };
 const PFR = []; for (let c = 0; c < 320; c++) { const x = c * 8 - 700; let y = 800; while (y < 1700 && !inV(x, y)) y += 3; PFR[c] = y; }
@@ -114,7 +127,7 @@ const SOL = [];
       wing: Math.abs(xx - 540) > 600 ? Math.sign(xx - 540) : 0, mix: Math.pow(rnd(), 0.7) }); }
     else if (inV(xx, yy)) { const d = yy - pFront(xx); SOL.push({ x: xx, y: yy, a: "P", grp: d < 60 ? 0 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.02, wing: 0, mix: Math.pow(rnd(), 0.7) }); } } }
 // Uttar's elephant division: grey, a little bigger, in the right upper lobe round Uttar
-const UHOME = [905, 1035];
+const UHOME = [848, 1012];
 for (const s of SOL) if (s.a === "P" && Math.hypot((s.x - UHOME[0]) / 1.5, s.y - UHOME[1]) < 46) { s.kal = 1; s.kw = 1 - 0.3 * Math.hypot((s.x - UHOME[0]) / 1.5, s.y - UHOME[1]) / 46; }
 // before the Vajra: the Pandavas stand in a loose rectangle; each soldier then walks to his place in the shape
 let PY0 = 1000;
@@ -124,14 +137,22 @@ let PY0 = 1000;
   for (let i = 0; i < n; i += 40) { const pa = P.slice(i, i + 40).sort((a, b) => a.y - b.y), ra = R.slice(i, i + 40).sort((a, b) => a[1] - b[1]);
     pa.forEach((s, k) => { s.rx = ra[k][0]; s.ry = ra[k][1]; const d = Math.hypot(s.x - s.rx, s.y - s.ry); s.md = 0.2 + rnd() * 1.6; s.mdur = 1.6 + d / 260; }); } }
 SOL.sort((p, q) => p.y - q.y);
+// Kaurava cavalry: the rear regiments at both ends of the main block ride round the outside of the field and hit the Pandava rear
+const CAV = { "-1": { n: 0, x: 0, y: 0 }, "1": { n: 0, x: 0, y: 0 } };
+for (const s of SOL) if (s.a === "K" && !s.wing && kFront(s.x) - s.y > 110 && (s.x < 300 || s.x > 780)) { s.cav = s.x < 540 ? -1 : 1; const c = CAV[s.cav]; c.n++; c.x += s.x; c.y += s.y; }
+for (const k in CAV) { CAV[k].x /= CAV[k].n; CAV[k].y /= CAV[k].n; }
 window.COUNTS = () => ["K", "P"].map(a => SOL.filter(s => s.a === a).length);
 
 // ---------- motion of the armies (story time st) ----------
-const KADV = 140, PADV = 150;
+const KADV = 140, PADV = 115;
 const mk = st => ease(seg(st, T.MARCH, T.COL)) ;
 function flapAt(st, times) { let v = 0; for (const t0 of times) { const u = st - t0; if (u < -0.55 || u > 0.35) continue; v += u < -0.15 ? -0.5 * ease((u + 0.55) / 0.4) : u < 0 ? -0.5 + 0.9 * Math.pow((u + 0.15) / 0.15, 2) : 0.4 * (1 - ease(u / 0.35)); } return v; }
 const retreat = st => ease(seg(st, T.RET, T.RET + 4.5)) * (1 - 0.15 * ease(seg(st, T.NIGHT, T.NIGHT + 3)));
 const night = st => ease(seg(st, T.NIGHT, T.NIGHT + 2.5));
+const wingTh = st => (1.1 * ease(seg(st, T.MARCH - 0.2, T.COL + 0.2)) + 0.07 * flapAt(st, [T.COL, T.STRIKE]) + 0.03 * Math.sin(st * 0.7) * ease(seg(st, T.COL + 2, T.COL + 5))) * (1 - 0.75 * retreat(st));
+// the slide-in lags the swing and the wing drops as it turns, so its inner corner never cuts through the centre block's front corner
+const wingDx = st => (ease(seg(st, T.MARCH + 1.6, T.COL + 0.4)) + 0.12 * bump(st, T.STRIKE - 0.3, T.STRIKE + 0.1, T.STRIKE + 0.7, T.STRIKE + 2.5)) * (1 - retreat(st));
+const wingDy = st => ease(seg(st, T.MARCH - 0.2, T.COL - 1.0)) * (1 - 0.75 * retreat(st));
 function wingAng(st) { const m = 0.32 * Math.sin(Math.PI * seg(st, T.MARCH - 0.2, T.COL - 0.5));
   return m + 0.42 * ease(seg(st, T.COL - 0.6, T.COL)) + 0.3 * flapAt(st, [T.COL, T.STRIKE, T.SLAM2]) + 0.2 * bump(st, T.STRIKE - 0.4, T.STRIKE, T.STRIKE + 0.4, T.STRIKE + 2.5)
     + 0.04 * Math.sin(st * 0.9) * ease(seg(st, T.COL + 3, T.COL + 6)) - 0.3 * retreat(st); }
@@ -144,9 +165,10 @@ const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), r
 const ASQ = 0.42, ASD = 950;
 function asmCol(a, x) { const K = a === "K", cw = K ? 232 : 125, ox = K ? KX0 : 40, nc = K ? 10 : 8, c = clamp(Math.floor((x - ox) / cw), -1, nc);
   const ord = Math.abs(c + 0.5 - nc / 2) / (nc / 2); return [ox + (c + 0.5) * cw, (K ? T.AS0 : T.ASP) + ord * (K ? 3.0 : 2.6) + ((c * 0.618) % 1) * 0.5]; }
+// columns ease into the march (u0 < 0.2 ramps up) so nothing starts with a sudden jump to full speed
 function assemble(x, y, a, st, hero) { if (st >= T.ASM1) return [x, y];
   const K = a === "K", [cx, ta0] = asmCol(a, x), ta = ta0, yf = K ? kFront(x) : PY0, d = Math.max(0, K ? yf - y : y - yf);
-  const u = seg(st, ta, ta + 6), e1 = 1 - Math.pow(1 - u, 2.2), e2 = ease(seg(st, ta + 3.8, ta + 6.6)), f = lerp(1 / ASQ, 1, e2), sq = lerp(ASQ, 1, e2);
+  const u0 = seg(st, ta, ta + 6), u = u0 < 0.2 ? u0 * u0 / 0.4 / 0.9 : (u0 - 0.1) / 0.9, e1 = 1 - Math.pow(1 - u, 2.2), e2 = ease(seg(st, ta + 3.8, ta + 6.6)), f = lerp(1 / ASQ, 1, e2), sq = lerp(ASQ, 1, e2);
   const off = ASD * (1 - e1) + Math.sin(st * 6.3 + x * 0.05 + y * 0.03) * 1.2 * (1 - e2);
   return [cx + (x - cx) * sq, K ? yf - d * f - off : yf + d * f + off]; }
 function solPos0(s, st) { let x = s.x, y = s.y;
@@ -155,25 +177,51 @@ function solPos0(s, st) { let x = s.x, y = s.y;
     if (s.kal) { const d = uttarDelta(st); x += d[0] * s.kw; y += d[1] * s.kw; }
     y += -PADV * mk(st) + 170 * retreat(st); }
   else { if (st < T.ASM1) [x, y] = assemble(x, y, "K", st, s.hero);
-    if (s.wing) { [x, y] = rot(x, y, 540 + s.wing * 600, 440, s.wing * wingAng(st)); const h = wingIn(st) * clamp((Math.abs(s.x - 540) - 600) / 320); x -= s.wing * 330 * h; y += 110 * h; }
+    if (s.wing) { [x, y] = rot(x, y, 540 + s.wing * 600, 600, s.wing * wingTh(st)); x -= s.wing * 345 * wingDx(st); y += 200 * wingDy(st); }
     y += KADV * mk(st) + 26 * press(st) * (0.6 + 0.4 * s.front) - 50 * retreat(st); }
   const w = warAmt(st); if (w > 0 && s.front > 0.3 && !s.kal && !s.hero) { const f = (s.front - 0.3) / 0.7 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + st * 0.35) * Math.sin(s.x * 0.007 - st * 0.2);
     y += (s.a === "K" ? 1 : -1) * (10 + 50 * Math.pow(s.mix, 1.4) * mz) * f; x += Math.sin(st * 2.4 + s.ph) * 1.3 * f; y += Math.cos(st * 2.1 + s.ph) * 1.3 * f; }
   // the whole of both armies engages: wings drive into the side-lobes, lobe tips turn out to meet them, rear ranks press in
   const ml = warAmt(st) * (0.55 + 0.45 * wear(st)); if (ml > 0 && !s.hero && !s.kal) { const q = Math.pow(s.mix, 1.3), wob = Math.sin(st * 0.5 + s.ph) * 0.12;
-    if (s.a === "K") { if (s.wing) { const inner = clamp(1 - (Math.abs(s.x - 540) - 600) / 520); x -= s.wing * ml * (25 + 85 * q) * (0.35 + 0.65 * inner) * (1 + wob); y += ml * (20 + 60 * q) * (0.4 + 0.6 * inner); }
+    if (s.a === "K") { if (s.wing) { const th = wingTh(st), A = ml * (12 + 55 * q) * (0.4 + 0.6 * s.front) * (1 + wob); x -= s.wing * Math.sin(th) * A; y += Math.cos(th) * A; }
       else y += ml * (1 - s.front) * (20 + 30 * q); }
     else { const dx = s.x - 540, side = Math.sign(dx), out = clamp((Math.abs(dx) - 260) / 300);
       if (out > 0) { x += side * ml * out * (15 + 65 * q) * (1 + wob); y -= ml * out * (10 + 40 * q) * (s.y < 1150 ? 1 : 0.6); }
       else y -= ml * (1 - s.front) * (15 + 25 * q); } }
+  // the whole mass heaves: slow waves of pushing and giving way run along both armies all through the fight
+  if (ml > 0 && !s.hero && !s.kal) { const sg = s.a === "K" ? 1 : -1, hv = Math.sin(s.x * 0.0055 - st * 0.55 + (s.a === "K" ? 0 : 1.3)) * Math.sin(s.x * 0.0021 + st * 0.23 + 0.8);
+    x += Math.sin(s.y * 0.004 + st * 0.4) * 4 * ml; y += sg * ml * hv * (9 + 16 * s.front);
+    const zx = s.wing ? s.y : s.x, su = Math.pow(Math.max(0, Math.sin(zx * 0.0075 - st * 0.75 + (s.a === "K" ? 0 : 2.2))), 4) * Math.pow(Math.max(0, Math.sin(st * 0.31 + zx * 0.0016 + (s.a === "K" ? 0 : 1.6))), 2), A = ml * su * (14 + 46 * s.front) * (0.5 + 0.5 * s.mix);
+    if (s.a === "K" && s.wing) { const th = wingTh(st); x -= s.wing * Math.sin(th) * A; y += Math.cos(th) * A; }
+    else if (s.a === "K") y += A;
+    else { const dx = s.x - 540, out = clamp((Math.abs(dx) - 260) / 300); x += Math.sign(dx) * out * A; y -= (1 - out) * A; } }
   // a whole day of fighting wears the formations down: regiments drift, lines go ragged, the fronts bend into each other
   const wd = wear(st); if (wd > 0 && !s.hero && !s.kal) { const fr = 0.3 + 0.7 * s.front, sg = s.a === "K" ? 1 : -1;
     const n1 = Math.sin(s.x * 0.011 + 1.3) * Math.cos(s.y * 0.017 + s.x * 0.003), n2 = Math.sin(s.y * 0.009 - s.x * 0.007 + 2.1), n3 = Math.sin(s.x * 0.004 + 0.7);
     const fr2 = 0.55 + 0.45 * s.front; x += wd * fr2 * (40 * n1 + 26 * (s.mix - 0.5) + 12 * Math.sin(s.ph * 3.1)); y += wd * fr2 * (32 * n2 + 22 * (((s.ph * 1.7) % 1) - 0.5)) + sg * wd * (0.3 + s.front) * (25 + 45 * Math.max(0, n3)); }
+  if (s.cav) { const [cx, cy] = cavAt(s.cav, st); if (cx !== null) { const k = cavK(st), ox = (s.x - CAV[s.cav].x) * 0.8, oy = (s.y - CAV[s.cav].y) * 0.8, eng = cavEng(st);
+      const sv = Math.pow(Math.max(0, Math.sin(st * 0.8 + s.ph * 0.3)), 3);   // charge, fall back, charge again
+      x = lerp(x, cx + ox + eng * Math.sin(st * 1.9 + s.ph) * 5, k); y = lerp(y, cy + oy + eng * Math.cos(st * 1.7 + s.ph) * 5 - eng * (10 + 45 * s.mix) * (0.5 + 0.8 * sv), k); } }
+  // the Pandava rear head turns round to meet the riders coming from behind
+  if (s.a === "P" && s.y > 1440 && !s.hero) { const e = cavEng(st), sd = Math.sign(s.x - 540) || 1, near = clamp((Math.abs(s.x - 540) - 40) / 200); if (e > 0) y += e * near * (8 + 30 * s.mix) * (0.7 + 0.5 * Math.pow(Math.max(0, Math.sin(st * 0.8 + 1.2)), 3)); }
   // after Yudhishthira stops the battle both armies leave their formations and walk back to camp to rest round the fires
   const ck = st > T.STOP ? ease(seg(st, T.STOP + 0.8 + s.ph * 0.36, T.STOP + 6.8 + s.ph * 0.36)) : 0;
   if (ck > 0 && !s.hero) { const c = campOf(s); x = lerp(x, c[0], ck); y = lerp(y, c[1], ck); }
   return [x, y]; }
+// squad centre path (world px, after the march): out round the far side of the wing, down the flank, in to the Vajra's rear head
+const CAVP = sd => { const X = x => 540 + sd * (x - 540); return [[X(1010), 390], [X(1360), 330], [X(1800), 620], [X(1880), 1250], [X(1620), 1830], [X(1040), 1900], [X(650), 1640]]; };
+const cavT = () => [T.COL + 2.6, T.COL + 13, T.RET - 12, T.RET - 2.5];
+const cavK = st => { const [a, b, c, d] = cavT(); return bump(st, a - 0.3, a + 0.8, d - 0.8, d + 0.3); };
+const cavEng = st => { const [a, b, c, d] = cavT(); return bump(st, b - 0.8, b + 0.8, c, c + 1.2); };
+function cavAt(sd, st) { const [a, b, c, d] = cavT(); if (st < a - 0.3 || st > d + 0.3) return [null, null]; const P = CAVP(sd), C = CAV[sd], home = [C.x, C.y + KADV];
+  const W = [home, ...P], u = st < c ? ease(seg(st, a, b)) : 1 - ease(seg(st, c, d)), f = u * (W.length - 1), i = Math.min(W.length - 2, Math.floor(f)), r = f - i;
+  const p0 = W[Math.max(0, i - 1)], p1 = W[i], p2 = W[i + 1], p3 = W[Math.min(W.length - 1, i + 2)], cr = (a0, a1, a2, a3) => 0.5 * (2 * a1 + (-a0 + a2) * r + (2 * a0 - 5 * a1 + 4 * a2 - a3) * r * r + (-a0 + 3 * a1 - 3 * a2 + a3) * r * r * r);
+  return [cr(p0[0], p1[0], p2[0], p3[0]), cr(p0[1], p1[1], p2[1], p3[1])]; }
+function cavDust(st) { const k = cavK(st); if (k <= 0) return; const [a, b, c, d] = cavT(), mv = Math.max(bump(st, a, a + 1, b - 1.2, b + 0.5), bump(st, c, c + 1, d - 1.2, d + 0.5)), eng = cavEng(st);
+  for (const sd of [-1, 1]) { const [cx, cy] = cavAt(sd, st); if (cx === null) continue;
+    for (let i = 0; i < 22; i++) { const [p, q, r] = ARW[(i * 5 + (sd > 0 ? 3 : 77)) % 160], [bx, by] = cavAt(sd, st - 0.2 - p * 1.8);
+      const xx = (bx ?? cx) + (q - 0.5) * 200, yy = (by ?? cy) + (r - 0.5) * 140, [sx, sy, kk] = PJ(xx, yy, 14 + r * 22), rr = (55 + r * 70) * kk, al = (0.42 * mv + 0.14 * eng) * (0.6 + 0.4 * Math.sin(st * 1.3 + i));
+      if (al < 0.01) continue; const gr = g.createRadialGradient(sx, sy, 0, sx, sy, rr); gr.addColorStop(0, `rgba(214,182,136,${al})`); gr.addColorStop(1, "rgba(214,182,136,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, rr, 0, 7); g.fill(); } } }
 const fireXY = i => { const [a, b] = ARW[i]; return i < 34 ? [-500 + a * 2100, 160 - b * 140] : [-500 + a * 2100, 1500 + b * 160]; };
 function campOf(s) { if (s.camp) return s.camp; const i0 = s.a === "K" ? 0 : 34, i1 = s.a === "K" ? 34 : 70; let best = [], x0 = s.x;
   for (let i = i0; i < i1; i++) best.push([Math.abs(fireXY(i)[0] - x0), i]); best.sort((p, q) => p[0] - q[0]);
@@ -198,16 +246,16 @@ function setupHeroes() {
     ["bhishma", "K", "chariot", "भीष्म", [540, 588], [-1, -1], 1.35], ["duryo", "K", "chariot", "दुर्योधन", [540, 380], [1, -1], 1.15], ["drona", "K", "chariot", "द्रोण", [380, 470], [-1, -1], 1.05],
     ["kripa", "K", "chariot", "कृपाचार्य", [700, 470], [1, -1]], ["kritav", "K", "chariot", "कृतवर्मा", [250, 520], [-1, -1]], ["shalya", "K", "chariot", "शल्य", [800, 560], [1, -1], 1.05],
     ["karna", "K", "chariot", "कर्ण", [1560, 140], [-1, 1], 1.1], ["yuyutsu", "K", "chariot", "युयुत्सु", [300, 420], [-1, -1]],
-    ["bhima", "P", "chariot", "भीम", [540, 905], [1, 1], 1.2], ["dhrishta", "P", "chariot", "धृष्टद्युम्न", [540, 1068], [1, 1]], ["arjuna", "P", "chariot", "अर्जुन · कृष्ण", [540, 1150], [-1, 1], 1.2],
-    ["yudhi", "P", "chariot", "युधिष्ठिर", [540, 1262], [1, 1], 1.1], ["abhi", "P", "chariot", "अभिमन्यु", [455, 1115], [-1, 1], 1.1], ["satyaki", "P", "chariot", "सात्यकि", [660, 1085], [1, 1]],
-    ["virata", "P", "chariot", "विराट", [930, 1185], [1, 1], 1.05], ["uttar", "P", "elephant", "उत्तर", UHOME, [1, 1], 1.1], ["shveta", "P", "chariot", "श्वेत", [1020, 1112], [1, 1], 1.1]];
+    ["bhima", "P", "chariot", "भीम", [540, 878], [1, 1], 1.2], ["dhrishta", "P", "chariot", "धृष्टद्युम्न", [540, 1068], [1, 1]], ["arjuna", "P", "chariot", "अर्जुन · कृष्ण", [540, 1290], [-1, 1], 1.2],
+    ["yudhi", "P", "chariot", "युधिष्ठिर", [540, 1445], [1, 1], 1.1], ["abhi", "P", "chariot", "अभिमन्यु", [455, 1115], [-1, 1], 1.1], ["satyaki", "P", "chariot", "सात्यकि", [660, 1085], [1, 1]],
+    ["virata", "P", "chariot", "विराट", [752, 1118], [1, 1], 1.05], ["uttar", "P", "elephant", "उत्तर", UHOME, [1, 1], 1.1], ["shveta", "P", "chariot", "श्वेत", [790, 965], [1, 1], 1.1]];
   const home = (a, p) => st => solPos0({ hero: 1, x: p[0], y: p[1], a, front: 0, wing: 0, mix: 0.5, ph: 0 }, st);
   for (const d of D) HB[d[0]] = { id: d[0], a: d[1], kind: d[2], nm: d[3], lab: d[5], big: d[6] || 1, home: home(d[1], d[4]) };
   const at = id => st => HB[id].at(st), off = (id, dx, dy) => st => { const p = HB[id].at(st); return [p[0] + dx, p[1] + dy]; };
   const fix = (x, y) => () => [x, y];
   // moves: [in0, in1, out0, out1, target(st)]  (later moves win)
   const MOVES = {
-    bhishma: [[T.R0, T.R0 + 12, 1e9, 1e9, st => path([[T.R0, 540, 735], [T.R0 + 3, 470, 860], [T.R0 + 7, 330, 955], [T.R0 + 10.5, 250, 1040], [T.R0 + 13.5, 335, 985]], st)],
+    bhishma: [[T.R0, T.R0 + 12, 1e9, 1e9, st => path([[T.R0, 540, 735], [T.R0 + 3, 455, 815], [T.R0 + 7, 335, 875], [T.R0 + 10.5, 285, 955], [T.R0 + 13.5, 375, 935]], st)],
       [T.BHV0, T.BHV1, 1e9, 1e9, off("shveta", -40, -120)], [T.JUMP - 0.15, T.JUMP + 0.25, T.RISE, T.RISE + 0.8, off("shveta", 25, -120)],
       [T.RET, T.RET + 4, T.SUNSET + 2, T.SUNSET + 6, st => { const p = HB.shveta.home(st); return [p[0] - 120, p[1] - 70]; }]],
     yudhi: [[T.YW0, T.YW1, T.YW2, T.YW3, off("bhishma", 0, 70)]],
@@ -248,6 +296,8 @@ function assignDeaths() {
   for (const s of SOL) { if (s.kal) { if (rnd() < 0.4) s.dieT = T.UDIE + 0.2 + rnd() * 3; continue; }
     for (const [a, x0, x1, t0, t1, ch, dep] of Z) { if (s.a !== a || s.x < x0 || s.x > x1) continue; const d = 1 - s.front; if (d > dep) continue;
       if (rnd() < ch * (1 - d / dep * 0.5)) { const dt = t0 + (d / dep) * (t1 - t0) * 0.85 + rnd() * 0.6; if (dt < s.dieT) s.dieT = dt; } } }
+  { const [, b, c] = cavT(); for (const s of SOL) { if (s.cav && rnd() < 0.16) s.dieT = Math.min(s.dieT, b + rnd() * (c - b));
+      if (s.a === "P" && !s.kal && s.y > 1440 && Math.abs(s.x - 540) > 120 && rnd() < 0.2) s.dieT = Math.min(s.dieT, b + 0.5 + rnd() * (c - b - 1)); } }
   // Bhishma's lane: the Pandava rows fall as his chariot passes, like crops before a sickle
   const P = []; for (let st = T.R0; st < E(46); st += 0.15) P.push([st, HB.bhishma.at(st)]);
   for (const s of SOL) { if (s.a !== "P" || s.kal) continue; const [x, y] = solPos0(s, T.R0 + 6); let best = 1e9, bt = 0; for (const [st, p] of P) { const d = Math.hypot(p[0] - x, p[1] - y); if (d < best) { best = d; bt = st; } }
@@ -357,7 +407,7 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(B(19) + 0.5, [540, 1110], 1.15, 0.64, 0), K(E(20), [540, 1130], 1.2, 0.66, 0), K(B(21) + 0.6, ["bhima", 0, 30], 2.2, 0.8, 0.15), K(B(22) + 0.3, ["dhrishta"], 2.2, 0.8, 0.1), K(B(23) + 0.5, ["arjuna"], 2.3, 0.84, -0.18),
     K(B(24) + 0.6, [540, 900], 1.3, 0.72, 0.15), K(T.YW1, ["yudhi", 0, 40], 1.7, 0.8, 0.25), K(T.YW3, ["yudhi", 0, -60], 1.5, 0.74, 0.1), K(B(27) + 0.5, ["yuyutsu", 0, 120], 1.45, 0.74, -0.2), K(E(27) + 0.5, ["yuyutsu", 0, 60], 1.45, 0.72, -0.15),
     K(B(28) + 0.8, [540, 820], 0.92, 0.62, 0), K(T.CON1 + 0.6, ["bhishma", 0, 90], 1.3, 1.32, 0.12), K(E(29), ["bhishma", 0, 70], 1.45, 1.36, 0.2), K(E(30), [540, 820], 1.05, 0.64, 0), K(T.MARCH, [540, 800], 0.98, 0.66, 0), K(T.COL + 0.2, [540, 790], 1.08, 0.86, 0.12),
-    K(B(33) + 0.5, [540, 800], 0.92, 0.74, 0.1), K(E(34), [540, 810], 0.95, 0.68, -0.05), K(B(36) + 0.5, [540, 800], 1.15, 0.66, 0), K(E(37), [500, 820], 1.15, 0.66, 0), K(E(40), [540, 820], 0.95, 0.62, 0),
+    K(B(33) + 0.6, [560, 1000], 0.74, 0.72, 0.06), K(E(34), [560, 1040], 0.72, 0.68, 0), K(E(35), [560, 1180], 0.7, 0.6, 0), K(B(36) + 0.5, [540, 800], 1.15, 0.66, 0), K(E(37), [500, 820], 1.15, 0.66, 0), K(B(38) + 0.6, [700, 1640], 2.1, 1.26, 0.18), K(E(39) - 0.4, [560, 1600], 2.35, 1.3, -0.08), K(E(40), [540, 820], 0.95, 0.62, 0),
     K(T.R0 + 0.5, ["bhishma", 0, 40], 1.6, 0.84, 0.22), K(E(43), ["bhishma", 0, 20], 1.75, 0.88, 0.32), K(E(46), ["bhishma", 40, 20], 1.55, 0.8, 0.18), K(T.ABH + 0.8, ["abhi", 0, -20], 2.0, 0.8, -0.1),
     K(B(49) + 0.8, ["abfight", 0, 20], 1.9, 0.82, -0.15), K(T.FLAGSHOT - 0.4, ["bhishma", 20, 10], 2.5, 0.88, -0.25), K(T.FLAG + 1.5, ["abfight"], 2.2, 0.84, -0.2), K(E(54), ["abfight", 0, 20], 1.7, 0.78, -0.1),
     K(T.RESC + 1.5, ["abhi", 0, 0], 1.6, 0.8, 0.05), K(E(57) + 0.3, [620, 900], 1.25, 0.7, 0), K(B(59) + 1, ["uttar", 0, -20], 1.6, 0.74, 0.1), K(E(61), ["uttar", 20, -40], 1.75, 0.78, 0.18),
@@ -367,7 +417,8 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(B(82) + 1.2, [470, 820], 1.55, 1.46, 0.5), K(E(82), [500, 840], 1.4, 1.42, 0.42), K(B(83) + 0.5, ["bhishma", 0, 30], 1.6, 0.74, 0.1), K(E(84), ["bhishma", 0, 30], 1.7, 0.76, 0.15), K(B(85) + 0.5, ["virata", -60, -40], 1.6, 0.76, 0),
     K(T.NIGHT + 1.5, [540, 1400], 1.9, 1.4, 0.05), K(E(87), [545, 1420], 2.1, 1.42, 0.1), K(B(88) + 0.6, [540, 1200], 1.05, 0.62, 0), K(E(88), [540, 1150], 1.0, 0.62, 0), K(B(89) + 0.8, [540, 900], 0.9, 0.6, 0), K(1e4, [540, 900], 0.9, 0.6, 0)]; }
 let CK = null;
-function camAt(t, st) { const c = clipAt(t);
+function camAt(t, st) { if (Q.get("topcam")) return [540, 900, 0.5, 0.35, 0];   // debug: whole field from above
+  const c = clipAt(t);
   if (c) { const u = seg(t, c[0], c[1]), f = focus([c[4]], st); return [f[0], f[1] + 20, c[5] * (1 + 0.06 * u), c[6], lerp(c[7], c[8], u)]; }
   if (!CK) CK = camKeys(); const K = CK; let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const a = K[i - 1], b = K[i], k = ease(seg(t, a[0], b[0]));
   const fa = focus(a[1], st), fb = focus(b[1], st);
@@ -422,10 +473,12 @@ function label(sx, sy, txt, col, side, dead, alpha) { g.save(); g.globalAlpha = 
 function outlineText(txt, x, y, font, fill, stroke, lw, align = "center") { g.font = font; g.textAlign = align; g.lineJoin = "round"; g.lineWidth = lw; g.strokeStyle = stroke; g.strokeText(txt, x, y); g.fillStyle = fill; g.fillText(txt, x, y); }
 // army name banners that ride over the marching columns while the armies come in
 function armyBanner(a, st, t) { const K = a === "K", t0 = K ? T.DAWN + 0.2 : T.ASP + 0.8, t1 = K ? WF(8, "चौबीस") - 0.3 : WF(9, "पंद्रह") - 0.3; if (t < t0 || t > t1) return;
-  const al = clamp((t - t0) / 0.5) * clamp((t1 - t) / 0.4), nc = K ? 10 : 8, cw = K ? 232 : 125, ox = K ? KX0 : 40; let n = 0, sx = 0, sy = 0;
-  for (let c = 0; c < nc; c++) { const x0 = ox + (c + 0.5) * cw, [x, y] = assemble(x0, K ? kFront(x0) : PY0, a, st, 0), [px, py] = PJ(x, K ? y - 330 : y, 70); if (px > 160 && px < 1760 && py > 150 && py < 940) { n++; sx += px; sy += py; } }
-  if (!n) { const [x, y] = assemble(540, K ? kFront(540) : PY0, a, st, 0); [sx, sy] = PJ(x, y, 70); n = 1; }
-  const x = clamp(sx / n, 240, 1680), y = clamp(sy / n - (K ? 40 : 120), 170, 880), col = ARMY[a].ui, txt = K ? "कौरव सेना" : "पांडव सेना", sub = K ? "दुर्योधन की ओर से" : "युधिष्ठिर की ओर से";
+  const al = clamp((t - t0) / 0.5) * clamp((t1 - t) / 0.4), nc = K ? 10 : 8, cw = K ? 232 : 125, ox = K ? KX0 : 40;
+  // anchor = the column head under the camera's focus point, blended between neighbouring columns: it moves as smoothly as the camera and the march
+  const head = c => { const x0 = ox + (c + 0.5) * cw; return assemble(x0, K ? kFront(x0) : PY0, a, st, 0); };
+  const ci = clamp((camAt(t, st)[0] - ox) / cw - 0.5, 0, nc - 1), c0 = Math.floor(ci), c1 = Math.min(nc - 1, c0 + 1), fr = ci - c0, h0 = head(c0), h1 = head(c1);
+  const wx = lerp(h0[0], h1[0], fr), wy = lerp(h0[1], h1[1], fr), [sx, sy] = PJ(wx, K ? wy - 330 : wy + 300, 70), n = 1;
+  const x = clamp(sx / n, 240, 1680), y = clamp(sy / n - 40, 170, 880), col = ARMY[a].ui, txt = K ? "कौरव सेना" : "पांडव सेना", sub = K ? "दुर्योधन की ओर से" : "युधिष्ठिर की ओर से";
   g.save(); g.globalAlpha = al; g.textAlign = "center"; g.font = '800 46px "Baloo 2"'; const w = Math.max(g.measureText(txt).width, 200) + 70, h = 92, bx = x - w / 2, by = y - h / 2;
   g.shadowColor = "rgba(0,0,0,0.6)"; g.shadowBlur = 18; g.fillStyle = "rgba(14,10,8,0.82)"; g.beginPath(); g.roundRect(bx, by, w, h, 10); g.fill(); g.shadowBlur = 0;
   g.fillStyle = col; g.fillRect(bx, by, 10, h); g.fillRect(bx + w - 10, by, 10, h); g.strokeStyle = "#e8c45a"; g.lineWidth = 2.5; g.beginPath(); g.roundRect(bx, by, w, h, 10); g.stroke();
@@ -435,9 +488,24 @@ function slam(txt, sub, x, y, t, t0, t1, col = "#ffd23a") { if (t < t0 - 0.05 ||
   g.save(); g.globalAlpha = al; g.translate(x, y); if (sub) outlineText(sub, 0, -78, '800 38px "Baloo 2"', "#fff", "#000", 9); g.scale(pop, pop); outlineText(txt, 0, 26, '800 118px "Baloo 2"', col, "#4a0a06", 16); g.restore(); }
 
 // ---------- effects on the battlefield (story time) ----------
-function arrowsFx(st) { const w = warAmt(st); g.lineCap = "round";
+// rear archer divisions loose big arcing volleys deep into the other army, one side then the other
+const VOLS = () => { if (VOLS.c) return VOLS.c; const v = []; let i = 0;
+  for (let t = T.COL + 4.5; t < T.RET - 2; t += 5.2, i++) { const Q = ARW[(i * 7) % 160]; v.push({ t, a: i & 1 ? "P" : "K", x: 540 + (Q[0] - 0.5) * 560, d: 90 + Q[1] * 140 }); } return (VOLS.c = v); };
+function volleysFx(st) { const FL = 1.7, ky = x => kFront(x) + KADV * mk(st), py = x => pFront(x) - PADV * mk(st);
+  for (const V of VOLS()) { const u0 = st - V.t; if (u0 < -0.1 || u0 > FL + 2) continue; const K = V.a === "K";
+    for (let i = 0; i < 150; i++) { const Q = ARW[i], R = ARW[(i * 3 + 11) % 160], lag = Q[4] * 1.0, u = (u0 - lag) / FL;
+      // archers stand in the rear of their own army; every arrow lands inside the other army (Vajra mask / Kaurava centre block)
+      const sx = K ? clamp(V.x + (Q[0] - 0.5) * 420, -20, 1100) : 540 + (Q[0] - 0.5) * 360, sy = K ? ky(sx) - 200 - Q[1] * 50 : 1290 + 60 + Q[1] * 120 - PADV * mk(st);
+      let tx = V.x + (R[0] - 0.5) * 420 + (Q[2] - 0.5) * 80, ty;
+      if (K) { let dd = V.d + (R[1] - 0.5) * 100; for (let j = 0; j < 8 && !inV(tx, pFront(tx) + dd); j++) { tx = lerp(tx, 540, 0.35); dd *= 0.9; } ty = py(tx) + dd; }
+      else { tx = clamp(tx, -20, 1100); ty = ky(tx) - clamp(V.d + (R[1] - 0.5) * 100, 30, 230); }
+      if (u > 0 && u < 1) { const AH = 200 + 60 * R[2], p0 = PJ(lerp(sx, tx, u), lerp(sy, ty, u), AH * 4 * u * (1 - u) + 6), u2 = Math.min(1, u + 0.03), p1 = PJ(lerp(sx, tx, u2), lerp(sy, ty, u2), AH * 4 * u2 * (1 - u2) + 6);
+        g.strokeStyle = K ? "rgba(60,20,12,.85)" : "rgba(10,40,36,.85)"; g.lineWidth = 1.6 * p0[2] + 0.4; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.stroke(); }
+      else if (u >= 1 && u < 1.6 && i % 3 === 0) { const [qx, qy, k] = PJ(tx, ty, 4), r = (10 + 22 * (u - 1)) * k, al = 0.35 * (1 - (u - 1) / 0.6);
+        const gr = g.createRadialGradient(qx, qy, 0, qx, qy, r); gr.addColorStop(0, `rgba(222,196,150,${al})`); gr.addColorStop(1, "rgba(222,196,150,0)"); g.fillStyle = gr; g.beginPath(); g.arc(qx, qy, r, 0, 7); g.fill(); } } } }
+function arrowsFx(st) { volleysFx(st); const w = warAmt(st); g.lineCap = "round";
   if (w > 0.05) { const n = Math.round(110 * w); for (let i = 0; i < n; i++) { const [a, b, c, d, e] = ARW[i]; const p = (st * (1.0 + c * 0.6) + d) % 1, up = e < 0.45, x0 = -300 + a * 1700, x1 = x0 + (b - 0.5) * 160;
-    const ky = kFront(x0) + KADV * mk(st) - 50 * retreat(st), py = pFront(x0) - PADV * mk(st) + 170 * retreat(st); if (py > 1600) continue;
+    if (pFront(x0) > 1600 || pFront(x1) > 1600) continue; const ky = kFront(x0) + KADV * mk(st) - 50 * retreat(st), py = pFront(x0) - PADV * mk(st) + 170 * retreat(st);
     streak(x0, up ? py + 10 : ky - 10, x1, up ? ky - 60 : py + 60, p, 70, up ? "rgba(190,255,240,.75)" : "rgba(255,228,190,.75)", 1.6); } }
   const volley = (A, Tt, t0, t1, n, sp, col, lw, arc = 90) => { if (st < t0 || st > t1) return; const w = clamp((st - t0) / 0.2) * clamp((t1 - st) / 0.3);
     for (let i = 0; i < n; i++) { const Q = ARW[i % ARW.length], a = Q[0], c = Q[2], d = Q[3]; const p = (st * (1.4 + c * 0.6) + d) % 1, an = a * Math.PI * 2;
@@ -498,7 +566,7 @@ function asmDust(st) { if (st < T.AS0 - 0.5 || st > T.ASM1) return;
       for (let i = 0; i < 9; i++) { const [p, q, r] = ARW[(c * 9 + i + (K ? 0 : 90)) % 160], yy = K ? yf - off - p * len : yf + off + p * len, xx = cx + (q - 0.5) * cw * lerp(ASQ, 1, e2) * 1.2;
         const [sx, sy, k] = PJ(xx, yy, 10 + r * 18), rr = (45 + r * 55) * k, al = 0.2 * mv * (0.6 + 0.4 * Math.sin(st * 1.5 + i + c));
         const gr = g.createRadialGradient(sx, sy, 0, sx, sy, rr); gr.addColorStop(0, `rgba(214,182,136,${al})`); gr.addColorStop(1, "rgba(214,182,136,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, rr, 0, 7); g.fill(); } } } }
-function dustFx(st) { asmDust(st); const w = warAmt(st), m = Math.max(0, 1 - Math.abs(st - T.COL - 0.2) / 1.0), mr = bump(st, T.MARCH, T.MARCH + 0.6, T.COL, T.COL + 1.5);
+function dustFx(st) { asmDust(st); cavDust(st); const w = warAmt(st), m = Math.max(0, 1 - Math.abs(st - T.COL - 0.2) / 1.0), mr = bump(st, T.MARCH, T.MARCH + 0.6, T.COL, T.COL + 1.5);
   if (mr > 0) for (let i = 0; i < 70; i++) { const [a, b, c, d] = ARW[i], kk = i & 1, xx = -400 + a * 1900, yy = kk ? kFront(xx) + KADV * mk(st) - 20 - b * 200 : pFront(xx) - PADV * mk(st) + 20 + b * 300;
     if (!kk && pFront(xx) > 1600) continue; const [sx, sy, k] = PJ(xx, yy, 12 + c * 20), r = (40 + c * 50) * k, al = 0.18 * mr * (0.6 + 0.4 * Math.sin(st * 1.7 + i));
     const gr = g.createRadialGradient(sx, sy, 0, sx, sy, r); gr.addColorStop(0, `rgba(214,182,136,${al})`); gr.addColorStop(1, "rgba(214,182,136,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill(); }
@@ -513,6 +581,20 @@ function campFx(st) { const n = night(st); if (n <= 0) return;
 // the Krauncha (crane) in gold lines over the Pandava half, beak toward the Kauravas
 const CRN = (() => { const R = [[0, -340], [10, -262], [24, -246], [17, -214], [14, -122], [42, -96], [140, -142], [262, -192], [362, -214], [330, -172], [352, -150], [300, -122], [322, -96], [250, -72], [266, -46], [182, -30], [118, -8], [62, 22], [42, 92], [74, 172], [30, 150], [0, 192]];
   return [...R, ...R.slice(1, -1).reverse().map(([x, y]) => [-x, y])]; })();
+// gold outline of the Vajra while it is named ("इंद्र के वज्र जैसा नुकीला" … "नोक पर भीम")
+const VJO = (() => { const VC = 1290, VW = 330, VT = 455, bz = (a, b, c, d, n) => Array.from({ length: n }, (_, i) => { const t = (i + 1) / n, u = 1 - t; return [u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0], u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1]]; });
+  const head = e => { const Y = d => VC + e * d, L = [540 - 170, Y(140)], R = [540 + 170, Y(140)];
+    return e < 0 ? [L, ...bz(L, [540 - VW - 70, Y(185)], [540 - VW + 10, Y(360)], [540, Y(VT)], 24), ...bz([540, Y(VT)], [540 + VW - 10, Y(360)], [540 + VW + 70, Y(185)], R, 24)]
+      : [R, ...bz(R, [540 + VW + 70, Y(185)], [540 + VW - 10, Y(360)], [540, Y(VT)], 24), ...bz([540, Y(VT)], [540 - VW + 10, Y(360)], [540 - VW - 70, Y(185)], L, 24)]; };
+  const out = [head(-1), head(1), Array.from({ length: 41 }, (_, i) => [540 + 150 * Math.cos(i * Math.PI / 20), VC + 150 * Math.sin(i * Math.PI / 20)])];
+  const seams = []; for (const e of [-1, 1]) for (const s of [-1, 1]) { const Y = d => VC + e * d; seams.push([[540 + s * 58, Y(192)], ...bz([540 + s * 58, Y(192)], [540 + s * 135, Y(252)], [540 + s * 100, Y(347)], [540 + s * 22, Y(410)], 14)]); }
+  return { out, seams }; })();
+function vajraLine(st) { const t0 = WF(20, "वज्र") - 0.2, k = ease(seg(st, t0, t0 + 2.2)), al = 1 - ease(seg(st, E(21) + 0.2, E(21) + 1.2)); if (k <= 0 || al <= 0 || st > T.MARCH) return;
+  const path = pts => { const P = new Path2D(); pts.forEach(([x, y], i) => { const [sx, sy] = PJ(x, y, 6); i ? P.lineTo(sx, sy) : P.moveTo(sx, sy); }); return P; };
+  g.save(); g.globalAlpha = al; g.lineJoin = "round"; g.lineCap = "round";
+  for (const [P, dl] of [...VJO.out.map(o => [path(o), 2600]), ...VJO.seams.map(sm => [path(sm), 900])]) { g.setLineDash([dl * k, 99999]);
+    for (const [lw, col, bl] of [[14, "rgba(255,190,60,.32)", 22], [6, "rgba(255,214,90,.95)", 10], [2.2, "#fff6d0", 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw; g.stroke(P); } }
+  g.restore(); }
 function krauncha(st) { const k = ease(seg(st, T.KRAUNCH, T.KRAUNCH + 2.4)), al = (1 - ease(seg(st, E(90) + 0.3, E(90) + 1.5))) * (1 - 0.65 * ease(seg(st, B(89) - 0.3, B(89) + 0.4))); if (k <= 0 || al <= 0) return;
   const P = new Path2D(); CRN.forEach(([x, y], i) => i ? P.lineTo(x, y) : P.moveTo(x, y)); P.closePath(); P.moveTo(8, -300); P.arc(0, -300, 8, 0, 7);
   const [ox, oy, ok] = PJ(540, 1190, 0); g.save(); g.globalAlpha = al; g.translate(ox, oy); g.scale(1.25 * ok, 1.25 * ok * SQ); g.lineJoin = "round"; g.lineCap = "round"; g.setLineDash([4200 * k, 99999]);
@@ -615,7 +697,7 @@ function render(t) {
     const [sx, sy, k] = PJ(x, y, 16); g.save(); g.globalAlpha = nt * (grey ? 0.7 : 1); if (grey) g.filter = "grayscale(1)"; g.translate(sx, sy); g.scale(k * 1.15, k * 1.15); token(0, 0, h, st, h.foot(st), grey); g.restore();
     if (h.id === "bhishma") palmFlag(sx, sy, k * 1.15, st);
     if (h.show(st) || (dead && st < h.dieT + 3)) labs.push([sx, sy, h, dead, nt]); }
-  arrowsFx(st); heroFx(st); krauncha(st);
+  arrowsFx(st); heroFx(st); krauncha(st); vajraLine(st);
   // Yudhishthira and Krishna as lights in the night camp
   { const n = bump(st, B(86) - 0.3, B(86) + 0.5, E(87) + 0.3, E(87) + 1.2); if (n > 0) for (const [x, nm, col] of [[505, "युधिष्ठिर", "110,240,220"], [585, "कृष्ण", "120,170,255"]]) { const [sx, sy, k] = PJ(x, 1450, 10);
     g.save(); g.translate(sx, sy); g.scale(k * 1.2, k * 1.2 * SQ); heroLight(0, 0, col, n, st, 1.1); g.restore(); const gr = g.createRadialGradient(sx, sy - 20 * k, 0, sx, sy - 20 * k, 40 * k); gr.addColorStop(0, `rgba(255,255,255,${n})`); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy - 20 * k, 40 * k, 0, 7); g.fill();
@@ -631,7 +713,7 @@ function render(t) {
   for (const f0 of [B(2) - 0.15, B(3) - 0.15, B(4) - 0.15, T.CUT, T.COL, T.FLAG, T.GHIT, T.BHIT]) { const f = 1 - (t - f0) / 0.3; if (t >= f0 && f > 0) { g.fillStyle = `rgba(255,214,150,${0.45 * f})`; g.fillRect(0, 0, W, H); } }
   hud(t, st);
 }
-window.render = render;
+window.render = render; window.DBG = { SOL, solPos0, storyT };   // for measuring formations from scripts
 window.SFX = () => ({ hits: [0.05, B(2) - 0.15, B(3) - 0.15, B(4) - 0.15, T.CUT, WF(8, "चौबीस"), WF(9, "पंद्रह"), T.COL, T.STRIKE, T.SLAM2, T.FLAG, T.HORSES, T.UDIE, T.GHIT, T.BHIT], dur: TL.duration });
 window.READY = Promise.all([READY_TL, document.fonts.ready, document.fonts.load('800 30px "Baloo 2"')]).then(() => { initTimes(); setupHeroes(); buildGround(); buildGL(); assignDeaths(); render(0); });
 if (!navigator.webdriver) READY.then(() => { const t0 = performance.now() - (+(Q.get("t") || 0)) * 1000; const loop = () => { render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; loop(); });
