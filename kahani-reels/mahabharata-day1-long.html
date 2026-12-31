@@ -699,7 +699,7 @@ function render(t) {
   // ?clean=2 also hides the hero tokens (thumbnail shots)
   // ?glow=a,b (thumbnail shots): a big stepped light at these heroes' places, no token
   if (Q.get("glow")) for (const id of Q.get("glow").split(",")) { const h = HB[id]; if (!h) continue; const [x, y] = h.at(st), [gx, gy, gk] = PJ(x, y, 1);
-    g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "K" ? "255,150,110" : "120,245,225", 1, st, 1.7); g.restore(); }
+    g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "K" ? "255,196,120" : "120,245,225", h.a === "K" ? 1.65 : 1, st, 1.7); g.restore(); }
   const HF = Q.get("heroes") ? Q.get("heroes").split(",") : null;   // ?heroes=a,b: only these tokens, always labelled (thumbnail shots)
   for (const h of HEROES) { if (!h.vis(st) || nt <= 0.02 || (Q.get("clean") === "2" && !HF) || (HF && !HF.includes(h.id))) continue; const dead = st >= h.dieT, [x, y] = h.at(Math.min(st, h.dieT + 0.3)); const grey = dead || h.id === "karna";
     const lit = dead ? 0 : (+h.show(st - 0.3) + +h.show(st) + +h.show(st + 0.3)) / 3;
