@@ -1,0 +1,319 @@
+# Mahabharata Day 7 (3D war-camera, built on the Day 6 page): Bhishma's Mandala (a round array: an outer ring, a hub and
+# spokes, with elephant groups on the ring, each with seven chariots) vs the Pandava Vajra (Indra's thunderbolt: a long
+# central prong, two curved side prongs, a round grip). The ring turns slowly as it marches; the Vajra's tip drives into
+# it at 2.6 s and the side prongs slam into the ring's flanks on "टकराया" and stay there. Then: Arjuna's arrow storm,
+# Satyaki burns Alambusha's illusion with Indra's weapon, Iravan beats Vinda and Anuvinda, Drona kills Shankha (Virata
+# reaches him), Nakula-Sahadeva knock out their uncle Shalya, Kripa and Chekitana both faint; teaser for Day 8 (Arjuna).
+# Run from kahani-reels/: python3 tools/mk_mahabharata_day7_3d.py   (needs mahabharata-day6-3d.html)
+s = open("mahabharata-day6-3d.html").read()
+def R(a, b, n=1):
+    global s
+    c = s.count(a); assert c == n, (a[:90], c); s = s.replace(a, b)
+def RB(start, end, new):
+    global s
+    i = s.index(start); j = s.index(end, i); s = s[:i] + new + s[j:]
+
+R("Mahabharata Day 6 (Makara vs Krauncha)", "Mahabharata Day 7 (Mandala vs Vajra)")
+R('<div id="day">छठा दिन</div>', '<div id="day">सातवाँ दिन</div>')
+R('<div id="dn">दिन 6 / 18</div>', '<div id="dn">दिन 7 / 18</div>')
+R('<div class="num" id="nk">21,50,500</div>', '<div class="num" id="nk">21,02,700</div>')
+R('<div class="num" id="np">13,71,900</div>', '<div class="num" id="np">13,42,300</div>')
+R("fmtIN(2150500 - lk - yv)", "fmtIN(2102700 - lk - yv)"); R("fmtIN(1371900 - lp + yv)", "fmtIN(1342300 - lp + yv)")
+RB("const TITLES = [", "const CON = ", '''const TITLES = ["भीष्म का मंडल व्यूह", "पांडवों का वज्र व्यूह", "वज्र vs मंडल", "अर्जुन की बाण वर्षा", "सात्यकि vs अलंबुष",
+  "इरावान vs विंद-अनुविंद", "द्रोण vs शंख", "नकुल-सहदेव vs मामा शल्य", "कृपाचार्य vs चेकितान", "कल · आठवाँ दिन"];
+''')
+R('fetch(Q.get("vo") || "voiceover/day6-3d/day6-timeline.json")', 'fetch(Q.get("vo") || "voiceover/day7-3d/day7-timeline.json")')
+R('fetch("voiceover/day6-3d/day6-timeline.json")', 'fetch("voiceover/day7-3d/day7-timeline.json")')
+
+# ---- formations
+RB("const VY = true;", "window.COUNTS", r'''const VY = true;
+const MC = [540, 500], MRO = 272, MRI = 210, MR2O = 168, MR2I = 118, ERR = 241;   // Mandala: outer ring, middle ring, hub; elephants on the outer ring
+const ELEA = Array.from({ length: 8 }, (_, i) => i / 8 * Math.PI * 2 + Math.PI / 8);   // elephant groups round the ring
+let KFR = [], PFR = [];
+const KWAVE = x => KFR[clamp((x + 40) >> 3, 0, 150)] || 740;
+{ SOL.length = 0;
+  const wmask = draw => { const c = document.createElement("canvas"); c.width = 1200; c.height = 1200; const m = c.getContext("2d"); m.translate(60, -200); m.fillStyle = "#fff"; m.strokeStyle = "#fff"; m.lineJoin = "round"; draw(m); return m.getImageData(0, 0, 1200, 1200).data; };
+  const inW = (M, x, y) => { const ix = Math.round(x + 60), iy = Math.round(y - 200); return ix >= 0 && iy >= 0 && ix < 1200 && iy < 1200 && M[(iy * 1200 + ix) * 4] > 128; };
+  const poly = (m, P, mir) => { m.beginPath(); P.forEach(([x, y], i) => { const X = mir ? 1080 - x : x; i ? m.lineTo(X, y) : m.moveTo(X, y); }); m.closePath(); m.fill(); };
+  // Mandala: ring + hub + 6 spokes
+  const MK = wmask(m => { const ann = (a, b) => { m.beginPath(); m.arc(MC[0], MC[1], a, 0, 7); m.arc(MC[0], MC[1], b, 0, 7, true); m.fill(); };
+    ann(MRO, MRI); ann(MR2O, MR2I); m.beginPath(); m.arc(MC[0], MC[1], 58, 0, 7); m.fill(); m.strokeStyle = "#fff";
+    m.lineWidth = 26; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; m.beginPath(); m.moveTo(MC[0] + Math.cos(a) * 52, MC[1] + Math.sin(a) * 52); m.lineTo(MC[0] + Math.cos(a) * (MR2I + 4), MC[1] + Math.sin(a) * (MR2I + 4)); m.stroke(); }
+    m.lineWidth = 20; for (let i = 0; i < 12; i++) { const a = (i + 0.5) / 12 * Math.PI * 2; m.beginPath(); m.moveTo(MC[0] + Math.cos(a) * (MR2O - 4), MC[1] + Math.sin(a) * (MR2O - 4)); m.lineTo(MC[0] + Math.cos(a) * (MRI + 4), MC[1] + Math.sin(a) * (MRI + 4)); m.stroke(); } });
+  // Vajra (tip up): central prong, two curved side prongs, upper head, grip, lower head with small prongs
+  // a real vajra: each head is a closed bud of curved prongs that bulge out and meet at the central spike
+  const prong = (sd, bx, by, tx, ty, bulge, w0) => { const C = u => [bx + (tx - bx) * u + sd * bulge * Math.pow(Math.sin(Math.PI * u), 0.9), by + (ty - by) * u], L = [], Rr = [];
+    for (let u = 0; u <= 1.0001; u += 0.04) { const [cx, cy] = C(u), [ax2, ay2] = C(Math.min(1, u + 0.01)), [bx2, by2] = C(Math.max(0, u - 0.01)), dx = ax2 - bx2, dy = ay2 - by2, n = Math.hypot(dx, dy) || 1, w = w0 * (1 - 0.4 * u) / 2;
+      L.push([cx - dy / n * w, cy + dx / n * w]); Rr.push([cx + dy / n * w, cy - dx / n * w]); } return L.concat(Rr.reverse()); };
+  const MP = wmask(m => { poly(m, [[540, 776], [566, 860], [562, 988], [518, 988], [514, 860]]);
+    for (const sd of [-1, 1]) { poly(m, prong(sd, 540 + sd * 64, 982, 540 + sd * 12, 796, 96, 46)); poly(m, prong(sd, 540 + sd * 46, 1128, 540 + sd * 8, 1236, 52, 32)); }
+    m.beginPath(); m.ellipse(540, 990, 96, 30, 0, 0, 7); m.fill(); poly(m, [[514, 1010], [566, 1010], [566, 1112], [514, 1112]]);
+    m.beginPath(); m.ellipse(540, 1061, 48, 36, 0, 0, 7); m.fill(); m.beginPath(); m.ellipse(540, 1124, 80, 26, 0, 0, 7); m.fill();
+    poly(m, [[540, 1246], [555, 1190], [552, 1135], [528, 1135], [525, 1190]]); });
+  const kE = x => { let y = 900; while (y > 200 && !inW(MK, x, y)) y -= 3; return y; }, pE = x => { let y = 700; while (y < 1260 && !inW(MP, x, y)) y += 3; return y; };
+  for (let c = 0; c <= 150; c++) { const x = c * 8 - 40; KFR[c] = kE(x); PFR[c] = pE(x); }
+  let r = 0; for (let y = 230; y < 1250; y += STEP * 0.87, r++) for (let x = -40 + (r & 1 ? STEP / 2 : 0); x < 1120; x += STEP) { const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2;
+    if (inW(MK, xx, yy)) { const dc = Math.hypot(xx - MC[0], yy - MC[1]), an = Math.atan2(yy - MC[1], xx - MC[0]), onRing = dc > MRI - 4, seg30 = Math.abs(((an / (Math.PI / 6)) % 1 + 1) % 1 - 0.5) > 0.42;
+      const kal = onRing && ELEA.some(a => Math.hypot(xx - (MC[0] + Math.cos(a) * ERR), yy - (MC[1] + Math.sin(a) * ERR)) < 24) ? 1 : 0;
+      const d = KFR[clamp((xx + 40) >> 3, 0, 150)] - yy;
+      SOL.push({ sc: dc < 26 || (onRing && (seg30 || Math.abs(dc - ERR) < 5) && !kal) || (dc > MR2I && dc < MR2O && Math.abs(dc - (MR2I + MR2O) / 2) < 5) ? 2 : 0, x: xx, y: yy, a: "K", grp: d < 50 ? 0 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < (onRing ? 0.06 : 0.03), wing: 0, cw: 0, kal, dc, an, mix: Math.pow(rnd(), 0.7) }); }
+    else if (inW(MP, xx, yy)) { const d = yy - PFR[clamp((xx + 40) >> 3, 0, 150)], ax = Math.abs(xx - 540);
+      const pw = yy < 972 && ax > 30 ? Math.sign(xx - 540) : 0;   // side prongs (the Vajra's "wings")
+      SOL.push({ sc: ax < 9 && yy < 1230 ? 2 : (yy > 1015 && yy < 1115 && ax < 34) ? 1 : 0, x: xx, y: yy, a: "P", grp: d < 50 ? 0 : yy > 1120 ? 2 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, wing: 0, pw, mix: Math.pow(rnd(), 0.7) }); } } }
+''')
+R("for (const s of SOL) { s.mix = rnd();", "for (const s of SOL) { s.mix = s.mix ?? rnd();")
+
+# ---- motion over the day
+RB("const KF0 = () =>", "function assignDeaths()", r'''const KF0 = () => 750, PF0 = () => 790;
+const MEET = 2.6;
+const STRIKE = () => WD(2, 7);                         // "टकराया": the side prongs slam into the ring's flanks
+const ARJ0 = () => WD(3, 2), ARJ = () => WD(3, 9);     // Arjuna's arrow storm; "बिखर"
+const MAYA0 = () => WD(4, 1), INDRA = () => WD(4, 7), BURN = () => WD(4, 10);
+const IRA0 = () => B(5), IRA = () => WD(5, 8);
+const DRO0 = () => WD(6, 1), SHANKHA = () => WD(6, 8), PITA = () => WD(6, 10);
+const SHA0 = () => WD(7, 3), SHALYA = () => WD(7, 11);
+const KC0 = () => B(8), KC = () => WD(8, 5);
+const HIT = SHANKHA, FAINT = () => 1e9, WAKE = () => 1e9, BREAK = () => 1e9, JUMP0 = () => 1e9, JUMP = () => 1e9;
+const SNAP = HIT, HIT_GADA = () => 1e9, GLAND = () => 1e9, FLEE = () => 1e9, HIT_BH = () => 1e9, BURST = () => 1e9, KILL = () => 1e9;
+const HIT_SATYAKI = () => 1e9, PUSH = () => 1e9, STORM = () => 1e9, RATHI = () => 1e9, PULL = () => 1e9, VOLLEY = () => 1e9, SON = () => 1e9;
+const LUNGES = () => [MEET];
+const FLAPS = () => [MEET, STRIKE()];
+function flap(t) { let v = 0; for (const T of FLAPS()) { const u = t - T; if (u < -0.6 || u > 0.3) continue;
+    v += u < -0.15 ? -0.6 * ease((u + 0.6) / 0.45) : u < 0 ? -0.6 + 0.9 * Math.pow((u + 0.15) / 0.15, 2) : 0.3 * (1 - ease(u / 0.3)); } return v; }
+const MST = 130, mk = t => 1 - Math.pow(1 - seg(t, 0, MEET), 2);
+function advP(t) { return 40 * mk(t) + 30 * ease(seg(t, STRIKE() - 0.2, STRIKE() + 3.5)); }
+function advK(t) { return 45 * mk(t) + 40 * ease(seg(t, STRIKE() - 0.2, STRIKE() + 3.5)); }
+function retreat(t) { return 0; }
+function warAmt(t) { if (CV) return 0; return ease(seg(t, MEET - 0.6, MEET + 0.4)) * (1 - 0.7 * ease(seg(t, B(9), B(9) + 2.2))); }
+function flee(t) { return 0; }
+function backK(t) { return 0; }
+function front(x, t) { return 10 * Math.sin(t * 0.45 + x * 0.0045) * warAmt(t); }
+const bulge = front;
+function reinf(t) { return ease(seg(t, MEET, B(3))) * (1 - 0.6 * ease(seg(t, B(9), E(9)))); }
+function pincer(t) { return 0; }
+// the Mandala turns while it marches and stops when the Vajra hits it
+function spin(t) { return CV ? 0 : 0.34 * (1 - Math.pow(1 - seg(t, 0, MEET + 0.2), 2)); }
+// the Vajra's side prongs: open while marching, close a little at the collision, slam into the ring on "टकराया", then stay locked
+function wings(t) { if (CV) return 0; if (CVB && Q.has("cvw")) return +Q.get("cvw"); return Math.sin(Math.PI * clamp((t - 0.25) / (MEET - 0.75))) ** 1.4; }   // owner: open once while marching, back to the pointed bud before the hit
+const SGN = +(Q.get("sgn") || 1);
+function wingHit(t) { if (CV) return 0; return ease(seg(t, STRIKE() - 0.25, STRIKE() + 0.35)); }
+function chomp(t) { return 0; }
+function jaw(t) { return 0; }
+function wingPt(sd, t) { return solPos({ hero: 1, x: 540 + sd * 120, y: 880, a: "P", grp: 1, front: 0.5, ph: 0, pw: sd, mix: 0.5 }, t); }
+let BSF = null, WCN = {};
+function press(t) { return ease(seg(t, CON(), CON() + 2.4)); }
+const VV = Q.get("v") || "b", ENH = VV === "a" || VV === "b", SLOWV = VV === "b", DIMV = VV === "b";
+let ARC = { t: -1, a: [] }, ARENAS = () => [];
+function arenasAt(t) { if (ARC.t === t) return ARC.a; const a = [];
+  for (const [pos, t0, t1, t2, t3, R] of ARENAS()) { const k = ease(seg(t, t0, t1)) * (1 - ease(seg(t, t2, t3))); if (k <= 0) continue; const [x, y] = pos(t); a.push([x, y - 20, R * k]); }
+  ARC = { t, a }; return a; }
+const GHC = [600, 830];
+function solPos(s, t) { let [x, y] = solPos0(s, t); if (!ENH || s.hero || CV) return [x, y];
+  for (const [cx, cy, R] of arenasAt(t)) { const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) + 1e-6; if (d < R * 1.6) { const nd = d + R * Math.pow(1 - d / (R * 1.6), 1.3) * 1.0; x = cx + dx / d * nd; y = cy + dy / d * nd; } }
+  return [x, y]; }
+const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), rx = x - px, ry = y - py; return [px + rx * c - ry * sn, py + rx * sn + ry * c]; };
+function solPos0(s, t) { let x = s.x, y = s.y; const w = warAmt(t);
+  if (s.a === "K") { { const dc = Math.hypot(x - MC[0], y - MC[1]); [x, y] = rot(x, y, MC[0], MC[1], dc > MRI - 6 ? spin(t) : -1.4 * spin(t)); }   // outer ring and inner wheel turn opposite ways
+    // after the strike the lower ring wraps round the Vajra's tip
+    const lo = clamp((y - MC[1] - 60) / 160) * clamp(1 - Math.abs(x - 540) / 210); y += 26 * lo * ease(seg(t, STRIKE() - 0.1, STRIKE() + 1.2)) * (1 - ease(seg(t, B(9), E(9))));
+    y += advK(t) - MST * (1 - mk(t)) + front(s.x, t) * (0.75 + 0.25 * s.front) + 18 * press(t) * (0.6 + 0.4 * s.front) + 40 * (1 - s.front) * reinf(t); }
+  else { if (s.pw) { const k = wings(t), bb = clamp((Math.abs(s.x - 540) - 50) / 160); [x, y] = rot(x, y, 540 + s.pw * 60, 985, SGN * s.pw * 0.42 * k * clamp((985 - s.y) / 190));
+      const h = wingHit(t) * clamp((985 - s.y) / 190) * (0.35 + 0.65 * (s.mix || 0)); y -= 30 * h; }   // the prong tips drive into the ring's flanks
+    if (s.y < 860 && Math.abs(s.x - 540) < 50) y -= 16 * ease(seg(t, MEET - 0.5, MEET + 0.3)) * (1 - ease(seg(t, B(9), E(9))));   // the tip stabs forward
+    y += -advP(t) + MST * (1 - mk(t)) - 40 * (1 - s.front) * reinf(t); }
+  if (w > 0 && s.front > 0.3) { const f = (s.front - 0.3) / 0.7 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + t * 0.35) * Math.sin(s.x * 0.007 - t * 0.2);
+    y += (s.a === "K" ? 1 : -1) * (8 + 34 * Math.pow(s.mix || 0, 1.4) * mz) * f * (Math.abs(s.x - 540) < 120 ? 0.4 : 1); x += Math.sin(t * 2.4 + s.ph) * 1.3 * f; y += Math.cos(t * 2.1 + s.ph) * 1.3 * f; }
+  return [x, y]; }
+let FPT = null;
+function faintK(s, t) { return 0; }
+''')
+RB("function assignDeaths()", "// heroes: path keys", r'''function assignDeaths() {
+  const Z = [["K", 0, 1080, ARJ0() + 0.2, E(3), 0.42, 0.55],                                                   // Arjuna's arrow storm on the ring's front
+    ["K", 280, 460, STRIKE() - 0.1, E(6), 0.4, 0.6], ["K", 620, 800, STRIKE() - 0.1, E(6), 0.4, 0.6],          // the prongs on the ring's flanks
+    ["P", 300, 470, STRIKE(), E(8), 0.3, 0.5], ["P", 610, 780, STRIKE(), E(8), 0.3, 0.5],
+    ["P", 480, 600, MEET + 0.2, E(5), 0.4, 0.55],                                                              // the tip in the ring
+    ["K", 0, 1080, MEET + 0.2, E(8), 0.12, 0.4], ["P", 0, 1080, MEET + 0.2, E(8), 0.12, 0.4]];
+  for (const s of SOL) { if (s.grp === 2 || s.kal) continue;
+    for (const [a, x0, x1, t0, t1, ch, dep] of Z) { if (s.a !== a || s.x < x0 || s.x > x1) continue; const d = 1 - s.front; if (d > dep) continue;
+      if (rnd() < ch * (1 - d / dep * 0.5)) { const dt = t0 + (d / dep) * (t1 - t0) * 0.85 + rnd() * 0.6; if (dt < s.dieT) s.dieT = dt; } } } }
+function losses(t) { const k = ease(seg(t, MEET, E(8) + 0.5)); return [Math.round(lerp(0, 41200, Math.pow(k, 1.1)) / 10) * 10, Math.round(lerp(0, 26500, Math.pow(k, 0.9)) / 10) * 10]; }
+
+''')
+# ---- heroes
+RB("let HEROES = [];", "// Kalinga elephant herd", r'''let HEROES = [];
+function setupHeroes() {
+  const hk = (a, p) => t => solPos({ hero: 1, x: p[0], y: p[1], a, grp: 1, front: 0, ph: 0, wing: 0, mix: 0.5 }, t);
+  const D = [ // id, army, kind, name, place, label side, size, roster
+    ["bhishma", "K", "chariot", "भीष्म", [540, 500], [1, -1], 1.25, 1],
+    ["drona", "K", "chariot", "द्रोण", [470, 440], [-1, -1], 1.05],
+    ["alamb", "K", "chariot", "अलंबुष", [330, 600], [-1, -1]],
+    ["vinda", "K", "chariot", "विंद", [770, 590], [1, -1]],
+    ["anuvinda", "K", "chariot", "अनुविंद", [730, 660], [1, 1]],
+    ["shalya", "K", "chariot", "शल्य", [380, 690], [-1, -1], 1.05],
+    ["kripa", "K", "chariot", "कृपाचार्य", [690, 700], [1, -1]],
+    ["arjuna", "P", "chariot", "अर्जुन", [540, 1065], [1, 1], 1.15, 1],
+    ["yudhi", "P", "chariot", "युधिष्ठिर", [540, 1150], [1, 1], 1, 1],
+    ["satyaki", "P", "chariot", "सात्यकि", [400, 900], [-1, 1]],
+    ["iravan", "P", "chariot", "इरावान", [680, 900], [1, 1]],
+    ["shankha", "P", "chariot", "शंख", [565, 880], [1, 1]],
+    ["virata", "P", "chariot", "विराट", [500, 975], [-1, 1]],
+    ["nakula", "P", "chariot", "नकुल", [430, 975], [-1, 1]],
+    ["sahadeva", "P", "chariot", "सहदेव", [470, 1010], [-1, 1]],
+    ["chekitana", "P", "chariot", "चेकितान", [640, 985], [1, 1]]];
+  const F = {}; for (const d of D) F[d[0]] = hk(d[1], d[4]);
+  // a duel: both heroes ride out to a spot between them (on open sand), then back
+  const mid = (a, b, f = 0.5) => t => { const p = F[a](t), q = F[b](t); return [lerp(p[0], q[0], f), lerp(p[1], q[1], f)]; };
+  const go = (id, M, t0, t1, t2, t3, dx, dy) => t => { const p = F[id](t), m = M(t), o = ease(seg(t, t0(), t1())) * (1 - ease(seg(t, t2(), t3()))); return [lerp(p[0], m[0] + dx, o), lerp(p[1], m[1] + dy, o)]; };
+  const MS = mid("alamb", "satyaki"), MI = mid("vinda", "iravan"), MD = mid("drona", "shankha", 0.62), MN = mid("shalya", "nakula"), MKC = mid("kripa", "chekitana");
+  const c = x => () => x;
+  const MOVE = {
+    alamb: go("alamb", MS, () => B(4) - 0.4, () => WD(4, 3), () => BURN(), () => BURN() + 0.9, -10, -48),
+    satyaki: go("satyaki", MS, () => B(4) - 0.4, () => WD(4, 3), () => E(4) + 0.4, () => E(4) + 1.4, 10, 48),
+    vinda: go("vinda", MI, () => B(5) - 0.4, () => WD(5, 3), () => IRA(), () => IRA() + 0.9, 30, -46),
+    anuvinda: go("anuvinda", MI, () => B(5) - 0.4, () => WD(5, 5), () => IRA(), () => IRA() + 0.9, -34, -40),
+    iravan: go("iravan", MI, () => B(5) - 0.4, () => WD(5, 3), () => E(5) + 0.4, () => E(5) + 1.4, 0, 48),
+    drona: go("drona", MD, () => B(6) - 0.5, () => WD(6, 3), () => E(6) + 0.5, () => E(6) + 1.5, 0, -60),
+    shankha: go("shankha", MD, () => B(6) - 0.5, () => WD(6, 3), c(1e9), c(1e9), 0, 50),
+    virata: go("virata", MD, () => SHANKHA() - 0.1, () => PITA(), () => E(6) + 0.8, () => E(6) + 1.8, -44, 66),
+    shalya: go("shalya", MN, () => B(7) - 0.4, () => WD(7, 4), () => SHALYA() + 0.5, () => E(7) + 1.2, 0, -50),
+    nakula: go("nakula", MN, () => B(7) - 0.4, () => WD(7, 4), () => E(7) + 0.5, () => E(7) + 1.5, -34, 48),
+    sahadeva: go("sahadeva", MN, () => B(7) - 0.4, () => WD(7, 4), () => E(7) + 0.5, () => E(7) + 1.5, 34, 52),
+    kripa: go("kripa", MKC, () => B(8) - 0.4, () => WD(8, 2), c(1e9), c(1e9), 0, -46),
+    chekitana: go("chekitana", MKC, () => B(8) - 0.4, () => WD(8, 2), c(1e9), c(1e9), 0, 46),
+    arjuna: go("arjuna", t => { const p = F.arjuna(t); return [p[0], p[1] - 150]; }, () => B(3) - 0.5, () => WD(3, 1), () => E(3) + 0.4, () => E(3) + 1.4, 0, 0) };
+  const sp = (a, b) => t => t > a() && t < b();
+  const SHOW = { bhishma: t => !CV && t > WD(0, 4) - 0.2 && t < E(0) + 0.2, arjuna: t => CV || sp(() => B(3) - 0.3, () => E(3) + 0.2)(t) || t > WD(9, 3) - 0.2,
+    satyaki: sp(() => B(4) - 0.3, () => E(4) + 0.3), alamb: sp(() => B(4) - 0.3, () => E(4) + 0.3),
+    iravan: sp(() => B(5) - 0.3, () => E(5) + 0.3), vinda: sp(() => B(5) - 0.3, () => E(5) + 0.3), anuvinda: sp(() => B(5) - 0.3, () => E(5) + 0.3),
+    drona: sp(() => B(6) - 0.3, () => E(6) + 0.3), shankha: sp(() => B(6) - 0.3, () => E(6) + 0.3), virata: sp(() => SHANKHA() - 0.2, () => E(6) + 0.3),
+    shalya: sp(() => B(7) - 0.3, () => E(7) + 0.3), nakula: sp(() => B(7) - 0.3, () => E(7) + 0.3), sahadeva: sp(() => B(7) - 0.3, () => E(7) + 0.3),
+    kripa: sp(() => B(8) - 0.3, () => E(8) + 0.3), chekitana: sp(() => B(8) - 0.3, () => E(8) + 0.3), yudhi: sp(() => B(1) - 0.2, () => E(1) + 0.2) };
+  const FAINTS = { shalya: t => t > SHALYA() + 0.05, kripa: t => t > KC() + 0.05, chekitana: t => t > KC() + 0.05 };
+  HEROES = D.map(d => ({ id: d[0], a: d[1], kind: d[2], nm: d[3], lab: d[5], big: d[6] || 1, ros: d[7] || 0, at: MOVE[d[0]] || F[d[0]], home: F[d[0]], show: SHOW[d[0]] || (t => false),
+    faint: FAINTS[d[0]] || null, dieT: d[0] === "shankha" ? (() => SHANKHA()) : null }));
+  ARENAS = () => [[MS, B(4) - 0.3, WD(4, 3), E(4), E(4) + 1.0, 115], [MI, B(5) - 0.3, WD(5, 3), E(5), E(5) + 1.0, 115], [MD, B(6) - 0.4, WD(6, 3), E(6), E(6) + 1.0, 115],
+    [MN, B(7) - 0.3, WD(7, 4), E(7), E(7) + 1.0, 115], [MKC, B(8) - 0.3, WD(8, 2), E(8), E(8) + 1.0, 110]];
+}
+''')
+R("rr = ROSTER(t);", "rr = ROSTER(t) * (h.ros ? 1 : 0); if (!h.ros && !(dead && t < dT + 2.5) && !(h.show(t - 0.6) || h.show(t) || h.show(t + 0.6))) continue;")
+R("const ROSTER = t => COVER ? 1 : clamp((t - B(1) - 0.2) / 0.3) * clamp((E(1) + 0.3 - t) / 0.4);", "const ROSTER = t => COVER ? 1 : clamp((t - B(1) - 0.2) / 0.3) * clamp((E(1) + 0.6 - t) / 0.4);")
+# ---- camera
+i = s.index("  const K = [[0, [540, 800, 0.64]]"); j = s.index("\n", i)
+s = s[:i] + ("  const K = [[0, [540, 790, 0.64]], [MEET + 0.2, [540, 780, 0.7]], [B(2), [540, 770, 0.7]], [E(2) + 0.2, [540, 770, 0.72]], [B(3) + 0.3, [540, 790, 0.72]], [E(3), [540, 790, 0.72]],"
+  " [B(4) + 0.3, [470, 770, 0.76]], [E(4), [470, 770, 0.76]], [B(5) + 0.3, [620, 770, 0.76]], [E(5), [620, 770, 0.76]], [B(6) + 0.3, [540, 760, 0.76]], [E(6), [540, 760, 0.76]],"
+  " [B(7) + 0.3, [470, 800, 0.76]], [E(7), [470, 800, 0.76]], [B(8) + 0.3, [620, 810, 0.76]], [E(8), [620, 810, 0.74]], [WD(9, 3) - 0.2, [540, 860, 0.7]], [WD(9, 3) + 1.2, [540, 1040, 0.84]], [DURATION + 1, [540, 1040, 0.86]]];") + s[j:]
+i = s.index("for (const [h0, amp] of ["); j = s.index("]) {", i)
+s = s[:i] + "for (const [h0, amp] of [[MEET, 7], [STRIKE(), 11], [ARJ(), 7], [INDRA(), 7], [IRA(), 5], [SHANKHA(), 10], [SHALYA(), 6], [KC(), 6]" + s[j:]
+R('    if (t < s.dieT) { const fz = faintK(s, t); if (fz > 0) { rx = (s.ph > 3.5 ? 1 : -1) * 1.45 * fz; lift = 0; } }\n', '')
+# ---- arrows
+RB("  const HB = id => HEROES.find(h => h.id === id).at(t);\n  const volley", "function ring(", r'''  const HB = id => HEROES.find(h => h.id === id).at(t);
+  const volley = (A, T, t0, t1, n, sp, col, lw, arc = 100) => { if (t < t0 || t > t1) return; const w = clamp((t - t0) / 0.2) * clamp((t1 - t) / 0.3);
+    for (let i = 0; i < n; i++) { const Q = ARW[i % ARW.length], a = Q[0], c = Q[2], d = Q[3]; const p = (t * (1.4 + c * 0.6) + d) % 1, an = a * Math.PI * 2;
+      streak(A[0] + (c - 0.5) * 40, A[1] - 10, T[0] + Math.cos(an) * sp, T[1] + Math.sin(an) * sp * 0.8, p, arc, `rgba(${col},${0.95 * w})`, lw); } };
+  if (!CV && !CVB) { // Arjuna's arrow storm: a wide fan onto the whole front of the ring
+    const A = HB("arjuna"); if (t > ARJ0() - 0.1 && t < E(3) + 0.3) { const w = clamp((t - ARJ0() + 0.1) / 0.2) * clamp((E(3) + 0.3 - t) / 0.3);
+      for (let i = 0; i < 90; i++) { const Q = ARW[i], p = (t * (1.5 + Q[2] * 0.7) + Q[3]) % 1, tx = 290 + Q[0] * 500, ty = MC[1] + 40 + advK(t) - 120 * Math.pow((tx - 540) / 260, 2) + Q[1] * 60;
+        streak(A[0] + (Q[2] - 0.5) * 50, A[1] - 10, tx, ty, p, 150, `rgba(255,232,160,${0.95 * w})`, 2.4); } }
+    volley(HB("satyaki"), HB("alamb"), WD(4, 3), BURN(), 24, 22, "170,255,240", 2.4, 50);
+    volley(HB("iravan"), HB("vinda"), WD(5, 2), IRA() + 0.2, 22, 20, "170,255,240", 2.4, 50); volley(HB("iravan"), HB("anuvinda"), WD(5, 5), IRA() + 0.2, 18, 20, "170,255,240", 2.4, 50);
+    volley(HB("drona"), HB("shankha"), WD(6, 2), SHANKHA() + 0.1, 36, 16, "255,214,170", 2.6, 60);
+    volley(HB("nakula"), HB("shalya"), WD(7, 5), SHALYA() + 0.1, 22, 18, "170,255,240", 2.4, 50); volley(HB("sahadeva"), HB("shalya"), WD(7, 6), SHALYA() + 0.1, 22, 18, "170,255,240", 2.4, 50);
+    volley(HB("kripa"), HB("chekitana"), WD(8, 2), KC(), 18, 18, "255,214,170", 2.4, 40); volley(HB("chekitana"), HB("kripa"), WD(8, 2), KC(), 18, 18, "170,255,240", 2.4, 40); }
+}
+''')
+i = s.index('  if (!CV) { const HB = id => HEROES.find(h => h.id === id).at(t); ring('); j = s.index("\n", i); j = s.index("\n", j + 1)
+s = s[:i] + '''  if (!CV) { const HB = id => HEROES.find(h => h.id === id).at(t); ring(...HB("bhishma"), t, MEET, "255,230,170"); ring(...HB("satyaki"), t, INDRA(), "255,236,170", 3); ring(...HB("iravan"), t, IRA(), "200,255,245", 2);
+    ring(...HB("shankha"), t, SHANKHA(), "255,150,120", 3); ring(...HB("shalya"), t, SHALYA(), "200,255,245", 2); ring(...HB("kripa"), t, KC(), "255,230,170", 2); ring(...HB("chekitana"), t, KC(), "200,255,245", 2);
+    for (const sd of [-1, 1]) { const w = wingPt(sd, STRIKE()); ring(w[0], w[1] - 40, t, STRIKE(), "240,205,150", 2); } }''' + s[j:]
+
+# ---- Day 7 events and the end teaser
+RB("// Duryodhana's brothers:", "// ---------- render ----------", r'''let t_ = 0;
+function pop(txt, P, t0, t1, col, size = 46, align = "center", dx = 0, dy = -30) { const t = t_, la = clamp((t - t0 + 0.05) / 0.15) * clamp((t1 - t) / 0.3); if (la <= 0) return;
+  const [sx, sy] = PJ(P[0] + dx, P[1] + dy, 30), sc = 1 + 1.0 * (1 - easeOut(clamp((t - t0 + 0.05) / 0.16)));
+  g.save(); g.globalAlpha = la; g.translate(sx, sy); g.scale(sc, sc); g.textAlign = align; g.font = `800 ${size}px "Baloo 2"`; g.lineWidth = size * 0.22; g.lineJoin = "round"; g.strokeStyle = "#1a0a04"; g.strokeText(txt, 0, 0); g.fillStyle = col; g.fillText(txt, 0, 0); g.restore(); }
+function flash(t0, col, a = 0.28) { const f = Math.max(0, 1 - (t_ - t0) / 0.3); if (t_ >= t0 && f > 0) { g.fillStyle = `rgba(${col},${a * f})`; g.fillRect(0, 0, 1080, 1920); } }
+function burst(P, t0, col, R = 190) { const u = (t_ - t0) / 0.8; if (u <= 0 || u >= 1) return; const [sx, sy, k] = PJ(P[0], P[1], 2), r = (20 + R * easeOut(u)) * k;
+  g.fillStyle = `rgba(${col},${0.4 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.fill(); g.strokeStyle = `rgba(255,240,210,${0.9 * (1 - u)})`; g.lineWidth = 6 * (1 - u) + 1.5; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.stroke(); }
+// a big flat wave on the ground with a word slamming in at screen y 680
+function wave(t, t0, pos, col, R, label) { const u = (t - t0) / 1.1; if (u < 0 || u > 1.6) return; const [x, y] = pos, [sx, sy, k] = PJ(x, y, 2);
+  if (u < 1) { const r = (20 + R * easeOut(u)) * k, gr = g.createRadialGradient(sx, sy, r * 0.55, sx, sy, r); gr.addColorStop(0, `rgba(${col},0)`); gr.addColorStop(0.85, `rgba(${col},${0.45 * (1 - u)})`); gr.addColorStop(1, `rgba(${col},0)`);
+    g.save(); g.translate(sx, sy); g.scale(1, SQ); g.translate(-sx, -sy); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill(); g.strokeStyle = `rgba(255,255,255,${0.9 * (1 - u)})`; g.lineWidth = 4; g.beginPath(); g.arc(sx, sy, r * 0.97, 0, 7); g.stroke(); g.restore(); }
+  const f = Math.max(0, 1 - (t - t0) / 0.35); if (f > 0) { g.fillStyle = `rgba(${col},${0.22 * f})`; g.fillRect(0, 0, 1080, 1920); }
+  const la = clamp((t - t0 + 0.05) / 0.15) * clamp((t0 + 1.5 - t) / 0.3); if (la > 0) { const pp = 1 + 1.0 * (1 - easeOut(clamp((t - t0 + 0.05) / 0.16))); g.save(); g.globalAlpha = la; g.translate(540, 680); g.scale(pp, pp); g.textAlign = "center";
+    g.font = '800 96px "Baloo 2"'; g.lineWidth = 14; g.strokeStyle = "#1a0a04"; g.strokeText(label, 0, 0); g.fillStyle = `rgb(${col})`; g.fillText(label, 0, 0); g.restore(); } }
+// Alambusha's illusion: a dark violet cloud boiling over the duel; Satyaki's Indra weapon burns it away from the edge
+function maya(t) { if (CV || CVB) return; const t0 = MAYA0() - 0.2, t1 = BURN() + 0.5; if (t < t0 || t > t1) return; const A = HEROES.find(h => h.id === "alamb").at(t), S = HEROES.find(h => h.id === "satyaki").at(t);
+  const cx = lerp(A[0], S[0], 0.4), cy = lerp(A[1], S[1], 0.4), grow = easeOut(clamp((t - t0) / 0.7)), burn = ease(seg(t, INDRA(), BURN() + 0.3));
+  for (let i = 0; i < 14; i++) { const Q = ARW[i + 20], a = Q[0] * 7 + t * (0.4 + Q[1] * 0.5), rr = (40 + Q[2] * 110) * grow, [sx, sy, k] = PJ(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.7, 20 + Q[3] * 30), R = (60 + Q[4] * 60) * k * (1 - burn * 0.6);
+    const al = 0.55 * grow * (1 - burn), gr = g.createRadialGradient(sx, sy, 0, sx, sy, R); gr.addColorStop(0, `rgba(70,20,110,${al})`); gr.addColorStop(0.6, `rgba(40,8,70,${al * 0.7})`); gr.addColorStop(1, "rgba(30,0,60,0)");
+    g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, R, 0, 7); g.fill();
+    if (burn > 0 && burn < 1) { g.strokeStyle = `rgba(255,190,80,${0.8 * Math.sin(Math.PI * burn)})`; g.lineWidth = 3; g.beginPath(); g.arc(sx, sy, R * 0.8, 0, 7); g.stroke(); } }
+  pop("माया", [cx, cy], MAYA0() + 0.3, INDRA() - 0.1, "#d9b8ff", 54); }
+// gold elephant markers on the ring: a ring on "हाथी", then seven chariot dots round each on "सात रथ"
+function eleMarks(t) { if (CV || CVB) return; const t0 = WD(0, 13) - 0.1, t1 = E(0) + 1.0; if (t < t0 || t > t1) return; const al = clamp((t - t0) / 0.2) * clamp((t1 - t) / 0.4), n7 = ease(seg(t, WD(0, 16) - 0.1, WD(0, 17) + 0.2));
+  g.save(); g.globalAlpha = al; for (const a of ELEA) { const [x, y] = solPos({ hero: 1, x: MC[0] + Math.cos(a) * ERR, y: MC[1] + Math.sin(a) * ERR, a: "K", grp: 1, front: 0.5, ph: 0, mix: 0.5 }, t), [sx, sy, k] = PJ(x, y, 12);
+    g.strokeStyle = "#ffd75a"; g.shadowBlur = 14; g.shadowColor = "#ffb030"; g.lineWidth = 3.5; g.beginPath(); g.ellipse(sx, sy, 34 * k, 34 * k * SQ, 0, 0, 7); g.stroke();
+    g.fillStyle = "#fff3c8"; for (let j = 0; j < 7; j++) { if (j / 7 > n7) break; const b = j / 7 * Math.PI * 2 - Math.PI / 2; g.beginPath(); g.arc(sx + Math.cos(b) * 50 * k, sy + Math.sin(b) * 50 * k * SQ, 5 * k, 0, 7); g.fill(); } }
+  g.restore(); }
+function goldLine(P, al, ticks, hot = 0) { g.save(); g.lineCap = "round"; g.lineJoin = "round";
+  for (const [lw, col, bl] of [[14, `rgba(255,190,60,${0.3 * al})`, 18], [5 + 3 * hot, `rgba(255,214,90,${0.95 * al})`, 10], [2, `rgba(255,246,208,${al})`, 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }
+  g.shadowBlur = 0; g.strokeStyle = `rgba(255,236,190,${0.9 * al})`; g.lineWidth = 2.4; if (ticks) for (let i = 1; i < P.length; i++) { const [x, y] = P[i], [px, py] = P[i - 1], nx = -(y - py), ny = x - px, L = Math.hypot(nx, ny) || 1, d = ticks; g.beginPath(); g.moveTo(x, y); g.lineTo(x + nx / L * d, y + ny / L * d); g.stroke(); }
+  g.restore(); }
+// gold only on the tips, during the march, the collision and the strike (owner, Day 6)
+function edgeAl(t) { return (CV || CVB) ? 0 : 0.9 * clamp(t / 0.3) * (1 - ease(seg(t, STRIKE() + 1.0, STRIKE() + 1.6))); }
+function tipLines(t) { const al = edgeAl(t); if (al <= 0) return; const P = (x, y, o) => { const [wx, wy] = solPos({ hero: 1, x, y, a: "P", grp: 1, front: 1, ph: 0, mix: 0.5, ...o }, t); return PJ(wx, wy, 16); };
+  goldLine([[500, 850], [512, 826], [526, 800], [540, 780], [554, 800], [568, 826], [580, 850]].map(([x, y]) => P(x, y, {})), al, 0, Math.max(0, 1 - Math.abs(t - MEET) / 0.6));   // the central prong
+  }   // owner: gold only on the Vajra's central tip (not on the Mandala, not on the side prongs)
+function crocEyes(t) {}
+const _R = new THREE.Vector3();
+function srcSand(t) { if (CV || CVB || COVER) return;
+  g.save(); g.globalAlpha = 1 - ease(seg(t, WD(9, 3) - 0.6, WD(9, 3) - 0.1)); g.setTransform(1, 0, 0, 1, 1030, 468); g.textAlign = "right"; g.textBaseline = "top";
+  const L = [['800 44px "Baloo 2"', "स्रोत: महाभारत, भीष्म पर्व"], ['800 40px "Baloo 2"', "(दिन 7)"]]; let y = 0;
+  for (const [f, tx] of L) { g.font = f; g.lineJoin = "round"; g.lineWidth = 7; g.strokeStyle = "rgba(30,16,4,.7)"; g.strokeText(tx, 0, y); g.fillStyle = "rgba(30,16,4,.5)"; g.fillText(tx, 2.5, y + 3); g.fillStyle = "#fff"; g.fillText(tx, 0, y); y += parseInt(f.split(" ")[1]) + 6; } g.restore(); }
+function impact(t, t0, pw) { const u = (t - t0 + 0.04) / 0.95; if (u < 0 || u > 1) return; const W = solPos({ hero: 1, x: 540, y: 786, a: "P", grp: 0, front: 1, ph: 0, mix: 0.5 }, t0), [sx, sy, k] = PJ(W[0], W[1] - 10, 6);
+  const fr = v => { const q = Math.sin(v) * 43758.5453; return q - Math.floor(q); }, fl = Math.pow(1 - u, 2.2), sq = typeof SQ === "number" ? SQ : 0.6;
+  g.save(); g.fillStyle = `rgba(255,225,170,${0.32 * Math.pow(1 - u, 4) * pw})`; g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.globalCompositeOperation = "lighter";
+  const Rg = 300 * k * pw * (0.45 + 0.55 * easeOut(Math.min(1, u * 4))), gr = g.createRadialGradient(sx, sy, 0, sx, sy, Rg);
+  gr.addColorStop(0, `rgba(255,250,228,${0.95 * fl})`); gr.addColorStop(0.22, `rgba(255,205,95,${0.6 * fl})`); gr.addColorStop(1, "rgba(255,120,30,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, Rg, 0, 7); g.fill();
+  for (const [d0, sp] of [[0, 1], [0.12, 0.7]]) { const uu = clamp(u - d0); if (uu <= 0 || uu >= 1) continue; const rr = (30 + 460 * sp * easeOut(uu)) * k * pw; g.strokeStyle = `rgba(255,232,175,${0.85 * (1 - uu)})`; g.lineWidth = 9 * (1 - uu) + 1; g.beginPath(); g.ellipse(sx, sy, rr, rr * sq, 0, 0, 7); g.stroke(); }
+  g.lineCap = "round"; for (let i = 0; i < 70; i++) { const a = fr(i * 12.99 + t0) * Math.PI * 2, v = (160 + 440 * fr(i * 78.23 + t0)) * k * pw, d = v * easeOut(Math.min(1, u * 1.5)), d1 = d * 0.78;
+    g.strokeStyle = `rgba(255,${200 + (i % 3) * 18},${110 + (i % 4) * 30},${0.95 * (1 - u)})`; g.lineWidth = 4 * (1 - u) + 1;
+    g.beginPath(); g.moveTo(sx + Math.cos(a) * d1, sy + Math.sin(a) * d1 * sq); g.lineTo(sx + Math.cos(a) * d, sy + Math.sin(a) * d * sq); g.stroke(); }
+  g.restore(); }
+function craneGlow(t) { t_ = t; if (!CV && !CVB) { impact(t, MEET, 1); impact(t, STRIKE(), 0.75); } tipLines(t); eleMarks(t); maya(t); if (CV || CVB) return;
+  const H = id => HEROES.find(h => h.id === id), at = (id, tt) => H(id).at(tt ?? t);
+  flash(ARJ(), "255,220,150", 0.22); big("बाण वर्षा!", WD(3, 4), E(3) + 0.3, "#ffe08a");
+  wave(t, INDRA(), at("satyaki", INDRA()), "255,214,90", 300, "इंद्र अस्त्र");
+  burst(at("vinda", IRA()), IRA(), "214,180,128", 150); pop("हारे!", at("vinda"), IRA(), E(5) + 0.4, "#c8fff4", 46, "left", 60, -30);
+  burst(at("shankha", SHANKHA()), SHANKHA(), "200,80,60", 200); flash(SHANKHA(), "255,120,90", 0.3); pop("शंख वीरगति", at("shankha", SHANKHA()), SHANKHA() + 0.05, E(6) + 0.4, "#ffb4a0", 44, "left", 70, 0);
+  burst(at("shalya", SHALYA()), SHALYA(), "214,180,128", 160); pop("बेहोश!", at("shalya"), SHALYA() + 0.05, E(7) + 0.5, "#ffd23a", 46, "left", 70, 10);
+  burst(lerp2(at("kripa", KC()), at("chekitana", KC())), KC(), "214,180,128", 190); flash(KC(), "255,200,140", 0.2); big("दोनों बेहोश!", KC(), E(8) + 0.4, "#ffd23a");
+  // tomorrow: the camera rises over the Pandavas, Arjuna alone in a gold light
+  const t0 = WD(9, 3) + 0.4, k = ease(seg(t, t0, t0 + 1.4)), dk = seg(t, t0 - 0.4, t0 + 0.3); if (dk <= 0) return;
+  const gr = g.createLinearGradient(0, 400, 0, 1500); gr.addColorStop(0, "rgba(8,4,2,0)"); gr.addColorStop(0.2, `rgba(8,4,2,${0.5 * dk})`); gr.addColorStop(1, `rgba(8,4,2,${0.65 * dk})`); g.fillStyle = gr; g.fillRect(0, 400, 1080, 1100);
+  const A = at("arjuna"), [ax, ay, ak] = PJ(A[0], A[1], 2); g.save(); g.translate(ax, ay); g.scale(ak, ak * SQ); g.rotate(t * 0.2); g.setLineDash([3000 * k, 99999]);
+  const P = new Path2D(); for (const r of [120, 82]) { P.moveTo(r, 0); P.arc(0, 0, r, 0, Math.PI * 2); } for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; P.moveTo(Math.cos(a) * 88, Math.sin(a) * 88); P.lineTo(Math.cos(a) * 114, Math.sin(a) * 114); }
+  for (const [lw, col, bl] of [[16, "rgba(255,190,60,.35)", 24], [7, "rgba(255,214,90,.95)", 12], [2.6, "#fff6d0", 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw; g.stroke(P); } g.restore();
+  const q = clamp((t - WD(9, 4) + 0.1) / 0.25); if (q > 0) { g.save(); g.globalAlpha = q; g.translate(540, 600); const sc = 1 + 1.2 * (1 - easeOut(clamp((t - WD(9, 4) + 0.1) / 0.18))); g.scale(sc, sc); g.textAlign = "center";
+    g.font = '800 40px "Baloo 2"'; g.lineWidth = 9; g.strokeStyle = "#000"; g.strokeText("कल · आठवाँ दिन", 0, -62); g.fillStyle = "#ffd23a"; g.fillText("कल · आठवाँ दिन", 0, -62);
+    g.font = '800 78px "Baloo 2"'; g.lineWidth = 13; g.strokeStyle = "#5a0a06"; g.strokeText("अर्जुन के लिए मुश्किल दिन", 0, 26); g.fillStyle = "#fff"; g.fillText("अर्जुन के लिए मुश्किल दिन", 0, 26); g.restore(); } }
+function big(txt, t0, t1, col) { const t = t_, la = clamp((t - t0 + 0.05) / 0.15) * clamp((t1 - t) / 0.3); if (la <= 0) return; const pp = 1 + 1.0 * (1 - easeOut(clamp((t - t0 + 0.05) / 0.16)));
+  g.save(); g.globalAlpha = la; g.translate(540, 680); g.scale(pp, pp); g.textAlign = "center"; g.font = '800 96px "Baloo 2"'; g.lineWidth = 14; g.lineJoin = "round"; g.strokeStyle = "#1a0a04"; g.strokeText(txt, 0, 0); g.fillStyle = col; g.fillText(txt, 0, 0); g.restore(); }
+const lerp2 = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+''')
+R("const SLOWT = () => [FAINT(), BREAK(), HIT()];", "const SLOWT = () => [ARJ(), SHANKHA()];")
+R('armyTag(A[0], A[1], "कौरव सेना", "क्रौंच व्यूह", ARMY.K.ui, tk); armyTag(P[0], P[1], "पांडव सेना", "मकर व्यूह", ARMY.P.ui, tp); }',
+  'armyTag(A[0], A[1], "कौरव सेना", "मंडल व्यूह", ARMY.K.ui, tk); armyTag(P[0], P[1], "पांडव सेना", "वज्र व्यूह", ARMY.P.ui, tp); }')
+R("const A = PJ(540, 330 + advK(t) - MST * (1 - mk(t)), 20), P = PJ(540, 1150 - advP(t) + MST * (1 - mk(t)), 20);", "const A = PJ(540, 250 + advK(t) - MST * (1 - mk(t)), 20), P = PJ(540, 1235 - advP(t) + MST * (1 - mk(t)), 20);")
+R("const tp = COVER ? 1 : clamp((t - WD(0, 9)) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), tk = COVER ? 1 : clamp((t - B(1) - 0.1) / 0.25)",
+  "const tk = COVER ? 1 : clamp((t - WD(0, 7)) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), tp = COVER ? 1 : clamp((t - B(1) - 0.1) / 0.25)")
+# cover text
+R('<div class="tag">महाभारत · छठा दिन</div>', '<div class="tag">महाभारत · सातवाँ दिन</div>')
+R('id="cvl1">अकेले कौरव सेना', 'id="cvl1">वज्र vs मंडल!')
+R('id="cvl2">में घुसे भीम!', 'id="cvl2">कौन टूटेगा?')
+R('<div class="red">मकर vs क्रौंच 😳', '<div class="red">भीष्म का गोल घेरा 😳')
+R("<b>कौरव</b> &nbsp;क्रौंच व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;मकर व्यूह", "<b>कौरव</b> &nbsp;मंडल व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;वज्र व्यूह")
+i = s.index('<script>{ const T = { 3: ['); j = s.index("</script>", i) + len("</script>")
+s = s[:i] + s[j:]
+open("mahabharata-day7-3d.html", "w").write(s)
+print("ok")
