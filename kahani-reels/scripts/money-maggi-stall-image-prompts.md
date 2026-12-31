@@ -74,3 +74,14 @@ Detailed hand-drawn Indian graphic-novel illustration, 9:16 vertical portrait fr
 ```
 Detailed hand-drawn Indian graphic-novel illustration, 9:16 vertical portrait frame, like a frame from a premium animated story film. Clean confident ink outlines with rich watercolor and gouache shading, cinematic lighting with warm golden rim light, depth and atmosphere, realistic proportions and expressive faces, lots of fine background detail of a Himachal mountain highway (pine forests, snow peaks, prayer flags, stone walls). Raju (a 35-year-old Himachali man, round friendly face, short black hair under a maroon-and-green Kullu cap, short stubble, rosy-brown skin, a dark-blue padded jacket over a grey sweater, a red muffler) at his old empty stall, holding the handle of his red handcart and looking straight at the viewer with a raised eyebrow and a half-smile, as if asking a question; empty road on one side, a faint line of cars in the far distance on the other, soft afternoon light. Keep the top third of the frame calm and simple (sky or soft blur) for text, faces in the middle third. No text, letters, logos or brand names anywhere in the image.
 ```
+
+---
+
+## Cover (thumbnail) image, optional
+
+A cover is already made from m01 (`out/thumbnails/money-maggi-cover.png`, page `tools/thumbnails/reels/money-maggi.html`). For a stronger, custom cover, make this image in **9:16 portrait** (the first 13 came out 3:4) and save it as `cover.png`:
+
+**cover. The contradiction in one picture**
+```
+Detailed hand-drawn Indian graphic-novel illustration, 9:16 vertical portrait frame, cinematic lighting, rich watercolor shading, ink outlines, expressive realistic faces. Close-up of Raju (a 35-year-old Himachali man, round friendly face, short black hair under a maroon-and-green Kullu cap, short stubble, dark-blue padded jacket over a grey sweater, red muffler) behind his small roadside noodle stall, holding up a steaming steel plate of noodles in one hand and an almost empty tin cash box in the other, looking at the viewer with a worried, confused face. Behind him on the left, his empty mountain road and an empty bench; far behind him on the right, a big modern tunnel mouth swallowing a long line of tourist cars. Snow peaks, cold blue afternoon light. Keep the top 35% of the frame as plain soft sky with nothing in it, for text. His face sits in the middle of the frame. No text, letters, logos or brand names anywhere in the image.
+```
