@@ -694,12 +694,13 @@ function render(t) {
   // heroes
   const labs = [], nt = 1 - night(st);
   // ?clean=2 also hides the hero tokens (thumbnail shots)
-  for (const h of HEROES) { if (!h.vis(st) || nt <= 0.02 || Q.get("clean") === "2") continue; const dead = st >= h.dieT, [x, y] = h.at(Math.min(st, h.dieT + 0.3)); const grey = dead || h.id === "karna";
+  const HF = Q.get("heroes") ? Q.get("heroes").split(",") : null;   // ?heroes=a,b: only these tokens, always labelled (thumbnail shots)
+  for (const h of HEROES) { if (!h.vis(st) || nt <= 0.02 || (Q.get("clean") === "2" && !HF) || (HF && !HF.includes(h.id))) continue; const dead = st >= h.dieT, [x, y] = h.at(Math.min(st, h.dieT + 0.3)); const grey = dead || h.id === "karna";
     const lit = dead ? 0 : (+h.show(st - 0.3) + +h.show(st) + +h.show(st + 0.3)) / 3;
     if (lit > 0) { const [gx, gy, gk] = PJ(x, y, 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "K" ? "255,128,96" : "110,240,220", lit * 0.95 * nt, st, h.big); g.restore(); }
     const [sx, sy, k] = PJ(x, y, 16); g.save(); g.globalAlpha = nt * (grey ? 0.7 : 1); if (grey) g.filter = "grayscale(1)"; g.translate(sx, sy); g.scale(k * 1.15, k * 1.15); token(0, 0, h, st, h.foot(st), grey); g.restore();
     if (h.id === "bhishma") palmFlag(sx, sy, k * 1.15, st);
-    if (h.show(st) || (dead && st < h.dieT + 3)) labs.push([sx, sy, h, dead, nt]); }
+    if (h.show(st) || HF || (dead && st < h.dieT + 3)) labs.push([sx, sy, h, dead, nt]); }
   arrowsFx(st); heroFx(st); krauncha(st); vajraLine(st);
   // Yudhishthira and Krishna as lights in the night camp
   { const n = bump(st, B(86) - 0.3, B(86) + 0.5, E(87) + 0.3, E(87) + 1.2); if (n > 0) for (const [x, nm, col] of [[505, "युधिष्ठिर", "110,240,220"], [585, "कृष्ण", "120,170,255"]]) { const [sx, sy, k] = PJ(x, 1450, 10);
@@ -711,7 +712,7 @@ function render(t) {
   { const n = night(st); if (n > 0) { g.fillStyle = `rgba(10,18,50,${0.32 * n})`; g.fillRect(0, 0, W, H); } }
   { const p = st < T.DAWN ? 1 - ease(seg(st, T.DAWN - 0.5, T.DAWN + 3)) : 0; if (p > 0 && t > T.CUT) { g.fillStyle = `rgba(8,14,40,${0 * p})`; g.fillRect(0, 0, W, H); } }
   const vg = g.createRadialGradient(960, 560, 520, 960, 560, 1180); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)"); g.fillStyle = vg; g.fillRect(0, 0, W, H);
-  if (!Q.get("clean")) for (const [x, y, h, dead, a] of labs) label(x, y, h.nm, ARMY[h.a].ui, h.lab, dead, a);
+  if (!Q.get("clean") || HF) for (const [x, y, h, dead, a] of labs) label(x, y, h.nm, ARMY[h.a].ui, h.lab, dead, a);
   // warm flash on every teaser cut and the big hits
   for (const f0 of [B(2) - 0.15, B(3) - 0.15, B(4) - 0.15, T.CUT, T.COL, T.FLAG, T.GHIT, T.BHIT]) { const f = 1 - (t - f0) / 0.3; if (t >= f0 && f > 0) { g.fillStyle = `rgba(255,214,150,${0.45 * f})`; g.fillRect(0, 0, W, H); } }
   if (!Q.get("clean")) hud(t, st);   // ?clean=1: no HUD or labels (thumbnails)
