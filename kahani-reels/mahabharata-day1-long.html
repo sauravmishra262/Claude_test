@@ -162,7 +162,7 @@ const warAmt = st => ease(seg(st, T.COL - 0.4, T.COL + 0.6)) * (1 - 0.75 * retre
 const press = st => ease(seg(st, T.COL, T.COL + 2.4)) * (1 - retreat(st));
 const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), rx = x - px, ry = y - py; return [px + rx * c - ry * sn, py + rx * sn + ry * c]; };
 // dawn: each regiment marches in from its own horizon as a long narrow column (centre regiments first), then opens out into its block
-const ASQ = 0.42, ASD = 950;
+const ASQ = +(Q.get("asq") || 0.42), ASD = 950, KTH = +(Q.get("kthick") || 1);   // ?asq= wider dawn columns, ?kthick= deeper Kaurava blocks (thumbnail shots only)
 function asmCol(a, x) { const K = a === "K", cw = K ? 232 : 125, ox = K ? KX0 : 40, nc = K ? 10 : 8, c = clamp(Math.floor((x - ox) / cw), -1, nc);
   const ord = Math.abs(c + 0.5 - nc / 2) / (nc / 2); return [ox + (c + 0.5) * cw, (K ? T.AS0 : T.ASP) + ord * (K ? 3.0 : 2.6) + ((c * 0.618) % 1) * 0.5]; }
 // columns ease into the march (u0 < 0.2 ramps up) so nothing starts with a sudden jump to full speed
@@ -178,6 +178,7 @@ function solPos0(s, st) { let x = s.x, y = s.y;
     if (s.kal) { const d = uttarDelta(st); x += d[0] * s.kw; y += d[1] * s.kw; }
     y += -PADV * mk(st) + 170 * retreat(st); }
   else { if (st < T.ASM1) [x, y] = assemble(x, y, "K", st, s.hero);
+    if (KTH !== 1) y = kFront(x) - (kFront(x) - y) * KTH;
     if (s.wing) { [x, y] = rot(x, y, 540 + s.wing * 600, 600, s.wing * wingTh(st)); x -= s.wing * 345 * wingDx(st); y += 200 * wingDy(st); }
     y += KADV * mk(st) + 26 * press(st) * (0.6 + 0.4 * s.front) - 50 * retreat(st); }
   const w = warAmt(st); if (w > 0 && s.front > 0.3 && !s.kal && !s.hero) { const f = (s.front - 0.3) / 0.7 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + st * 0.35) * Math.sin(s.x * 0.007 - st * 0.2);
