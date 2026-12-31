@@ -437,9 +437,9 @@ function setupHeroes() {
     chekitana: go("chekitana", MKC, () => B(8) - 0.4, () => WD(8, 2), c(1e9), c(1e9), 0, 46),
     arjuna: go("arjuna", t => { const p = F.arjuna(t); return [p[0], p[1] - 150]; }, () => B(3) - 0.5, () => WD(3, 1), () => E(3) + 0.4, () => E(3) + 1.4, 0, 0) };
   const sp = (a, b) => t => t > a() && t < b();
-  const SHOW = { bhishma: t => !CV && t > WD(0, 4) - 0.2 && t < E(0) + 0.2, arjuna: t => CV || sp(() => B(3) - 0.3, () => E(3) + 0.2)(t),
+  const SHOW = { bhishma: t => !CV && t > WD(0, 4) - 0.2 && t < E(0) + 0.2, arjuna: t => CV || sp(() => B(3) - 0.3, () => E(3) + 0.2)(t) || t > WD(9, 3) - 0.2,
     satyaki: sp(() => B(4) - 0.3, () => E(4) + 0.3), alamb: sp(() => B(4) - 0.3, () => E(4) + 0.3),
-    iravan: t => sp(() => B(5) - 0.3, () => E(5) + 0.3)(t) || t > WD(9, 3) - 0.2, vinda: sp(() => B(5) - 0.3, () => E(5) + 0.3), anuvinda: sp(() => B(5) - 0.3, () => E(5) + 0.3),
+    iravan: sp(() => B(5) - 0.3, () => E(5) + 0.3), vinda: sp(() => B(5) - 0.3, () => E(5) + 0.3), anuvinda: sp(() => B(5) - 0.3, () => E(5) + 0.3),
     drona: sp(() => B(6) - 0.3, () => E(6) + 0.3), shankha: sp(() => B(6) - 0.3, () => E(6) + 0.3), virata: sp(() => SHANKHA() - 0.2, () => E(6) + 0.3),
     shalya: sp(() => B(7) - 0.3, () => E(7) + 0.3), nakula: sp(() => B(7) - 0.3, () => E(7) + 0.3), sahadeva: sp(() => B(7) - 0.3, () => E(7) + 0.3),
     kripa: sp(() => B(8) - 0.3, () => E(8) + 0.3), chekitana: sp(() => B(8) - 0.3, () => E(8) + 0.3), yudhi: sp(() => B(1) - 0.2, () => E(1) + 0.2) };
@@ -469,7 +469,7 @@ function armyOutline(t) { if (!OLM) { OLM = document.createElement("canvas"); OL
     g.save(); g.shadowBlur = 22; g.shadowColor = "#ffb22e"; g.drawImage(OLR, 0, 0); g.shadowBlur = 0; g.drawImage(OLR, 0, 0); g.restore(); } }
 function camAt(t) {
   const bh = HEROES[0].at(t);
-  const K = [[0, [540, 790, 0.64]], [MEET + 0.2, [540, 780, 0.7]], [B(2), [540, 770, 0.7]], [E(2) + 0.2, [540, 770, 0.72]], [B(3) + 0.3, [540, 790, 0.72]], [E(3), [540, 790, 0.72]], [B(4) + 0.3, [470, 770, 0.76]], [E(4), [470, 770, 0.76]], [B(5) + 0.3, [620, 770, 0.76]], [E(5), [620, 770, 0.76]], [B(6) + 0.3, [540, 760, 0.76]], [E(6), [540, 760, 0.76]], [B(7) + 0.3, [470, 800, 0.76]], [E(7), [470, 800, 0.76]], [B(8) + 0.3, [620, 810, 0.76]], [E(8), [620, 810, 0.74]], [WD(9, 3) - 0.2, [540, 860, 0.7]], [WD(9, 3) + 1.2, [640, 980, 0.84]], [DURATION + 1, [640, 980, 0.86]]];
+  const K = [[0, [540, 790, 0.64]], [MEET + 0.2, [540, 780, 0.7]], [B(2), [540, 770, 0.7]], [E(2) + 0.2, [540, 770, 0.72]], [B(3) + 0.3, [540, 790, 0.72]], [E(3), [540, 790, 0.72]], [B(4) + 0.3, [470, 770, 0.76]], [E(4), [470, 770, 0.76]], [B(5) + 0.3, [620, 770, 0.76]], [E(5), [620, 770, 0.76]], [B(6) + 0.3, [540, 760, 0.76]], [E(6), [540, 760, 0.76]], [B(7) + 0.3, [470, 800, 0.76]], [E(7), [470, 800, 0.76]], [B(8) + 0.3, [620, 810, 0.76]], [E(8), [620, 810, 0.74]], [WD(9, 3) - 0.2, [540, 860, 0.7]], [WD(9, 3) + 1.2, [540, 1040, 0.84]], [DURATION + 1, [540, 1040, 0.86]]];
   if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { const k = ease(seg(t, K[i - 1][0], K[i][0])), a = K[i - 1][1], b = K[i][1]; const za = Math.log(a[2]), zb = Math.log(b[2]);
     return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), Math.exp(lerp(za, zb, k))]; } return K[K.length - 1][1]; }
 
@@ -628,12 +628,12 @@ function craneGlow(t) { t_ = t; tipLines(t); eleMarks(t); maya(t); if (CV || CVB
   // tomorrow: the camera rises over the Pandavas, Arjuna alone in a gold light
   const t0 = WD(9, 3) + 0.4, k = ease(seg(t, t0, t0 + 1.4)), dk = seg(t, t0 - 0.4, t0 + 0.3); if (dk <= 0) return;
   const gr = g.createLinearGradient(0, 400, 0, 1500); gr.addColorStop(0, "rgba(8,4,2,0)"); gr.addColorStop(0.2, `rgba(8,4,2,${0.5 * dk})`); gr.addColorStop(1, `rgba(8,4,2,${0.65 * dk})`); g.fillStyle = gr; g.fillRect(0, 400, 1080, 1100);
-  const A = at("iravan"), [ax, ay, ak] = PJ(A[0], A[1], 2); g.save(); g.translate(ax, ay); g.scale(ak, ak * SQ); g.rotate(t * 0.2); g.setLineDash([3000 * k, 99999]);
+  const A = at("arjuna"), [ax, ay, ak] = PJ(A[0], A[1], 2); g.save(); g.translate(ax, ay); g.scale(ak, ak * SQ); g.rotate(t * 0.2); g.setLineDash([3000 * k, 99999]);
   const P = new Path2D(); for (const r of [120, 82]) { P.moveTo(r, 0); P.arc(0, 0, r, 0, Math.PI * 2); } for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; P.moveTo(Math.cos(a) * 88, Math.sin(a) * 88); P.lineTo(Math.cos(a) * 114, Math.sin(a) * 114); }
   for (const [lw, col, bl] of [[16, "rgba(255,190,60,.35)", 24], [7, "rgba(255,214,90,.95)", 12], [2.6, "#fff6d0", 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw; g.stroke(P); } g.restore();
   const q = clamp((t - WD(9, 4) + 0.1) / 0.25); if (q > 0) { g.save(); g.globalAlpha = q; g.translate(540, 600); const sc = 1 + 1.2 * (1 - easeOut(clamp((t - WD(9, 4) + 0.1) / 0.18))); g.scale(sc, sc); g.textAlign = "center";
     g.font = '800 40px "Baloo 2"'; g.lineWidth = 9; g.strokeStyle = "#000"; g.strokeText("कल · आठवाँ दिन", 0, -62); g.fillStyle = "#ffd23a"; g.fillText("कल · आठवाँ दिन", 0, -62);
-    g.font = '800 78px "Baloo 2"'; g.lineWidth = 13; g.strokeStyle = "#5a0a06"; g.strokeText("इरावान का क्या होगा?", 0, 26); g.fillStyle = "#fff"; g.fillText("इरावान का क्या होगा?", 0, 26); g.restore(); } }
+    g.font = '800 78px "Baloo 2"'; g.lineWidth = 13; g.strokeStyle = "#5a0a06"; g.strokeText("अर्जुन के लिए सबसे भारी दिन!", 0, 26); g.fillStyle = "#fff"; g.fillText("अर्जुन के लिए सबसे भारी दिन!", 0, 26); g.restore(); } }
 function big(txt, t0, t1, col) { const t = t_, la = clamp((t - t0 + 0.05) / 0.15) * clamp((t1 - t) / 0.3); if (la <= 0) return; const pp = 1 + 1.0 * (1 - easeOut(clamp((t - t0 + 0.05) / 0.16)));
   g.save(); g.globalAlpha = la; g.translate(540, 680); g.scale(pp, pp); g.textAlign = "center"; g.font = '800 96px "Baloo 2"'; g.lineWidth = 14; g.lineJoin = "round"; g.strokeStyle = "#1a0a04"; g.strokeText(txt, 0, 0); g.fillStyle = col; g.fillText(txt, 0, 0); g.restore(); }
 const lerp2 = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
