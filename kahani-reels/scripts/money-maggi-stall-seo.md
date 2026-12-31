@@ -55,3 +55,54 @@ pahado ki maggi, pahadon wali maggi, maggi point, maggi stall business, maggi bu
 ## Cover text (already on `out/thumbnails/money-maggi-cover.png`)
 राजू का मैगी स्टॉल / ₹15 का पैकेट, ₹80 की प्लेट / फिर भी डूब रहा था 😳
 If you test a second cover, use the SEO angle: **"पहाड़ों की मैगी खाई है? / पीछे का हिसाब देखो 😳"**.
+
+---
+
+# English version (for the English cover)
+
+## Titles (pick one)
+1. You've had Pahado Wali Maggi… but do you know the numbers behind it? 🍜
+2. ₹15 packet, ₹80 plate: the real math of a mountain Maggi stall 🏔️
+3. How much does a Pahado Wali Maggi stall really earn? 💰
+4. Pahado Wali Maggi: ₹80 a plate, and he was still losing money 😳
+
+My pick: **1** as the Shorts title, **2** as the first line of the Instagram caption.
+
+## Instagram caption (copy-paste)
+```
+You've definitely had Pahado Wali Maggi 🍜🏔️
+But here's the thing: a ₹15 packet sells for ₹80 a plate… so how can the stall owner still lose money?
+
+Raju's story shows the full math of a mountain Maggi stall:
+👉 Cost and profit on every plate
+👉 A whole season's rent, paid in advance
+👉 And the one decision that changed everything
+
+The lesson: set up where people stop, not where they pass 📍
+
+Would you have moved the stall, or waited it out? Tell me in the comments 👇
+Follow for a new business story every week 💰
+
+(Fictional story, estimated numbers. Images and voice made with the help of AI.)
+
+#pahadowalimaggi #maggi #manali #businessstory #money
+```
+
+## YouTube Shorts description (copy-paste)
+```
+You've had Pahado Wali Maggi 🍜, but do you know the numbers behind it? A ₹15 packet, an ₹80 plate, and Raju was still losing money. The full math of one Maggi stall on the Manali road: cost per plate, profit per plate, the season's rent, and the one move that saved him ₹4 lakh in a season.
+
+Would you have moved the stall or waited? Comment below 👇
+
+Fictional story, estimated numbers (cost ≈ ₹30 a plate, price ≈ ₹80 a plate). For education only, not investment or business advice. Images and voice made with the help of AI.
+
+#pahadowalimaggi #businessstory #shorts
+```
+
+## YouTube tags (paste in the tags box)
+```
+pahado wali maggi, mountain maggi, maggi point, maggi stall business, maggi stall profit, manali maggi, hill station maggi, street food business india, roadside stall income, small business ideas india, business story, atal tunnel, manali road, how much does a maggi stall earn, money secrets, business case study
+```
+
+## Hashtag bank
+`#pahadowalimaggi` `#maggilover` `#manali` `#himachal` `#streetfoodbusiness` `#businessstory` `#smallbusiness` `#moneysecrets` `#indianfood`
