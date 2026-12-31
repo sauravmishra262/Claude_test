@@ -380,7 +380,10 @@ function solPos0(s, t) { let x = s.x, y = s.y; const w = warAmt(t);
   if (s.a === "K") { { const dc = Math.hypot(x - MC[0], y - MC[1]); [x, y] = rot(x, y, MC[0], MC[1], dc > MRI - 6 ? spin(t) : -1.4 * spin(t)); }   // outer ring and inner wheel turn opposite ways
     // after the strike the lower ring wraps round the Vajra's tip
     const lo = clamp((y - MC[1] - 60) / 160) * clamp(1 - Math.abs(x - 540) / 210); y += 26 * lo * ease(seg(t, STRIKE() - 0.1, STRIKE() + 1.2)) * (1 - ease(seg(t, B(9), E(9))));
-    y += advK(t) - MST * (1 - mk(t)) + front(s.x, t) * (0.75 + 0.25 * s.front) + 18 * press(t) * (0.6 + 0.4 * s.front) + 40 * (1 - s.front) * reinf(t); }
+    y += advK(t) - MST * (1 - mk(t)) + front(s.x, t) * (0.75 + 0.25 * s.front) + 18 * press(t) * (0.6 + 0.4 * s.front) + 40 * (1 - s.front) * reinf(t);
+    if (G2 && !CVB && !s.hero && HEROES.length) { const k0 = ARJ() - 0.2 + 0.3 * (s.mix || 0), sk = easeOut(seg(t, k0, k0 + 0.6)) * (1 - 0.5 * ease(seg(t, E(3) + 0.8, E(3) + 3.4)));
+      if (sk > 0) { const C = ARJC(), dx = x - C[0], dy = y - C[1], d = Math.hypot(dx, dy) || 1, fo = clamp(1 - d / 250);
+        if (fo > 0) { const m = (45 + 150 * Math.pow(gfr(s.ph * 13.7), 1.4)) * Math.pow(fo, 0.7) * sk; x += dx / d * m + Math.sin(s.ph * 5.1) * 20 * fo * sk; y += dy / d * m * 0.9; } } } }   // "बिखर गई": the line in front of Arjuna is blown apart
   else { if (s.pw) { const k = wings(t), bb = clamp((Math.abs(s.x - 540) - 50) / 160); [x, y] = rot(x, y, 540 + s.pw * 60, 985, SGN * s.pw * 0.8 * k * clamp((985 - s.y) / 190));
       const h = wingHit(t) * clamp((985 - s.y) / 190) * (0.35 + 0.65 * (s.mix || 0)); y -= 30 * h; }   // the prong tips drive into the ring's flanks
     if (s.y < 860 && Math.abs(s.x - 540) < 50) y -= 16 * ease(seg(t, MEET - 0.5, MEET + 0.3)) * (1 - ease(seg(t, B(9), E(9))));   // the tip stabs forward
@@ -478,7 +481,7 @@ function armyOutline(t) { if (!OLM) { OLM = document.createElement("canvas"); OL
 function camAt(t) {
   const bh = HEROES[0].at(t);
   const K0 = G1 && !CV && !CVB ? [[0, [540, 772, 1.75]], [0.8, [540, 776, 1.45]], [2.3, [540, 782, 0.68]]] : [[0, [540, 790, 0.64]]];
-  const K = [...K0, [MEET + 0.2, [540, 780, 0.7]], [B(2), [540, 770, 0.7]], [E(2) + 0.2, [540, 770, 0.72]], [B(3) + 0.3, [540, 790, 0.72]], [E(3), [540, 790, 0.72]], [B(4) + 0.3, [470, 770, 0.76]], [E(4), [470, 770, 0.76]], [B(5) + 0.3, [620, 770, 0.76]], [E(5), [620, 770, 0.76]], [B(6) + 0.3, [540, 760, 0.76]], [E(6), [540, 760, 0.76]], [B(7) + 0.3, [470, 800, 0.76]], [E(7), [470, 800, 0.76]], [B(8) + 0.3, [620, 810, 0.76]], [E(8), [620, 810, 0.74]], [WD(9, 3) - 0.2, [540, 860, 0.7]], [WD(9, 3) + 1.2, [540, 1040, 0.84]], [DURATION + 1, [540, 1040, 0.86]]];
+  const K = [...K0, [MEET + 0.2, [540, 780, 0.7]], [B(2), [540, 770, 0.7]], [E(2) + 0.2, [540, 770, 0.72]], [B(3) + 0.3, [540, 790, G2 ? 0.86 : 0.72]], [E(3), [540, 760, G2 ? 0.9 : 0.72]], [B(4) + 0.3, [470, 770, 0.76]], [E(4), [470, 770, 0.76]], [B(5) + 0.3, [620, 770, 0.76]], [E(5), [620, 770, 0.76]], [B(6) + 0.3, [540, 760, 0.76]], [E(6), [540, 760, 0.76]], [B(7) + 0.3, [470, 800, 0.76]], [E(7), [470, 800, 0.76]], [B(8) + 0.3, [620, 810, 0.76]], [E(8), [620, 810, 0.74]], [WD(9, 3) - 0.2, [540, 860, 0.7]], [WD(9, 3) + 1.2, [540, 1040, 0.84]], [DURATION + 1, [540, 1040, 0.86]]];
   if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { const k = ease(seg(t, K[i - 1][0], K[i][0])), a = K[i - 1][1], b = K[i][1]; const za = Math.log(a[2]), zb = Math.log(b[2]);
     return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), Math.exp(lerp(za, zb, k))]; } return K[K.length - 1][1]; }
 
@@ -556,7 +559,7 @@ function arrows(t) { if (CV) return; const w = warAmt(t); const n = Math.round(A
     for (let i = 0; i < n; i++) { const Q = ARW[i % ARW.length], a = Q[0], c = Q[2], d = Q[3]; const p = (t * (1.4 + c * 0.6) + d) % 1, an = a * Math.PI * 2;
       streak(A[0] + (c - 0.5) * 40, A[1] - 10, T[0] + Math.cos(an) * sp, T[1] + Math.sin(an) * sp * 0.8, p, arc, `rgba(${col},${0.95 * w})`, lw); } };
   if (!CV && !CVB) { // Arjuna's arrow storm: a wide fan onto the whole front of the ring
-    const A = HB("arjuna"); if (t > ARJ0() - 0.1 && t < E(3) + 0.3) { const w = clamp((t - ARJ0() + 0.1) / 0.2) * clamp((E(3) + 0.3 - t) / 0.3);
+    const A = HB("arjuna"); if (!G2 && t > ARJ0() - 0.1 && t < E(3) + 0.3) { const w = clamp((t - ARJ0() + 0.1) / 0.2) * clamp((E(3) + 0.3 - t) / 0.3);
       for (let i = 0; i < 90; i++) { const Q = ARW[i], p = (t * (1.5 + Q[2] * 0.7) + Q[3]) % 1, tx = 290 + Q[0] * 500, ty = MC[1] + 40 + advK(t) - 120 * Math.pow((tx - 540) / 260, 2) + Q[1] * 60;
         streak(A[0] + (Q[2] - 0.5) * 50, A[1] - 10, tx, ty, p, 150, `rgba(255,232,160,${0.95 * w})`, 2.4); } }
     volley(HB("satyaki"), HB("alamb"), WD(4, 3), BURN(), 24, 22, "170,255,240", 2.4, 50);
@@ -647,6 +650,25 @@ function dust7(t) { if (!G2 || t > MEET + 2.2) return; const N = 56;
     puff(K[0] + (gfr(i * 7.7) - 0.5) * 20, K[1] - age * 14, age, 1.9, 46, "205,170,120", 0.55);
     const px = 540 + (gfr(i * 5.3) - 0.5) * 300, py = 1000 + Math.abs(px - 540) * 0.3 + 230 - Math.abs(px - 540) * 0.9, P = solPos({ hero: 1, x: px, y: Math.max(py, 1010), a: "P", grp: 2, front: 0, ph: 0, mix: 0.5 }, b);
     puff(P[0] + (gfr(i * 9.1) - 0.5) * 20, P[1] + 30 + age * 14, age, 1.9, 42, "205,170,120", 0.5); } }
+let _ARJC = null; const ARJC = () => _ARJC || (_ARJC = (p => [p[0], p[1] - 70])(HEROES.find(h => h.id === "arjuna").at(ARJ())));
+const NAV = 320, AWAVES = () => [ARJ0() - 0.3, WD(3, 4) - 0.15, ARJ() - 0.6];
+let AVT = null;   // gv=a: every arrow is aimed at a real Kaurava soldier on the ring's front, who falls when it lands
+function avInit() { if (AVT) return; const W = AWAVES(), C = SOL.filter(s => s.a === "K" && !s.kal && s.grp !== 2 && s.dieT > W[0] + 0.5 && (() => { const q = solPos(s, ARJ0()); return q[1] - MC[1] - advK(ARJ0()) > 70 && Math.abs(q[0] - 540) < 250; })());
+  for (let i = C.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [C[i], C[j]] = [C[j], C[i]]; }
+  AVT = []; for (let i = 0; i < NAV && i < C.length; i++) { const t0 = W[i % 3] + (i / NAV) * 0.45, T = t0 + 0.6 + rnd() * 0.12; C[i].dieT = Math.min(C[i].dieT, T); AVT.push([C[i], t0, T, rnd()]); } }
+function arj7(t) { if (!G2 || CV || CVB) return; avInit(); const W = AWAVES(); if (t < W[0] - 0.4 || t > E(3) + 1.2) return; const A = HEROES.find(h => h.id === "arjuna").at(t);
+  const dk = ease(seg(t, W[0] - 0.4, W[0])) * (1 - ease(seg(t, E(3) + 0.1, E(3) + 0.6))); g.fillStyle = `rgba(6,10,20,${0.32 * dk})`; g.fillRect(0, 0, 1080, 1920);
+  { const [gx, gy, gk] = PJ(A[0], A[1], 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, "110,240,220", dk * 0.7, 0, t, 0.8 + 0.08 * Math.sin(t * 9)); g.restore();
+    const [sx, sy] = PJ(A[0], A[1], 16), gr = g.createRadialGradient(sx, sy, 0, sx, sy, 70); gr.addColorStop(0, `rgba(170,255,240,${0.35 * dk})`); gr.addColorStop(1, "rgba(170,255,240,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, 70, 0, 7); g.fill(); }
+  g.lineCap = "round";
+  for (const [s, t0, T, c] of AVT) { const p = (t - t0) / (T - t0), [tx, ty] = solPos(s, T);
+    if (p > 0 && p < 1) { const x0 = A[0] + (c - 0.5) * 30, y0 = A[1] - 10; streak(x0, y0, tx, ty, p, 380, "rgba(120,255,235,.3)", 9); streak(x0, y0, tx, ty, p, 380, "rgba(240,255,252,.98)", 3); }
+    else if (p >= 1 && t - T < 0.5) { const u = (t - T) / 0.5, [sx, sy, k] = PJ(tx, ty, 6); g.fillStyle = `rgba(200,255,245,${0.55 * (1 - u)})`; g.beginPath(); g.arc(sx, sy, (3 + 10 * u) * k, 0, 7); g.fill();
+      g.strokeStyle = `rgba(255,255,255,${1 - u})`; g.lineWidth = 2; for (let r = 0; r < 4; r++) { const an = r * 1.57 + c * 3; g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx + Math.cos(an) * 12 * k * (0.4 + u), sy + Math.sin(an) * 12 * k * (0.4 + u) * SQ); g.stroke(); } } }
+  for (const w of W) ring(A[0], A[1], t, w, "170,255,240", 1);
+  for (let i = 0; i < 22; i++) { const a = Math.PI * (0.2 + 0.6 * i / 21), K = solPos({ hero: 1, x: MC[0] + Math.cos(a) * (MRO - 10), y: MC[1] + Math.sin(a) * (MRO - 10), a: "K", grp: 1, front: 0.5, ph: 0, mix: 0.5 }, ARJ());
+    puff(K[0] + (gfr(i * 4.3) - 0.5) * 30, K[1] - (t - ARJ()) * 10, t - ARJ() - gfr(i * 2.9) * 0.25, 1.4, 34, "215,180,130", 0.38); }   // dust where the line breaks
+  const f = Math.max(0, 1 - (t - ARJ()) / 0.4); if (t >= ARJ() && f > 0) { g.fillStyle = `rgba(190,255,240,${0.16 * f})`; g.fillRect(0, 0, 1080, 1920); } }
 // a gold light runs round the Mandala on "मंडल व्यूह"
 function chase(t) { if (!G2) return; const t0 = WD(0, 7) - 0.05, u = (t - t0) / 1.4; if (u < 0 || u > 1) return; const C = solPos({ hero: 1, x: MC[0], y: MC[1], a: "K", grp: 1, front: 0.5, ph: 0, mix: 0.5 }, t);
   const head = -Math.PI / 2 + Math.PI * 2 * 1.25 * easeOut(u), fade = clamp((1 - u) / 0.25); g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round";
@@ -681,7 +703,7 @@ function twins7(t) { if (!G5) return; const t1 = SHALYA(), t0 = t1 - 0.55; if (t
     gr.addColorStop(0, `rgba(230,255,250,${0.9 * (1 - u)})`); gr.addColorStop(0.4, `rgba(120,255,235,${0.5 * (1 - u)})`); gr.addColorStop(1, "rgba(0,200,200,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, R, 0, 7); g.fill();
     g.fillStyle = `rgba(200,255,250,${0.25 * Math.pow(1 - u, 3)})`; g.fillRect(0, 0, 1080, 1920); }
   g.restore(); }
-function craneGlow(t) { t_ = t; if (!CV && !CVB) { dust7(t); impact(t, MEET, 1); impact(t, STRIKE(), 0.75); chase(t); shankha7(t); twins7(t); } tipLines(t); eleMarks(t); maya(t); fire7(t); if (CV || CVB) return;
+function craneGlow(t) { t_ = t; if (Q.has("noov")) return; if (!CV && !CVB) { dust7(t); impact(t, MEET, 1); impact(t, STRIKE(), 0.75); chase(t); shankha7(t); twins7(t); } tipLines(t); eleMarks(t); arj7(t); maya(t); fire7(t); if (CV || CVB) return;
   const H = id => HEROES.find(h => h.id === id), at = (id, tt) => H(id).at(tt ?? t);
   flash(ARJ(), "255,220,150", 0.22); big("बाण वर्षा!", WD(3, 4), E(3) + 0.3, "#ffe08a");
   wave(t, INDRA(), at("satyaki", INDRA()), "255,214,90", 300, "इंद्र अस्त्र");
