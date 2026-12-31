@@ -73,10 +73,13 @@
 import * as THREE from "three";
 const W = 540, H = 960, Q = new URLSearchParams(location.search), VO = "voiceover/maggi-stall/maggi";
 if (Q.get("clean")) document.getElementById("stage").classList.add("clean");
+const EN = Q.get("lang") !== "hi";   // owner: all text on screen in English (Hindi with ?lang=hi)
+const EN_SUBS = ["A fifteen-rupee packet,", "an eighty-rupee plate,", "and still Raju was sinking.", "His Maggi stall stood on the road to Manali.", "Rent for the whole season,", "three lakh rupees, in advance.", "Then a new tunnel opened,", "and the cars stopped passing his stall.", "Just ten plates a whole day.", "But Raju had driven a truck for ten years.", "He knew where cars get stuck", "for hours: before the tunnel,", "at the snowy bend.", "He got the panchayat's permission,", "and parked his cart right there.", "People stuck in a jam are hungry,", "and they don't haggle.", "A hundred plates a day on average,", "fifty rupees saved on every plate.", "When the season ended,", "four lakh in his hand.", "Set up your shop", "where people stop,", "not where they pass by.", "Would you move the shop,", "or wait? Comment below."];
+if (EN) document.querySelector("#hook").innerHTML = '<div class="ser">MAGGI STALL</div><div class="tl">₹15 packet, ₹80 plate</div><div class="tl2" style="font-size:41px">Still, Raju was sinking 😳</div><i></i>';
 const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), lerp = (a, b, k) => a + (b - a) * k;
 const ease = k => k * k * (3 - 2 * k), easeOut = k => 1 - (1 - k) * (1 - k), easeIn = k => k * k;
 const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
-const PLACES = [{ n: "मनाली", st: "हिमाचल प्रदेश", lo: 77.19, la: 32.24 }];
+const PLACES = [{ n: (EN ? "Manali" : "मनाली"), st: (EN ? "Himachal Pradesh" : "हिमाचल प्रदेश"), lo: 77.19, la: 32.24 }];
 
 // ================================================================== the relief map (Three.js)
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("map"), antialias: true, preserveDrawingBuffer: true });
@@ -312,7 +315,7 @@ function stall(x, y, s, t, o = {}) {   // the roadside stall: posts, blue tin ro
   for (let i = 0; i < 8; i++) { c.beginPath(); c.arc(-110 + i * 30, -205, 9, Math.PI, 0); c.fillStyle = "#e8eaee"; c.fill(); c.lineWidth = 1.5; c.strokeStyle = INK; c.stroke(); }
   c.beginPath(); c.moveTo(-190, -330); c.lineTo(190, -330); c.lineTo(170, -380); c.lineTo(-170, -380); c.closePath(); c.fillStyle = "#3a7ac8"; c.fill(); ink(); c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 3; for (let i = 0; i < 14; i++) { c.beginPath(); c.moveTo(-180 + i * 27, -332); c.lineTo(-163 + i * 25, -378); c.stroke(); }
   if (o.board !== null) { c.beginPath(); c.rect(-120, -440, 240, 58); c.fillStyle = "#f2c232"; c.fill(); ink(); c.beginPath(); c.rect(-112, -432, 224, 42); c.fillStyle = "#d8262e"; c.fill();
-  c.fillStyle = "#fff4d8"; c.font = "800 30px 'Baloo 2'"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(o.board || "राजू मैगी पॉइंट", 0, -408); }
+  c.fillStyle = "#fff4d8"; c.font = EN ? "800 23px 'Baloo 2'" : "800 30px 'Baloo 2'"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(o.board || (EN ? "RAJU'S MAGGI POINT" : "राजू मैगी पॉइंट"), 0, -408); }
   for (const px of [-150, 150]) { c.beginPath(); c.rect(px - 8, -330, 16, 330); c.fillStyle = "#4a2e18"; c.fill(); ink(); }
   if (o.counter !== false) { c.beginPath(); c.rect(-160, -130, 320, 130); c.fillStyle = "#a8743e"; c.fill(); ink(); c.fillStyle = "#c08850"; for (let i = 0; i < 4; i++) c.fillRect(-156, -126 + i * 32, 312, 26); c.beginPath(); c.rect(-170, -142, 340, 16); c.fillStyle = "#5a3a22"; c.fill(); ink(); }
   c.restore(); }
@@ -410,23 +413,25 @@ const SHOTDEFS = () => [
   [0, { art: (lt, t) => hookArt(lt, t) }],
   [B(1), { map: 1, run: (lt, t) => { mapState([seg(lt, 0, 0.3)], [], t); LABELS = [1]; FLASH = seg(lt, B(2) - B(1) - 0.25, B(2) - B(1)); }, cam: lt => glideDive("over", 0, lt, B(2) - B(1), 0.55) }],
   [B(2), { art: (lt, t) => { pic("m02", lt, 1.2, { z0: 1.12, z1: 1.0, px0: 60, px1: 40 }); FLASH = 0.7 * (1 - seg(lt, 0, 0.3)); } }],
-  [B(2) + 1.0, { art: (lt, t) => { pic("m03", lt, 2.6, { z0: 1.0, z1: 1.06, px0: -60, px1: -85 }); STAMP = STAMPAT(t, SB(2, 1), "₹3,00,000", 80, 420); CARD = ["किराया", "पूरा सीज़न, एडवांस"]; } }],
-  [B(3), { art: (lt, t) => { pic("m04", lt, 3.4, { z0: 1.0, z1: 1.1, px0: 70, px1: -60 }); CARD = lt > 0.6 ? ["नई सुरंग", "पुरानी सड़क ख़ाली"] : null; } }],
-  [B(4), { art: (lt, t) => { pic("m05", lt, 2.2, { z0: 1.0, z1: 1.08, px0: 40, px1: 0 }); STAMP = STAMPAT(t, T(4, 0.45), "10 प्लेट", 90, 150); } }],
-  [B(5), { art: (lt, t) => { pic("m06", lt, 2.2, { z0: 1.06, z1: 1.0, px0: 80, px1: 60 }); CARD = ["पहले", "10 साल ट्रक ड्राइवर"]; } }],
-  [B(6), { art: (lt, t) => { pic("m07", lt, 4.7, { z0: 1.0, z1: 1.14, px0: -40, px1: -110, ay: 0.4 }); CARD = lt > 0.5 ? ["सुरंग से पहले", "बर्फ़ वाला मोड़"] : null; } }],
-  [B(7), { art: (lt, t) => { pic("m08", lt, 3.0, { z0: 1.0, z1: 1.08, px0: 40, px1: -60 }); CARD = lt > 0.3 ? ["इजाज़त", "पंचायत से"] : null; } }],
-  [B(8), { art: (lt, t) => { pic("m09", lt, 3.6, { z0: 1.0, z1: 1.04, px0: 95, px1: -95 }); if (t > SB(8, 1)) CARD = ["जाम में", "मोलभाव नहीं"]; } }],
-  [B(9), { art: (lt, t) => { pic("m10", lt, 3.9, { z0: 1.0, z1: 1.1, px0: 20, px1: -30, dy: 60, sky: "#c4d4e8" }); STAMP = t < SB(9, 1) - 0.05 ? STAMPAT(t, B(9) + 0.1, "100 प्लेट / दिन", 64, 560) : STAMPAT(t, SB(9, 1), "₹80 − ₹30 = ₹50", 56, 560); } }],
-  [B(10), { art: (lt, t) => { pic("m11", lt, 2.6, { z0: 1.0, z1: 1.08, px0: 40, px1: 10 }); STAMP = STAMPAT(t, SB(10, 1), "₹4 लाख", 96, 440); } }],
-  [B(11), { art: (lt, t) => { pic("m12", lt, 3.8, { z0: 1.0, z1: 1.05, px0: 0, px1: 0 }); CARD = t > SB(11, 1) - 0.1 ? ["सबक", "जहाँ लोग रुकते हैं"] : null; } }],
+  [B(2) + 1.0, { art: (lt, t) => { pic("m03", lt, 2.6, { z0: 1.0, z1: 1.06, px0: -60, px1: -85 }); STAMP = STAMPAT(t, SB(2, 1), "₹3,00,000", 80, 420); CARD = [(EN ? "Rent" : "किराया"), (EN ? "whole season, in advance" : "पूरा सीज़न, एडवांस")]; } }],
+  [B(3), { art: (lt, t) => { pic("m04", lt, 3.4, { z0: 1.0, z1: 1.1, px0: 70, px1: -60 }); CARD = lt > 0.6 ? [(EN ? "New tunnel" : "नई सुरंग"), (EN ? "old road empty" : "पुरानी सड़क ख़ाली")] : null; } }],
+  [B(4), { art: (lt, t) => { pic("m05", lt, 2.2, { z0: 1.0, z1: 1.08, px0: 40, px1: 0 }); STAMP = STAMPAT(t, T(4, 0.45), (EN ? "10 plates" : "10 प्लेट"), 90, 150); } }],
+  [B(5), { art: (lt, t) => { pic("m06", lt, 2.2, { z0: 1.06, z1: 1.0, px0: 80, px1: 60 }); CARD = [(EN ? "Before" : "पहले"), (EN ? "truck driver for 10 years" : "10 साल ट्रक ड्राइवर")]; } }],
+  [B(6), { art: (lt, t) => { pic("m07", lt, 4.7, { z0: 1.0, z1: 1.14, px0: -40, px1: -110, ay: 0.4 }); CARD = lt > 0.5 ? [(EN ? "Before the tunnel" : "सुरंग से पहले"), (EN ? "the snowy bend" : "बर्फ़ वाला मोड़")] : null; } }],
+  [B(7), { art: (lt, t) => { pic("m08", lt, 3.0, { z0: 1.0, z1: 1.08, px0: 40, px1: -60 }); CARD = lt > 0.3 ? [(EN ? "Permission" : "इजाज़त"), (EN ? "from the panchayat" : "पंचायत से")] : null; } }],
+  [B(8), { art: (lt, t) => { pic("m09", lt, 3.6, { z0: 1.0, z1: 1.04, px0: 95, px1: -95 }); if (t > SB(8, 1)) CARD = [(EN ? "Stuck in a jam" : "जाम में"), (EN ? "no haggling" : "मोलभाव नहीं")]; } }],
+  [B(9), { art: (lt, t) => { pic("m10", lt, 3.9, { z0: 1.0, z1: 1.1, px0: 20, px1: -30, dy: 60, sky: "#c4d4e8" }); STAMP = t < SB(9, 1) - 0.05 ? STAMPAT(t, B(9) + 0.1, (EN ? "100 plates / day" : "100 प्लेट / दिन"), 64, 560) : STAMPAT(t, SB(9, 1), "₹80 − ₹30 = ₹50", 56, 560); } }],
+  [B(10), { art: (lt, t) => { pic("m11", lt, 2.6, { z0: 1.0, z1: 1.08, px0: 40, px1: 10 }); STAMP = STAMPAT(t, SB(10, 1), (EN ? "₹4 lakh" : "₹4 लाख"), 96, 440); } }],
+  [B(11), { art: (lt, t) => { pic("m12", lt, 3.8, { z0: 1.0, z1: 1.05, px0: 0, px1: 0 }); CARD = t > SB(11, 1) - 0.1 ? [(EN ? "Lesson" : "सबक"), (EN ? "where people stop" : "जहाँ लोग रुकते हैं")] : null; } }],
   [B(12), { art: (lt, t) => { pic("m13", lt, 3.0, { z0: 1.0, z1: 1.08, px0: 40, px1: 20 }); } }],
   [TL.duration - 0.55, { art: (lt, t) => hookArt(lt, t) }],
 ];
 const READY_TL = Promise.all([fetch(VO + "-timeline.json").then(r => r.json())]).then(([d]) => {
   TL = d; window.DURATION = Math.round((d.duration + 0.8) * 10) / 10;
   // caption chunks of up to 3 words, each word keeps its spoken time
-  for (const p of d.paras) for (const s of p.subs) { const w = s.text.split(" "); for (let i = 0; i < w.length; i += 3) SUBS.push({ words: w.slice(i, i + 3), times: s.words.slice(i, i + 3) }); }
+  let si = 0; for (const p of d.paras) for (const s of p.subs) { let w = s.text.split(" "), tm = s.words;
+    if (EN) { w = EN_SUBS[si].split(" "); const a = s.words[0], b = Math.max(s.end - 0.15, a + 0.3); tm = w.map((_, i) => a + (b - a) * i / w.length); } si++;
+    for (let i = 0; i < w.length; i += 3) SUBS.push({ words: w.slice(i, i + 3), times: tm.slice(i, i + 3) }); }
   SUBS.forEach((s, i) => { s.start = s.times[0] - 0.05; s.end = i + 1 < SUBS.length ? Math.min(SUBS[i + 1].times[0] - 0.05, s.times[s.times.length - 1] + 0.8) : d.duration; });
   SHOTS = SHOTDEFS().map(([a, x]) => ({ t0: a, x })); SHOTS.forEach((s, i) => s.t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : window.DURATION);
   window.SHOTS = SHOTS.map(s => [s.t0]); window.SFX = { cuts: SHOTS.map(s => s.t0).filter(a => a > 0), hits: [] };
@@ -445,7 +450,7 @@ function caption(t) {
   const h = 52, box = y => [30, y, 510, y + h], y = [700, 610, 790].find(y => !hitsFace(box(y))) ?? 700; capEl.style.top = y + "px";
 }
 function overlays(t, isMap) {
-  tagEl.textContent = "कहानी काल्पनिक · आँकड़े अनुमान"; tagEl.style.opacity = 1;
+  tagEl.textContent = EN ? "Fictional story · estimated numbers" : "कहानी काल्पनिक · आँकड़े अनुमान"; tagEl.style.opacity = 1;
   if (CARD) { cardEl.innerHTML = `<i>${CARD[0]}</i>${CARD[1]}`; cardEl.style.opacity = 1; } else cardEl.style.opacity = 0;
   if (STAMP) { const [txt, k, size, top] = STAMP; stampEl.textContent = txt; stampEl.style.fontSize = (size || 86) + "px"; stampEl.style.top = (top || 330) + "px"; stampEl.style.opacity = k; stampEl.style.transform = `translateX(-50%) rotate(-4deg) scale(${(1.35 - 0.35 * easeOut(k)).toFixed(3)})`; } else stampEl.style.opacity = 0;
   labelEls.forEach((e, i) => { const a = isMap && !STAMP ? (LABELS[i] || 0) : 0; if (a <= 0.01) { e.style.opacity = 0; return; }
