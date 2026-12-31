@@ -41,11 +41,15 @@ const KWAVE = x => KFR[clamp((x + 40) >> 3, 0, 150)] || 740;
     m.lineWidth = 26; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; m.beginPath(); m.moveTo(MC[0] + Math.cos(a) * 52, MC[1] + Math.sin(a) * 52); m.lineTo(MC[0] + Math.cos(a) * (MR2I + 4), MC[1] + Math.sin(a) * (MR2I + 4)); m.stroke(); }
     m.lineWidth = 20; for (let i = 0; i < 12; i++) { const a = (i + 0.5) / 12 * Math.PI * 2; m.beginPath(); m.moveTo(MC[0] + Math.cos(a) * (MR2O - 4), MC[1] + Math.sin(a) * (MR2O - 4)); m.lineTo(MC[0] + Math.cos(a) * (MRI + 4), MC[1] + Math.sin(a) * (MRI + 4)); m.stroke(); } });
   // Vajra (tip up): central prong, two curved side prongs, upper head, grip, lower head with small prongs
-  const SPL = [[500, 990], [455, 965], [405, 925], [365, 880], [338, 828], [330, 790], [352, 796], [384, 836], [424, 872], [470, 902], [508, 930]];
-  const MP = wmask(m => { poly(m, [[540, 780], [592, 880], [584, 985], [496, 985], [488, 880]]); poly(m, SPL); poly(m, SPL, 1);
-    m.beginPath(); m.ellipse(540, 990, 125, 46, 0, 0, 7); m.fill(); poly(m, [[508, 1020], [572, 1020], [572, 1110], [508, 1110]]); m.beginPath(); m.ellipse(540, 1065, 62, 26, 0, 0, 7); m.fill();
-    m.beginPath(); m.ellipse(540, 1140, 110, 40, 0, 0, 7); m.fill(); poly(m, [[540, 1230], [572, 1160], [508, 1160]]);
-    for (const mir of [0, 1]) poly(m, [[452, 1150], [420, 1196], [404, 1224], [426, 1214], [470, 1170]], mir); });
+  // a real vajra: each head is a closed bud of curved prongs that bulge out and meet at the central spike
+  const prong = (sd, bx, by, tx, ty, bulge, w0) => { const C = u => [bx + (tx - bx) * u + sd * bulge * Math.pow(Math.sin(Math.PI * u), 0.9), by + (ty - by) * u], L = [], Rr = [];
+    for (let u = 0; u <= 1.0001; u += 0.04) { const [cx, cy] = C(u), [ax2, ay2] = C(Math.min(1, u + 0.01)), [bx2, by2] = C(Math.max(0, u - 0.01)), dx = ax2 - bx2, dy = ay2 - by2, n = Math.hypot(dx, dy) || 1, w = w0 * (1 - 0.4 * u) / 2;
+      L.push([cx - dy / n * w, cy + dx / n * w]); Rr.push([cx + dy / n * w, cy - dx / n * w]); } return L.concat(Rr.reverse()); };
+  const MP = wmask(m => { poly(m, [[540, 776], [566, 860], [562, 988], [518, 988], [514, 860]]);
+    for (const sd of [-1, 1]) { poly(m, prong(sd, 540 + sd * 64, 982, 540 + sd * 12, 796, 96, 46)); poly(m, prong(sd, 540 + sd * 46, 1128, 540 + sd * 8, 1236, 52, 32)); }
+    m.beginPath(); m.ellipse(540, 990, 96, 30, 0, 0, 7); m.fill(); poly(m, [[514, 1010], [566, 1010], [566, 1112], [514, 1112]]);
+    m.beginPath(); m.ellipse(540, 1061, 48, 36, 0, 0, 7); m.fill(); m.beginPath(); m.ellipse(540, 1124, 80, 26, 0, 0, 7); m.fill();
+    poly(m, [[540, 1246], [555, 1190], [552, 1135], [528, 1135], [525, 1190]]); });
   const kE = x => { let y = 900; while (y > 200 && !inW(MK, x, y)) y -= 3; return y; }, pE = x => { let y = 700; while (y < 1260 && !inW(MP, x, y)) y += 3; return y; };
   for (let c = 0; c <= 150; c++) { const x = c * 8 - 40; KFR[c] = kE(x); PFR[c] = pE(x); }
   let r = 0; for (let y = 230; y < 1250; y += STEP * 0.87, r++) for (let x = -40 + (r & 1 ? STEP / 2 : 0); x < 1120; x += STEP) { const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2;
@@ -54,7 +58,7 @@ const KWAVE = x => KFR[clamp((x + 40) >> 3, 0, 150)] || 740;
       const d = KFR[clamp((xx + 40) >> 3, 0, 150)] - yy;
       SOL.push({ sc: dc < 26 || (onRing && (seg30 || Math.abs(dc - ERR) < 5) && !kal) || (dc > MR2I && dc < MR2O && Math.abs(dc - (MR2I + MR2O) / 2) < 5) ? 2 : 0, x: xx, y: yy, a: "K", grp: d < 50 ? 0 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < (onRing ? 0.06 : 0.03), wing: 0, cw: 0, kal, dc, an, mix: Math.pow(rnd(), 0.7) }); }
     else if (inW(MP, xx, yy)) { const d = yy - PFR[clamp((xx + 40) >> 3, 0, 150)], ax = Math.abs(xx - 540);
-      const pw = yy < 1000 && ax > 52 && !(yy > 950 && ax < 130) ? Math.sign(xx - 540) : 0;   // side prongs (the Vajra's "wings")
+      const pw = yy < 972 && ax > 30 ? Math.sign(xx - 540) : 0;   // side prongs (the Vajra's "wings")
       SOL.push({ sc: ax < 9 && yy < 1230 ? 2 : (yy > 1015 && yy < 1115 && ax < 34) ? 1 : 0, x: xx, y: yy, a: "P", grp: d < 50 ? 0 : yy > 1120 ? 2 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, wing: 0, pw, mix: Math.pow(rnd(), 0.7) }); } } }
 ''')
 R("for (const s of SOL) { s.mix = rnd();", "for (const s of SOL) { s.mix = s.mix ?? rnd();")
@@ -90,11 +94,12 @@ function pincer(t) { return 0; }
 // the Mandala turns while it marches and stops when the Vajra hits it
 function spin(t) { return CV ? 0 : 0.34 * (1 - Math.pow(1 - seg(t, 0, MEET + 0.2), 2)); }
 // the Vajra's side prongs: open while marching, close a little at the collision, slam into the ring on "टकराया", then stay locked
-function wings(t) { if (CV) return 1; if (CVB && Q.has("cvw")) return +Q.get("cvw"); return -0.35 * Math.sin(Math.PI * 2 * t / 0.95) * ease(seg(t, 0.05, 0.3)) * (1 - ease(seg(t, MEET - 0.5, MEET - 0.05))) + 0.35 * ease(seg(t, 0.5, MEET + 0.1)) + 0.55 * ease(seg(t, STRIKE() - 0.45, STRIKE() + 0.1)) + 0.5 * flap(t) + 0.05 * Math.sin(Math.PI * 2 * t / 1.3) * ease(seg(t, STRIKE() + 0.4, STRIKE() + 1.2)); }
+function wings(t) { if (CV) return 0; if (CVB && Q.has("cvw")) return +Q.get("cvw"); return Math.sin(Math.PI * clamp((t - 0.25) / (MEET - 0.75))) ** 1.4; }   // owner: open once while marching, back to the pointed bud before the hit
+const SGN = +(Q.get("sgn") || 1);
 function wingHit(t) { if (CV) return 0; return ease(seg(t, STRIKE() - 0.25, STRIKE() + 0.35)); }
 function chomp(t) { return 0; }
 function jaw(t) { return 0; }
-function wingPt(sd, t) { return solPos({ hero: 1, x: 540 + sd * 190, y: 830, a: "P", grp: 1, front: 0.5, ph: 0, pw: sd, mix: 0.5 }, t); }
+function wingPt(sd, t) { return solPos({ hero: 1, x: 540 + sd * 120, y: 880, a: "P", grp: 1, front: 0.5, ph: 0, pw: sd, mix: 0.5 }, t); }
 let BSF = null, WCN = {};
 function press(t) { return ease(seg(t, CON(), CON() + 2.4)); }
 const VV = Q.get("v") || "b", ENH = VV === "a" || VV === "b", SLOWV = VV === "b", DIMV = VV === "b";
@@ -112,8 +117,8 @@ function solPos0(s, t) { let x = s.x, y = s.y; const w = warAmt(t);
     // after the strike the lower ring wraps round the Vajra's tip
     const lo = clamp((y - MC[1] - 60) / 160) * clamp(1 - Math.abs(x - 540) / 210); y += 26 * lo * ease(seg(t, STRIKE() - 0.1, STRIKE() + 1.2)) * (1 - ease(seg(t, B(9), E(9))));
     y += advK(t) - MST * (1 - mk(t)) + front(s.x, t) * (0.75 + 0.25 * s.front) + 18 * press(t) * (0.6 + 0.4 * s.front) + 40 * (1 - s.front) * reinf(t); }
-  else { if (s.pw) { const k = wings(t), bb = clamp((Math.abs(s.x - 540) - 50) / 160); [x, y] = rot(x, y, 540 + s.pw * 48, 985, -s.pw * 0.2 * k * bb);
-      const h = wingHit(t) * bb * (0.35 + 0.65 * (s.mix || 0)); x -= s.pw * 6 * h; y -= 38 * h; }   // the prong tips drive into the ring's flanks
+  else { if (s.pw) { const k = wings(t), bb = clamp((Math.abs(s.x - 540) - 50) / 160); [x, y] = rot(x, y, 540 + s.pw * 60, 985, SGN * s.pw * 0.42 * k * clamp((985 - s.y) / 190));
+      const h = wingHit(t) * clamp((985 - s.y) / 190) * (0.35 + 0.65 * (s.mix || 0)); y -= 30 * h; }   // the prong tips drive into the ring's flanks
     if (s.y < 860 && Math.abs(s.x - 540) < 50) y -= 16 * ease(seg(t, MEET - 0.5, MEET + 0.3)) * (1 - ease(seg(t, B(9), E(9))));   // the tip stabs forward
     y += -advP(t) + MST * (1 - mk(t)) - 40 * (1 - s.front) * reinf(t); }
   if (w > 0 && s.front > 0.3) { const f = (s.front - 0.3) / 0.7 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + t * 0.35) * Math.sin(s.x * 0.007 - t * 0.2);
@@ -265,7 +270,17 @@ function srcSand(t) { if (CV || CVB || COVER) return;
   g.save(); g.globalAlpha = 1 - ease(seg(t, WD(9, 3) - 0.6, WD(9, 3) - 0.1)); g.setTransform(1, 0, 0, 1, 1030, 468); g.textAlign = "right"; g.textBaseline = "top";
   const L = [['800 44px "Baloo 2"', "स्रोत: महाभारत, भीष्म पर्व"], ['800 40px "Baloo 2"', "(दिन 7)"]]; let y = 0;
   for (const [f, tx] of L) { g.font = f; g.lineJoin = "round"; g.lineWidth = 7; g.strokeStyle = "rgba(30,16,4,.7)"; g.strokeText(tx, 0, y); g.fillStyle = "rgba(30,16,4,.5)"; g.fillText(tx, 2.5, y + 3); g.fillStyle = "#fff"; g.fillText(tx, 0, y); y += parseInt(f.split(" ")[1]) + 6; } g.restore(); }
-function craneGlow(t) { t_ = t; tipLines(t); eleMarks(t); maya(t); if (CV || CVB) return;
+function impact(t, t0, pw) { const u = (t - t0 + 0.04) / 0.95; if (u < 0 || u > 1) return; const W = solPos({ hero: 1, x: 540, y: 786, a: "P", grp: 0, front: 1, ph: 0, mix: 0.5 }, t0), [sx, sy, k] = PJ(W[0], W[1] - 10, 6);
+  const fr = v => { const q = Math.sin(v) * 43758.5453; return q - Math.floor(q); }, fl = Math.pow(1 - u, 2.2), sq = typeof SQ === "number" ? SQ : 0.6;
+  g.save(); g.fillStyle = `rgba(255,225,170,${0.32 * Math.pow(1 - u, 4) * pw})`; g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.globalCompositeOperation = "lighter";
+  const Rg = 300 * k * pw * (0.45 + 0.55 * easeOut(Math.min(1, u * 4))), gr = g.createRadialGradient(sx, sy, 0, sx, sy, Rg);
+  gr.addColorStop(0, `rgba(255,250,228,${0.95 * fl})`); gr.addColorStop(0.22, `rgba(255,205,95,${0.6 * fl})`); gr.addColorStop(1, "rgba(255,120,30,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, Rg, 0, 7); g.fill();
+  for (const [d0, sp] of [[0, 1], [0.12, 0.7]]) { const uu = clamp(u - d0); if (uu <= 0 || uu >= 1) continue; const rr = (30 + 460 * sp * easeOut(uu)) * k * pw; g.strokeStyle = `rgba(255,232,175,${0.85 * (1 - uu)})`; g.lineWidth = 9 * (1 - uu) + 1; g.beginPath(); g.ellipse(sx, sy, rr, rr * sq, 0, 0, 7); g.stroke(); }
+  g.lineCap = "round"; for (let i = 0; i < 70; i++) { const a = fr(i * 12.99 + t0) * Math.PI * 2, v = (160 + 440 * fr(i * 78.23 + t0)) * k * pw, d = v * easeOut(Math.min(1, u * 1.5)), d1 = d * 0.78;
+    g.strokeStyle = `rgba(255,${200 + (i % 3) * 18},${110 + (i % 4) * 30},${0.95 * (1 - u)})`; g.lineWidth = 4 * (1 - u) + 1;
+    g.beginPath(); g.moveTo(sx + Math.cos(a) * d1, sy + Math.sin(a) * d1 * sq); g.lineTo(sx + Math.cos(a) * d, sy + Math.sin(a) * d * sq); g.stroke(); }
+  g.restore(); }
+function craneGlow(t) { t_ = t; if (!CV && !CVB) { impact(t, MEET, 1); impact(t, STRIKE(), 0.75); } tipLines(t); eleMarks(t); maya(t); if (CV || CVB) return;
   const H = id => HEROES.find(h => h.id === id), at = (id, tt) => H(id).at(tt ?? t);
   flash(ARJ(), "255,220,150", 0.22); big("बाण वर्षा!", WD(3, 4), E(3) + 0.3, "#ffe08a");
   wave(t, INDRA(), at("satyaki", INDRA()), "255,214,90", 300, "इंद्र अस्त्र");
@@ -281,7 +296,7 @@ function craneGlow(t) { t_ = t; tipLines(t); eleMarks(t); maya(t); if (CV || CVB
   for (const [lw, col, bl] of [[16, "rgba(255,190,60,.35)", 24], [7, "rgba(255,214,90,.95)", 12], [2.6, "#fff6d0", 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw; g.stroke(P); } g.restore();
   const q = clamp((t - WD(9, 4) + 0.1) / 0.25); if (q > 0) { g.save(); g.globalAlpha = q; g.translate(540, 600); const sc = 1 + 1.2 * (1 - easeOut(clamp((t - WD(9, 4) + 0.1) / 0.18))); g.scale(sc, sc); g.textAlign = "center";
     g.font = '800 40px "Baloo 2"'; g.lineWidth = 9; g.strokeStyle = "#000"; g.strokeText("कल · आठवाँ दिन", 0, -62); g.fillStyle = "#ffd23a"; g.fillText("कल · आठवाँ दिन", 0, -62);
-    g.font = '800 78px "Baloo 2"'; g.lineWidth = 13; g.strokeStyle = "#5a0a06"; g.strokeText("अर्जुन के लिए सबसे भारी दिन!", 0, 26); g.fillStyle = "#fff"; g.fillText("अर्जुन के लिए सबसे भारी दिन!", 0, 26); g.restore(); } }
+    g.font = '800 78px "Baloo 2"'; g.lineWidth = 13; g.strokeStyle = "#5a0a06"; g.strokeText("अर्जुन के लिए मुश्किल दिन", 0, 26); g.fillStyle = "#fff"; g.fillText("अर्जुन के लिए मुश्किल दिन", 0, 26); g.restore(); } }
 function big(txt, t0, t1, col) { const t = t_, la = clamp((t - t0 + 0.05) / 0.15) * clamp((t1 - t) / 0.3); if (la <= 0) return; const pp = 1 + 1.0 * (1 - easeOut(clamp((t - t0 + 0.05) / 0.16)));
   g.save(); g.globalAlpha = la; g.translate(540, 680); g.scale(pp, pp); g.textAlign = "center"; g.font = '800 96px "Baloo 2"'; g.lineWidth = 14; g.lineJoin = "round"; g.strokeStyle = "#1a0a04"; g.strokeText(txt, 0, 0); g.fillStyle = col; g.fillText(txt, 0, 0); g.restore(); }
 const lerp2 = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];

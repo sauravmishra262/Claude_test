@@ -43,4 +43,4 @@ Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dram
 - Collision at 2.6 s: the Vajra's tip drives into the ring; the two side prongs act as the wings and slam into the ring's flanks on "टकराई", then stay locked. The ring closes round the tip and the two bodies keep pressing together.
 - Gold edges only on the Vajra's tip and prong tips and on the ring's front arc, during the march and the strike.
 - Duels as open-sand rings with tokens and labels: Arjuna's Indra weapon volley across the front, Satyaki burning Alambusha's illusion (a dark cloud that burns away), Iravan vs Vinda + Anuvinda, Drona's arrow on Shankha (Virata reaching him), the twins' arrows on Shalya and his chariot pulling away, Kripa and Chekitana both fainting.
-- End: the camera pulls up, Arjuna in a gold ring over the Pandava half, with "कल · आठवाँ दिन / अर्जुन के लिए सबसे भारी दिन!".
+- End: the camera pulls up, Arjuna in a gold ring over the Pandava half, with "कल · आठवाँ दिन / अर्जुन के लिए मुश्किल दिन".
