@@ -3,12 +3,12 @@
 ## Thumbnails (1280×720, for YouTube Test & Compare)
 | File | Hook | Pays off at |
 |---|---|---|
-| `out/thumbnails/maha-day1-long-thumb-a.png` | **16 साल का लड़का vs भीष्म / ध्वज काट गिराया!** (Abhimanyu vs Bhishma's palm-tree banner) | 3:56 |
-| `out/thumbnails/maha-day1-long-thumb-b.png` | **भीष्म की कसम: पांडव को नहीं मारूँगा / फिर भी पांडव हारने लगे?** | 0:00 and 6:48 |
+| `out/thumbnails/maha-day1-long-thumb-a.png` | **16 साल का लड़का vs भीष्म / ध्वज काट गिराया!** (Abhimanyu's arrow snaps Bhishma's palm-tree banner over the Kaurava army) | 3:56 |
+| `out/thumbnails/maha-day1-long-thumb-b.png` | **भीष्म की कसम: पांडव को नहीं मारूँगा / फिर भी पांडव हारने लगे?** (Bhishma's crimson light over his army) | 0:00 and 6:48 |
 | `out/thumbnails/maha-day1-long-thumb-c.png` | **पहले ही दिन किसका पलड़ा भारी? / 24 लाख vs 15 लाख** (the video's golden scale) | 0:32 and 6:37 |
 
 Recommended to test: all three. **a** has the strongest gap (a boy beating the grandsire).
-Sources: `tools/thumbnails/maha18/day1long-a/b/c.html` (owner's AI images 02 and 21, with "Artistic visualization" on them).
+Sources: `tools/thumbnails/maha18/day1long-a/b/c.html` on custom 3D army shots rendered from `mahabharata-day1-long.html` with `?clean=2&tod=<sunset>&cam=x,y,z,tilt,yaw` (new camera angles, not video frames; no AI images).
 
 ## Title (fits all 3 thumbnails)
 **Chosen:**

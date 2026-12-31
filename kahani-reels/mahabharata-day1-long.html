@@ -360,7 +360,7 @@ let SQ = 0.8, CAMD = 2450;
 function camSet(cx, cy, z, tilt, yaw) { const d = CAMD = 2450 / z; SQ = Math.cos(tilt);
   CAM.position.set(cx + d * Math.sin(tilt) * Math.sin(yaw), d * Math.cos(tilt), cy + d * Math.sin(tilt) * Math.cos(yaw)); CAM.lookAt(cx, 0, cy); CAM.updateMatrixWorld(); }
 // time of day: [story time, sun colour, sun power, sky light, haze/horizon, sky top, sun height]
-function tod(st) {
+function tod(st) { if (Q.get("tod")) st = +Q.get("tod");   // ?tod=<story time>: lighting override for thumbnail shots
   const K = [[-1e9, "#9ab0ff", 1.3, 0.85, "#3c3a52", "#0c1430", 60, 560, -920], [T.DAWN - 0.5, "#9ab0ff", 1.3, 0.85, "#4a4060", "#141c40", 60, 560, -920], [T.DAWN + 3, "#ffb878", 3.2, 1.0, "#f0b888", "#5a7ab8", 140, 560, -920],
     [B(10), "#fff0d6", 3.3, 1.15, "#d8c8a8", "#6a92c8", 900, -820, -640], [B(41), "#fff0d6", 3.3, 1.15, "#d8c8a8", "#6a92c8", 900, -820, -640], [B(72), "#ffe0b0", 3.1, 1.05, "#e0c098", "#7290c0", 600, -700, -760],
     [T.SUNSET + 3, "#ff8a40", 2.8, 0.8, "#d49a78", "#4a4a80", 90, -500, -920], [T.NIGHT, "#ff7a3a", 1.6, 0.55, "#7a4a40", "#1a1838", 60, -500, -920], [T.NIGHT + 3, "#8aa0ff", 0.55, 0.38, "#1a2238", "#05070f", 600, -820, -640]];
@@ -418,7 +418,7 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(B(82) + 1.2, [470, 820], 1.55, 1.46, 0.5), K(E(82), [500, 840], 1.4, 1.42, 0.42), K(B(83) + 0.5, ["bhishma", 0, 30], 1.6, 0.74, 0.1), K(E(84), ["bhishma", 0, 30], 1.7, 0.76, 0.15), K(B(85) + 0.5, ["virata", -60, -40], 1.6, 0.76, 0),
     K(T.NIGHT + 1.5, [540, 1400], 1.9, 1.4, 0.05), K(E(87), [545, 1420], 2.1, 1.42, 0.1), K(B(88) + 0.6, [540, 1200], 1.05, 0.62, 0), K(E(88), [540, 1150], 1.0, 0.62, 0), K(B(89) + 0.8, [540, 900], 0.9, 0.6, 0), K(1e4, [540, 900], 0.9, 0.6, 0)]; }
 let CK = null;
-function camAt(t, st) { if (Q.get("topcam")) return [540, 900, 0.5, 0.35, 0]; if (Q.get("cam")) return Q.get("cam").split(",").map(Number);   // ?cam=x,y,z,tilt,yaw for thumbnail shots   // debug: whole field from above
+function camAt(t, st) { if (Q.get("topcam")) return [540, 900, 0.5, 0.35, 0]; if (Q.get("cam")) return Q.get("cam").split(",").map(Number); if (Q.get("camf")) { const v = Q.get("camf").split(","), f = focus([v[0], +v[1], +v[2]], st); return [f[0], f[1], +v[3], +v[4], +v[5]]; }   // ?cam=x,y,z,tilt,yaw for thumbnail shots   // debug: whole field from above
   const c = clipAt(t);
   if (c) { const u = seg(t, c[0], c[1]), f = focus([c[4]], st); return [f[0], f[1] + 20, c[5] * (1 + 0.06 * u), c[6], lerp(c[7], c[8], u)]; }
   if (!CK) CK = camKeys(); const K = CK; let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const a = K[i - 1], b = K[i], k = ease(seg(t, a[0], b[0]));
@@ -692,7 +692,7 @@ function render(t) {
   dustFx(st); campFx(st);
   // heroes
   const labs = [], nt = 1 - night(st);
-  for (const h of HEROES) { if (!h.vis(st) || nt <= 0.02) continue; const dead = st >= h.dieT, [x, y] = h.at(Math.min(st, h.dieT + 0.3)); const grey = dead || h.id === "karna";
+  for (const h of HEROES) { if (!h.vis(st) || nt <= 0.02 || Q.get("clean") === "2") continue;   // clean=2 also hides hero tokens const dead = st >= h.dieT, [x, y] = h.at(Math.min(st, h.dieT + 0.3)); const grey = dead || h.id === "karna";
     const lit = dead ? 0 : (+h.show(st - 0.3) + +h.show(st) + +h.show(st + 0.3)) / 3;
     if (lit > 0) { const [gx, gy, gk] = PJ(x, y, 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "K" ? "255,128,96" : "110,240,220", lit * 0.95 * nt, st, h.big); g.restore(); }
     const [sx, sy, k] = PJ(x, y, 16); g.save(); g.globalAlpha = nt * (grey ? 0.7 : 1); if (grey) g.filter = "grayscale(1)"; g.translate(sx, sy); g.scale(k * 1.15, k * 1.15); token(0, 0, h, st, h.foot(st), grey); g.restore();
@@ -714,7 +714,7 @@ function render(t) {
   for (const f0 of [B(2) - 0.15, B(3) - 0.15, B(4) - 0.15, T.CUT, T.COL, T.FLAG, T.GHIT, T.BHIT]) { const f = 1 - (t - f0) / 0.3; if (t >= f0 && f > 0) { g.fillStyle = `rgba(255,214,150,${0.45 * f})`; g.fillRect(0, 0, W, H); } }
   if (!Q.get("clean")) hud(t, st);   // ?clean=1: no HUD or labels (thumbnails)
 }
-window.render = render; window.DBG = { SOL, solPos0, storyT };   // for measuring formations from scripts
+window.render = render; window.DBG = { SOL, solPos0, storyT, T };   // for measuring formations from scripts
 window.SFX = () => ({ hits: [0.05, B(2) - 0.15, B(3) - 0.15, B(4) - 0.15, T.CUT, WF(8, "चौबीस"), WF(9, "पंद्रह"), T.COL, T.STRIKE, T.SLAM2, T.FLAG, T.HORSES, T.UDIE, T.GHIT, T.BHIT], dur: TL.duration });
 window.READY = Promise.all([READY_TL, document.fonts.ready, document.fonts.load('800 30px "Baloo 2"')]).then(() => { initTimes(); setupHeroes(); buildGround(); buildGL(); assignDeaths(); render(0); });
 if (!navigator.webdriver) READY.then(() => { const t0 = performance.now() - (+(Q.get("t") || 0)) * 1000; const loop = () => { render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; loop(); });
