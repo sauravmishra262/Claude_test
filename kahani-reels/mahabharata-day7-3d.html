@@ -353,9 +353,10 @@ const bulge = front;
 function reinf(t) { return ease(seg(t, MEET, B(3))) * (1 - 0.6 * ease(seg(t, B(9), E(9)))); }
 function pincer(t) { return 0; }
 // the Mandala turns while it marches and stops when the Vajra hits it
-function spin(t) { return CV ? 0 : 0.34 * (1 - Math.pow(1 - seg(t, 0, MEET + 0.2), 2)); }
+function spin(t) { return CV ? 0 : (G2 ? 0.95 : 0.34) * (1 - Math.pow(1 - seg(t, 0, MEET + 0.2), 2)); }
 // the Vajra's side prongs: open while marching, close a little at the collision, slam into the ring on "टकराया", then stay locked
 const VSNAP = () => MEET - 0.35;
+const GV = Q.get("gv") || "", G1 = GV === "a" || GV === "b", G2 = GV === "a", G5 = G1;   // owner: two grander versions, a = ideas 1+2+5, b = ideas 1+5
 function wings(t) { if (CV) return 0; if (CVB && Q.has("cvw")) return +Q.get("cvw"); const o = easeOut(seg(t, 0.15, 0.6)), u = seg(t, VSNAP() - 0.16, VSNAP()), c = u * u * u;
   return o * (1 - c) - 0.14 * Math.sin(Math.PI * seg(t, VSNAP(), VSNAP() + 0.28)); }   // owner: open wide fast, then snap shut with force just before the hit
 const SGN = +(Q.get("sgn") || 1);
@@ -476,7 +477,8 @@ function armyOutline(t) { if (!OLM) { OLM = document.createElement("canvas"); OL
     g.save(); g.shadowBlur = 22; g.shadowColor = "#ffb22e"; g.drawImage(OLR, 0, 0); g.shadowBlur = 0; g.drawImage(OLR, 0, 0); g.restore(); } }
 function camAt(t) {
   const bh = HEROES[0].at(t);
-  const K = [[0, [540, 790, 0.64]], [MEET + 0.2, [540, 780, 0.7]], [B(2), [540, 770, 0.7]], [E(2) + 0.2, [540, 770, 0.72]], [B(3) + 0.3, [540, 790, 0.72]], [E(3), [540, 790, 0.72]], [B(4) + 0.3, [470, 770, 0.76]], [E(4), [470, 770, 0.76]], [B(5) + 0.3, [620, 770, 0.76]], [E(5), [620, 770, 0.76]], [B(6) + 0.3, [540, 760, 0.76]], [E(6), [540, 760, 0.76]], [B(7) + 0.3, [470, 800, 0.76]], [E(7), [470, 800, 0.76]], [B(8) + 0.3, [620, 810, 0.76]], [E(8), [620, 810, 0.74]], [WD(9, 3) - 0.2, [540, 860, 0.7]], [WD(9, 3) + 1.2, [540, 1040, 0.84]], [DURATION + 1, [540, 1040, 0.86]]];
+  const K0 = G1 && !CV && !CVB ? [[0, [540, 772, 1.75]], [0.8, [540, 776, 1.45]], [2.3, [540, 782, 0.68]]] : [[0, [540, 790, 0.64]]];
+  const K = [...K0, [MEET + 0.2, [540, 780, 0.7]], [B(2), [540, 770, 0.7]], [E(2) + 0.2, [540, 770, 0.72]], [B(3) + 0.3, [540, 790, 0.72]], [E(3), [540, 790, 0.72]], [B(4) + 0.3, [470, 770, 0.76]], [E(4), [470, 770, 0.76]], [B(5) + 0.3, [620, 770, 0.76]], [E(5), [620, 770, 0.76]], [B(6) + 0.3, [540, 760, 0.76]], [E(6), [540, 760, 0.76]], [B(7) + 0.3, [470, 800, 0.76]], [E(7), [470, 800, 0.76]], [B(8) + 0.3, [620, 810, 0.76]], [E(8), [620, 810, 0.74]], [WD(9, 3) - 0.2, [540, 860, 0.7]], [WD(9, 3) + 1.2, [540, 1040, 0.84]], [DURATION + 1, [540, 1040, 0.86]]];
   if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { const k = ease(seg(t, K[i - 1][0], K[i][0])), a = K[i - 1][1], b = K[i][1]; const za = Math.log(a[2]), zb = Math.log(b[2]);
     return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), Math.exp(lerp(za, zb, k))]; } return K[K.length - 1][1]; }
 
@@ -634,7 +636,52 @@ function impact(t, t0, pw) { const u = (t - t0 + 0.04) / 0.95; if (u < 0 || u > 
     g.strokeStyle = `rgba(255,${200 + (i % 3) * 18},${110 + (i % 4) * 30},${0.95 * (1 - u)})`; g.lineWidth = 4 * (1 - u) + 1;
     g.beginPath(); g.moveTo(sx + Math.cos(a) * d1, sy + Math.sin(a) * d1 * sq); g.lineTo(sx + Math.cos(a) * d, sy + Math.sin(a) * d * sq); g.stroke(); }
   g.restore(); }
-function craneGlow(t) { t_ = t; if (!CV && !CVB) { impact(t, MEET, 1); impact(t, STRIKE(), 0.75); } tipLines(t); eleMarks(t); maya(t); if (CV || CVB) return;
+// ---- grander versions (?gv=a|b)
+const gfr = v => { const q = Math.sin(v) * 43758.5453; return q - Math.floor(q); };
+function puff(wx, wy, age, life, R0, col, a0) { if (age < 0 || age > life) return; const [sx, sy, k] = PJ(wx, wy, 6), u = age / life, r = (R0 + R0 * 1.6 * u) * k, al = a0 * (1 - u) * Math.min(1, age / 0.2);
+  const gr = g.createRadialGradient(sx, sy, 0, sx, sy, r); gr.addColorStop(0, `rgba(${col},${al})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.fill(); }
+// dust kicked up behind both marching armies; each puff stays where it was raised, so it trails behind
+function dust7(t) { if (!G2 || t > MEET + 2.2) return; const N = 56;
+  for (let i = 0; i < N; i++) { const b = i / N * MEET, age = t - b; if (age < 0 || age > 1.9) continue;
+    const a = Math.PI + gfr(i * 3.1) * Math.PI, K = solPos({ hero: 1, x: MC[0] + Math.cos(a) * (MRO + 18), y: MC[1] + Math.sin(a) * (MRO + 18), a: "K", grp: 1, front: 0, ph: 0, mix: 0.5 }, b);
+    puff(K[0] + (gfr(i * 7.7) - 0.5) * 20, K[1] - age * 14, age, 1.9, 46, "205,170,120", 0.55);
+    const px = 540 + (gfr(i * 5.3) - 0.5) * 300, py = 1000 + Math.abs(px - 540) * 0.3 + 230 - Math.abs(px - 540) * 0.9, P = solPos({ hero: 1, x: px, y: Math.max(py, 1010), a: "P", grp: 2, front: 0, ph: 0, mix: 0.5 }, b);
+    puff(P[0] + (gfr(i * 9.1) - 0.5) * 20, P[1] + 30 + age * 14, age, 1.9, 42, "205,170,120", 0.5); } }
+// a gold light runs round the Mandala on "मंडल व्यूह"
+function chase(t) { if (!G2) return; const t0 = WD(0, 7) - 0.05, u = (t - t0) / 1.4; if (u < 0 || u > 1) return; const C = solPos({ hero: 1, x: MC[0], y: MC[1], a: "K", grp: 1, front: 0.5, ph: 0, mix: 0.5 }, t);
+  const head = -Math.PI / 2 + Math.PI * 2 * 1.25 * easeOut(u), fade = clamp((1 - u) / 0.25); g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+  for (const r of [ERR, MR2O - 25]) { const dir = r === ERR ? 1 : -1; for (let j = 0; j < 28; j++) { const a0 = dir * head - dir * j * 0.05, a1 = a0 - dir * 0.05, w = 1 - j / 28;
+      const P0 = PJ(C[0] + Math.cos(a0) * r, C[1] + Math.sin(a0) * r, 14), P1 = PJ(C[0] + Math.cos(a1) * r, C[1] + Math.sin(a1) * r, 14);
+      g.strokeStyle = `rgba(255,${200 + 40 * w},${90 + 120 * w},${0.85 * w * fade})`; g.lineWidth = (4 + 10 * w) * P0[2]; g.shadowBlur = 16; g.shadowColor = "#ffb030"; g.beginPath(); g.moveTo(P0[0], P0[1]); g.lineTo(P1[0], P1[1]); g.stroke(); } }
+  g.restore(); }
+// Satyaki's Indra weapon: a wall of fire sweeps from him through the illusion to Alambusha
+function fire7(t) { if (!G5) return; const t0 = INDRA() - 0.05, t1 = BURN() + 0.25, u = seg(t, t0, t1), fo = 1 - clamp((t - t1) / 0.45); if (t < t0 || fo <= 0) return;
+  const S = HEROES.find(h => h.id === "satyaki").at(t0), A = HEROES.find(h => h.id === "alamb").at(t0), dx = A[0] - S[0], dy = A[1] - S[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+  const d = easeOut(u) * (L + 40), fx = S[0] + ux * d, fy = S[1] + uy * d; g.save(); g.globalCompositeOperation = "lighter";
+  for (let j = 0; j < 10; j++) { const q = j / 10 * d; puff(S[0] + ux * q, S[1] + uy * q, 0.6, 2, 40, "255,120,30", 0.22 * fo); }
+  for (let i = 0; i < 26; i++) { const o = (i / 25 - 0.5) * 210 * (0.5 + 0.5 * easeOut(Math.min(1, u * 3))), fl = 0.7 + 0.3 * Math.sin(t * 31 + i * 2.3), back = gfr(i * 4.4) * 26;
+    const [sx, sy, k] = PJ(fx + nx * o - ux * back, fy + ny * o - uy * back, 14 + 20 * gfr(i * 1.7)), R = (44 + 34 * gfr(i * 2.9)) * k * fl;
+    const gr = g.createRadialGradient(sx, sy - R * 0.3, 0, sx, sy, R); gr.addColorStop(0, `rgba(255,248,200,${0.95 * fo})`); gr.addColorStop(0.35, `rgba(255,170,50,${0.75 * fo})`); gr.addColorStop(1, "rgba(220,60,0,0)");
+    g.fillStyle = gr; g.beginPath(); g.ellipse(sx, sy - R * 0.35, R * 0.6, R, 0, 0, 7); g.fill(); }
+  g.fillStyle = `rgba(255,214,120,${0.9 * fo})`; for (let i = 0; i < 40; i++) { const a = gfr(i * 8.3), age = (t * 1.3 + gfr(i * 6.1)) % 1, o = (a - 0.5) * 220, [sx, sy, k] = PJ(fx + nx * o - ux * 40 * gfr(i), fy + ny * o - uy * 40 * gfr(i), 20 + age * 120); g.globalAlpha = 1 - age; g.beginPath(); g.arc(sx, sy, 3.2 * k, 0, 7); g.fill(); }
+  g.restore(); }
+// Shankha falls: everything else sinks into a dark red, a red light on him (in slow motion)
+function shankha7(t) { if (!G5) return; const t0 = SHANKHA() - 0.15, t1 = SHANKHA() + 1.7; if (t < t0 || t > t1) return; const f = clamp((t - t0) / 0.15) * clamp((t1 - t) / 0.5);
+  const P = HEROES.find(h => h.id === "shankha").at(SHANKHA()), [sx, sy, k] = PJ(P[0], P[1], 2), gr = g.createRadialGradient(sx, sy, 110 * k, sx, sy, 900);
+  gr.addColorStop(0, "rgba(90,0,0,0)"); gr.addColorStop(0.35, `rgba(90,4,0,${0.45 * f})`); gr.addColorStop(1, `rgba(40,0,0,${0.7 * f})`); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.globalCompositeOperation = "lighter"; const sp = g.createRadialGradient(sx, sy, 0, sx, sy, 150 * k); sp.addColorStop(0, `rgba(255,90,60,${0.55 * f})`); sp.addColorStop(1, "rgba(255,40,20,0)"); g.fillStyle = sp; g.beginPath(); g.ellipse(sx, sy, 150 * k, 150 * k * SQ, 0, 0, 7); g.fill(); g.restore(); }
+// the twins' two arrows cross the sand and hit Shalya together
+function twins7(t) { if (!G5) return; const t1 = SHALYA(), t0 = t1 - 0.55; if (t < t0 || t > t1 + 0.6) return; const S = HEROES.find(h => h.id === "shalya").at(t1);
+  g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+  for (const id of ["nakula", "sahadeva"]) { const A = HEROES.find(h => h.id === id).at(t0), p = clamp((t - t0) / 0.55);
+    if (t < t1) { const pt = q => PJ(lerp(A[0], S[0], q), lerp(A[1], S[1], q), 12 + Math.sin(q * Math.PI) * 70), H = pt(p), T = pt(Math.max(0, p - 0.35));
+      for (const [lw, col, bl] of [[14, "rgba(120,255,235,.35)", 22], [5, "rgba(190,255,245,.95)", 12], [2, "#fff", 0]]) { g.shadowBlur = bl; g.shadowColor = "#5ff"; g.strokeStyle = col; g.lineWidth = lw * H[2]; g.beginPath(); g.moveTo(T[0], T[1]); g.lineTo(H[0], H[1]); g.stroke(); }
+      g.fillStyle = "#fff"; g.beginPath(); g.arc(H[0], H[1], 7 * H[2], 0, 7); g.fill(); } }
+  const u = (t - t1) / 0.6; if (u > 0) { const [sx, sy, k] = PJ(S[0], S[1], 14), R = (40 + 160 * easeOut(u)) * k, gr = g.createRadialGradient(sx, sy, 0, sx, sy, R);
+    gr.addColorStop(0, `rgba(230,255,250,${0.9 * (1 - u)})`); gr.addColorStop(0.4, `rgba(120,255,235,${0.5 * (1 - u)})`); gr.addColorStop(1, "rgba(0,200,200,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, R, 0, 7); g.fill();
+    g.fillStyle = `rgba(200,255,250,${0.25 * Math.pow(1 - u, 3)})`; g.fillRect(0, 0, 1080, 1920); }
+  g.restore(); }
+function craneGlow(t) { t_ = t; if (!CV && !CVB) { dust7(t); impact(t, MEET, 1); impact(t, STRIKE(), 0.75); chase(t); shankha7(t); twins7(t); } tipLines(t); eleMarks(t); maya(t); fire7(t); if (CV || CVB) return;
   const H = id => HEROES.find(h => h.id === id), at = (id, tt) => H(id).at(tt ?? t);
   flash(ARJ(), "255,220,150", 0.22); big("बाण वर्षा!", WD(3, 4), E(3) + 0.3, "#ffe08a");
   wave(t, INDRA(), at("satyaki", INDRA()), "255,214,90", 300, "इंद्र अस्त्र");
@@ -657,7 +704,7 @@ const lerp2 = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 // ---------- render ----------
 function fmtIN(n) { const s = String(n), l3 = s.slice(-3), r = s.slice(0, -3); return (r ? r.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," : "") + l3; }
 let PROG = null;
-const SLOWT = () => [ARJ(), SHANKHA()];
+const SLOWT = () => G5 ? [ARJ(), INDRA(), SHANKHA(), SHALYA()] : [ARJ(), SHANKHA()];
 function slowT(t) { if (!SLOWV) return t; let o = 0; for (const T of SLOWT()) { const w = 0.42, x = (t - T) / w; o += -0.7 * w * x * Math.exp(-x * x); } return t + o; }
 function spot(t) { if (!DIMV) return; for (const [cx, cy, R] of arenasAt(t)) { const k = clamp(R / 125); const [sx, sy, kk] = PJ(cx, cy, 10), r = R * 1.9 * kk;
     const gr = g.createRadialGradient(sx, sy, r * 0.75, sx, sy, r * 2.6); gr.addColorStop(0, "rgba(10,6,2,0)"); gr.addColorStop(1, `rgba(10,6,2,${0.3 * k})`); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); } }
