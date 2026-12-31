@@ -355,7 +355,9 @@ function pincer(t) { return 0; }
 // the Mandala turns while it marches and stops when the Vajra hits it
 function spin(t) { return CV ? 0 : 0.34 * (1 - Math.pow(1 - seg(t, 0, MEET + 0.2), 2)); }
 // the Vajra's side prongs: open while marching, close a little at the collision, slam into the ring on "टकराया", then stay locked
-function wings(t) { if (CV) return 0; if (CVB && Q.has("cvw")) return +Q.get("cvw"); return Math.sin(Math.PI * clamp((t - 0.25) / (MEET - 0.75))) ** 1.4; }   // owner: open once while marching, back to the pointed bud before the hit
+const VSNAP = () => MEET - 0.35;
+function wings(t) { if (CV) return 0; if (CVB && Q.has("cvw")) return +Q.get("cvw"); const o = easeOut(seg(t, 0.15, 0.6)), u = seg(t, VSNAP() - 0.16, VSNAP()), c = u * u * u;
+  return o * (1 - c) - 0.14 * Math.sin(Math.PI * seg(t, VSNAP(), VSNAP() + 0.28)); }   // owner: open wide fast, then snap shut with force just before the hit
 const SGN = +(Q.get("sgn") || 1);
 function wingHit(t) { if (CV) return 0; return ease(seg(t, STRIKE() - 0.25, STRIKE() + 0.35)); }
 function chomp(t) { return 0; }
@@ -378,7 +380,7 @@ function solPos0(s, t) { let x = s.x, y = s.y; const w = warAmt(t);
     // after the strike the lower ring wraps round the Vajra's tip
     const lo = clamp((y - MC[1] - 60) / 160) * clamp(1 - Math.abs(x - 540) / 210); y += 26 * lo * ease(seg(t, STRIKE() - 0.1, STRIKE() + 1.2)) * (1 - ease(seg(t, B(9), E(9))));
     y += advK(t) - MST * (1 - mk(t)) + front(s.x, t) * (0.75 + 0.25 * s.front) + 18 * press(t) * (0.6 + 0.4 * s.front) + 40 * (1 - s.front) * reinf(t); }
-  else { if (s.pw) { const k = wings(t), bb = clamp((Math.abs(s.x - 540) - 50) / 160); [x, y] = rot(x, y, 540 + s.pw * 60, 985, SGN * s.pw * 0.42 * k * clamp((985 - s.y) / 190));
+  else { if (s.pw) { const k = wings(t), bb = clamp((Math.abs(s.x - 540) - 50) / 160); [x, y] = rot(x, y, 540 + s.pw * 60, 985, SGN * s.pw * 0.8 * k * clamp((985 - s.y) / 190));
       const h = wingHit(t) * clamp((985 - s.y) / 190) * (0.35 + 0.65 * (s.mix || 0)); y -= 30 * h; }   // the prong tips drive into the ring's flanks
     if (s.y < 860 && Math.abs(s.x - 540) < 50) y -= 16 * ease(seg(t, MEET - 0.5, MEET + 0.3)) * (1 - ease(seg(t, B(9), E(9))));   // the tip stabs forward
     y += -advP(t) + MST * (1 - mk(t)) - 40 * (1 - s.front) * reinf(t); }
@@ -662,7 +664,7 @@ function spot(t) { if (!DIMV) return; for (const [cx, cy, R] of arenasAt(t)) { c
 function render(t) { const TR = t; t = slowT(t);
   if (!PROG) { const p = document.getElementById("prog"); p.innerHTML = TITLES.map(() => "<b></b>").join(""); PROG = [...p.children]; }
   let [cx, cy, z] = COVER ? [540, 935, 1.05] : (CV || CVB) ? CVCAM : camAt(t);
-  if (!COVER && !CVB) for (const [h0, amp] of [[MEET, 7], [STRIKE(), 11], [ARJ(), 7], [INDRA(), 7], [IRA(), 5], [SHANKHA(), 10], [SHALYA(), 6], [KC(), 6]]) { const u = (t - h0) / 0.55; if (u >= 0 && u < 1) { cx += Math.sin(t * 83) * amp * (1 - u); cy += Math.cos(t * 71) * amp * (1 - u); } }
+  if (!COVER && !CVB) for (const [h0, amp] of [[VSNAP(), 5], [MEET, 7], [STRIKE(), 11], [ARJ(), 7], [INDRA(), 7], [IRA(), 5], [SHANKHA(), 10], [SHALYA(), 6], [KC(), 6]]) { const u = (t - h0) / 0.55; if (u >= 0 && u < 1) { cx += Math.sin(t * 83) * amp * (1 - u); cy += Math.cos(t * 71) * amp * (1 - u); } }
   const sun = ease(seg(t, B(7) - 0.3, B(7) + 2.0));
   updateGL(t, cx, cy, z, sun);
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); crocEyes(t);
