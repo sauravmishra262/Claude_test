@@ -10,8 +10,8 @@ Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dram
 महाभारत का सातवाँ दिन। भीष्म ने रचा मंडल व्यूह, एक गोल घेरा, हर हाथी के साथ सात रथ।
 जवाब में पांडवों का वज्र व्यूह।
 शंख गरजे, और वज्र मंडल से जा टकराया।
-अर्जुन के इंद्र अस्त्र से कौरवों की कतार बिखर गई।
-अलंबुष की माया को सात्यकि ने इंद्र अस्त्र से जला दिया।
+अर्जुन के बाणों की बौछार से कौरवों की कतार बिखर गई।
+राक्षस अलंबुष की माया को सात्यकि ने इंद्र अस्त्र से जला दिया।
 इरावान ने अवंती के विंद और अनुविंद को हरा दिया।
 पर द्रोण ने विराट के बेटे शंख को मार डाला, पिता के सामने।
 नकुल-सहदेव अपने ही मामा शल्य से भिड़े, और शल्य रथ पर बेहोश।
@@ -21,7 +21,7 @@ Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dram
 
 ## Fact check (Mahabharata, Bhishma Parva, day 7)
 - Bhishma arrays the Kauravas in the Mandala vyuha (a circle; each elephant backed by seven chariots); the Pandavas answer with the Vajra vyuha.
-- Arjuna uses the Aindra (Indra's) weapon and routs the Kaurava ranks.
+- Arjuna's arrows rout the Kaurava ranks (sources say he used the Aindra weapon; the script doesn't name it, so that only Satyaki's Indra weapon is named).
 - Alambusha's illusion is burnt away by Satyaki's Aindra weapon (received from Arjuna), and Alambusha flees.
 - Iravan, Arjuna's son, defeats Vinda and Anuvinda, the two kings of Avanti (kills Anuvinda's horses, breaks his bow).
 - Drona kills Shankha, Virata's son, as Virata comes up to his side.
