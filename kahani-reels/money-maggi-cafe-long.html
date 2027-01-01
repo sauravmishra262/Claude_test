@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>पहाड़ों वाली मैगी: दो दोस्तों का मैगी कैफ़े (16:9 long video, 2D cut-out)</title>
+<!-- Finance long video (Business Story, "Pahadon wali Maggi", friends' café in Nainital). Engine: lib/maggi-long.js. Voice: voiceover/maggi-cafe/ (owner's recording, aligned).
+     Script: investing-video/youtube/finance-maggi-cafe-script.md. The styles are inlined from lib/maggi-long.css (render.js serves no .css). -->
+<style>
+/* shared look for the 16:9 "पहाड़ों वाली मैगी" long videos: chalk-board overlays */
+@font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+@font-face { font-family: "Kalam"; src: url("assets/fonts/Kalam-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Kalam"; src: url("assets/fonts/Kalam-Regular.ttf"); font-weight: 400; }
+html, body { margin: 0; background: #111; }
+#stage { width: 960px; height: 540px; position: relative; overflow: hidden; background: #04050c; font-family: "Baloo 2", sans-serif; }
+#stage canvas { position: absolute; inset: 0; width: 960px !important; height: 540px !important; }
+.ov { position: absolute; pointer-events: none; }
+#vig { inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,.5)); }
+/* captions: 2-3 words, centred, spoken word gold */
+#cap { left: 0; right: 0; top: 474px; text-align: center; font-weight: 800; font-size: 34px; line-height: 1.15; color: #fff; white-space: nowrap; display: none;
+       -webkit-text-stroke: 7px #1a0e08; paint-order: stroke fill; text-shadow: 0 4px 10px rgba(0,0,0,.5); }
+#cap span.on { color: #ffd23a; }
+/* hook: gold tag + 2 steady outlined lines over a dark top band */
+#hookbg { left: 0; top: 0; width: 960px; height: 230px; background: linear-gradient(180deg, rgba(10,6,4,.88), rgba(10,6,4,.55) 65%, rgba(10,6,4,0)); }
+#hook { left: 0; right: 0; top: 16px; text-align: center; white-space: nowrap; }
+#hook .ser { display: inline-block; padding: 4px 18px 0; border-radius: 8px; color: #3a0e06; font-weight: 800; font-size: 22px; background: linear-gradient(#fff1b0, #f2b23a 60%, #c98a1c); box-shadow: 0 3px 0 #5a2a08; }
+#hook .tl { color: #fff; font-weight: 800; font-size: 48px; line-height: 1.2; padding-top: 6px; -webkit-text-stroke: 9px #1a0e08; paint-order: stroke fill; }
+#hook .tl2 { color: #ffd23a; font-weight: 800; font-size: 54px; line-height: 1.15; -webkit-text-stroke: 10px #8a1206; paint-order: stroke fill; }
+/* corner tag */
+#tag { right: 12px; top: 10px; padding: 2px 9px 0; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.85); background: rgba(20,14,10,.55); border-left: 3px solid #ffd86a; border-radius: 3px; }
+/* chapter: a small chalk slate hanging top-centre for ~4 s */
+#chap { left: 16px; top: 10px; padding: 4px 26px 6px; background: #26302c; border: 7px solid #8a5a32; border-radius: 6px; color: #f4f2ea; font-family: Kalam, "Baloo 2"; font-weight: 700; font-size: 28px; line-height: 1.1; text-align: center; white-space: nowrap; opacity: 0; box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+#chap small { display: block; font-size: 15px; color: #ffd86a; font-weight: 400; }
+/* info card: a small chalk slate top-left */
+#card { left: 16px; top: 92px; max-width: 330px; padding: 6px 16px 7px; background: #26302c; border: 6px solid #8a5a32; border-radius: 5px; color: #f4f2ea; font-family: Kalam, "Baloo 2"; font-weight: 700; font-size: 24px; line-height: 1.15; opacity: 0; box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+#card i { display: block; font-style: normal; font-size: 16px; color: #ffd86a; font-weight: 400; }
+/* stamp: a big chalk number slammed in on the spoken word */
+#stamp { left: 480px; top: 110px; padding: 2px 24px 4px; background: #26302c; border: 7px solid #8a5a32; border-radius: 6px; color: #ffd86a; font-family: Kalam, "Baloo 2"; font-weight: 700; font-size: 52px; white-space: nowrap; opacity: 0; box-shadow: 0 8px 20px rgba(0,0,0,.5); }
+#flash { inset: 0; background: #fff3d6; opacity: 0; }
+.clean #cap, .clean #hook, .clean #hookbg, .clean #tag, .clean #card, .clean #stamp, .clean #chap { visibility: hidden; }
+
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="lib/cutout.js"></script>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import { start } from "./lib/maggi-long.js";
+
+// ---------------------------------------------------------------- places
+function lake(t, mood = "day", o = {}) {   // Naini lake: green hills with houses all round, the water with boats, a railing in front
+  sky(mood); back(1.6, () => { peaks(170, mood, 30, 0.9); hill(250, 60, mood === "night" ? "#1e2e2e" : mood === "rain" || mood === "fog" ? "#5a6a64" : "#3a6a4a", 31, 9); pines(230, 30, 40, 32, mood === "night" ? "#1a2a22" : undefined); });
+  const q = RNG(33); for (let i = 0; i < 26; i++) { const x = q() * W, y = 235 + q() * 50, w = 14 + q() * 14; c.fillStyle = ["#f6efe0", "#e8c8a0", "#d8e8f0", "#f2d8d0"][i % 4]; c.fillRect(x, y, w, w * 0.8); c.fillStyle = ["#c8402a", "#5a6a8a", "#2e8a5a"][i % 3]; c.beginPath(); c.moveTo(x - 2, y); c.lineTo(x + w / 2, y - w * 0.5); c.lineTo(x + w + 2, y); c.fill();
+    if (mood === "night" || mood === "dusk") { c.fillStyle = "rgba(255,210,120,.9)"; c.fillRect(x + w * 0.3, y + w * 0.25, w * 0.3, w * 0.25); } }
+  const wc = { day: ["#3a8ab8", "#5aa8c8"], rain: ["#4a5a62", "#6a7a80"], fog: ["#8a9aa2", "#a8b4b8"], night: ["#0e1a30", "#1a2a44"], dusk: ["#4a4a7a", "#8a6a7a"], cold: ["#4a7aa8", "#7aa0c0"] }[mood] || ["#3a8ab8", "#5aa8c8"];
+  c.fillStyle = lin(290, 430, wc); c.fillRect(0, 290, W, 150); c.strokeStyle = "rgba(255,255,255,.3)"; c.lineWidth = 1.5; for (let i = 0; i < 18; i++) { const y = 300 + i * 7, x = ((i * 137 + t * 14) % (W + 100)) - 50; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 40, y); c.stroke(); }
+  if (o.boats !== false) for (let i = 0; i < 5; i++) { const x = ((i * 210 + t * (8 + i * 2)) % (W + 120)) - 60, y = 320 + (i % 3) * 30; c.save(); c.translate(x, y); c.beginPath(); c.moveTo(-26, 0); c.quadraticCurveTo(0, 14, 26, 0); c.closePath(); ol(["#e8402a", "#f2c232", "#2a6ad8", "#2e9a5a", "#f2f2f2"][i], 2); c.fillStyle = "#f6efe0"; c.fillRect(-10, -14, 20, 12); c.restore(); }
+  if (o.rail !== false) { c.fillStyle = mood === "night" ? "#3a3a42" : "#6a6a72"; c.fillRect(0, 430, W, 110); c.fillStyle = "#8a8a92"; c.fillRect(0, 430, W, 6); c.strokeStyle = "#2a2a32"; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 398); c.lineTo(W, 398); c.stroke(); for (let i = 0; i < 17; i++) { c.beginPath(); c.moveTo(i * 60, 398); c.lineTo(i * 60, 432); c.stroke(); } }
+  if (mood === "rain") rain(t, 120); if (mood === "fog") mist(t, 300, 0.6); if (mood === "snow") snowfall(t, 70);
+}
+function fairy(y, t, n = 16) { c.strokeStyle = "#3a2a1a"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, y); for (let i = 1; i <= n; i++) c.quadraticCurveTo((i - 0.5) * W / n, y + 18, i * W / n, y); c.stroke(); for (let i = 0; i < n; i++) { const x = (i + 0.5) * W / n, a = 0.7 + 0.3 * Math.sin(t * 3 + i); glow(x, y + 10, 14, "rgba(255,200,110,A)", a * 0.6); c.fillStyle = `rgba(255,220,140,${a})`; c.beginPath(); c.arc(x, y + 10, 3, 0, 7); c.fill(); } }
+function table(x, y, s, t, o = {}) { c.save(); c.translate(x, y); c.scale(s, s); c.beginPath(); c.rect(-70, -70, 140, 12); ol("#8a5a32"); c.beginPath(); c.rect(-6, -58, 12, 58); ol("#6a4426"); c.beginPath(); c.rect(-40, -4, 80, 6); ol("#6a4426"); c.restore();
+  if (o.bowl) bowl(x - 18 * s, y - 70 * s, 1.5 * s, t, o.steam ?? 1); if (o.tea) tea(x + 30 * s, y - 70 * s, 1.5 * s, t); }
+function cafe(t, mood = "day", o = {}) {   // inside the first-floor café: wooden walls, a big window on the lake, fairy lights, a chalk menu on the wall
+  c.fillStyle = "#6a4426"; c.fillRect(0, 0, W, H); c.fillStyle = "#7a5030"; for (let i = 0; i < 12; i++) c.fillRect(i * 82, 0, 78, 420); c.fillStyle = "rgba(0,0,0,.15)"; for (let i = 0; i < 12; i++) c.fillRect(i * 82 + 78, 0, 4, 420);
+  const wx = o.wx ?? 300, ww = o.ww ?? 560; c.save(); rr(wx, 60, ww, 270, 6); c.clip(); c.translate(wx, 60); c.scale(ww / W, 270 / 430); lake(t, mood, { rail: false }); c.restore();
+  c.strokeStyle = "#3a2414"; c.lineWidth = 12; rr(wx, 60, ww, 270, 6); c.stroke(); c.lineWidth = 6; for (const f of [1 / 3, 2 / 3]) { c.beginPath(); c.moveTo(wx + ww * f, 60); c.lineTo(wx + ww * f, 330); c.stroke(); }
+  if (o.menu !== false) { slate(40, 70, 200, 200); chalkText("मेन्यू", 140, 110, 26, "#ffd86a", 1, "center"); ["चीज़ मैगी 150", "तंदूरी मैगी 180", "पेरी-पेरी 170", "चाय / कॉफ़ी 40"].forEach((s, i) => chalkText(s, 60, 150 + i * 30, 19, "#f4f2ea", 1)); }
+  c.fillStyle = "#5a3820"; c.fillRect(0, 420, W, 120); c.fillStyle = "rgba(0,0,0,.18)"; for (let i = 0; i < 9; i++) c.fillRect(0, 428 + i * 13, W, 2);
+  if (mood === "night" || mood === "snow" || o.lights) fairy(18, t); if (o.heater) heater(890, 470, 1.1, t); if (mood === "night" || o.dark) tint("rgba(10,10,40,.25)");
+}
+function office(t) { sky("day"); c.fillStyle = "#e8eef4"; c.fillRect(0, 0, W, H); c.fillStyle = "#cfe2f2"; c.fillRect(80, 40, 800, 300); const q = RNG(3); for (let i = 0; i < 9; i++) { const x = 90 + i * 88, h = 120 + q() * 160; c.fillStyle = ["#8aa8c8", "#a8c0d8", "#7a98b8"][i % 3]; c.fillRect(x, 340 - h, 70, h); c.fillStyle = "rgba(255,255,255,.5)"; for (let r = 0; r < h / 18; r++) for (let k = 0; k < 3; k++) c.fillRect(x + 8 + k * 21, 348 - h + r * 18, 14, 9); }
+  c.strokeStyle = "#5a6a7a"; c.lineWidth = 8; c.strokeRect(80, 40, 800, 300); c.fillStyle = "#d8dce2"; c.fillRect(0, 380, W, 160); c.fillStyle = "#f4f4f4"; c.fillRect(560, 330, 300, 16); c.fillStyle = "#2a2a32"; c.fillRect(640, 250, 150, 80); c.fillStyle = "#4a8ad8"; c.fillRect(648, 258, 134, 64); c.fillStyle = "#2a2a32"; c.fillRect(708, 330, 14, 30); }
+function kitchen(t) { c.fillStyle = "#d8dce0"; c.fillRect(0, 0, W, H); c.fillStyle = "#c0c6cc"; for (let i = 0; i < 16; i++) for (let j = 0; j < 7; j++) c.fillRect(i * 62 + (j % 2) * 30, j * 52, 58, 48); c.fillStyle = "#9aa2aa"; c.fillRect(0, 380, W, 160); c.fillStyle = "#b8c0c8"; c.fillRect(0, 360, W, 24);
+  for (let i = 0; i < 5; i++) { const x = 560 + i * 80; c.strokeStyle = "#4a4a52"; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 40); c.lineTo(x, 90); c.stroke(); c.beginPath(); c.arc(x, 110, 22 + (i % 2) * 6, 0, 7); ol("#8a8a92", 2); }
+  pot(200, 362, 1.6, t); pot(330, 362, 1.3, t); flame(200, 362, 0.9, t); }
+function mall(t, mood = "day", o = {}) {   // the Mall Road: hill-station shopfronts, lamps, the hill behind
+  sky(mood); back(2, () => { peaks(190, mood, 41, 1); hill(260, 50, mood === "night" || mood === "dusk" ? "#22302a" : "#3a6a4a", 42); });
+  for (let i = 0; i < 7; i++) { const x = i * 145 - 20; c.fillStyle = ["#f2d8b0", "#d8e4ec", "#f4c8b8", "#e8e0c8"][i % 4]; c.fillRect(x, 200, 138, 230); c.fillStyle = ["#c8402a", "#2e6a9a", "#2e8a5a", "#8a4a2a"][i % 4]; c.beginPath(); c.moveTo(x - 8, 200); c.lineTo(x + 69, 150); c.lineTo(x + 146, 200); c.fill();
+    c.fillStyle = mood === "night" || mood === "dusk" ? "#ffd890" : "#4a6a8a"; c.fillRect(x + 18, 240, 40, 40); c.fillRect(x + 80, 240, 40, 40); c.fillStyle = "#5a3a22"; c.fillRect(x + 48, 330, 42, 100); }
+  c.fillStyle = "#8a8a92"; c.fillRect(0, 430, W, 110); c.fillStyle = "#a8a8b0"; c.fillRect(0, 430, W, 5);
+  for (let i = 0; i < 5; i++) { const x = 90 + i * 200; c.fillStyle = "#2a2a32"; c.fillRect(x - 3, 280, 6, 150); c.beginPath(); c.arc(x, 276, 10, 0, 7); c.fillStyle = "#ffe8a0"; c.fill(); if (mood !== "day") glow(x, 276, 60, "rgba(255,220,140,A)", 0.5); }
+  if (o.diwali) { for (let r = 0; r < 2; r++) { c.strokeStyle = "#3a2a1a"; c.lineWidth = 1; c.beginPath(); c.moveTo(0, 196 + r * 20); c.lineTo(W, 196 + r * 20); c.stroke(); for (let i = 0; i < 40; i++) { const x = i * 24 + r * 12, a = 0.6 + 0.4 * Math.sin(t * 4 + i); c.fillStyle = ["#ffd23a", "#ff6a3a", "#3aff8a", "#3ab0ff"][(i + r) % 4]; c.globalAlpha = a; c.beginPath(); c.arc(x, 198 + r * 20, 3.5, 0, 7); c.fill(); } c.globalAlpha = 1; } }
+  if (mood === "snow") snowfall(t, 70);
+}
+function scooter(x, y, s, t) { c.save(); c.translate(x, y); c.scale(s, s); for (const wx of [-40, 44]) { c.beginPath(); c.arc(wx, -14, 14, 0, 7); ol("#2a2a32"); c.beginPath(); c.arc(wx, -14, 5, 0, 7); c.fillStyle = "#aaa"; c.fill(); }
+  c.beginPath(); c.moveTo(-56, -20); c.quadraticCurveTo(-50, -56, -10, -50); c.lineTo(20, -50); c.lineTo(36, -26); c.lineTo(58, -24); c.lineTo(50, -70); c.lineTo(58, -72); c.lineTo(66, -20); c.lineTo(-56, -14); c.closePath(); ol("#d8262e");
+  c.beginPath(); c.rect(-62, -86, 38, 34); ol("#f2c232"); c.fillStyle = "#5a1a0a"; c.font = "800 9px 'Baloo 2'"; c.textAlign = "center"; c.fillText("मैगी", -43, -64); glow(70, -64, 60, "rgba(255,240,180,A)", 0.5); c.restore(); }
+function nightRoad(t) { sky("night"); back(2, () => { peaks(220, "night", 51, 1); hill(300, 60, "#1a2624", 52); pines(290, 20, 50, 53, "#142420", "#0e1a16"); }); c.fillStyle = "#e8eef4"; c.fillRect(0, 410, W, 130); c.fillStyle = "#4a4a52"; c.fillRect(0, 430, W, 60); snowfall(t, 80); }
+function split2(fnL, fnR) { c.save(); c.beginPath(); c.rect(0, 0, 478, H); c.clip(); c.translate(-240, 0); fnL(); c.restore(); c.save(); c.beginPath(); c.rect(482, 0, 478, H); c.clip(); c.translate(240, 0); fnR(); c.restore(); c.fillStyle = "#ffd23a"; c.fillRect(477, 0, 6, H); }
+function darkBoard() { c.fillStyle = "#3a4a44"; c.fillRect(0, 0, W, H); }
+const duo = (o1 = {}, o2 = {}, x1 = 380, x2 = 580, y = 500, s = 116) => { who("aman", x1, y, s, Object.assign({ face: "smile", pose: "idle", look: 0.8 }, o1)); who("rohit", x2, y, s, Object.assign({ face: "smile", pose: "idle", look: -0.8 }, o2)); };
+
+const SHOTS = () => [
+  [0, { art: (lt, t) => { cafe(t, "fog", { dark: 1 }); table(520, 510, 1.1, t, { bowl: 1, steam: 0 }); who("aman", 360, 512, 96, { face: "sad", pose: "chin", look: 0.6 }); who("rohit", 690, 512, 96, { face: "sad", pose: "idle", look: -0.8 }); }, zoom: [1.0, 1.05] }],
+  [B(1), { art: (lt, t) => { lake(t, "day"); duo({ face: "laugh", pose: "open" }, { face: "laugh", pose: "point" }); }, zoom: [1.0, 1.06] }],
+  [B(2), { art: (lt, t) => { cafe(t, "day", { menu: false, wx: 420, ww: 500 }); table(620, 500, 1.6, t, { bowl: 1, tea: 1 }); slate(50, 110, 330, 180); chalkText("पहाड़ों वाला", 215, 175, 36, "#ffd86a", seg(lt, 0.2, 1.1), "center"); chalkText("मैगी कैफ़े", 215, 225, 40, "#f4f2ea", seg(lt, 0.9, 1.8), "center"); chalkText("पूरा हिसाब", 215, 268, 26, "#8aea7a", seg(lt, 1.6, 2.4), "center"); }, zoom: [1.0, 1.05] }],
+  [B(3), { art: (lt, t) => { office(t); who("aman", 450, 500, 124, { face: "sad", pose: "read", look: 0.6 }); setCard(CARDAT(t, WD(3, "सत्तर"), "अमन · गुरुग्राम", "सॉफ़्टवेयर · ₹70,000/महीना")); }, zoom: [1.0, 1.05] }],
+  [B(4), { art: (lt, t) => { kitchen(t); who("rohit", 560, 500, 126, { face: "smile", pose: "hold", look: -0.6 }); setCard(CARDAT(t, B(4) + 0.5, "रोहित", "होटल की रसोई में शेफ़")); }, zoom: [1.0, 1.05] }],
+  [B(5), { art: (lt, t) => { lake(t, "day", { boats: true }); duo({ face: "calm", pose: "hold" }, { face: "smile", pose: "hold" }, 400, 560); }, zoom: [1.0, 1.05] }],
+  [B(6), { art: (lt, t) => { lake(t, "dusk"); let h = null; who("aman", 400, 500, 124, { face: t > WD(6, "चल") ? "laugh" : "smile", pose: t > WD(6, "चल") ? "point" : "hold", look: 0.8 }); who("rohit", 590, 500, 124, { face: t > WD(6, "चल") ? "wow" : "smile", pose: "hold", look: -0.8, hands: x => h = x }); bowl(h[0][0] + 14, h[0][1] - 4, 1.4, t); }, zoom: [1.0, 1.07] }],
+  [B(7), { art: (lt, t) => { darkBoard(); duo({ face: "smile", pose: "hold" }, { face: "smile", pose: "hold" }, 140, 820, 500, 104); phone(300, 300, 2.2, "₹6,00,000"); phone(660, 300, 2.2, "₹6,00,000"); setStamp(STAMPAT(t, WD(7, "बारह"), "कुल ₹12,00,000", 48)); }, zoom: [1.0, 1.04] }],
+  [B(8), { map: 1, run: (lt, t) => { mapState([seg(lt, 0.2, 0.8), seg(lt, 0.8, 1.5)], [seg(lt, 0.5, 2.0)], t); if (lt > 1.6) setLabel([1, seg(lt, 1.6, 2.0)]); setFlash(seg(lt, B(9) - B(8) - 0.3, B(9) - B(8))); }, cam: lt => glideDive(0, 1, lt, B(9) - B(8), 0.6) }],
+  [B(9), { art: (lt, t) => { cafe(t, "day", { menu: false }); c.fillStyle = "rgba(60,40,20,.25)"; c.fillRect(0, 0, W, H); who("aman", 330, 500, 120, { face: "smile", pose: "point", look: 0.8 }); who("landlord", 620, 500, 120, { face: "calm", pose: "hold", look: -0.8 });
+      setCard(CARDAT(t, WD(9, "अस्सी"), "किराया", "₹80,000 / महीना")); setStamp(STAMPAT(t, WD(9, "डिपॉज़िट"), "डिपॉज़िट ₹2,40,000", 42)); }, zoom: [1.0, 1.05] }],
+  [B(10), { art: (lt, t) => { cafe(t, "day", { lights: 1 }); table(360, 500, 1.2, t); table(700, 500, 1.2, t); who("rohit", 530, 500, 118, { face: "laugh", pose: "lift", look: 0 }); setStamp(STAMPAT(t, WD(10, "चार"), "फ़िट-आउट ₹4,00,000", 42)); }, zoom: [1.0, 1.05] }],
+  [B(11), { art: (lt, t) => { cafe(t, "day", { lights: 1 }); who("aman", 480, 500, 124, { face: "smile", pose: "read", look: 0 }); setCard(CARDAT(t, WD(11, "बीस"), "लाइसेंस + काग़ज़", "₹20,000")); }, zoom: [1.0, 1.06] }],
+  [B(12), { art: (lt, t) => { darkBoard(); who("aman", 150, 500, 112, { face: "wow", pose: "point", look: 0.8 });
+      costBoard(t, 320, 30, 620, 440, "कैफ़े खुलने से पहले", [{ txt: "डिपॉज़िट (3 महीने)", val: "₹2,40,000", at: B(12) }, { txt: "मेज़, सीटें, रसोई, लाइटें", val: "₹4,00,000", at: B(12) + 0.3 }, { txt: "लाइसेंस + काग़ज़", val: "₹20,000", at: B(12) + 0.6 },
+        { txt: "खुलने से पहले ख़र्च", val: "≈ ₹6,60,000", at: WD(12, "साढ़े"), rule: 1, col: "#ff9a8a", big: 1 }, { txt: "हाथ में बचे", val: "≈ ₹5,40,000", at: WD(12, "बचे"), col: "#8aea7a", big: 1, circle: 1 }], { rowH: 46 }); }, zoom: [1.0, 1.03] }],
+  [B(13), { art: (lt, t) => { cafe(t, "day", { menu: false, wx: 420, ww: 500 }); slate(70, 60, 300, 290); chalkText("मेन्यू", 220, 100, 28, "#ffd86a", 1, "center"); ["चीज़ मैगी", "तंदूरी मैगी", "पेरी-पेरी मैगी", "मसाला मैगी", "+ 10 और…"].forEach((s, i) => chalkText(s, 95, 145 + i * 38, 24, "#f4f2ea", seg(lt, 0.3 + i * 0.7, 0.9 + i * 0.7)));
+      who("rohit", 520, 500, 122, { face: "smile", pose: "point", look: -0.9 }); if (t > B(14)) chalkText("₹120 – ₹220", 220, 340, 28, "#8aea7a", seg(t, WD(14, "एक"), WD(14, "एक") + 0.8), "center"); }, zoom: [1.0, 1.05] }],
+  [B(15), { art: (lt, t) => { mall(t, "day"); board(480, 118, 330, 52, "पहाड़ी मैगी कैफ़े", "#fff1c0", "#5a1a0a", 32); duo({ face: "laugh", pose: "open" }, { face: "laugh", pose: "namaste" }, 380, 580); if (t > B(16)) { c.fillStyle = "rgba(40,50,70,.35)"; c.fillRect(0, 0, W, 180 * seg(t, B(16), B(16) + 2)); } }, zoom: [1.0, 1.05] }],
+  [B(17), { art: (lt, t) => { mall(t, "rain"); rain(t, 160); board(480, 118, 330, 52, "पहाड़ी मैगी कैफ़े", "#fff1c0", "#5a1a0a", 32); duo({ face: "wow", pose: "hold", lookY: -0.6 }, { face: "sad", pose: "hold", lookY: -0.6 }, 380, 580); const a = lightning(t, B(17) + 0.4, 760); setFlash(a * 0.4); setStamp(STAMPAT(t, WD(17, "ग़लती"), "पहली ग़लती?", 46)); }, zoom: [1.0, 1.06] }],
+  [B(18), { art: (lt, t) => { cafe(t, "day", { lights: 1 }); table(480, 500, 1.4, t, { bowl: 1, tea: 1 }); who("tourist", 330, 500, 116, { face: "smile", pose: "idle", look: 0.8, sit: 0 }); who("touristW", 630, 500, 110, { face: "laugh", pose: "idle", look: -0.8 }); setCard(CARDAT(t, WD(19, "बिल"), "एक ग्राहक का बिल", "≈ ₹180 (मैगी + चाय/कॉफ़ी)")); }, zoom: [1.0, 1.05] }],
+  [B(20), { art: (lt, t) => { darkBoard(); who("rohit", 150, 500, 112, { face: "smile", pose: "point", look: 0.8 });
+      costBoard(t, 320, 30, 620, 440, "एक ग्राहक का हिसाब", [{ txt: "मैगी पैकेट", val: "₹13", at: WD(20, "तेरह") }, { txt: "चीज़ + मक्खन", val: "₹15", at: WD(20, "पंद्रह") }, { txt: "सब्ज़ियाँ, सॉस, मसाले", val: "₹12", at: WD(21, "बारह") },
+        { txt: "गैस + धुलाई", val: "₹5", at: WD(21, "गैस") }, { txt: "प्लेट की लागत", val: "₹45", at: WD(22, "पैंतालीस"), rule: 1, col: "#ffd86a" }, { txt: "+ चाय / कॉफ़ी", val: "₹10", at: WD(22, "दस") },
+        { txt: "₹180 − ₹55 =", val: "₹125 बचत", at: WD(23, "पच्चीस"), col: "#8aea7a", big: 1, circle: 1 }], { rowH: 42 }); }, zoom: [1.0, 1.03] }],
+  [B(24), { art: (lt, t) => { cafe(t, "day", { lights: 1 }); table(480, 500, 1.4, t, { bowl: 1 }); for (let i = 0; i < 10; i++) { const ph = (lt * 0.8 + i * 0.13) % 1; c.fillStyle = "#ffd23a"; c.strokeStyle = "#a8701a"; c.lineWidth = 2; c.beginPath(); c.ellipse(440 + (i % 5) * 18, 380 - ph * 160, 10, 4, 0, 0, 7); c.fill(); c.stroke(); }
+      duo({ face: "laugh", pose: "open" }, { face: "laugh", pose: "lift" }, 260, 700); setStamp(STAMPAT(t, WD(24, "सोने"), "सोने की खान?", 46)); }, zoom: [1.0, 1.05] }],
+  [B(25), { art: (lt, t) => { darkBoard(); who("aman", 150, 500, 112, { face: t > WD(30, "तनख़्वाह") ? "sad" : "calm", pose: "point", look: 0.8 });
+      costBoard(t, 320, 30, 620, 440, "हर महीने का खर्च", [{ txt: "किराया", val: "₹80,000", at: WD(26, "अस्सी") }, { txt: "दो हेल्पर", val: "₹30,000", at: WD(27, "तीस") }, { txt: "बिजली, गैस, हीटर", val: "₹12,000", at: WD(28, "बारह") },
+        { txt: "इंटरनेट, सफ़ाई, बाक़ी", val: "₹8,000", at: WD(29, "आठ") }, { txt: "कुल", val: "₹1,30,000", at: WD(30, "तीस"), rule: 1, col: "#ffd86a", big: 1 }, { txt: "मालिकों की तनख़्वाह", val: "₹0", at: WD(30, "तनख़्वाह"), col: "#ff9a8a" }], { rowH: 46 }); }, zoom: [1.0, 1.03] }],
+  [B(31), { art: (lt, t) => { darkBoard(); who("aman", 150, 500, 112, { face: "wow", pose: "point", look: 0.8 });
+      costBoard(t, 320, 60, 620, 330, "रोज़ कितने ग्राहक चाहिए?", [{ txt: "₹1,30,000 ÷ ₹125", val: "≈ 1,040 / महीना", at: WD(31, "भाग") }, { txt: "÷ 30 दिन =", val: "35 ग्राहक / दिन", at: WD(32, "पैंतीस"), col: "#ff9a8a", big: 1, circle: 1, ccol: "#ff7a6a" }], { rowH: 60, size: 30, big: 38 }); }, zoom: [1.0, 1.03] }],
+  [B(33), { art: (lt, t) => { darkBoard(); who("aman", 150, 500, 112, { face: "sad", pose: "chin", look: 0.6 }); slate(320, 40, 620, 420); chalkText("जुलाई", 630, 90, 30, "#ffd86a", 1, "center");
+      barChart(t, 400, 130, 420, 250, [{ v: 20, lab: "आए", at: WD(33, "बीस"), col: "#ff9a8a" }], 35, { lineAt: B(33), lineLab: "35", max: 60 }); }, zoom: [1.0, 1.03] }],
+  [B(34), { art: (lt, t) => { lake(t, "rain"); setCard(CARDAT(t, WD(34, "मानसून"), "जुलाई", "पहाड़ पर मानसून")); }, zoom: [1.0, 1.08] }],
+  [B(35), { art: (lt, t) => { lake(t, "fog", { boats: false }); setCard(CARDAT(t, WD(35, "भूस्खलन"), "भूस्खलन · धुंध", "टूरिस्ट लगभग ग़ायब")); }, zoom: [1.08, 1.0] }],
+  [B(36), { art: (lt, t) => { cafe(t, "rain", {}); table(300, 500, 1.2, t); table(660, 500, 1.2, t); duo({ face: "sad", pose: "chin", sit: 1 }, { face: "sad", pose: "idle" }, 300, 800); setStamp(STAMPAT(t, WD(37, "छप्पन"), "घाटा ≈ ₹56,000/महीना", 40)); }, zoom: [1.0, 1.05] }],
+  [B(38), { art: (lt, t) => { lake(t, "rain"); for (let i = 0; i < 9; i++) { const ph = (lt * 0.35 + i * 0.11) % 1; note(300 + i * 50 + Math.sin(lt * 2 + i) * 30, 120 + ph * 360, 1.4, lt * 2 + i); } setStamp(STAMPAT(t, WD(38, "पौने"), "3 महीने: −₹1,70,000", 42)); }, zoom: [1.0, 1.05] }],
+  [B(39), { art: (lt, t) => { mall(t, "dusk", { diwali: 1 }); who("tourist", 300, 500, 110, { face: "laugh", look: 0.6 }); who("touristW", 420, 500, 104, { face: "smile", look: 0.6 }); who("kidT", 520, 500, 100, { face: "laugh", look: -0.4 }); setCard(CARDAT(t, WD(39, "खर्च"), "अक्टूबर", "बस खर्च निकला")); }, zoom: [1.0, 1.05] }],
+  [B(40), { art: (lt, t) => { lake(t, "snow"); }, zoom: [1.1, 1.0] }],
+  [B(41), { art: (lt, t) => { cafe(t, "snow", { heater: 1 }); table(360, 500, 1.2, t); table(640, 500, 1.2, t); duo({ face: "sad", pose: "chin" }, { face: "sad", pose: "hold" }, 200, 480); setCard(CARDAT(t, WD(41, "सोमवार"), "सोमवार – शुक्रवार", "कैफ़े लगभग ख़ाली")); }, zoom: [1.0, 1.05] }],
+  [B(42), { art: (lt, t) => { cafe(t, "snow", { menu: false }); heater(480, 500, 3.0, t); setStamp(STAMPAT(t, WD(42, "बिल"), "हीटर का बिल 🔥", 44)); }, zoom: [1.0, 1.08] }],
+  [B(43), { art: (lt, t) => { cafe(t, "night", { lights: 1 }); const full = lt < 2.6; if (full) { for (let i = 0; i < 5; i++) who(["tourist", "touristW", "student", "studentW", "kidT"][i], 160 + i * 160, 500, 100, { face: "laugh", pose: i % 2 ? "open" : "idle", look: 0 }); board(480, 380, 280, 40, "Happy New Year", "#ffd23a", "#8a1206", 24); }
+      else { table(480, 500, 1.3, t); who("rohit", 300, 500, 110, { face: "sad", pose: "idle", look: 0.6 }); } }, zoom: [1.0, 1.04] }],
+  [B(44), { art: (lt, t) => { darkBoard(); who("aman", 150, 500, 112, { face: "sad", pose: "chin", look: 0.6 }); slate(320, 40, 620, 420); chalkText("घाटा हर महीने", 630, 92, 30, "#ffd86a", 1, "center");
+      ["जुलाई −₹56,000", "अगस्त −₹56,000", "सितंबर −₹56,000", "अक्टूबर ±0", "नवंबर −₹70,000", "दिसंबर −₹70,000", "जनवरी −₹70,000"].forEach((s, i) => chalkText(s, 380 + (i > 3 ? 280 : 0), 150 + (i % 4) * 56, 26, i === 3 ? "#f4f2ea" : "#ff9a8a", seg(t, B(44) - 0.3 + i * 0.35, B(44) + i * 0.35 + 0.2))); }, zoom: [1.0, 1.03] }],
+  [B(45), { art: (lt, t) => { cafe(t, "snow", { dark: 1 }); let h = null; who("aman", 480, 500, 136, { face: t > B(46) ? "shock" : "calm", pose: "hold", look: 0, lookY: 0.6, hands: x => h = x }); phone((h[0][0] + h[1][0]) / 2, h[0][1] - 24, 1.3, t > B(46) ? "₹1,50,000" : "बैंक", t > B(46) ? "#d8262e" : "#2a6ad8");
+      setStamp(STAMPAT(t, WD(46, "डेढ़"), "₹12 लाख → ₹1.5 लाख", 42)); }, zoom: [1.0, 1.08], fy: 0.45 }],
+  [B(47), { art: (lt, t) => { cafe(t, "snow", { dark: 1 }); who("rohit", 620, 500, 124, { face: "sad", pose: "open", look: -0.8 }); who("aman", 360, 500, 120, { face: "calm", pose: "read", look: 0.4 }); }, zoom: [1.0, 1.05] }],
+  [B(48), { art: (lt, t) => { cafe(t, "snow", { dark: 1 }); who("aman", 480, 500, 132, { face: "calm", pose: "read", look: 0, lookY: 0.5 }); }, zoom: [1.0, 1.08], fy: 0.45 }],
+  [B(49), { art: (lt, t) => { cafe(t, "snow", {}); who("aman", 400, 500, 124, { face: "talk", pose: "point", look: 0.8 }); who("rohit", 620, 500, 120, { face: "wow", pose: "idle", look: -0.8 }); }, zoom: [1.0, 1.05] }],
+  [B(50), { art: (lt, t) => { darkBoard(); who("aman", 150, 500, 112, { face: "smile", pose: "point", look: 0.8 }); slate(320, 60, 620, 360); chalkText("हर ग्राहक पर", 630, 150, 34, "#f4f2ea", seg(lt, 0.2, 0.8), "center"); chalkText("₹125 बचत ✓", 630, 230, 50, "#8aea7a", seg(t, WD(51, "पच्चीस"), WD(51, "पच्चीस") + 0.6), "center"); chalkText("दिक़्क़त मैगी में नहीं", 630, 320, 30, "#ffd86a", seg(t, B(51) + 1.5, B(51) + 2.3), "center"); }, zoom: [1.0, 1.03] }],
+  [B(52), { art: (lt, t) => { darkBoard(); who("aman", 140, 500, 106, { face: "calm", pose: "point", look: 0.8 }); slate(290, 30, 650, 440); chalkText("साल भर: खर्च vs ग्राहक", 615, 76, 28, "#ffd86a", 1, "center"); const M = "ज फ़ म अ म ज ज अ स अ न द".split(" ");
+      M.forEach((m, i) => { const x = 330 + i * 50, kc = seg(t, WD(52, "खर्च") + i * 0.05, WD(52, "खर्च") + 0.4 + i * 0.05), kg = seg(t, WD(52, "ग्राहक") + i * 0.05, WD(52, "ग्राहक") + 0.4 + i * 0.05); c.fillStyle = "rgba(255,140,120,.85)"; c.fillRect(x, 380 - 120 * kc, 18, 120 * kc); const g = [0, 0, 0, 1, 1, 1, 0, 0, 0, 0.3, 0.2, 0.4][i]; c.fillStyle = "rgba(140,234,122,.9)"; c.fillRect(x + 20, 380 - 240 * g * kg, 18, 240 * g * kg); chalkText(m, x + 19, 412, 20, "#ddd", 1, "center"); });
+      chalkText("खर्च", 400, 450, 22, "#ff9a8a", seg(t, WD(52, "खर्च"), WD(52, "खर्च") + 0.5)); chalkText("ग्राहक", 560, 450, 22, "#8aea7a", seg(t, WD(52, "ग्राहक"), WD(52, "ग्राहक") + 0.5)); }, zoom: [1.0, 1.03] }],
+  [B(53), { art: (lt, t) => { cafe(t, "day", { menu: false }); duo({ face: "smile", pose: "namaste" }, { face: "smile", pose: "hold" }, 260, 420, 500, 110); who("landlord", 720, 500, 118, { face: t > B(56) ? "laugh" : "calm", pose: t > B(56) ? "open" : "hold", look: -0.9 }); table(580, 500, 1.0, t, { tea: 1 });
+      if (t > B(55)) setCard(CARDAT(t, WD(55, "तीन"), "सौदा", "3 साल का करार · 9 महीने किराया ₹50,000")); setStamp(STAMPAT(t, WD(56, "मान"), "मकान मालिक मान गया ✓", 38)); }, zoom: [1.0, 1.05] }],
+  [B(57), { art: (lt, t) => { mall(t, "day"); ["student", "studentW", "staff", "kidT", "student"].forEach((k, i) => who(k, 150 + i * 170, 500, k === "kidT" ? 96 : 110, { face: i % 2 ? "laugh" : "smile", pose: i === 2 ? "hold" : "idle", look: i < 2 ? 0.6 : -0.6 }));
+      setCard(CARDAT(t, WD(58, "यूनिवर्सिटी"), "साल भर यहीं", "कैंपस · स्कूल · दफ़्तर · होटल स्टाफ़")); if (t > B(59)) setStamp(STAMPAT(t, WD(59, "बारह"), "12 महीने", 46)); }, zoom: [1.0, 1.04] }],
+  [B(60), { art: (lt, t) => { cafe(t, "day", { menu: false }); slate(60, 80, 260, 160); chalkText("कॉम्बो", 190, 125, 28, "#ffd86a", 1, "center"); chalkText("मैगी + चाय", 190, 170, 28, "#f4f2ea", 1, "center"); chalkText("₹99", 190, 222, 40, "#8aea7a", seg(t, WD(60, "निन्यानवे"), WD(60, "निन्यानवे") + 0.5), "center");
+      ["student", "studentW", "student"].forEach((k, i) => who(k, 460 + i * 150, 500, 108, { face: "laugh", pose: i === 1 ? "point" : "idle", look: -0.6 })); if (t > B(61)) setCard(CARDAT(t, WD(61, "पचहत्तर"), "हर ग्राहक पर बचत कम", "₹75 · पर रोज़ आते हैं")); }, zoom: [1.0, 1.04] }],
+  [B(62), { art: (lt, t) => { nightRoad(t); const x = lerp(-120, 620, seg(lt, 0, 3.6)); scooter(x, 470, 1.3, t); who("rohit", x - 10, 452, 96, { face: "smile", pose: "hold", look: 0.8, sit: 1 }); setCard(CARDAT(t, WD(62, "डिलीवरी"), "सर्दियों की रातें", "होस्टलों तक डिलीवरी")); }, zoom: [1.0, 1.04] }],
+  [B(63), { art: (lt, t) => { cafe(t, "day", { lights: 1 }); who("rohit", 330, 500, 116, { face: "smile", pose: "point", look: 0.8 }); who("staff", 560, 500, 112, { face: "smile", pose: "hold", look: -0.6 }); setCard(CARDAT(t, WD(63, "दिहाड़ी"), "भीड़ वाले हफ़्ते", "एक और हेल्पर, दिहाड़ी पर")); }, zoom: [1.0, 1.05] }],
+  [B(64), { art: (lt, t) => { darkBoard(); who("aman", 140, 500, 106, { face: "laugh", pose: "point", look: 0.8 });
+      costBoard(t, 300, 30, 640, 440, "दूसरा साल: गर्मी (अप्रैल–जून)", [{ txt: "रोज़ औसतन", val: "110 ग्राहक", at: WD(65, "दस") }, { txt: "110 × ₹125 × 30", val: "₹4,12,500", at: WD(66, "बारह") },
+        { txt: "− महीने का खर्च", val: "₹1,40,000", at: WD(66, "चालीस"), col: "#ff9a8a" }, { txt: "= हर महीने", val: "₹2,72,500", at: WD(66, "चालीस") + 0.8 },
+        { txt: "3 महीने का मुनाफ़ा", val: "≈ ₹8,17,000", at: WD(67, "आठ"), rule: 1, col: "#8aea7a", big: 1, circle: 1 }], { rowH: 48 }); }, zoom: [1.0, 1.03] }],
+  [B(68), { art: (lt, t) => { darkBoard(); who("rohit", 140, 500, 106, { face: "smile", pose: "point", look: 0.8 });
+      costBoard(t, 300, 30, 640, 440, "बाक़ी 9 महीने", [{ txt: "लोकल 25 × ₹75", val: "₹1,875/दिन", at: WD(68, "पच्चीस") }, { txt: "टूरिस्ट 15 × ₹125", val: "₹1,875/दिन", at: WD(68, "पंद्रह") },
+        { txt: "महीने की बचत", val: "₹1,12,500", at: WD(69, "बारह") }, { txt: "− खर्च (नया किराया)", val: "₹1,05,000", at: WD(69, "पाँच"), col: "#ff9a8a" },
+        { txt: "= हर महीने", val: "+₹7,500", at: WD(70, "साढ़े"), rule: 1, col: "#8aea7a", big: 1, circle: 1 }], { rowH: 48 }); }, zoom: [1.0, 1.03] }],
+  [B(71), { art: (lt, t) => { darkBoard(); duo({ face: "laugh", pose: "open" }, { face: "laugh", pose: "open" }, 130, 830, 500, 100);
+      costBoard(t, 260, 40, 440, 380, "पूरा दूसरा साल", [{ txt: "मुनाफ़ा", val: "≈ ₹8,85,000", at: WD(71, "पौने"), col: "#8aea7a", big: 1 }, { txt: "हर दोस्त को", val: "≈ ₹4,40,000", at: WD(72, "साढ़े"), col: "#ffd86a", big: 1, circle: 1, ccol: "#ffd86a" }], { rowH: 70 }); }, zoom: [1.0, 1.03] }],
+  [B(73), { art: (lt, t) => { split2(() => { office(t); who("aman", 480, 500, 110, { face: "calm", pose: "read" }); }, () => { cafe(t, "day", { menu: false }); who("aman", 480, 500, 110, { face: "smile", pose: "open" }); });
+      slate(60, 50, 360, 86); chalkText("नौकरी ₹8,40,000", 240, 106, 32, "#f4f2ea", seg(t, WD(73, "साढ़े"), WD(73, "साढ़े") + 0.6), "center"); slate(540, 50, 360, 86); chalkText("कैफ़े ₹4,40,000", 720, 106, 32, "#ffd86a", seg(t, B(74), B(74) + 0.6), "center"); }, zoom: [1.0, 1.03] }],
+  [B(75), { art: (lt, t) => { lake(t, "sun"); duo({ face: "laugh", pose: "idle" }, { face: "laugh", pose: "bless" }, 400, 560); if (t > B(76)) setCard(CARDAT(t, B(76) + 0.4, "अब", "पूरे साल चलने वाला कैफ़े")); else setCard(CARDAT(t, WD(75, "वापस"), "पहले साल के ₹10 लाख", "दूसरे साल में लगभग वापस")); }, zoom: [1.0, 1.05] }],
+  [B(77), { art: (lt, t) => { darkBoard(); who("aman", 140, 500, 110, { face: "talk", pose: "point", look: 0.8 }); slate(300, 40, 640, 420); chalkText("कैफ़े खोलने से पहले: 3 सवाल", 620, 90, 30, "#ffd86a", seg(lt, 0.2, 1.0), "center");
+      [[78, "1. साल के कितने महीने ग्राहक आते हैं?"], [79, "2. रोज़ कितने ग्राहक चाहिए?"], [80, "3. कितने महीनों का पैसा हाथ में है?"]].forEach(([i, s], k) => chalkText(s, 340, 180 + k * 80, 28, "#f4f2ea", seg(t, B(i), B(i) + 0.9))); }, zoom: [1.0, 1.03] }],
+  [B(81), { art: (lt, t) => { lake(t, "dusk"); c.fillStyle = "rgba(255,210,120,.0)"; duo({ face: "smile", pose: "idle" }, { face: "smile", pose: "idle" }, 250, 380, 500, 100); slate(470, 80, 450, 110); chalkText("मैगी बेचना आसान,", 695, 128, 30, "#f4f2ea", seg(lt, 0.2, 1.0), "center"); chalkText("पूरे साल कैफ़े चलाना मुश्किल", 695, 172, 28, "#ffd86a", seg(t, WD(81, "पूरे"), WD(81, "पूरे") + 0.9), "center"); }, zoom: [1.0, 1.04] }],
+  [B(82), { art: (lt, t) => { cafe(t, "day", { menu: false, wx: 420, ww: 500 }); table(640, 500, 1.6, t, { bowl: 1, tea: 1 }); slate(50, 110, 340, 150); chalkText("सबसे अच्छी मैगी", 220, 168, 30, "#ffd86a", seg(lt, 0.3, 1.2), "center"); chalkText("कहाँ खाई? कमेंट में", 220, 218, 28, "#f4f2ea", seg(lt, 1.1, 2.0), "center"); }, zoom: [1.0, 1.05] }],
+];
+start({
+  VO: "voiceover/maggi-cafe/maggi-cafe",
+  PLACES: [{ n: "दिल्ली", st: "", lo: 77.21, la: 28.61 }, { n: "नैनीताल", st: "उत्तराखंड", lo: 79.46, la: 29.38 }],
+  HOOK: { tag: "पहाड़ों वाली मैगी", l1: "नौकरी छोड़ी, मैगी कैफ़े खोला", l2: "₹12 लाख में से ₹10 लाख ख़त्म 😳", until: 8.0 },
+  CHAPTERS: () => [[B(3), "नौकरी छोड़ने का फ़ैसला"], [B(12), "खुलने से पहले का ख़र्च"], [B(18), "एक ग्राहक का हिसाब"], [B(25), "रोज़ कितने ग्राहक चाहिए"], [B(34), "बरसात और सर्दी"], [B(50), "बचाने के तीन कदम"], [B(64), "दूसरे साल का हिसाब"], [B(77), "तीन सवाल"]],
+  SHOTS,
+});
+</script>
+</body>
+</html>

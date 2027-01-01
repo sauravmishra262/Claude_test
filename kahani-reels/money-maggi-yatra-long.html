@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>पहाड़ों वाली मैगी: नीचे ₹50, ऊपर ₹100 (16:9 long video, 2D cut-out)</title>
+<!-- Finance long video (Business Story, "Pahadon wali Maggi", Kedarnath trek story). Engine: lib/maggi-long.mjs (cut-out characters, code-painted places,
+     relief-map dive, chalk-board cost cards). Voice: voiceover/maggi-yatra/ (owner's recording, aligned). Script: investing-video/youtube/finance-maggi-yatra-script.md -->
+<style>
+/* shared look for the 16:9 "पहाड़ों वाली मैगी" long videos: chalk-board overlays */
+@font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+@font-face { font-family: "Kalam"; src: url("assets/fonts/Kalam-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Kalam"; src: url("assets/fonts/Kalam-Regular.ttf"); font-weight: 400; }
+html, body { margin: 0; background: #111; }
+#stage { width: 960px; height: 540px; position: relative; overflow: hidden; background: #04050c; font-family: "Baloo 2", sans-serif; }
+#stage canvas { position: absolute; inset: 0; width: 960px !important; height: 540px !important; }
+.ov { position: absolute; pointer-events: none; }
+#vig { inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,.5)); }
+/* captions: 2-3 words, centred, spoken word gold */
+#cap { left: 0; right: 0; top: 474px; text-align: center; font-weight: 800; font-size: 34px; line-height: 1.15; color: #fff; white-space: nowrap; display: none;
+       -webkit-text-stroke: 7px #1a0e08; paint-order: stroke fill; text-shadow: 0 4px 10px rgba(0,0,0,.5); }
+#cap span.on { color: #ffd23a; }
+/* hook: gold tag + 2 steady outlined lines over a dark top band */
+#hookbg { left: 0; top: 0; width: 960px; height: 230px; background: linear-gradient(180deg, rgba(10,6,4,.88), rgba(10,6,4,.55) 65%, rgba(10,6,4,0)); }
+#hook { left: 0; right: 0; top: 16px; text-align: center; white-space: nowrap; }
+#hook .ser { display: inline-block; padding: 4px 18px 0; border-radius: 8px; color: #3a0e06; font-weight: 800; font-size: 22px; background: linear-gradient(#fff1b0, #f2b23a 60%, #c98a1c); box-shadow: 0 3px 0 #5a2a08; }
+#hook .tl { color: #fff; font-weight: 800; font-size: 48px; line-height: 1.2; padding-top: 6px; -webkit-text-stroke: 9px #1a0e08; paint-order: stroke fill; }
+#hook .tl2 { color: #ffd23a; font-weight: 800; font-size: 54px; line-height: 1.15; -webkit-text-stroke: 10px #8a1206; paint-order: stroke fill; }
+/* corner tag */
+#tag { right: 12px; top: 10px; padding: 2px 9px 0; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.85); background: rgba(20,14,10,.55); border-left: 3px solid #ffd86a; border-radius: 3px; }
+/* chapter: a small chalk slate hanging top-centre for ~4 s */
+#chap { left: 16px; top: 10px; padding: 4px 26px 6px; background: #26302c; border: 7px solid #8a5a32; border-radius: 6px; color: #f4f2ea; font-family: Kalam, "Baloo 2"; font-weight: 700; font-size: 28px; line-height: 1.1; text-align: center; white-space: nowrap; opacity: 0; box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+#chap small { display: block; font-size: 15px; color: #ffd86a; font-weight: 400; }
+/* info card: a small chalk slate top-left */
+#card { left: 16px; top: 92px; max-width: 330px; padding: 6px 16px 7px; background: #26302c; border: 6px solid #8a5a32; border-radius: 5px; color: #f4f2ea; font-family: Kalam, "Baloo 2"; font-weight: 700; font-size: 24px; line-height: 1.15; opacity: 0; box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+#card i { display: block; font-style: normal; font-size: 16px; color: #ffd86a; font-weight: 400; }
+/* stamp: a big chalk number slammed in on the spoken word */
+#stamp { left: 480px; top: 110px; padding: 2px 24px 4px; background: #26302c; border: 7px solid #8a5a32; border-radius: 6px; color: #ffd86a; font-family: Kalam, "Baloo 2"; font-weight: 700; font-size: 52px; white-space: nowrap; opacity: 0; box-shadow: 0 8px 20px rgba(0,0,0,.5); }
+#flash { inset: 0; background: #fff3d6; opacity: 0; }
+.clean #cap, .clean #hook, .clean #hookbg, .clean #tag, .clean #card, .clean #stamp, .clean #chap { visibility: hidden; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="lib/cutout.js"></script>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+import { start } from "./lib/maggi-long.js";
+
+// ---------------------------------------------------------------- scenes
+const PIL = ["pilgrim", "pilgrimW", "oldP", "pilgrim", "pilgrimW"];
+function hookArt(lt, t, q) {   // split: the crowded ₹50 lane below | the misty trail with Kamla's ₹100 tin stall and a queue
+  c.save(); c.beginPath(); c.rect(0, 0, 478, H); c.clip(); c.translate(-240, 0); lane(t, "day", 5); who("pilgrim", 420, 500, 92, { face: "smile", look: 0.6 }); who("pilgrimW", 520, 500, 88, { face: "smile", look: -0.4 }); c.restore();
+  c.save(); c.beginPath(); c.rect(482, 0, 478, H); c.clip(); c.translate(240, 0); trail(t, "fog", { seed: 6 }); stall(660, 470, 0.85, t, { price: "₹100", roof: "#8a8a92", bowls: 1, person: () => who("kamla", 640, 450, 80, { face: "smile", pose: "hold", look: -0.5 }) }); for (let i = 0; i < 3; i++) who(PIL[i], 470 - i * 70, 500 + i * 4, 90, { face: i ? "sad" : "wow", look: 0.8, pose: i === 2 ? "idle" : "hold" }); c.restore();
+  c.fillStyle = "#ffd23a"; c.fillRect(477, 0, 6, H);
+  if (q) { board(120, 205, 130, 36, "नीचे", "#fff1c0", "#5a1a0a", 22); board(840, 205, 130, 36, "ऊपर", "#fff1c0", "#5a1a0a", 22); }
+}
+function upperStall(t, mood = "day", o = {}) { trail(t, mood, { seed: 7 }); stall(o.x ?? 560, 468, o.s ?? 1.05, t, { price: "₹100", roof: "#8a8a92", bowls: o.bowls ?? 1, person: o.person }); if (o.bench !== false) bench(o.bx ?? 300, 476, 1.1); }
+function walkers(t, n, y, s, speed, seed, faces = "smile") { const q = RNG(seed); for (let i = 0; i < n; i++) { const x = ((q() * W + t * speed * (0.8 + q() * 0.4)) % (W + 200)) - 100; who(PIL[i % 5], x, y + q() * 8, s * (0.85 + q() * 0.2), { face: Array.isArray(faces) ? faces[i % faces.length] : faces, look: speed > 0 ? 0.7 : -0.7, pose: i % 3 === 0 ? "hold" : "idle" }); } }
+function items(t, x, y, at) {   // the ingredients pop onto Kamla's counter as each is named
+  const P = [[packet, 0], [butter, 1], [veg, 2], [flame, 3], [paperBowl, 4], [waterCan, 5]];
+  c.save(); c.beginPath(); c.rect(x - 160, y - 10, 320, 24); c.fillStyle = "#8a5a32"; c.fill(); c.strokeStyle = INK; c.lineWidth = 2.5; c.stroke(); c.restore();
+  P.forEach(([f, i]) => { const k = easeOut(seg(t, at[i], at[i] + 0.35)); if (k <= 0) return; const px = x - 130 + i * 52, py = y - 12; c.save(); c.translate(px, py); c.scale(k, k); if (f === flame) flame(0, 0, 0.55, t); else if (f === packet) packet(0, -26, 0.6); else if (f === waterCan) waterCan(0, 0, 0.6); else if (f === paperBowl) paperBowl(0, -2, 0.7); else f(0, -4, 0.7); c.restore(); });
+}
+function kamlaAt(x, y, s, o) { return who("kamla", x, y, s, Object.assign({ face: "smile", pose: "point", look: 0.8 }, o)); }
+function washout(t) { c.save(); c.beginPath(); c.moveTo(380, 400); c.quadraticCurveTo(470, 470, 560, 395); c.lineTo(600, H); c.lineTo(340, H); c.closePath(); c.fillStyle = "#6a4a2a"; c.fill();
+  for (let i = 0; i < 8; i++) { c.strokeStyle = `rgba(200,170,120,${0.5})`; c.lineWidth = 3; c.beginPath(); const y = 420 + i * 16 + (t * 60 % 16); c.moveTo(360 + i * 4, y); c.quadraticCurveTo(470, y + 10, 580 - i * 4, y); c.stroke(); } c.restore(); }
+function barrier(x, y, s) { c.save(); c.translate(x, y); c.scale(s, s); for (const px of [-80, 80]) { c.fillStyle = "#3a3a42"; c.fillRect(px - 4, -70, 8, 70); }
+  for (let i = 0; i < 2; i++) { c.save(); c.beginPath(); c.rect(-100, -66 + i * 26, 200, 18); c.clip(); for (let k = -6; k < 8; k++) { c.fillStyle = k % 2 ? "#fff" : "#d8262e"; c.beginPath(); c.moveTo(-100 + k * 30, -66 + i * 26); c.lineTo(-80 + k * 30, -66 + i * 26); c.lineTo(-90 + k * 30, -48 + i * 26); c.lineTo(-110 + k * 30, -48 + i * 26); c.fill(); } c.restore(); c.strokeStyle = INK; c.lineWidth = 2; c.strokeRect(-100, -66 + i * 26, 200, 18); }
+  c.restore(); board(x, y - 100 * s, 190 * s, 38 * s, "यात्रा बंद", "#ffe24a", "#a8160c", 26 * s); }
+function office(t) { sky("day"); c.fillStyle = "#e8d8b8"; c.fillRect(0, 0, W, H); c.fillStyle = "#d8c8a8"; c.fillRect(0, 380, W, 160); c.fillStyle = "#8a5a32"; c.fillRect(320, 330, 320, 18); c.fillRect(340, 348, 14, 110); c.fillRect(606, 348, 14, 110);
+  board(480, 110, 300, 44, "परमिट / अनुमति", "#2a4a8a", "#fff", 24); c.fillStyle = "#f6efe0"; c.fillRect(440, 316, 60, 14); c.fillStyle = "#c8262e"; c.beginPath(); c.arc(520, 322, 8, 0, 7); c.fill(); }
+function plateBreak(t, at) {   // the ₹100 plate with what is really inside it
+  sky("dusk"); back(2, () => peaks(300, "dusk", 12, 1.2)); c.fillStyle = "#6a4426"; c.fillRect(0, 380, W, 160); c.fillStyle = "rgba(0,0,0,.2)"; c.fillRect(0, 380, W, 6);
+  bowl(480, 370, 6.5, t); const L = [["पैकेट ₹13", 250, 150], ["पहाड़ की चढ़ाई", 720, 140], ["घोड़े की पीठ", 210, 300], ["बारिश का डर", 750, 300]];
+  L.forEach(([s, x, y], i) => { const k = seg(t, at[i], at[i] + 0.5); if (k <= 0) return; c.save(); c.globalAlpha = k; slate(x - 105, y - 34, 210, 50); c.restore(); chalkText(s, x, y + 2, 26, i ? "#f4f2ea" : "#ffd86a", k, "center"); });
+}
+
+const SHOTS = () => [
+  [0, { art: (lt, t) => hookArt(lt, t, false), zoom: [1.0, 1.04] }],
+  [B(1), { art: (lt, t) => { upperStall(t, "fog", { x: 650, bench: false }); who("pilgrim", 330, 490, 118, { face: "angry", pose: "point", look: 1 }); who("pilgrimW", 180, 494, 110, { face: "sad", pose: "hold", look: 0.8 }); }, zoom: [1.0, 1.06], fx: 0.6 }],
+  [B(2), { art: (lt, t) => { upperStall(t, "day", { x: 480, bench: false, person: () => who("kamla", 480, 452, 104, { face: "smile", pose: "open", look: 0 }) }); setStamp(STAMPAT(t, WD(2, "पौने"), "≈ ₹6,75,000", 50)); }, zoom: [1.0, 1.07] }],
+  [B(3), { art: (lt, t) => { sky("day"); back(2.5, () => { peaks(300, "day", 21, 1.4); hill(360, 40, "#4a7a5a", 3); }); c.fillStyle = "#8a8a92"; c.fillRect(0, 400, W, 140); c.fillStyle = "#6a6a72"; c.fillRect(0, 400, W, 8);
+      bowl(700, 396, 5, t); tea(820, 398, 3, t); slate(90, 120, 430, 190); chalkText("पहाड़ों वाली मैगी", 305, 195, 44, "#ffd86a", seg(lt, 0.2, 1.2), "center"); chalkText("का पूरा हिसाब", 305, 255, 36, "#f4f2ea", seg(lt, 1.0, 1.9), "center"); }, zoom: [1.0, 1.05] }],
+  [B(4), { map: 1, run: (lt, t) => { mapState([seg(lt, 0.3, 1.0)], [], t); if (lt > 1.2) setLabel([0, seg(lt, 1.2, 1.6)]); setFlash(seg(lt, B(5) - B(4) - 0.3, B(5) - B(4))); }, cam: lt => glideDive("over", 0, lt, B(5) - B(4), 0.6) }],
+  [B(5), { art: (lt, t) => { trail(t, "day"); mule(lerp(560, 640, ease(seg(lt, 0, 3))), 482, 1.05, t, { walk: 1, bell: true }); who("harish", lerp(700, 780, ease(seg(lt, 0, 3))), 490, 108, { face: "smile", pose: "idle", look: -0.6 });
+      who("kamla", 250, 494, 108, { face: "laugh", pose: "bless", look: 0.7 }); setCard(CARDAT(t, B(5) + 0.4, "हरीश", "केदारनाथ के रास्ते पर घोड़ा चलाते हैं")); }, zoom: [1.0, 1.05] }],
+  [B(6), { art: (lt, t) => { trail(t, "day", { seed: 9 }); walkers(t, 6, 470, 92, 40, 3); mule(lerp(-100, 300, seg(lt, 0, 4)), 488, 0.95, t, { walk: 1, flip: false }); walkers(t + 20, 4, 500, 108, 55, 8); }, zoom: [1.0, 1.05] }],
+  [B(7), { art: (lt, t) => { village(t); who("harish", 700, 500, 112, { face: "wow", pose: "idle", look: -0.8 }); who("kamla", 330, 500, 118, { face: "smile", pose: "point", look: 0.9 }); pot(160, 420, 1.2, t, 0); cylinder(110, 430, 0.9); }, zoom: [1.0, 1.05] }],
+  [B(8), { art: (lt, t) => { lane(t, "day", 5, { pan: lt * 6 }); who("kamla", 470, 470, 104, { face: "smile", pose: "hold", look: 0 }); setCard(CARDAT(t, WD(8, "पंद्रह"), "स्टॉल का किराया", "₹15,000 / महीना")); }, zoom: [1.0, 1.06] }],
+  [B(9), { art: (lt, t) => { lane(t, "day", 5, { pan: 20 + lt * 6 }); who("vendor", 180, 470, 100, { face: "smile", pose: "open", look: 0.5 }); who("kamla", 470, 470, 104, { face: "sad", pose: "hold", look: lt < 1.1 ? 0.9 : -0.9 }); who("vendor", 770, 470, 100, { face: "laugh", pose: "point", look: -0.5 }); }, zoom: [1.0, 1.04] }],
+  [B(10), { art: (lt, t) => { lane(t, "day", 7, { pan: lt * 40 }); walkers(t, 5, 500, 100, 30, 12); setStamp(STAMPAT(t, WD(10, "चालीस"), "40 दुकानें · सब ₹50", 44)); }, zoom: [1.12, 1.0] }],
+  [B(11), { art: (lt, t) => { sky("day"); back(3, () => { peaks(260, "day", 8, 1.1); hill(330, 70, "#4a6a5a", 7); }); c.fillStyle = "#a89a88"; c.fillRect(0, 420, W, 120);
+      kamlaAt(170, 470, 112, {}); items(t, 190, 500, [WD(12, "पैकेट"), WD(13, "मक्खन"), WD(13, "प्याज़"), WD(14, "गैस"), WD(14, "कागज़"), WD(14, "पानी")]);
+      costBoard(t, 390, 30, 540, 420, "नीचे: एक प्लेट की लागत", [
+        { txt: "मैगी पैकेट (थोक)", val: "₹13", at: WD(12, "तेरह") }, { txt: "मक्खन", val: "₹4", at: WD(13, "चार") }, { txt: "प्याज़, टमाटर, मिर्च", val: "₹5", at: WD(13, "पाँच") },
+        { txt: "गैस", val: "₹4", at: WD(14, "चार") }, { txt: "कागज़ का कटोरा + काँटा", val: "₹3", at: WD(14, "तीन") }, { txt: "पानी + बाक़ी", val: "₹1", at: WD(14, "एक") },
+        { txt: "कुल लागत", val: "₹30", at: WD(15, "तीस"), rule: 1, col: "#ffd86a", big: 1 }, { txt: "₹50 − ₹30 =", val: "₹20 बचत", at: WD(15, "बीस"), col: "#8aea7a", big: 1, circle: 1 } ], { rowH: 38 }); }, zoom: [1.0, 1.03] }],
+  [B(16), { art: (lt, t) => { sky("day"); c.fillStyle = "#3a4a44"; c.fillRect(0, 0, W, H); kamlaAt(160, 500, 112, { face: "sad" });
+      costBoard(t, 330, 40, 600, 400, "हर महीने का खर्च (नीचे)", [
+        { txt: "स्टॉल का किराया", val: "₹15,000", at: WD(16, "पंद्रह") }, { txt: "बिजली", val: "₹1,000", at: WD(16, "बिजली") }, { txt: "कुल", val: "₹16,000", at: WD(17, "सोलह"), rule: 1, col: "#ffd86a" },
+        { gap: 14 }, { txt: "₹16,000 ÷ ₹20 =", val: "800 प्लेट/महीना", at: WD(17, "भाग") }, { txt: "यानी खर्च निकालने को", val: "27 प्लेट/दिन", at: WD(17, "सत्ताईस"), col: "#ff9a8a", big: 1, circle: 1, ccol: "#ff7a6a" } ]); }, zoom: [1.0, 1.03] }],
+  [B(18), { art: (lt, t) => { c.fillStyle = "#3a4a44"; c.fillRect(0, 0, W, H); kamlaAt(160, 500, 112, { face: "sad", pose: "chin", look: 0.6 }); slate(330, 40, 600, 420);
+      chalkText("रोज़ कितनी प्लेट?", 630, 90, 30, "#ffd86a", 1, "center"); barChart(t, 400, 130, 420, 250, [{ v: 35, lab: "कमला", at: WD(18, "पैंतीस") }], 27, { lineAt: B(18) + 0.2, lineLab: "27", max: 60 }); }, zoom: [1.0, 1.03] }],
+  [B(19), { art: (lt, t) => { village(t); let h = null; who("kamla", 470, 500, 124, { face: "sad", pose: "hold", look: 0, lookY: 0.6, hands: x => h = x }); wad((h[0][0] + h[1][0]) / 2, h[0][1], 1.1, 2); setStamp(STAMPAT(t, WD(19, "पाँच"), "≈ ₹5,000 / महीना", 44)); }, zoom: [1.0, 1.06] }],
+  [B(20), { art: (lt, t) => { village(t); who("kamla", 330, 500, 114, { face: "sad", pose: "idle", look: 0.8, sit: 1 }); who("harish", lerp(820, 660, easeOut(seg(lt, 0, 1.2))), 500, 118, { face: "talk", pose: "point", look: -1 }); }, zoom: [1.0, 1.05] }],
+  [B(21), { art: (lt, t) => { lane(t, "day", 6, { pan: lt * 8 }); walkers(t, 5, 500, 104, 35, 21, ["laugh", "smile"]); setCard(CARDAT(t, B(21) + 0.3, "नीचे", "ताज़ा यात्री · 40 दुकानें")); }, zoom: [1.0, 1.05] }],
+  [B(22), { art: (lt, t) => { trail(t, "fog", { seed: 3 }); snowfall(t, 30); for (let i = 0; i < 4; i++) who(PIL[i + 1], 150 + i * 200, 496 - i * 8, 104, { face: "sad", pose: i % 2 ? "chin" : "hold", look: 0.6 }); setCard(CARDAT(t, WD(22, "लिनचोली"), "लिनचोली", "सबसे कड़ी चढ़ाई")); }, zoom: [1.0, 1.06] }],
+  [B(23), { art: (lt, t) => { trail(t, "fog", { seed: 4 }); stall(780, 440, 0.55, t, { price: "₹100", roof: "#8a8a92", steam: 0.5 }); who("oldP", 300, 496, 112, { face: "sad", pose: "hold", look: 0.8 }); setCard(CARDAT(t, B(23) + 0.3, "ऊपर", "दुकानें कम")); }, zoom: [1.0, 1.05] }],
+  [B(24), { art: (lt, t) => { village(t); who("kamla", 360, 500, 120, { face: "wow", pose: "open", look: 0.8 }); who("harish", 640, 500, 118, { face: "smile", pose: "idle", look: -0.8 }); }, zoom: [1.0, 1.06], fx: 0.4 }],
+  [B(25), { art: (lt, t) => { village(t); who("kamla", 300, 500, 110, { face: "smile", pose: "hold", look: 0.8 }); who("harish", 620, 500, 124, { face: "talk", pose: "point", look: -0.8 }); }, zoom: [1.0, 1.06], fx: 0.6 }],
+  [B(26), { art: (lt, t) => { trail(t, "day", { seed: 10 }); for (let i = 0; i < 3; i++) mule(lerp(-150, 420, seg(lt, 0, 12)) - i * 150, 490 - i * 6, 0.95, t + i, { walk: 1, load: i === 1 ? "gas" : 1 });
+      who("harish", lerp(-150, 420, seg(lt, 0, 12)) + 110, 496, 104, { face: "smile", pose: "hold", look: 0.8 });
+      if (t > B(27) - 0.2) costBoard(t, 560, 30, 380, 250, "ढुलाई", [{ txt: "हर किलो", val: "≈ ₹35", at: WD(27, "पैंतीस") }, { txt: "एक प्लेट का वज़न", val: "≈ 200 ग्राम", at: WD(28, "दो") }, { txt: "= हर प्लेट पर", val: "≈ ₹8", at: WD(29, "आठ"), col: "#ffd86a", big: 1, circle: 1 }], { size: 24, rowH: 40 }); }, zoom: [1.0, 1.03] }],
+  [B(30), { art: (lt, t) => { trail(t, "day", { seed: 11 }); mule(560, 488, 1.0, t, { flip: true, load: 1 }); let h = null; who("vendor", 350, 496, 112, { face: "smile", pose: "hold", look: 0.7 }); sack(430, 470, 1.0, "#9aa0a8"); waterCan(760, 490, 0.9);
+      setCard(CARDAT(t, WD(30, "कूड़ा"), "कूड़ा वापस नीचे", "+ पानी छानना: ₹2")); }, zoom: [1.0, 1.05] }],
+  [B(31), { art: (lt, t) => { c.fillStyle = "#3a4a44"; c.fillRect(0, 0, W, H); kamlaAt(160, 500, 112, { face: "wow" });
+      costBoard(t, 330, 40, 600, 400, "ऊपर: एक प्लेट की लागत", [
+        { txt: "सामान (नीचे वाली लागत)", val: "₹30", at: B(31) + 0.1 }, { txt: "खच्चर से ढुलाई", val: "₹8", at: B(31) + 0.4 }, { txt: "कूड़ा वापस + पानी", val: "₹2", at: B(31) + 0.7 },
+        { txt: "कुल लागत", val: "₹40", at: WD(31, "चालीस"), rule: 1, col: "#ffd86a", big: 1 }, { txt: "₹100 − ₹40 =", val: "₹60 बचत", at: WD(32, "साठ"), col: "#8aea7a", big: 1, circle: 1 } ]); }, zoom: [1.0, 1.03] }],
+  [B(33), { art: (lt, t) => { c.fillStyle = "#3a4a44"; c.fillRect(0, 0, W, H); kamlaAt(160, 500, 112, { face: t > B(39) ? "laugh" : "sad" });
+      costBoard(t, 330, 30, 600, 440, "हर महीने का खर्च (ऊपर)", [
+        { txt: "परमिट + जगह का किराया", val: "₹25,000", at: WD(34, "पच्चीस") }, { txt: "हेल्पर (खाना-रहना समेत)", val: "₹15,000", at: WD(35, "पंद्रह") }, { txt: "तंबू, कंबल, राशन ढुलाई", val: "₹5,000", at: WD(36, "पाँच") },
+        { txt: "कुल", val: "₹45,000", at: WD(37, "पैंतालीस"), rule: 1, col: "#ffd86a" }, { txt: "₹45,000 ÷ ₹60 =", val: "25 प्लेट/दिन", at: WD(38, "पच्चीस"), col: "#ff9a8a", big: 1, circle: 1, ccol: "#ff7a6a" },
+        { txt: "नीचे चाहिए थीं 27, ऊपर सिर्फ़ 25", at: WD(39, "बिक्री"), col: "#8aea7a" } ], { rowH: 42 }); }, zoom: [1.0, 1.03] }],
+  [B(40), { art: (lt, t) => { trail(t, "day", { seed: 14 }); who("kamla", 480, 500, 136, { face: t > B(41) ? "smile" : "calm", pose: "hold", look: 0 }); setCard(CARDAT(t, WD(41, "पहुँचना"), "ऊपर मैगी महँगी क्यों?", "क्योंकि वहाँ पहुँचना महँगा है")); }, zoom: [1.0, 1.08], fy: 0.4 }],
+  [B(42), { art: (lt, t) => { trail(t, "day", { seed: 15 }); const k = ease(seg(lt, 0.5, 4)); stall(620, 468, 1.0 * (0.6 + 0.4 * k), t, { price: k > 0.9 ? "₹100" : null, roof: "#8a8a92", pot: k > 0.9 });
+      mule(lerp(-100, 250, seg(lt, 0, 4)), 490, 0.95, t, { walk: lt < 4, load: 1 }); who("kamla", 420, 496, 108, { face: "laugh", pose: "point", look: 0.8 }); setStamp(STAMPAT(t, WD(42, "साठ"), "दुकान ऊपर: ₹60,000", 42)); }, zoom: [1.0, 1.05] }],
+  [B(43), { art: (lt, t) => { upperStall(t, "day", { x: 640, bx: 330, person: () => who("kamla", 630, 452, 96, { face: "smile", pose: "hold", look: -0.6 }) });
+      who("pilgrim", 280, 490, 104, { face: "sad", pose: "idle", sit: 1, look: 0.7 }); who("oldP", 380, 492, 100, { face: "closed", pose: "chin", sit: 1, look: 0.6 }); walkers(t, 2, 504, 100, 25, 31, "sad"); }, zoom: [1.0, 1.06] }],
+  [B(45), { art: (lt, t) => { upperStall(t, "day", { x: 640, bx: 330, person: () => who("kamla", 630, 452, 96, { face: "laugh", pose: "open", look: -0.6 }) }); let h = null;
+      who("pilgrimW", 300, 490, 106, { face: "wow", pose: "point", look: 0.8 }); who("pilgrim", 160, 496, 104, { face: "smile", pose: "hold", look: 0.8 }); setCard(CARDAT(t, B(45) + 0.5, "कोई मोलभाव नहीं", "बस: कितनी देर लगेगी?")); }, zoom: [1.0, 1.06] }],
+  [B(46), { art: (lt, t) => { sky("day"); back(2.5, () => peaks(300, "day", 17, 1.3)); c.fillStyle = "#8a8a92"; c.fillRect(0, 380, W, 160); c.fillStyle = "#6a6a72"; c.fillRect(0, 380, W, 8);
+      for (let i = 0; i < 6; i++) bowl(150 + i * 110, 392, 2.4, t + i); for (let i = 0; i < 4; i++) tea(260 + i * 160, 470, 2.4, t + i);
+      setStamp(STAMPAT(t, WD(46, "डेढ़"), "अच्छे दिन: 150 प्लेट", 44)); if (t > B(47)) setCard(CARDAT(t, B(47) + 0.2, "अदरक वाली चाय", "₹30 − ₹10 = ₹20 · 60 कप/दिन")); }, zoom: [1.0, 1.06] }],
+  [B(48), { art: (lt, t) => { upperStall(t, "fog", { x: 700, bench: false }); let h = null; who("kamla", 470, 496, 120, { face: "smile", pose: "hold", look: -0.8, hands: x => h = x }); tea(h[0][0] - 12, h[0][1], 2, t);
+      who("oldP", 250, 500, 116, { face: "calm", pose: "namaste", look: 0.8 }); setCard(CARDAT(t, WD(49, "मुफ़्त"), "मुफ़्त", "गर्म पानी · ग्लूकोज़")); }, zoom: [1.0, 1.06] }],
+  [B(50), { art: (lt, t) => { upperStall(t, "rain", { x: 620, bench: false }); rain(t, 90); who("kamla", 380, 496, 118, { face: "sad", pose: "idle", look: 0.4, lookY: -0.8 }); }, zoom: [1.0, 1.05] }],
+  [B(51), { art: (lt, t) => { trail(t, "night", { seed: 2 }); washout(t); rain(t, 180, 0.55); const a = Math.max(lightning(t, B(51) + 0.3, 300), lightning(t, WD(51, "बह"), 700)); setFlash(a * 0.5); }, zoom: [1.0, 1.05] }],
+  [B(52), { art: (lt, t) => { trail(t, "rain", { seed: 3 }); barrier(480, 470, 1.2); rain(t, 150); setStamp(STAMPAT(t, WD(52, "पच्चीस"), "25 दिन बंद", 50)); }, zoom: [1.0, 1.06] }],
+  [B(53), { art: (lt, t) => { upperStall(t, "rain", { x: 480, bench: false, person: () => { who("kamla", 420, 452, 96, { face: "sad", pose: "chin", look: 0.3 }); who("vendor", 545, 452, 96, { face: "sad", pose: "idle", look: -0.3 }); } }); rain(t, 120);
+      setCard(CARDAT(t, WD(53, "किराया"), "यात्रा बंद, खर्च चालू", "₹45,000 / महीना")); }, zoom: [1.0, 1.05] }],
+  [B(54), { art: (lt, t) => { c.fillStyle = "#4a4a52"; c.fillRect(0, 0, W, H); c.fillStyle = "#5a4a3a"; c.fillRect(0, 380, W, 160); for (let i = 0; i < 5; i++) { sack(220 + i * 130, 420, 2.0, ["#8a7a5a", "#6a7a6a"][i % 2]); }
+      for (let i = 0; i < 4; i++) packet(260 + i * 140, 470, 0.9, (i - 1.5) * 0.4); rain(t, 60, 0.3); setStamp(STAMPAT(t, WD(54, "पंद्रह"), "नुकसान: ₹15,000", 46)); }, zoom: [1.0, 1.06] }],
+  [B(55), { art: (lt, t) => { lane(t, "day", 5); who("vendor", 330, 470, 110, { face: "laugh", pose: "point", look: 0.5 }); who("vendor", 620, 470, 110, { face: "laugh", pose: "open", look: -0.5 }); }, zoom: [1.0, 1.05] }],
+  [B(56), { art: (lt, t) => { upperStall(t, "fog", { x: 650, bx: 300, person: () => who("kamla", 640, 452, 96, { face: "smile", pose: "hold", look: -0.6 }) }); who("worker", 250, 492, 104, { face: "laugh", pose: "hold", sit: 1, look: 0.8 }); who("worker", 370, 494, 100, { face: "smile", pose: "hold", sit: 1, look: 0.8 });
+      bowl(250, 400, 1.4, t); bowl(370, 404, 1.4, t); setCard(CARDAT(t, WD(57, "लागत"), "मज़दूरों के लिए", "लागत के दाम पर")); }, zoom: [1.0, 1.05] }],
+  [B(58), { art: (lt, t) => { upperStall(t, "day", { x: 760, bench: false }); who("harish", 470, 494, 114, { face: "laugh", pose: "point", look: 1 }); mule(300, 490, 0.9, t, {}); walkers(t, 3, 506, 100, 30, 40, "smile"); }, zoom: [1.0, 1.05] }],
+  [B(60), { art: (lt, t) => { c.fillStyle = "#3a4a44"; c.fillRect(0, 0, W, H); kamlaAt(140, 500, 106, {});
+      costBoard(t, 300, 30, 640, 440, "सीज़न का हिसाब", [
+        { txt: "बिक्री के दिन (5 महीने − 25 दिन)", val: "125", at: WD(61, "सवा") }, { txt: "औसतन रोज़", val: "110 प्लेट", at: WD(62, "औसतन") },
+        { txt: "110 × ₹60 × 125", val: "₹8,25,000", at: WD(63, "आठ") }, { txt: "चाय: 60 × ₹20 × 125", val: "₹1,50,000", at: WD(64, "डेढ़") },
+        { txt: "कुल बचत", val: "₹9,75,000", at: WD(65, "पौने"), rule: 1, col: "#ffd86a", big: 1, circle: 1, ccol: "#ffd86a" } ], { rowH: 44 }); }, zoom: [1.0, 1.03] }],
+  [B(66), { art: (lt, t) => { c.fillStyle = "#3a4a44"; c.fillRect(0, 0, W, H); kamlaAt(140, 500, 106, { face: t > WD(69, "पौने") ? "laugh" : "smile" });
+      costBoard(t, 300, 30, 640, 440, "खर्च घटाइए", [
+        { txt: "कुल बचत", val: "₹9,75,000", at: B(66) - 0.3 }, { txt: "− 5 महीने × ₹45,000", val: "₹2,25,000", at: WD(66, "सवा"), col: "#ff9a8a" },
+        { txt: "− दुकान ऊपर पहुँचाई", val: "₹60,000", at: WD(67, "साठ"), col: "#ff9a8a" }, { txt: "− बारिश में ख़राब सामान", val: "₹15,000", at: WD(68, "पंद्रह"), col: "#ff9a8a" },
+        { txt: "हाथ में", val: "≈ ₹6,75,000", at: WD(69, "पौने"), rule: 1, col: "#8aea7a", big: 1, circle: 1 } ], { rowH: 44 }); }, zoom: [1.0, 1.03] }],
+  [B(70), { art: (lt, t) => { c.save(); c.beginPath(); c.rect(0, 0, 478, H); c.clip(); c.translate(-240, 0); lane(t, "dusk", 5); who("kamla", 480, 480, 96, { face: "sad", pose: "idle" }); c.restore();
+      c.save(); c.beginPath(); c.rect(482, 0, 478, H); c.clip(); c.translate(240, 0); upperStall(t, "day", { x: 760, bench: false, s: 0.8 }); who("kamla", 520, 490, 104, { face: "laugh", pose: "open", look: 0.3 }); c.restore(); c.fillStyle = "#ffd23a"; c.fillRect(477, 0, 6, H);
+      slate(60, 60, 360, 90); chalkText("नीचे ≈ ₹25,000", 240, 120, 34, "#ff9a8a", seg(t, WD(70, "पच्चीस"), WD(70, "पच्चीस") + 0.5), "center");
+      slate(540, 60, 360, 90); chalkText("ऊपर ≈ ₹6,75,000", 720, 120, 34, "#8aea7a", seg(lt, 0.2, 0.8), "center"); }, zoom: [1.0, 1.03] }],
+  [B(71), { art: (lt, t) => { office(t); who("landlord", 480, 470, 104, { face: "calm", pose: "read", look: 0 }); for (let i = 0; i < 4; i++) who("vendor", 120 + i * 60 + (i > 1 ? 480 : 0), 500, 104, { face: "smile", pose: "hold", look: i > 1 ? -0.7 : 0.7 }); setCard(CARDAT(t, B(71) + 0.4, "अगले साल", "4 दुकानदारों की अर्ज़ी")); }, zoom: [1.0, 1.05] }],
+  [B(72), { art: (lt, t) => { upperStall(t, "day", { x: 640, bx: 330, person: () => who("kamla", 630, 452, 96, { face: "laugh", pose: "open", look: -0.6 }) }); who("harish", 160, 494, 108, { face: "laugh", pose: "point", look: 1 }); who("worker", 300, 494, 100, { face: "smile", pose: "point", look: 1 }); walkers(t, 3, 508, 100, 18, 51, "smile"); }, zoom: [1.0, 1.05] }],
+  [B(73), { art: (lt, t) => plateBreak(t, [WD(74, "तेरह"), WD(74, "चढ़ाई"), WD(74, "घोड़े"), WD(74, "बारिश")]), zoom: [1.0, 1.06] }],
+  [B(75), { art: (lt, t) => { trail(t, "dusk", { seed: 18 }); stall(300, 450, 0.65, t, { price: "₹100", roof: "#8a8a92" }); stall(760, 440, 0.55, t, { price: "₹100", roof: "#5a8ab8" }); walkers(t, 4, 506, 96, 20, 61, "smile");
+      slate(230, 90, 500, 110); chalkText("दाम सामान का नहीं,", 480, 140, 32, "#f4f2ea", seg(t, B(75) + 0.2, B(75) + 1.2), "center"); chalkText("मुश्किल का होता है", 480, 182, 32, "#ffd86a", seg(t, WD(75, "मुश्किल", 1), WD(75, "मुश्किल", 1) + 0.8), "center"); }, zoom: [1.0, 1.05] }],
+  [B(76), { art: (lt, t) => { hookArt(lt, t, true); slate(250, 60, 460, 110); chalkText("सबसे महँगी मैगी कितने की?", 480, 108, 30, "#ffd86a", seg(lt, 0.3, 1.3), "center"); chalkText("जगह + दाम कमेंट में", 480, 150, 26, "#f4f2ea", seg(lt, 1.2, 2.0), "center"); }, zoom: [1.0, 1.04] }],
+];
+start({
+  VO: "voiceover/maggi-yatra/maggi-yatra",
+  PLACES: [{ n: "केदारनाथ", st: "उत्तराखंड", lo: 79.07, la: 30.73 }],
+  HOOK: { tag: "पहाड़ों वाली मैगी", l1: "नीचे ₹50, ऊपर ₹100", l2: "लूट या हिसाब? 🤔", until: 6.1 },
+  CHAPTERS: () => [[B(4), "कमला का स्टॉल"], [B(11), "नीचे ₹50 की प्लेट का हिसाब"], [B(20), "ऊपर ₹100 क्यों?"], [B(43), "लिनचोली की दुकान"], [B(50), "बादल फटा"], [B(60), "सीज़न का असली हिसाब"], [B(73), "सबक"]],
+  SHOTS,
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* shared look for the 16:9 "पहाड़ों वाली मैगी" long videos: chalk-board overlays */
+@font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+@font-face { font-family: "Kalam"; src: url("assets/fonts/Kalam-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Kalam"; src: url("assets/fonts/Kalam-Regular.ttf"); font-weight: 400; }
+html, body { margin: 0; background: #111; }
+#stage { width: 960px; height: 540px; position: relative; overflow: hidden; background: #04050c; font-family: "Baloo 2", sans-serif; }
+#stage canvas { position: absolute; inset: 0; width: 960px !important; height: 540px !important; }
+.ov { position: absolute; pointer-events: none; }
+#vig { inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,.5)); }
+/* captions: 2-3 words, centred, spoken word gold */
+#cap { left: 0; right: 0; top: 474px; text-align: center; font-weight: 800; font-size: 34px; line-height: 1.15; color: #fff; white-space: nowrap; display: none;
+       -webkit-text-stroke: 7px #1a0e08; paint-order: stroke fill; text-shadow: 0 4px 10px rgba(0,0,0,.5); }
+#cap span.on { color: #ffd23a; }
+/* hook: gold tag + 2 steady outlined lines over a dark top band */
+#hookbg { left: 0; top: 0; width: 960px; height: 230px; background: linear-gradient(180deg, rgba(10,6,4,.88), rgba(10,6,4,.55) 65%, rgba(10,6,4,0)); }
+#hook { left: 0; right: 0; top: 16px; text-align: center; white-space: nowrap; }
+#hook .ser { display: inline-block; padding: 4px 18px 0; border-radius: 8px; color: #3a0e06; font-weight: 800; font-size: 22px; background: linear-gradient(#fff1b0, #f2b23a 60%, #c98a1c); box-shadow: 0 3px 0 #5a2a08; }
+#hook .tl { color: #fff; font-weight: 800; font-size: 48px; line-height: 1.2; padding-top: 6px; -webkit-text-stroke: 9px #1a0e08; paint-order: stroke fill; }
+#hook .tl2 { color: #ffd23a; font-weight: 800; font-size: 54px; line-height: 1.15; -webkit-text-stroke: 10px #8a1206; paint-order: stroke fill; }
+/* corner tag */
+#tag { right: 12px; top: 10px; padding: 2px 9px 0; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.85); background: rgba(20,14,10,.55); border-left: 3px solid #ffd86a; border-radius: 3px; }
+/* chapter: a small chalk slate hanging top-centre for ~4 s */
+#chap { left: 16px; top: 10px; padding: 4px 26px 6px; background: #26302c; border: 7px solid #8a5a32; border-radius: 6px; color: #f4f2ea; font-family: Kalam, "Baloo 2"; font-weight: 700; font-size: 28px; line-height: 1.1; text-align: center; white-space: nowrap; opacity: 0; box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+#chap small { display: block; font-size: 15px; color: #ffd86a; font-weight: 400; }
+/* info card: a small chalk slate top-left */
+#card { left: 16px; top: 92px; max-width: 330px; padding: 6px 16px 7px; background: #26302c; border: 6px solid #8a5a32; border-radius: 5px; color: #f4f2ea; font-family: Kalam, "Baloo 2"; font-weight: 700; font-size: 24px; line-height: 1.15; opacity: 0; box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+#card i { display: block; font-style: normal; font-size: 16px; color: #ffd86a; font-weight: 400; }
+/* stamp: a big chalk number slammed in on the spoken word */
+#stamp { left: 480px; top: 110px; padding: 2px 24px 4px; background: #26302c; border: 7px solid #8a5a32; border-radius: 6px; color: #ffd86a; font-family: Kalam, "Baloo 2"; font-weight: 700; font-size: 52px; white-space: nowrap; opacity: 0; box-shadow: 0 8px 20px rgba(0,0,0,.5); }
+#flash { inset: 0; background: #fff3d6; opacity: 0; }
+.clean #cap, .clean #hook, .clean #hookbg, .clean #tag, .clean #card, .clean #stamp, .clean #chap { visibility: hidden; }
