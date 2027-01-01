@@ -1,0 +1,714 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Mahabharata Day 8 (Sagara vs Shringataka), war-camera style in 3D (Three.js soldiers, rocks, sun and shadows; 2D overlay for tokens/labels/HUD): top-down sand map, thousands of tiny soldiers with flags,
+     live army counters on top, name labels with leader lines, day title + progress bar at the bottom. -->
+<style>
+@font-face { font-family: "Baloo 2"; src: url("assets/Baloo2.ttf"); font-weight: 400 800; }
+* { margin: 0; box-sizing: border-box; }
+body { background: #000; }
+#stage { position: relative; width: 540px; height: 960px; overflow: hidden; background: #000; font-family: "Baloo 2"; }
+#gl, #out { position: absolute; left: 0; top: 0; width: 540px; height: 960px; }
+#ov { position: absolute; inset: 0; pointer-events: none; color: #fff; }
+.mono { font-family: "DejaVu Sans Mono", monospace; }
+/* own design: maroon bands with a gold ornament edge */
+.band { position: absolute; left: 0; right: 0; background: linear-gradient(180deg, #2c0a10, #4a1219 55%, #3a0e14); box-shadow: 0 0 24px rgba(0,0,0,.6); }
+.band:before { content: ""; position: absolute; inset: 0; opacity: .13; background: repeating-linear-gradient(45deg, #f2c14a 0 1px, transparent 1px 12px), repeating-linear-gradient(-45deg, #f2c14a 0 1px, transparent 1px 12px); }
+.edge { position: absolute; left: 0; right: 0; height: 7px; background: linear-gradient(#f7dc8a, #c8922a 50%, #7a5214); }
+.edge:after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px; transform: rotate(45deg); background: linear-gradient(135deg, #fff0b8, #d9a03a); border: 2px solid #4a1219; }
+#topb { top: 0; height: 196px; } #topb .edge { bottom: -4px; }
+#botb { top: 752px; bottom: 0; } #botb .edge { top: -4px; }
+#place { position: absolute; left: 20px; top: 6px; font-size: 48px; font-weight: 800; line-height: 1.3; padding-top: 6px;
+  background: linear-gradient(180deg, #fff6c8 10%, #f7c94a 55%, #c8861c 90%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #1a0408); }
+#placesub { position: absolute; left: 24px; top: 70px; font-size: 13.5px; font-weight: 600; color: #f0dcb8; }
+#day { position: absolute; right: 20px; top: 20px; padding: 3px 16px 0; font-size: 21px; font-weight: 800; color: #4a1219; background: linear-gradient(#ffe38a, #e8a92e); border-radius: 30px; box-shadow: 0 2px 0 #1a0408; }
+#rec { position: absolute; right: 22px; top: 62px; font-size: 13px; color: #f0dcb8; }
+#rec i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff5040; margin-right: 6px; vertical-align: 1px; box-shadow: 0 0 6px #ff5040; }
+.army { position: absolute; top: 96px; width: 222px; height: 80px; border-radius: 12px; padding: 4px 0 0 14px; }
+.army .nm { font-size: 16px; font-weight: 700; line-height: 1.2; color: #f5e6c8; }
+.army .num { font-size: 33px; font-weight: 800; line-height: 1.15; letter-spacing: .5px; }
+.army .pop { position: absolute; right: 10px; top: 6px; font-size: 20px; font-weight: 800; opacity: 0; }
+#ak { left: 16px; background: linear-gradient(135deg, rgba(224,70,58,.38), rgba(224,70,58,.12)); border: 1.5px solid #e0463a; }
+#ap { right: 16px; background: linear-gradient(225deg, rgba(52,211,191,.32), rgba(52,211,191,.1)); border: 1.5px solid #34d3bf; text-align: right; padding: 4px 14px 0 0; }
+#vs { position: absolute; left: 50%; top: 116px; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff0b8, #d9a03a 60%, #8a5a14); border: 2px solid #2c0a10;
+  font-size: 13px; font-weight: 800; color: #4a1219; text-align: center; line-height: 46px; padding-top: 2px; }
+#est { position: absolute; left: 0; right: 0; top: 175px; text-align: center; font-size: 10.5px; color: #d8c4a0; }
+#bot { position: absolute; left: 22px; right: 22px; top: 768px; }
+#dn { display: inline-block; padding: 2px 12px 0; font-size: 14px; font-weight: 800; color: #4a1219; background: linear-gradient(#ffe38a, #e8a92e); border-radius: 20px; }
+#src { display: inline-block; margin-left: 10px; font-size: 13.5px; font-weight: 600; color: #f0dcb8; }
+#prog { position: absolute; right: 0; top: 7px; display: flex; gap: 6px; }
+#prog b { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #e8a92e; }
+#prog b.on { background: #ffd23a; box-shadow: 0 0 6px #ffd23a; }
+#title { margin-top: 8px; font-size: 33px; font-weight: 800; line-height: 1.25; white-space: nowrap; color: #fff3d6; text-shadow: 0 2px 0 #1a0408; }
+#sub { margin-top: 8px; font-size: 17.5px; font-weight: 600; line-height: 1.4; color: #f5ece0; min-height: 48px; }
+#sub span.w { color: #ffd23a; }
+/* HUD like the reference: black fading into the map, white type, thin coloured bars, corner brackets */
+.band:before, .edge { display: none; }
+#topb { height: 236px; background: linear-gradient(180deg, #000 0, #000 168px, rgba(0,0,0,.7) 200px, rgba(0,0,0,0) 236px); box-shadow: none; }
+#botb { top: 690px; background: linear-gradient(0deg, #000 0, #000 165px, rgba(0,0,0,.72) 215px, rgba(0,0,0,0) 270px); box-shadow: none; }
+#place { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; filter: none; letter-spacing: .5px; }
+#placesub { color: #c8c0b4; } #rec { color: #fff; }
+#day { background: none; color: #fff; box-shadow: none; padding: 0; font-size: 24px; letter-spacing: 1px; top: 22px; }
+.army { background: none !important; border: none !important; border-radius: 0; }
+.army .nm { color: #fff; } .army .num { color: #fff; }
+#ak .nm { border-left: 4px solid #e0463a; padding-left: 8px; } #ap .nm { border-right: 4px solid #34d3bf; padding-right: 8px; }
+.army:after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -2px; height: 3px; }
+#ak:after { background: #e0463a; } #ap:after { background: #34d3bf; }
+#vs { display: none; } #est { color: #b8b0a4; letter-spacing: 1px; top: 182px; }
+#dn { background: none; color: #f2b23a; padding: 0; font-size: 16px; letter-spacing: 1.5px; }
+#src { color: #c8c0b4; }
+#prog { gap: 5px; top: 9px; } #prog b { width: 24px; height: 4px; border-radius: 0; border: none; background: #4a4640; } #prog b.on { background: #f2b23a; box-shadow: none; }
+#title { color: #fff; text-shadow: none; }
+#br { position: absolute; left: 12px; right: 12px; top: 220px; bottom: 246px; }
+#br i { position: absolute; width: 22px; height: 22px; border-color: rgba(255,255,255,.75); border-style: solid; border-width: 0; }
+#br i:nth-child(1) { left: 0; top: 0; border-left-width: 1.5px; border-top-width: 1.5px; } #br i:nth-child(2) { right: 0; top: 0; border-right-width: 1.5px; border-top-width: 1.5px; }
+#br i:nth-child(3) { left: 0; bottom: 0; border-left-width: 1.5px; border-bottom-width: 1.5px; } #br i:nth-child(4) { right: 0; bottom: 0; border-right-width: 1.5px; border-bottom-width: 1.5px; }
+/* ?cv=1: reel cover (full-bleed 3D scene, text in the top) */
+#cv { display: none; position: absolute; inset: 0; pointer-events: none; text-align: center; }
+body.cv #cv { display: block; } body.cv .band, body.cv #place, body.cv #placesub, body.cv #day, body.cv #rec, body.cv .army, body.cv #est, body.cv #bot, body.cv #br { display: none; }
+#cv .shade { position: absolute; left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.55) 65%, rgba(0,0,0,0)); }
+#cv .shade2 { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(0deg, rgba(0,0,0,.8), rgba(0,0,0,0)); }
+#cv .tag { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); white-space: nowrap; padding: 6px 20px 1px; font-size: 27px; font-weight: 800; color: #3a0e06; background: linear-gradient(#fff1b0, #f2b23a 60%, #c98a1c); border-radius: 8px; box-shadow: 0 3px 0 #5a2a08, 0 0 22px rgba(255,200,80,.5); }
+#cv .l1, #cv .l2 { position: absolute; left: 0; right: 0; font-size: 50px; font-weight: 800; line-height: 1.25; padding-top: 8px; -webkit-text-stroke: 9px #120804; paint-order: stroke fill; }
+#cv .l1 { top: 106px; color: #fff; } #cv .l2 { top: 168px; color: #ffd23a; -webkit-text-stroke-color: #7a1008; }
+#cv .red { position: absolute; left: 50%; top: 250px; transform: translateX(-50%) rotate(-3deg); white-space: nowrap; padding: 5px 16px 0; font-size: 24px; font-weight: 800; color: #fff; background: #d42a1e; border-radius: 6px; box-shadow: 0 3px 0 #5a0a06; }
+#cv .bot { position: absolute; left: 0; right: 0; bottom: 34px; font-size: 22px; font-weight: 700; color: #fff; }
+#cv .bot b { color: #e0463a; } #cv .bot i { font-style: normal; color: #34d3bf; }
+</style></head>
+<body><div id="stage"><canvas id="gl"></canvas><canvas id="out" width="1080" height="1920"></canvas>
+<div id="ov">
+  <div id="cv"><div class="shade"></div><div class="shade2"></div><div class="tag">महाभारत · आठवाँ दिन</div><div class="l1" id="cvl1">एक हमला,</div><div class="l2" id="cvl2">आठ भाई ढेर!</div>
+    <div class="red">सागर vs श्रृंगाटक 😳</div><div class="bot" id="cvb"><b>कौरव</b> &nbsp;सागर व्यूह &nbsp;·&nbsp; <i>पांडव</i> &nbsp;श्रृंगाटक व्यूह</div></div>
+  <div id="br"><i></i><i></i><i></i><i></i></div>
+  <div class="band" id="topb"><div class="edge"></div></div><div class="band" id="botb"><div class="edge"></div></div>
+  <div id="place">महाभारत</div><div id="placesub">कुरुक्षेत्र · भीष्म पर्व</div><div id="day">आठवाँ दिन</div><div id="rec"><i></i><span id="clk">06:00</span></div>
+  <div class="army" id="ak"><div class="nm">कौरव</div><div class="num" id="nk">20,61,500</div><div class="pop" id="pk" style="color:#ff6a5a">−1</div></div>
+  <div class="army" id="ap"><div class="nm">पांडव</div><div class="num" id="np">13,15,800</div><div class="pop" id="pp" style="color:#5cf0dc;left:10px;right:auto">+1</div></div>
+  <div id="vs">बनाम</div><div id="est">अनुमानित सेना · युद्ध का पुनर्निर्माण</div>
+  <div id="bot"><div id="dn">दिन 8 / 18</div><div id="src">कुरुक्षेत्र</div><div id="prog"></div><div id="title"></div><div id="sub"></div></div>
+</div></div>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from "three";
+import * as BGU from "three/addons/utils/BufferGeometryUtils.js";
+const MV = true, WE = true; const Q = new URLSearchParams(location.search), COVER = Q.has("cover"), CV = Q.has("cv") && Q.get("cv") !== "b", CVB = Q.get("cv") === "b"; if (CV || CVB) document.body.classList.add("cv"); 
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k, seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, easeOut = k => 1 - Math.pow(1 - k, 3);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const out = document.getElementById("out"), g = out.getContext("2d");
+
+const TITLES = ["भीष्म का सागर व्यूह", "पांडवों का श्रृंगाटक व्यूह", "सींग सागर में", "भीम vs दुर्योधन के भाई", "इरावान vs शकुनि के भाई",
+  "दुर्योधन ने भेजा अलंबुष", "इरावान vs अलंबुष", "घटोत्कच का क्रोध", "अर्जुन का शोक", "कल · नौवाँ दिन"];
+const CON = () => MEET;
+let TL = null; const B = i => TL.paras[i].start, E = i => TL.paras[i].end, WD = (i, k) => TL.paras[i].words[k] ?? B(i);
+const READY_TL = fetch(Q.get("vo") || "voiceover/day8-3d/day8-timeline.json").catch(() => null).then(r => r && r.ok ? r : fetch("voiceover/day8-3d/day8-timeline.json")).then(r => r.json()).then(d => {
+  TL = { duration: d.duration, paras: d.paras.map(p => ({ start: p.start, end: p.end, text: p.text, subs: p.subs, words: (p.subs || []).flatMap(s => (s.words || []).map(w => w.start ?? w)) })) };
+  window.DURATION = Math.round((TL.duration + 1.2) * 10) / 10; });
+
+// ---------- ground: sand, patches, pebbles, dry grass, tracks, a river on the left ----------
+const GX0 = -560, GY0 = -760, GW = 2200, GH = 3100;
+const GR = document.createElement("canvas"); GR.width = GW; GR.height = GH;
+function buildGround() { const b = GR.getContext("2d"); b.translate(-GX0, -GY0);
+  b.fillStyle = "#b98d58"; b.fillRect(GX0, GY0, GW, GH);
+  for (const [n, w, h, a] of [[1, 40, 60, 0.35], [1, 160, 240, 0.22], [1, 600, 900, 0.12]]) { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"), im = x.createImageData(w, h);
+    for (let i = 0; i < w * h; i++) { const v = rnd(); im.data[i * 4] = 150 + v * 90; im.data[i * 4 + 1] = 110 + v * 70; im.data[i * 4 + 2] = 60 + v * 50; im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0);
+    b.globalAlpha = a; b.imageSmoothingEnabled = true; b.drawImage(c, GX0, GY0, GW, GH); }
+  b.globalAlpha = 1;
+  for (let i = 0; i < 320; i++) { const x = GX0 + rnd() * GW, y = GY0 + rnd() * GH, r = 30 + rnd() * 180, c = ["154,112,66", "208,168,112", "140,100,58", "196,150,96"][i % 4];
+    const gr = b.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${c},.28)`); gr.addColorStop(1, `rgba(${c},0)`); b.fillStyle = gr; b.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  b.lineCap = "round"; for (let i = 0; i < 7; i++) { b.strokeStyle = "rgba(225,195,150,.16)"; b.lineWidth = 5 + rnd() * 6; b.beginPath(); let x = GX0 + rnd() * GW, y = GY0;
+    b.moveTo(x, y); for (let k = 0; k < 8; k++) { const nx = x + (rnd() - 0.5) * 300, ny = y + GH / 8; b.quadraticCurveTo(x + (rnd() - 0.5) * 200, y + GH / 16, nx, ny); x = nx; y = ny; } b.stroke(); }
+  for (let i = 0; i < 16000; i++) { const x = GX0 + rnd() * GW, y = GY0 + rnd() * GH, r = 0.6 + rnd() * rnd() * 2.6, d = rnd() < 0.6;
+    b.fillStyle = d ? "rgba(70,48,26,.45)" : "rgba(236,214,170,.5)"; b.beginPath(); b.ellipse(x, y, r, r * 0.8, 0, 0, 7); b.fill(); }
+  for (let i = 0; i < 700; i++) { const x = GX0 + rnd() * GW, y = GY0 + rnd() * GH; b.strokeStyle = rnd() < 0.5 ? "rgba(110,104,52,.55)" : "rgba(150,132,70,.5)"; b.lineWidth = 1;
+    for (let k = 0; k < 7; k++) { const a = -Math.PI / 2 + (rnd() - 0.5) * 1.6, l = 3 + rnd() * 5; b.beginPath(); b.moveTo(x, y); b.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); b.stroke(); } }
+  // river (left edge)
+  const rx = y => -40 + 34 * Math.sin(y * 0.0042 + 0.6) + 16 * Math.sin(y * 0.013);
+  const river = (w) => { b.lineWidth = w; b.beginPath(); for (let y = GY0; y <= GY0 + GH; y += 20) { const x = rx(y); y === GY0 ? b.moveTo(x, y) : b.lineTo(x, y); } b.stroke(); };
+  b.filter = "blur(10px)"; b.strokeStyle = "rgba(70,62,44,.85)"; river(190); b.filter = "blur(3px)"; b.strokeStyle = "#4e5a4a"; river(140);
+  b.strokeStyle = "#35656c"; river(112); b.strokeStyle = "#3f7a80"; river(80); b.filter = "none";
+  for (let i = 0; i < 1500; i++) { const y = GY0 + rnd() * GH, s = rnd() < 0.5 ? -1 : 1, x = rx(y) + s * (52 + rnd() * 40), r = 1.5 + rnd() * 5;
+    b.fillStyle = ["#5d5648", "#7a705c", "#4a4438", "#8a8270"][i % 4]; b.beginPath(); b.ellipse(x, y, r * 1.2, r, rnd() * 3, 0, 7); b.fill(); b.fillStyle = "rgba(255,255,255,.12)"; b.beginPath(); b.arc(x - r * 0.3, y - r * 0.3, r * 0.4, 0, 7); b.fill(); }
+  b.strokeStyle = "rgba(225,240,235,.35)"; b.lineWidth = 1.4; for (let i = 0; i < 260; i++) { const y = GY0 + rnd() * GH, x = rx(y) + (rnd() - 0.5) * 90; b.beginPath(); b.moveTo(x, y); b.quadraticCurveTo(x + 3, y + 7, x + (rnd() - 0.5) * 4, y + 14 + rnd() * 10); b.stroke(); }
+  for (let i = 0; i < 260; i++) { const y = GY0 + rnd() * GH, s = rnd() < 0.5 ? -1 : 1, x = rx(y) + s * (70 + rnd() * 50); b.fillStyle = "rgba(78,92,48,.6)"; b.beginPath(); b.arc(x, y, 3 + rnd() * 6, 0, 7); b.fill(); }
+}
+
+// ---------- sprites ----------
+const S4 = 4; // sprite resolution: 4 px per canvas px
+function soldierSprite(base, light, dark, helm, spear) { const c = document.createElement("canvas"); c.width = 44; c.height = 56; const x = c.getContext("2d");
+  x.filter = "blur(1.6px)"; x.fillStyle = "rgba(30,16,4,.6)"; x.beginPath(); x.ellipse(29, 40, 13, 5.5, 0.65, 0, 7); x.fill(); x.filter = "none";   // long shadow, sun from the top-left
+  if (spear) { x.strokeStyle = "rgba(30,16,4,.4)"; x.lineWidth = 1.4; x.beginPath(); x.moveTo(26, 40); x.lineTo(42, 50); x.stroke(); }
+  const gb = x.createLinearGradient(12, 18, 30, 42); gb.addColorStop(0, light); gb.addColorStop(0.4, base); gb.addColorStop(1, dark);
+  x.fillStyle = gb; x.beginPath(); x.ellipse(20, 31, 9.5, 11, 0, 0, 7); x.fill();
+  x.fillStyle = dark; x.beginPath(); x.ellipse(11, 29, 3.4, 6, -0.3, 0, 7); x.fill(); x.beginPath(); x.ellipse(29, 29, 3.4, 6, 0.3, 0, 7); x.fill();
+  x.fillStyle = dark; x.beginPath(); x.arc(11, 33, 5, 0, 7); x.fill();
+  const gh = x.createRadialGradient(18, 19, 0.5, 20, 21, 5.5); gh.addColorStop(0, helm); gh.addColorStop(1, "#3a2a18");
+  x.fillStyle = gh; x.beginPath(); x.arc(20, 21, 5, 0, 7); x.fill();
+  if (spear) { x.strokeStyle = "#cfc6b0"; x.lineWidth = 1.3; x.beginPath(); x.moveTo(28, 40); x.lineTo(31, 6); x.stroke(); x.fillStyle = "#efe8d8"; x.beginPath(); x.moveTo(31, 2); x.lineTo(33, 8); x.lineTo(29.5, 8); x.fill(); }
+  return c; }
+function fallenSprite(base, dark) { const c = document.createElement("canvas"); c.width = 44; c.height = 56; const x = c.getContext("2d");
+  x.filter = "blur(1.5px)"; x.fillStyle = "rgba(40,24,8,.45)"; x.beginPath(); x.ellipse(24, 32, 13, 5, 0.2, 0, 7); x.fill(); x.filter = "none";
+  x.fillStyle = dark; x.beginPath(); x.ellipse(20, 29, 11, 5.5, 0.2, 0, 7); x.fill(); x.fillStyle = base; x.globalAlpha = 0.6; x.beginPath(); x.ellipse(19, 28, 9, 4, 0.2, 0, 7); x.fill();
+  x.globalAlpha = 1; x.fillStyle = "#6a5a40"; x.beginPath(); x.arc(32, 31, 4, 0, 7); x.fill(); return c; }
+const ARMY = {
+  K: { col: ["#c43a24", "#b2301c", "#cf4a2e", "#a82a18", "#d65436"], light: "#f59a7a", dark: "#4a0e06", helm: ["#9a8460", "#8a7454", "#a8926c"], flag: "#d2261c", ui: "#e0463a" },
+  P: { col: ["#1f9c8a", "#198a7a", "#28ab98", "#147c6c", "#30b8a4"], light: "#9ff0de", dark: "#06302a", helm: ["#a8a290", "#989280", "#b8b2a0"], flag: "#1fbfa8", ui: "#34d3bf" } };
+{ const PALS = {
+    a: [{ col: ["#d0202c", "#b81a24", "#e02c36", "#a8141e", "#ea3a40"], light: "#ff9a9a", dark: "#4a0608", flag: "#ffd23a", ui: "#ff4a50" }, { col: ["#2456d6", "#1c48c0", "#2e64e8", "#183ca8", "#3a72f2"], light: "#a8c4ff", dark: "#061848", flag: "#ffffff", ui: "#5a8cff" }],
+    b: [{ col: ["#5a2a8a", "#4c2278", "#683498", "#40196a", "#7440a6"], light: "#c8a0f0", dark: "#1c0830", flag: "#c8a0f0", ui: "#a874e0" }, { col: ["#f08a1c", "#e07812", "#f89a2c", "#d06a0c", "#ffa83a"], light: "#ffd8a0", dark: "#4a2204", flag: "#ffe24a", ui: "#ff9a2a" }],
+    c: [{ col: ["#2a2a30", "#222228", "#34343a", "#1c1c22", "#3c3c44"], light: "#ff8a6a", dark: "#0c0c10", flag: "#e0281c", ui: "#ff5a3a" }, { col: ["#e8b830", "#d8a822", "#f2c640", "#c89818", "#f8d050"], light: "#fff0a0", dark: "#4a3606", flag: "#ffffff", ui: "#ffd23a" }] };
+  const pl = PALS[Q.get("pal") || ""]; if (pl) { Object.assign(ARMY.K, pl[0]); Object.assign(ARMY.P, pl[1]); } }
+for (const k in ARMY) { const A = ARMY[k]; A.spr = []; for (let i = 0; i < 10; i++) A.spr.push(soldierSprite(A.col[i % 5], A.light, A.dark, A.helm[i % 3], i % 3 !== 2)); A.dead = fallenSprite(A.col[0], A.dark); }
+
+// ---------- armies ----------
+// blocks in world px (1 world px = 1 canvas px at zoom 1). grp: 0 front skirmishers, 1 main line, 2 wings / rear
+const BLK = [
+  ["K", 0, 150, 760, 330, 800], ["K", 0, 342, 760, 532, 800], ["K", 0, 548, 760, 738, 800], ["K", 0, 750, 760, 930, 800],
+  ["K", 1, 150, 560, 330, 742], ["K", 1, 342, 560, 532, 742], ["K", 1, 548, 560, 738, 742], ["K", 1, 750, 560, 930, 742],
+  ["K", 2, 18, 470, 128, 610], ["K", 2, 952, 470, 1062, 610], ["K", 2, 400, 470, 680, 545],
+  // the Pandavas are visibly fewer (15 lakh vs 24 lakh): a narrower, shallower army
+  ["P", 0, 140, 1060, 330, 1095], ["P", 0, 342, 1060, 532, 1095], ["P", 0, 548, 1060, 738, 1095], ["P", 0, 750, 1060, 940, 1095],
+  ["P", 1, 140, 1112, 330, 1215], ["P", 1, 342, 1112, 532, 1215], ["P", 1, 548, 1112, 738, 1215], ["P", 1, 750, 1112, 940, 1215],
+  ["P", 2, 170, 1238, 320, 1300], ["P", 2, 450, 1238, 630, 1310], ["P", 2, 760, 1238, 910, 1300]];
+const CR = (() => { const R = [[0, -340], [10, -262], [24, -246], [17, -214], [14, -122], [42, -96], [140, -142], [262, -192], [362, -214], [330, -172], [352, -150], [300, -122], [322, -96], [250, -72], [266, -46], [182, -30], [118, -8], [62, 22], [42, 92], [74, 172], [30, 150], [0, 192]];
+  const pts = [...R, ...R.slice(1, -1).reverse().map(([x, y]) => [-x, y])]; let L = 0; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; L += Math.hypot(b[0] - a[0], b[1] - a[1]); } return { pts, L }; })();
+const KALC = ["#c9c6c0", "#b5b2ac", "#d6d3cd", "#aaa7a1", "#c0bdb7"], COL = s => s.kal ? KALC[s.v % 5] : s.sc === 2 ? ["#d9a640", "#c8922e", "#e6b954", "#cf9c38", "#deaf4a"][s.v % 5] : s.sc === 1 ? (s.a === "P" ? ["#06302a", "#0a3a32", "#052a24", "#083630", "#04241f"] : ["#3c120b", "#4a170e", "#331009", "#451510", "#2e0e08"])[s.v % 5] : ARMY[s.a].col[s.v % 5];
+let KALT = null; // Bhima's path, set by setupHeroes: the grey Kalinga division charges at him
+const CRS = 0.82, CRY = 1008 + 340 * 0.82; // crane scale; its centre (beak tip at y 1008)
+const SOL = []; // [x0,y0,army,grp,front(0..1),variant,phase,dieT,flag]
+const STEP = 9.4;
+for (const [a, grp, x0, y0, x1, y1] of BLK) { let r = 0; for (let y = y0; y <= y1; y += STEP * 0.87, r++) for (let x = x0 + (r & 1 ? STEP / 2 : 0); x <= x1; x += STEP) {
+  const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2, d = a === "K" ? (yy - y0) / (y1 - y0) : (y1 - yy) / (y1 - y0);
+  const front = grp === 0 ? 0.6 + 0.4 * d : grp === 1 ? 0.15 + 0.35 * d : 0;
+  SOL.push({ x: xx, y: yy, a, grp, front, v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, edge: (xx - x0) < 4 || (x1 - xx) < 4 }); } }
+// ?vyuh=1: the same soldiers stand in the formation shapes: Kaurava पक्षी (bird, beak down) and Pandava वज्र
+const VY = true;
+const MC = [540, 550];
+const OX0 = 110, OX1 = 970, OTOP = x => 400 + 10 * Math.sin(x * 0.02), OFR = x => 700 + 18 * Math.sin((x - OX0) * 0.035);   // the ocean: back edge and wavy front
+const OEND = 250;   // the ocean's two ends (x < 540 - OEND, x > 540 + OEND) curl in like wings
+// a horn: a curved tapered prong from the body's top corner to a sharp tip
+const HB0 = sd => [540 + sd * 165, 1000], HT = sd => [540 + sd * 118, 790];
+function hornPoly(sd, w0 = 92) { const [bx, by] = HB0(sd), [tx, ty] = HT(sd), C = u => [bx + (tx - bx) * u + sd * 62 * Math.sin(Math.PI * u * 0.9), by + (ty - by) * u], L = [], Rr = [];
+  for (let u = 0; u <= 1.0001; u += 0.04) { const [cx, cy] = C(u), [ax, ay] = C(Math.min(1, u + 0.01)), [qx, qy] = C(Math.max(0, u - 0.01)), dx = ax - qx, dy = ay - qy, n = Math.hypot(dx, dy) || 1, w = w0 * Math.pow(1 - u, 0.9) / 2 + 1.5;
+    L.push([cx - dy / n * w, cy + dx / n * w]); Rr.push([cx + dy / n * w, cy - dx / n * w]); } return L.concat(Rr.reverse()); }
+let KFR = [], PFR = [];
+const KWAVE = x => KFR[clamp((x + 40) >> 3, 0, 150)] || 740;
+{ SOL.length = 0;
+  const wmask = draw => { const c = document.createElement("canvas"); c.width = 1200; c.height = 1200; const m = c.getContext("2d"); m.translate(60, -200); m.fillStyle = "#fff"; m.strokeStyle = "#fff"; m.lineJoin = "round"; draw(m); return m.getImageData(0, 0, 1200, 1200).data; };
+  const inW = (M, x, y) => { const ix = Math.round(x + 60), iy = Math.round(y - 200); return ix >= 0 && iy >= 0 && ix < 1200 && iy < 1200 && M[(iy * 1200 + ix) * 4] > 128; };
+  const poly = (m, P) => { m.beginPath(); P.forEach(([x, y], i) => i ? m.lineTo(x, y) : m.moveTo(x, y)); m.closePath(); m.fill(); };
+  // Sagara: a wide band with a wavy back and a rolling front, rounded ends
+  const MK = wmask(m => { const P = []; for (let x = OX0 + 20; x <= OX1 - 20; x += 10) P.push([x, OTOP(x)]); P.push([OX1, OTOP(OX1) + 40], [OX1, OFR(OX1) - 30]);
+    for (let x = OX1 - 20; x >= OX0 + 20; x -= 10) P.push([x, OFR(x)]); P.push([OX0, OFR(OX0) - 30], [OX0, OTOP(OX0) + 40]); poly(m, P); });
+  // Shringataka: a broad body with two long horns
+  const MP = wmask(m => { m.beginPath(); m.moveTo(360, 990); m.lineTo(720, 990); m.quadraticCurveTo(790, 1000, 780, 1090); m.quadraticCurveTo(760, 1235, 540, 1240); m.quadraticCurveTo(320, 1235, 300, 1090); m.quadraticCurveTo(290, 1000, 360, 990); m.fill(); poly(m, hornPoly(-1)); poly(m, hornPoly(1)); });
+  const kE = x => { let y = 900; while (y > 200 && !inW(MK, x, y)) y -= 3; return y; }, pE = x => { let y = 700; while (y < 1260 && !inW(MP, x, y)) y += 3; return y; };
+  for (let c = 0; c <= 150; c++) { const x = c * 8 - 40; KFR[c] = kE(x); PFR[c] = pE(x); }
+  let r = 0; for (let y = 230; y < 1250; y += STEP * 0.87, r++) for (let x = -40 + (r & 1 ? STEP / 2 : 0); x < 1120; x += STEP) { const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2;
+    if (inW(MK, xx, yy)) { const d = KFR[clamp((xx + 40) >> 3, 0, 150)] - yy, wv = ((yy - OTOP(xx) - 14 * Math.sin(xx * 0.03) + 1000) % 74), ew = Math.abs(xx - 540) > OEND ? Math.sign(xx - 540) : 0;
+      SOL.push({ sc: wv < 6 ? 2 : 0, x: xx, y: yy, a: "K", grp: d < 50 ? 0 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.035, wing: 0, cw: 0, kal: 0, ew, mix: Math.pow(rnd(), 0.7) }); }
+    else if (inW(MP, xx, yy)) { const d = yy - PFR[clamp((xx + 40) >> 3, 0, 150)], pw = yy < 985 ? Math.sign(xx - 540) : 0;   // the horns
+      SOL.push({ sc: pw && Math.abs(yy - 900) < 4 ? 2 : (yy > 1100 && yy < 1110) ? 1 : 0, x: xx, y: yy, a: "P", grp: d < 50 ? 0 : yy > 1120 ? 2 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.022, wing: 0, pw, mix: Math.pow(rnd(), 0.7) }); } } }
+window.COUNTS = () => ["K", "P"].map(a => SOL.filter(s => s.a === a).length);
+for (const s of SOL) { s.mix = s.mix ?? rnd(); s.rear = s.grp === 2 ? 1 : 0; s.cav = 0; } { const bot = {}; for (const s of SOL) if (s.a === "K" && s.wing) { const c = s.x >> 3; bot[c] = Math.max(bot[c] ?? -1e9, s.y); } for (const s of SOL) if (s.a === "K" && s.wing) s.wf = clamp(1 - (bot[s.x >> 3] - s.y) / 70); }
+SOL.sort((p, q) => p.y - q.y);
+
+// ---------- 3D layer (Three.js): textured ground with rocks and scrub, thousands of small 3D soldiers with sunlight and shadows ----------
+const TILT = 0.6, FOV = 30, SOLSC = 1.22;
+let R3, SC, CAM, SUN, HEMI, MB, MG, MF, ME;
+function colGeo(geo, col) { const n = geo.attributes.position.count, c = new Float32Array(n * 3), cc = new THREE.Color(col); for (let i = 0; i < n; i++) c.set([cc.r, cc.g, cc.b], i * 3); geo.setAttribute("color", new THREE.BufferAttribute(c, 3)); return geo; }
+const PART = (geo, col, x, y, z, rx = 0, rz = 0) => { geo.rotateX(rx); geo.rotateZ(rz); geo.translate(x, y, z); return colGeo(geo, col); };
+function bumpTex() { const c = document.createElement("canvas"); c.width = c.height = 1024; const b = c.getContext("2d"); b.fillStyle = "#808080"; b.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 9000; i++) { const x = rnd() * 1024, y = rnd() * 1024, r = 1 + rnd() * rnd() * 9, v = rnd() < 0.5 ? 40 + rnd() * 60 : 160 + rnd() * 70; b.fillStyle = `rgba(${v},${v},${v},.55)`; b.beginPath(); b.ellipse(x, y, r, r * (0.5 + rnd() * 0.5), rnd() * 3, 0, 7); b.fill(); }
+  b.filter = "blur(1px)"; b.drawImage(c, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(7, 10); return t; }
+function buildGL() {
+  R3 = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+  R3.setPixelRatio(2); R3.setSize(540, 960, false);
+  R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap;
+  R3.toneMapping = THREE.ACESFilmicToneMapping; R3.toneMappingExposure = 1.0; R3.outputColorSpace = THREE.SRGBColorSpace;
+  SC = new THREE.Scene(); SC.background = new THREE.Color("#22170d"); SC.fog = new THREE.Fog("#2a1c10", 4600, 9000);
+  CAM = new THREE.PerspectiveCamera(FOV, 540 / 960, 100, 14000);
+  HEMI = new THREE.HemisphereLight("#dfe8ff", "#8a6438", 1.15); SC.add(HEMI);
+  SUN = new THREE.DirectionalLight("#fff0d6", 3.3); SUN.castShadow = true; SUN.shadow.mapSize.set(4096, 4096);
+  const sc = SUN.shadow.camera; sc.left = -1350; sc.right = 1350; sc.top = 1500; sc.bottom = -1500; sc.near = 10; sc.far = 6000;
+  SUN.shadow.bias = -0.0005; SUN.shadow.normalBias = 0.4; SC.add(SUN, SUN.target);
+  // ground: the painted sand map + a fine bump for grit
+  { const b = GR.getContext("2d"); b.setTransform(1, 0, 0, 1, -GX0, -GY0);   // rocky darker patches and cracks, like the reference ground
+    for (let i = 0; i < 220; i++) { const x = GX0 + rnd() * GW, y = GY0 + rnd() * GH, r = 25 + rnd() * 90, gr = b.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, "rgba(96,70,40,.32)"); gr.addColorStop(1, "rgba(96,70,40,0)"); b.fillStyle = gr; b.fillRect(x - r, y - r, 2 * r, 2 * r);
+      for (let k = 0; k < 50; k++) { const a = rnd() * 7, d = rnd() * r * 0.8; b.fillStyle = rnd() < 0.7 ? "rgba(60,44,26,.5)" : "rgba(235,215,175,.5)"; b.beginPath(); b.arc(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.8, 0.8 + rnd() * 2.2, 0, 7); b.fill(); } }
+    b.strokeStyle = "rgba(80,58,32,.28)"; b.lineWidth = 1.2; for (let i = 0; i < 260; i++) { let x = GX0 + rnd() * GW, y = GY0 + rnd() * GH; b.beginPath(); b.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (rnd() - 0.5) * 30; y += (rnd() - 0.5) * 30; b.lineTo(x, y); } b.stroke(); }
+    b.setTransform(1, 0, 0, 1, 0, 0); }
+  const tex = new THREE.CanvasTexture(GR); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const gp = new THREE.Mesh(new THREE.PlaneGeometry(GW, GH), new THREE.MeshStandardMaterial({ map: tex, roughness: 1, metalness: 0, bumpMap: bumpTex(), bumpScale: 4 }));
+  gp.rotation.x = -Math.PI / 2; gp.position.set(GX0 + GW / 2, 0, GY0 + GH / 2); gp.receiveShadow = true; SC.add(gp);
+  // rocks and scrub with real shadows
+  const rx = y => -40 + 34 * Math.sin(y * 0.0042 + 0.6) + 16 * Math.sin(y * 0.013);
+  const M4 = new THREE.Matrix4(), Qr = new THREE.Quaternion(), Er = new THREE.Euler(), Cc = new THREE.Color();
+  const rock = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ roughness: 0.95, flatShading: true }), 1500);
+  for (let i = 0; i < 1500; i++) { let x, y; do { x = GX0 + rnd() * GW; y = GY0 + rnd() * GH; } while (Math.abs(x - rx(y)) < 64 && rnd() < 0.9);
+    const near = Math.abs(x - rx(y)) < 140, r = (near ? 3 : 1.6) + rnd() * rnd() * (near ? 10 : 6);
+    M4.compose(new THREE.Vector3(x, r * 0.15, y), Qr.setFromEuler(Er.set(rnd() * 3, rnd() * 3, rnd() * 3)), new THREE.Vector3(r * (0.8 + rnd() * 0.6), r * (0.45 + rnd() * 0.3), r * (0.8 + rnd() * 0.6)));
+    rock.setMatrixAt(i, M4); rock.setColorAt(i, Cc.set(["#8a7a62", "#6e6250", "#9c8b70", "#5e5446", "#a8987c"][i % 5])); }
+  rock.castShadow = rock.receiveShadow = true; SC.add(rock);
+  const bush = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), 700);
+  for (let i = 0; i < 700; i++) { const y = GY0 + rnd() * GH, near = i < 380, x = near ? rx(y) + (rnd() < 0.5 ? -1 : 1) * (66 + rnd() * 70) : GX0 + rnd() * GW, r = 2.5 + rnd() * (near ? 7 : 4);
+    M4.compose(new THREE.Vector3(x, r * 0.35, y), Qr.setFromEuler(Er.set(0, rnd() * 3, 0)), new THREE.Vector3(r, r * 0.6, r)); bush.setMatrixAt(i, M4); bush.setColorAt(i, Cc.set(["#5d6632", "#6f7238", "#4e5a2c", "#7a7442"][i % 4])); }
+  bush.castShadow = true; bush.receiveShadow = true; SC.add(bush);
+  // the river: a darker glossy water strip over the painted one
+  { const pts = []; for (let y = GY0; y <= GY0 + GH; y += 30) pts.push(y); const pos = [], idx = [];
+    pts.forEach((y, i) => { pos.push(rx(y) - 44, 0.6, y, rx(y) + 44, 0.6, y); if (i) idx.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i - 1, 2 * i + 1, 2 * i); });
+    const wg = new THREE.BufferGeometry(); wg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); wg.setIndex(idx); wg.computeVertexNormals();
+    const wm = new THREE.Mesh(wg, new THREE.MeshStandardMaterial({ color: "#2f5f66", roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.75, side: THREE.DoubleSide })); wm.receiveShadow = true; SC.add(wm); }
+  // soldier: team-coloured body (legs, tunic, arms, shield) + neutral gear (helmet, face, spear)
+  const body = BGU.mergeGeometries([PART(new THREE.BoxGeometry(3.4, 4.6, 2.1), "#6a6a6a", 0, 2.3, 0), PART(new THREE.CylinderGeometry(2.3, 3.1, 7, 7), "#ffffff", 0, 8, 0),
+    PART(new THREE.BoxGeometry(7.4, 2.1, 2.4), "#d8d8d8", 0, 10.6, 0.2), PART(new THREE.CylinderGeometry(3, 3, 0.8, 10), "#9a9a9a", -3, 7.6, 2.1, Math.PI / 2)]);
+  const gear = BGU.mergeGeometries([PART(new THREE.SphereGeometry(1.9, 7, 5), "#c69a72", 0, 12.9, 0.15), PART(new THREE.SphereGeometry(2.15, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2), "#8c7e66", 0, 13.2, 0),
+    PART(new THREE.BoxGeometry(0.55, 21, 0.55), "#6e5232", 3.3, 9.5, 1.2, 0.12), PART(new THREE.ConeGeometry(0.9, 2.8, 4), "#e6e2d6", 3.3, 20.8, 2.5, 0.12)]);
+  const N = SOL.length;
+  MB = new THREE.InstancedMesh(body, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 }), N);
+  MG = new THREE.InstancedMesh(gear, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.25 }), N);
+  for (let i = 0; i < N; i++) { const s = SOL[i]; MB.setColorAt(i, Cc.set(COL(s))); MG.setColorAt(i, Cc.set("#ffffff")); }
+  const flagG = BGU.mergeGeometries([PART(new THREE.BoxGeometry(0.5, 27, 0.5), "#3a2a18", 0, 13.5, -1), PART(new THREE.PlaneGeometry(10, 6), "#ffffff", 5, 24, -1)]);
+  MF = new THREE.InstancedMesh(flagG, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide }), N);
+  let fi = 0; for (const s of SOL) if (s.flag) MF.setColorAt(fi++, Cc.set(ARMY[s.a].flag));
+  for (const m of [MB, MG, MF]) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; SC.add(m); }
+  // Kalinga war elephants: simple low-poly 3D elephants lit like the soldiers (grey body, ears, trunk, white tusks, red-gold howdah)
+  const EGR = "#8f8a84", EGD = "#77726c";
+  const sph = (r, sx, sy, sz, col, x, y, z) => { const q = new THREE.SphereGeometry(r, 12, 9); q.scale(sx, sy, sz); q.translate(x, y, z); return colGeo(q, col); };
+  const legs = [[-3.6, -4.6], [3.6, -4.6], [-3.6, 4.4], [3.6, 4.4]].map(([x, z]) => PART(new THREE.CylinderGeometry(1.9, 1.7, 7, 8), EGD, x, 3.5, z));
+  const eg = BGU.mergeGeometries([...legs, sph(1, 6.2, 5.6, 9.6, EGR, 0, 10, 0), sph(4.3, 1, 1, 1, EGR, 0, 12, 9.2), sph(1, 0.9, 4.2, 3.6, EGD, -4.4, 12, 8.2), sph(1, 0.9, 4.2, 3.6, EGD, 4.4, 12, 8.2),
+    PART(new THREE.CylinderGeometry(0.9, 1.5, 9, 8), EGR, 0, 6.5, 12.6, 0.15), PART(new THREE.ConeGeometry(0.75, 5, 6), "#f6f1e4", -2, 8.4, 13, 1.25), PART(new THREE.ConeGeometry(0.75, 5, 6), "#f6f1e4", 2, 8.4, 13, 1.25),
+    PART(new THREE.BoxGeometry(7.2, 3.4, 6.4), "#b8321e", 0, 16.6, -0.5), PART(new THREE.BoxGeometry(7.8, 0.9, 7), "#e8b84a", 0, 18.6, -0.5), PART(new THREE.BoxGeometry(9, 0.5, 11), "#c8402a", 0, 15.2, -0.5)]);
+  ME = new THREE.InstancedMesh(eg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }), ELE.length); ME.castShadow = ME.receiveShadow = true; ME.frustumCulled = false;
+  for (let i = 0; i < ELE.length; i++) ME.setColorAt(i, Cc.set("#ffffff")); SC.add(ME);
+}
+const _M = new THREE.Matrix4(), _Q = new THREE.Quaternion(), _E = new THREE.Euler(), _P = new THREE.Vector3(), _S = new THREE.Vector3(), _C = new THREE.Color();
+let CT = TILT, CY = 0; function camSet(cx, cy, z, t) { if (t !== undefined) { CT = tiltAt(t); CY = yawAt(t); SQ = Math.cos(CT); } const d = 2450 / z; CAM.position.set(cx + d * Math.sin(CT) * Math.sin(CY), d * Math.cos(CT), cy + d * Math.sin(CT) * Math.cos(CY)); CAM.lookAt(cx, 0, cy); CAM.updateMatrixWorld(); }
+const TQ = +(Q.get("tilt") || 0), YQ = +(Q.get("yaw") || 0); const CK = () => [[0, 0.6, 0], [E(1) - 0.2, 0.62, 0], [B(2) + 1.4, 0.95, 0.3], [E(3), 1.0, 0.12], [B(4) + 1.2, 0.95, -0.3], [E(4), 0.95, -0.22], [B(5) + 1.0, 1.02, 0.38], [E(6), 1.05, 0.3], [B(7) + 0.8, 0.88, -0.22], [E(7) + 0.4, 0.86, -0.16], [B(8) + 0.8, 0.98, 0.18], [B(9) + 1.0, 0.9, 0.08], [WD(9, 6) - 0.3, 0.62, 0], [99, 0.6, 0]];
+function camK(t, j) { const K = CK(); if (t <= K[0][0]) return K[0][j]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) return lerp(K[i - 1][j], K[i][j], ease(seg(t, K[i - 1][0], K[i][0]))); return K[K.length - 1][j]; }
+function tiltAt(t) { return TQ || (COVER || MV ? TILT : camK(t, 1)); } function yawAt(t) { return YQ || (COVER || MV ? 0 : camK(t, 2)); }
+function updateGL(t, cx, cy, z, sun) {
+  camSet(cx, cy, z, t);
+  SUN.position.set(cx - 820, lerp(900, 520, sun), cy - 640); SUN.target.position.set(cx, 0, cy); SUN.target.updateMatrixWorld();
+  SUN.color.set("#fff0d6").lerp(_C.set("#ff9a50"), sun); SUN.intensity = lerp(3.3, 2.6, sun); HEMI.intensity = lerp(1.15, 0.75, sun);
+  let fi = 0;
+  for (let i = 0; i < SOL.length; i++) { const s = SOL[i]; let x, y, yaw = s.a === "K" ? 0 : Math.PI, rx = 0, lift = 0;
+    if (t >= s.dieT) { [x, y] = solPos(s, s.kal ? Math.max(s.dieT, HIT_GADA() + 0.45) : s.dieT); const f = easeOut(clamp((t - s.dieT) / 0.35)); if (s.kal) lift = 26 * Math.sin(Math.PI * clamp((t - HIT_GADA()) / 0.45)); rx = (s.ph > 3.5 ? 1 : -1) * 1.5 * f; yaw += s.ph - 3.5;
+      if (!s.glDead) { s.glDead = 1; MB.setColorAt(i, _C.set(COL(s)).multiplyScalar(0.55)); MB.instanceColor.needsUpdate = true; } }
+    else { [x, y] = solPos(s, t); const [px, py] = solPos(s, t - 0.12), mx = x - px, my = y - py, sp = Math.hypot(mx, my);
+      if (s.glDead) { s.glDead = 0; MB.setColorAt(i, _C.set(COL(s))); MB.instanceColor.needsUpdate = true; }
+      const k = clamp((sp - 0.5) / 1.2); if (k > 0) { let d = Math.atan2(mx, my) - yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); yaw += d * k; lift = Math.abs(Math.sin(t * 12 + s.ph)) * 1.3 * k; }
+      yaw += Math.sin(t * 1.1 + s.ph) * 0.12; }
+    _M.compose(_P.set(x, lift, y), _Q.setFromEuler(_E.set(rx, yaw, 0, "YXZ")), _S.setScalar(SOLSC)); MB.setMatrixAt(i, _M); MG.setMatrixAt(i, _M);
+    if (s.flag && t < s.dieT) { _M.compose(_P.set(x, lift, y), _Q.setFromEuler(_E.set(0, Math.sin(t * 2.2 + s.ph) * 0.35, 0)), _S.setScalar(SOLSC)); MF.setMatrixAt(fi, _M); MF.setColorAt(fi, _C.set(ARMY[s.a].flag)); fi++; } }
+  for (let i = 0; i < ELE.length; i++) { const e = ELE[i], ft = eleFall(e), dead = t >= ft, tt = Math.min(t, ft); const [x, y, ch] = eleAt(e, tt), [px, py] = eleAt(e, tt - 0.15);
+    const mv = Math.hypot(x - px, y - py); let yaw = 0; if (mv > 0.4) yaw = Math.atan2(x - px, y - py) * clamp(mv / 3);
+    const f = dead ? easeOut(clamp((t - ft) / 0.4)) : 0, bob = !dead && ch > 0 && ch < 1 ? Math.abs(Math.sin(t * 9 + e.ph)) * 1.5 : 0;
+    _M.compose(_P.set(x, bob, y), _Q.setFromEuler(_E.set(0, yaw + Math.sin(t * 0.8 + e.ph) * 0.08, e.side * 1.45 * f, "YXZ")), _S.setScalar(SOLSC * 1.65)); ME.setMatrixAt(i, _M);
+    ME.setColorAt(i, _C.set("#ffffff").multiplyScalar(dead ? 0.6 : 1)); }
+  ME.instanceMatrix.needsUpdate = true; if (ME.instanceColor) ME.instanceColor.needsUpdate = true;
+  MF.count = fi; MB.instanceMatrix.needsUpdate = MG.instanceMatrix.needsUpdate = MF.instanceMatrix.needsUpdate = true; if (MF.instanceColor) MF.instanceColor.needsUpdate = true;
+  R3.render(SC, CAM); }
+// world (x, y on the ground, h above it) -> overlay canvas px, plus px per world unit there
+const _V = new THREE.Vector3();
+function PJ(x, y, h = 0) { _V.set(x, h, y).project(CAM); const sx = (_V.x + 1) * 540, sy = (1 - _V.y) * 960; _V.set(x + 10, h, y).project(CAM); return [sx, sy, Math.hypot((_V.x + 1) * 540 - sx, (1 - _V.y) * 960 - sy) / 10]; }
+let SQ = Math.cos(TILT); // ground circles look squashed by the tilt
+
+// ---------- the story beats ----------
+// ---------- movement: like the reference, whole formations move as one smooth mass ----------
+// (no per-soldier wobble: every soldier follows a smooth displacement field, so lines bend, slide and wrap together)
+const gauss = u => Math.exp(-u * u), sstep = (a, b, v) => { const k = clamp((v - a) / (b - a)); return k * k * (3 - 2 * k); };
+const KF0 = () => 750, PF0 = () => 790;
+const MEET = 2.6;
+const STRIKE = () => WD(2, 7);                          // "जा घुसे": the horns drive into the ocean, its ends curl in
+const BH0 = () => WD(3, 3), BRO = k => lerp(WD(3, 4), WD(3, 11), k / 7), BH8 = () => WD(3, 8);   // Bhima's eight
+const IR0 = () => WD(4, 3), SHK = k => lerp(WD(4, 5), WD(4, 11), k / 4);                           // Iravan and Shakuni's five brothers
+const ALB = () => WD(5, 3), NAGA = () => WD(6, 1), GAR = () => WD(6, 5), CUT = () => WD(6, 12);
+const ROAR = () => WD(7, 3), GHT = () => WD(7, 9), ARJ8 = () => WD(8, 6), KRI = () => WD(9, 2);
+const HIT = CUT, FAINT = () => 1e9, WAKE = () => 1e9, BREAK = () => 1e9, JUMP0 = () => 1e9, JUMP = () => 1e9;
+const SNAP = HIT, HIT_GADA = () => 1e9, GLAND = () => 1e9, FLEE = () => 1e9, HIT_BH = () => 1e9, BURST = () => 1e9, KILL = () => 1e9;
+const HIT_SATYAKI = () => 1e9, PUSH = () => 1e9, STORM = () => 1e9, RATHI = () => 1e9, PULL = () => 1e9, VOLLEY = () => 1e9, SON = () => 1e9;
+const LUNGES = () => [MEET];
+const FLAPS = () => [MEET, STRIKE()];
+function flap(t) { let v = 0; for (const T of FLAPS()) { const u = t - T; if (u < -0.6 || u > 0.3) continue;
+    v += u < -0.15 ? -0.6 * ease((u + 0.6) / 0.45) : u < 0 ? -0.6 + 0.9 * Math.pow((u + 0.15) / 0.15, 2) : 0.3 * (1 - ease(u / 0.3)); } return v; }
+const MST = 165, mk = t => 1 - Math.pow(1 - seg(t, 0, MEET), 2);
+function advP(t) { return 40 * mk(t) + 30 * ease(seg(t, STRIKE() - 0.2, STRIKE() + 3.5)); }
+function advK(t) { return 45 * mk(t) + 40 * ease(seg(t, STRIKE() - 0.2, STRIKE() + 3.5)); }
+function retreat(t) { return 0; }
+function warAmt(t) { if (CV) return 0; return ease(seg(t, MEET - 0.6, MEET + 0.4)) * (1 - 0.7 * ease(seg(t, B(9), B(9) + 2.2))); }
+function flee(t) { return 0; }
+function backK(t) { return 0; }
+function front(x, t) { return 10 * Math.sin(t * 0.45 + x * 0.0045) * warAmt(t); }
+const bulge = front;
+function reinf(t) { return ease(seg(t, MEET, B(3))) * (1 - 0.6 * ease(seg(t, B(9), E(9)))); }
+function pincer(t) { return 0; }
+const GV = "", G1 = false, G2 = false, G5 = false;
+function wings(t) { return 0; }
+// the horns: a stab at the first contact, a deep thrust on "जा घुसे", then they stay in
+function horn(t) { if (CV) return 0; if (CVB && Q.has("cvh")) return +Q.get("cvh"); return 0.35 * ease(seg(t, MEET - 0.45, MEET)) + 0.65 * ease(seg(t, STRIKE() - 0.22, STRIKE() + 0.12)) + 0.12 * Math.sin(Math.PI * seg(t, STRIKE() + 0.12, STRIKE() + 0.5)); }
+// the ocean's ends: swing in once at the collision, slam on "जा घुसे", then stay locked on the horned army's flanks
+function curl(t) { if (CV) return 0; if (CVB && Q.has("cvc")) return +Q.get("cvc"); return 0.35 * ease(seg(t, MEET - 0.5, MEET + 0.2)) + 0.65 * ease(seg(t, STRIKE() - 0.25, STRIKE() + 0.35)) + 0.06 * Math.sin(Math.PI * seg(t, STRIKE() + 0.35, STRIKE() + 0.9)); }
+function wingHit(t) { return 0; }
+function chomp(t) { return 0; }
+function jaw(t) { return 0; }
+function wingPt(sd, t) { return solPos({ hero: 1, x: HT(sd)[0], y: HT(sd)[1] + 12, a: "P", grp: 1, front: 1, ph: 0, pw: sd, mix: 0.5 }, t); }
+let BSF = null, WCN = {};
+function press(t) { return ease(seg(t, CON(), CON() + 2.4)); }
+const VV = Q.get("v") || "b", ENH = VV === "a" || VV === "b", SLOWV = VV === "b", DIMV = VV === "b";
+let ARC = { t: -1, a: [] }, ARENAS = () => [];
+function arenasAt(t) { if (ARC.t === t) return ARC.a; const a = [];
+  for (const [pos, t0, t1, t2, t3, R] of ARENAS()) { const k = ease(seg(t, t0, t1)) * (1 - ease(seg(t, t2, t3))); if (k <= 0) continue; const [x, y] = pos(t); a.push([x, y - 20, R * k]); }
+  ARC = { t, a }; return a; }
+const GHC = [600, 830];
+function solPos(s, t) { let [x, y] = solPos0(s, t); if (!ENH || s.hero || CV) return [x, y];
+  for (const [cx, cy, R] of arenasAt(t)) { const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) + 1e-6; if (d < R * 1.6) { const nd = d + R * Math.pow(1 - d / (R * 1.6), 1.3) * 1.0; x = cx + dx / d * nd; y = cy + dy / d * nd; } }
+  return [x, y]; }
+const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), rx = x - px, ry = y - py; return [px + rx * c - ry * sn, py + rx * sn + ry * c]; };
+const gfr = v => { const q = Math.sin(v) * 43758.5453; return q - Math.floor(q); };
+let _GHP = null; const GHP = () => _GHP || (_GHP = HEROES.find(h => h.id === "ghat").at(GHT()));
+function solPos0(s, t) { let x = s.x, y = s.y; const w = warAmt(t);
+  if (s.a === "K") { if (s.ew) { const px = 540 + s.ew * OEND, py = 560; [x, y] = rot(x, y, px, py, s.ew * 0.5 * curl(t) * clamp((Math.abs(s.x - 540) - OEND) / 80)); }
+    y += 9 * Math.sin(s.x * 0.03 - t * 2.6) * (0.35 + 0.65 * (s.front || 0)) * (1 - 0.5 * w); x += 3 * Math.sin(s.y * 0.05 - t * 2.1) * (1 - 0.5 * w);   // the ocean rolls
+    y += advK(t) - MST * (1 - mk(t)) + front(s.x, t) * (0.75 + 0.25 * s.front) + 18 * press(t) * (0.6 + 0.4 * s.front) + 40 * (1 - s.front) * reinf(t);
+    if (!CVB && !s.hero && HEROES.length) { const k0 = GHT() - 0.12 + 0.3 * (s.mix || 0), sk = easeOut(seg(t, k0, k0 + 0.55)) * (1 - 0.5 * ease(seg(t, E(7) + 0.8, E(7) + 3.4)));
+      if (sk > 0) { const C = GHP(), dx = x - C[0], dy = y - C[1], d = Math.hypot(dx, dy) || 1, fo = clamp(1 - d / 230);
+        if (fo > 0) { const m = (40 + 140 * Math.pow(gfr(s.ph * 13.7), 1.4)) * Math.pow(fo, 0.7) * sk; x += dx / d * m + Math.sin(s.ph * 5.1) * 18 * fo * sk; y += dy / d * m * 0.9; } } } }   // Ghatotkacha crashes in: Duryodhana's division is thrown apart
+  else { if (s.pw) { const h = horn(t), k = clamp((1000 - s.y) / 200); y -= 62 * h * k * (0.6 + 0.4 * (s.mix || 0)); x -= s.pw * 10 * h * k; }   // the horns thrust forward
+    y += -advP(t) + MST * (1 - mk(t)) - 40 * (1 - s.front) * reinf(t); }
+  if (w > 0 && s.front > 0.3) { const f = (s.front - 0.3) / 0.7 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + t * 0.35) * Math.sin(s.x * 0.007 - t * 0.2);
+    y += (s.a === "K" ? 1 : -1) * (8 + 34 * Math.pow(s.mix || 0, 1.4) * mz) * f * (Math.abs(s.x - 540) < 120 ? 0.4 : 1); x += Math.sin(t * 2.4 + s.ph) * 1.3 * f; y += Math.cos(t * 2.1 + s.ph) * 1.3 * f; }
+  return [x, y]; }
+let FPT = null;
+function faintK(s, t) { return 0; }
+function assignDeaths() {
+  const Z = [["K", 320, 480, MEET + 0.1, E(2), 0.35, 0.5], ["K", 600, 760, MEET + 0.1, E(2), 0.35, 0.5],          // the horn tips in the ocean
+    ["K", 300, 540, BH0(), E(3) + 0.3, 0.55, 0.62],                                                             // Bhima's charge
+    ["K", 600, 840, IR0(), E(4), 0.35, 0.5],                                                                    // Iravan
+    ["K", 400, 680, GHT() - 0.1, E(7) + 0.6, 0.35, 0.95],                                                       // Ghatotkacha in Duryodhana's division
+    ["P", 280, 380, STRIKE(), E(8), 0.3, 0.5], ["P", 700, 800, STRIKE(), E(8), 0.3, 0.5],                        // the ocean's ends on the flanks
+    ["K", 0, 1080, MEET + 0.2, E(8), 0.12, 0.4], ["P", 0, 1080, MEET + 0.2, E(8), 0.12, 0.4]];
+  for (const s of SOL) { if (s.grp === 2 || s.kal) continue;
+    for (const [a, x0, x1, t0, t1, ch, dep] of Z) { if (s.a !== a || s.x < x0 || s.x > x1) continue; const d = 1 - s.front; if (d > dep) continue;
+      if (rnd() < ch * (1 - d / dep * 0.5)) { const dt = t0 + (d / dep) * (t1 - t0) * 0.85 + rnd() * 0.6; if (dt < s.dieT) s.dieT = dt; } } } }
+function losses(t) { const k = ease(seg(t, MEET, E(8) + 0.5)); return [Math.round(lerp(0, 46800, Math.pow(k, 1.1)) / 10) * 10, Math.round(lerp(0, 28400, Math.pow(k, 0.9)) / 10) * 10]; }
+
+// heroes: path keys [t, x, y]; positions of those standing in the lines follow the army
+function path(K, t) { if (t <= K[0][0]) return [K[0][1], K[0][2]]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { const k = ease(seg(t, K[i - 1][0], K[i][0])); return [lerp(K[i - 1][1], K[i][1], k), lerp(K[i - 1][2], K[i][2], k)]; } const L = K[K.length - 1]; return [L[1], L[2]]; }
+let HEROES = [];
+function setupHeroes() {
+  const hk = (a, p, pw = 0) => t => solPos({ hero: 1, x: p[0], y: p[1], a, grp: 1, front: 0, ph: 0, wing: 0, mix: 0.5, pw }, t);
+  const D = [ // id, army, kind, name, place, label side, size, roster, horn
+    ["bhishma", "K", "chariot", "भीष्म", [540, 470], [1, -1], 1.25, 1],
+    ["duryo", "K", "chariot", "दुर्योधन", [540, 590], [1, -1], 1.1],
+    ["shakuni", "K", "chariot", "शकुनि", [770, 620], [1, -1], 1.05],
+    ["alamb", "K", "chariot", "अलंबुष", [600, 630], [1, -1]],
+    ["bhima", "P", "chariot", "भीम", [HT(-1)[0] + 8, HT(-1)[1] + 34], [-1, 1], 1.15, 1, -1],
+    ["satyaki", "P", "chariot", "सात्यकि", [HT(1)[0] - 8, HT(1)[1] + 34], [1, 1], 1.05, 1, 1],
+    ["yudhi", "P", "chariot", "युधिष्ठिर", [540, 1170], [1, 1], 1, 1],
+    ["arjuna", "P", "chariot", "अर्जुन", [610, 1100], [1, 1], 1.15],
+    ["iravan", "P", "chariot", "इरावान", [690, 1040], [1, 1]],
+    ["ghat", "P", "chariot", "घटोत्कच", [430, 1060], [-1, 1], 1.1]];
+  const F = {}; for (const d of D) F[d[0]] = hk(d[1], d[4], d[8] || 0);
+  const mid = (a, b, f = 0.5) => t => { const p = F[a](t), q = F[b](t); return [lerp(p[0], q[0], f), lerp(p[1], q[1], f)]; };
+  const go = (id, M, t0, t1, t2, t3, dx, dy) => t => { const p = F[id](t), m = M(t), o = ease(seg(t, t0(), t1())) * (1 - ease(seg(t, t2(), t3()))); return [lerp(p[0], m[0] + dx, o), lerp(p[1], m[1] + dy, o)]; };
+  const MI = mid("shakuni", "iravan", 0.6), c = x => () => x;
+  const MOVE = {
+    bhima: go("bhima", t => { const p = F.bhima(t); return [p[0] + 20, p[1] - 105]; }, () => BH0() - 0.35, () => BRO(3), () => E(3) + 0.3, () => E(3) + 1.3, 0, 0),
+    iravan: go("iravan", MI, () => B(4) - 0.4, () => IR0() + 0.2, c(1e9), c(1e9), 0, 52),
+    shakuni: go("shakuni", MI, () => B(4) - 0.4, () => SHK(0), () => E(4) + 0.2, () => E(4) + 1.2, 10, -70),
+    alamb: go("alamb", MI, () => ALB() - 0.2, () => E(5) + 0.3, () => E(6) + 0.6, () => E(6) + 1.6, -10, -58),
+    ghat: go("ghat", t => F.duryo(t), () => ROAR() + 0.1, () => GHT(), () => E(7) + 0.6, () => E(7) + 1.6, 0, 60) };
+  const sp = (a, b) => t => t > a() && t < b();
+  const SHOW = { bhishma: t => !CV && t > WD(0, 4) - 0.2 && t < E(0) + 0.2,
+    bhima: t => CV || sp(() => WD(1, 10) - 0.2, () => E(2) + 0.3)(t) || sp(() => B(3) - 0.3, () => E(3) + 0.3)(t), satyaki: t => CV || sp(() => WD(1, 13) - 0.2, () => E(2) + 0.3)(t),
+    yudhi: sp(() => B(1) - 0.2, () => E(1) + 0.2), shakuni: sp(() => B(4) - 0.3, () => E(4) + 0.3), iravan: sp(() => B(4) - 0.3, () => E(6) + 0.3),
+    duryo: t => (t > WD(0, 4) - 0.2 && t < E(1) + 0.3) || sp(() => B(5) - 0.3, () => E(5) + 0.3)(t) || sp(() => B(7) - 0.3, () => E(7) + 0.3)(t), alamb: sp(() => B(5) - 0.2, () => E(6) + 0.3),
+    ghat: sp(() => B(7) - 0.3, () => E(7) + 0.3), arjuna: t => sp(() => B(8) - 0.3, () => E(8) + 0.2)(t) || t > KRI() - 0.2 };
+  HEROES = D.map(d => ({ id: d[0], a: d[1], kind: d[2], nm: d[3], lab: d[5], big: d[6] || 1, ros: d[7] || 0, at: MOVE[d[0]] || F[d[0]], home: F[d[0]], show: SHOW[d[0]] || (t => false),
+    faint: null, dieT: d[0] === "iravan" ? (() => CUT()) : null }));
+  ARENAS = () => [[MI, B(4) - 0.3, IR0() + 0.2, E(6), E(6) + 1.0, 125]];
+}
+// Kalinga elephant herd: waits on the Kaurava right barb, charges at Bhima on "टूटा", falls under the gada
+const ELE = Array.from({ length: 0 }, (_, i) => ({ x: 765 + (i % 5) * 42 + (rnd() - 0.5) * 14, y: 540 + Math.floor(i / 5) * 46 + (rnd() - 0.5) * 10, ph: rnd() * 6, fall: rnd(), side: rnd() < 0.5 ? -1 : 1 }));
+function eleAt(e, t) { const ch = 0, b = [0, 0];
+  const tx = b[0] + (e.x - 845) * 0.9, ty = b[1] - 110 - (e.y - 590) * 0.6; const [x0, y0] = solPos({ x: e.x, y: e.y, a: "K", grp: 1, front: 0.2, ph: 0, wing: 1 }, t);
+  return [lerp(x0, tx, ch), lerp(y0, ty, ch), ch]; }
+// all names are shown at the start (after the army tags), then only the hero of each beat
+const ROSTER = t => COVER ? 1 : clamp((t - B(1) - 0.2) / 0.3) * clamp((E(1) + 0.6 - t) / 0.4);
+
+// ---------- camera ----------
+const CVCAM = (Q.get("cvcam") || "540,760,0.86").split(",").map(Number);
+let OLM = null, OLR = null;
+function armyOutline(t) { if (!OLM) { OLM = document.createElement("canvas"); OLM.width = 1080; OLM.height = 1920; OLR = document.createElement("canvas"); OLR.width = 1080; OLR.height = 1920; }
+  const m = OLM.getContext("2d"), r = OLR.getContext("2d");
+  for (const a of ["K", "P"]) { m.clearRect(0, 0, 1080, 1920); m.fillStyle = "#fff"; m.beginPath();
+    for (const s of SOL) { if (s.a !== a) continue; const [x, y] = solPos(s, t), [sx, sy, k] = PJ(x, y, 0), rr = 7 * k; m.moveTo(sx + rr, sy); m.arc(sx, sy, rr, 0, 7); } m.fill();
+    r.globalCompositeOperation = "source-over"; r.clearRect(0, 0, 1080, 1920); for (let i = 0; i < 24; i++) { const an = i / 24 * Math.PI * 2; r.drawImage(OLM, Math.cos(an) * 7, Math.sin(an) * 7); }
+    r.globalCompositeOperation = "source-in"; r.fillStyle = "#ffd75a"; r.fillRect(0, 0, 1080, 1920); r.globalCompositeOperation = "destination-out"; r.drawImage(OLM, 0, 0);
+    g.save(); g.shadowBlur = 22; g.shadowColor = "#ffb22e"; g.drawImage(OLR, 0, 0); g.shadowBlur = 0; g.drawImage(OLR, 0, 0); g.restore(); } }
+function camAt(t) {
+  const bh = HEROES[0].at(t);
+  const K = [[0, [540, 820, 0.62]], [MEET + 0.2, [540, 820, 0.66]], [B(2), [540, 820, 0.68]], [E(2) + 0.2, [540, 820, 0.7]], [B(3) + 0.3, [450, 820, 0.76]], [E(3), [450, 820, 0.76]], [B(4) + 0.3, [640, 790, 0.76]], [E(6), [640, 790, 0.76]], [B(7) + 0.3, [520, 820, 0.74]], [E(7), [520, 820, 0.74]], [B(8) + 0.3, [570, 880, 0.74]], [KRI() - 0.2, [560, 900, 0.72]], [KRI() + 1.2, [590, 1030, 0.84]], [DURATION + 1, [590, 1030, 0.86]]];
+  if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { const k = ease(seg(t, K[i - 1][0], K[i][0])), a = K[i - 1][1], b = K[i][1]; const za = Math.log(a[2]), zb = Math.log(b[2]);
+    return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), Math.exp(lerp(za, zb, k))]; } return K[K.length - 1][1]; }
+
+// ---------- drawing helpers (world coordinates, ctx already transformed) ----------
+function flag(x, y, col, t, ph, h = 15, fw = 8) { g.strokeStyle = "rgba(40,24,8,.35)"; g.lineWidth = 0.9; g.beginPath(); g.moveTo(x + 1, y); g.lineTo(x + 7, y - h * 0.35); g.stroke();
+  g.strokeStyle = "#3a2a18"; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - h); g.stroke();
+  const w = Math.sin(t * 6 + ph); g.fillStyle = col; g.beginPath(); g.moveTo(x, y - h); g.quadraticCurveTo(x + fw * 0.5, y - h - 1 + w * 1.6, x + fw, y - h + 0.5 + w); g.lineTo(x + fw, y - h + 5 + w); g.quadraticCurveTo(x + fw * 0.5, y - h + 4 + w * 1.6, x, y - h + 5); g.fill(); }
+function chariot(x, y, ang, s, a, t) { const A = ARMY[a]; g.save(); g.translate(x, y); g.scale(s, s);
+  g.save(); g.translate(5, 6); g.rotate(ang); g.filter = "blur(2px)"; g.fillStyle = "rgba(40,24,8,.45)"; g.fillRect(-12, -10, 24, 34); g.filter = "none"; g.restore();
+  g.rotate(ang);
+  for (const hx of [-7.5, -2.5, 2.5, 7.5]) { const bob = Math.sin(t * 9 + hx) * 0.6; g.fillStyle = "#e9e2d2"; g.beginPath(); g.ellipse(hx, 14 + bob, 2.1, 5.2, 0, 0, 7); g.fill(); g.fillStyle = "#d8cfbb"; g.beginPath(); g.ellipse(hx, 20.5 + bob, 1.4, 2.4, 0, 0, 7); g.fill(); }
+  g.strokeStyle = "#5a4020"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(0, -2); g.lineTo(0, 10); g.moveTo(-9, 10); g.lineTo(9, 10); g.stroke();
+  g.fillStyle = "#2a1c10"; g.fillRect(-12.5, -6, 3, 10); g.fillRect(9.5, -6, 3, 10);
+  const gc = g.createLinearGradient(-8, -8, 8, 6); gc.addColorStop(0, "#ffe9a6"); gc.addColorStop(0.5, "#d9a63c"); gc.addColorStop(1, "#7a5214"); g.fillStyle = gc; g.beginPath(); g.roundRect(-8.5, -8, 17, 13, 3); g.fill();
+  g.fillStyle = A.col[0]; g.beginPath(); g.arc(0, -1.5, 3.6, 0, 7); g.fill(); g.fillStyle = "#f0dca8"; g.beginPath(); g.arc(0, -2, 1.8, 0, 7); g.fill();
+  g.restore(); }
+function elephant(x, y, ang, s, a, t) { g.save(); g.translate(x, y); g.scale(s, s);
+  g.save(); g.translate(6, 7); g.rotate(ang); g.filter = "blur(2px)"; g.fillStyle = "rgba(40,24,8,.45)"; g.beginPath(); g.ellipse(0, 2, 12, 17, 0, 0, 7); g.fill(); g.filter = "none"; g.restore();
+  g.rotate(ang); const ear = Math.sin(t * 5) * 0.15; g.fillStyle = "#7c7a78";
+  for (const sx of [-1, 1]) { g.save(); g.translate(sx * 6, 9); g.rotate(sx * (0.5 + ear)); g.beginPath(); g.ellipse(sx * 4, 0, 6, 7, 0, 0, 7); g.fill(); g.restore(); }
+  const ge = g.createRadialGradient(-3, -4, 2, 0, 0, 16); ge.addColorStop(0, "#a8a4a0"); ge.addColorStop(1, "#5c5a58"); g.fillStyle = ge; g.beginPath(); g.ellipse(0, -2, 10, 15, 0, 0, 7); g.fill();
+  g.fillStyle = "#8a8682"; g.beginPath(); g.ellipse(0, 13, 6.5, 6, 0, 0, 7); g.fill(); g.strokeStyle = "#fbf6e6"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(-3, 17); g.lineTo(-4, 22); g.moveTo(3, 17); g.lineTo(4, 22); g.stroke();
+  g.fillStyle = ARMY[a].col[0]; g.fillRect(-6, -8, 12, 10); g.fillStyle = "#ffd76a"; g.fillRect(-6, -8, 12, 1.6); g.fillRect(-6, 0.4, 12, 1.6);
+  g.fillStyle = "#e8dcc0"; g.beginPath(); g.arc(0, -3, 2.6, 0, 7); g.fill(); g.restore(); }
+function walker(x, y, s, a, t, white) { const A = ARMY[a]; const sp = white ? WHITE : A.spr[1]; const w = 10.5 * s, h = w * 56 / 44, bob = Math.abs(Math.sin(t * 9)) * 1.2;
+  g.drawImage(sp, x - w * 0.45, y - h * 0.55 - bob, w, h); }
+const WHITE = soldierSprite("#f4efe2", "#ffffff", "#9a927e", "#f2d27a", false);
+
+// labels: dark box + coloured edge + leader line + a small square marker on the hero (screen px)
+function label(sx, sy, txt, col, side, dead, alpha, small) { g.save(); g.globalAlpha = alpha; g.font = small ? '800 22px "Baloo 2"' : '800 27px "Baloo 2"'; const tw = g.measureText(txt).width, bw = tw + (small ? 18 : 26), bh = small ? 31 : 38;
+  const off = small ? 34 : 64, lx = sx + side[0] * off - (side[0] < 0 ? bw : 0), ly = sy + side[1] * (small ? 34 : 66) - bh / 2;
+  g.strokeStyle = col; g.lineWidth = 2.4; g.beginPath(); g.moveTo(sx, sy); g.lineTo(side[0] < 0 ? lx + bw : lx, ly + bh / 2); g.stroke();
+  g.strokeStyle = col; g.lineWidth = 2; const q = 11; g.beginPath(); for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { g.moveTo(sx + dx * q, sy + dy * q - dy * 5); g.lineTo(sx + dx * q, sy + dy * q); g.lineTo(sx + dx * q - dx * 5, sy + dy * q); } g.stroke();
+  g.fillStyle = "rgba(18,14,10,.9)"; g.fillRect(lx, ly, bw, bh); g.fillStyle = col; g.fillRect(side[0] < 0 ? lx + bw - 4 : lx, ly, 4, bh);
+  g.fillStyle = dead ? "#9a948a" : "#fff"; g.textBaseline = "middle"; g.fillText(txt, lx + (small ? 9 : 13), ly + bh / 2 + 3);
+  if (dead) { g.strokeStyle = "#e0463a"; g.lineWidth = 3; g.beginPath(); g.moveTo(lx + 8, ly + bh / 2 + 1); g.lineTo(lx + bw - 8, ly + bh / 2 + 1); g.stroke(); }
+  g.restore(); }
+
+// hero token, as in the Day 2 dots reel: dark disc, coloured ring, white core (square = king, tusks = elephant), turning dashed ring, bow + axle + horses, small flag
+const KINGS = { duryo: 1, yudhi: 1, drupada: 1 };
+function token(x, y, h, t) { const col = h.a === "K" ? "255,110,86" : "110,240,220", r = 12.5 * h.big;
+  g.save(); const gr = g.createRadialGradient(x, y, 0, x, y, r * 2.2); gr.addColorStop(0, `rgba(${col},.45)`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 2.2, 0, 7); g.fill();
+  g.fillStyle = "rgba(20,12,8,.88)"; g.beginPath(); g.arc(x, y, r * 1.05, 0, 7); g.fill();
+  g.strokeStyle = `rgba(${col},1)`; g.lineWidth = 2.6; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+  g.save(); g.translate(x, y); g.rotate(t * 0.6); g.lineWidth = 1.3; g.setLineDash([3.5, 3.5]); g.beginPath(); g.arc(0, 0, r * 1.45, 0, 7); g.stroke(); g.restore();
+  g.fillStyle = "#fff"; g.strokeStyle = "#fff";
+  if (h.kind === "elephant") { g.beginPath(); g.roundRect(x - r * 0.45, y - r * 0.45, r * 0.9, r * 0.9, 3); g.fill(); g.lineWidth = 2.2; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(x + sx * r * 0.5, y + r * 0.6); g.quadraticCurveTo(x + sx * r * 0.9, y + r * 1.3, x + sx * r * 0.4, y + r * 1.55); g.stroke(); } }
+  else if (KINGS[h.id]) { g.fillRect(x - r * 0.42, y - r * 0.42, r * 0.84, r * 0.84); g.strokeStyle = `rgba(${col},1)`; g.lineWidth = 2; g.strokeRect(x - r * 0.62, y - r * 0.62, r * 1.24, r * 1.24); }
+  else { g.beginPath(); g.arc(x, y, r * 0.36, 0, 7); g.fill(); }
+  if (h.kind !== "elephant") { g.strokeStyle = "rgba(255,248,236,.95)"; g.lineWidth = 2; g.beginPath(); g.arc(x, y + r * 0.2, r * 1.7, 0.22 * Math.PI, 0.78 * Math.PI); g.stroke(); g.beginPath(); g.moveTo(x, y + r * 1.05); g.lineTo(x, y + r * 1.9); g.stroke();
+    g.fillStyle = "rgba(255,248,236,.85)"; for (const dx of [-0.5, 0, 0.5]) g.fillRect(x + dx * r - 1.4, y + r * 1.15, 2.8, r * 0.5); }
+  if (h.id !== "bhishma") { const fx = x + r * 0.9, fy = y - r * 1.5; g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(fx, fy + r * 0.9); g.lineTo(fx, fy); g.stroke();
+    g.fillStyle = h.a === "K" ? "#e8503a" : "#3ad8c4"; g.beginPath(); g.moveTo(fx, fy); g.lineTo(fx + r * 0.85, fy + r * 0.2 + Math.sin(t * 6 + x) * 1.2); g.lineTo(fx, fy + r * 0.45); g.fill(); }
+  g.restore(); }
+function heroLight(x, y, col, k, ring, t, big) {
+  const R = 82 * big * (1 + 0.05 * Math.sin(t * 2.2));
+  if (k > 0) { for (const [f, al] of [[1, .22], [0.78, .3], [0.56, .42], [0.36, .6]]) { g.fillStyle = `rgba(${col},${al * k})`; g.beginPath(); g.arc(x, y, R * f, 0, 7); g.fill(); }
+    g.strokeStyle = `rgba(255,240,210,${0.7 * k})`; g.lineWidth = 1.6; g.lineCap = "round";
+    for (let i = 0; i < 12; i++) { const an = i / 12 * 6.283 + t * 0.35; g.beginPath(); g.moveTo(x + Math.cos(an) * R * 0.42, y + Math.sin(an) * R * 0.42); g.lineTo(x + Math.cos(an) * R * 0.88, y + Math.sin(an) * R * 0.88); g.stroke(); } }
+  const rk = 0; if (rk > 0) { g.strokeStyle = `rgba(${col},${rk})`; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 21 * big, 0, 7); g.stroke();
+    g.save(); g.translate(x, y); g.rotate(t * 0.8); g.lineWidth = 1.3; g.setLineDash([5, 5]); g.beginPath(); g.arc(0, 0, 29 * big, 0, 7); g.stroke(); g.restore(); } }
+function armyTag(x, y, a, b, col, al) { g.save(); g.globalAlpha = al; g.font = '800 46px "Baloo 2"'; const w1 = g.measureText(a).width; g.font = '700 30px "Baloo 2"'; const w2 = g.measureText(b).width;
+  const w = w1 + w2 + 74, h = 66, x0 = x - w / 2, y0 = y - h / 2; g.fillStyle = "rgba(16,11,7,.9)"; g.fillRect(x0, y0, w, h); g.fillStyle = col; g.fillRect(x0, y0, 7, h); g.fillRect(x0, y0 + h - 4, w, 4);
+  g.textBaseline = "middle"; g.fillStyle = "#fff"; g.font = '800 46px "Baloo 2"'; g.fillText(a, x0 + 24, y + 4); g.fillStyle = col; g.font = '700 30px "Baloo 2"'; g.fillText(b, x0 + 44 + w1, y + 5); g.restore(); }
+const ARW = Array.from({ length: 110 }, () => [rnd(), rnd(), rnd(), rnd(), rnd()]);
+function streak(x0, y0, x1, y1, p, arc, col, lw) { const q = p - 0.07, A = PJ(lerp(x0, x1, q), lerp(y0, y1, q), 10 + Math.sin(q * Math.PI) * arc), C = PJ(lerp(x0, x1, p), lerp(y0, y1, p), 10 + Math.sin(p * Math.PI) * arc);
+  g.strokeStyle = col; g.lineWidth = lw * C[2]; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(C[0], C[1]); g.stroke(); }
+function arrows(t) { if (CV) return; const w = warAmt(t); const n = Math.round(ARW.length * Math.max(w, 0.3));
+  g.lineCap = "round";
+  for (let i = 0; i < n; i++) { const [a, b, c, d, e] = ARW[i]; const p = (t * (1.0 + c * 0.6) + d) % 1, up = e < 0.45; const x0 = 120 + a * 840, x1 = x0 + (b - 0.5) * 160;
+    const fx = front(x0, t), ky = KWAVE(x0) + advK(t) + fx, py = PFR[clamp((x0 + 40) >> 3, 0, 150)] - advP(t), s0 = up ? py + 10 : ky - 10, s1 = up ? ky - 60 : py + 60;
+    streak(x0, s0, x1, s1, p, 60, up ? "rgba(190,255,240,.8)" : "rgba(255,228,190,.8)", 1.6); }
+  const HB = id => HEROES.find(h => h.id === id).at(t);
+  const volley = (A, T, t0, t1, n, sp, col, lw, arc = 100) => { if (t < t0 || t > t1) return; const w = clamp((t - t0) / 0.2) * clamp((t1 - t) / 0.3);
+    for (let i = 0; i < n; i++) { const Q = ARW[i % ARW.length], a = Q[0], c = Q[2], d = Q[3]; const p = (t * (1.4 + c * 0.6) + d) % 1, an = a * Math.PI * 2;
+      streak(A[0] + (c - 0.5) * 40, A[1] - 10, T[0] + Math.cos(an) * sp, T[1] + Math.sin(an) * sp * 0.8, p, arc, `rgba(${col},${0.95 * w})`, lw); } };
+  if (!CV && !CVB) {
+    volley(HB("bhishma"), HB("bhima"), WD(1, 10), E(2), 26, 50, "255,214,170", 2.2, 80); volley(HB("bhishma"), HB("satyaki"), WD(1, 13), E(2), 22, 50, "255,214,170", 2.2, 80);
+    volley(HB("iravan"), HB("shakuni"), IR0(), E(4) + 0.2, 30, 60, "170,255,240", 2.4, 60);
+    volley(HB("alamb"), HB("iravan"), B(6), NAGA() + 0.3, 20, 24, "255,190,150", 2.2, 50); }
+}
+function ring(x, y, t, t0, col, n = 3) { const [sx, sy, k] = PJ(x, y, 2); for (let i = 0; i < n; i++) { const u = (t - t0 - i * 0.35) / 1.4; if (u < 0 || u > 1) continue; g.strokeStyle = `rgba(${col},${(1 - u) * 0.85})`; g.lineWidth = 2.5; g.beginPath(); g.ellipse(sx, sy, (20 + u * 220) * k, (20 + u * 220) * k * SQ, 0, 0, 7); g.stroke(); } }
+
+const eleFall = e => HIT_GADA() + 0.15 + e.fall * (E(6) - HIT_GADA() + 0.3);
+function dustFront(t) { const w = warAmt(t); if (w <= 0 || MV) return; g.save();
+  for (let i = 0; i < 26; i++) { const u = i / 25, x = 130 + u * 820, yk = KF0() + advK(t) + front(x, t) - 360 * Math.max(0, Math.abs(x - 540) / 420 - 0.12) * (1 - 0.5 * wings(t)), dr = Math.sin(t * 0.35 + i * 1.7);
+    const [sx, sy, k] = PJ(x + dr * 18, yk + 10, 14 + 10 * (0.5 + 0.5 * Math.sin(t * 0.5 + i))), r = (55 + 30 * Math.sin(i * 2.3 + t * 0.2)) * k;
+    const gr = g.createRadialGradient(sx, sy, 0, sx, sy, r); gr.addColorStop(0, `rgba(226,196,150,${0.22 * w})`); gr.addColorStop(1, "rgba(226,196,150,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill(); } g.restore(); }
+function fxExtra(t) { dustFront(t); if (!KALT) return;
+  const G0 = HIT_GADA(), u = (t - G0) / 0.9; if (u > 0 && u < 1) { const [gx, gy] = KALT(G0), [sx, sy, k] = PJ(gx, gy - 40, 2), r = (20 + 230 * easeOut(u)) * k;
+    g.fillStyle = `rgba(214,180,128,${0.5 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.fill();
+    g.strokeStyle = `rgba(255,236,190,${0.95 * (1 - u)})`; g.lineWidth = 6 * (1 - u) + 1.5; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.stroke(); }
+  const HS = HIT_SATYAKI(), kk = ease(seg(t, HS + 0.4, E(7) + 0.8)), fade = clamp((E(7) + 3 - t) / 1.5); if (kk > 0 && fade > 0 && BSF) { const b = BSF(Math.min(t, E(7) + 0.8));
+    for (let q = 0; q <= kk; q += 0.025) { const age = (kk - q) * 3, x = b[0] + 150 * Math.sin(q * 2.4) * q, y = b[1] - 430 * q, [sx, sy, k] = PJ(x, y, 4), r = (10 + 26 * Math.min(age, 1)) * k;
+      g.fillStyle = `rgba(222,190,140,${0.42 * fade * (1 - Math.min(age, 1) * 0.55)})`; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.fill(); } } }
+function elephants(t) { fxExtra(t); for (const e of ELE) { const ft = eleFall(e); if (t < ft || t > ft + 0.6) continue; const [x, y] = eleAt(e, ft), [sx, sy, k] = PJ(x, y, 3), u = (t - ft) / 0.6;
+  g.fillStyle = `rgba(205,172,124,${0.55 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, (14 + 46 * u) * k, (14 + 46 * u) * k * SQ, 0, 0, 7); g.fill(); } }
+// the end: the crane outline lights up in gold over the Pandava army, then the day-3 Garuda question
+// Garuda (eagle) outline, beak toward the Pandavas: right half, mirrored
+let t_ = 0;
+function pop(txt, P, t0, t1, col, size = 46, align = "center", dx = 0, dy = -30) { const t = t_, la = clamp((t - t0 + 0.05) / 0.15) * clamp((t1 - t) / 0.3); if (la <= 0) return;
+  const [sx, sy] = PJ(P[0] + dx, P[1] + dy, 30), sc = 1 + 1.0 * (1 - easeOut(clamp((t - t0 + 0.05) / 0.16)));
+  g.save(); g.globalAlpha = la; g.translate(sx, sy); g.scale(sc, sc); g.textAlign = align; g.font = `800 ${size}px "Baloo 2"`; g.lineWidth = size * 0.22; g.lineJoin = "round"; g.strokeStyle = "#1a0a04"; g.strokeText(txt, 0, 0); g.fillStyle = col; g.fillText(txt, 0, 0); g.restore(); }
+function flash(t0, col, a = 0.28) { const f = Math.max(0, 1 - (t_ - t0) / 0.3); if (t_ >= t0 && f > 0) { g.fillStyle = `rgba(${col},${a * f})`; g.fillRect(0, 0, 1080, 1920); } }
+function burst(P, t0, col, R = 190) { const u = (t_ - t0) / 0.8; if (u <= 0 || u >= 1) return; const [sx, sy, k] = PJ(P[0], P[1], 2), r = (20 + R * easeOut(u)) * k;
+  g.fillStyle = `rgba(${col},${0.4 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.fill(); g.strokeStyle = `rgba(255,240,210,${0.9 * (1 - u)})`; g.lineWidth = 6 * (1 - u) + 1.5; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.stroke(); }
+// a big flat wave on the ground with a word slamming in at screen y 680
+function wave(t, t0, pos, col, R, label) { const u = (t - t0) / 1.1; if (u < 0 || u > 1.6) return; const [x, y] = pos, [sx, sy, k] = PJ(x, y, 2);
+  if (u < 1) { const r = (20 + R * easeOut(u)) * k, gr = g.createRadialGradient(sx, sy, r * 0.55, sx, sy, r); gr.addColorStop(0, `rgba(${col},0)`); gr.addColorStop(0.85, `rgba(${col},${0.45 * (1 - u)})`); gr.addColorStop(1, `rgba(${col},0)`);
+    g.save(); g.translate(sx, sy); g.scale(1, SQ); g.translate(-sx, -sy); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill(); g.strokeStyle = `rgba(255,255,255,${0.9 * (1 - u)})`; g.lineWidth = 4; g.beginPath(); g.arc(sx, sy, r * 0.97, 0, 7); g.stroke(); g.restore(); }
+  const f = Math.max(0, 1 - (t - t0) / 0.35); if (f > 0) { g.fillStyle = `rgba(${col},${0.22 * f})`; g.fillRect(0, 0, 1080, 1920); }
+  const la = clamp((t - t0 + 0.05) / 0.15) * clamp((t0 + 1.5 - t) / 0.3); if (la > 0) { const pp = 1 + 1.0 * (1 - easeOut(clamp((t - t0 + 0.05) / 0.16))); g.save(); g.globalAlpha = la; g.translate(540, 680); g.scale(pp, pp); g.textAlign = "center";
+    g.font = '800 96px "Baloo 2"'; g.lineWidth = 14; g.strokeStyle = "#1a0a04"; g.strokeText(label, 0, 0); g.fillStyle = `rgb(${col})`; g.fillText(label, 0, 0); g.restore(); } }
+function goldLine(P, al, ticks, hot = 0) { g.save(); g.lineCap = "round"; g.lineJoin = "round";
+  for (const [lw, col, bl] of [[14, `rgba(255,190,60,${0.3 * al})`, 18], [5 + 3 * hot, `rgba(255,214,90,${0.95 * al})`, 10], [2, `rgba(255,246,208,${al})`, 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }
+  g.shadowBlur = 0; g.strokeStyle = `rgba(255,236,190,${0.9 * al})`; g.lineWidth = 2.4; if (ticks) for (let i = 1; i < P.length; i++) { const [x, y] = P[i], [px, py] = P[i - 1], nx = -(y - py), ny = x - px, L = Math.hypot(nx, ny) || 1, d = ticks; g.beginPath(); g.moveTo(x, y); g.lineTo(x + nx / L * d, y + ny / L * d); g.stroke(); }
+  g.restore(); }
+// gold only on the two horn tips, during the march, the collision and the strike
+function edgeAl(t) { return (CV || CVB) ? 0 : 0.9 * clamp(t / 0.3) * (1 - ease(seg(t, STRIKE() + 1.0, STRIKE() + 1.6))); }
+function tipLines(t) { const al = edgeAl(t); if (al <= 0) return;
+  for (const sd of [-1, 1]) { const H = hornPoly(sd), n = H.length / 2, P = []; for (let i = Math.floor(n * 0.62); i < n; i++) P.push(H[i]); for (let i = n; i < Math.ceil(n * 1.38); i++) P.push(H[i]);
+    goldLine(P.map(([x, y]) => { const [wx, wy] = solPos({ hero: 1, x, y, a: "P", grp: 1, front: 1, ph: 0, mix: 0.5, pw: sd }, t); return PJ(wx, wy, 16); }), al, 0, Math.max(0, 1 - Math.abs(t - STRIKE()) / 0.6)); } }
+function crocEyes(t) {}
+const _R = new THREE.Vector3();
+function srcSand(t) { if (CV || CVB || COVER) return;
+  g.save(); g.globalAlpha = 1 - ease(seg(t, WD(9, 3) - 0.6, WD(9, 3) - 0.1)); g.setTransform(1, 0, 0, 1, 1030, 468); g.textAlign = "right"; g.textBaseline = "top";
+  const L = [['800 44px "Baloo 2"', "स्रोत: महाभारत, भीष्म पर्व"], ['800 40px "Baloo 2"', "(दिन 8)"]]; let y = 0;
+  for (const [f, tx] of L) { g.font = f; g.lineJoin = "round"; g.lineWidth = 7; g.strokeStyle = "rgba(30,16,4,.7)"; g.strokeText(tx, 0, y); g.fillStyle = "rgba(30,16,4,.5)"; g.fillText(tx, 2.5, y + 3); g.fillStyle = "#fff"; g.fillText(tx, 0, y); y += parseInt(f.split(" ")[1]) + 6; } g.restore(); }
+function impact(t, t0, pw, W0) { const u = (t - t0 + 0.04) / 0.95; if (u < 0 || u > 1) return; const W = W0, [sx, sy, k] = PJ(W[0], W[1] - 10, 6);
+  const fr = v => { const q = Math.sin(v) * 43758.5453; return q - Math.floor(q); }, fl = Math.pow(1 - u, 2.2), sq = typeof SQ === "number" ? SQ : 0.6;
+  g.save(); g.fillStyle = `rgba(255,225,170,${0.22 * Math.pow(1 - u, 4) * pw})`; g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.globalCompositeOperation = "lighter";
+  const Rg = 240 * k * pw * (0.45 + 0.55 * easeOut(Math.min(1, u * 4))), gr = g.createRadialGradient(sx, sy, 0, sx, sy, Rg);
+  gr.addColorStop(0, `rgba(255,250,228,${0.95 * fl})`); gr.addColorStop(0.22, `rgba(255,205,95,${0.6 * fl})`); gr.addColorStop(1, "rgba(255,120,30,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, Rg, 0, 7); g.fill();
+  for (const [d0, sp] of [[0, 1], [0.12, 0.7]]) { const uu = clamp(u - d0); if (uu <= 0 || uu >= 1) continue; const rr = (30 + 360 * sp * easeOut(uu)) * k * pw; g.strokeStyle = `rgba(255,232,175,${0.85 * (1 - uu)})`; g.lineWidth = 8 * (1 - uu) + 1; g.beginPath(); g.ellipse(sx, sy, rr, rr * sq, 0, 0, 7); g.stroke(); }
+  g.lineCap = "round"; for (let i = 0; i < 50; i++) { const a = fr(i * 12.99 + t0 + W[0]) * Math.PI * 2, v = (140 + 360 * fr(i * 78.23 + t0)) * k * pw, d = v * easeOut(Math.min(1, u * 1.5)), d1 = d * 0.78;
+    g.strokeStyle = `rgba(255,${200 + (i % 3) * 18},${110 + (i % 4) * 30},${0.95 * (1 - u)})`; g.lineWidth = 4 * (1 - u) + 1;
+    g.beginPath(); g.moveTo(sx + Math.cos(a) * d1, sy + Math.sin(a) * d1 * sq); g.lineTo(sx + Math.cos(a) * d, sy + Math.sin(a) * d * sq); g.stroke(); }
+  g.restore(); }
+function hornImpacts(t, t0, pw) { for (const sd of [-1, 1]) impact(t, t0, pw, wingPt(sd, t0)); }
+function puff(wx, wy, age, life, R0, col, a0) { if (age < 0 || age > life) return; const [sx, sy, k] = PJ(wx, wy, 6), u = age / life, r = (R0 + R0 * 1.6 * u) * k, al = a0 * (1 - u) * Math.min(1, age / 0.2);
+  const gr = g.createRadialGradient(sx, sy, 0, sx, sy, r); gr.addColorStop(0, `rgba(${col},${al})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.fill(); }
+// a counter of fallen brothers: markers in an arc that are crossed out one by one
+function brothers(t, id, n, TK, t0, t1, lab, sx0, col) { if (CV || CVB) return; if (t < t0 || t > t1) return; const S = HEROES.find(h => h.id === id).at(t), al = clamp((t - t0) / 0.3) * clamp((t1 - t) / 0.5);
+  g.save(); g.globalAlpha = al;
+  for (let k = 0; k < n; k++) { const a = Math.PI * (1.2 + (k + 0.5) / n * 0.6), x = S[0] + Math.cos(a) * 110, y = S[1] + Math.sin(a) * 80 - 20, [sx, sy, kk] = PJ(x, y, 14), T = TK(k);
+    if (t < T) { g.fillStyle = "rgba(40,10,6,.9)"; g.strokeStyle = "#ff8a6a"; g.lineWidth = 2.6; g.beginPath(); g.arc(sx, sy, 13 * kk, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#ffe4da"; g.beginPath(); g.arc(sx, sy, 4.5 * kk, 0, 7); g.fill(); }
+    else { const u = Math.min(1, (t - T) / 0.7); if (u < 1) { g.strokeStyle = `rgba(255,220,140,${1 - u})`; g.lineWidth = 4; g.beginPath(); g.arc(sx, sy, (10 + 36 * u) * kk, 0, 7); g.stroke(); }
+      g.globalAlpha = al * 0.75; g.strokeStyle = "#ffdfcc"; g.lineWidth = 3.4; const q = 8 * kk; g.beginPath(); g.moveTo(sx - q, sy - q); g.lineTo(sx + q, sy + q); g.moveTo(sx + q, sy - q); g.lineTo(sx - q, sy + q); g.stroke(); g.globalAlpha = al; } }
+  const m = [...Array(n).keys()].filter(k => t >= TK(k)).length; if (m > 0) { const pp = 1 + 0.9 * (1 - easeOut(clamp((t - TK(m - 1)) / 0.16))); g.translate(sx0, 560); g.textAlign = "center";
+    g.font = '800 34px "Baloo 2"'; g.lineWidth = 8; g.strokeStyle = "#000"; g.strokeText(lab, 0, -100); g.fillStyle = "#fff"; g.fillText(lab, 0, -100);
+    g.scale(pp, pp); g.font = '800 120px "Baloo 2"'; g.lineWidth = 14; g.strokeStyle = "#5a0a06"; g.strokeText(`${m} / ${n}`, 0, 30); g.fillStyle = col; g.fillText(`${m} / ${n}`, 0, 30); }
+  g.restore(); }
+// Garuda (eagle) outline from Day 2
+const GA = (() => { const R = [[0, 236], [14, 222], [24, 196], [40, 176], [46, 150], [36, 124], [30, 108], [70, 96], [170, 118], [280, 110], [370, 80], [440, 30], [472, -10], [430, -2], [456, -46], [410, -30], [424, -76], [378, -54], [384, -96], [330, -70], [250, -70], [160, -60], [90, -40], [56, -70], [70, -150], [92, -212], [50, -196], [34, -234], [0, -216]];
+  return [...R, ...R.slice(1, -1).reverse().map(([x, y]) => [-x, y])]; })();
+// Iravan takes a serpent form (a glowing teal serpent coiling round him); Alambusha becomes Garuda (a gold eagle) that swoops on it; Iravan falls
+function naga8(t) { if (CV || CVB) return; const t0 = NAGA() - 0.1, t1 = CUT() + 1.3; if (t < t0 || t > t1) return; const I = HEROES.find(h => h.id === "iravan").at(Math.min(t, CUT())), A = HEROES.find(h => h.id === "alamb").at(t);
+  const gk = ease(seg(t, GAR() - 0.1, GAR() + 0.35)), dive = ease(seg(t, WD(6, 7), WD(6, 9))), eat = ease(seg(t, WD(6, 8), WD(6, 10)));
+  // the serpent
+  const grow = easeOut(clamp((t - t0) / 0.7)) * (1 - eat); if (grow > 0.01) { g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round"; g.lineJoin = "round"; const P = [];
+    for (let j = 0; j <= 60 * grow; j++) { const u = j / 60, a = u * Math.PI * 3.2 + t * 2.4, r = 70 + 40 * u; P.push(PJ(I[0] + Math.cos(a) * r, I[1] - 10 + Math.sin(a) * r * 0.7, 18 + 40 * Math.sin(u * Math.PI))); }
+    for (const [lw, col, bl] of [[22, "rgba(60,220,190,.28)", 26], [10, "rgba(120,255,225,.85)", 14], [3, "#eafffb", 0]]) { g.shadowBlur = bl; g.shadowColor = "#3fe"; g.strokeStyle = col; g.lineWidth = lw * P[0][2]; g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }
+    const Hd = P[P.length - 1]; g.fillStyle = "#eafffb"; g.beginPath(); g.arc(Hd[0], Hd[1], 11 * Hd[2], 0, 7); g.fill(); g.restore(); pop("नाग", I, NAGA(), GAR() + 0.2, "#aef7ea", 48, "left", 110, -40); }
+  // Garuda
+  if (gk > 0 && t < CUT() + 0.4) { const sx0 = lerp(A[0], I[0], dive), sy0 = lerp(A[1] - 60, I[1] - 20, dive), [sx, sy, k] = PJ(sx0, sy0, 70 - 40 * dive), sc = k * (0.52 + 0.1 * dive) * gk, fo = clamp((CUT() + 0.4 - t) / 0.4);
+    g.save(); g.globalAlpha = fo; g.translate(sx, sy); g.rotate(Math.PI); g.scale(sc, sc * 0.9); g.lineJoin = "round";
+    for (const [lw, col, bl] of [[18, "rgba(255,190,60,.35)", 26], [8, "rgba(255,214,90,.95)", 14], [3, "#fff6d0", 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw / sc * 0.5; g.beginPath(); GA.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.stroke(); }
+    g.fillStyle = "rgba(255,200,80,.18)"; g.fill(); g.restore(); pop("गरुड़", A, GAR() + 0.05, WD(6, 9), "#ffd75a", 48, "left", 90, -70); }
+  if (t >= CUT()) { flash(CUT(), "200,20,10", 0.38); burst(I, CUT(), "200,60,40", 200); pop("इरावान वीरगति", I, CUT() + 0.05, t1, "#ffb4a0", 44, "left", 60, -70); } }
+// Ghatotkacha's roar, then his charge into Duryodhana's division
+function ghat8(t) { if (CV || CVB) return; const G = HEROES.find(h => h.id === "ghat");
+  wave(t, ROAR(), G.at(ROAR()), "150,255,230", 300, "गर्जना!");
+  if (t > ROAR() && t < GHT() + 0.2) { const p = G.at(t), q = G.at(Math.max(ROAR(), t - 0.35)); g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round"; const A = PJ(q[0], q[1], 14), B2 = PJ(p[0], p[1], 14);
+    g.strokeStyle = "rgba(120,255,225,.5)"; g.lineWidth = 26 * B2[2]; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B2[0], B2[1]); g.stroke(); g.restore(); }
+  impact(t, GHT(), 0.9, GHP());
+  for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2, C = GHP(); puff(C[0] + Math.cos(a) * (60 + 60 * gfr(i)), C[1] + Math.sin(a) * 50, t - GHT() - gfr(i * 2.9) * 0.2, 1.5, 36, "215,180,130", 0.42); } }
+function craneGlow(t) { t_ = t; if (Q.has("noov")) return; if (!CV && !CVB) { hornImpacts(t, MEET, 0.85); hornImpacts(t, STRIKE(), 0.7); } tipLines(t); naga8(t); ghat8(t); if (CV || CVB) return;
+  const H = id => HEROES.find(h => h.id === id), at = (id, tt) => H(id).at(tt ?? t);
+  brothers(t, "bhima", 8, BRO, B(3) - 0.1, E(3) + 0.9, "दुर्योधन के भाई", 440, "#ffd23a"); flash(BH8(), "255,220,150", 0.2);
+  brothers(t, "iravan", 5, SHK, B(4) - 0.1, E(4) + 0.8, "शकुनि के भाई", 440, "#aef7ea");
+  // Arjuna's grief: the field darkens to a cold blue, a soft light on him
+  { const dk = ease(seg(t, B(8) - 0.2, B(8) + 0.4)) * (1 - ease(seg(t, E(8) + 0.2, E(8) + 0.8))); if (dk > 0) { const A = at("arjuna"), [sx, sy, k] = PJ(A[0], A[1], 2), gr = g.createRadialGradient(sx, sy, 90 * k, sx, sy, 900);
+      gr.addColorStop(0, "rgba(10,20,40,0)"); gr.addColorStop(0.35, `rgba(10,20,44,${0.45 * dk})`); gr.addColorStop(1, `rgba(4,8,20,${0.72 * dk})`); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); pop("शोक", A, ARJ8() + 0.1, E(8) + 0.4, "#c8dcff", 44, "left", 70, -10); } }
+  // tomorrow: the camera rises over the Pandavas, Arjuna's chariot (Krishna its charioteer) in a gold light
+  const t0 = KRI() + 0.1, k = ease(seg(t, t0, t0 + 1.4)), dk = seg(t, t0 - 0.4, t0 + 0.3); if (dk <= 0) return;
+  const gr = g.createLinearGradient(0, 400, 0, 1500); gr.addColorStop(0, "rgba(8,4,2,0)"); gr.addColorStop(0.2, `rgba(8,4,2,${0.5 * dk})`); gr.addColorStop(1, `rgba(8,4,2,${0.65 * dk})`); g.fillStyle = gr; g.fillRect(0, 400, 1080, 1100);
+  const A = at("arjuna"), [ax, ay, ak] = PJ(A[0], A[1], 2); g.save(); g.translate(ax, ay); g.scale(ak, ak * SQ); g.rotate(t * 0.2); g.setLineDash([3000 * k, 99999]);
+  const P = new Path2D(); for (const r of [120, 82]) { P.moveTo(r, 0); P.arc(0, 0, r, 0, Math.PI * 2); } for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; P.moveTo(Math.cos(a) * 88, Math.sin(a) * 88); P.lineTo(Math.cos(a) * 114, Math.sin(a) * 114); }
+  for (const [lw, col, bl] of [[16, "rgba(255,190,60,.35)", 24], [7, "rgba(255,214,90,.95)", 12], [2.6, "#fff6d0", 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw; g.stroke(P); } g.restore();
+  pop("सारथी कृष्ण", A, KRI() + 0.3, DURATION + 1, "#ffe08a", 40, "left", 140, 10);
+  const q = clamp((t - WD(9, 5) + 0.1) / 0.25); if (q > 0) { g.save(); g.globalAlpha = q; g.translate(540, 600); const sc = 1 + 1.2 * (1 - easeOut(clamp((t - WD(9, 5) + 0.1) / 0.18))); g.scale(sc, sc); g.textAlign = "center";
+    g.font = '800 40px "Baloo 2"'; g.lineWidth = 9; g.strokeStyle = "#000"; g.strokeText("कल · नौवाँ दिन", 0, -62); g.fillStyle = "#ffd23a"; g.fillText("कल · नौवाँ दिन", 0, -62);
+    g.font = '800 78px "Baloo 2"'; g.lineWidth = 13; g.strokeStyle = "#5a0a06"; g.strokeText("कृष्ण तोड़ेंगे प्रतिज्ञा?", 0, 26); g.fillStyle = "#fff"; g.fillText("कृष्ण तोड़ेंगे प्रतिज्ञा?", 0, 26); g.restore(); } }
+function big(txt, t0, t1, col) { const t = t_, la = clamp((t - t0 + 0.05) / 0.15) * clamp((t1 - t) / 0.3); if (la <= 0) return; const pp = 1 + 1.0 * (1 - easeOut(clamp((t - t0 + 0.05) / 0.16)));
+  g.save(); g.globalAlpha = la; g.translate(540, 680); g.scale(pp, pp); g.textAlign = "center"; g.font = '800 96px "Baloo 2"'; g.lineWidth = 14; g.lineJoin = "round"; g.strokeStyle = "#1a0a04"; g.strokeText(txt, 0, 0); g.fillStyle = col; g.fillText(txt, 0, 0); g.restore(); }
+const lerp2 = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+// ---------- render ----------
+function fmtIN(n) { const s = String(n), l3 = s.slice(-3), r = s.slice(0, -3); return (r ? r.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," : "") + l3; }
+let PROG = null;
+const SLOWT = () => [BH8(), CUT(), GHT()];
+function slowT(t) { if (!SLOWV) return t; let o = 0; for (const T of SLOWT()) { const w = 0.42, x = (t - T) / w; o += -0.7 * w * x * Math.exp(-x * x); } return t + o; }
+function spot(t) { if (!DIMV) return; for (const [cx, cy, R] of arenasAt(t)) { const k = clamp(R / 125); const [sx, sy, kk] = PJ(cx, cy, 10), r = R * 1.9 * kk;
+    const gr = g.createRadialGradient(sx, sy, r * 0.75, sx, sy, r * 2.6); gr.addColorStop(0, "rgba(10,6,2,0)"); gr.addColorStop(1, `rgba(10,6,2,${0.3 * k})`); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); } }
+function render(t) { const TR = t; t = slowT(t);
+  if (!PROG) { const p = document.getElementById("prog"); p.innerHTML = TITLES.map(() => "<b></b>").join(""); PROG = [...p.children]; }
+  let [cx, cy, z] = COVER ? [540, 935, 1.05] : (CV || CVB) ? CVCAM : camAt(t);
+  if (!COVER && !CVB) for (const [h0, amp] of [[MEET, 7], [STRIKE(), 11], [BH8(), 8], [SHK(4), 5], [GAR(), 5], [CUT(), 10], [ROAR(), 5], [GHT(), 10]]) { const u = (t - h0) / 0.55; if (u >= 0 && u < 1) { cx += Math.sin(t * 83) * amp * (1 - u); cy += Math.cos(t * 71) * amp * (1 - u); } }
+  const sun = ease(seg(t, B(7) - 0.3, B(7) + 2.0));
+  updateGL(t, cx, cy, z, sun);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); crocEyes(t);
+  // a puff of dust where a soldier falls
+  for (const s of SOL) if (t >= s.dieT && t < s.dieT + 0.5) { const [x, y] = solPos(s, s.dieT), [sx, sy, k] = PJ(x, y, 4), u = (t - s.dieT) / 0.5;
+    g.fillStyle = `rgba(${s.a === "K" ? "150,70,40" : "110,90,60"},${0.4 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, (4 + 12 * u) * k, (4 + 12 * u) * k * SQ, 0, 0, 7); g.fill(); }
+  // dust kicked up along the fighting line (thicker right after each hit)
+  if (!COVER) { const w = warAmt(t), hit = Math.max(0, 1 - Math.abs(t - HIT_GADA() - 0.3) / 1.2, 1 - Math.abs(t - PUSH() - 0.3) / 1.2), m = Math.max(0, 1 - Math.abs(t - MEET - 0.2) / 0.9);
+    if (w + hit + m > 0.05) for (let i = 0; i < 26; i++) { const [a, b, c, d] = ARW[i]; const xx = 260 + a * 560 + Math.sin(t * 0.3 + d * 6) * 30, yy = (KF0() + advK(t) + PF0() - advP(t)) / 2 + front(xx, t) + retreat(t) * 0.5 + (b - 0.5) * 50;
+      const [sx, sy, k] = PJ(xx, yy, 10 + ((t * 9 + c * 40) % 40)), r = (40 + c * 50 + 60 * hit) * k, al = (0.1 * w + 0.32 * hit + 0.22 * m) * (0.6 + 0.4 * Math.sin(t * 1.3 + i));
+      if (al <= 0.01) continue; const gr = g.createRadialGradient(sx, sy, 0, sx, sy, r); gr.addColorStop(0, `rgba(205,172,124,${al})`); gr.addColorStop(1, "rgba(205,172,124,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill(); } }
+  // heroes: ground light (stepped sun discs, squashed by the tilt) + token floating over the chariot
+  const labs = [];
+  if (CV || (CVB && (Q.get("cvt") !== "2" || Q.has("ol")))) armyOutline(t); spot(t);
+  for (const h of HEROES) { const dT = h.dieT ? h.dieT() : 1e9; const [x, y] = h.at(Math.min(t, dT + 0.2)); const dead = t >= dT;
+    const lit = dead ? 0 : (h.show(t - 0.3) + h.show(t) + h.show(t + 0.3)) / 3, rr = ROSTER(t) * (h.ros ? 1 : 0); if (!h.ros && !(dead && t < dT + 2.5) && !(h.show(t - 0.6) || h.show(t) || h.show(t + 0.6))) continue;
+    if (lit > 0) { const [gx, gy, gk] = PJ(x, y, 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "K" ? "255,128,96" : "110,240,220", lit * (h.id === "bhishma" ? 1 : 0.9), 0, t, h.big); g.restore(); }
+    const [sx, sy, k] = PJ(x, y, 16);
+    g.save(); if (dead || (h.faint && h.faint(t))) { g.globalAlpha = 0.55; g.filter = "grayscale(1)"; } g.translate(sx, sy); g.scale(k, k); token(0, 0, h, t); g.restore();
+    const beat = h.show(t) || (dead && t < dT + 2.5) ? 1 : 0;
+    if (beat || rr > 0) labs.push([sx, sy, h, dead, Math.max(beat, rr), !beat]); }
+  arrows(t);
+  if (!CV) { const HB = id => HEROES.find(h => h.id === id).at(t); ring(...HB("bhishma"), t, WD(0, 4), "255,230,170", 2); ring(...HB("bhima"), t, WD(1, 10), "200,255,245", 2); ring(...HB("satyaki"), t, WD(1, 13), "200,255,245", 2);
+    ring(...HB("bhima"), t, BH8(), "255,236,170", 3); ring(...HB("iravan"), t, SHK(4), "200,255,245", 2); ring(...HB("duryo"), t, ALB(), "255,150,120", 2); ring(...HB("ghat"), t, ROAR(), "200,255,245", 3);
+    for (const sd of [-1, 1]) { const w = wingPt(sd, STRIKE()); ring(w[0], w[1] - 30, t, STRIKE(), "240,205,150", 2); } }
+  elephants(t); craneGlow(t);
+  if (!COVER) { const f = Math.max(0, 1 - (t - HIT_GADA()) / 0.35); if (t >= HIT_GADA() && f > 0) { g.fillStyle = `rgba(255,190,110,${0.3 * f})`; g.fillRect(0, 0, 1080, 1920); } }
+  if (sun > 0) { g.fillStyle = `rgba(255,120,40,${0.12 * sun})`; g.fillRect(0, 0, 1080, 1920); }
+  const vg = g.createRadialGradient(540, 940, 420, 540, 940, 1150); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.62)"); g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
+  srcSand(t); for (const [x, y, h, dead, a, small] of labs) label(x, y, h.nm, ARMY[h.a].ui, h.lab, dead, a, small);
+  const tk = COVER ? 1 : clamp((t - WD(0, 7)) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), tp = COVER ? 1 : clamp((t - B(1) - 0.1) / 0.25) * clamp((E(1) + 0.5 - t) / 0.4), ta = Math.max(tp, tk);
+  if (ta > 0) { const A = PJ(540, 335 + advK(t) - MST * (1 - mk(t)), 20), P = PJ(540, 1300 - advP(t) + MST * (1 - mk(t)), 20);
+    armyTag(A[0], A[1], "कौरव सेना", "सागर व्यूह", ARMY.K.ui, tk); armyTag(P[0], P[1], "पांडव सेना", "श्रृंगाटक व्यूह", ARMY.P.ui, tp); }
+  hud(TR);
+}
+function hud(t) {
+  const i = Math.max(0, TL.paras.findIndex((p, k) => t < (TL.paras[k + 1]?.start ?? 1e9))); const bi = COVER ? 0 : i;
+  document.getElementById("title").textContent = COVER ? TITLES[0] : TITLES[bi];
+  PROG.forEach((b, k) => b.classList.toggle("on", k <= bi));
+  const m = Math.round(lerp(6 * 60, 18 * 60 + 40, clamp(t / (window.DURATION || 50)))); document.getElementById("clk").textContent = String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  const [lk, lp] = losses(t), yv = 0;
+  document.getElementById("nk").textContent = fmtIN(2061500 - lk - yv); document.getElementById("np").textContent = fmtIN(1315800 - lp + yv);
+  const pop = yv ? clamp(1 - (t - E(4) - 1.6) / 0.5) : 0; for (const id of ["pk", "pp"]) document.getElementById(id).style.opacity = pop;
+  // subtitle: the spoken sentence, current word gold
+  const P = TL.paras[i]; let html = ""; if (!COVER && P && t < P.end + 0.6) { const ws = P.text.split(/\s+/), st = P.words; let cur = -1; for (let k = 0; k < st.length; k++) if (t >= st[k]) cur = k; if (t > P.end + 0.1) cur = -1;
+    html = ws.map((w, k) => k === cur ? `<span class="w">${w}</span>` : w).join(" "); }
+  document.getElementById("sub").innerHTML = html; }
+
+window.render = render;
+if (false) { document.getElementById("cvl1").textContent = "24 लाख कौरव"; document.getElementById("cvl2").textContent = "एक साथ टूट पड़े!";
+  document.getElementById("cvb").innerHTML = "<b>कौरव</b> &nbsp;11 अक्षौहिणी &nbsp;·&nbsp; <i>पांडव</i> &nbsp;7 अक्षौहिणी"; document.querySelector("#cv .red").textContent = "भीष्म का पहला धावा ⚔️"; }
+window.READY = Promise.all([READY_TL, document.fonts.ready, document.fonts.load('800 27px "Baloo 2"')]).then(() => { buildGround(); buildGL(); assignDeaths(); if (CV) for (const s of SOL) s.dieT = 1e9; setupHeroes(); render(0); });
+if (!navigator.webdriver) READY.then(() => { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; loop(); });
+</script>
+</body></html>
