@@ -366,6 +366,11 @@ function buildGL() {
   // the plain beyond the painted map, out to the horizon (it melts into the haze)
   const far = new THREE.Mesh(new THREE.PlaneGeometry(80000, 80000), new THREE.MeshStandardMaterial({ color: PAL === "b" ? "#ab9474" : "#b48a58", roughness: 1 }));
   far.rotation.x = -Math.PI / 2; far.position.set(500, -1.5, 600); SC.add(far);
+  // the plain carries the same painted sand (a mirrored, seamless tile of a bare corner of the map), so low shots past the map's edge don't show a flat grey band
+  { const tc = document.createElement("canvas"); tc.width = tc.height = 1200; const tb = tc.getContext("2d");
+    for (const [fx, fy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { tb.save(); tb.translate(fx > 0 ? 0 : 1200, fy > 0 ? 0 : 1200); tb.scale(fx, fy); tb.drawImage(GR, 3200, 2500, 600, 600, 0, 0, 600, 600); tb.restore(); }
+    const ft = new THREE.CanvasTexture(tc); ft.colorSpace = THREE.SRGBColorSpace; ft.wrapS = ft.wrapT = THREE.RepeatWrapping; ft.repeat.set(80000 / 1200, 80000 / 1200); ft.anisotropy = 8;
+    far.material.map = ft; far.material.color.set("#ffffff"); far.material.needsUpdate = true; }
   const M4 = new THREE.Matrix4(), Qr = new THREE.Quaternion(), Er = new THREE.Euler(), Cc = new THREE.Color();
   const rock = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ roughness: 0.95, flatShading: true }), 2400);
   for (let i = 0; i < 2400; i++) { let x, y; do { x = GX0 + rnd() * GW; y = GY0 + rnd() * GH; } while (Math.abs(x - riverX(y)) < 66 && rnd() < 0.9);
