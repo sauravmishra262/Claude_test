@@ -77,6 +77,31 @@ function plateBreak(t, at) {   // the ₹100 plate with what is really inside it
   L.forEach(([s, x, y], i) => { const k = seg(t, at[i], at[i] + 0.5); if (k <= 0) return; c.save(); c.globalAlpha = k; slate(x - 105, y - 34, 210, 50); c.restore(); chalkText(s, x, y + 2, 26, i ? "#f4f2ea" : "#ffd86a", k, "center"); });
 }
 
+
+// ---------------------------------------------------------------- YouTube thumbnails (?thumb=a|b|c, rendered with --stills 1): custom scenes, English text
+const TCSS = `#thumbtxt .pill{position:absolute;left:22px;top:18px;padding:3px 16px 0;border-radius:8px;color:#3a0e06;font:800 22px 'Baloo 2';background:linear-gradient(#fff1b0,#f2b23a 60%,#c98a1c);box-shadow:0 3px 0 #5a2a08}
+#thumbtxt .w{position:absolute;color:#fff;font:800 60px/1 'Baloo 2';-webkit-text-stroke:11px #140a06;paint-order:stroke fill;white-space:nowrap}
+#thumbtxt .y{position:absolute;color:#ffd23a;font:800 88px/1 'Baloo 2';-webkit-text-stroke:13px #7a0e04;paint-order:stroke fill;white-space:nowrap}
+#thumbtxt .r{position:absolute;padding:4px 18px 0;background:#d8141c;border:5px solid #fff;border-radius:10px;color:#fff;font:800 46px/1.1 'Baloo 2';box-shadow:0 6px 16px rgba(0,0,0,.5);white-space:nowrap}`;
+const THUMBS = {
+  a: { css: TCSS, art: (lt, t) => {   // split: bored Kamla at ₹50 below | queue at her ₹100 stall up the trek
+      c.save(); c.beginPath(); c.rect(0, 0, 478, H); c.clip(); c.translate(-240, 0); lane(0.5, "day", 5); c.restore();
+      c.save(); c.beginPath(); c.rect(0, 0, 478, H); c.clip(); who("kamla", 250, 700, 165, { face: "sad", pose: "chin", look: 0.3 }); c.restore();
+      c.save(); c.beginPath(); c.rect(482, 0, 478, H); c.clip(); trail(0.5, "fog", { seed: 6 }); stall(820, 500, 0.9, 0.5, { price: "", roof: "#8a8a92", bowls: 1, person: () => who("kamla", 810, 470, 88, { face: "laugh", pose: "hold", look: -0.5 }) });
+        who("oldP", 575, 700, 150, { face: "wow", look: 0.8 }); who("pilgrimW", 680, 706, 140, { face: "smile", look: 0.8 }); c.restore();
+      c.fillStyle = "#ffd23a"; c.fillRect(477, 0, 6, H);
+      board(240, 178, 170, 62, "₹50", "#f6efe0", "#2a1208", 52); board(720, 178, 190, 62, "₹100", "#ffe24a", "#a8160c", 54); },
+    html: `<div class="pill">PAHADON WALI MAGGI</div><div class="w" style="left:0;right:0;top:62px;text-align:center">SAME MAGGI</div><div class="r" style="left:50%;transform:translateX(-50%) rotate(-2deg);top:452px">WHY DOUBLE?</div>` },
+  b: { css: TCSS, art: (lt, t) => {   // a ₹13 packet becomes a ₹100 plate
+      trail(0.5, "day", { seed: 3 }); c.beginPath(); c.rect(440, 430, 540, 26); ol("#8a5a32", 3); c.fillStyle = "#6a4426"; c.fillRect(440, 456, 540, 90);
+      packet(560, 330, 2.6); bowl(770, 430, 5.0, 1.2); board(560, 190, 150, 58, "₹13", "#f6efe0", "#2a1208", 48); board(770, 170, 190, 64, "₹100", "#ffe24a", "#a8160c", 56);
+      c.save(); c.strokeStyle = "#fff"; c.lineWidth = 9; c.lineCap = "round"; c.beginPath(); c.moveTo(625, 300); c.lineTo(680, 300); c.moveTo(662, 284); c.lineTo(682, 300); c.lineTo(662, 316); c.stroke(); c.restore(); },
+    html: `<div class="pill">PAHADON WALI MAGGI</div><div class="w" style="left:26px;top:80px">₹13 PACKET</div><div class="y" style="left:26px;top:150px">₹100</div><div class="w" style="left:26px;top:246px">PLATE?</div>` },
+  c: { css: TCSS, art: (lt, t) => {   // Kamla laughing at her upper stall with a big queue: the season's result
+      trail(0.5, "sun", { seed: 7 }); stall(690, 470, 1.25, 0.5, { price: "₹100", roof: "#8a8a92", bowls: 1, person: () => who("kamla", 680, 500, 140, { face: "laugh", pose: "open", look: -0.2 }) });
+      for (let i = 0; i < 3; i++) who(PIL[i], 360 - i * 110, 560 + i * 4, 130, { face: ["laugh", "wow", "smile"][i], look: 0.8, pose: i === 1 ? "hold" : "idle" }); },
+    html: `<div class="pill">PAHADON WALI MAGGI</div><div class="y" style="left:26px;top:60px">₹6.75 LAKH</div><div class="r" style="left:26px;top:162px;transform:rotate(-2deg)">FROM ONE MAGGI STALL</div>` },
+};
 const SHOTS = () => [
   [0, { art: (lt, t) => hookArt(lt, t, false), zoom: [1.0, 1.04] }],
   [B(1), { art: (lt, t) => { upperStall(t, "fog", { x: 650, bench: false }); who("pilgrim", 330, 490, 118, { face: "angry", pose: "point", look: 1 }); who("pilgrimW", 180, 494, 110, { face: "sad", pose: "hold", look: 0.8 }); }, zoom: [1.0, 1.06], fx: 0.6 }],
@@ -170,6 +195,7 @@ const SHOTS = () => [
 ];
 start({
   VO: "voiceover/maggi-yatra/maggi-yatra",
+  THUMBS,
   EN: "voiceover/maggi-yatra/en-lines.txt", TAG: "Fictional story · estimated numbers", CHAP: "Chapter",
   PLACES: [{ n: "Kedarnath", st: "Uttarakhand", lo: 79.07, la: 30.73 }],
   HOOK: { tag: "PAHADON WALI MAGGI", l1: "₹50 DOWN, ₹100 UP", l2: "LOOT OR MATHS? 🤔", until: 6.1 },

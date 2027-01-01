@@ -93,6 +93,41 @@ function split2(fnL, fnR) { c.save(); c.beginPath(); c.rect(0, 0, 478, H); c.cli
 function darkBoard() { c.fillStyle = "#3a4a44"; c.fillRect(0, 0, W, H); }
 const duo = (o1 = {}, o2 = {}, x1 = 380, x2 = 580, y = 500, s = 116) => { who("aman", x1, y, s, Object.assign({ face: "smile", pose: "idle", look: 0.8 }, o1)); who("rohit", x2, y, s, Object.assign({ face: "smile", pose: "idle", look: -0.8 }, o2)); };
 
+
+// ---------------------------------------------------------------- YouTube thumbnails (?thumb=a|b|c, rendered with --stills 1): custom scenes, English text
+const TCSS = `#thumbtxt .pill{position:absolute;left:22px;top:18px;padding:3px 16px 0;border-radius:8px;color:#3a0e06;font:800 22px 'Baloo 2';background:linear-gradient(#fff1b0,#f2b23a 60%,#c98a1c);box-shadow:0 3px 0 #5a2a08}
+#thumbtxt .w{position:absolute;color:#fff;font:800 58px/1 'Baloo 2';-webkit-text-stroke:11px #140a06;paint-order:stroke fill;white-space:nowrap}
+#thumbtxt .y{position:absolute;color:#ffd23a;font:800 84px/1 'Baloo 2';-webkit-text-stroke:13px #7a0e04;paint-order:stroke fill;white-space:nowrap}
+#thumbtxt .r{position:absolute;padding:4px 18px 0;background:#d8141c;border:5px solid #fff;border-radius:10px;color:#fff;font:800 44px/1.1 'Baloo 2';box-shadow:0 6px 16px rgba(0,0,0,.5);white-space:nowrap}`;
+const THUMBS = {
+  a: { css: TCSS, art: (lt, t) => {   // empty café on a foggy day, Aman shocked at the bank balance, Rohit worried
+      cafe(0.5, "fog", { menu: false, wx: 380, ww: 560 }); table(300, 560, 1.2, 0.5);
+      let h = null; who("aman", 560, 700, 165, { face: "shock", pose: "hold", look: 0.2, hands: x => h = x }); phone((h[0][0] + h[1][0]) / 2, h[0][1] + 40, 1.5, "₹1,50,000", "#d8262e");
+      who("rohit", 820, 706, 150, { face: "sad", pose: "idle", look: -0.8 }); },
+    html: `<div class="pill">PAHADON WALI MAGGI</div><div class="y" style="left:22px;top:60px">₹12 LAKH</div><div class="w" style="left:22px;top:150px">→ ₹1.5 LAKH</div><div class="r" style="left:22px;top:230px;transform:rotate(-2deg)">IN 7 MONTHS</div>` },
+  b: { css: TCSS, art: (lt, t) => {   // split: office job | Maggi café by the lake
+      c.save(); c.beginPath(); c.rect(0, 0, 478, H); c.clip(); c.translate(-240, 0); office(0.5); who("aman", 480, 700, 160, { face: "sad", pose: "read", look: 0.2 }); c.restore();
+      c.save(); c.beginPath(); c.rect(482, 0, 478, H); c.clip(); c.translate(240, 0); lake(0.5, "day"); who("aman", 400, 700, 150, { face: "laugh", pose: "open", look: 0.6 }); who("rohit", 590, 706, 150, { face: "laugh", pose: "hold", look: -0.6 }); c.restore();
+      c.fillStyle = "#ffd23a"; c.fillRect(477, 0, 6, H);
+      board(240, 178, 200, 60, "₹70,000 JOB", "#f6efe0", "#2a1208", 36); board(720, 178, 220, 60, "MAGGI CAFÉ", "#ffe24a", "#a8160c", 38); },
+    html: `<div class="pill">PAHADON WALI MAGGI</div><div class="w" style="left:0;right:0;top:62px;text-align:center">QUIT THE JOB</div><div class="r" style="left:50%;transform:translateX(-50%) rotate(-2deg);top:452px">GOOD IDEA?</div>` },
+  c: { css: TCSS, art: (lt, t) => {   // the break-even board: needed 35 a day, 20 came; Aman worried
+      cafe(0.5, "rain", { menu: false, wx: 60, ww: 420 }); slate(500, 90, 420, 330);
+      chalkText("CUSTOMERS / DAY", 710, 140, 30, "#ffd86a", 1, "center"); chalkText("Needed", 540, 230, 34, "#f4f2ea", 1); chalkText("35", 880, 230, 50, "#8aea7a", 1, "right"); chalkText("Came", 540, 320, 34, "#f4f2ea", 1); chalkText("20", 880, 320, 50, "#ff9a8a", 1, "right"); chalkCircle(855, 305, 48, 36, 1, "#ff7a6a");
+      who("aman", 300, 700, 160, { face: "sad", pose: "chin", look: 0.6 }); },
+    html: `<div class="pill">PAHADON WALI MAGGI</div><div class="w" style="left:22px;top:60px">MAGGI CAFÉ</div><div class="r" style="left:22px;top:130px;transform:rotate(-2deg)">₹10 LAKH LOSS?</div>` },
+  d: { css: TCSS, art: (lt, t) => {   // like C: every customer left ₹125, yet ₹10 lakh gone; snowy night, Rohit puzzled
+      cafe(0.5, "snow", { menu: false, wx: 60, ww: 420 }); slate(500, 90, 420, 330);
+      chalkText("EVERY CUSTOMER", 710, 140, 30, "#ffd86a", 1, "center"); chalkText("Profit", 540, 230, 34, "#f4f2ea", 1); chalkText("+₹125", 880, 230, 50, "#8aea7a", 1, "right"); chalkText("Bank", 540, 320, 34, "#f4f2ea", 1); chalkText("−₹10 lakh", 880, 320, 42, "#ff9a8a", 1, "right"); chalkCircle(800, 306, 92, 34, 1, "#ff7a6a");
+      who("rohit", 300, 730, 160, { face: "wow", pose: "chin", look: 0.6 }); },
+    html: `<div class="pill">PAHADON WALI MAGGI</div><div class="w" style="left:22px;top:60px">PROFIT ON</div><div class="w" style="left:22px;top:118px">EVERY PLATE</div><div class="r" style="left:22px;top:186px;transform:rotate(-2deg)">STILL ₹10 LAKH LOSS?</div>` },
+  e: { css: TCSS, art: (lt, t) => {   // like C: the monthly cost board, rent the biggest line; Aman shocked
+      cafe(0.5, "day", { menu: false, wx: 60, ww: 420 }); slate(500, 90, 420, 330);
+      chalkText("EVERY MONTH", 710, 140, 30, "#ffd86a", 1, "center"); chalkText("Rent", 540, 225, 34, "#f4f2ea", 1); chalkText("₹80,000", 880, 225, 44, "#ff9a8a", 1, "right"); chalkCircle(800, 210, 90, 34, 1, "#ff7a6a");
+      chalkText("Total", 540, 310, 34, "#f4f2ea", 1); chalkText("₹1,30,000", 880, 310, 44, "#ffd86a", 1, "right"); chalkText("Maggi plate ₹150", 710, 390, 28, "#8aea7a", 1, "center");
+      who("aman", 300, 700, 160, { face: "shock", pose: "point", look: 0.8 }); },
+    html: `<div class="pill">PAHADON WALI MAGGI</div><div class="w" style="left:22px;top:60px">MAGGI CAFÉ</div><div class="r" style="left:22px;top:130px;transform:rotate(-2deg)">₹1.3 LAKH A MONTH?</div>` },
+};
 const SHOTS = () => [
   [0, { art: (lt, t) => { cafe(t, "fog", { dark: 1 }); table(520, 510, 1.1, t, { bowl: 1, steam: 0 }); who("aman", 360, 512, 96, { face: "sad", pose: "chin", look: 0.6 }); who("rohit", 690, 512, 96, { face: "sad", pose: "idle", look: -0.8 }); }, zoom: [1.0, 1.05] }],
   [B(1), { art: (lt, t) => { lake(t, "day"); duo({ face: "laugh", pose: "open" }, { face: "laugh", pose: "point" }); }, zoom: [1.0, 1.06] }],
@@ -166,9 +201,9 @@ const SHOTS = () => [
         { txt: "Monthly margin", val: "₹1,12,500", at: WD(69, "बारह") }, { txt: "− costs (new rent)", val: "₹1,05,000", at: WD(69, "पाँच"), col: "#ff9a8a" },
         { txt: "= every month", val: "+₹7,500", at: WD(70, "साढ़े"), rule: 1, col: "#8aea7a", big: 1, circle: 1 }], { rowH: 48 }); }, zoom: [1.0, 1.03] }],
   [B(71), { art: (lt, t) => { darkBoard(); duo({ face: "laugh", pose: "open" }, { face: "laugh", pose: "open" }, 130, 830, 500, 100);
-      costBoard(t, 260, 40, 440, 380, "All of year 2", [{ txt: "Profit", val: "≈ ₹8,85,000", at: WD(71, "पौने"), col: "#8aea7a", big: 1 }, { txt: "Each friend gets", val: "≈ ₹4,40,000", at: WD(72, "साढ़े"), col: "#ffd86a", big: 1, circle: 1, ccol: "#ffd86a" }], { rowH: 70 }); }, zoom: [1.0, 1.03] }],
+      costBoard(t, 260, 40, 440, 380, "All of year 2", [{ txt: "Profit", val: "≈ ₹8,85,000", at: WD(71, "पौने"), col: "#8aea7a", big: 1 }, { txt: "Each friend gets", at: WD(72, "साढ़े") - 0.6, col: "#ffd86a", big: 1 }, { txt: "", val: "≈ ₹4,50,000", at: WD(72, "साढ़े"), col: "#ffd86a", big: 1, circle: 1, ccol: "#ffd86a" }], { rowH: 66 }); }, zoom: [1.0, 1.03] }],
   [B(73), { art: (lt, t) => { split2(() => { office(t); who("aman", 480, 500, 110, { face: "calm", pose: "read" }); }, () => { cafe(t, "day", { menu: false }); who("aman", 480, 500, 110, { face: "smile", pose: "open" }); });
-      slate(60, 50, 360, 86); chalkText("Job ₹8,40,000", 240, 106, 32, "#f4f2ea", seg(t, WD(73, "साढ़े"), WD(73, "साढ़े") + 0.6), "center"); slate(540, 50, 360, 86); chalkText("Café ₹4,40,000", 720, 106, 32, "#ffd86a", seg(t, B(74), B(74) + 0.6), "center"); }, zoom: [1.0, 1.03] }],
+      slate(60, 50, 360, 86); chalkText("Job ₹8,50,000", 240, 106, 32, "#f4f2ea", seg(t, WD(73, "साढ़े"), WD(73, "साढ़े") + 0.6), "center"); slate(540, 50, 360, 86); chalkText("Café ₹4,50,000", 720, 106, 32, "#ffd86a", seg(t, B(74), B(74) + 0.6), "center"); }, zoom: [1.0, 1.03] }],
   [B(75), { art: (lt, t) => { lake(t, "sun"); duo({ face: "laugh", pose: "idle" }, { face: "laugh", pose: "bless" }, 400, 560); if (t > B(76)) setCard(CARDAT(t, B(76) + 0.4, "Now", "A café that runs all year")); else setCard(CARDAT(t, WD(75, "वापस"), "Year 1's ₹10 lakh loss", "almost recovered in year 2")); }, zoom: [1.0, 1.05] }],
   [B(77), { art: (lt, t) => { darkBoard(); who("aman", 140, 500, 110, { face: "talk", pose: "point", look: 0.8 }); slate(300, 40, 640, 420); chalkText("Before opening a café: 3 questions", 620, 90, 30, "#ffd86a", seg(lt, 0.2, 1.0), "center");
       [[78, "1. How many months do customers come?"], [79, "2. How many customers a day to break even?"], [80, "3. How many months of cash do you have?"]].forEach(([i, s], k) => chalkText(s, 340, 180 + k * 80, 28, "#f4f2ea", seg(t, B(i), B(i) + 0.9))); }, zoom: [1.0, 1.03] }],
@@ -177,6 +212,7 @@ const SHOTS = () => [
 ];
 start({
   VO: "voiceover/maggi-cafe/maggi-cafe",
+  THUMBS,
   EN: "voiceover/maggi-cafe/en-lines.txt", TAG: "Fictional story · estimated numbers", CHAP: "Chapter",
   PLACES: [{ n: "Delhi", st: "", lo: 77.21, la: 28.61 }, { n: "Nainital", st: "Uttarakhand", lo: 79.46, la: 29.38 }],
   HOOK: { tag: "PAHADON WALI MAGGI", l1: "QUIT THE JOB, OPENED A MAGGI CAFÉ", l2: "₹10 LAKH OF ₹12 LAKH GONE 😳", until: 8.0 },
