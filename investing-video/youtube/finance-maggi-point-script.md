@@ -1,4 +1,4 @@
-# पहाड़ों वाली मैगी का पूरा बिज़नेस: long video script (16:9, about 6 min, Hindi)
+# पहाड़ों वाली मैगी का पूरा बिज़नेस: long video script (16:9, about 7 min, Hindi)
 
 This is a Business Story long video built from the Maggi stall short, with the same hero (Raju), road and tunnel. It adds the whole money model: the cost of one plate, the fixed costs, the break-even number, the loss, the cart, and the honest season ledger.
 
@@ -10,7 +10,7 @@ This is a Business Story long video built from the Maggi stall short, with the s
 ```
 Hindi storyteller, natural normal speaking pace like a TV documentary, brief pause only at the end of each sentence, clear on numbers.
 ```
-The script has about 950 words, which is about 6 minutes at your mango-video pace (151 words a minute). Record the 4 parts as 4 files.
+The script has about 1,110 words, which is about 7 minutes at your mango-video pace (151 words a minute). Record the 4 parts as 4 files.
 
 ---
 
