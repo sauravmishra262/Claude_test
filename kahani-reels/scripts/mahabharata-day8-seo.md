@@ -56,9 +56,39 @@ Mahabharata war, Day 8: Arjuna's little-known son Iravan takes a serpent form, a
 #Mahabharat #महाभारत #Iravan #Alambusha #Kurukshetra #Shorts
 ```
 
+## Version 3: Krishna focus
+Thumbnail 3: `out/thumbnails/myth-maha-day8-3d-cover-c.png` ("कल कृष्ण तोड़ेंगे / अपनी ही प्रतिज्ञा?" + "शस्त्र न उठाने का वचन 😳", gold ring on Arjuna's chariot marked "सारथी कृष्ण"; same page + `&cvt=4`)
+
+### Title 3
+```
+महाभारत · आठवाँ दिन | कल कृष्ण तोड़ेंगे अपनी ही प्रतिज्ञा! शस्त्र न उठाने का वचन क्यों टूटेगा? 😳 #shorts
+```
+
+### Description 3
+```
+कृष्ण ने वचन दिया था कि इस युद्ध में वे शस्त्र नहीं उठाएँगे, सिर्फ़ अर्जुन के सारथी रहेंगे। पर आठवें दिन के बाद, वही वचन टूटने वाला है! 😳
+
+🚩 आठवें दिन कृष्ण अर्जुन के रथ पर सारथी थे, और मैदान में हुआ यह सब:
+🌊 भीष्म का सागर व्यूह vs पांडवों का श्रृंगाटक व्यूह (दो सींग: भीम और सात्यकि)
+💥 भीम ने एक हमले में दुर्योधन के 8 भाई गिराए
+🏹 अर्जुन के बेटे इरावान ने शकुनि के 5 भाई मारे
+🐍🦅 इरावान नाग बने, राक्षस अलंबुष गरुड़, और इरावान वीरगति को प्राप्त
+👹 घटोत्कच की गर्जना, दुर्योधन की सेना पर हमला
+💔 बेटे की मौत की खबर से अर्जुन टूट गए
+
+और कल, भीष्म के सामने, कृष्ण अपनी ही प्रतिज्ञा तोड़ने वाले हैं। क्यों? जवाब दिन 9 में 👇
+आपके हिसाब से कृष्ण ने वचन क्यों तोड़ा? कमेंट में लिखिए!
+📖 स्रोत: महाभारत, भीष्म पर्व (दिन 8) · नक्शे पर व्यूह के आकार कलात्मक प्रस्तुति हैं।
+👉 Follow करें, दिन 9 अगले पार्ट में!
+
+Mahabharata war, Day 8: Krishna had vowed not to take up arms in the war and to serve only as Arjuna's charioteer. On Day 8 Bhima fells eight of Duryodhana's brothers, Arjuna's son Iravan is killed by the rakshasa Alambusha, and Arjuna is heartbroken. Tomorrow, facing Bhishma, Krishna will break his own vow. Source: Bhishma Parva.
+
+#महाभारत #Mahabharata #Krishna #कृष्ण #MahabharataDay8 #Kurukshetra #Shorts
+```
+
 ## Tags (comma-separated)
 ```
-mahabharata day 8, mahabharat aathva din, महाभारत आठवाँ दिन, sagara vyuha, सागर व्यूह, shringataka vyuha, श्रृंगाटक व्यूह, bhishma, bhima kills duryodhana brothers, भीम, iravan, इरावान, arjuna son iravan, alambusha, अलंबुष, naga vs garuda, shakuni brothers, ghatotkacha, घटोत्कच, arjuna grief, krishna pratigya, kurukshetra war day 8, bhishma parva, mahabharat story hindi, mahabharat shorts
+mahabharata day 8, mahabharat aathva din, महाभारत आठवाँ दिन, sagara vyuha, सागर व्यूह, shringataka vyuha, श्रृंगाटक व्यूह, bhishma, bhima kills duryodhana brothers, भीम, iravan, इरावान, arjuna son iravan, alambusha, अलंबुष, naga vs garuda, shakuni brothers, ghatotkacha, घटोत्कच, arjuna grief, krishna pratigya, kurukshetra war day 8, bhishma parva, mahabharat story hindi, mahabharat shorts, krishna pratigya, कृष्ण की प्रतिज्ञा, krishna vow, krishna sarathi, कृष्ण सारथी
 ```
 
 ## Pinned comment

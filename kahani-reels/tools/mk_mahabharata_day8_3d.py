@@ -302,7 +302,13 @@ function bhimaMace(t) { if (CV || CVB) return; bvInit(); const Bh = HEROES.find(
       for (const [r, lw] of [[20 + 110 * easeOut(u), 7], [10 + 70 * easeOut(u), 3]]) { g.strokeStyle = `rgba(255,226,150,${1 - u})`; g.lineWidth = lw * k; g.beginPath(); g.ellipse(sx, sy, r * k, r * k * SQ, 0, 0, 7); g.stroke(); } g.restore(); }
     for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; puff(P[0] + Math.cos(a) * (30 + 30 * gfr(i + T)), P[1] + Math.sin(a) * 24, t - T - gfr(i * 2.9 + T) * 0.15, 1.2, 30, "215,180,130", 0.45); } }
   const dk = ease(seg(t, BH0() - 0.2, BH0() + 0.2)) * (1 - ease(seg(t, E(3) + 0.2, E(3) + 0.7))); if (dk > 0) { const S = Bh.at(t), [gx, gy, gk] = PJ(S[0], S[1], 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, "255,214,120", dk * 0.9, 0, t, 0.95 + 0.1 * Math.sin(t * 11)); g.restore(); } }
-function craneGlow(t) { t_ = t; if (Q.has("noov")) return; bhishma8(t); bhimaMace(t); if (!CV && !CVB) { hornImpacts(t, MEET, 0.85); hornImpacts(t, STRIKE(), 0.7); } tipLines(t); naga8(t); ghat8(t); if (CV || CVB) return;
+function krCover(t) { const A = HEROES.find(h => h.id === "arjuna").at(t), [ax, ay, ak] = PJ(A[0], A[1], 2); g.save(); g.translate(ax, ay); g.scale(ak * 1.25, ak * 1.25 * SQ); g.rotate(0.3);
+  const gr = g.createRadialGradient(0, 0, 20, 0, 0, 190); gr.addColorStop(0, "rgba(255,220,120,.55)"); gr.addColorStop(1, "rgba(255,200,80,0)"); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 190, 0, 7); g.fill();
+  const P = new Path2D(); for (const r of [120, 82]) { P.moveTo(r, 0); P.arc(0, 0, r, 0, Math.PI * 2); } for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; P.moveTo(Math.cos(a) * 88, Math.sin(a) * 88); P.lineTo(Math.cos(a) * 114, Math.sin(a) * 114); }
+  for (const [lw, col, bl] of [[16, "rgba(255,190,60,.35)", 24], [7, "rgba(255,214,90,.95)", 12], [2.6, "#fff6d0", 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw; g.stroke(P); } g.restore();
+  g.save(); g.font = '800 40px "Baloo 2"'; g.textAlign = "left"; g.textBaseline = "middle"; const tx = ax + 150 * ak, ty = ay - 10, w = g.measureText("सारथी कृष्ण").width;
+  g.fillStyle = "rgba(20,10,4,.85)"; g.beginPath(); g.roundRect(tx - 14, ty - 30, w + 28, 60, 12); g.fill(); g.strokeStyle = "#ffd23a"; g.lineWidth = 3; g.stroke(); g.fillStyle = "#ffe08a"; g.fillText("सारथी कृष्ण", tx, ty + 2); g.restore(); }
+function craneGlow(t) { t_ = t; if (CVB && Q.get("cvt") === "4") krCover(t); if (Q.has("noov")) return; bhishma8(t); bhimaMace(t); if (!CV && !CVB) { hornImpacts(t, MEET, 0.85); hornImpacts(t, STRIKE(), 0.7); } tipLines(t); naga8(t); ghat8(t); if (CV || CVB) return;
   const H = id => HEROES.find(h => h.id === id), at = (id, tt) => H(id).at(tt ?? t);
   brothers(t, "bhima", 8, BRO, B(3) - 0.1, E(3) + 0.9, "दुर्योधन के भाई", 440, "#ffd23a"); flash(BH8(), "255,220,150", 0.2);
   brothers(t, "iravan", 5, SHK, B(4) - 0.1, E(4) + 0.8, "शकुनि के भाई", 440, "#aef7ea");
@@ -340,6 +346,6 @@ R("<b>कौरव</b> &nbsp;क्रौंच व्यूह &nbsp;·&nbsp; <
 i = s.index('<script>{ const T = { 3: ['); j = s.index("</script>", i) + len("</script>")
 s = s[:i] + s[j:]
 s = s.replace("(दिन 7)", "(दिन 8)")
-s = s.replace("</body>", '<script>{ const T = { 3: ["अर्जुन का बेटा नाग,", "राक्षस बना गरुड़!", "इरावान vs अलंबुष 😳"] }[new URLSearchParams(location.search).get("cvt")]; if (T) addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = T[0]; document.getElementById("cvl2").textContent = T[1]; document.querySelector("#cv .red").textContent = T[2]; }); }</script></body>', 1)
+s = s.replace("</body>", '<script>{ const T = { 3: ["अर्जुन का बेटा नाग,", "राक्षस बना गरुड़!", "इरावान vs अलंबुष 😳"], 4: ["कल कृष्ण तोड़ेंगे", "अपनी ही प्रतिज्ञा?", "शस्त्र न उठाने का वचन 😳"] }[new URLSearchParams(location.search).get("cvt")]; if (T) addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = T[0]; document.getElementById("cvl2").textContent = T[1]; document.querySelector("#cv .red").textContent = T[2]; }); }</script></body>', 1)
 open("mahabharata-day8-3d.html", "w").write(s)
 print("ok")
