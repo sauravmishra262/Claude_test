@@ -447,10 +447,10 @@ function PJ(x, y, h = 0) { _V.set(x, h, y).project(CAM); const sx = (_V.x + 1) *
 function clipAt(t) { if (t >= T.CUT) return null;
   const C = [[0, B(1) - 0.1, 0, T.COL - 0.4, [540, 860], 0.9, 1.3, 0.16, 0.06], [B(1) - 0.1, B(2) - 0.15, B(1), B(9) - 1, "yudhiN", 1.9, 1.36, 0.2, 0.34],
     [B(2) - 0.15, B(3) - 0.15, WF(2, "मिटा"), T.M700, "kam", 1.5, 0.78, 0.18, 0.28], [B(3) - 0.15, B(4) - 0.15, WF(3, "डटा"), T.SHIELD + 2, "dhrishta", 2.3, 0.86, -0.15, -0.05],
-    [B(4) - 0.15, B(5) - 0.15, WF(4, "गिराया"), T.SATHIT, "bhishma", 1.9, 0.84, 0.25, 0.1], [B(5) - 0.15, B(6) - 0.15, WF(5, "अँधेरा"), T.DARK, "arjuna", 1.3, 1.1, -0.2, -0.05],
+    [B(4) - 0.15, B(5) - 0.15, WF(4, "गिराया"), T.SATHIT, "bhishma", 1.9, 0.84, 0.25, 0.1], [B(5) - 0.15, B(6) - 0.15, WF(5, "अँधेरा"), T.DARK, ["arjuna", 0, -190], 1.5, 1.1, YS, YS * 1.12],
     [B(6) - 0.15, T.CUT, B(6), T.WING + 3, [540, 880], 0.76, 0.68, 0.04, -0.04]];
   for (const c of C) if (t < c[1]) return c; return C[C.length - 1]; }
-const SLOWS = () => [T.COL, T.WING, T.ROAR, T.ACUT, T.DIV + 1.0, T.DIV + 3.2, T.GHIT, T.METCUT, T.BCUT, T.M700, T.M2000, T.SATHIT];
+const SLOWS = () => [B(91) + 0.35, T.COL, T.WING, T.ROAR, T.ACUT, T.DIV + 1.0, T.DIV + 3.2, T.GHIT, T.METCUT, T.BCUT, T.M700, T.M2000, T.SATHIT];
 function slowT(st) { let o = 0; for (const t0 of SLOWS()) { const w = 0.45, x = (st - t0) / w; o += -0.68 * w * x * Math.exp(-x * x); } return st + o; }
 function storyT(t) { const c = clipAt(t); if (c) return slowT(c[3] + (t - c[2])); return slowT(t); }
 
@@ -499,7 +499,7 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(T.AIM, ["satyaki", 0, -60], 2.1, 1.1, 0.35), K(T.SATHIT, ["bhishma"], 2.1, 0.9, 0.2), K(T.BOLT + 1.6, ["bhishma"], 1.2, 0.78, 0.1), K(E(82), [1500, 420], 1.0, 0.7, 0), K(B(83) + 0.5, ["kam"], 1.9, 0.86, 0.15), K(E(83), ["kam"], 1.8, 0.84, 0.1),
     // Abhimanyu, then Arjuna darkens the sky
     K(B(84) + 0.5, ["al"], 1.8, 0.86, -0.2), K(T.A500, ["al", 0, -40], 1.6, 0.9, -0.25), K(T.BOWCUT, ["abhi"], 2.4, 0.9, -0.15), K(E(86), ["al"], 1.8, 0.86, -0.1), K(B(87) + 0.4, [110, 770], 1.4, 0.8, 0), K(B(88) + 0.5, ["arjuna"], 1.6, 0.84, 0.15),
-    K(B(89) + 0.5, [230, 760], 1.0, 0.72, 0.05), K(E(90), ["arjuna", 0, -60], 1.35, 0.8, 0), K(T.DARK - 0.5, ["arjuna", 0, -80], 1.1, 1.2, 0.2), K(E(91), ["arjuna", 0, -60], 1.2, 1.15, 0.1), K(B(92) + 0.5, ["arjuna"], 1.9, 0.86, -0.1), K(E(93), ["arjuna"], 1.6, 0.7, 0),
+    K(B(89) + 0.5, [230, 760], 1.0, 0.72, 0.05), K(E(90), ["arjuna", 0, -60], 1.35, 0.8, 0), K(B(91) + 0.3, ["arjuna", 0, -90], 2.0, 1.14, YS), K(T.DARK - 0.4, ["arjuna", 0, -190], 1.55, 1.1, YS * 1.12), K(E(91), ["arjuna", 0, -220], 1.35, 1.02, YS * 1.08), K(B(92) + 0.5, ["arjuna"], 1.9, 0.86, -0.1), K(E(93), ["arjuna"], 1.6, 0.7, 0),
     K(B(94) + 0.5, [540, 800], 0.8, 0.66, 0), K(E(94), [540, 760], 0.8, 0.66, 0), K(T.WCON, ["arjuna", 0, 30], 1.5, 1.3, 0.2), K(E(95), ["arjuna", 0, 30], 1.6, 1.32, 0.25),
     // sunset, back to camp, the end
     K(B(96) + 0.5, ["bhishma", 0, 30], 1.6, 0.84, 0.1), K(B(97) + 0.5, [540, 820], 1.2, 1.42, 0.35), K(T.STOP, ["bhishma", 0, 60], 1.5, 1.36, 0.2), K(B(99) + 0.5, [540, 1500], 1.05, 1.2, 0.1), K(E(99), [540, 1800], 1.2, 1.25, 0.05),
@@ -771,9 +771,35 @@ function lastFx(st, t) { const H = id => HB[id].at(st);
   for (const [s, t0, T1, c] of AVT) { const p = (st - t0) / (T1 - t0), [tx, ty] = solPos(s, T1);
     if (p > 0 && p < 1) { const x0 = Ar[0] + (c - 0.5) * 30, y0 = Ar[1] - 10; streak(x0, y0, tx, ty, p, 260, "rgba(120,255,235,.3)", 8); streak(x0, y0, tx, ty, p, 260, "rgba(240,255,252,.98)", 2.6); }
     else if (p >= 1 && st - T1 < 0.4) { const u = (st - T1) / 0.4, [sx, sy, k] = PJ(tx, ty, 6); g.fillStyle = `rgba(200,255,245,${0.55 * (1 - u)})`; g.beginPath(); g.arc(sx, sy, (3 + 9 * u) * k, 0, 7); g.fill(); } }
-  { const k = bump(st, T.DARK - 1.2, T.DARK, E(91) + 0.5, E(91) + 1.4); if (k > 0) for (let i = 0; i < 160; i++) { const Q = ARW[i], p = (st * (0.9 + Q[2] * 0.5) + Q[3]) % 1, x0 = Ar[0] + (Q[0] - 0.5) * 100, tx = Ar[0] + (Q[1] - 0.2) * 900 - 200, ty = Ar[1] - 200 - Q[4] * 450;
-      streak(x0, Ar[1], tx, ty, p, 420 + Q[4] * 200, `rgba(235,250,255,${0.75 * k})`, 1.6); } }
+  skyStorm(st, Ar);
   ring(Ar[0], Ar[1], st, T.WCON, "255,240,200", 3, 320); ring(Ar[0], Ar[1], st, T.WCON + 0.5, "200,255,245", 2, 260); }
+// Arjuna fills the sky with arrows (Bhishma Parva: "the sky was covered with his arrows and darkness fell"):
+// waves of heavy arcs rise from his chariot, a canopy forms, its shadow sweeps over the Kauravas, and every arrow
+// comes down inside the Kaurava ranks and stays stuck in the ground. Own seeded random, so nothing else in the page shifts.
+let SKY = null; const YS = +(Q.get("ys") || 0.85);
+function skyInit() { let a = 90210; const r = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const Ar = HB.arjuna.at(T.DARK0), W = [B(91) + 0.05, B(91) + 0.85, B(91) + 1.65, T.DARK - 0.45, T.DARK + 0.35];
+  const K = SOL.filter(q => q.a === "K" && !q.hero && (p => p[1] < Ar[1] - 40 && Math.hypot(p[0] - Ar[0], p[1] - Ar[1]) < 760)(solPos0(q, T.DARK)));
+  SKY = []; for (let w = 0; w < W.length; w++) for (let i = 0; i < 380; i++) { const q = K[(r() * K.length) | 0], t0 = W[w] + r() * 0.4, dur = 1.55 + r() * 0.5, [tx, ty] = solPos0(q, t0 + dur);
+    SKY.push({ x0: Ar[0] + (r() - 0.5) * 26, y0: Ar[1] - 6 + (r() - 0.5) * 14, tx: tx + (r() - 0.5) * 8, ty: ty + (r() - 0.5) * 8, t0, t1: t0 + dur, arc: 170 + r() * 130, gold: i < 10, lean: (r() - 0.5) * 6 }); } }
+function skyStorm(st, Ar) { if (st < B(91) - 0.2 || st > E(93) + 1.5) return; if (!SKY) skyInit();
+  const fade = 1 - ease(seg(st, E(93), E(93) + 1.5));
+  // the canopy's shadow on the ground: a dark band that grows from Arjuna's lines over the Kaurava army
+  const sh = ease(seg(st, B(91) + 0.6, T.DARK + 0.3)) * (1 - ease(seg(st, E(91) + 0.6, E(92) + 0.5)));
+  if (sh > 0) { const [sx, sy, k] = PJ(Ar[0], Ar[1] - 330, 0), R = 620 * k * (0.35 + 0.65 * sh), gr = g.createRadialGradient(sx, sy, R * 0.15, sx, sy, R);
+    gr.addColorStop(0, `rgba(8,10,18,${0.5 * sh})`); gr.addColorStop(0.7, `rgba(8,10,18,${0.32 * sh})`); gr.addColorStop(1, "rgba(8,10,18,0)");
+    g.save(); g.translate(sx, sy); g.scale(1.25, SQ); g.translate(-sx, -sy); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, R, 0, 7); g.fill(); g.restore(); }
+  g.lineCap = "round";
+  for (const a of SKY) { const p = (st - a.t0) / (a.t1 - a.t0);
+    if (p >= 1) { if (fade <= 0) continue; const [bx, by, k] = PJ(a.tx, a.ty, 0), [hx, hy] = PJ(a.tx + a.lean, a.ty + 3, 13);
+      g.strokeStyle = `rgba(40,30,22,${0.85 * fade})`; g.lineWidth = 1.3 * k; g.beginPath(); g.moveTo(bx, by); g.lineTo(hx, hy); g.stroke();
+      if (st - a.t1 < 0.35) { const u = (st - a.t1) / 0.35; g.fillStyle = `rgba(215,185,140,${0.5 * (1 - u)})`; g.beginPath(); g.arc(bx, by, (2 + 7 * u) * k, 0, 7); g.fill(); } continue; }
+    if (p <= 0) continue;
+    if (a.gold) { gstreak(a.x0, a.y0, a.tx, a.ty, p, a.arc, "255,214,110", 2.2); continue; }
+    const q = Math.max(0, p - 0.06), A = PJ(lerp(a.x0, a.tx, q), lerp(a.y0, a.ty, q), 8 + Math.sin(q * Math.PI) * a.arc), C = PJ(lerp(a.x0, a.tx, p), lerp(a.y0, a.ty, p), 8 + Math.sin(p * Math.PI) * a.arc);
+    const up = p < 0.5 ? 1 - p * 2 : 0;   // rising arrows still catch the sun, then turn to dark shafts against the sky
+    g.strokeStyle = `rgba(${Math.round(30 + 200 * up)},${Math.round(26 + 190 * up)},${Math.round(22 + 160 * up)},.92)`; g.lineWidth = Math.max(1.4, 3 * C[2]);
+    g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(C[0], C[1]); g.stroke(); } }
 // the gold crane drawn on the empty ground at night (Yudhishthira recalls the formation); the gold Garuda over the Kauravas at the end
 function krauncha(st) { const k = ease(seg(st, T.KRAUNCH, T.KRAUNCH + 2.6)), al = 1 - ease(seg(st, E(16) + 0.2, E(17) + 0.5)); if (k <= 0 || al <= 0) return;
   const P = new Path2D(); CRN.forEach(([x, y], i) => { const [sx, sy] = PJ(540 + x * CS, CCY + y * CS, 4); i ? P.lineTo(sx, sy) : P.moveTo(sx, sy); }); P.closePath();
