@@ -107,3 +107,60 @@ Disclaimer: This video is for education and storytelling. The armies, formations
 ```
 दूसरे दिन का असली नायक कौन? 👇 भीम (कलिंग से अकेले लड़े) या अर्जुन (आसमान ढक दिया)? पहला दिन भी चैनल पर है।
 ```
+
+---
+
+# Krishna-focused version (title, description, thumbnail K)
+
+Every Krishna moment here is in the script and the Bhishma Parva: Yudhishthira goes to Krishna at night and Krishna consoles him; Arjuna asks Krishna to drive at Bhishma and Krishna turns the white-horse chariot; Krishna's Panchajanya and, at the day's end, Krishna and Arjuna blow their conches; Bhishma tells Drona that Arjuna with Krishna cannot be beaten today.
+
+## Title
+```
+भीष्म ने क्यों कहा: कृष्ण के साथ अर्जुन को आज कोई नहीं जीत सकता? | महाभारत दूसरा दिन
+```
+```
+Why Bhishma Said No One Can Beat Arjuna With Krishna | Mahabharata War Day 2
+```
+
+## Description (Hindi + English)
+```
+दूसरे दिन की शाम, खुद भीष्म पितामह ने द्रोण से कहा: "कृष्ण के साथ अर्जुन को आज कोई नहीं जीत सकता।" ऐसा क्या हुआ था उस दिन?
+
+पिछली रात युधिष्ठिर टूट चुके थे और वन जाने की बात कर रहे थे। तब कृष्ण मुस्कुराए और उन्हें याद दिलाया कि उनके भाई महान धनुर्धर हैं, धृष्टद्युम्न द्रोण की मृत्यु का कारण बनेंगे और शिखंडी भीष्म की। अगले दिन अर्जुन ने कहा, "मेरा रथ पितामह के सामने ले चलिए", और कृष्ण ने सफ़ेद घोड़ों वाला रथ सीधे भीष्म की ओर मोड़ दिया। ध्वज पर बैठे हनुमान गरजे, पाँच महारथियों ने एक साथ 214 बाण छोड़े, और अर्जुन ने सब बीच हवा में काट दिए।
+
+देखिए कुरुक्षेत्र युद्ध का पूरा दूसरा दिन: क्रौंचारुण व्यूह, भीष्म बनाम अर्जुन, द्रोण के सामने पैदल डटे धृष्टद्युम्न, कलिंग सेना के बीच अकेले भीम, और वो शाम जब कृष्ण और अर्जुन के शंख जीत के साथ गूँजे।
+
+आपके हिसाब से कृष्ण का सबसे बड़ा साथ किस पल में दिखा? कमेंट में लिखिए।
+
+अध्याय (Chapters):
+0:00 दूसरा दिन | Day 2
+0:35 रात: युधिष्ठिर और कृष्ण | Yudhishthira and Krishna
+1:08 क्रौंचारुण व्यूह | The Krauncharuna formation
+1:54 कौरवों का जवाब | The Kaurava answer
+2:22 शंखनाद और टक्कर | Conches and the clash
+2:44 भीष्म का हमला | Bhishma attacks
+3:01 कृष्ण ने मोड़ा रथ: अकेले अर्जुन | Krishna turns the chariot
+3:52 द्रोण बनाम धृष्टद्युम्न | Drona vs Dhrishtadyumna
+4:32 कलिंग की सेना | The Kalinga army
+5:08 अकेले भीम | Bhima alone
+7:00 भीष्म का रथ भागा | Bhishma's chariot bolts
+7:37 अभिमन्यु और अर्जुन | Abhimanyu and Arjuna
+8:34 सूर्यास्त: भीष्म के शब्द | Sunset: Bhishma's words
+
+हर दिन की कहानी, दिन 1 से दिन 18 तक। अगला भाग: दिन 3, गरुड़ व्यूह।
+
+On the evening of Day 2, Bhishma himself told Drona: "Today no one can defeat Arjuna while Krishna is with him." The night before, a broken Yudhishthira had gone to Krishna, and Krishna smiled and gave him hope. The next day Krishna drove the white-horse chariot straight at Bhishma, Arjuna cut 214 arrows from five great warriors in mid-air, and by sunset the conches of Krishna and Arjuna sounded the Pandavas' first victory. The full story of Day 2 of the Kurukshetra war, from the Bhishma Parva.
+
+स्रोत | Source: महाभारत (वेद व्यास), भीष्म पर्व | Mahabharata (Ved Vyasa), Bhishma Parva
+Disclaimer: यह वीडियो शिक्षा और कथा-वाचन के लिए है। सेनाओं, व्यूहों और अस्त्रों के दृश्य कलात्मक प्रस्तुति हैं। आवाज़ AI की मदद से बनी है। | For education and storytelling; the armies, formations and weapon effects are artistic visualizations. The voice was made with the help of AI.
+
+#महाभारत #श्रीकृष्ण #Mahabharata
+```
+
+## Extra tags for this version
+```
+श्रीकृष्ण, कृष्ण अर्जुन, कृष्ण और भीष्म, krishna arjuna, krishna mahabharata, bhishma arjuna
+```
+
+## Thumbnail
+`out/thumbnails/maha-day2-long-thumb-k.png` (Hindi) and `-k-en.png` (English): the Krishna–Arjuna chariot light facing Bhishma, "भीष्म ने ऐसा क्यों कहा?" under the header and the quote "कृष्ण के साथ अर्जुन अजेय".
