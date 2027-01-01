@@ -103,10 +103,11 @@ const HCOL = { K: "255,128,96", P: "110,240,220", L: "235,130,220" };
 const KALC = ["#c9c6c0", "#b5b2ac", "#d6d3cd", "#aaa7a1", "#c0bdb7"];   // elephants: grey, a little bigger
 const COL = s => s.kal ? KALC[s.v % 5] : s.kl ? ARMY.L.col[s.v % 5] : ARMY[s.a].col[s.v % 5];
 const STEP = 8.2, KX0 = -620, KX1 = 1700, KLX = 1220;
-const kFront = x => 600 + 0.3 * Math.max(0, Math.abs(x - 540) - 600), kBack = x => 330 + 0.22 * Math.max(0, Math.abs(x - 540) - 600);
+const kFront = x => 600 + 0.3 * Math.max(0, Math.abs(x - 540) - 600), kBack = x => 180 + 0.22 * Math.max(0, Math.abs(x - 540) - 600);
+// (deepened: the owner wants the Kauravas to look like they outnumber the Pandavas, 11 : 7)
 // the Kaurava array: one vast wall of regiments "from one horizon to the other"
 function inK(x, y) { if (x < KX0 || x > KX1) return false; const f = kFront(x), b = kBack(x); if (y < b || y > f) return false;
-  const u = ((x - KX0) % 232 + 232) % 232; if (u < 15) return false; const r = f - y; if ((r > 86 && r < 100) || (r > 196 && r < 208)) return false; return true; }
+  const u = ((x - KX0) % 232 + 232) % 232; if (u < 15) return false; const r = f - y; if ((r > 86 && r < 100) || (r > 196 && r < 208) || (r > 306 && r < 318) || (r > 416 && r < 428)) return false; return true; }
 // the Krauncharuna (flying crane): beak toward the Kauravas, Arjuna on the beak, Drupada at the head
 const CRN = (() => { const R = [[0, -340], [10, -262], [24, -246], [17, -214], [14, -122], [42, -96], [140, -142], [262, -192], [362, -214], [330, -172], [352, -150], [300, -122], [322, -96], [250, -72], [266, -46], [182, -30], [118, -8], [62, 22], [42, 92], [74, 172], [30, 150], [0, 192]];
   return [...R, ...R.slice(1, -1).reverse().map(([x, y]) => [-x, y])]; })();
@@ -120,7 +121,7 @@ const pFront = x => PFR[clamp((x + 260) >> 3, 0, 199)];
 const CL = (x, y) => [(x - 540) / CS, (y - CCY) / CS];   // world -> crane drawing coordinates
 const wingOf = (x, y) => { const [lx, ly] = CL(x, y); return Math.abs(lx) > 48 && ly < 30 ? Math.sign(lx) : 0; };
 const SOL = [];
-{ let r = 0; for (let y = 280; y < 1960; y += STEP * 0.87, r++) for (let x = KX0 - 100 + (r & 1 ? STEP / 2 : 0); x < KX1 + 100; x += STEP) {
+{ let r = 0; for (let y = 60; y < 1960; y += STEP * 0.87, r++) for (let x = KX0 - 100 + (r & 1 ? STEP / 2 : 0); x < KX1 + 100; x += STEP) {
     const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2;
     if (inK(xx, yy)) { const d = kFront(xx) - yy, kl = xx > KLX ? 1 : 0;
       SOL.push({ x: xx, y: yy, a: "K", grp: d < 90 ? 0 : d < 200 ? 1 : 2, front: clamp(1 - d / 150), dep: d, v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.02, um: rnd() < 0.012,
