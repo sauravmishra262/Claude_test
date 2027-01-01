@@ -123,12 +123,12 @@ const SOL = [];
 { let r = 0; for (let y = 280; y < 1960; y += STEP * 0.87, r++) for (let x = KX0 - 100 + (r & 1 ? STEP / 2 : 0); x < KX1 + 100; x += STEP) {
     const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2;
     if (inK(xx, yy)) { const d = kFront(xx) - yy, kl = xx > KLX ? 1 : 0;
-      SOL.push({ x: xx, y: yy, a: "K", grp: d < 90 ? 0 : d < 200 ? 1 : 2, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.02, um: rnd() < 0.012,
+      SOL.push({ x: xx, y: yy, a: "K", grp: d < 90 ? 0 : d < 200 ? 1 : 2, front: clamp(1 - d / 150), dep: d, v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.02, um: rnd() < 0.012,
         wing: !kl && xx < -60 ? -1 : 0, kl, kal: kl && rnd() < 0.13 ? 1 : 0, mix: Math.pow(rnd(), 0.7) }); }
     else if (inC(xx, yy)) { const d = yy - pFront(xx), [lx, ly] = CL(xx, yy), wg = wingOf(xx, yy);
       // elephants at the joints of the wings and along their far edges
       const el = wg && ((Math.abs(lx) < 118 && ly > -150 && ly < -55 && rnd() < 0.5) || (Math.abs(lx) >= 118 && d < 20 && rnd() < 0.75));
-      SOL.push({ x: xx, y: yy, a: "P", grp: d < 60 ? 0 : 1, front: clamp(1 - d / 150), v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.02, um: rnd() < 0.014,
+      SOL.push({ x: xx, y: yy, a: "P", grp: d < 60 ? 0 : 1, front: clamp(1 - d / 150), dep: d, v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.02, um: rnd() < 0.014,
         wing: wg, kal: el ? 1 : 0, ch: wg > 0 && lx > 262 ? 1 : 0, mix: Math.pow(rnd(), 0.7) }); } } }
 for (const s of SOL) s.md = rnd() * 2.2;
 SOL.sort((p, q) => p.y - q.y);
@@ -164,6 +164,7 @@ function campOf(s) { if (s.camp) return s.camp; const K = s.a !== "P", i0 = K ? 
 // each soldier walks from his fire to his place: Pandavas before sunrise, Kauravas after Duryodhana's words
 function formK(s, st) { const t0 = s.a === "P" ? T.PF0 : T.KF0; if (st < t0) return 0; const c = campOf(s); if (s.fd === undefined) s.fd = Math.hypot(c[0] - s.x, c[1] - s.y);
   const md = s.hero ? 0.9 : s.md; return ease(seg(st, t0 + md, t0 + md + 1.4 + s.fd / (s.a === "P" ? 250 : 210))); }
+const gfr = v => { const q = Math.sin(v) * 43758.5453; return q - Math.floor(q); };
 function solPos0(s, st) { let x = s.x, y = s.y; const K = s.a !== "P";
   if (!K) { if (s.wing) { const k = wingK(st); [x, y] = rot(x, y, 540 + s.wing * 100, 1375, -s.wing * WA * k); y -= WUP * k; }
     y += -PADV * mk(st) + 40 * retreat(st); }
@@ -178,6 +179,12 @@ function solPos0(s, st) { let x = s.x, y = s.y; const K = s.a !== "P";
     x += Math.sin(s.y * 0.004 + st * 0.4) * 4 * ml; y += sg * ml * (hv * (9 + 16 * s.front) + (1 - s.front) * (14 + 22 * Math.pow(s.mix, 1.3))); }
   const wd = wear(st); if (wd > 0 && !s.hero && !s.kl) { const sg = K ? 1 : -1, n1 = Math.sin(s.x * 0.011 + 1.3) * Math.cos(s.y * 0.017 + s.x * 0.003), n2 = Math.sin(s.y * 0.009 - s.x * 0.007 + 2.1), n3 = Math.sin(s.x * 0.004 + 0.7), fr2 = 0.55 + 0.45 * s.front;
     x += wd * fr2 * (34 * n1 + 22 * (s.mix - 0.5)); y += wd * fr2 * (28 * n2 + 18 * (((s.ph * 1.7) % 1) - 0.5)) + sg * wd * (0.3 + s.front) * (20 + 36 * Math.max(0, n3)); }
+  // owner: "army at the back, what are they doing standing?" -> the rear closes up behind the front, and regiment by regiment it
+  // marches forward in waves (advance, hold, fall back to let the next one in), each block as one mass, with small side steps
+  if (w > 0 && !s.hero && !s.kl && !s.rush && (s.dep || 0) > 70) { const sg = K ? 1 : -1, dp = clamp((s.dep - 70) / 230), cx = Math.floor(s.x / 130), cy = Math.floor(s.y / 100),
+      h1 = gfr(cx * 12.9898 + cy * 78.233), h2 = gfr(cx * 39.34 + cy * 11.13 + 3.1), per = 13 + 5 * h2, u = ((st + h1 * per) % per) / per,
+      sv = u < 0.3 ? ease(u / 0.3) : u < 0.55 ? 1 : u < 0.8 ? 1 - ease((u - 0.55) / 0.25) : 0;
+    y += sg * w * dp * (42 + (50 + 45 * h1) * sv); x += w * dp * 26 * (h2 - 0.5) * Math.sin(st * 0.37 + h1 * 6.283); }
   // Bhishma and Drona's thousands push toward Arjuna on the left
   if (K && !s.hero && !s.kl && s.x < 560) { const p = bump(st, T.BD, T.BD + 3, T.RET - 0.5, T.RET + 1); if (p > 0) { y += 55 * p * (1 - s.front * 0.4); x -= 40 * p * clamp((s.x - 150) / 400); } }
   // the warriors who rush Arjuna's chariot, and fall round it
@@ -440,7 +447,7 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(T.R0 + 0.6, ["bhishma", 0, 20], 1.7, 0.86, 0.22), K(E(29), ["bhishma", 0, 20], 1.8, 0.88, 0.3), K(E(30), ["bhishma", 0, 30], 1.6, 0.84, 0.15), K(E(31), ["bhishma", 0, 20], 1.75, 0.86, 0.25),
     // Arjuna alone against five
     K(B(32) + 0.5, ["arjuna"], 2.2, 0.84, -0.15), K(T.ARJT + 0.5, ["arjuna"], 2.0, 0.88, -0.25), K(T.ROAR, ["arjuna", -30, -40], 1.55, 1.02, -0.1), K(T.ROAR + 1.6, ["duel", 0, -40], 1.25, 0.8, 0),
-    K(B(34) + 0.3, ["duel", 0, -60], 1.35, 0.8, 0.08), K(E(35), ["duel", 0, -70], 1.3, 0.8, -0.05), K(T.ACUT - 0.3, ["duel", 40, -20], 1.6, 0.86, 0.05), K(E(36), ["duel", 0, -60], 1.4, 0.82, 0.1),
+    K(B(34) + 0.3, ["duel", 0, -60], 1.55, 0.82, 0.08), K(E(35), ["duel", 0, -70], 1.5, 0.82, -0.05), K(T.ACUT - 0.3, ["duel", 40, -20], 1.8, 0.88, 0.05), K(E(36), ["duel", 0, -60], 1.6, 0.84, 0.1),
     K(B(37) + 0.5, ["duel"], 2.1, 1.2, 0.35), K(E(38), ["duel"], 2.3, 1.25, 0.5), K(B(39) + 0.5, ["duel"], 1.6, 1.38, 0.3), K(E(39), ["duel"], 1.5, 1.36, 0.18),
     // Drona and Dhrishtadyumna
     K(B(40) + 0.6, ["ddd"], 1.7, 0.84, -0.2), K(E(41), ["ddd"], 1.9, 0.86, -0.3), K(B(42) + 0.5, ["ddd"], 2.1, 1.15, -0.35), K(E(42), ["ddd"], 2.2, 1.1, -0.4), K(T.DDH, ["dhrishta"], 2.5, 0.88, -0.2),
@@ -465,12 +472,16 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(B(100) + 0.5, ["yudhiN"], 1.9, 1.36, 0.2), K(E(100), ["yudhiN"], 2.0, 1.34, 0.1), K(B(101) + 0.3, [540, 1500], 0.9, 1.0, 0), K(T.GAR - 0.3, [540, 300], 0.78, 0.36, 0), K(E(103), [540, 300], 0.76, 0.34, 0),
     K(B(104) + 0.5, [540, 1100], 0.8, 0.62, 0), K(1e4, [540, 1100], 0.8, 0.62, 0)]; }
 let CK = null;
+// owner: "little bit of zoom on the confrontation" -> a push-in of 20-35% round each clash, easing back out after
+const ZPS = () => ZPS.c || (ZPS.c = [[T.COL, 0.2], [T.R0 + 0.5, 0.25], [T.ROAR, 0.25], [T.A70, 0.3], [T.A25, 0.25], [T.A50, 0.3], [T.A9, 0.25], [T.A60, 0.3], [T.ACUT, 0.35], [T.ABED, 0.3],
+  [T.DUEL + 0.5, 0.3], [T.DIV + 1, 0.3], [T.DDH, 0.3], [T.MACEX, 0.35], [T.SHIELD, 0.3], [T.B9, 0.3], [T.CLASH, 0.25], [T.GTHROW + 0.5, 0.3], [T.METCUT, 0.35], [T.TOM1, 0.3],
+  [T.BCUT, 0.35], [T.ECUT, 0.3], [T.SEVEN, 0.3], [T.M700, 0.3], [T.M2000, 0.25], [T.SHCUT, 0.3], [T.SATHIT, 0.35], [T.A500, 0.3], [T.BOWCUT, 0.3], [T.HUG, 0.25]].filter(v => isFinite(v[0])));
 function camAt(t, st) { if (Q.get("topcam")) return [540, 1100, 0.45, 0.2, 0]; if (Q.get("cam")) return Q.get("cam").split(",").map(Number); if (Q.get("camf")) { const v = Q.get("camf").split(","), f = focus([v[0], +v[1], +v[2]], st); return [f[0], f[1], +v[3], +v[4], +v[5]]; }
   const c = clipAt(t);
   if (c) { const u = seg(t, c[0], c[1]), f = focus(typeof c[4] === "string" ? [c[4]] : c[4], st); return [f[0], f[1] + 20, c[5] * (1 + 0.06 * u), c[6], lerp(c[7], c[8], u)]; }
-  if (!CK) CK = camKeys(); const K = CK; let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const a = K[i - 1], b = K[i], k = ease(seg(t, a[0], b[0]));
+  if (!CK) CK = camKeys(); let zp = 1; for (const [h, a] of ZPS()) zp *= 1 + a * bump(t, h - 0.9, h + 0.1, h + 1.6, h + 3.2); const K = CK; let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const a = K[i - 1], b = K[i], k = ease(seg(t, a[0], b[0]));
   const fa = focus(a[1], st), fb = focus(b[1], st); let yw0 = a[4], yw1 = b[4]; if (Math.abs(yw1 - yw0) > Math.PI) yw1 += yw1 < yw0 ? 2 * Math.PI : -2 * Math.PI;
-  return [lerp(fa[0], fb[0], k), lerp(fa[1], fb[1], k), Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), k)), lerp(a[3], b[3], k), lerp(yw0, yw1, k)]; }
+  return [lerp(fa[0], fb[0], k), lerp(fa[1], fb[1], k), zp * Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), k)), lerp(a[3], b[3], k), lerp(yw0, yw1, k)]; }
 
 // ---------- overlay drawing helpers ----------
 const ARW = Array.from({ length: 160 }, () => [rnd(), rnd(), rnd(), rnd(), rnd()]);
@@ -532,13 +543,12 @@ function sunFx(st, cam) { const L = tod(st); if (L.h > 400) return; const hn = M
   g.restore(); gr = g.createRadialGradient(sx, sy, 0, sx, sy, 60); gr.addColorStop(0, `rgba(255,250,230,${k})`); gr.addColorStop(0.5, `rgba(255,230,170,${0.9 * k})`); gr.addColorStop(1, `rgba(255,200,120,0)`); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, 60, 0, 7); g.fill(); }
 
 // ---------- effects on the battlefield (story time) ----------
-const gfr = v => { const q = Math.sin(v) * 43758.5453; return q - Math.floor(q); };
 // soldiers bucketed by home x (for volleys that must land inside an army)
 let BK = null; function buckets() { if (BK) return BK; BK = { K: [], P: [] }; for (const s of SOL) { if (s.kl) continue; const b = clamp(Math.floor((s.x + 700) / 100), 0, 24); (BK[s.a][b] = BK[s.a][b] || []).push(s); } return BK; }
 const pick = (a, x, i, rear) => { const B0 = buckets()[a]; let b = clamp(Math.floor((x + 700) / 100), 0, 24); while (!B0[b] && b > 0) b--; const L = B0[b] || B0.find(v => v); const s = L[(i * 97 + 13) % L.length]; return s; };
 // rear archer divisions loose big arcing volleys deep into the other army, one side then the other
 const VOLS = () => { if (VOLS.c) return VOLS.c; const v = []; let i = 0;
-  for (let t = T.COL + 4.5; t < T.RET - 2; t += 5.6, i++) { const Q = ARW[(i * 7) % 160]; v.push({ t, a: i & 1 ? "P" : "K", x: 540 + (Q[0] - 0.5) * 900 }); } return (VOLS.c = v); };
+  for (let t = T.COL + 3.5; t < T.RET - 2; t += 3.2, i++) { const Q = ARW[(i * 7) % 160]; v.push({ t, a: i & 1 ? "P" : "K", x: 540 + (Q[0] - 0.5) * 900 }); } return (VOLS.c = v); };
 function volleysFx(st) { const FL = 1.7;
   for (const V of VOLS()) { const u0 = st - V.t; if (u0 < -0.1 || u0 > FL + 1.2) continue; const K = V.a === "K";
     for (let i = 0; i < 130; i++) { const Q = ARW[i], lag = Q[4] * 1.0, u = (u0 - lag) / FL; if (u <= 0 || u >= 1.5) continue;
