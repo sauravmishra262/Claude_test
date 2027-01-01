@@ -340,5 +340,6 @@ R("<b>कौरव</b> &nbsp;क्रौंच व्यूह &nbsp;·&nbsp; <
 i = s.index('<script>{ const T = { 3: ['); j = s.index("</script>", i) + len("</script>")
 s = s[:i] + s[j:]
 s = s.replace("(दिन 7)", "(दिन 8)")
+s = s.replace("</body>", '<script>{ const T = { 3: ["अर्जुन का बेटा नाग,", "राक्षस बना गरुड़!", "इरावान vs अलंबुष 😳"] }[new URLSearchParams(location.search).get("cvt")]; if (T) addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = T[0]; document.getElementById("cvl2").textContent = T[1]; document.querySelector("#cv .red").textContent = T[2]; }); }</script></body>', 1)
 open("mahabharata-day8-3d.html", "w").write(s)
 print("ok")

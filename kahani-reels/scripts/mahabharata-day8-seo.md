@@ -1,0 +1,69 @@
+# महाभारत · आठवाँ दिन: SEO copy-paste
+
+Video: `out/mahabharata-day8-3d.mp4`
+Thumbnail 1: `out/thumbnails/myth-maha-day8-3d-cover.png` ("एक हमला, / आठ भाई ढेर!" + "सागर vs श्रृंगाटक 😳")
+Thumbnail 2: `out/thumbnails/myth-maha-day8-3d-cover-b.png` ("अर्जुन का बेटा नाग, / राक्षस बना गरुड़!" + "इरावान vs अलंबुष 😳")
+
+## Title 1 (goes with thumbnail 1)
+```
+महाभारत · आठवाँ दिन | भीम ने एक हमले में गिराए दुर्योधन के 8 भाई! सागर vs श्रृंगाटक व्यूह 😳 #shorts
+```
+
+## Title 2 (goes with thumbnail 2)
+```
+महाभारत · आठवाँ दिन | अर्जुन का बेटा बना नाग, राक्षस बना गरुड़! इरावान की आख़िरी लड़ाई 😳 #shorts
+```
+
+## Description 1 (story)
+```
+महाभारत का आठवाँ दिन, और भीम ने एक ही हमले में दुर्योधन के आठ भाइयों को गिरा दिया! 😳
+
+भीष्म ने रचा सागर व्यूह, लहरों जैसी विशाल कौरव सेना। जवाब में पांडवों का श्रृंगाटक व्यूह, दो सींग, एक पर भीम, दूसरे पर सात्यकि।
+शंख गरजे, और दोनों सींग सागर में जा घुसे।
+अर्जुन के बेटे इरावान ने शकुनि के पाँच भाइयों को मार गिराया।
+तब दुर्योधन ने भेजा राक्षस अलंबुष। इरावान नाग बने, तो अलंबुष गरुड़ बन गया, और इरावान का सिर काट दिया।
+यह देख घटोत्कच गरजा, और दुर्योधन की सेना पर टूट पड़ा।
+बेटे की मौत की खबर सुनकर अर्जुन टूट गए।
+
+पर कल, कृष्ण अपनी ही प्रतिज्ञा तोड़ने वाले हैं। क्यों? 👇
+📖 स्रोत: महाभारत, भीष्म पर्व (दिन 8)
+👉 Follow करें, दिन 9 अगले पार्ट में!
+
+Day 8 of the Mahabharata war: Bhishma arrays the Kauravas in the Sagara (ocean) vyuha, and the Pandavas answer with the horned Shringataka vyuha, Bhima on one horn and Satyaki on the other. Bhima kills eight of Duryodhana's brothers, Arjuna's son Iravan kills Shakuni's brothers, and the rakshasa Alambusha takes the form of Garuda against Iravan's serpent form and kills him. Ghatotkacha roars into Duryodhana's division, and Arjuna grieves for his son. Source: Mahabharata, Bhishma Parva (day 8).
+
+#महाभारत #Mahabharata #MahabharataDay8 #Bhima #Iravan #Ghatotkacha #Kurukshetra #Shorts
+```
+
+## Description 2 (short, question first)
+```
+अर्जुन का बेटा नाग बना, तो राक्षस गरुड़ बन गया! कौन था अर्जुन का यह बेटा, जिसे बहुत कम लोग जानते हैं? 😳
+
+⚔️ कुरुक्षेत्र, युद्ध का आठवाँ दिन
+🌊 कौरव: सागर व्यूह, लहरों जैसी सेना (सेनापति भीष्म)
+🐂 पांडव: श्रृंगाटक व्यूह, दो सींग: भीम और सात्यकि
+💥 भीम ने एक हमले में दुर्योधन के 8 भाई गिराए
+🏹 इरावान ने शकुनि के 5 भाई मारे
+🐍🦅 इरावान नाग बने, अलंबुष गरुड़, और इरावान वीरगति को प्राप्त
+👹 घटोत्कच की गर्जना, दुर्योधन की सेना पर हमला
+💔 बेटे की मौत से अर्जुन टूट गए
+
+क्या आपने इरावान का नाम पहले कभी सुना था? कमेंट में बताइए 👇
+📖 स्रोत: महाभारत, भीष्म पर्व (दिन 8) · नक्शे पर व्यूह के आकार कलात्मक प्रस्तुति हैं।
+👉 18 दिन की पूरी सीरीज़ के लिए Follow करें!
+
+Mahabharata war, Day 8: Arjuna's little-known son Iravan takes a serpent form, and the rakshasa Alambusha answers as Garuda and kills him. Plus the Sagara (ocean) vyuha against the horned Shringataka vyuha, Bhima felling eight of Duryodhana's brothers and Ghatotkacha's charge. Source: Bhishma Parva.
+
+#Mahabharat #महाभारत #Iravan #Alambusha #Kurukshetra #Shorts
+```
+
+## Tags (comma-separated)
+```
+mahabharata day 8, mahabharat aathva din, महाभारत आठवाँ दिन, sagara vyuha, सागर व्यूह, shringataka vyuha, श्रृंगाटक व्यूह, bhishma, bhima kills duryodhana brothers, भीम, iravan, इरावान, arjuna son iravan, alambusha, अलंबुष, naga vs garuda, shakuni brothers, ghatotkacha, घटोत्कच, arjuna grief, krishna pratigya, kurukshetra war day 8, bhishma parva, mahabharat story hindi, mahabharat shorts
+```
+
+## Pinned comment
+```
+कल कृष्ण अपनी ही प्रतिज्ञा तोड़ने वाले हैं। कौन-सी प्रतिज्ञा? अंदाज़ा लगाइए 👇 जवाब दिन 9 में!
+```
+
+Fact check: every event above is in the script's fact check (`scripts/mahabharata-day8-copy-paste.md`); the formation shapes on the map are artistic.
