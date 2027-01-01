@@ -59,7 +59,7 @@ C = {
  "दूसरा साल: गर्मी (अप्रैल–जून)": "Year 2: summer (Apr–Jun)", "रोज़ औसतन": "Average a day", "110 ग्राहक": "110 customers", "− महीने का खर्च": "− monthly costs",
  "= हर महीने": "= every month", "3 महीने का मुनाफ़ा": "3-month profit", "बाक़ी 9 महीने": "The other 9 months", "लोकल 25 × ₹75": "Locals 25 × ₹75",
  "₹1,875/दिन": "₹1,875/day", "टूरिस्ट 15 × ₹125": "Tourists 15 × ₹125", "महीने की बचत": "Monthly margin", "− खर्च (नया किराया)": "− costs (new rent)",
- "पूरा दूसरा साल": "All of year 2", "मुनाफ़ा": "Profit", "हर दोस्त को": "Each friend gets", "नौकरी ₹8,40,000": "Job ₹8,50,000", "कैफ़े ₹4,40,000": "Café ₹4,40,000",
+ "पूरा दूसरा साल": "All of year 2", "मुनाफ़ा": "Profit", "हर दोस्त को": "Each friend gets", "नौकरी ₹8,40,000": "Job ₹8,50,000", "कैफ़े ₹4,40,000": "Café ₹4,50,000",
  "अब": "Now", "पूरे साल चलने वाला कैफ़े": "A café that runs all year", "पहले साल के ₹10 लाख": "Year 1's ₹10 lakh loss", "दूसरे साल में लगभग वापस": "almost recovered in year 2",
  "कैफ़े खोलने से पहले: 3 सवाल": "Before opening a café: 3 questions", "1. साल के कितने महीने ग्राहक आते हैं?": "1. How many months do customers come?",
  "2. रोज़ कितने ग्राहक चाहिए?": "2. How many customers a day to break even?", "3. कितने महीनों का पैसा हाथ में है?": "3. How many months of cash do you have?",
