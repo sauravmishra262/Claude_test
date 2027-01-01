@@ -909,8 +909,8 @@ function render(t) {
     g.fillStyle = `rgba(${s.a === "K" ? "150,70,40" : "110,90,60"},${0.4 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, (4 + 12 * u) * k, (4 + 12 * u) * k * SQ, 0, 0, 7); g.fill(); }
   if (!Q.get("tidy")) dustFx(st); campFx(st); glints(st); krauncha(st);
   const labs = [], nt = 1 - night(st);
-  if (Q.get("glow")) for (const gid of Q.get("glow").split(",")) { const [id, gsc] = gid.split(":"), h = HB[id]; if (!h) continue; const [x, y] = h.at(st), [gx, gy, gk] = PJ(x, y, 1);
-    g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "P" ? "120,245,225" : "255,196,120", h.a === "P" ? 1 : 1.65, st, 1.7 * (+gsc || 1)); g.restore(); }
+  if (Q.get("glow")) for (const gid of Q.get("glow").split(",")) { const [id, gsc, gbr] = gid.split(":"), h = HB[id]; if (!h) continue; const [x, y] = h.at(st), [gx, gy, gk] = PJ(x, y, 1);
+    g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "P" ? "120,245,225" : "255,196,120", (h.a === "P" ? 1 : 1.65) * (+gbr || 1), st, 1.7 * (+gsc || 1)); g.restore(); }
   const HF = Q.get("heroes") ? Q.get("heroes").split(",") : null;
   for (const h of HEROES) { if (!h.vis(st) || nt <= 0.02 || (Q.get("clean") === "2" && !HF) || (HF && !HF.includes(h.id))) continue; const dead = st >= h.dieT, [x, y] = h.at(Math.min(st, h.dieT + 0.3)); const grey = dead;
     if (dead && st > h.dieT + 4) continue;
