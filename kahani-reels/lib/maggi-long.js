@@ -255,7 +255,7 @@ function caption(t) {
   const y = [474, 420, 20].find(y => !hitsFace([230, y, 730, y + 44])) ?? 474; capEl.style.top = y + "px";
 }
 function overlays(t) {
-  tagEl.textContent = "कहानी काल्पनिक · आँकड़े अनुमान";
+  tagEl.textContent = CFG.TAG || "कहानी काल्पनिक · आँकड़े अनुमान";
   if (CARD) { cardEl.innerHTML = `<i>${CARD[0]}</i>${CARD[1]}`; const k = CARD[2] ?? 1; cardEl.style.opacity = k; cardEl.style.transform = `rotate(-1.5deg) scale(${(1.15 - 0.15 * easeOut(k)).toFixed(3)})`;
     const b = [16, 92, 16 + cardEl.offsetWidth, 92 + cardEl.offsetHeight]; cardEl.style.top = (hitsFace(b) ? 300 : 92) + "px"; } else cardEl.style.opacity = 0;
   if (STAMP) { const [txt, k, size] = STAMP; stampEl.textContent = txt; stampEl.style.fontSize = (size || 52) + "px"; stampEl.style.opacity = Math.min(1, k * 3);
@@ -263,7 +263,7 @@ function overlays(t) {
     const r = stampEl.getBoundingClientRect(), sr = stage.getBoundingClientRect(); let pos = [[480, 110], [480, 250], [250, 120], [710, 120]].find(([x, y]) => { const w = r.width / 2, h = r.height / 2; return !hitsFace([x - w, y - h, x + w, y + h]); }) || [480, 110];
     stampEl.style.left = pos[0] + "px"; stampEl.style.top = pos[1] + "px"; } else stampEl.style.opacity = 0;
   const ch = CFG.CHAPTERS.filter(([a]) => t >= a && t < a + 4.2).pop();
-  if (ch) { const k = Math.min(seg(t, ch[0], ch[0] + 0.4), 1 - seg(t, ch[0] + 3.7, ch[0] + 4.2)); chapEl.innerHTML = `<small>अध्याय ${CFG.CHAPTERS.indexOf(ch) + 1}</small>${ch[1]}`; chapEl.style.opacity = k; chapEl.style.transform = `translateY(${(1 - easeOut(k)) * -30}px) rotate(-1deg)`; } else chapEl.style.opacity = 0;
+  if (ch) { const k = Math.min(seg(t, ch[0], ch[0] + 0.4), 1 - seg(t, ch[0] + 3.7, ch[0] + 4.2)); chapEl.innerHTML = `<small>${CFG.CHAP || "अध्याय"} ${CFG.CHAPTERS.indexOf(ch) + 1}</small>${ch[1]}`; chapEl.style.opacity = k; chapEl.style.transform = `translateY(${(1 - easeOut(k)) * -30}px) rotate(-1deg)`; } else chapEl.style.opacity = 0;
   flashEl.style.opacity = Math.min(0.85, FLASH).toFixed(3);
 }
 const STAMPAT = (t, at, txt, size, dur = 99) => t >= at - 0.05 && t < at + dur ? [txt, seg(t, at - 0.05, at + 0.22), size] : null;
@@ -296,9 +296,16 @@ let READY = null;
 export function start(cfg) {
   CFG = cfg; PLACES = cfg.PLACES;
   hookEl.innerHTML = `<div class="ser">${cfg.HOOK.tag}</div><div class="tl">${cfg.HOOK.l1}</div><div class="tl2">${cfg.HOOK.l2}</div>`;
-  READY = Promise.all([buildMap(), fetch(cfg.VO + "-timeline.json").then(r => r.json()).then(d => {
+  let EN = null;
+  READY = Promise.all([buildMap(), (cfg.EN ? fetch(cfg.EN).then(r => r.text()).then(x => EN = x.split("\n")) : Promise.resolve()).then(() => fetch(cfg.VO + "-timeline.json")).then(r => r.json()).then(d => {
     TL = d; window.DURATION = Math.round((d.duration + (cfg.TAIL ?? 2.5)) * 10) / 10;
-    for (const p of d.paras) for (const s of p.subs) { const w = s.text.split(" "), tm = s.words; for (let i = 0; i < w.length; i += 3) SUBS.push({ words: w.slice(i, i + 3), times: tm.slice(i, i + 3) }); }
+    if (EN) d.paras.forEach((p, pi) => {   // English captions: one English line per voice paragraph, its words spread over the Hindi word times
+      const H = p.subs.flatMap(s => s.words), w = (EN[pi] || "").trim().split(/\s+/).filter(Boolean), n = w.length, m = H.length;
+      const at = k => { const f = k * m / n, i = Math.floor(f), a = H[Math.min(i, m - 1)], b = i + 1 < m ? H[i + 1] : p.end; return a + (f - i) * (b - a); };
+      let cur = [];
+      w.forEach((x, k) => { cur.push(k); if (cur.length === 3 || /[,.?!:;]$/.test(x) && cur.length >= 2 || k === n - 1 || (/[,.?!:;]$/.test(x) && cur.length === 1 && k + 1 < n && /[,.?!:;]$/.test(w[k + 1]))) { SUBS.push({ words: cur.map(j => w[j]), times: cur.map(at) }); cur = []; } });
+    });
+    else for (const p of d.paras) for (const s of p.subs) { const w = s.text.split(" "), tm = s.words; for (let i = 0; i < w.length; i += 3) SUBS.push({ words: w.slice(i, i + 3), times: tm.slice(i, i + 3) }); }
     SUBS.forEach((s, i) => { s.start = s.times[0] - 0.05; s.end = i + 1 < SUBS.length ? Math.min(SUBS[i + 1].times[0] - 0.05, s.times[s.times.length - 1] + 0.9) : d.duration + 0.3; });
     CFG.CHAPTERS = cfg.CHAPTERS();
     SHOTS = cfg.SHOTS().map(([a, x]) => ({ t0: a, x })).sort((a, b) => a.t0 - b.t0); SHOTS.forEach((s, i) => s.t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : window.DURATION);
