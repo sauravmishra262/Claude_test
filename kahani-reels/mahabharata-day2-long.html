@@ -443,7 +443,7 @@ function clipAt(t) { if (t >= T.CUT) return null;
     [B(4) - 0.15, B(5) - 0.15, WF(4, "गिराया"), T.SATHIT, "bhishma", 1.9, 0.84, 0.25, 0.1], [B(5) - 0.15, B(6) - 0.15, WF(5, "अँधेरा"), T.DARK, "arjuna", 1.3, 1.1, -0.2, -0.05],
     [B(6) - 0.15, T.CUT, B(6), T.WING + 3, [540, 880], 0.76, 0.68, 0.04, -0.04]];
   for (const c of C) if (t < c[1]) return c; return C[C.length - 1]; }
-const SLOWS = () => [T.COL, T.WING, T.ROAR, T.ACUT, T.GHIT, T.METCUT, T.BCUT, T.M700, T.M2000, T.SATHIT];
+const SLOWS = () => [T.COL, T.WING, T.ROAR, T.ACUT, T.DIV + 1.0, T.DIV + 3.2, T.GHIT, T.METCUT, T.BCUT, T.M700, T.M2000, T.SATHIT];
 function slowT(st) { let o = 0; for (const t0 of SLOWS()) { const w = 0.45, x = (st - t0) / w; o += -0.68 * w * x * Math.exp(-x * x); } return st + o; }
 function storyT(t) { const c = clipAt(t); if (c) return slowT(c[3] + (t - c[2])); return slowT(t); }
 
@@ -668,12 +668,33 @@ function duelFx(st) { if (st < T.DUEL || st > E(39) + 0.8) return; const A = HB.
   for (let j = 0; j < 14; j++) { const t0 = T.DUEL + j * 0.6 + gfr(j) * 0.25; for (let k = 0; k < 2; k++) { const t1 = t0 + k * 7.5; if (t1 > E(39)) continue; const u = (st - t1) / 0.45;
       if (u > 0 && u < 1) { gstreak(A[0], A[1], Bq[0], Bq[1], u * 0.5, 80, "255,180,110", 1.8); gstreak(Bq[0], Bq[1], A[0], A[1], u * 0.5, 80, "120,255,235", 1.8); }
       sparks(lerp(A[0], Bq[0], 0.5), lerp(A[1], Bq[1], 0.5), 50, st, t1 + 0.45, gfr(j + k) < 0.5 ? "255,226,150" : "200,255,240", 14, 48, 0.5); } }
+  { const M = [(A[0] + Bq[0]) / 2, (A[1] + Bq[1]) / 2]; impact(M[0], M[1], st, T.GODS - 0.2, 0.55); sparks(M[0], M[1], 50, st, T.GODS - 0.2, "255,236,170", 30, 90, 0.8); }
   const gk = bump(st, T.GODS - 0.6, T.GODS + 0.6, E(39) + 0.2, E(39) + 0.8); if (gk > 0) { const [sx, sy] = PJ((A[0] + Bq[0]) / 2, (A[1] + Bq[1]) / 2, 0); g.save(); g.globalCompositeOperation = "lighter";
     for (let i = 0; i < 5; i++) { const x = sx + (i - 2) * 90 + Math.sin(st * 0.6 + i) * 20, w = 50 + 30 * gfr(i), lg = g.createLinearGradient(0, 0, 0, sy); lg.addColorStop(0, `rgba(255,236,180,${0.28 * gk})`); lg.addColorStop(1, `rgba(255,236,180,${0.05 * gk})`);
       g.fillStyle = lg; g.beginPath(); g.moveTo(x - w * 0.4, 0); g.lineTo(x + w * 0.4, 0); g.lineTo(x + w, sy); g.lineTo(x - w, sy); g.fill(); } g.restore(); } }
+// Day 7's wall of fire (Satyaki's Indra weapon), as an astra: a front of flames sweeps from S toward E and stops at the fraction `stop`
+const FLAME = { o: ["255,248,200", "255,170,50", "220,60,0", "255,120,30", "255,214,120"], b: ["240,255,255", "120,220,255", "20,80,220", "80,170,255", "190,235,255"] };
+function fireWall(S, E, st, t0, t1, stop, pal, Wd = 180) { const u = seg(st, t0, t1), fo = 1 - clamp((st - t1 - 0.15) / 0.35); if (st < t0 || fo <= 0) return; const P = FLAME[pal];
+  const dx = E[0] - S[0], dy = E[1] - S[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux, d = easeOut(u) * L * stop, fx = S[0] + ux * d, fy = S[1] + uy * d;
+  g.save(); g.globalCompositeOperation = "lighter";
+  for (let j = 0; j < 10; j++) { const q = j / 10 * d; puff(S[0] + ux * q, S[1] + uy * q, 0.6, 2, 34, P[3], 0.2 * fo); }
+  for (let i = 0; i < 24; i++) { const o = (i / 23 - 0.5) * Wd * (0.5 + 0.5 * easeOut(Math.min(1, u * 3))), fl = 0.7 + 0.3 * Math.sin(st * 31 + i * 2.3), back = gfr(i * 4.4 + t0) * 24;
+    const [sx, sy, k] = PJ(fx + nx * o - ux * back, fy + ny * o - uy * back, 14 + 20 * gfr(i * 1.7)), Rr = (40 + 30 * gfr(i * 2.9)) * k * fl;
+    const gr = g.createRadialGradient(sx, sy - Rr * 0.3, 0, sx, sy, Rr); gr.addColorStop(0, `rgba(${P[0]},${0.95 * fo})`); gr.addColorStop(0.35, `rgba(${P[1]},${0.75 * fo})`); gr.addColorStop(1, `rgba(${P[2]},0)`);
+    g.fillStyle = gr; g.beginPath(); g.ellipse(sx, sy - Rr * 0.35, Rr * 0.6, Rr, 0, 0, 7); g.fill(); }
+  g.fillStyle = `rgba(${P[4]},${0.9 * fo})`; for (let i = 0; i < 36; i++) { const a = gfr(i * 8.3 + t0), age = (st * 1.3 + gfr(i * 6.1)) % 1, o = (a - 0.5) * Wd, [sx, sy, k] = PJ(fx + nx * o - ux * 40 * gfr(i), fy + ny * o - uy * 40 * gfr(i), 20 + age * 120);
+    g.globalAlpha = 1 - age; g.beginPath(); g.arc(sx, sy, 3 * k, 0, 7); g.fill(); }
+  g.restore(); }
+// two astras meet in the air: each wall runs to the middle, then a white-gold blast, fire thrown out, shock rings
+const ASTRA = () => [T.DIV + 0.1, T.DIV + 2.3];
+function astraClash(st, t) { const D = HB.drona.at(st), P = HB.dhrishta.at(st);
+  for (const [k, t0] of ASTRA().entries()) { const M = [lerp(D[0], P[0], 0.5), lerp(D[1], P[1], 0.5)], hit = t0 + 0.9;
+    fireWall(D, P, st, t0, hit, 0.5, "o", 150); fireWall(P, D, st, t0, hit, 0.5, "b", 150);
+    impact(M[0], M[1], st, hit, 0.8); fireBurst(M[0], M[1], 40, st, hit, 110); fireBurst(M[0] + 20, M[1] - 10, 60, st, hit + 0.15, 80); shock(M[0], M[1], st, hit, "255,200,120", 240, 1.0);
+    const f = 1 - (st - hit) / 0.3; if (st >= hit && f > 0) { g.fillStyle = `rgba(255,236,190,${0.35 * f})`; g.fillRect(0, 0, W, H); } } }
 // Drona and Dhrishtadyumna: divine fire arrows colliding in the air; the horses; the shattered mace; the shield of a hundred moons
-function ddFx(st, t) { const D = HB.drona.at(st), P = HB.dhrishta.at(st);
-  if (st > T.DIV - 0.3 && st < E(42) + 0.5) for (let j = 0; j < 6; j++) { const t0 = T.DIV + j * 0.75; const u = (st - t0) / 0.7; const M = [lerp(D[0], P[0], 0.48 + 0.06 * Math.sin(j)), lerp(D[1], P[1], 0.48)];
+function ddFx(st, t) { astraClash(st, t); const D = HB.drona.at(st), P = HB.dhrishta.at(st);
+  if (st > T.DIV + 3.5 && st < E(42) + 0.5) for (let j = 0; j < 4; j++) { const t0 = T.DIV + 3.6 + j * 0.6; const u = (st - t0) / 0.7; const M = [lerp(D[0], P[0], 0.48 + 0.06 * Math.sin(j)), lerp(D[1], P[1], 0.48)];
     if (u > 0 && u < 1) { fireBolt(D, M, u, 60, 22, st); fireBolt(P, M, u, 60, 20, st); } fireBurst(M[0], M[1], 48, st, t0 + 0.7, 80); }
   shock(P[0], P[1], st, T.DDH, "214,180,128", 160); impact(P[0], P[1], st, T.DDH, 0.5);
   { const u = (st - T.DDJ) / (T.MACEX - T.DDJ + 0.4); if (u > 0 && u < 1.6) { const [sx, sy, k] = PJ(P[0] + 18, P[1] - 14, 26);   // the mace in his hand, then in pieces
@@ -698,7 +719,7 @@ function kalFx(st, t) { const H = id => HB[id].at(st), Bm = H("bhima");
     g.fillStyle = mg; g.beginPath(); g.arc(12 * k, 0, 9 * k, 0, 7); g.fill(); g.restore(); }
     const S = HB.shakra.at(T.GHIT); impact(S[0], S[1], st, T.GHIT, 0.7); }
   // Shrutayu's meteor-like arrow, cut in two by Bhima's sword
-  { const S = HB.shrutayu.at(T.MET0), Bp = HB.bhima.at(T.METCUT), u = (st - T.MET0) / (T.METCUT - T.MET0); if (u > 0 && u <= 1) fireBolt(S, Bp, u * 0.93, 40, 30, st);
+  { const S = HB.shrutayu.at(T.MET0), Bp = HB.bhima.at(T.METCUT), u = (st - T.MET0) / (T.METCUT - T.MET0); if (u > 0 && u <= 1) { fireBolt(S, Bp, u * 0.93, 40, 38, st); fireWall(S, Bp, st, T.MET0, T.METCUT, 0.93, "o", 46); }
     const v = (st - T.METCUT) / 0.8; if (v > 0 && v < 1) for (const sd of [-1, 1]) { const ang = Math.atan2(Bp[1] - S[1], Bp[0] - S[0]) + Math.PI + sd * 0.9, Q = [Bp[0] + Math.cos(ang) * 160, Bp[1] + Math.sin(ang) * 160]; fireBolt(Bp, Q, 0.15 + v * 0.6, 20, 18 * (1 - v), st); }
     slash(Bp[0], Bp[1], st, T.METCUT - 0.08, -0.4, 60); fireBurst(Bp[0], Bp[1] - 30, 30, st, T.METCUT, 70); }
   // fourteen darts (tomara), cut in three sweeps
@@ -867,7 +888,7 @@ function hud(t, st) {
 function render(t) {
   const st = storyT(t); let cam = camAt(t, st);
   const SH = [[0, 7], [B(1) - 0.1, 6], [B(2) - 0.15, 8], [B(3) - 0.15, 8], [B(4) - 0.15, 8], [B(5) - 0.15, 8], [B(6) - 0.15, 6], [T.CON1, 5], [T.COL, 12], [T.WING, 10], [T.WING + 1.7, 6], [T.ROAR, 10], [T.ACUT, 8],
-    [T.GHIT, 9], [T.METCUT, 8], [T.BCUT, 8], [T.ECUT, 10], [T.M700, 13], [T.M2000, 15], [T.SHRD, 7], [T.SATHIT, 9], [T.DARK, 6]];
+    [T.DIV + 1.0, 11], [T.DIV + 3.2, 11], [T.GHIT, 9], [T.METCUT, 8], [T.BCUT, 8], [T.ECUT, 10], [T.M700, 13], [T.M2000, 15], [T.SHRD, 7], [T.SATHIT, 9], [T.DARK, 6]];
   for (const [h0, amp] of SH) { const u = (t - h0) / 0.55; if (u >= 0 && u < 1) cam = [cam[0] + Math.sin(t * 83) * amp * (1 - u), cam[1] + Math.cos(t * 71) * amp * (1 - u), cam[2], cam[3], cam[4]]; }
   updateGL(st, cam);
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.textAlign = "left"; g.textBaseline = "alphabetic";
@@ -906,7 +927,7 @@ function render(t) {
   if (!Q.get("clean")) hud(t, st);
 }
 window.render = render; window.DBG = { SOL, solPos0, solPos, storyT, T, HB: () => HB };
-window.SFX = () => ({ hits: [0.05, B(1) - 0.1, B(2) - 0.15, B(3) - 0.15, B(4) - 0.15, B(5) - 0.15, B(6) - 0.15, T.COL, T.WING, T.WING + 1.7, T.ROAR, T.ACUT, T.GHIT, T.METCUT, T.BCUT, T.ECUT, T.M700, T.M2000, T.SHRD, T.SATHIT],
+window.SFX = () => ({ hits: [0.05, B(1) - 0.1, B(2) - 0.15, B(3) - 0.15, B(4) - 0.15, B(5) - 0.15, B(6) - 0.15, T.COL, T.WING, T.WING + 1.7, T.ROAR, T.ACUT, T.DIV + 1.0, T.DIV + 3.2, T.GHIT, T.METCUT, T.BCUT, T.ECUT, T.M700, T.M2000, T.SHRD, T.SATHIT],
   conch: [T.CON1, T.CON2, T.CON3, T.CON4, T.CON5, T.CON6, T.CON7, T.WCON, T.STOP], dur: TL.duration });
 window.READY = Promise.all([READY_TL, document.fonts.ready, document.fonts.load('800 30px "Baloo 2"')]).then(() => { initTimes(); setupHeroes(); buildGround(); buildGL(); assignDeaths(); sortieDeaths(); render(0); });
 if (!navigator.webdriver) READY.then(() => { const t0 = performance.now() - (+(Q.get("t") || 0)) * 1000; const loop = () => { render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; loop(); });
