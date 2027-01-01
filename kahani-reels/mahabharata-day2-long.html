@@ -103,10 +103,11 @@ const HCOL = { K: "255,128,96", P: "110,240,220", L: "235,130,220" };
 const KALC = ["#c9c6c0", "#b5b2ac", "#d6d3cd", "#aaa7a1", "#c0bdb7"];   // elephants: grey, a little bigger
 const COL = s => s.kal ? KALC[s.v % 5] : s.kl ? ARMY.L.col[s.v % 5] : ARMY[s.a].col[s.v % 5];
 const STEP = 8.2, KX0 = -620, KX1 = 1700, KLX = 1220;
-const kFront = x => 600 + 0.3 * Math.max(0, Math.abs(x - 540) - 600), kBack = x => 330 + 0.22 * Math.max(0, Math.abs(x - 540) - 600);
+const kFront = x => 600 + 0.3 * Math.max(0, Math.abs(x - 540) - 600), kBack = x => 180 + 0.22 * Math.max(0, Math.abs(x - 540) - 600);
+// (deepened: the owner wants the Kauravas to look like they outnumber the Pandavas, 11 : 7)
 // the Kaurava array: one vast wall of regiments "from one horizon to the other"
 function inK(x, y) { if (x < KX0 || x > KX1) return false; const f = kFront(x), b = kBack(x); if (y < b || y > f) return false;
-  const u = ((x - KX0) % 232 + 232) % 232; if (u < 15) return false; const r = f - y; if ((r > 86 && r < 100) || (r > 196 && r < 208)) return false; return true; }
+  const u = ((x - KX0) % 232 + 232) % 232; if (u < 15) return false; const r = f - y; if ((r > 86 && r < 100) || (r > 196 && r < 208) || (r > 306 && r < 318) || (r > 416 && r < 428)) return false; return true; }
 // the Krauncharuna (flying crane): beak toward the Kauravas, Arjuna on the beak, Drupada at the head
 const CRN = (() => { const R = [[0, -340], [10, -262], [24, -246], [17, -214], [14, -122], [42, -96], [140, -142], [262, -192], [362, -214], [330, -172], [352, -150], [300, -122], [322, -96], [250, -72], [266, -46], [182, -30], [118, -8], [62, 22], [42, 92], [74, 172], [30, 150], [0, 192]];
   return [...R, ...R.slice(1, -1).reverse().map(([x, y]) => [-x, y])]; })();
@@ -120,7 +121,7 @@ const pFront = x => PFR[clamp((x + 260) >> 3, 0, 199)];
 const CL = (x, y) => [(x - 540) / CS, (y - CCY) / CS];   // world -> crane drawing coordinates
 const wingOf = (x, y) => { const [lx, ly] = CL(x, y); return Math.abs(lx) > 48 && ly < 30 ? Math.sign(lx) : 0; };
 const SOL = [];
-{ let r = 0; for (let y = 280; y < 1960; y += STEP * 0.87, r++) for (let x = KX0 - 100 + (r & 1 ? STEP / 2 : 0); x < KX1 + 100; x += STEP) {
+{ let r = 0; for (let y = 60; y < 1960; y += STEP * 0.87, r++) for (let x = KX0 - 100 + (r & 1 ? STEP / 2 : 0); x < KX1 + 100; x += STEP) {
     const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2;
     if (inK(xx, yy)) { const d = kFront(xx) - yy, kl = xx > KLX ? 1 : 0;
       SOL.push({ x: xx, y: yy, a: "K", grp: d < 90 ? 0 : d < 200 ? 1 : 2, front: clamp(1 - d / 150), dep: d, v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.02, um: rnd() < 0.012,
@@ -165,6 +166,28 @@ function campOf(s) { if (s.camp) return s.camp; const K = s.a !== "P", i0 = K ? 
 function formK(s, st) { const t0 = s.a === "P" ? T.PF0 : T.KF0; if (st < t0) return 0; const c = campOf(s); if (s.fd === undefined) s.fd = Math.hypot(c[0] - s.x, c[1] - s.y);
   const md = s.hero ? 0.9 : s.md; return ease(seg(st, t0 + md, t0 + md + 1.4 + s.fd / (s.a === "P" ? 250 : 210))); }
 const gfr = v => { const q = Math.sin(v) * 43758.5453; return q - Math.floor(q); };
+const PL = [[-150, 900], [-60, 1090], [120, 1230], [300, 1380], [400, 1520], [420, 1680]], PRR = [[1190, 860], [1110, 1010], [980, 1130], [850, 1270], [700, 1400], [680, 1560]];   // just outside the crane's wing rear edges and body (measured at st 200)
+const along = (P, u) => { const n = P.length - 1, f = clamp(u) * n, i = Math.min(n - 1, Math.floor(f)), k = f - i; return [lerp(P[i][0], P[i + 1][0], k), lerp(P[i][1], P[i + 1][1], k)]; };
+// which sortie a soldier belongs to: 1 Kaurava left flank, 2 Pandava tail to the left, 3 Pandava tail to the right, 4 Kalinga rear to the right
+function sortieOf(s) { if (s.sf !== undefined) return s.sf; let f = 0; if (!s.hero && !s.rush) {
+    if (s.a === "K" && !s.kl && s.x < -250) f = 1; else if (s.a === "P" && !s.wing && !s.ch && s.y > 1500 && Math.abs(s.x - 540) > 70 && gfr(s.ph * 5.3 + s.y) < 0.65) f = s.x < 540 ? 2 : 3; else if (s.kl && !s.kal && s.x > 1430) f = 4; }
+  return (s.sf = f); }
+// each group moves as one continuous band along its path: u = place along the path, n = depth in the band (from its own side of the contact line)
+function sortieUN(s, f) { if (s.un) return s.un; const r = gfr(s.ph * 7.7 + s.x * 0.13);
+  const un = f === 1 ? [0.02 + 0.96 * clamp((-250 - s.x) / 370), 8 + clamp(s.dep || 0, 0, 320) * 0.42] : f === 2 ? [0.02 + 0.96 * clamp((s.y - 1500) / 450), 8 + clamp((s.x - 180) * 0.5, 0, 150)]
+    : f === 3 ? [0.02 + 0.96 * clamp((s.y - 1500) / 450), 8 + clamp((900 - s.x) * 0.5, 0, 150)] : [0.02 + 0.75 * clamp((s.x - 1430) / 370), 8 + clamp(s.dep || 0, 0, 320) * 0.42];
+  un[0] += (r - 0.5) * 0.02; return (s.un = un); }
+// some of the soldiers in the flank fights fall there, the fighting edge first
+function sortieDeaths() { const G = {}; for (const s of SOL) { const f = sortieOf(s); if (f) (G[f] = G[f] || []).push(s); }   // depth by rank: every band starts at the contact line, evenly filled
+  for (const f in G) { const L = G[f].sort((p, q) => sortieUN(p, +f)[1] - sortieUN(q, +f)[1]), Wd = f === "1" ? 120 : f === "4" ? 90 : 95; L.forEach((s, i) => s.un[1] = 4 + Wd * i / L.length); }
+  for (const s of SOL) { const f = sortieOf(s); if (!f || f === 4 || s.dieT < 1e9) continue; const [u, n] = sortieUN(s, f), r = gfr(s.ph * 91.7 + s.x * 0.37);
+    const arr = T.COL + 3 + u * 5 + 5, end = f === 3 ? T.KAL0 : T.RET - 3; if (r < 0.3 * (1 - n / 130)) s.dieT = lerp(arr + 1, end, gfr(s.ph * 13.1 + s.y * 0.11)); } }
+function sortieK(s, f, st) { const [u] = sortieUN(s, f), h = gfr(s.x * 0.011 + s.y * 0.007), a = T.COL + 3 + u * 5 + h * 0.6, end = f === 3 ? T.KAL0 + 0.5 + u * 2 : T.RET - 2 + u * 3;
+  return ease(seg(st, a, a + 5.5)) * (f === 4 ? 1 : 1 - ease(seg(st, end, end + 5))) * (1 - homeK(st)); }
+function sortieXY(s, f, st) { const [u, n] = sortieUN(s, f), P = f === 1 || f === 2 ? PL : PRR, [bx, by] = along(P, u), [ax, ay] = along(P, Math.min(1, u + 0.02)), l = Math.hypot(ax - bx, ay - by) || 1;
+  const nx = -(ay - by) / l, ny = (ax - bx) / l, side = f === 1 ? 1 : f === 2 ? -1 : f === 3 ? 1 : -1;   // each side on its own half of the contact line
+  const heave = 16 * Math.sin(st * 0.45 + u * 9) * Math.sin(st * 0.19 + 1.3), d = n - (f === 1 || f === 4 ? 52 : 38) + heave * (1 - n / 200) + 10 * Math.sin(s.ph * 3.1) * (n < 40 ? 1 : 0.3);
+  return [bx + nx * side * d + Math.sin(st * 2.3 + s.ph) * 1.8, by + ny * side * d + Math.cos(st * 2 + s.ph) * 1.8]; }
 function solPos0(s, st) { let x = s.x, y = s.y; const K = s.a !== "P";
   if (!K) { if (s.wing) { const k = wingK(st); [x, y] = rot(x, y, 540 + s.wing * 100, 1375, -s.wing * WA * k); y -= WUP * k; }
     y += -PADV * mk(st) + 40 * retreat(st); }
@@ -185,6 +208,10 @@ function solPos0(s, st) { let x = s.x, y = s.y; const K = s.a !== "P";
       h1 = gfr(cx * 12.9898 + cy * 78.233), h2 = gfr(cx * 39.34 + cy * 11.13 + 3.1), per = 13 + 5 * h2, u = ((st + h1 * per) % per) / per,
       sv = u < 0.3 ? ease(u / 0.3) : u < 0.55 ? 1 : u < 0.8 ? 1 - ease((u - 0.55) / 0.25) : 0;
     y += sg * w * dp * (42 + (50 + 45 * h1) * sv); x += w * dp * 26 * (h2 - 0.5) * Math.sin(st * 0.37 + h1 * 6.283); }
+  // owner: "the Kaurava side flanks and the Pandava tail are not doing anything, they have to mix" -> the far left of the Kaurava
+  // wall swings round the outside of the crane's left wing onto its rear; the crane's tail sends regiments out to meet it (and,
+  // until the Kalinga army is sent at Bhima, out to the right to meet the Kalinga troops). The two sides' targets overlap, so they mix.
+  { const sf = s.kl ? 0 : sortieOf(s); if (sf) { const m = sortieK(s, sf, st); if (m > 0) { const [tx, ty] = sortieXY(s, sf, st); x = lerp(x, tx, m); y = lerp(y, ty, m); } } }
   // Bhishma and Drona's thousands push toward Arjuna on the left
   if (K && !s.hero && !s.kl && s.x < 560) { const p = bump(st, T.BD, T.BD + 3, T.RET - 0.5, T.RET + 1); if (p > 0) { y += 55 * p * (1 - s.front * 0.4); x -= 40 * p * clamp((s.x - 150) / 400); } }
   // the warriors who rush Arjuna's chariot, and fall round it
@@ -196,7 +223,7 @@ function solPos0(s, st) { let x = s.x, y = s.y; const K = s.a !== "P";
   const ck = homeK(st); if (ck > 0 && !s.hero) { const c = campOf(s), d = ck * (s.kl ? 1 : ease(seg(st, T.STOP + 0.5 + s.ph * 0.36, T.STOP + 6.5 + s.ph * 0.36))); x = lerp(x, c[0], d); y = lerp(y, c[1], d); }
   return [x, y]; }
 // the Kalinga army: sent as one block onto Bhima, flows round him into a ring, tightens, is trampled by its own elephants, and flees
-function klPos(s, x, y, st) { const m1 = ease(seg(st, T.KAL0, T.KAL0 + 5)); x += -130 * m1 + 60 * ease(seg(st, T.COL - 0.5, T.COL + 2)) * (1 - m1) * -0.6; y += 80 * m1 + 50 * ease(seg(st, T.COL - 0.5, T.COL + 2)) * (1 - m1);
+function klPos(s, x, y, st) { if (sortieOf(s) === 4) { const m = sortieK(s, 4, st); if (m > 0) { const [tx, ty] = sortieXY(s, 4, st); x = lerp(x, tx, m); y = lerp(y, ty, m); } } const m1 = ease(seg(st, T.KAL0, T.KAL0 + 5)); x += -130 * m1 + 60 * ease(seg(st, T.COL - 0.5, T.COL + 2)) * (1 - m1) * -0.6; y += 80 * m1 + 50 * ease(seg(st, T.COL - 0.5, T.COL + 2)) * (1 - m1);
   const m2 = ease(seg(st, T.CHF - 0.6 + s.rd * 1.6, T.ALONE + 1.8 + s.rd * 1.6)); if (m2 <= 0) return [x, y];
   const rr = s.rr * (1 - 0.14 * ease(seg(st, T.RING, T.RING + 2.5))) + (s.kal ? 480 * ease(seg(st, T.STAMP + s.md * 0.3, T.STAMP + 2.8 + s.md * 0.3)) : 0);
   const r0 = Math.hypot(x - AR[0], y - AR[1]), a0 = Math.atan2(y - AR[1], x - AR[0]), r = lerp(r0, rr, m2), a = lerp(a0, s.ra, m2);
@@ -416,7 +443,7 @@ function clipAt(t) { if (t >= T.CUT) return null;
     [B(4) - 0.15, B(5) - 0.15, WF(4, "गिराया"), T.SATHIT, "bhishma", 1.9, 0.84, 0.25, 0.1], [B(5) - 0.15, B(6) - 0.15, WF(5, "अँधेरा"), T.DARK, "arjuna", 1.3, 1.1, -0.2, -0.05],
     [B(6) - 0.15, T.CUT, B(6), T.WING + 3, [540, 880], 0.76, 0.68, 0.04, -0.04]];
   for (const c of C) if (t < c[1]) return c; return C[C.length - 1]; }
-const SLOWS = () => [T.COL, T.WING, T.ROAR, T.ACUT, T.GHIT, T.METCUT, T.BCUT, T.M700, T.M2000, T.SATHIT];
+const SLOWS = () => [T.COL, T.WING, T.ROAR, T.ACUT, T.DIV + 1.0, T.DIV + 3.2, T.GHIT, T.METCUT, T.BCUT, T.M700, T.M2000, T.SATHIT];
 function slowT(st) { let o = 0; for (const t0 of SLOWS()) { const w = 0.45, x = (st - t0) / w; o += -0.68 * w * x * Math.exp(-x * x); } return st + o; }
 function storyT(t) { const c = clipAt(t); if (c) return slowT(c[3] + (t - c[2])); return slowT(t); }
 
@@ -447,7 +474,7 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(T.R0 + 0.6, ["bhishma", 0, 20], 1.7, 0.86, 0.22), K(E(29), ["bhishma", 0, 20], 1.8, 0.88, 0.3), K(E(30), ["bhishma", 0, 30], 1.6, 0.84, 0.15), K(E(31), ["bhishma", 0, 20], 1.75, 0.86, 0.25),
     // Arjuna alone against five
     K(B(32) + 0.5, ["arjuna"], 2.2, 0.84, -0.15), K(T.ARJT + 0.5, ["arjuna"], 2.0, 0.88, -0.25), K(T.ROAR, ["arjuna", -30, -40], 1.55, 1.02, -0.1), K(T.ROAR + 1.6, ["duel", 0, -40], 1.25, 0.8, 0),
-    K(B(34) + 0.3, ["duel", 0, -60], 1.55, 0.82, 0.08), K(E(35), ["duel", 0, -70], 1.5, 0.82, -0.05), K(T.ACUT - 0.3, ["duel", 40, -20], 1.8, 0.88, 0.05), K(E(36), ["duel", 0, -60], 1.6, 0.84, 0.1),
+    K(B(34) + 0.3, ["duel", 0, -60], 1.35, 0.8, 0.08), K(E(35), ["duel", 0, -70], 1.3, 0.8, -0.05), K(T.ACUT - 0.3, ["duel", 40, -20], 1.6, 0.86, 0.05), K(E(36), ["duel", 0, -60], 1.4, 0.82, 0.1),
     K(B(37) + 0.5, ["duel"], 2.1, 1.2, 0.35), K(E(38), ["duel"], 2.3, 1.25, 0.5), K(B(39) + 0.5, ["duel"], 1.6, 1.38, 0.3), K(E(39), ["duel"], 1.5, 1.36, 0.18),
     // Drona and Dhrishtadyumna
     K(B(40) + 0.6, ["ddd"], 1.7, 0.84, -0.2), K(E(41), ["ddd"], 1.9, 0.86, -0.3), K(B(42) + 0.5, ["ddd"], 2.1, 1.15, -0.35), K(E(42), ["ddd"], 2.2, 1.1, -0.4), K(T.DDH, ["dhrishta"], 2.5, 0.88, -0.2),
@@ -472,16 +499,12 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(B(100) + 0.5, ["yudhiN"], 1.9, 1.36, 0.2), K(E(100), ["yudhiN"], 2.0, 1.34, 0.1), K(B(101) + 0.3, [540, 1500], 0.9, 1.0, 0), K(T.GAR - 0.3, [540, 300], 0.78, 0.36, 0), K(E(103), [540, 300], 0.76, 0.34, 0),
     K(B(104) + 0.5, [540, 1100], 0.8, 0.62, 0), K(1e4, [540, 1100], 0.8, 0.62, 0)]; }
 let CK = null;
-// owner: "little bit of zoom on the confrontation" -> a push-in of 20-35% round each clash, easing back out after
-const ZPS = () => ZPS.c || (ZPS.c = [[T.COL, 0.2], [T.R0 + 0.5, 0.25], [T.ROAR, 0.25], [T.A70, 0.3], [T.A25, 0.25], [T.A50, 0.3], [T.A9, 0.25], [T.A60, 0.3], [T.ACUT, 0.35], [T.ABED, 0.3],
-  [T.DUEL + 0.5, 0.3], [T.DIV + 1, 0.3], [T.DDH, 0.3], [T.MACEX, 0.35], [T.SHIELD, 0.3], [T.B9, 0.3], [T.CLASH, 0.25], [T.GTHROW + 0.5, 0.3], [T.METCUT, 0.35], [T.TOM1, 0.3],
-  [T.BCUT, 0.35], [T.ECUT, 0.3], [T.SEVEN, 0.3], [T.M700, 0.3], [T.M2000, 0.25], [T.SHCUT, 0.3], [T.SATHIT, 0.35], [T.A500, 0.3], [T.BOWCUT, 0.3], [T.HUG, 0.25]].filter(v => isFinite(v[0])));
 function camAt(t, st) { if (Q.get("topcam")) return [540, 1100, 0.45, 0.2, 0]; if (Q.get("cam")) return Q.get("cam").split(",").map(Number); if (Q.get("camf")) { const v = Q.get("camf").split(","), f = focus([v[0], +v[1], +v[2]], st); return [f[0], f[1], +v[3], +v[4], +v[5]]; }
   const c = clipAt(t);
   if (c) { const u = seg(t, c[0], c[1]), f = focus(typeof c[4] === "string" ? [c[4]] : c[4], st); return [f[0], f[1] + 20, c[5] * (1 + 0.06 * u), c[6], lerp(c[7], c[8], u)]; }
-  if (!CK) CK = camKeys(); let zp = 1; for (const [h, a] of ZPS()) zp *= 1 + a * bump(t, h - 0.9, h + 0.1, h + 1.6, h + 3.2); const K = CK; let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const a = K[i - 1], b = K[i], k = ease(seg(t, a[0], b[0]));
+  if (!CK) CK = camKeys(); const K = CK; let i = 1; while (i < K.length - 1 && t > K[i][0]) i++; const a = K[i - 1], b = K[i], k = ease(seg(t, a[0], b[0]));
   const fa = focus(a[1], st), fb = focus(b[1], st); let yw0 = a[4], yw1 = b[4]; if (Math.abs(yw1 - yw0) > Math.PI) yw1 += yw1 < yw0 ? 2 * Math.PI : -2 * Math.PI;
-  return [lerp(fa[0], fb[0], k), lerp(fa[1], fb[1], k), zp * Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), k)), lerp(a[3], b[3], k), lerp(yw0, yw1, k)]; }
+  return [lerp(fa[0], fb[0], k), lerp(fa[1], fb[1], k), Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), k)), lerp(a[3], b[3], k), lerp(yw0, yw1, k)]; }
 
 // ---------- overlay drawing helpers ----------
 const ARW = Array.from({ length: 160 }, () => [rnd(), rnd(), rnd(), rnd(), rnd()]);
@@ -622,14 +645,18 @@ function arrowsFx(st) { volleysFx(st); const w = warAmt(st); g.lineCap = "round"
   vol(st, H("abhi"), H("lakshmana"), T.NEWBOW, T.DURR + 1, 40, 60, "190,255,240", 2.2, 60);
   for (const id of ["bhishma", "drona"]) vol(st, H(id), H("arjuna"), T.BD + 2, T.DARK - 0.5, 30, 30, "255,214,170", 2, 50);
 }
+// an important arrow: a soft glow, a long fading trail and a bright core (Day 7 style)
+function gstreak(x0, y0, x1, y1, p, arc, rgb, lw) { if (p <= 0 || p > 1) return; g.lineCap = "round";
+  for (let q = 0; q < 3; q++) { const pp = Math.max(0.02, p - q * 0.05), f = 1 - q * 0.3; streak(x0, y0, x1, y1, pp, arc, `rgba(${rgb},${0.22 * f})`, lw * 4.5); }
+  streak(x0, y0, x1, y1, p, arc, `rgba(${rgb},.95)`, lw * 1.6); streak(x0, y0, x1, y1, p, arc, "rgba(255,255,250,1)", lw * 0.7); }
 // the five great warriors' arrows at Arjuna, each volley cut in mid-air by Arjuna's arrows
 const FIVE = () => [["bhishma", T.A70, 70, "70"], ["drona", T.A25, 25, "25"], ["kripa", T.A50, 50, "50"], ["shalya", T.A9, 9, "9"], ["ashwa", T.A60, 60, "60"]];
 function fiveFx(st, t) { if (st < T.A70 - 0.5 || st > T.ABED + 2.5) return; const Ar = HB.arjuna.at(st); g.lineCap = "round";
   const shots = [...FIVE(), ...FIVE().map(([id, , n]) => [id, T.ACUT - 0.9, Math.ceil(n * 0.6), ""])];
   for (const [id, t0, n, lbl] of shots) { const S = HB[id].at(t0), FL = 0.85, meet = 0.62;
     for (let i = 0; i < Math.min(n, 70); i++) { const Q = ARW[(i * 7 + id.length * 13) % 160], lag = Q[0] * 0.45, u = (st - t0 - lag) / FL, tx = Ar[0] + (Q[1] - 0.5) * 60, ty = Ar[1] + (Q[2] - 0.5) * 40 - 20;
-      if (u > 0 && u < meet) streak(S[0] + (Q[3] - 0.5) * 30, S[1], tx, ty, u, 70, "rgba(255,196,150,.95)", 2.1);
-      const v = (u - (meet - 0.34)) / 0.34; if (v > 0 && v < 1) streak(tx, ty, S[0], S[1], v * (1 - meet), 70, "rgba(200,255,245,.95)", 2.1);
+      if (u > 0 && u < meet) gstreak(S[0] + (Q[3] - 0.5) * 30, S[1], tx, ty, u, 70, "255,170,110", 1.6);
+      const v = (u - (meet - 0.34)) / 0.34; if (v > 0 && v < 1) gstreak(tx, ty, S[0], S[1], v * (1 - meet), 70, "120,255,235", 1.6);
       if (u >= meet && u < meet + 0.6 && i % 2 === 0) { const mx = lerp(S[0], tx, meet), my = lerp(S[1], ty, meet); sparks(mx, my, 10 + Math.sin(meet * Math.PI) * 70, st, t0 + lag + meet * FL, "255,230,160", 8, 26, 0.35); } }
     if (lbl) pop(lbl, S, t, t0, t0 + 2.2, ARMY.K.ui, 74, -80); }
   // "काट दिए": the last storm of all five cut at once, a wall of sparks
@@ -639,14 +666,35 @@ function fiveFx(st, t) { if (st < T.A70 - 0.5 || st > T.ABED + 2.5) return; cons
 // Bhishma and Arjuna: every arrow met by an arrow, sparks at the middle; the gods' light over the duel
 function duelFx(st) { if (st < T.DUEL || st > E(39) + 0.8) return; const A = HB.bhishma.at(st), Bq = HB.arjuna.at(st);
   for (let j = 0; j < 14; j++) { const t0 = T.DUEL + j * 0.6 + gfr(j) * 0.25; for (let k = 0; k < 2; k++) { const t1 = t0 + k * 7.5; if (t1 > E(39)) continue; const u = (st - t1) / 0.45;
-      if (u > 0 && u < 1) { streak(A[0], A[1], Bq[0], Bq[1], u * 0.5, 80, "rgba(255,214,170,.95)", 2.4); streak(Bq[0], Bq[1], A[0], A[1], u * 0.5, 80, "rgba(200,255,245,.95)", 2.4); }
+      if (u > 0 && u < 1) { gstreak(A[0], A[1], Bq[0], Bq[1], u * 0.5, 80, "255,180,110", 1.8); gstreak(Bq[0], Bq[1], A[0], A[1], u * 0.5, 80, "120,255,235", 1.8); }
       sparks(lerp(A[0], Bq[0], 0.5), lerp(A[1], Bq[1], 0.5), 50, st, t1 + 0.45, gfr(j + k) < 0.5 ? "255,226,150" : "200,255,240", 14, 48, 0.5); } }
+  { const M = [(A[0] + Bq[0]) / 2, (A[1] + Bq[1]) / 2]; impact(M[0], M[1], st, T.GODS - 0.2, 0.55); sparks(M[0], M[1], 50, st, T.GODS - 0.2, "255,236,170", 30, 90, 0.8); }
   const gk = bump(st, T.GODS - 0.6, T.GODS + 0.6, E(39) + 0.2, E(39) + 0.8); if (gk > 0) { const [sx, sy] = PJ((A[0] + Bq[0]) / 2, (A[1] + Bq[1]) / 2, 0); g.save(); g.globalCompositeOperation = "lighter";
     for (let i = 0; i < 5; i++) { const x = sx + (i - 2) * 90 + Math.sin(st * 0.6 + i) * 20, w = 50 + 30 * gfr(i), lg = g.createLinearGradient(0, 0, 0, sy); lg.addColorStop(0, `rgba(255,236,180,${0.28 * gk})`); lg.addColorStop(1, `rgba(255,236,180,${0.05 * gk})`);
       g.fillStyle = lg; g.beginPath(); g.moveTo(x - w * 0.4, 0); g.lineTo(x + w * 0.4, 0); g.lineTo(x + w, sy); g.lineTo(x - w, sy); g.fill(); } g.restore(); } }
+// Day 7's wall of fire (Satyaki's Indra weapon), as an astra: a front of flames sweeps from S toward E and stops at the fraction `stop`
+const FLAME = { o: ["255,248,200", "255,170,50", "220,60,0", "255,120,30", "255,214,120"], b: ["240,255,255", "120,220,255", "20,80,220", "80,170,255", "190,235,255"] };
+function fireWall(S, E, st, t0, t1, stop, pal, Wd = 180) { const u = seg(st, t0, t1), fo = 1 - clamp((st - t1 - 0.15) / 0.35); if (st < t0 || fo <= 0) return; const P = FLAME[pal];
+  const dx = E[0] - S[0], dy = E[1] - S[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux, d = easeOut(u) * L * stop, fx = S[0] + ux * d, fy = S[1] + uy * d;
+  g.save(); g.globalCompositeOperation = "lighter";
+  for (let j = 0; j < 10; j++) { const q = j / 10 * d; puff(S[0] + ux * q, S[1] + uy * q, 0.6, 2, 34, P[3], 0.2 * fo); }
+  for (let i = 0; i < 24; i++) { const o = (i / 23 - 0.5) * Wd * (0.5 + 0.5 * easeOut(Math.min(1, u * 3))), fl = 0.7 + 0.3 * Math.sin(st * 31 + i * 2.3), back = gfr(i * 4.4 + t0) * 24;
+    const [sx, sy, k] = PJ(fx + nx * o - ux * back, fy + ny * o - uy * back, 14 + 20 * gfr(i * 1.7)), Rr = (40 + 30 * gfr(i * 2.9)) * k * fl;
+    const gr = g.createRadialGradient(sx, sy - Rr * 0.3, 0, sx, sy, Rr); gr.addColorStop(0, `rgba(${P[0]},${0.95 * fo})`); gr.addColorStop(0.35, `rgba(${P[1]},${0.75 * fo})`); gr.addColorStop(1, `rgba(${P[2]},0)`);
+    g.fillStyle = gr; g.beginPath(); g.ellipse(sx, sy - Rr * 0.35, Rr * 0.6, Rr, 0, 0, 7); g.fill(); }
+  g.fillStyle = `rgba(${P[4]},${0.9 * fo})`; for (let i = 0; i < 36; i++) { const a = gfr(i * 8.3 + t0), age = (st * 1.3 + gfr(i * 6.1)) % 1, o = (a - 0.5) * Wd, [sx, sy, k] = PJ(fx + nx * o - ux * 40 * gfr(i), fy + ny * o - uy * 40 * gfr(i), 20 + age * 120);
+    g.globalAlpha = 1 - age; g.beginPath(); g.arc(sx, sy, 3 * k, 0, 7); g.fill(); }
+  g.restore(); }
+// two astras meet in the air: each wall runs to the middle, then a white-gold blast, fire thrown out, shock rings
+const ASTRA = () => [T.DIV + 0.1, T.DIV + 2.3];
+function astraClash(st, t) { const D = HB.drona.at(st), P = HB.dhrishta.at(st);
+  for (const [k, t0] of ASTRA().entries()) { const M = [lerp(D[0], P[0], 0.5), lerp(D[1], P[1], 0.5)], hit = t0 + 0.9;
+    fireWall(D, P, st, t0, hit, 0.5, "o", 150); fireWall(P, D, st, t0, hit, 0.5, "b", 150);
+    impact(M[0], M[1], st, hit, 0.8); fireBurst(M[0], M[1], 40, st, hit, 110); fireBurst(M[0] + 20, M[1] - 10, 60, st, hit + 0.15, 80); shock(M[0], M[1], st, hit, "255,200,120", 240, 1.0);
+    const f = 1 - (st - hit) / 0.3; if (st >= hit && f > 0) { g.fillStyle = `rgba(255,236,190,${0.35 * f})`; g.fillRect(0, 0, W, H); } } }
 // Drona and Dhrishtadyumna: divine fire arrows colliding in the air; the horses; the shattered mace; the shield of a hundred moons
-function ddFx(st, t) { const D = HB.drona.at(st), P = HB.dhrishta.at(st);
-  if (st > T.DIV - 0.3 && st < E(42) + 0.5) for (let j = 0; j < 6; j++) { const t0 = T.DIV + j * 0.75; const u = (st - t0) / 0.7; const M = [lerp(D[0], P[0], 0.48 + 0.06 * Math.sin(j)), lerp(D[1], P[1], 0.48)];
+function ddFx(st, t) { astraClash(st, t); const D = HB.drona.at(st), P = HB.dhrishta.at(st);
+  if (st > T.DIV + 3.5 && st < E(42) + 0.5) for (let j = 0; j < 4; j++) { const t0 = T.DIV + 3.6 + j * 0.6; const u = (st - t0) / 0.7; const M = [lerp(D[0], P[0], 0.48 + 0.06 * Math.sin(j)), lerp(D[1], P[1], 0.48)];
     if (u > 0 && u < 1) { fireBolt(D, M, u, 60, 22, st); fireBolt(P, M, u, 60, 20, st); } fireBurst(M[0], M[1], 48, st, t0 + 0.7, 80); }
   shock(P[0], P[1], st, T.DDH, "214,180,128", 160); impact(P[0], P[1], st, T.DDH, 0.5);
   { const u = (st - T.DDJ) / (T.MACEX - T.DDJ + 0.4); if (u > 0 && u < 1.6) { const [sx, sy, k] = PJ(P[0] + 18, P[1] - 14, 26);   // the mace in his hand, then in pieces
@@ -671,7 +719,7 @@ function kalFx(st, t) { const H = id => HB[id].at(st), Bm = H("bhima");
     g.fillStyle = mg; g.beginPath(); g.arc(12 * k, 0, 9 * k, 0, 7); g.fill(); g.restore(); }
     const S = HB.shakra.at(T.GHIT); impact(S[0], S[1], st, T.GHIT, 0.7); }
   // Shrutayu's meteor-like arrow, cut in two by Bhima's sword
-  { const S = HB.shrutayu.at(T.MET0), Bp = HB.bhima.at(T.METCUT), u = (st - T.MET0) / (T.METCUT - T.MET0); if (u > 0 && u <= 1) fireBolt(S, Bp, u * 0.93, 40, 30, st);
+  { const S = HB.shrutayu.at(T.MET0), Bp = HB.bhima.at(T.METCUT), u = (st - T.MET0) / (T.METCUT - T.MET0); if (u > 0 && u <= 1) { fireBolt(S, Bp, u * 0.93, 40, 38, st); fireWall(S, Bp, st, T.MET0, T.METCUT, 0.93, "o", 46); }
     const v = (st - T.METCUT) / 0.8; if (v > 0 && v < 1) for (const sd of [-1, 1]) { const ang = Math.atan2(Bp[1] - S[1], Bp[0] - S[0]) + Math.PI + sd * 0.9, Q = [Bp[0] + Math.cos(ang) * 160, Bp[1] + Math.sin(ang) * 160]; fireBolt(Bp, Q, 0.15 + v * 0.6, 20, 18 * (1 - v), st); }
     slash(Bp[0], Bp[1], st, T.METCUT - 0.08, -0.4, 60); fireBurst(Bp[0], Bp[1] - 30, 30, st, T.METCUT, 70); }
   // fourteen darts (tomara), cut in three sweeps
@@ -840,7 +888,7 @@ function hud(t, st) {
 function render(t) {
   const st = storyT(t); let cam = camAt(t, st);
   const SH = [[0, 7], [B(1) - 0.1, 6], [B(2) - 0.15, 8], [B(3) - 0.15, 8], [B(4) - 0.15, 8], [B(5) - 0.15, 8], [B(6) - 0.15, 6], [T.CON1, 5], [T.COL, 12], [T.WING, 10], [T.WING + 1.7, 6], [T.ROAR, 10], [T.ACUT, 8],
-    [T.GHIT, 9], [T.METCUT, 8], [T.BCUT, 8], [T.ECUT, 10], [T.M700, 13], [T.M2000, 15], [T.SHRD, 7], [T.SATHIT, 9], [T.DARK, 6]];
+    [T.DIV + 1.0, 11], [T.DIV + 3.2, 11], [T.GHIT, 9], [T.METCUT, 8], [T.BCUT, 8], [T.ECUT, 10], [T.M700, 13], [T.M2000, 15], [T.SHRD, 7], [T.SATHIT, 9], [T.DARK, 6]];
   for (const [h0, amp] of SH) { const u = (t - h0) / 0.55; if (u >= 0 && u < 1) cam = [cam[0] + Math.sin(t * 83) * amp * (1 - u), cam[1] + Math.cos(t * 71) * amp * (1 - u), cam[2], cam[3], cam[4]]; }
   updateGL(st, cam);
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.textAlign = "left"; g.textBaseline = "alphabetic";
@@ -879,8 +927,8 @@ function render(t) {
   if (!Q.get("clean")) hud(t, st);
 }
 window.render = render; window.DBG = { SOL, solPos0, solPos, storyT, T, HB: () => HB };
-window.SFX = () => ({ hits: [0.05, B(1) - 0.1, B(2) - 0.15, B(3) - 0.15, B(4) - 0.15, B(5) - 0.15, B(6) - 0.15, T.COL, T.WING, T.WING + 1.7, T.ROAR, T.ACUT, T.GHIT, T.METCUT, T.BCUT, T.ECUT, T.M700, T.M2000, T.SHRD, T.SATHIT],
+window.SFX = () => ({ hits: [0.05, B(1) - 0.1, B(2) - 0.15, B(3) - 0.15, B(4) - 0.15, B(5) - 0.15, B(6) - 0.15, T.COL, T.WING, T.WING + 1.7, T.ROAR, T.ACUT, T.DIV + 1.0, T.DIV + 3.2, T.GHIT, T.METCUT, T.BCUT, T.ECUT, T.M700, T.M2000, T.SHRD, T.SATHIT],
   conch: [T.CON1, T.CON2, T.CON3, T.CON4, T.CON5, T.CON6, T.CON7, T.WCON, T.STOP], dur: TL.duration });
-window.READY = Promise.all([READY_TL, document.fonts.ready, document.fonts.load('800 30px "Baloo 2"')]).then(() => { initTimes(); setupHeroes(); buildGround(); buildGL(); assignDeaths(); render(0); });
+window.READY = Promise.all([READY_TL, document.fonts.ready, document.fonts.load('800 30px "Baloo 2"')]).then(() => { initTimes(); setupHeroes(); buildGround(); buildGL(); assignDeaths(); sortieDeaths(); render(0); });
 if (!navigator.webdriver) READY.then(() => { const t0 = performance.now() - (+(Q.get("t") || 0)) * 1000; const loop = () => { render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; loop(); });
 </script></body></html>

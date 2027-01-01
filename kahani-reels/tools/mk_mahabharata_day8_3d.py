@@ -30,7 +30,7 @@ R('fetch("voiceover/day6-3d/day6-timeline.json")', 'fetch("voiceover/day8-3d/day
 RB("const VY = true;", "window.COUNTS", r'''const VY = true;
 const MC = [540, 550];
 const OX0 = 110, OX1 = 970, OTOP = x => 400 + 10 * Math.sin(x * 0.02), OFR = x => 700 + 18 * Math.sin((x - OX0) * 0.035);   // the ocean: back edge and wavy front
-const OEND = 250;   // the ocean's two ends (x < 540 - OEND, x > 540 + OEND) curl in like wings
+const WIN = +(Q.get('win') || 110), WDN = +(Q.get('wdn') || 40), WRAP = t => ease(seg(t, BH8() + 0.4, BH8() + 3.0)) * (1 - 0.4 * ease(seg(t, B(9), E(9)))), PBF = +(Q.get('pbf') || 70), OEND = 250, WTH = +(Q.get('wth') || 1.0), WDX = +(Q.get('wdx') || 60), WDY = +(Q.get('wdy') || 150);   // the ocean's two ends (x < 540 - OEND, x > 540 + OEND) curl in like wings
 // a horn: a curved tapered prong from the body's top corner to a sharp tip
 const HB0 = sd => [540 + sd * 165, 1000], HT = sd => [540 + sd * 118, 790];
 function hornPoly(sd, w0 = 92) { const [bx, by] = HB0(sd), [tx, ty] = HT(sd), C = u => [bx + (tx - bx) * u + sd * 62 * Math.sin(Math.PI * u * 0.9), by + (ty - by) * u], L = [], Rr = [];
@@ -108,14 +108,18 @@ const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), r
 const gfr = v => { const q = Math.sin(v) * 43758.5453; return q - Math.floor(q); };
 let _GHP = null; const GHP = () => _GHP || (_GHP = HEROES.find(h => h.id === "ghat").at(GHT()));
 function solPos0(s, t) { let x = s.x, y = s.y; const w = warAmt(t);
-  if (s.a === "K") { if (s.ew) { const px = 540 + s.ew * OEND, py = 560; [x, y] = rot(x, y, px, py, s.ew * 0.5 * curl(t) * clamp((Math.abs(s.x - 540) - OEND) / 80)); }
+  if (s.a === "K") { if (s.ew) { const px = 540 + s.ew * OEND, py = 560, c = curl(t), f = clamp((Math.abs(s.x - 540) - OEND) / 60); const wr = WRAP(t), ff = f * clamp((Math.abs(s.x - 540) - OEND) / 140); [x, y] = rot(x, y, px, py, s.ew * (WTH * c * f + 0.22 * wr * f)); x += s.ew * (WDX * c * f - WIN * wr * ff); y += WDY * c * f + WDN * wr * ff; }   // the ocean's ends swing down and lock on the horned army's flanks
+    { const pk = clamp(1 - Math.abs(s.x - 540) / 150) * (0.4 + 0.6 * (s.front || 0)); y += 120 * pk * (0.35 * ease(seg(t, MEET - 0.2, MEET + 0.6)) + 0.65 * ease(seg(t, STRIKE() - 0.1, STRIKE() + 0.8))) * (1 - 0.5 * ease(seg(t, B(9), E(9)))); }   // the ocean's centre floods the pocket between the horns
     y += 9 * Math.sin(s.x * 0.03 - t * 2.6) * (0.35 + 0.65 * (s.front || 0)) * (1 - 0.5 * w); x += 3 * Math.sin(s.y * 0.05 - t * 2.1) * (1 - 0.5 * w);   // the ocean rolls
     y += advK(t) - MST * (1 - mk(t)) + front(s.x, t) * (0.75 + 0.25 * s.front) + 18 * press(t) * (0.6 + 0.4 * s.front) + 40 * (1 - s.front) * reinf(t);
     if (!CVB && !s.hero && HEROES.length) { const k0 = GHT() - 0.12 + 0.3 * (s.mix || 0), sk = easeOut(seg(t, k0, k0 + 0.55)) * (1 - 0.5 * ease(seg(t, E(7) + 0.8, E(7) + 3.4)));
       if (sk > 0) { const C = GHP(), dx = x - C[0], dy = y - C[1], d = Math.hypot(dx, dy) || 1, fo = clamp(1 - d / 230);
         if (fo > 0) { const m = (40 + 140 * Math.pow(gfr(s.ph * 13.7), 1.4)) * Math.pow(fo, 0.7) * sk; x += dx / d * m + Math.sin(s.ph * 5.1) * 18 * fo * sk; y += dy / d * m * 0.9; } } } }   // Ghatotkacha crashes in: Duryodhana's division is thrown apart
   else { if (s.pw) { const h = horn(t), k = clamp((1000 - s.y) / 200); y -= 62 * h * k * (0.6 + 0.4 * (s.mix || 0)); x -= s.pw * 10 * h * k; }   // the horns thrust forward
-    y += -advP(t) + MST * (1 - mk(t)) - 40 * (1 - s.front) * reinf(t); }
+    y += -advP(t) + MST * (1 - mk(t)) - 40 * (1 - s.front) * reinf(t);
+    if (!s.pw && !s.hero) { const ex = Math.abs(s.x - 540) - 150; if (ex > 0) x += Math.sign(s.x - 540) * (6 + 16 * (s.mix || 0)) * clamp(ex / 90) * ease(seg(t, STRIKE(), STRIKE() + 0.8)) * (1 - 0.6 * ease(seg(t, B(9), E(9)))); }
+    if (!s.pw && !s.hero && s.y > 985) { const dd = clamp((s.y - 990) / 250), band = Math.floor(dd * 4), sx = Math.sign(s.x - 540), ex2 = clamp((Math.abs(s.x - 540) - 120) / 120);   // the Pandava body's rear regiments march up in waves into the fight
+      const mv = ease(seg(t, STRIKE() + 0.2, STRIKE() + 2.2)) * (1 + 0.04 * Math.sin(t * 2.2 - dd * 5) * (band >= 0 ? 1 : 0)) * (1 - 0.35 * ease(seg(t, B(9), E(9)))); y -= (PBF + 45 * dd) * mv; x += sx * 22 * ex2 * mv; const rr = clamp((dd - 0.5) / 0.5) * WRAP(t); y += 60 * rr; x += sx * 40 * rr * ex2; } }
   if (w > 0 && s.front > 0.3) { const f = (s.front - 0.3) / 0.7 * w, mz = 0.55 + 0.45 * Math.sin(s.x * 0.021 + t * 0.35) * Math.sin(s.x * 0.007 - t * 0.2);
     y += (s.a === "K" ? 1 : -1) * (8 + 34 * Math.pow(s.mix || 0, 1.4) * mz) * f * (Math.abs(s.x - 540) < 120 ? 0.4 : 1); x += Math.sin(t * 2.4 + s.ph) * 1.3 * f; y += Math.cos(t * 2.1 + s.ph) * 1.3 * f; }
   return [x, y]; }
@@ -127,7 +131,7 @@ RB("function assignDeaths()", "// heroes: path keys", r'''function assignDeaths(
     ["K", 300, 540, BH0(), E(3) + 0.3, 0.55, 0.62],                                                             // Bhima's charge
     ["K", 600, 840, IR0(), E(4), 0.35, 0.5],                                                                    // Iravan
     ["K", 400, 680, GHT() - 0.1, E(7) + 0.6, 0.35, 0.95],                                                       // Ghatotkacha in Duryodhana's division
-    ["P", 280, 380, STRIKE(), E(8), 0.3, 0.5], ["P", 700, 800, STRIKE(), E(8), 0.3, 0.5],                        // the ocean's ends on the flanks
+    ["P", 280, 380, STRIKE(), E(8), 0.3, 0.5], ["P", 700, 800, STRIKE(), E(8), 0.3, 0.5], ["P", 300, 780, STRIKE() + 1.2, E(8), 0.14, 0.6], ["P", 250, 830, BH8() + 1.2, E(8) + 0.5, 0.3, 0.55], ["K", 0, 330, BH8() + 1.2, E(8) + 0.5, 0.3, 0.55], ["K", 750, 1080, BH8() + 1.2, E(8) + 0.5, 0.3, 0.55], ["K", 420, 660, STRIKE() + 1, E(8), 0.2, 0.5],                        // the ocean's ends on the flanks
     ["K", 0, 1080, MEET + 0.2, E(8), 0.12, 0.4], ["P", 0, 1080, MEET + 0.2, E(8), 0.12, 0.4]];
   for (const s of SOL) { if (s.grp === 2 || s.kal) continue;
     for (const [a, x0, x1, t0, t1, ch, dep] of Z) { if (s.a !== a || s.x < x0 || s.x > x1) continue; const d = 1 - s.front; if (d > dep) continue;
@@ -178,7 +182,7 @@ i = s.index("  const K = [[0, [540, 800, 0.64]]"); j = s.index("\n", i)
 s = s[:i] + ("  const K = [[0, [540, 820, 0.62]], [MEET + 0.2, [540, 820, 0.66]], [B(2), [540, 820, 0.68]], [E(2) + 0.2, [540, 820, 0.7]], [B(3) + 0.3, [450, 820, 0.76]], [E(3), [450, 820, 0.76]],"
   " [B(4) + 0.3, [640, 790, 0.76]], [E(6), [640, 790, 0.76]], [B(7) + 0.3, [520, 820, 0.74]], [E(7), [520, 820, 0.74]], [B(8) + 0.3, [570, 880, 0.74]], [KRI() - 0.2, [560, 900, 0.72]], [KRI() + 1.2, [590, 1030, 0.84]], [DURATION + 1, [590, 1030, 0.86]]];") + s[j:]
 i = s.index("for (const [h0, amp] of ["); j = s.index("]) {", i)
-s = s[:i] + "for (const [h0, amp] of [[MEET, 7], [STRIKE(), 11], [BH8(), 8], [SHK(4), 5], [GAR(), 5], [CUT(), 10], [ROAR(), 5], [GHT(), 10]" + s[j:]
+s = s[:i] + "for (const [h0, amp] of [[MEET, 7], [STRIKE(), 11], [BH8(), 8], ...[0, 1, 2, 3, 4, 5, 6].map(k => [BRO(k), 4]), [SHK(4), 5], [GAR(), 5], [CUT(), 10], [ROAR(), 5], [GHT(), 10]" + s[j:]
 R('    if (t < s.dieT) { const fz = faintK(s, t); if (fz > 0) { rx = (s.ph > 3.5 ? 1 : -1) * 1.45 * fz; lift = 0; } }\n', '')
 # ---- arrows
 RB("  const HB = id => HEROES.find(h => h.id === id).at(t);\n  const volley", "function ring(", r'''  const HB = id => HEROES.find(h => h.id === id).at(t);
@@ -186,7 +190,6 @@ RB("  const HB = id => HEROES.find(h => h.id === id).at(t);\n  const volley", "f
     for (let i = 0; i < n; i++) { const Q = ARW[i % ARW.length], a = Q[0], c = Q[2], d = Q[3]; const p = (t * (1.4 + c * 0.6) + d) % 1, an = a * Math.PI * 2;
       streak(A[0] + (c - 0.5) * 40, A[1] - 10, T[0] + Math.cos(an) * sp, T[1] + Math.sin(an) * sp * 0.8, p, arc, `rgba(${col},${0.95 * w})`, lw); } };
   if (!CV && !CVB) {
-    volley(HB("bhishma"), HB("bhima"), WD(1, 10), E(2), 26, 50, "255,214,170", 2.2, 80); volley(HB("bhishma"), HB("satyaki"), WD(1, 13), E(2), 22, 50, "255,214,170", 2.2, 80);
     volley(HB("iravan"), HB("shakuni"), IR0(), E(4) + 0.2, 30, 60, "170,255,240", 2.4, 60);
     volley(HB("alamb"), HB("iravan"), B(6), NAGA() + 0.3, 20, 24, "255,190,150", 2.2, 50); }
 }
@@ -274,7 +277,38 @@ function ghat8(t) { if (CV || CVB) return; const G = HEROES.find(h => h.id === "
     g.strokeStyle = "rgba(120,255,225,.5)"; g.lineWidth = 26 * B2[2]; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B2[0], B2[1]); g.stroke(); g.restore(); }
   impact(t, GHT(), 0.9, GHP());
   for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2, C = GHP(); puff(C[0] + Math.cos(a) * (60 + 60 * gfr(i)), C[1] + Math.sin(a) * 50, t - GHT() - gfr(i * 2.9) * 0.2, 1.5, 36, "215,180,130", 0.42); } }
-function craneGlow(t) { t_ = t; if (Q.has("noov")) return; if (!CV && !CVB) { hornImpacts(t, MEET, 0.85); hornImpacts(t, STRIKE(), 0.7); } tipLines(t); naga8(t); ghat8(t); if (CV || CVB) return;
+// Bhishma's aimed volley: every arrow hits a real soldier in the horns, who falls
+const BWAVES = () => [WD(1, 10) - 0.15, WD(1, 13) - 0.15, WD(2, 1) - 0.1], NBV = 230; let BVT = null, BRK = null;
+function bvInit() { if (BVT) return; const W = BWAVES(), C = SOL.filter(s => s.a === "P" && s.pw && !s.hero && s.dieT > W[0] + 0.6);
+  for (let i = C.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [C[i], C[j]] = [C[j], C[i]]; }
+  BVT = []; for (let i = 0; i < NBV && i < C.length; i++) { const t0 = W[i % 3] + (i / NBV) * 0.5, T = t0 + 0.8 + rnd() * 0.15; C[i].dieT = Math.min(C[i].dieT, T); BVT.push([C[i], t0, T, rnd()]); }
+  BRK = []; const Bh = HEROES.find(h => h.id === "bhima");
+  for (let k = 0; k < 8; k++) { const T = BRO(k), S = Bh.at(T), a = Math.PI * (1.2 + (k + 0.5) / 8 * 0.6), P = [S[0] + Math.cos(a) * 110, S[1] + Math.sin(a) * 80 - 20]; BRK.push([P, T]);
+    for (const s of SOL) { if (s.a !== "K" || s.hero || s.dieT < T) continue; const q = solPos(s, T), dx = q[0] - P[0], dy = q[1] - P[1], d = Math.hypot(dx, dy); if (d > 78 || rnd() > 0.8) continue;
+      s.dieT = T + d / 78 * 0.12; s.kbx = dx / (d + 1) * (34 - d * 0.2); s.kby = dy / (d + 1) * (34 - d * 0.2); s.kbh = 9; } } }
+function bhishma8(t) { if (CV || CVB) return; bvInit(); const W = BWAVES(); if (t < W[0] - 0.4 || t > STRIKE()) return; const A = HEROES.find(h => h.id === "bhishma").at(t);
+  const dk = ease(seg(t, W[0] - 0.4, W[0])) * (1 - ease(seg(t, STRIKE() - 0.5, STRIKE() - 0.1))); g.fillStyle = `rgba(14,8,4,${0.3 * dk})`; g.fillRect(0, 0, 1080, 1920);
+  { const [gx, gy, gk] = PJ(A[0], A[1], 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, "255,210,120", dk * 0.75, 0, t, 0.85 + 0.08 * Math.sin(t * 9)); g.restore(); }
+  g.lineCap = "round";
+  for (const [s, t0, T, c] of BVT) { const p = (t - t0) / (T - t0), [tx, ty] = solPos(s, T);
+    if (p > 0 && p < 1) { const x0 = A[0] + (c - 0.5) * 30, y0 = A[1] + 10; streak(x0, y0, tx, ty, p, 130, "rgba(255,190,90,.3)", 9); streak(x0, y0, tx, ty, p, 130, "rgba(255,248,225,.98)", 3); }
+    else if (p >= 1 && t - T < 0.5) { const u = (t - T) / 0.5, [sx, sy, k] = PJ(tx, ty, 6); g.fillStyle = `rgba(255,220,150,${0.55 * (1 - u)})`; g.beginPath(); g.arc(sx, sy, (3 + 10 * u) * k, 0, 7); g.fill(); } }
+  for (const w of W) ring(A[0], A[1], t, w, "255,226,160", 1); }
+function bhimaMace(t) { if (CV || CVB) return; bvInit(); const Bh = HEROES.find(h => h.id === "bhima");
+  for (const [P, T] of BRK) { const u = (t - T) / 0.7; if (u < -0.15 || u > 1.6) continue;
+    if (u < 0) { const S = Bh.at(t), A = PJ(S[0], S[1], 14), B2 = PJ(P[0], P[1], 14); g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round"; g.strokeStyle = "rgba(255,220,120,.7)"; g.lineWidth = 14 * A[2]; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B2[0], B2[1]); g.stroke(); g.restore(); }
+    if (u >= 0 && u < 1) { const [sx, sy, k] = PJ(P[0], P[1], 4); g.save(); g.globalCompositeOperation = "lighter";
+      const gr = g.createRadialGradient(sx, sy, 0, sx, sy, 70 * k); gr.addColorStop(0, `rgba(255,240,190,${0.9 * (1 - u)})`); gr.addColorStop(1, "rgba(255,200,90,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, 70 * k, 0, 7); g.fill();
+      for (const [r, lw] of [[20 + 110 * easeOut(u), 7], [10 + 70 * easeOut(u), 3]]) { g.strokeStyle = `rgba(255,226,150,${1 - u})`; g.lineWidth = lw * k; g.beginPath(); g.ellipse(sx, sy, r * k, r * k * SQ, 0, 0, 7); g.stroke(); } g.restore(); }
+    for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; puff(P[0] + Math.cos(a) * (30 + 30 * gfr(i + T)), P[1] + Math.sin(a) * 24, t - T - gfr(i * 2.9 + T) * 0.15, 1.2, 30, "215,180,130", 0.45); } }
+  const dk = ease(seg(t, BH0() - 0.2, BH0() + 0.2)) * (1 - ease(seg(t, E(3) + 0.2, E(3) + 0.7))); if (dk > 0) { const S = Bh.at(t), [gx, gy, gk] = PJ(S[0], S[1], 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, "255,214,120", dk * 0.9, 0, t, 0.95 + 0.1 * Math.sin(t * 11)); g.restore(); } }
+function krCover(t) { const A = HEROES.find(h => h.id === "arjuna").at(t), [ax, ay, ak] = PJ(A[0], A[1], 2); g.save(); g.translate(ax, ay); g.scale(ak * 1.25, ak * 1.25 * SQ); g.rotate(0.3);
+  const gr = g.createRadialGradient(0, 0, 20, 0, 0, 190); gr.addColorStop(0, "rgba(255,220,120,.55)"); gr.addColorStop(1, "rgba(255,200,80,0)"); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 190, 0, 7); g.fill();
+  const P = new Path2D(); for (const r of [120, 82]) { P.moveTo(r, 0); P.arc(0, 0, r, 0, Math.PI * 2); } for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; P.moveTo(Math.cos(a) * 88, Math.sin(a) * 88); P.lineTo(Math.cos(a) * 114, Math.sin(a) * 114); }
+  for (const [lw, col, bl] of [[16, "rgba(255,190,60,.35)", 24], [7, "rgba(255,214,90,.95)", 12], [2.6, "#fff6d0", 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw; g.stroke(P); } g.restore();
+  g.save(); g.font = '800 40px "Baloo 2"'; g.textAlign = "left"; g.textBaseline = "middle"; const tx = ax + 150 * ak, ty = ay - 10, w = g.measureText("सारथी कृष्ण").width;
+  g.fillStyle = "rgba(20,10,4,.85)"; g.beginPath(); g.roundRect(tx - 14, ty - 30, w + 28, 60, 12); g.fill(); g.strokeStyle = "#ffd23a"; g.lineWidth = 3; g.stroke(); g.fillStyle = "#ffe08a"; g.fillText("सारथी कृष्ण", tx, ty + 2); g.restore(); }
+function craneGlow(t) { t_ = t; if (CVB && Q.get("cvt") === "4") krCover(t); if (Q.has("noov")) return; bhishma8(t); bhimaMace(t); if (!CV && !CVB) { hornImpacts(t, MEET, 0.85); hornImpacts(t, STRIKE(), 0.7); } tipLines(t); naga8(t); ghat8(t); if (CV || CVB) return;
   const H = id => HEROES.find(h => h.id === id), at = (id, tt) => H(id).at(tt ?? t);
   brothers(t, "bhima", 8, BRO, B(3) - 0.1, E(3) + 0.9, "दुर्योधन के भाई", 440, "#ffd23a"); flash(BH8(), "255,220,150", 0.2);
   brothers(t, "iravan", 5, SHK, B(4) - 0.1, E(4) + 0.8, "शकुनि के भाई", 440, "#aef7ea");
@@ -296,6 +330,8 @@ function big(txt, t0, t1, col) { const t = t_, la = clamp((t - t0 + 0.05) / 0.15
 const lerp2 = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 ''')
 R("const SLOWT = () => [FAINT(), BREAK(), HIT()];", "const SLOWT = () => [BH8(), CUT(), GHT()];")
+# fallen soldiers: thrown back, a small hop, then flat on the ground
+R("rx = (s.ph > 3.5 ? 1 : -1) * 1.5 * f; yaw += s.ph - 3.5;", 'rx = 0; { const u = clamp((t - s.dieT) / 0.5), kb = easeOut(u); x += (s.kbx || 0) * kb; y += (s.kby ?? (s.a === "K" ? -9 : 9)) * kb; lift += (s.kbh || 3) * Math.sin(Math.PI * u); rx = (s.ph > 3.5 ? 1 : -1) * 1.57 * easeOut(clamp((t - s.dieT) / 0.42)); } yaw += s.ph - 3.5;')
 R('armyTag(A[0], A[1], "कौरव सेना", "क्रौंच व्यूह", ARMY.K.ui, tk); armyTag(P[0], P[1], "पांडव सेना", "मकर व्यूह", ARMY.P.ui, tp); }',
   'armyTag(A[0], A[1], "कौरव सेना", "सागर व्यूह", ARMY.K.ui, tk); armyTag(P[0], P[1], "पांडव सेना", "श्रृंगाटक व्यूह", ARMY.P.ui, tp); }')
 R("const A = PJ(540, 330 + advK(t) - MST * (1 - mk(t)), 20), P = PJ(540, 1150 - advP(t) + MST * (1 - mk(t)), 20);", "const A = PJ(540, 335 + advK(t) - MST * (1 - mk(t)), 20), P = PJ(540, 1300 - advP(t) + MST * (1 - mk(t)), 20);")
@@ -310,5 +346,6 @@ R("<b>कौरव</b> &nbsp;क्रौंच व्यूह &nbsp;·&nbsp; <
 i = s.index('<script>{ const T = { 3: ['); j = s.index("</script>", i) + len("</script>")
 s = s[:i] + s[j:]
 s = s.replace("(दिन 7)", "(दिन 8)")
+s = s.replace("</body>", '<script>{ const T = { 3: ["अर्जुन का बेटा नाग,", "राक्षस बना गरुड़!", "इरावान vs अलंबुष 😳"], 4: ["कल कृष्ण तोड़ेंगे", "अपनी ही प्रतिज्ञा?", "शस्त्र न उठाने का वचन 😳"] }[new URLSearchParams(location.search).get("cvt")]; if (T) addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = T[0]; document.getElementById("cvl2").textContent = T[1]; document.querySelector("#cv .red").textContent = T[2]; }); }</script></body>', 1)
 open("mahabharata-day8-3d.html", "w").write(s)
 print("ok")
