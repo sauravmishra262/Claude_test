@@ -24,6 +24,18 @@
     tourist: { skin: "#d8a070", skinD: "#b88050", hair: "#1a1220", dhoti: "#e8601a", top: "#f07a2a", plain: 1, sleeve: "#f07a2a", puffer: 1, crown: "beanie", capCol: "#2a7ac8", zip: 1, beads: 0, h: 0.95 },
     touristW:{ skin: "#e0a878", skinD: "#c08858", hair: "#1a1220", dhoti: "#d83a7a", top: "#e8508a", plain: 1, sleeve: "#e8508a", puffer: 1, crown: "beanie", capCol: "#fff4e0", zip: 1, beads: 0, h: 0.9, lashes: 1 },
     kidT:    { skin: "#e0a878", skinD: "#c08858", hair: "#1a1220", dhoti: "#e8b81a", top: "#f2c832", plain: 1, sleeve: "#f2c832", puffer: 1, crown: "beanie", capCol: "#d8262e", zip: 1, beads: 0, h: 0.62 },
+    kamla:   { skin: "#d89a68", skinD: "#b87a48", hair: "#1a1220", dhoti: "#7a1a3a", top: "#9a2450", plain: 1, sleeve: "#9a2450", shawlP: 1, crown: "bunW", beads: 1, h: 0.9, lashes: 1 },
+    harish:  { skin: "#b87a48", skinD: "#98602e", hair: "#1a1220", dhoti: "#3a3a4a", top: "#5a6a3a", plain: 1, sleeve: "#5a6a3a", crown: "kullu", muffler: "#e8a020", stubble: 1, must: 1, beads: 0, h: 0.94 },
+    pilgrim: { skin: "#d8a070", skinD: "#b88050", hair: "#1a1220", dhoti: "#2a4a8a", top: "#3a5aa0", plain: 1, sleeve: "#3a5aa0", puffer: 1, crown: "hair", muffler: "#f2861a", zip: 1, stick: 1, beads: 0, h: 0.95 },
+    pilgrimW:{ skin: "#e0a878", skinD: "#c08858", hair: "#1a1220", dhoti: "#2e8a6a", top: "#38a07a", plain: 1, sleeve: "#38a07a", puffer: 1, crown: "bunW", muffler: "#d8262e", zip: 1, beads: 0, h: 0.9, lashes: 1 },
+    oldP:    { skin: "#d8a070", skinD: "#b88050", hair: "#d8d4d0", dhoti: "#8a7a62", top: "#b8a888", plain: 1, sleeve: "#b8a888", shawlP: 1, crown: "hair", beard: 1, stick: 1, beads: 0, h: 0.9 },
+    worker:  { skin: "#b87a48", skinD: "#98602e", hair: "#1a1220", dhoti: "#4a4a52", top: "#f07a1a", plain: 1, sleeve: "#f07a1a", crown: "beanie", capCol: "#f2c81a", stubble: 1, beads: 0, h: 0.94 },
+    vendor:  { skin: "#c98a58", skinD: "#a86a3c", hair: "#1a1220", dhoti: "#5a3a2a", top: "#8a6a4a", plain: 1, sleeve: "#8a6a4a", crown: "kullu", must: 1, beads: 0, h: 0.92 },
+    aman:    { skin: "#d8a070", skinD: "#b88050", hair: "#1a1220", dhoti: "#2a3a5a", top: "#3a7ad8", plain: 1, sleeve: "#3a7ad8", crown: "hair", glasses: 1, beads: 0, h: 0.95 },
+    rohit:   { skin: "#b87a48", skinD: "#98602e", hair: "#1a1220", dhoti: "#3a3a42", top: "#f4f4f0", plain: 1, sleeve: "#f4f4f0", crown: "beanie", capCol: "#ffffff", stubble: 1, must: 1, beads: 0, h: 0.96 },
+    student: { skin: "#d8a070", skinD: "#b88050", hair: "#1a1220", dhoti: "#2a2a3a", top: "#d8402a", plain: 1, sleeve: "#d8402a", puffer: 1, crown: "hair", zip: 1, beads: 0, h: 0.9 },
+    studentW:{ skin: "#e0a878", skinD: "#c08858", hair: "#1a1220", dhoti: "#3a2a5a", top: "#8a4ac8", plain: 1, sleeve: "#8a4ac8", puffer: 1, crown: "bunW", zip: 1, beads: 0, h: 0.86, lashes: 1 },
+    staff:   { skin: "#c98a58", skinD: "#a86a3c", hair: "#1a1220", dhoti: "#2a2a32", top: "#2a2a3a", plain: 1, sleeve: "#2a2a3a", crown: "hair", beads: 0, h: 0.93 },
     woman:   { skin: "#d89a68", skinD: "#b87a48", hair: "#1a1220", dhoti: "#c8206a", dhotiP: P.gold, crown: "bunW", sash: P.gold, beads: 1, h: 0.9, lashes: 1 },
   };
   const blink = t => { const q = (t * 0.37 + 0.13) % 1; return q < 0.03; };
