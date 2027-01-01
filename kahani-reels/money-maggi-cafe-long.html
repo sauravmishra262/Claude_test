@@ -116,6 +116,17 @@ const THUMBS = {
       chalkText("CUSTOMERS / DAY", 710, 140, 30, "#ffd86a", 1, "center"); chalkText("Needed", 540, 230, 34, "#f4f2ea", 1); chalkText("35", 880, 230, 50, "#8aea7a", 1, "right"); chalkText("Came", 540, 320, 34, "#f4f2ea", 1); chalkText("20", 880, 320, 50, "#ff9a8a", 1, "right"); chalkCircle(855, 305, 48, 36, 1, "#ff7a6a");
       who("aman", 300, 700, 160, { face: "sad", pose: "chin", look: 0.6 }); },
     html: `<div class="pill">PAHADON WALI MAGGI</div><div class="w" style="left:22px;top:60px">MAGGI CAFÉ</div><div class="r" style="left:22px;top:130px;transform:rotate(-2deg)">₹10 LAKH LOSS?</div>` },
+  d: { css: TCSS, art: (lt, t) => {   // like C: every customer left ₹125, yet ₹10 lakh gone; snowy night, Rohit puzzled
+      cafe(0.5, "snow", { menu: false, wx: 60, ww: 420 }); slate(500, 90, 420, 330);
+      chalkText("EVERY CUSTOMER", 710, 140, 30, "#ffd86a", 1, "center"); chalkText("Profit", 540, 230, 34, "#f4f2ea", 1); chalkText("+₹125", 880, 230, 50, "#8aea7a", 1, "right"); chalkText("Bank", 540, 320, 34, "#f4f2ea", 1); chalkText("−₹10 lakh", 880, 320, 42, "#ff9a8a", 1, "right"); chalkCircle(800, 306, 92, 34, 1, "#ff7a6a");
+      who("rohit", 300, 730, 160, { face: "wow", pose: "chin", look: 0.6 }); },
+    html: `<div class="pill">PAHADON WALI MAGGI</div><div class="w" style="left:22px;top:60px">PROFIT ON</div><div class="w" style="left:22px;top:118px">EVERY PLATE</div><div class="r" style="left:22px;top:186px;transform:rotate(-2deg)">STILL ₹10 LAKH LOSS?</div>` },
+  e: { css: TCSS, art: (lt, t) => {   // like C: the monthly cost board, rent the biggest line; Aman shocked
+      cafe(0.5, "day", { menu: false, wx: 60, ww: 420 }); slate(500, 90, 420, 330);
+      chalkText("EVERY MONTH", 710, 140, 30, "#ffd86a", 1, "center"); chalkText("Rent", 540, 225, 34, "#f4f2ea", 1); chalkText("₹80,000", 880, 225, 44, "#ff9a8a", 1, "right"); chalkCircle(800, 210, 90, 34, 1, "#ff7a6a");
+      chalkText("Total", 540, 310, 34, "#f4f2ea", 1); chalkText("₹1,30,000", 880, 310, 44, "#ffd86a", 1, "right"); chalkText("Maggi plate ₹150", 710, 390, 28, "#8aea7a", 1, "center");
+      who("aman", 300, 700, 160, { face: "shock", pose: "point", look: 0.8 }); },
+    html: `<div class="pill">PAHADON WALI MAGGI</div><div class="w" style="left:22px;top:60px">MAGGI CAFÉ</div><div class="r" style="left:22px;top:130px;transform:rotate(-2deg)">₹1.3 LAKH A MONTH?</div>` },
 };
 const SHOTS = () => [
   [0, { art: (lt, t) => { cafe(t, "fog", { dark: 1 }); table(520, 510, 1.1, t, { bowl: 1, steam: 0 }); who("aman", 360, 512, 96, { face: "sad", pose: "chin", look: 0.6 }); who("rohit", 690, 512, 96, { face: "sad", pose: "idle", look: -0.8 }); }, zoom: [1.0, 1.05] }],

@@ -1,9 +1,10 @@
 # पहाड़ों वाली मैगी: दोस्तों का मैगी कैफ़े — YouTube upload text
 
 ## Thumbnails (for Test & Compare)
-- A `out/finance-maggi-cafe-thumb-a.png`: ₹12 LAKH → ₹1.5 LAKH · IN 7 MONTHS (recommended first)
-- B `out/finance-maggi-cafe-thumb-b.png`: QUIT THE JOB · ₹70,000 JOB | MAGGI CAFÉ · GOOD IDEA?
-- C `out/finance-maggi-cafe-thumb-c.png`: MAGGI CAFÉ · ₹10 LAKH LOSS? · Needed 35 / Came 20
+All three in the chalkboard-numbers style of C (the one you liked):
+- C `out/finance-maggi-cafe-thumb-c.png`: MAGGI CAFÉ · ₹10 LAKH LOSS? · board: customers a day, needed 35 / came 20
+- D `out/finance-maggi-cafe-thumb-d.png`: PROFIT ON EVERY PLATE · STILL ₹10 LAKH LOSS? · board: +₹125 per customer / −₹10 lakh in the bank
+- E `out/finance-maggi-cafe-thumb-e.png`: MAGGI CAFÉ · ₹1.3 LAKH A MONTH? · board: rent ₹80,000, total ₹1,30,000, Maggi plate ₹150
 
 All three fit the title below.
 
