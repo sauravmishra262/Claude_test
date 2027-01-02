@@ -38,7 +38,9 @@ function initTimes() {
   T.CUT = B(9) - 0.3;                                    // end of the flash-forward teasers
   T.GAR0 = WF(10, "गरुड़") - 0.2;                          // the gold Garuda drawn on the empty ground
   T.KF0 = WF(10, "सुबह") - 0.2;                           // dawn: the Kauravas leave their camp fires and form the Garuda
-  T.PF0 = B(19) + 0.4; T.MOON = WF(20, "व्यूह") - 0.2;     // the Pandavas form the half-moon
+  T.PF0 = B(16); T.MOON = WF(20, "व्यूह") - 0.2;
+  T.KM0 = T.KF0 + 2.8; T.KM1 = B(12); T.PM0 = B(19) + 0.2; T.PM1 = E(20) - 0.2;   // dawn: each formation marches forward into its place
+  T.AER0 = E(20) + 0.1; T.AER1 = E(22) - 0.3;                                    // aerial view of the whole field, every warrior marked     // the Pandavas form the half-moon
   T.MARCH = B(26) - 1.4; T.COL = WF(26, "टूट"); T.WING = T.COL + 1.3; T.CLX = B(27);
   T.DUST = WF(28, "धूल"); T.SUNHIDE = WF(28, "सूरज"); T.HOLD = B(30);
   T.SURR = WF(31, "घेर"); T.LOC = WF(32, "टिड्डियों") - 0.6; T.GOLD = WF(33, "सुनहरे"); T.WAH = WF(34, "वाह");
@@ -135,7 +137,7 @@ window.COUNTS = () => ["K", "P"].map(a => SOL.filter(s => s.a === a).length);
 const AR = [800, 880];
 
 // ---------- motion of the armies (story time st) ----------
-const KADV = +(Q.get("kadv") || 110), PADV = +(Q.get("padv") || 60);
+const KADV = +(Q.get("kadv") || 110), PADV = +(Q.get("padv") || 60), APK = 380, APP = 320;
 const mk = st => ease(seg(st, T.MARCH, T.COL));
 function flapAt(st, times) { let v = 0; for (const t0 of times) { const u = st - t0; if (u < -0.55 || u > 0.35) continue; v += u < -0.15 ? -0.5 * ease((u + 0.55) / 0.4) : u < 0 ? -0.5 + 0.9 * Math.pow((u + 0.15) / 0.15, 2) : 0.4 * (1 - ease(u / 0.35)); } return v; }
 const flee1 = st => bump(st, T.FLEE - 0.3, T.FLEE + 3.2, T.RALLY - 0.5, T.RALLY + 3.5);          // the Kauravas break when Duryodhana is carried off
@@ -170,13 +172,14 @@ function formK(s, st) { const t0 = s.a === "P" ? T.PF0 : T.KF0; if (st < t0) ret
 const GRP = {};
 function groupK(s, st) { const G = GRP[s.g]; return G ? bump(st, G.t0 + s.md * 0.25, G.t1 + s.md * 0.25, G.t2, G.t3) * (1 - retreat(st)) : 0; }
 function solPos0(s, st) { let x = s.x, y = s.y; const K = s.a !== "P";
-  if (K) { if (s.wing) { const k = wingK(st); [x, y] = rot(x, y, 540 + s.wing * 170, 250, s.wing * WA * k); y += WDN * k; }
+  if (K) { y -= APK * (1 - ease(seg(st, T.KM0, T.KM1)));
+    if (s.wing) { const k = wingK(st); [x, y] = rot(x, y, 540 + s.wing * 170, 250, s.wing * WA * k); y += WDN * k; }
     y += KADV * mk(st) + 24 * press(st) * (0.6 + 0.4 * (s.front || 0)) + 60 * kAdv2(st) * (0.5 + 0.5 * (s.front || 0));
     { const hw = clamp((s.y - 300) / 230) * clamp(1 - (Math.abs(s.x - 540) - 170) / 170); if (hw > 0) y += plunge(st) * hw * (0.8 + 0.2 * (s.front || 0)); }
     y -= (190 * flee1(st) * clamp((s.x + 100) / 700) * (0.7 + 0.3 * (s.mix || 0.5)) + 240 * retreat(st) * (0.7 + 0.3 * (s.mix || 0.5)));
     // all creatures wail when Krishna runs with the discus: the Kaurava front shudders
     if (!s.hero) { const r = bump(st, T.DOOM - 0.2, T.DOOM + 0.2, T.DOOM + 2.4, T.DOOM + 3.4); if (r > 0) { x += Math.sin(st * 41 + s.ph * 5) * 2.2 * r; y -= r * 18 * (s.front || 0); } } }
-  else { y += -PADV * mk(st);
+  else { y += -PADV * mk(st) + APP * (1 - ease(seg(st, T.PM0, T.PM1)));
     // the horns lean in on the Garuda's head, and press up under the wings
     if (s.horn) y -= 24 * press(st);
     // the inner ranks close in round the Garuda's head in the mouth (contact all round it)
@@ -446,14 +449,14 @@ function focus(f, st) { if (typeof f[0] === "string") { const p = HP(f[0], st); 
 function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
   return [
     // night in the Kaurava camp; dawn, the Garuda forms and is named part by part
-    K(T.CUT, ["kcamp"], 1.5, 1.36, 0.3), K(E(9), ["kcamp"], 1.9, 1.3, 0.1), K(B(10) + 1, [540, 60], 0.7, 1.15, 3.0), K(E(10), [540, 250], 0.55, 1.05, 2.75), K(E(11), [540, 200], 0.55, 0.55, 0),
+    K(T.CUT, ["kcamp"], 1.5, 1.36, 0.3), K(E(9), ["kcamp"], 1.9, 1.3, 0.1), K(B(10) + 1, [540, -320], 0.72, 1.18, 2.9), K(E(10), [540, -160], 0.62, 1.16, 1.8), K(E(11) - 0.2, [540, 120], 0.6, 1.12, 1.5),
     K(B(12) + 0.5, ["bhishma", 0, 20], 2.2, 0.9, 0.15), K(E(12), ["bhishma", 0, 20], 2.3, 0.92, 0.05), K(B(13) + 0.4, [540, 580], 2.0, 0.86, 0), K(E(13), [540, 580], 2.1, 0.86, -0.05),
     K(B(14) + 0.4, [545, 480], 1.9, 0.84, 0.05), K(E(14), [545, 480], 1.9, 0.84, 0), K(B(15) + 0.4, [540, 410], 1.6, 0.82, 0), K(E(15), [560, 410], 1.65, 0.82, 0.05),
     K(B(16) + 0.5, ["duryo"], 1.7, 0.84, 0.1), K(E(16), ["duryo"], 1.8, 0.86, 0), K(B(17) + 0.4, [540, -380], 1.7, 0.84, 0), K(E(17), [540, -380], 1.7, 0.84, 0),
     K(B(18) + 0.5, [-230, 60], 1.0, 0.8, -0.1), K(WF(18, "दूसरी"), [-230, 60], 1.0, 0.8, -0.1), K(WF(18, "दूसरी") + 1.2, [1310, 60], 1.0, 0.8, 0.1), K(E(18), [1310, 60], 1.0, 0.8, 0.1),
     // the half-moon
-    K(B(19) + 0.6, [540, 1080], 0.72, 0.8, 0), K(E(19), [540, 1080], 0.65, 0.62, 0), K(E(20), [540, 1080], 0.62, 0.52, 0),
-    K(B(21) + 0.4, ["bhima"], 2.0, 0.88, 0.2), K(E(21), ["bhima"], 2.1, 0.9, 0.25), K(B(22) + 0.4, [1050, 1030], 1.5, 0.84, 0.2), K(E(22), [930, 1330], 1.5, 0.84, 0.15),
+    K(B(19) + 0.6, [540, 1380], 0.72, 1.18, 1.7), K(E(19), [540, 1260], 0.68, 1.15, 1.45), K(B(20) + 0.5, [540, 1120], 0.6, 0.95, 0.7),
+    K(T.AER0 + 0.6, [540, 540], 0.43, 0.2, 0), K(T.AER1, [540, 560], 0.45, 0.2, 0),
     K(B(23) + 0.5, [540, 1410], 1.6, 0.9, 0), K(E(23), [480, 1410], 1.7, 0.9, -0.05), K(B(24) + 0.4, [230, 1320], 1.5, 0.86, -0.1), K(E(24), [40, 1050], 1.5, 0.86, -0.2),
     K(B(25) + 0.5, ["arjuna", 0, 20], 2.2, 1.2, -0.25), K(E(25), ["arjuna", 0, 20], 2.3, 1.25, -0.35),
     // march and collision: the wings slam onto the horns
@@ -748,14 +751,15 @@ function mahFx(st) { if (st < T.GAND - 0.5 || st > E(110)) return; const A = HB.
     else if (p >= 1 && st - T1 < 0.5 && c < 0.35) fireBurst(tx, ty, 6, st, T1, 34); } }
 // the gold Garuda drawn on the empty ground at dawn; the gold half-moon when the Pandavas answer
 function garudaLine(st) { const k = ease(seg(st, T.GAR0, T.GAR0 + 3)), al = 1 - ease(seg(st, E(11) + 0.2, E(12) + 0.6)); if (k <= 0 || al <= 0) return;
-  const P = new Path2D(), add = (pts, close = true) => { pts.forEach(([x, y], i) => { const [sx, sy] = PJ(x, y, 4); i ? P.lineTo(sx, sy) : P.moveTo(sx, sy); }); if (close) P.closePath(); };
+  const P = new Path2D(); let add = (pts, close = true) => { pts.forEach(([x, y], i) => { const [sx, sy] = PJ(x, y, 4); i ? P.lineTo(sx, sy) : P.moveTo(sx, sy); }); if (close) P.closePath(); };
   const ell = (e) => Array.from({ length: 48 }, (_, i) => [e[0] + Math.cos(i / 48 * 6.283) * e[2], e[1] + Math.sin(i / 48 * 6.283) * e[3]]);
+  const oy = -APK * (1 - ease(seg(st, T.KM0, T.KM1))); add = ((f) => (pts, c) => f(pts.map(([x, y]) => [x, y + oy]), c))(add);
   add(GWR.map(([x, y]) => [GXf(x), GYf(y)])); add(GWL.map(([x, y]) => [GXf(x), GYf(y)])); add(ell(GBODY)); add(ell(GHEAD)); add([[500, 850], [580, 850], [540, 905]].map(([x, y]) => [GXf(x), GYf(y)])); add(GTAIL.map(([x, y]) => [GXf(x), GYf(y)]));
   goldStroke(P, k, al, 16000); }
 function moonLine(st) { const k = ease(seg(st, T.MOON, T.MOON + 2.6)), al = 1 - ease(seg(st, E(20) + 0.6, E(21) + 0.6)); if (k <= 0 || al <= 0) return;
   const P = new Path2D(), pts = [], a0 = -0.684, a1 = Math.PI + 0.684; for (let i = 0; i <= 60; i++) { const a = a0 + (a1 - a0) * i / 60; pts.push([HMO[0] + Math.cos(a) * HMO[2], HMO[1] + Math.sin(a) * HMO[2]]); }
   const b0 = Math.PI + 0.147, b1 = -0.147; for (let i = 0; i <= 50; i++) { const a = b0 + (b1 - b0) * i / 50; pts.push([HMI[0] + Math.cos(a) * HMI[2], HMI[1] + Math.sin(a) * HMI[2]]); }
-  pts.forEach(([x, y], i) => { const [sx, sy] = PJ(x, y - PADV * mk(st), 4); i ? P.lineTo(sx, sy) : P.moveTo(sx, sy); }); P.closePath(); goldStroke(P, k, al, 9000); }
+  pts.forEach(([x, y], i) => { const [sx, sy] = PJ(x, y - PADV * mk(st) + APP * (1 - ease(seg(st, T.PM0, T.PM1))), 4); i ? P.lineTo(sx, sy) : P.moveTo(sx, sy); }); P.closePath(); goldStroke(P, k, al, 9000); }
 function goldStroke(P, k, al, L) { g.save(); g.globalAlpha = al; g.lineJoin = "round"; g.lineCap = "round"; g.setLineDash([L * k, 99999]);
   for (const [lw, col, bl] of [[16, "rgba(255,190,60,.35)", 24], [7, "rgba(255,214,90,.95)", 12], [2.6, "#fff6d0", 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw; g.stroke(P); } g.restore(); }
 // the end: a gold gada draws itself over the Kaurava camp, then the day-4 question
@@ -797,6 +801,18 @@ function wingBanners(st) { for (const [x, y, t0, t1, nm, sub] of [[-330, 40, WF(
     g.save(); g.globalAlpha = al; g.textAlign = "center"; const w = 360, h = 92, bx = cx - w / 2, by = cy - h / 2; g.fillStyle = "rgba(14,10,8,0.84)"; g.beginPath(); g.roundRect(bx, by, w, h, 10); g.fill();
     g.fillStyle = ARMY.K.ui; g.fillRect(bx, by, 10, h); g.fillRect(bx + w - 10, by, 10, h); g.strokeStyle = "#e8c45a"; g.lineWidth = 2.5; g.beginPath(); g.roundRect(bx, by, w, h, 10); g.stroke();
     g.font = '800 44px "Baloo 2"'; g.fillStyle = ARMY.K.ui; g.fillText(nm, cx, by + 50); g.font = '600 22px "Baloo 2"'; g.fillStyle = "#f3e6c8"; g.fillText(sub, cx, by + 80); g.restore(); g.textAlign = "left"; } }
+
+// the aerial roster: a small tag for every warrior at his place, stacked in columns so no two overlap
+function roster(st, al) { const L = [];
+  for (const h of HEROES) { if (!h.vis(st)) continue; const [x, y] = h.at(st), [sx, sy] = PJ(x, y, 16); L.push({ h, sx, sy, side: x < 540 || (x === 540) ? -1 : 1 }); }
+  g.save(); g.globalAlpha = al; g.font = '700 23px "Baloo 2"'; g.textBaseline = "middle";
+  for (const side of [-1, 1]) for (const a of ["K", "P"]) { const C = L.filter(l => l.side === side && l.h.a === a).sort((p, q) => p.sy - q.sy); if (!C.length) continue;
+    const cx = side < 0 ? Math.min(...C.map(l => l.sx)) - 70 : Math.max(...C.map(l => l.sx)) + 70; let yy = -1e9;
+    for (const l of C) { const bh = 32, w = g.measureText(l.h.nm).width + 20; let ly = Math.max(l.sy, yy + bh + 5); yy = ly; const lx = side < 0 ? cx - w : cx, col = ARMY[a].ui;
+      g.strokeStyle = col; g.lineWidth = 1.8; g.beginPath(); g.moveTo(l.sx, l.sy); g.lineTo(side < 0 ? lx + w : lx, ly); g.stroke();
+      g.fillStyle = "rgba(14,10,8,.88)"; g.fillRect(lx, ly - bh / 2, w, bh); g.fillStyle = col; g.fillRect(side < 0 ? lx + w - 4 : lx, ly - bh / 2, 4, bh);
+      g.fillStyle = "#fff"; g.textAlign = "left"; g.fillText(l.h.nm, lx + 10, ly + 2); } }
+  g.restore(); g.textBaseline = "alphabetic"; }
 
 // ---------- HUD (voice time) ----------
 const CHAP = () => [[0, "तीसरा दिन"], [B(9), "रात: भीष्म की तैयारी"], [B(11), "गरुड़ व्यूह"], [B(19), "अर्धचंद्र व्यूह"], [B(26), "टक्कर"], [B(31), "घिरे हुए अर्जुन"], [B(35), "सात्यकि और अभिमन्यु"],
@@ -900,7 +916,9 @@ function render(t) {
   { const sun = bump(st, T.SUNSET - 1, T.SUNSET + 3, T.NIGHT, T.NIGHT + 2); if (sun > 0) { g.fillStyle = `rgba(255,110,40,${0.08 * sun})`; g.fillRect(0, 0, W, H); } }
   { const n = night(st); if (n > 0) { g.fillStyle = `rgba(10,18,50,${0.22 * n})`; g.fillRect(0, 0, W, H); } }
   const vg = g.createRadialGradient(960, 560, 520, 960, 560, 1180); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)"); g.fillStyle = vg; g.fillRect(0, 0, W, H);
-  if (!Q.get("clean") || HF) for (const [x, y, h, a] of labs) label(x, y, h.name(st), ARMY[h.a].ui, h.lab, false, a);
+  const rk = bump(t, T.AER0 + 0.3, T.AER0 + 0.9, T.AER1 - 0.3, T.AER1 + 0.2);
+  if (!Q.get("clean") || HF) for (const [x, y, h, a] of labs) label(x, y, h.name(st), ARMY[h.a].ui, h.lab, false, a * (1 - rk));
+  if (rk > 0 && !Q.get("clean")) roster(st, rk);
   for (const f0 of [B(1) - 0.1, B(2) - 0.15, B(3) - 0.15, B(4) - 0.15, B(5) - 0.15, B(6) - 0.15, B(7) - 0.15, T.CUT, T.COL, T.WING, T.BHIT, T.TEN, T.MAH, T.JCUT]) { const f = 1 - (t - f0) / 0.3; if (t >= f0 && f > 0) { g.fillStyle = `rgba(255,214,150,${0.42 * f})`; g.fillRect(0, 0, W, H); } }
   g.textAlign = "left"; g.textBaseline = "alphabetic";
   if (!Q.get("clean")) hud(t, st);
