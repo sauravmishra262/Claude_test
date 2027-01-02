@@ -7,7 +7,7 @@ Deep, powerful Hindi storyteller, medium-fast pace, no pauses between sentences,
 
 ## Voice script v2 (heavier words; record as ONE file, one line after another)
 ```
-महाभारत का नौवाँ दिन, जिस दिन स्वयं श्रीकृष्ण को अपनी प्रतिज्ञा तोड़नी पड़ी। भीष्म ने रचा सर्वतोभद्र व्यूह, चारों दिशाओं से अभेद्य एक दुर्ग।
+महाभारत का नौवाँ दिन। भीष्म ने रचा सर्वतोभद्र व्यूह, चारों दिशाओं से अभेद्य एक दुर्ग।
 अग्रभाग में स्वयं पितामह, मध्य में दुर्योधन, और पृष्ठभाग में मायावी राक्षस अलंबुष।
 शंखनाद हुआ, और अभिमन्यु प्रलय बनकर कौरव सेना पर टूट पड़ा।
 अलंबुष ने माया से घोर अंधकार फैलाया, पर अभिमन्यु के सूर्य अस्त्र ने रणभूमि को प्रकाश से भर दिया।
@@ -18,12 +18,7 @@ Deep, powerful Hindi storyteller, medium-fast pace, no pauses between sentences,
 भीष्म ने हाथ जोड़कर पुकारा, आइए प्रभु, आपके हाथों मृत्यु भी मेरा सौभाग्य होगी! और अर्जुन ने दौड़कर श्रीकृष्ण को थाम लिया।
 और उसी रात, पितामह ने स्वयं बता दिया अपनी पराजय का रहस्य। क्या था वह रहस्य?
 ```
-About 135 words, about 45 s at this pace.
-
-Line 1 now opens with the day's biggest moment (Krishna breaking his vow), which also picks up Day 8's teaser. If you prefer the usual opening, use this first line instead:
-```
-महाभारत का नौवाँ दिन। भीष्म ने रचा सर्वतोभद्र व्यूह, चारों दिशाओं से अभेद्य एक दुर्ग।
-```
+About 125 words, about 42 s at this pace.
 
 ## Fact check (source: Bhishma Parva, "The Ninth Day of the Great Battle", `6_Bhisma_Parva.txt` in the KaggleTilak text)
 - **Sarvatobhadra:** "On the ninth day… Bhishma… arranged his phalanxes in the formation called sarvatobhadra." The name means "guarded/auspicious on every side"; "चारों ओर से बंद किला" is our plain-Hindi picture of it (artistic).
