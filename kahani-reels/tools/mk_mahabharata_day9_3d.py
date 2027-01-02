@@ -96,7 +96,15 @@ let ARC = { t: -1, a: [] }, ARENAS = () => [];
 function arenasAt(t) { if (ARC.t === t) return ARC.a; const a = [];
   for (const [pos, t0, t1, t2, t3, R] of ARENAS()) { const k = ease(seg(t, t0, t1)) * (1 - ease(seg(t, t2, t3))); if (k <= 0) continue; const [x, y] = pos(t); a.push([x, y - 20, R * k]); }
   ARC = { t, a }; return a; }
+// ?kp=1: soldiers step aside and open a lane just ahead of Krishna as he runs to Bhishma; the lane stays open until he is held back
+const KP = Q.get("kp") === "1"; let KPATH = null, KPC = { t: -1, v: null };
+function kpAt(t) { if (KPC.t === t) return KPC.v; let v = null;
+  if (KP && KPATH && t > KR0() - 0.1 && t < NIGHT() + 1.2) { const A = HEROES.find(h => h.id === "arjuna").home(KR0()), B = HEROES[0].at(t), K = KPATH(t), dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    const uk = ((K[0] - A[0]) * ux + (K[1] - A[1]) * uy) / L, cl = 1 - ease(seg(t, HOLD() + 0.6, NIGHT() + 1.0)); v = [A[0], A[1] - 20, ux, uy, L, uk, cl]; }
+  KPC = { t, v }; return v; }
 function solPos(s, t) { let [x, y] = solPos0(s, t); if (!ENH || s.hero || CV) return [x, y];
+  const kv = kpAt(t); if (kv) { const [ax, ay, ux, uy, L, uk, cl] = kv, rx = x - ax, ry = y - ay, u = (rx * ux + ry * uy) / L, d = -rx * uy + ry * ux, W = 85;
+    if (u > -0.05 && u < 1.02 && Math.abs(d) < W * 1.9) { const op = clamp((uk + 0.14 - u) / 0.1) * cl; if (op > 0) { const pu = W * Math.pow(1 - Math.abs(d) / (W * 1.9), 1.1) * op * 1.25, sg = d >= 0 ? 1 : -1; x += -uy * sg * pu; y += ux * sg * pu; } } }
   for (const [cx, cy, R] of arenasAt(t)) { const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) + 1e-6; if (d < R * 1.6) { const nd = d + R * Math.pow(1 - d / (R * 1.6), 1.3) * 1.0; x = cx + dx / d * nd; y = cy + dy / d * nd; } }
   return [x, y]; }
 const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), rx = x - px, ry = y - py; return [px + rx * c - ry * sn, py + rx * sn + ry * c]; };
@@ -163,6 +171,7 @@ function setupHeroes() {
     if (t < P[0][0]) return [lerp(h[0], P[0][1][0], ease(seg(t, JMP() - 0.3, P[0][0]))), lerp(h[1], P[0][1][1], ease(seg(t, JMP() - 0.3, P[0][0])))];
     for (let i = 0; i < P.length - 1; i++) if (t < P[i + 1][0]) { const u = ease(seg(t, P[i + 1][0] - 0.2, P[i + 1][0])); return [lerp(P[i][1][0], P[i + 1][1][0], u), lerp(P[i][1][1], P[i + 1][1][1], u)]; }
     const L = P[P.length - 1][1], u = ease(seg(t, E(5) + 0.4, E(5) + 1.6)); return [lerp(L[0], h[0], u), lerp(L[1], h[1], u)]; };
+  KPATH = KT;
   const MOVE = { abhi: AB, krishna: KT, arjuna: AR, bhima: BM,
     alamb: go("alamb", t => AB(t), () => B(3) - 0.4, () => DARK() - 0.1, () => SUNB() + 0.15, () => SUNB() + 1.3, -30, -72) };
   const sp = (a, b) => t => t > a() && t < b();
@@ -312,15 +321,15 @@ function storm9(t) { if (CV || CVB) return; const t0 = VAY() - 0.1, t1 = FLE() +
 function krishna9(t) { if (CV || CVB) return; if (t < KRN() - 0.2 || t > NIGHT() + 1.5) return; const K = HA("krishna").at(t), A = HA("arjuna").at(t);
   const f = clamp((t - KRN() + 0.2) / 0.4) * (1 - ease(seg(t, NIGHT() + 0.4, NIGHT() + 1.5)));
   if (t > KR0()) for (let i = 1; i < 16; i++) { const tt = t - i * 0.07; if (tt < KR0()) break; const p = HA("krishna").at(tt); puff(p[0], p[1], i * 0.07, 1.1, 18, "255,214,120", 0.35 * f); }
-  lightAt("krishna", t, "255,214,90", f, 1.1);
+  lightAt("krishna", t, "255,214,90", f, KP ? 0.55 : 1.1);
   { const u = (t - VOW()) / 0.9; if (u > 0 && u < 1) { const [sx, sy, k] = PJ(A[0], A[1], 20); g.save(); g.lineCap = "round"; for (const sd of [-1, 1]) { g.strokeStyle = `rgba(255,220,120,${1 - u})`; g.lineWidth = 7 * k; g.beginPath(); g.arc(sx + sd * 60 * easeOut(u) * k, sy - 20 * u * k, 70 * k, sd > 0 ? -1.3 : 1.85, sd > 0 ? 1.3 : 4.45); g.stroke(); } g.restore(); flash(VOW(), "255,226,150", 0.22); } }
   tokenAt("krishna", t);
-  { const wk = ease(seg(t, KR0() - 0.2, KR0() + 0.25)) * (1 - ease(seg(t, NIGHT() + 0.2, NIGHT() + 0.9))); if (wk > 0) { const [wx, wy, k] = PJ(K[0] + 34, K[1] + 4, 70), R = 44 * k * wk;
+  { const wk = ease(seg(t, KR0() + 0.28, KR0() + 0.55)) * (1 - ease(seg(t, NIGHT() + 0.2, NIGHT() + 0.9))); if (wk > 0) { const [wx, wy, k] = PJ(KP ? K[0] : K[0] + 34, K[1] + 4, KP ? 34 : 70), R = (KP ? 26 : 44) * k * wk;
     g.save(); g.translate(wx, wy); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(0, 0, R * 0.3, 0, 0, R * 2.4); gr.addColorStop(0, "rgba(255,220,120,.55)"); gr.addColorStop(1, "rgba(255,180,60,0)"); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, R * 2.4, 0, 7); g.fill(); g.globalCompositeOperation = "source-over";
     g.rotate(t * 7); g.lineCap = "round"; for (const [lw, col] of [[7, "rgba(120,60,10,.9)"], [4, "#ffd45a"], [1.6, "#fff6d0"]]) { g.strokeStyle = col; g.lineWidth = lw * k; g.beginPath(); g.arc(0, 0, R, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, R * 0.22, 0, 7); g.stroke();
       for (let i = 0; i < 8; i++) { const an = i / 8 * Math.PI * 2; g.moveTo(Math.cos(an) * R * 0.22, Math.sin(an) * R * 0.22); g.lineTo(Math.cos(an) * R, Math.sin(an) * R); } g.stroke(); } g.restore();
-    pop("रथ का पहिया", [K[0] + 40, K[1]], KR0() + 0.35, KR0() + 2.2, "#ffe08a", 40, "center", 0, -175); } }
-  pop("प्रतिज्ञा टूटी!", A, VOW(), KR0() + 0.25, "#ffe08a", 46, "left", 60, -70);
+    if (KP) pop("रथ का पहिया", [K[0], K[1]], KR0() + 0.4, KR0() + 2.2, "#ffe08a", 44, "center", -Math.sin(kpYaw()) * 70, -Math.cos(kpYaw()) * 70); else pop("रथ का पहिया", [K[0] + 40, K[1]], KR0() + 0.4, KR0() + 2.2, "#ffe08a", 40, "center", 0, -175); } }
+  if (KP) pop("प्रतिज्ञा टूटी!", A, VOW(), KR0() + 0.25, "#ffe08a", 46, "center", -Math.sin(kpYaw()) * 60, -Math.cos(kpYaw()) * 60); else pop("प्रतिज्ञा टूटी!", A, VOW(), KR0() + 0.25, "#ffe08a", 46, "left", 60, -70);
   { const u = clamp((t - HOLD()) / 0.7); if (u > 0 && u < 1) ring(K[0], K[1], t, HOLD(), "200,255,245", 2); }
   pop("अर्जुन ने रोका", K, HOLD(), NIGHT() + 0.6, "#aef7ea", 42, "left", 60, 40); }
 // night: the field goes dark blue, a gold light stays on Bhishma; tomorrow's question
@@ -383,5 +392,12 @@ i = s.index('<script>{ const T = { 3: ['); j = s.index("</script>", i) + len("</
 s = s[:i] + s[j:]
 s = s.replace("(दिन 7)", "(दिन 9)")
 s = s.replace("</body>", '<script>{ const T = { 3: ["कृष्ण दौड़े", "भीष्म की ओर!", "प्रतिज्ञा टूटी 😳"], 4: ["अभिमन्यु ने चीरा", "माया का अंधेरा!", "सूर्य अस्त्र 😳"] }[new URLSearchParams(location.search).get("cvt")]; if (T) addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = T[0]; document.getElementById("cvl2").textContent = T[1]; document.querySelector("#cv .red").textContent = T[2]; }); }</script></body>', 1)
+
+# ?kp=1: a chase camera behind Krishna, low, looking past him at Bhishma
+R('function camAt(t) {\n  const bh = HEROES[0].at(t);', 'let _KY = null; function kpYaw() { if (_KY !== null) return _KY; const a = HEROES.find(h => h.id === "krishna").at(KR0()), b = HEROES.find(h => h.id === "krishna").at(HOLD()); return (_KY = Math.atan2(-(b[0] - a[0]), -(b[1] - a[1]))); }\nfunction kpF(t) { return KP ? ease(seg(t, KR0() - 0.9, KR0() + 0.1)) * (1 - ease(seg(t, HOLD() + 0.5, HOLD() + 1.7))) : 0; }\nfunction camAt(t) { const c0 = camAt0(t), f = kpF(t); if (f <= 0) return c0; const k = HEROES.find(h => h.id === "krishna").at(t), b = HEROES[0].at(t), fx = lerp(k[0], b[0], 0.22), fy = lerp(k[1], b[1], 0.22);\n  return [lerp(c0[0], fx, f), lerp(c0[1], fy, f), Math.exp(lerp(Math.log(c0[2]), Math.log(4.2), f))]; }\nfunction camAt0(t) {\n  const bh = HEROES[0].at(t);')
+R('function tiltAt(t) { return TQ || (COVER ? TILT : camK(t, 1)); } function yawAt(t) { return YQ || (COVER ? 0 : camK(t, 2)); }', 'function tiltAt(t) { return TQ || (COVER ? TILT : lerp(camK(t, 1), 1.4, kpF(t))); } function yawAt(t) { return YQ || (COVER ? 0 : lerp(camK(t, 2), kpYaw(), kpF(t))); }')
+R('function lightAt(id, t, col, a, big) { const [x, y] = HA(id).at(t), [gx, gy, gk] = PJ(x, y, 1);', 'function lightAt(id, t, col, a, big) { const [x, y] = HA(id).at(t), [gx, gy, gk0] = PJ(x, y, 1), gk = KP ? Math.min(gk0, 1.3) : gk0;')
+R('function ring(x, y, t, t0, col, n = 3) { const [sx, sy, k] = PJ(x, y, 2);', 'function ring(x, y, t, t0, col, n = 3) { const [sx, sy, k0] = PJ(x, y, 2), k = KP ? Math.min(k0, 1.3) : k0;')
+R('g.strokeStyle = col; g.lineWidth = lw * C[2]; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(C[0], C[1]); g.stroke(); }', 'g.strokeStyle = col; g.lineWidth = lw * (KP ? Math.min(C[2], 1.2) : C[2]); g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(C[0], C[1]); g.stroke(); }')
 open("mahabharata-day9-3d.html", "w").write(s)
 print("ok")
