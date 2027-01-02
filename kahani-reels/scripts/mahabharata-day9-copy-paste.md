@@ -5,32 +5,32 @@
 Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dramatic but clear.
 ```
 
-## Voice script (record as ONE file, one line after another)
+## Voice script v4 (shorter: v3 came out at 55 s; record as ONE file, one line after another)
 ```
-महाभारत का नौवाँ दिन। भीष्म ने रचा सर्वतोभद्र व्यूह, चारों ओर से बंद एक किला।
-सबसे आगे भीष्म, बीच में दुर्योधन, और पीछे राक्षस अलंबुष।
-शंख गरजे, और अभिमन्यु कौरव सेना पर टूट पड़ा।
-अलंबुष ने माया से अंधेरा फैलाया, तो अभिमन्यु ने सूर्य अस्त्र से उजाला कर दिया।
-अर्जुन के वायव्य अस्त्र ने आँधी उठा दी, और त्रिगर्त सेना भाग खड़ी हुई।
-भीम रथ से उतरे, और गदा से पूरी हाथी सेना कुचल दी।
-तब भीष्म ने ऐसा कहर बरपाया कि पांडव सेना बिखर गई।
-अर्जुन को संकट में देख, कृष्ण ने अपनी प्रतिज्ञा तोड़ दी, और रथ से कूदकर भीष्म की ओर दौड़ पड़े!
-भीष्म ने हाथ जोड़ दिए, आइए प्रभु! और अर्जुन ने दौड़कर कृष्ण को रोक लिया।
-और उसी रात, भीष्म ने खुद बता दिया अपनी हार का रहस्य। क्या था वह?
+महाभारत का नौवाँ दिन। भीष्म ने रचा सर्वतोभद्र व्यूह, हर तरफ़ से बंद एक किला।
+आगे भीष्म, बीच में दुर्योधन, पीछे मायावी अलंबुष।
+शंख गूँजे, और अभिमन्यु कहर बनकर टूट पड़ा।
+अलंबुष ने माया से अंधेरा किया, अभिमन्यु के सूर्य अस्त्र ने उसे चीर दिया।
+अर्जुन के वायव्य अस्त्र से तूफ़ान उठा, त्रिगर्त सेना जान बचाकर भागी।
+भीम ने गदा से पूरी हाथी सेना रौंद डाली।
+फिर जागा भीष्म का खौफ़नाक रूप, पांडव सेना में कोहराम मच गया।
+अर्जुन को मुसीबत में देख, कृष्ण प्रतिज्ञा तोड़कर भीष्म की ओर दौड़ पड़े!
+भीष्म बोले, आइए प्रभु, आपके हाथों मरना मेरा सौभाग्य है! पर अर्जुन ने कृष्ण को रोक लिया।
+उसी रात भीष्म ने खुद बताया अपनी हार का राज़। क्या था वह?
 ```
-About 110 words, about 40 s at this pace.
+About 100 words (v3 was 125), so about 42–44 s at the same pace.
 
 ## Fact check (source: Bhishma Parva, "The Ninth Day of the Great Battle", `6_Bhisma_Parva.txt` in the KaggleTilak text)
-- **Sarvatobhadra:** "On the ninth day… Bhishma… arranged his phalanxes in the formation called sarvatobhadra." The name means "guarded/auspicious on every side"; "चारों ओर से बंद किला" is our plain-Hindi picture of it (artistic).
+- **Sarvatobhadra:** "On the ninth day… Bhishma… arranged his phalanxes in the formation called sarvatobhadra." The name means "guarded/auspicious on every side"; "हर तरफ़ से बंद एक किला" is our plain-Hindi picture of it (artistic).
 - **Positions:** "Kripa, Kritavarman… Shakuni, Jayadratha… and the Grandsire Bhishma… in the forefront"; "Drona, Bhurishrava, Salya and Bhagadatta… right wing"; "Ashvatthama, Somadatta… left wing"; "In the middle of the formation was Duryodhana"; "Alambusha and Shrutayush… in the rear".
 - **Abhimanyu attacks first:** "Abhimanyu assaulted the Kaurava forces… routed the Kaurava army from one end of the battlefield to the other."
 - **Darkness vs the solar weapon:** Alambusha "covered all directions with a dense darkness… Subhadra's son released a solar weapon that lit up the battlefield"; Alambusha then "abandoned his chariot and fled".
 - **Vayavya vs the Trigartas:** "Arjuna invoked the Vayavya weapon which caused a hurricane… the soldiers of the Trigarta army, fearful of their life, ran from the battlefield." (Left out: which weapon Drona used to stop the wind; the versions differ.)
 - **Bhima and the elephants:** "descending from his chariot, he began to slaughter those huge beasts… with his powerful mace… What ever elephants were left, fled away."
 - **Bhishma's havoc:** "The Pandavas, with the greatest effort, could not rally their army… the Pandava Army broke and fled the battlefield."
-- **Krishna breaks his vow:** Arjuna "was not fighting to full capacity… Breaking his own promise not to fight… descended from the chariot… rushed at Bhishma." **Left out:** what Krishna held. This text says a chariot wheel; the Ganguli translation has his whip on day 9 (the discus is on day 3). So the script only says he jumped down and ran at Bhishma, and the picture shows no weapon.
-- **Bhishma's welcome:** "Come, come, O lotus-eyed one. I offer you my respectful obeisances… destroy me in this battle." ("आइए प्रभु" is a short Hindi rendering.)
-- **Arjuna stops him:** "Arjuna ran after Lord Krishna and seized him… You should not break the promise."
+- **Krishna's vow** (not to take up arms in the war) and **he breaks it:** Arjuna "was not fighting to full capacity… Breaking his own promise not to fight… descended from the chariot… rushed at Bhishma." **Left out:** what Krishna held. This text says a chariot wheel; the Ganguli translation has his whip on day 9 (the discus is on day 3). So the script only says he jumped down and ran at Bhishma, and the picture shows no weapon.
+- **Bhishma's welcome:** "Come, come, O lotus-eyed one. I offer you my respectful obeisances… O my Lord, destroy me in this battle so that I may win great fame." ("आइए प्रभु, आपके हाथों मरना मेरा सौभाग्य है" is a Hindi rendering of this. Bhishma kept shooting while he said it, so the script does not say he lowered his bow.)
+- **Arjuna stops him:** "Arjuna ran after Lord Krishna and seized him… You should not break the promise." ("थाम लिया"; the script does not say how he held him, since versions differ.)
 - **The night:** the Pandavas go to Bhishma's tent and he tells them how he can be defeated (Shikhandi before Arjuna). The teaser only asks "क्या था वह?"; the answer is Day 10.
 - **Artistic:** the square "fortress" shape on the map, the Pandava army's shape (the text names no Pandava formation for day 9, so the reel just says "पांडव सेना"), the effects (darkness, sunlight, wind) and the army counters.
 
