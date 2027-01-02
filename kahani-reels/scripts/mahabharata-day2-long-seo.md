@@ -2,21 +2,29 @@
 
 Every fact below is in the video's script and was checked against the Bhishma Parva (see the "Fact check" section of `mahabharata-day2-long-copy-paste.md`).
 
-## Title (Hindi + English, under 100 characters)
+## Title (matches the thumbnails, under 100 characters)
+Main title, fits thumbnails C, B and A, so it works in YouTube's thumbnail Test & Compare:
 ```
-महाभारत युद्ध दूसरा दिन: अकेले भीम ने मिटाई कलिंग सेना | Mahabharata War Day 2 | Kurukshetra
+महाभारत युद्ध का दूसरा दिन: 5 महारथियों पर भारी अर्जुन, कलिंग पर अकेले भीम | Mahabharata War Day 2
 ```
-Other options (same length rule):
+One title per thumbnail, if you test titles instead:
 ```
-महाभारत दूसरा दिन: जिस रात युधिष्ठिर वन जाना चाहते थे, उसके अगले दिन क्या हुआ? | Mahabharata Day 2
+5 महारथियों पर भारी एक अकेला अर्जुन | महाभारत युद्ध का दूसरा दिन | Mahabharata War Day 2
 ```
 ```
-कुरुक्षेत्र दूसरा दिन: भीम vs कलिंग, अर्जुन vs 5 महारथी | Mahabharata War Day 2 Full Story
+अकेले भीम ने कुचल दी पूरी कलिंग सेना | महाभारत युद्ध का दूसरा दिन | Mahabharata War Day 2
+```
+```
+पक्षी के आकार में लड़ी पूरी पांडव सेना | महाभारत युद्ध का दूसरा दिन | Mahabharata War Day 2
+```
+English title (English thumbnails):
+```
+Mahabharata War Day 2: Lone Arjuna vs 5 Great Warriors, Bhima vs the Kalinga Army
 ```
 
 ## Description (Hindi + English)
 ```
-पिछली रात युधिष्ठिर युद्ध छोड़कर वन जाने की बात कर रहे थे। अगले ही दिन उनके भाई भीम ने अकेले एक पूरे राज्य की सेना मिटा दी। कैसे?
+5 महारथी, 214 बाण, और सामने अकेला अर्जुन। उसी दिन भीम ने अकेले पूरी कलिंग सेना कुचल दी। और ये सब उस रात के अगले दिन हुआ, जब युधिष्ठिर युद्ध छोड़कर वन जाने की बात कर रहे थे।
 
 देखिए कुरुक्षेत्र युद्ध का पूरा दूसरा दिन: देवगुरु बृहस्पति का बताया क्रौंचारुण व्यूह, भीष्म, द्रोण, कृप, शल्य और अश्वत्थामा के 214 बाण जो अर्जुन ने बीच हवा में काट दिए, रथ और घोड़े खोकर सिर्फ़ तलवार और सौ चंद्रमाओं वाली ढाल लेकर द्रोण के सामने डटे धृष्टद्युम्न, कलिंग की पूरी सेना के बीच अकेले भीम, सात्यकि का वो बाण जिसने भीष्म का सारथी गिराया, और अर्जुन के बाण जिनसे मैदान पर अँधेरा छा गया।
 
@@ -51,7 +59,7 @@ Disclaimer: यह वीडियो शिक्षा और कथा-वा
 
 ## English-only description (about 4,500 characters)
 ```
-The night before, Yudhishthira was ready to give up the war and go back to the forest. The very next day, his brother Bhima wiped out the army of an entire kingdom on his own. How did the second day of the Kurukshetra war turn around so completely?
+Five great warriors, 214 arrows, and Arjuna alone against them. On the same day Bhima crushed the whole Kalinga army on his own. And all of this came the morning after Yudhishthira was ready to give up the war and go back to the forest. How did the second day of the Kurukshetra war turn around so completely?
 
 This is the full story of Day 2 of the Mahabharata war, told from the Bhishma Parva, with every army, formation and duel shown in 3D.
 
@@ -116,10 +124,10 @@ Every Krishna moment here is in the script and the Bhishma Parva: Yudhishthira g
 
 ## Title
 ```
-भीष्म ने क्यों कहा: कृष्ण के साथ अर्जुन को आज कोई नहीं जीत सकता? | महाभारत दूसरा दिन
+भीष्म बोले: कृष्ण के साथ अर्जुन अजेय | महाभारत युद्ध का दूसरा दिन | Mahabharata War Day 2
 ```
 ```
-Why Bhishma Said No One Can Beat Arjuna With Krishna | Mahabharata War Day 2
+Bhishma: No One Beats Arjuna With Krishna | Mahabharata War Day 2
 ```
 
 ## Description (Hindi + English)
@@ -163,4 +171,4 @@ Disclaimer: यह वीडियो शिक्षा और कथा-वा
 ```
 
 ## Thumbnail
-`out/thumbnails/maha-day2-long-thumb-k.png` (Hindi) and `-k-en.png` (English): the Krishna–Arjuna chariot light facing Bhishma, "भीष्म ने ऐसा क्यों कहा?" under the header and the quote "कृष्ण के साथ अर्जुन अजेय".
+`out/thumbnails/maha-day2-long-thumb-k.png` (Hindi) and `-k-en.png` (English): header "महाभारत युद्ध का दूसरा दिन", the line "भीष्म बोले: कृष्ण के साथ अर्जुन अजेय", Arjuna's light with a small gold Sudarshan Chakra (only as Krishna's sign; he first raises it on Day 3).
