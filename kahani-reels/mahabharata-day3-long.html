@@ -116,14 +116,14 @@ const MGA = wmask(m => { gpoly(m, GWR); gpoly(m, GWL); gpoly(m, GTAIL);
   gpoly(m, [[500, 850], [580, 850], [540, 905]]); });
 const MHD = wmask(m => { m.beginPath(); m.ellipse(GHEAD[0], GHEAD[1], GHEAD[2] + 40, GHEAD[3] + 30, 0, 0, 7); m.fill(); gpoly(m, [[480, 850], [600, 850], [540, 910]]); });   // head, eyes and beak
 // the Pandava half-moon: a crescent (outer disc minus an inner disc set higher), horns up toward the Garuda
-const HMO = [540, 1000, 600], HMI = [540, 690, +(Q.get("hmi") || 442)];
+const HMO = [540, +(Q.get("hmoy") || 1035), +(Q.get("hmo") || 665)], HMI = [540, 690, +(Q.get("hmi") || 425)];
 const MHM = wmask(m => { m.beginPath(); m.arc(HMO[0], HMO[1], HMO[2], 0, 7); m.fill(); m.globalCompositeOperation = "destination-out"; m.beginPath(); m.arc(HMI[0], HMI[1], HMI[2], 0, 7); m.fill(); });
 const inG = (x, y) => inM(MGA, x, y), inH = (x, y) => inM(MHM, x, y);
 // front edge of each army per 8-px column (at rest): lowest Kaurava, highest Pandava
 const KFR = [], PFR = []; for (let c = 0; c < 360; c++) { const x = c * 8 - 900; let y = GBY + 10; while (y > -420 && !inG(x, y)) y -= 4; KFR[c] = y; y = 480; while (y < 1700 && !inH(x, y)) y += 4; PFR[c] = y; }
 const kFront = x => KFR[clamp(Math.round((x + 900) / 8), 0, 359)], pFront = x => PFR[clamp(Math.round((x + 900) / 8), 0, 359)];
 const SOL = [];
-{ let r = 0; for (let y = -560; y < 1700; y += STEP * 0.87, r++) for (let x = -1080 + (r & 1 ? STEP / 2 : 0); x < 2160; x += STEP) {
+{ let r = 0; for (let y = -560; y < 1780; y += STEP * 0.87, r++) for (let x = -1080 + (r & 1 ? STEP / 2 : 0); x < 2160; x += STEP) {
     const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2;
     if (inG(xx, yy)) { const d = Math.max(0, kFront(xx) - yy), wing = inM(MWR, xx, yy) && xx > 760 ? 1 : inM(MWL, xx, yy) && xx < 320 ? -1 : 0, tail = inM(MTL, xx, yy), head = inM(MHD, xx, yy);
       SOL.push({ x: xx, y: yy, a: "K", grp: tail ? 2 : d < 60 ? 0 : 1, front: tail ? 0 : clamp(1 - d / 150), dep: d, v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.02, um: rnd() < 0.012,
@@ -161,7 +161,7 @@ const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), r
 const gfr = v => { const q = Math.sin(v) * 43758.5453; return q - Math.floor(q); };
 // camps: Kaurava fires behind the Garuda's tail, Pandava fires behind the half-moon
 const ARW = Array.from({ length: 160 }, () => [rnd(), rnd(), rnd(), rnd(), rnd()]);
-const fireXY = i => { const [a, b] = ARW[i]; return i < 34 ? [-800 + a * 2700, -640 - b * 140] : [-200 + a * 1480, 1700 + b * 170]; };
+const fireXY = i => { const [a, b] = ARW[i]; return i < 34 ? [-800 + a * 2700, -640 - b * 140] : [-250 + a * 1580, 1790 + b * 160]; };
 function campOf(s) { if (s.camp) return s.camp; const K = s.a !== "P", i0 = K ? 0 : 34, i1 = K ? 34 : 70; let best = [];
   for (let i = i0; i < i1; i++) best.push([Math.abs(fireXY(i)[0] - s.x) + 0.3 * Math.abs(fireXY(i)[1] - s.y), i]); best.sort((p, q) => p[0] - q[0]);
   const f = fireXY(best[(s.v || 0) % 3][1]), an = s.ph * 0.898 + s.mix * 40, r = 26 + Math.sqrt((s.mix * 7.3 + s.ph) % 1) * 110;
@@ -256,7 +256,7 @@ function setupHeroes() {
     shakuni: [[T.SHK - 2, T.SHK + 1, E(37), E(37) + 3, fix(200, 690)]] };
   for (const id in HB) { const h = HB[id]; const M = MOVES[id] || [];
     h.at = st => { let p = h.home(st); for (const [a0, a1, b0, b1, fn] of M) { const k = bump(st, a0, a1, b0, b1); if (k > 0) { const q = fn(st); p = [lerp(p[0], q[0], k), lerp(p[1], q[1], k)]; } }
-      const ck = homeK(st); if (ck > 0) { const c = h.a === "P" ? [clamp(p[0], -100, 1200), 1760] : [clamp(p[0], -600, 1700), -690]; p = [lerp(p[0], c[0], ck), lerp(p[1], c[1], ck)]; } return p; }; }
+      const ck = homeK(st); if (ck > 0) { const c = h.a === "P" ? [clamp(p[0], -150, 1250), 1850] : [clamp(p[0], -600, 1700), -690]; p = [lerp(p[0], c[0], ck), lerp(p[1], c[1], ck)]; } return p; }; }
   const w = (i, s, a = 0.4) => [WF(i, s) - 0.2, E(i) + a];
   const wins = { // label + light windows (story time)
     bhishma: [[B(3) - 0.2, B(4)], [B(5) - 0.2, B(6)], [B(12) - 0.2, E(12) + 0.5], [T.FLEE, E(46) + 0.5], [T.TOBH, E(57)], [T.BADV - 0.3, E(67) + 0.5], [T.GO, E(93) + 0.5], [T.JB - 0.3, E(105)], w(110, "भीष्म")],
@@ -442,7 +442,7 @@ function slowT(st) { let o = 0; for (const t0 of SLOWS()) { const w = 0.45, x = 
 function storyT(t) { const c = clipAt(t); if (c) return slowT(c[3] + (t - c[2])); return slowT(t); }
 
 // ---------- camera (voice time) ----------
-const SPEC = { kcamp: () => [540, -690], pcamp: () => [540, 1760], kri: st => KRI(st), mah: () => [540, 300] };
+const SPEC = { kcamp: () => [540, -690], pcamp: () => [540, 1850], kri: st => KRI(st), mah: () => [540, 300] };
 const MIDS = { duel: ["bhishma", "arjuna"], bdur: ["bhima", "duryo"], dbh: ["duryo", "bhishma"] };
 const HP = (id, st) => SPEC[id] ? SPEC[id](st) : MIDS[id] ? mid(MIDS[id][0], MIDS[id][1], st) : HB[id].at(st);
 function focus(f, st) { if (typeof f[0] === "string") { const p = HP(f[0], st); return [p[0] + (f[1] || 0), p[1] + (f[2] || 0)]; } return f; }
@@ -757,8 +757,9 @@ function garudaLine(st) { const k = ease(seg(st, T.GAR0, T.GAR0 + 3)), al = 1 - 
   add(GWR.map(([x, y]) => [GXf(x), GYf(y)])); add(GWL.map(([x, y]) => [GXf(x), GYf(y)])); add(ell(GBODY)); add(ell(GHEAD)); add([[500, 850], [580, 850], [540, 905]].map(([x, y]) => [GXf(x), GYf(y)])); add(GTAIL.map(([x, y]) => [GXf(x), GYf(y)]));
   goldStroke(P, k, al, 16000); }
 function moonLine(st) { const k = ease(seg(st, T.MOON, T.MOON + 2.6)), al = 1 - ease(seg(st, E(20) + 0.6, E(21) + 0.6)); if (k <= 0 || al <= 0) return;
-  const P = new Path2D(), pts = [], a0 = -0.684, a1 = Math.PI + 0.684; for (let i = 0; i <= 60; i++) { const a = a0 + (a1 - a0) * i / 60; pts.push([HMO[0] + Math.cos(a) * HMO[2], HMO[1] + Math.sin(a) * HMO[2]]); }
-  const b0 = Math.PI + 0.147, b1 = -0.147; for (let i = 0; i <= 50; i++) { const a = b0 + (b1 - b0) * i / 50; pts.push([HMI[0] + Math.cos(a) * HMI[2], HMI[1] + Math.sin(a) * HMI[2]]); }
+  const yi = (HMO[2] ** 2 - HMI[2] ** 2 - HMO[1] ** 2 + HMI[1] ** 2) / (2 * (HMI[1] - HMO[1])), xi = Math.sqrt(HMO[2] ** 2 - (yi - HMO[1]) ** 2), ao = Math.atan2(yi - HMO[1], xi), ai = Math.atan2(yi - HMI[1], xi);
+  const P = new Path2D(), pts = [], a0 = ao, a1 = Math.PI - ao; for (let i = 0; i <= 60; i++) { const a = a0 + (a1 - a0) * i / 60; pts.push([HMO[0] + Math.cos(a) * HMO[2], HMO[1] + Math.sin(a) * HMO[2]]); }
+  const b0 = Math.PI - ai, b1 = ai; for (let i = 0; i <= 50; i++) { const a = b0 + (b1 - b0) * i / 50; pts.push([HMI[0] + Math.cos(a) * HMI[2], HMI[1] + Math.sin(a) * HMI[2]]); }
   pts.forEach(([x, y], i) => { const [sx, sy] = PJ(x, y - PADV * mk(st) + APP * (1 - ease(seg(st, T.PM0, T.PM1))), 4); i ? P.lineTo(sx, sy) : P.moveTo(sx, sy); }); P.closePath(); goldStroke(P, k, al, 9000); }
 function goldStroke(P, k, al, L) { g.save(); g.globalAlpha = al; g.lineJoin = "round"; g.lineCap = "round"; g.setLineDash([L * k, 99999]);
   for (const [lw, col, bl] of [[16, "rgba(255,190,60,.35)", 24], [7, "rgba(255,214,90,.95)", 12], [2.6, "#fff6d0", 0]]) { g.shadowBlur = bl; g.shadowColor = "#ffb030"; g.strokeStyle = col; g.lineWidth = lw; g.stroke(P); } g.restore(); }
