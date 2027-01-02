@@ -143,6 +143,12 @@ const homeK = st => ease(seg(st, T.RET + 1, T.RET + 8));
 // the Garuda's wings: one beat while marching, they slam down onto the half-moon's horns at the collision, one more slam, then stay locked
 const WA = +(Q.get("wa") || 0.3), WDN = +(Q.get("wdn") || 50);
 const wingK = st => (0.32 * Math.sin(Math.PI * seg(st, T.MARCH, T.COL - 0.4)) + ease(seg(st, T.COL - 0.2, T.WING)) + 0.22 * flapAt(st, [T.WING, T.WING + 1.7])) * (1 - 0.45 * flee1(st)) * (1 - retreat(st));
+// after the slam the two wings curl round the half-moon's flanks toward its rear (tips arrive last) and stay wrapped round it
+const WF_ = +(Q.get("wf") || 2.0), WR0 = 650;
+let WB = null; function wingBuckets() { if (WB) return WB; WB = {}; for (const s of SOL) if (s.wing) { const d = s.wing < 0 ? 370 - s.x : s.x - 710, b = Math.floor(d / 40) + "" + s.wing; WB[b] = Math.max(WB[b] || -1e9, s.y); } return WB; }
+function wrapInit(s) { const B0 = wingBuckets(), d = s.wing < 0 ? 370 - s.x : s.x - 710; s.wd = Math.max(0, d); s.wq = Math.max(0, (B0[Math.floor(d / 40) + "" + s.wing] ?? s.y) - s.y); }
+const wrapK = (s, st) => ease(seg(st, T.WING + 0.8 + 1.5 * s.wd / 1250, T.WING + 6.5 + 3 * s.wd / 1250)) * (1 - 0.55 * flee1(st)) * (1 - retreat(st));
+const wrapXY = (s, st) => { const cy = 1035 - PADV * mk(st), f0 = s.wing < 0 ? 4.40 : -1.26, ph = f0 - s.wing * WF_ * s.wd / 840, r = WR0 + 1.2 * s.wq; return [540 + Math.cos(ph) * r, cy + Math.sin(ph) * r]; };
 const war0 = st => ease(seg(st, T.COL - 0.4, T.COL + 0.6)) * (1 - 0.8 * retreat(st));
 const warAmt = st => war0(st) * (1 - 0.5 * flee1(st));
 const wear = st => st < T.COL ? 0 : 0.35 * ease(seg(st, T.COL + 3, T.AFT)) + 0.45 * ease(seg(st, T.AFT, T.SUNSET + 2));
@@ -172,12 +178,14 @@ function solPos0(s, st) { let x = s.x, y = s.y; const K = s.a !== "P";
     if (s.wing) { const k = wingK(st); [x, y] = rot(x, y, 540 + s.wing * 170, 250, s.wing * WA * k); y += WDN * k; }
     y += KADV * mk(st) + 24 * press(st) * (0.6 + 0.4 * (s.front || 0)) + 60 * kAdv2(st) * (0.5 + 0.5 * (s.front || 0));
     { const hw = clamp((s.y - 300) / 230) * clamp(1 - (Math.abs(s.x - 540) - 170) / 170); if (hw > 0) y += plunge(st) * hw * (0.8 + 0.2 * (s.front || 0)); }
+    if (s.wing && st > T.WING) { if (s.wd === undefined) wrapInit(s); const wk = wrapK(s, st) * clamp((s.wd - 40) / 240); if (wk > 0) { const [tx, ty] = wrapXY(s, st); x = lerp(x, tx, wk); y = lerp(y, ty, wk); } }
     y -= (190 * flee1(st) * clamp((s.x + 100) / 700) * (0.7 + 0.3 * (s.mix || 0.5)) + 240 * retreat(st) * (0.7 + 0.3 * (s.mix || 0.5)));
     // all creatures wail when Krishna runs with the discus: the Kaurava front shudders
     if (!s.hero) { const r = bump(st, T.DOOM - 0.2, T.DOOM + 0.2, T.DOOM + 2.4, T.DOOM + 3.4); if (r > 0) { x += Math.sin(st * 41 + s.ph * 5) * 2.2 * r; y -= r * 18 * (s.front || 0); } } }
   else { y += -PADV * mk(st) + APP * (1 - ease(seg(st, T.PM0, T.PM1)));
     // the horns lean in on the Garuda's head, and press up under the wings
     if (s.horn) y -= 24 * press(st);
+    { const dx = s.x - 540, dy = s.y - 1035, r0 = Math.hypot(dx, dy); if (r0 > 560 && s.y > 640) { const m = 22 * ease(seg(st, T.WING + 3, T.WING + 9)) * (1 - retreat(st)) * clamp((r0 - 560) / 100); x += dx / r0 * m; y += dy / r0 * m; } }
     // the inner ranks close in round the Garuda's head in the mouth (contact all round it)
     if (s.di < 320) { const p = press(st) * (1 - 0.6 * scat(st)), hx = 540, hy = 720 + KADV + 0.8 * plunge(st) - 40, dx = x - hx, dy = y - hy, d = Math.hypot(dx, dy) || 1, nd = Math.max(175 + 30 * s.mix, d - 150 * Math.pow(1 - s.di / 320, 1.5) * p); x = hx + dx / d * nd; y = hy + dy / d * nd; }
     if (!s.hero) { const sc = scat(st); if (sc > 0) { const a = gfr(s.ph * 3.7 + s.x * 0.01) * 6.283, r = (30 + 80 * s.mix) * sc; x += Math.cos(a) * r; y += Math.sin(a) * r * 0.8 + 40 * sc; }
@@ -303,6 +311,9 @@ function assignDeaths() {
   for (const s of SOL) { if (s.g) continue;
     for (const [a, x0, x1, t0, t1, ch, dep] of Z) { if (s.a !== a || s.x < x0 || s.x > x1) continue; const d = 1 - s.front; if (d > dep) continue;
       if (rnd() < ch * (1 - d / dep * 0.5)) { const dt = t0 + (d / dep) * (t1 - t0) * 0.85 + rnd() * 0.6; if (dt < s.dieT) s.dieT = dt; } } }
+  // the wrapped wings and the half-moon's outer ranks grind each other all round the ring
+  for (const s of SOL) { if (s.g || s.dieT < 1e9) continue; if (s.a === "P" && Math.hypot(s.x - 540, s.y - 1035) > 590 && s.y > 640 && rnd() < 0.16) s.dieT = T.WING + 7 + rnd() * (T.RET - T.WING - 8);
+    if (s.wing) { wrapInit(s); if (s.wq < 70 && s.wd > 200 && rnd() < 0.14) s.dieT = T.WING + 7 + rnd() * (T.RET - T.WING - 8); } }
   // the ring round Arjuna is cut down by his gold arrows; Shakuni's men by Satyaki and Abhimanyu; a few of Duryodhana's chariots by Bhima
   for (const s of SOL) { if (s.g === "ar" && rnd() < 0.38 * (1.2 - s.rr / 240)) s.dieT = T.GOLD + rnd() * (E(34) + 1 - T.GOLD);
     if (s.g === "sk" && rnd() < 0.62) s.dieT = T.SCUT - 0.6 + rnd() * (E(37) + 1.5 - T.SCUT); if (s.g === "dk" && rnd() < 0.16) s.dieT = T.DUR + 2 + rnd() * (T.CARRY - T.DUR - 2); }
@@ -455,7 +466,7 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     // march and collision: the wings slam onto the horns
     K(T.MARCH, [540, 560], 0.5, 1.12, 2.85), K(T.COL + 0.2, [540, 640], 0.56, 1.08, 2.7), K(T.WING + 1.2, [540, 640], 0.56, 1.0, 2.35),
     K(B(27) + 0.5, [880, 600], 1.9, 1.34, 0.95), K(E(27), [200, 600], 1.9, 1.34, -0.95), K(B(28) + 0.5, [540, 780], 0.9, 1.35, 0.1), K(E(28), [540, 780], 0.95, 1.38, 0.2),
-    K(B(29) + 0.5, [700, 640], 1.6, 1.15, 0.2), K(E(29), [400, 640], 1.6, 1.15, -0.1), K(B(30) + 0.6, [540, 620], 0.55, 1.05, -1.25), K(E(30), [540, 620], 0.55, 1.05, -1.0),
+    K(B(29) + 0.5, [540, 860], 0.4, 0.5, 0.0), K(E(29), [540, 860], 0.42, 0.58, 0.18), K(B(30) + 0.6, [540, 780], 0.5, 1.05, -1.25), K(E(30), [540, 780], 0.5, 1.05, -1.0),
     // Arjuna surrounded
     K(B(31) + 0.5, ["arjuna"], 1.5, 0.84, -0.15), K(E(31), ["arjuna"], 1.4, 0.82, -0.2), K(T.LOC, ["arjuna"], 2.1, 1.3, -2.55), K(T.GOLD, ["arjuna"], 2.3, 1.32, -2.35), K(E(33), ["arjuna"], 2.0, 1.28, -2.2),
     K(B(34) + 0.4, ["arjuna"], 1.6, 1.22, -1.9), K(E(34), ["arjuna"], 1.4, 1.2, -1.2),
@@ -909,7 +920,7 @@ function render(t) {
     if (h.show(st) || HF) labs.push([sx, sy, h, nt]); }
   arrowsFx(st); heroFx(st, t); ringFx(st); satFx(st); bhimaFx(st, t); vowFx(st); stormFx(st); duelFx3(st); krishnaFx(st, t); javFx(st, t); mahFx(st); campLights(st); wingBanners(st);
   // grading: the dust that hid the sun, Bhishma's blaze, evening glow, night blue, vignette
-  const dk = bump(st, T.DUST - 0.2, T.SUNHIDE + 0.6, E(29), E(30)); if (dk > 0) { g.fillStyle = `rgba(110,80,44,${0.3 * dk})`; g.fillRect(0, 0, W, H); dustRoll(st, dk); }
+  const dk = bump(st, T.DUST - 0.2, T.SUNHIDE + 0.6, E(29), E(30)); if (dk > 0) { g.fillStyle = `rgba(110,80,44,${0.3 * dk})`; g.fillRect(0, 0, W, H); dustRoll(st, dk * (1 - seg(st, E(28), B(29) + 0.6))); }
   { const fr = bump(st, T.RAIN - 0.3, T.RAIN + 0.8, E(108), E(109)); if (fr > 0) { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, `rgba(255,90,20,${0.26 * fr})`); gr.addColorStop(0.55, `rgba(255,120,40,${0.08 * fr})`); gr.addColorStop(1, "rgba(255,120,40,0)"); g.fillStyle = gr; g.fillRect(0, 0, W, H); } }
   { const pr = bump(st, T.PRALAYA - 0.4, T.PRALAYA + 0.6, E(81), E(81) + 1); if (pr > 0) { g.fillStyle = `rgba(255,120,40,${0.1 * pr})`; g.fillRect(0, 0, W, H); } }
   { const sun = bump(st, T.SUNSET - 1, T.SUNSET + 3, T.NIGHT, T.NIGHT + 2); if (sun > 0) { g.fillStyle = `rgba(255,110,40,${0.08 * sun})`; g.fillRect(0, 0, W, H); } }
