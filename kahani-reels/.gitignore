@@ -26,5 +26,7 @@ out/mahabharata-karna-face-*.mp4
 # Day 1 long video: owner voice and outputs stay private
 voiceover/day1-long/*.wav
 voiceover/day2-long/*.wav
+voiceover/day3-long/*.wav
+out/mahabharata-day3-long*.mp4
 out/mahabharata-day2-long*.mp4
 out/mahabharata-day1-long*.mp4
