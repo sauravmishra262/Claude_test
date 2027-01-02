@@ -172,3 +172,59 @@ Disclaimer: यह वीडियो शिक्षा और कथा-वा
 
 ## Thumbnail
 `out/thumbnails/maha-day2-long-thumb-k.png` (Hindi) and `-k-en.png` (English): header "महाभारत युद्ध का दूसरा दिन", the line "भीष्म बोले: कृष्ण के साथ अर्जुन अजेय", Arjuna's light with a small gold Sudarshan Chakra (only as Krishna's sign; he first raises it on Day 3).
+
+---
+
+# Krishna title + long description (4,541 characters, under YouTube's 5,000)
+
+## Title
+```
+कृष्ण ने मोड़ा रथ, और 5 महारथियों पर भारी पड़ा अकेला अर्जुन | महाभारत युद्ध का दूसरा दिन
+```
+
+## Description (Hindi + English)
+```
+"मेरा रथ पितामह के सामने ले चलिए।" अर्जुन के इन शब्दों पर कृष्ण ने सफ़ेद घोड़ों वाला रथ सीधे भीष्म की ओर मोड़ दिया। फिर पाँच महारथियों ने एक साथ 214 बाण छोड़े, और अकेले अर्जुन ने सब बीच हवा में काट दिए। ये है महाभारत युद्ध के दूसरे दिन की पूरी कहानी।
+
+पहले दिन पांडव सेना बुरी तरह हारी थी। उस रात युधिष्ठिर कृष्ण के पास गए और बोले कि भीष्म हमारी सेना को ऐसे जला रहे हैं जैसे आग सूखी घास को, इससे अच्छा है मैं वन चला जाऊँ। कृष्ण ने उन्हें हिम्मत दी और याद दिलाया कि धृष्टद्युम्न द्रोण की मृत्यु का कारण बनेंगे और शिखंडी भीष्म की। उसी रात धृष्टद्युम्न ने वचन दिया कि वो भीष्म, द्रोण, कृप और शल्य, सबका सामना करेगा।
+
+सुबह पांडवों ने देवगुरु बृहस्पति का बताया क्रौंचारुण व्यूह बनाया, उड़ते क्रौंच पक्षी के आकार की सेना। सिर पर द्रुपद, आँखों में कुंतिभोज और शैब्य, और सबसे आगे अर्जुन। सामने दुर्योधन की ग्यारह अक्षौहिणी सेना एक विशाल दीवार की तरह खड़ी थी। शंख गूँजे, पांचजन्य, देवदत्त और पौंड्र, और दोनों सेनाएँ टकराईं।
+
+भीष्म पांडव सेना पर टूट पड़े। तब अर्जुन ने कृष्ण से रथ पितामह के सामने ले चलने को कहा। ध्वज पर बैठे हनुमान गरजे, और भीष्म ने 70, द्रोण ने 25, कृपाचार्य ने 50, शल्य ने 9 और अश्वत्थामा ने 60 बाण अर्जुन पर छोड़े। अर्जुन ने सारे बाण काट दिए और पाँचों को उल्टा बेध दिया। फिर भीष्म और अर्जुन का द्वंद्व हुआ, जिसे देखकर कहते हैं देवता भी चकित थे।
+
+मैदान के दूसरे हिस्से में द्रोण और धृष्टद्युम्न के दिव्य अस्त्र हवा में टकराए। रथ, घोड़े और गदा खोकर भी धृष्टद्युम्न तलवार और ढाल लेकर डटा रहा, जब तक भीम उसे बचाने नहीं आए। फिर दुर्योधन ने भीम पर पूरी कलिंग सेना भेज दी, और अकेले भीम ने धनुष, गदा और तलवार से उसे कुचल दिया। सात्यकि के बाण ने भीष्म का सारथी गिराया, और शाम को अर्जुन ने बाणों से आसमान ऐसा भरा कि मैदान पर अँधेरा छा गया।
+
+सूर्यास्त पर खुद भीष्म ने द्रोण से कहा: "कृष्ण के साथ अर्जुन को आज कोई नहीं जीत सकता।" कृष्ण और अर्जुन के शंख जीत के साथ गूँजे।
+
+इस दिन कृष्ण हर मोड़ पर पांडवों के साथ थे। रात को टूटे हुए युधिष्ठिर को उन्होंने हिम्मत दी। सुबह पांचजन्य फूँककर कौरवों के शंखों का जवाब दिया। भीष्म के सामने अर्जुन का रथ उन्होंने ख़ुद हाँका। और शाम को जीत का शंख भी कृष्ण और अर्जुन ने साथ बजाया।
+
+आपके हिसाब से इस दिन कृष्ण का साथ सबसे बड़ा किस पल में दिखा? कमेंट में लिखिए।
+
+अध्याय (Chapters):
+0:00 दूसरा दिन | Day 2
+0:35 रात: युधिष्ठिर और कृष्ण | Yudhishthira and Krishna
+1:08 क्रौंचारुण व्यूह | The Krauncharuna formation
+1:54 कौरवों का जवाब | The Kaurava answer
+2:22 शंखनाद और टक्कर | Conches and the clash
+2:44 भीष्म का हमला | Bhishma attacks
+3:01 कृष्ण ने मोड़ा रथ: अकेले अर्जुन | Krishna turns the chariot
+3:52 द्रोण बनाम धृष्टद्युम्न | Drona vs Dhrishtadyumna
+4:32 कलिंग की सेना | The Kalinga army
+5:08 अकेले भीम | Bhima alone
+7:00 भीष्म का रथ भागा | Bhishma's chariot bolts
+7:37 अभिमन्यु और अर्जुन | Abhimanyu and Arjuna
+8:34 सूर्यास्त: भीष्म के शब्द | Sunset: Bhishma's words
+
+"Take my chariot to the grandsire." When Arjuna said this, Krishna turned the white-horse chariot straight at Bhishma. Five great warriors then loosed 214 arrows at once, and Arjuna alone cut every one of them down in mid-air. This is the full story of Day 2 of the Kurukshetra war, told from the Bhishma Parva.
+
+After the heavy losses of Day 1, a broken Yudhishthira went to Krishna at night and spoke of leaving for the forest. Krishna gave him hope. At dawn the Pandavas stood in the Krauncharuna, the flying crane formation taught by Brihaspati, against Duryodhana's eleven akshauhinis. Bhishma 70, Drona 25, Kripa 50, Shalya 9, Ashwatthama 60: Arjuna cut all 214 arrows and pierced each warrior in return. Dhrishtadyumna held off Drona on foot with a sword and a shield, Bhima crushed the whole Kalinga army alone with bow, mace and sword, Satyaki's arrow drove Bhishma's chariot off the field, and Arjuna's arrows darkened the sky. At sunset Bhishma told Drona: "Today no one can defeat Arjuna while Krishna is with him."
+
+On this day Krishna stood by the Pandavas at every turn: he gave hope to Yudhishthira at night, answered the Kaurava conches with his Panchajanya at dawn, drove Arjuna's chariot against Bhishma himself, and at sunset blew the victory conch with Arjuna.
+
+हर दिन की कहानी, दिन 1 से दिन 18 तक। अगला भाग: दिन 3, गरुड़ व्यूह। | Every day of the war, Day 1 to Day 18. Next: Day 3, the Garuda formation.
+
+स्रोत | Source: महाभारत (वेद व्यास), भीष्म पर्व | Mahabharata (Ved Vyasa), Bhishma Parva
+Disclaimer: यह वीडियो शिक्षा और कथा-वाचन के लिए है। सेनाओं, व्यूहों और अस्त्रों के दृश्य कलात्मक प्रस्तुति हैं। आवाज़ AI की मदद से बनी है। | For education and storytelling; the armies, formations and weapon effects are artistic visualizations. The voice was made with the help of AI.
+
+#महाभारत #श्रीकृष्ण #Mahabharata
+```
