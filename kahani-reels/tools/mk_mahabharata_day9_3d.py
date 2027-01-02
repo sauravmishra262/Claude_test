@@ -178,7 +178,9 @@ R("rr = ROSTER(t);", "rr = ROSTER(t) * (h.ros ? 1 : 0); if (!h.ros && !(dead && 
 R("const ROSTER = t => COVER ? 1 : clamp((t - B(1) - 0.2) / 0.3) * clamp((E(1) + 0.3 - t) / 0.4);", "const ROSTER = t => COVER ? 1 : clamp((t - B(1) - 0.2) / 0.3) * clamp((E(1) + 0.6 - t) / 0.4);")
 # ---- camera: wide from frame 1, both full armies marching in; then gentle glides to each beat (z <= 0.76)
 i = s.index("  const K = [[0, [540, 800, 0.64]]"); j = s.index("\n", i)
-s = s[:i] + ("  const K = [[0, [540, 790, 0.62]], [MEET + 0.2, [540, 790, 0.66]], [B(2) - 0.2, [540, 790, 0.68]], [STRIKE() + 0.4, [560, 805, 1.0]], [B(7) - 0.2, [560, 805, 1.0]], [KR0() + 0.5, [590, 790, 1.08]], [E(8) + 0.2, [590, 790, 1.08]], [B(9) + 1.3, [540, 770, 0.74]], [DURATION + 1, [540, 770, 0.76]]];") + s[j:]
+s = s[:i] + ("  const K = [[0, [540, 790, 0.62]], [MEET + 0.2, [540, 790, 0.66]], [B(2) - 0.1, [540, 790, 0.68]], [STRIKE() + 0.3, [490, 765, 0.8]], [E(3) + 0.1, [490, 765, 0.8]],"
+  " [B(4) + 0.5, [STC()[0] - 50, STC()[1] + 20, 0.8]], [E(4), [STC()[0] - 50, STC()[1] + 20, 0.8]], [B(5) + 0.3, [440, 800, 0.82]], [E(5), [440, 800, 0.82]], [B(6) + 0.3, [540, 800, 0.74]], [E(6), [540, 800, 0.74]],"
+  " [B(7) + 0.4, [610, 790, 0.82]], [E(8), [600, 790, 0.82]], [B(9) + 0.8, [540, 770, 0.72]], [DURATION + 1, [540, 770, 0.74]]];") + s[j:]
 i = s.index("for (const [h0, amp] of ["); j = s.index("]) {", i)
 s = s[:i] + "for (const [h0, amp] of [[MEET, 7], [WD(2, 0), 4], [STRIKE(), 11], [DARK(), 5], [SUNB(), 11], [STM(), 6], [FLE(), 6], ...[0, 1, 2, 3, 4, 5].map(k => [MK9(k), 5]), ...BW().map((w, k) => [w + 0.8, k ? 5 : 8]), [VOW(), 7], [HOLD(), 6]" + s[j:]
 R('    if (t < s.dieT) { const fz = faintK(s, t); if (fz > 0) { rx = (s.ph > 3.5 ? 1 : -1) * 1.45 * fz; lift = 0; } }\n', '')
@@ -188,12 +190,12 @@ R('  if (h.id !== "bhishma") { const fx', '  if (h.id !== "bhishma" && h.kind !=
 # elephant division: light-grey soldiers
 R("COL = s => s.kal ? KALC[s.v % 5]", "COL = s => (s.kal || s.gj) ? KALC[s.v % 5]")
 R("  const sun = ease(seg(t, B(7) - 0.3, B(7) + 2.0));", "  const sun = ease(seg(t, B(9) - 0.5, B(9) + 1.2));")
-# ---- cinematic camera (Day 9 look): top-down for the formations, ONE smooth drop to a low held angle for the fight, ONE turn for Krishna's run, back up for the night
-R("(COVER || MV ? TILT : camK(t, 1))", "(COVER ? TILT : camK(t, 1))"); R("(COVER || MV ? 0 : camK(t, 2))", "(COVER ? 0 : camK(t, 2))")
+# ---- ?cam=low: the same follow-the-fight camera, but dropped low for the fight (tilt 1.12, held), top-down for the formations and the night
+R("(COVER || MV ? TILT : camK(t, 1))", "(COVER || (MV && !LOWC) ? TILT : camK(t, 1))"); R("(COVER || MV ? 0 : camK(t, 2))", "(COVER || (MV && !LOWC) ? 0 : camK(t, 2))")
 i = s.index("const CK = () => ["); j = s.index("\n", i)
-s = s[:i] + "const CK = () => [[0, 0.6, 0], [B(2) - 0.2, 0.6, 0], [STRIKE() + 0.4, 1.12, 0.14], [B(7) - 0.2, 1.12, 0.14], [KR0() + 0.5, 1.12, -0.16], [E(8) + 0.2, 1.12, -0.16], [B(9) + 1.3, 0.62, 0], [99, 0.62, 0]];" + s[j:]
-R('SC.background = new THREE.Color("#22170d"); SC.fog = new THREE.Fog("#2a1c10", 4600, 9000);', 'SC.background = new THREE.Color("#cdb088"); SC.fog = new THREE.Fog("#cdb088", 4600, 9000);')
-R("const d = 2450 / z; CAM.position.set(", "const d = 2450 / z; if (SC && SC.fog) { SC.fog.near = d * 1.15; SC.fog.far = d * 2.9; } CAM.position.set(")
+s = s[:i] + "const LOWC = Q.get('cam') === 'low'; const CK = () => [[0, 0.6, 0], [B(2) - 0.2, 0.6, 0], [STRIKE() + 0.4, 1.12, 0.12], [B(7) - 0.2, 1.12, 0.12], [KR0() + 0.5, 1.12, -0.14], [E(8) + 0.2, 1.12, -0.14], [B(9) + 1.3, 0.62, 0], [99, 0.62, 0]];" + s[j:]
+R('SC.background = new THREE.Color("#22170d"); SC.fog = new THREE.Fog("#2a1c10", 4600, 9000);', 'SC.background = new THREE.Color(Q.get("cam") === "low" ? "#cdb088" : "#22170d"); SC.fog = new THREE.Fog(Q.get("cam") === "low" ? "#cdb088" : "#2a1c10", 4600, 9000);')
+R("const d = 2450 / z; CAM.position.set(", "const d = 2450 / (z * (LOWC ? lerp(1, 1.28, clamp((CT - 0.6) / 0.52)) : 1)); if (LOWC && SC && SC.fog) { SC.fog.near = d * 1.15; SC.fog.far = d * 2.9; } CAM.position.set(")
 # ---- arrows
 RB("  const HB = id => HEROES.find(h => h.id === id).at(t);\n  const volley", "function ring(", r'''  const HB = id => HEROES.find(h => h.id === id).at(t);
   const volley = (A, T, t0, t1, n, sp, col, lw, arc = 100) => { if (t < t0 || t > t1) return; const w = clamp((t - t0) / 0.2) * clamp((t1 - t) / 0.3);
