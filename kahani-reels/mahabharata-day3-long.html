@@ -98,11 +98,11 @@ const KALC = ["#c9c6c0", "#b5b2ac", "#d6d3cd", "#aaa7a1", "#c0bdb7"];   // eleph
 const COL = s => s.kal ? KALC[s.v % 5] : ARMY[s.a].col[s.v % 5];
 const STEP = 8.2;
 // the Kaurava Garuda: the Day 3 reel's bird (beak toward the Pandavas) scaled up; reel (x, y) -> world
-const GSX = +(Q.get("gsx") || 2.6), GSY = +(Q.get("gsy") || 1.65), GBY = 720;
+const GSX = +(Q.get("gsx") || 2.95), GSY = +(Q.get("gsy") || 2.0), GBY = 720;
 const GXf = x => 540 + (x - 540) * GSX, GYf = y => GBY + (y - 905) * GSY;
 const GWR = [[630, 510], [720, 468], [820, 428], [920, 392], [1032, 366], [1008, 416], [1040, 440], [988, 466], [1010, 500], [948, 516], [960, 556], [888, 568], [898, 610], [828, 618], [830, 660], [760, 656], [742, 700], [660, 700]];
 const GTAIL = [[492, 430], [588, 430], [622, 318], [590, 336], [562, 296], [540, 326], [518, 296], [490, 336], [458, 318]];
-const MX0 = -1000, MY0 = -500, MW = 3100, MH = 2300;   // mask canvas covers the world box
+const MX0 = -1100, MY0 = -640, MW = 3300, MH = 2440;   // mask canvas covers the world box
 function wmask(draw) { const c = document.createElement("canvas"); c.width = MW >> 1; c.height = MH >> 1; const m = c.getContext("2d"); m.scale(0.5, 0.5); m.translate(-MX0, -MY0); m.fillStyle = "#fff"; m.strokeStyle = "#fff"; m.lineJoin = "round"; draw(m); return m.getImageData(0, 0, c.width, c.height).data; }
 const inM = (M, x, y) => { const ix = Math.round((x - MX0) / 2), iy = Math.round((y - MY0) / 2); return ix >= 0 && iy >= 0 && ix < (MW >> 1) && iy < (MH >> 1) && M[(iy * (MW >> 1) + ix) * 4] > 128; };
 const gpoly = (m, P) => { m.beginPath(); P.forEach(([x, y], i) => i ? m.lineTo(GXf(x), GYf(y)) : m.moveTo(GXf(x), GYf(y))); m.closePath(); m.fill(); };
@@ -121,7 +121,7 @@ const inG = (x, y) => inM(MGA, x, y), inH = (x, y) => inM(MHM, x, y);
 const KFR = [], PFR = []; for (let c = 0; c < 360; c++) { const x = c * 8 - 900; let y = GBY + 10; while (y > -420 && !inG(x, y)) y -= 4; KFR[c] = y; y = 480; while (y < 1700 && !inH(x, y)) y += 4; PFR[c] = y; }
 const kFront = x => KFR[clamp(Math.round((x + 900) / 8), 0, 359)], pFront = x => PFR[clamp(Math.round((x + 900) / 8), 0, 359)];
 const SOL = [];
-{ let r = 0; for (let y = -420; y < 1700; y += STEP * 0.87, r++) for (let x = -960 + (r & 1 ? STEP / 2 : 0); x < 2040; x += STEP) {
+{ let r = 0; for (let y = -560; y < 1700; y += STEP * 0.87, r++) for (let x = -1080 + (r & 1 ? STEP / 2 : 0); x < 2160; x += STEP) {
     const xx = x + (rnd() - 0.5) * 4.2, yy = y + (rnd() - 0.5) * 4.2;
     if (inG(xx, yy)) { const d = Math.max(0, kFront(xx) - yy), wing = inM(MWR, xx, yy) && xx > 760 ? 1 : inM(MWL, xx, yy) && xx < 320 ? -1 : 0, tail = inM(MTL, xx, yy), head = inM(MHD, xx, yy);
       SOL.push({ x: xx, y: yy, a: "K", grp: tail ? 2 : d < 60 ? 0 : 1, front: tail ? 0 : clamp(1 - d / 150), dep: d, v: (rnd() * 10) | 0, ph: rnd() * 7, dieT: 1e9, flag: rnd() < 0.02, um: rnd() < 0.012,
@@ -159,7 +159,7 @@ const rot = (x, y, px, py, th) => { const c = Math.cos(th), sn = Math.sin(th), r
 const gfr = v => { const q = Math.sin(v) * 43758.5453; return q - Math.floor(q); };
 // camps: Kaurava fires behind the Garuda's tail, Pandava fires behind the half-moon
 const ARW = Array.from({ length: 160 }, () => [rnd(), rnd(), rnd(), rnd(), rnd()]);
-const fireXY = i => { const [a, b] = ARW[i]; return i < 34 ? [-700 + a * 2500, -470 - b * 170] : [-200 + a * 1480, 1700 + b * 170]; };
+const fireXY = i => { const [a, b] = ARW[i]; return i < 34 ? [-800 + a * 2700, -640 - b * 140] : [-200 + a * 1480, 1700 + b * 170]; };
 function campOf(s) { if (s.camp) return s.camp; const K = s.a !== "P", i0 = K ? 0 : 34, i1 = K ? 34 : 70; let best = [];
   for (let i = i0; i < i1; i++) best.push([Math.abs(fireXY(i)[0] - s.x) + 0.3 * Math.abs(fireXY(i)[1] - s.y), i]); best.sort((p, q) => p[0] - q[0]);
   const f = fireXY(best[(s.v || 0) % 3][1]), an = s.ph * 0.898 + s.mix * 40, r = 26 + Math.sqrt((s.mix * 7.3 + s.ph) % 1) * 110;
@@ -227,7 +227,7 @@ function setupHeroes() {
     ["ashwa", "K", "chariot", "अश्वत्थामा", [505, 485], [-1, -1], 1, 1], ["kripa", "K", "chariot", "कृपाचार्य", [580, 470], [1, -1], 1, 1],
     ["bhuri", "K", "chariot", "भूरिश्रवा", [425, 430], [-1, -1]], ["shala", "K", "chariot", "शल", [485, 400], [-1, -1]], ["shalya", "K", "chariot", "शल्य", [600, 400], [1, -1], 1.05],
     ["bhaga", "K", "elephant", "भगदत्त", [660, 430], [1, -1], 1.1], ["jaya", "K", "chariot", "जयद्रथ", [545, 370], [1, -1]],
-    ["duryo", "K", "chariot", "दुर्योधन", [540, 150], [1, -1], 1.15], ["vinda", "K", "chariot", "विंद", [505, -250], [-1, -1]], ["anuvinda", "K", "chariot", "अनुविंद", [580, -250], [1, -1]],
+    ["duryo", "K", "chariot", "दुर्योधन", [540, 150], [1, -1], 1.15], ["vinda", "K", "chariot", "विंद", [500, -380], [-1, -1]], ["anuvinda", "K", "chariot", "अनुविंद", [585, -380], [1, -1]],
     ["shakuni", "K", "chariot", "शकुनि", [235, 290], [-1, -1]],
     ["bhima", "P", "chariot", "भीम", [1020, 760], [1, 1], 1.25], ["virata", "P", "chariot", "विराट", [1090, 960], [1, 1], 1.05], ["drupada", "P", "chariot", "द्रुपद", [1060, 1100], [1, 1], 1.05],
     ["nila", "P", "chariot", "नील", [985, 1265], [1, 1]], ["dhrishtak", "P", "chariot", "धृष्टकेतु", [880, 1390], [1, 1]],
@@ -253,7 +253,7 @@ function setupHeroes() {
     shakuni: [[T.SHK - 2, T.SHK + 1, E(37), E(37) + 3, fix(200, 690)]] };
   for (const id in HB) { const h = HB[id]; const M = MOVES[id] || [];
     h.at = st => { let p = h.home(st); for (const [a0, a1, b0, b1, fn] of M) { const k = bump(st, a0, a1, b0, b1); if (k > 0) { const q = fn(st); p = [lerp(p[0], q[0], k), lerp(p[1], q[1], k)]; } }
-      const ck = homeK(st); if (ck > 0) { const c = h.a === "P" ? [clamp(p[0], -100, 1200), 1760] : [clamp(p[0], -500, 1600), -520]; p = [lerp(p[0], c[0], ck), lerp(p[1], c[1], ck)]; } return p; }; }
+      const ck = homeK(st); if (ck > 0) { const c = h.a === "P" ? [clamp(p[0], -100, 1200), 1760] : [clamp(p[0], -600, 1700), -690]; p = [lerp(p[0], c[0], ck), lerp(p[1], c[1], ck)]; } return p; }; }
   const w = (i, s, a = 0.4) => [WF(i, s) - 0.2, E(i) + a];
   const wins = { // label + light windows (story time)
     bhishma: [[B(3) - 0.2, B(4)], [B(5) - 0.2, B(6)], [B(12) - 0.2, E(12) + 0.5], [T.FLEE, E(46) + 0.5], [T.TOBH, E(57)], [T.BADV - 0.3, E(67) + 0.5], [T.GO, E(93) + 0.5], [T.JB - 0.3, E(105)], w(110, "भीष्म")],
@@ -428,28 +428,28 @@ function PJ(x, y, h = 0) { _V.set(x, h, y).project(CAM); const sx = (_V.x + 1) *
 // ---------- story time: flash-forward teasers first, slow motion on the big hits ----------
 // [t0, t1, voice anchor, story anchor, focus, z, tilt, yaw0, yaw1]
 function clipAt(t) { if (t >= T.CUT) return null;
-  const C = [[0, B(1) - 0.1, 0, T.COL - 0.5, [540, 740], 0.62, 1.25, 0.16, 0.06],
+  const C = [[0, B(1) - 0.1, 0, T.COL - 0.5, [540, 640], 0.56, 1.15, 2.95, 2.8],
     [B(1) - 0.1, B(2) - 0.15, B(1), T.MARCH - 3.5, ["arjuna", 0, 20], 2.1, 1.2, -0.3, -0.12],
     [B(2) - 0.15, B(3) - 0.15, WF(2, "कूदे"), T.KJ, "kri", 2.0, 1.12, 0.35, 0.22], [B(3) - 0.15, B(4) - 0.15, WF(3, "आइए"), T.AAI, ["bhishma", 0, 20], 2.4, 1.18, -0.2, -0.32],
     [B(4) - 0.15, B(5) - 0.15, WF(4, "बाण"), T.BARW, "bdur", 1.9, 0.95, 0.2, 0.1], [B(5) - 0.15, B(6) - 0.15, B(5) + 0.5, B(50), "dbh", 2.3, 1.15, 0.15, 0.27],
-    [B(6) - 0.15, B(7) - 0.15, WF(6, "महेंद्र"), T.MAH + 0.5, "mah", 0.78, 1.26, 0.08, 0.0], [B(7) - 0.15, T.CUT, B(7), T.HOLD, [540, 720], 0.6, 0.62, 0.04, -0.04]];
+    [B(6) - 0.15, B(7) - 0.15, WF(6, "महेंद्र"), T.MAH + 0.5, "mah", 0.78, 1.26, 0.08, 0.0], [B(7) - 0.15, T.CUT, B(7), T.HOLD, [540, 600], 0.55, 1.05, -1.3, -1.1]];
   for (const c of C) if (t < c[1]) return c; return C[C.length - 1]; }
 const SLOWS = () => [T.COL, T.WING, T.SBRK, T.BHIT, T.KJ, T.TEN, T.BC1, T.MAH + 0.8];
 function slowT(st) { let o = 0; for (const t0 of SLOWS()) { const w = 0.45, x = (st - t0) / w; o += -0.68 * w * x * Math.exp(-x * x); } return st + o; }
 function storyT(t) { const c = clipAt(t); if (c) return slowT(c[3] + (t - c[2])); return slowT(t); }
 
 // ---------- camera (voice time) ----------
-const SPEC = { kcamp: () => [540, -520], pcamp: () => [540, 1760], kri: st => KRI(st), mah: () => [540, 300] };
+const SPEC = { kcamp: () => [540, -690], pcamp: () => [540, 1760], kri: st => KRI(st), mah: () => [540, 300] };
 const MIDS = { duel: ["bhishma", "arjuna"], bdur: ["bhima", "duryo"], dbh: ["duryo", "bhishma"] };
 const HP = (id, st) => SPEC[id] ? SPEC[id](st) : MIDS[id] ? mid(MIDS[id][0], MIDS[id][1], st) : HB[id].at(st);
 function focus(f, st) { if (typeof f[0] === "string") { const p = HP(f[0], st); return [p[0] + (f[1] || 0), p[1] + (f[2] || 0)]; } return f; }
 function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
   return [
     // night in the Kaurava camp; dawn, the Garuda forms and is named part by part
-    K(T.CUT, ["kcamp"], 1.5, 1.36, 0.3), K(E(9), ["kcamp"], 1.9, 1.3, 0.1), K(B(10) + 1, [540, 60], 0.8, 0.95, 0), K(E(10), [540, 180], 0.6, 0.55, 0), K(E(11), [540, 200], 0.58, 0.5, 0),
+    K(T.CUT, ["kcamp"], 1.5, 1.36, 0.3), K(E(9), ["kcamp"], 1.9, 1.3, 0.1), K(B(10) + 1, [540, 60], 0.7, 1.15, 3.0), K(E(10), [540, 250], 0.55, 1.05, 2.75), K(E(11), [540, 200], 0.55, 0.55, 0),
     K(B(12) + 0.5, ["bhishma", 0, 20], 2.2, 0.9, 0.15), K(E(12), ["bhishma", 0, 20], 2.3, 0.92, 0.05), K(B(13) + 0.4, [540, 580], 2.0, 0.86, 0), K(E(13), [540, 580], 2.1, 0.86, -0.05),
     K(B(14) + 0.4, [545, 480], 1.9, 0.84, 0.05), K(E(14), [545, 480], 1.9, 0.84, 0), K(B(15) + 0.4, [540, 410], 1.6, 0.82, 0), K(E(15), [560, 410], 1.65, 0.82, 0.05),
-    K(B(16) + 0.5, ["duryo"], 1.7, 0.84, 0.1), K(E(16), ["duryo"], 1.8, 0.86, 0), K(B(17) + 0.4, [540, -250], 1.7, 0.84, 0), K(E(17), [540, -250], 1.7, 0.84, 0),
+    K(B(16) + 0.5, ["duryo"], 1.7, 0.84, 0.1), K(E(16), ["duryo"], 1.8, 0.86, 0), K(B(17) + 0.4, [540, -380], 1.7, 0.84, 0), K(E(17), [540, -380], 1.7, 0.84, 0),
     K(B(18) + 0.5, [-230, 60], 1.0, 0.8, -0.1), K(WF(18, "दूसरी"), [-230, 60], 1.0, 0.8, -0.1), K(WF(18, "दूसरी") + 1.2, [1310, 60], 1.0, 0.8, 0.1), K(E(18), [1310, 60], 1.0, 0.8, 0.1),
     // the half-moon
     K(B(19) + 0.6, [540, 1080], 0.72, 0.8, 0), K(E(19), [540, 1080], 0.65, 0.62, 0), K(E(20), [540, 1080], 0.62, 0.52, 0),
@@ -457,9 +457,9 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(B(23) + 0.5, [540, 1410], 1.6, 0.9, 0), K(E(23), [480, 1410], 1.7, 0.9, -0.05), K(B(24) + 0.4, [230, 1320], 1.5, 0.86, -0.1), K(E(24), [40, 1050], 1.5, 0.86, -0.2),
     K(B(25) + 0.5, ["arjuna", 0, 20], 2.2, 1.2, -0.25), K(E(25), ["arjuna", 0, 20], 2.3, 1.25, -0.35),
     // march and collision: the wings slam onto the horns
-    K(T.MARCH, [540, 700], 0.62, 0.62, 0), K(T.COL + 0.2, [540, 680], 0.68, 0.82, 0.08), K(T.WING + 1.2, [540, 700], 0.6, 0.68, 0.03),
+    K(T.MARCH, [540, 560], 0.5, 1.12, 2.85), K(T.COL + 0.2, [540, 640], 0.56, 1.08, 2.7), K(T.WING + 1.2, [540, 640], 0.56, 1.0, 2.35),
     K(B(27) + 0.5, [1050, 580], 1.3, 1.1, 0.3), K(E(27), [60, 580], 1.3, 1.1, -0.3), K(B(28) + 0.5, [540, 780], 0.9, 1.35, 0.1), K(E(28), [540, 780], 0.95, 1.38, 0.2),
-    K(B(29) + 0.5, [700, 640], 1.6, 1.15, 0.2), K(E(29), [400, 640], 1.6, 1.15, -0.1), K(B(30) + 0.6, [540, 700], 0.62, 0.6, 0), K(E(30), [540, 720], 0.64, 0.62, 0),
+    K(B(29) + 0.5, [700, 640], 1.6, 1.15, 0.2), K(E(29), [400, 640], 1.6, 1.15, -0.1), K(B(30) + 0.6, [540, 620], 0.55, 1.05, -1.25), K(E(30), [540, 620], 0.55, 1.05, -1.0),
     // Arjuna surrounded
     K(B(31) + 0.5, ["arjuna"], 1.5, 0.84, -0.15), K(E(31), ["arjuna"], 1.4, 0.82, -0.2), K(T.LOC, ["arjuna"], 1.6, 0.88, -0.1), K(T.GOLD, ["arjuna"], 1.9, 0.9, -0.05), K(E(33), ["arjuna"], 1.7, 0.9, 0),
     K(B(34) + 0.4, ["arjuna"], 1.5, 1.2, -0.2), K(E(34), ["arjuna"], 1.4, 1.25, -0.3),
@@ -474,7 +474,7 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(B(52) + 0.3, ["bhishma", 0, 20], 2.4, 1.2, 0.3), K(E(54), ["bhishma", 0, 20], 2.5, 1.22, 0.2), K(T.VOW1, ["bhishma", 0, 20], 2.2, 1.15, 0.1), K(E(56), ["bhishma"], 1.6, 0.9, 0),
     K(B(57) + 0.4, ["duryo"], 1.6, 1.2, 0.2), K(E(58), [540, 740], 0.65, 0.64, 0),
     // Bhishma's storm
-    K(B(59) + 0.5, [540, 760], 0.7, 0.66, 0), K(B(60) + 0.4, ["bhishma"], 1.5, 0.86, 0), K(E(61), ["bhishma"], 1.7, 0.9, 0.1), K(B(62) + 0.5, ["bhishma"], 1.6, 0.88, -0.1), K(T.FIRE, ["bhishma"], 1.9, 1.05, 0.1),
+    K(B(59) + 0.5, [540, 560], 0.55, 1.08, 2.8), K(B(60) + 0.4, ["bhishma"], 1.5, 0.86, 0), K(E(61), ["bhishma"], 1.7, 0.9, 0.1), K(B(62) + 0.5, ["bhishma"], 1.6, 0.88, -0.1), K(T.FIRE, ["bhishma"], 1.9, 1.05, 0.1),
     K(B(64) + 0.5, [560, 1040], 0.95, 0.75, 0), K(T.EAST, [760, 1020], 1.0, 0.75, 0.05), K(T.WEST, [360, 1020], 1.0, 0.75, -0.05), K(B(66) + 0.5, [540, 1150], 0.75, 0.66, 0), K(E(67), [540, 1200], 0.78, 0.7, 0),
     // Krishna sends Arjuna at Bhishma
     K(B(68) + 0.5, ["arjuna", 0, 20], 2.2, 1.2, -0.3), K(E(71), ["arjuna", 0, 20], 2.4, 1.25, -0.45), K(B(72) + 0.5, ["arjuna"], 1.3, 0.86, -0.1), K(E(73), ["duel"], 1.3, 0.86, 0),
@@ -490,8 +490,8 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(B(103) + 0.5, ["arjuna"], 1.3, 0.86, 0), K(E(103), ["arjuna"], 1.4, 0.86, 0), K(B(104) + 0.4, ["arjuna", 40, -40], 1.5, 0.86, 0.05), K(E(105), ["arjuna"], 1.6, 0.88, 0),
     K(T.GAND - 0.5, ["arjuna"], 2.0, 1.2, -0.1), K(T.MAH, [540, 300], 0.78, 1.26, 0.0), K(E(107), [540, 250], 0.72, 1.2, 0.05), K(B(108) + 0.5, [540, 300], 0.9, 0.9, 0), K(E(109), [540, 250], 0.68, 0.7, 0),
     // sunset, back to camp, the night, the end
-    K(B(110) + 0.5, [540, 300], 0.6, 0.62, 0), K(B(111) + 0.5, [540, 800], 0.9, 1.38, 0.3), K(E(111), [540, 1500], 1.0, 1.2, 0.1), K(B(112) + 0.4, ["kcamp"], 1.3, 1.34, 0.2), K(E(113), ["kcamp"], 1.5, 1.3, 0.05),
-    K(B(114) + 0.3, [540, 600], 0.55, 0.55, 0), K(E(117), [540, 600], 0.55, 0.55, 0), K(B(119) + 0.3, [540, -450], 0.78, 0.36, 0), K(E(120), [540, -450], 0.76, 0.34, 0),
+    K(B(110) + 0.5, [540, 400], 0.55, 1.05, 2.6), K(B(111) + 0.5, [540, 800], 0.9, 1.38, 0.3), K(E(111), [540, 1500], 1.0, 1.2, 0.1), K(B(112) + 0.4, ["kcamp"], 1.3, 1.34, 0.2), K(E(113), ["kcamp"], 1.5, 1.3, 0.05),
+    K(B(114) + 0.3, [540, 500], 0.52, 0.5, 0), K(E(117), [540, 500], 0.52, 0.5, 0), K(B(119) + 0.3, [540, -560], 0.78, 0.36, 0), K(E(120), [540, -560], 0.76, 0.34, 0),
     K(B(121) + 0.5, [540, 600], 0.6, 0.6, 0), K(1e4, [540, 600], 0.6, 0.6, 0)]; }
 let CK = null;
 function camAt(t, st) { if (Q.get("topcam")) return [540, 700, 0.42, 0.2, 0]; if (Q.get("cam")) return Q.get("cam").split(",").map(Number); if (Q.get("camf")) { const v = Q.get("camf").split(","), f = focus([v[0], +v[1], +v[2]], st); return [f[0], f[1], +v[3], +v[4], +v[5]]; }
@@ -788,7 +788,7 @@ function campFx(st) { for (let i = 0; i < 70; i++) { const K = i < 34, n = K ? n
     g.fillStyle = `rgba(255,236,170,${n * fl})`; g.beginPath(); g.arc(sx, sy, 4.5 * k, 0, 7); g.fill();
     for (let j = 0; j < 3; j++) { const age = (st * 0.7 + j / 3 + ARW[i][3]) % 1, [ex, ey] = PJ(x + Math.sin(st + j + i) * 6, y, 10 + age * 60); g.fillStyle = `rgba(255,200,110,${0.8 * n * (1 - age)})`; g.beginPath(); g.arc(ex, ey, 1.6, 0, 7); g.fill(); } } }
 // night lights: Bhishma in the Kaurava camp before dawn; the Kaurava camp talking of Arjuna at night
-function campLights(st) { const L = [[540, -540, "भीष्म", "255,196,120", B(9) - 0.3, E(9) + 0.8], [540, -540, "कौरव शिविर", "255,196,120", B(112) - 0.2, E(113) + 0.6]];
+function campLights(st) { const L = [[540, -700, "भीष्म", "255,196,120", B(9) - 0.3, E(9) + 0.8], [540, -700, "कौरव शिविर", "255,196,120", B(112) - 0.2, E(113) + 0.6]];
   for (const [x, y, nm, col, a, b] of L) { const n = bump(st, a, a + 0.8, b - 0.6, b); if (n <= 0) continue; const [sx, sy, k] = PJ(x, y, 10);
     g.save(); g.translate(sx, sy); g.scale(k * 1.2, k * 1.2 * SQ); heroLight(0, 0, col, n, st, 1.1); g.restore(); label(sx, sy, nm, `rgb(${col})`, [1, -1], false, n); } }
 // army banners on the wings when they are named
