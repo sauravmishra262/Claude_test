@@ -147,7 +147,7 @@ const wingK = st => (0.32 * Math.sin(Math.PI * seg(st, T.MARCH, T.COL - 0.4)) + 
 const WF_ = +(Q.get("wf") || 2.0), WR0 = 650;
 let WB = null; function wingBuckets() { if (WB) return WB; WB = {}; for (const s of SOL) if (s.wing) { const d = s.wing < 0 ? 370 - s.x : s.x - 710, b = Math.floor(d / 40) + "" + s.wing; WB[b] = Math.max(WB[b] || -1e9, s.y); } return WB; }
 function wrapInit(s) { const B0 = wingBuckets(), d = s.wing < 0 ? 370 - s.x : s.x - 710; s.wd = Math.max(0, d); s.wq = Math.max(0, (B0[Math.floor(d / 40) + "" + s.wing] ?? s.y) - s.y); }
-const wrapK = (s, st) => ease(seg(st, T.WING + 0.8 + 1.5 * s.wd / 1250, T.WING + 6.5 + 3 * s.wd / 1250)) * (1 - retreat(st));
+const wrapK = (s, st) => ease(seg(st, T.WING + 0.8 + 1.5 * s.wd / 1250, T.WING + 6.5 + 3 * s.wd / 1250)) * (1 - 0.55 * flee1(st)) * (1 - retreat(st));
 const wrapXY = (s, st) => { const cy = 1035 - PADV * mk(st), f0 = s.wing < 0 ? 4.40 : -1.26, ph = f0 + s.wing * WF_ * s.wd / 840, r = WR0 + 1.2 * s.wq; return [540 + Math.cos(ph) * r, cy + Math.sin(ph) * r]; };
 const war0 = st => ease(seg(st, T.COL - 0.4, T.COL + 0.6)) * (1 - 0.8 * retreat(st));
 const warAmt = st => war0(st) * (1 - 0.5 * flee1(st));
@@ -179,7 +179,7 @@ function solPos0(s, st) { let x = s.x, y = s.y; const K = s.a !== "P";
     y += KADV * mk(st) + 24 * press(st) * (0.6 + 0.4 * (s.front || 0)) + 60 * kAdv2(st) * (0.5 + 0.5 * (s.front || 0));
     { const hw = clamp((s.y - 300) / 230) * clamp(1 - (Math.abs(s.x - 540) - 170) / 170); if (hw > 0) y += plunge(st) * hw * (0.8 + 0.2 * (s.front || 0)); }
     if (s.wing && st > T.WING) { if (s.wd === undefined) wrapInit(s); const wk = wrapK(s, st) * clamp((s.wd - 40) / 240); if (wk > 0) { const [tx, ty] = wrapXY(s, st); x = lerp(x, tx, wk); y = lerp(y, ty, wk); } }
-    y -= ((s.wing ? 0.15 : 1) * 190 * flee1(st) * clamp((s.x + 100) / 700) * (0.7 + 0.3 * (s.mix || 0.5)) + 240 * retreat(st) * (0.7 + 0.3 * (s.mix || 0.5)));
+    y -= (190 * flee1(st) * clamp((s.x + 100) / 700) * (0.7 + 0.3 * (s.mix || 0.5)) + 240 * retreat(st) * (0.7 + 0.3 * (s.mix || 0.5)));
     // all creatures wail when Krishna runs with the discus: the Kaurava front shudders
     if (!s.hero) { const r = bump(st, T.DOOM - 0.2, T.DOOM + 0.2, T.DOOM + 2.4, T.DOOM + 3.4); if (r > 0) { x += Math.sin(st * 41 + s.ph * 5) * 2.2 * r; y -= r * 18 * (s.front || 0); } } }
   else { y += -PADV * mk(st) + APP * (1 - ease(seg(st, T.PM0, T.PM1)));
