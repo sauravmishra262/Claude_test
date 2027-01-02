@@ -462,7 +462,8 @@ function armyOutline(t) { if (!OLM) { OLM = document.createElement("canvas"); OL
     g.save(); g.shadowBlur = 22; g.shadowColor = "#ffb22e"; g.drawImage(OLR, 0, 0); g.shadowBlur = 0; g.drawImage(OLR, 0, 0); g.restore(); } }
 let _KY = null; function kpYaw() { if (_KY !== null) return _KY; const a = HEROES.find(h => h.id === "krishna").at(KR0()), b = HEROES.find(h => h.id === "krishna").at(HOLD()); return (_KY = Math.atan2(-(b[0] - a[0]), -(b[1] - a[1]))); }
 function kpF(t) { return KP ? ease(seg(t, KR0() - 0.9, KR0() + 0.1)) * (1 - ease(seg(t, HOLD() + 0.5, HOLD() + 1.7))) : 0; }
-function camAt(t) { const c0 = camAt0(t), f = kpF(t); if (f <= 0) return c0; const k = HEROES.find(h => h.id === "krishna").at(t), b = HEROES[0].at(t), fx = lerp(k[0], b[0], KPLOW ? 0.3 : 0.45), fy = lerp(k[1], b[1], KPLOW ? 0.3 : 0.45) + (KPLOW ? 0 : 20);
+function camAt(t) { const c = camAt1(t); if (KCV) { const o = (Q.get("cvo") || "0,0,1").split(",").map(Number); return [c[0] + o[0], c[1] + o[1], c[2] * o[2]]; } return c; }
+function camAt1(t) { const c0 = camAt0(t), f = kpF(t); if (f <= 0) return c0; const k = HEROES.find(h => h.id === "krishna").at(t), b = HEROES[0].at(t), fx = lerp(k[0], b[0], KPLOW ? 0.3 : 0.45), fy = lerp(k[1], b[1], KPLOW ? 0.3 : 0.45) + (KPLOW ? 0 : 20);
   return [lerp(c0[0], fx, f), lerp(c0[1], fy, f), Math.exp(lerp(Math.log(c0[2]), Math.log(KPLOW ? 3.0 : 1.3), f))]; }
 function camAt0(t) {
   const bh = HEROES[0].at(t);
@@ -566,7 +567,7 @@ function elephants(t) { fxExtra(t); for (const e of ELE) { const ft = eleFall(e)
 // the end: the crane outline lights up in gold over the Pandava army, then the day-3 Garuda question
 // Garuda (eagle) outline, beak toward the Pandavas: right half, mirrored
 let t_ = 0;
-function pop(txt, P, t0, t1, col, size = 46, align = "center", dx = 0, dy = -30) { const t = t_, la = clamp((t - t0 + 0.05) / 0.15) * clamp((t1 - t) / 0.3); if (la <= 0) return;
+function pop(txt, P, t0, t1, col, size = 46, align = "center", dx = 0, dy = -30) { if (KCV) return; const t = t_, la = clamp((t - t0 + 0.05) / 0.15) * clamp((t1 - t) / 0.3); if (la <= 0) return;
   const [sx, sy] = PJ(P[0] + dx, P[1] + dy, 30), sc = 1 + 1.0 * (1 - easeOut(clamp((t - t0 + 0.05) / 0.16)));
   g.save(); g.globalAlpha = la; g.translate(sx, sy); g.scale(sc, sc); g.textAlign = align; g.font = `800 ${size}px "Baloo 2"`; g.lineWidth = size * 0.22; g.lineJoin = "round"; g.strokeStyle = "#1a0a04"; g.strokeText(txt, 0, 0); g.fillStyle = col; g.fillText(txt, 0, 0); g.restore(); }
 function flash(t0, col, a = 0.28) { const f = Math.max(0, 1 - (t_ - t0) / 0.3); if (t_ >= t0 && f > 0) { g.fillStyle = `rgba(${col},${a * f})`; g.fillRect(0, 0, 1080, 1920); } }
@@ -662,15 +663,15 @@ function storm9(t) { if (CV || CVB) return; const t0 = VAY() - 0.1, t1 = FLE() +
   pop("त्रिगर्त सेना", C, B(4) - 0.1, FLE() + 1.2, "#ffb4a0", 44, "center", 40, -230);
   if (t > FLE() - 0.3) for (let i = 0; i < 14; i++) puff(C[0] + 60 + i * 14, C[1] - 40 - i * 22, t - FLE() - i * 0.06, 1.3, 30, "215,190,150", 0.35); }
 // Krishna breaks his vow: a gold light leaves Arjuna's chariot and runs at Bhishma; Bhishma welcomes him; Arjuna holds him
-function krishna9(t) { if (CV || CVB) return; if (t < KRN() - 0.2 || t > NIGHT() + 1.5) return; const K = HA("krishna").at(t), A = HA("arjuna").at(t);
+const KCV = CVB && Q.get("cvcam") === "live"; function krishna9(t) { if (CV || (CVB && !KCV)) return; if (t < KRN() - 0.2 || t > NIGHT() + 1.5) return; const K = HA("krishna").at(t), A = HA("arjuna").at(t);
   const f = clamp((t - KRN() + 0.2) / 0.4) * (1 - ease(seg(t, NIGHT() + 0.4, NIGHT() + 1.5)));
   if (t > KR0()) for (let i = 1; i < 16; i++) { const tt = t - i * 0.07; if (tt < KR0()) break; const p = HA("krishna").at(tt); puff(p[0], p[1], i * 0.07, 1.1, 18, "255,214,120", 0.35 * f); }
-  lightAt("krishna", t, "255,214,90", KP ? f * 0.8 : f, KP ? 0.5 : 1.1);
+  lightAt("krishna", t, "255,214,90", KCV ? 1 : KP ? f * 0.8 : f, KCV ? +(Q.get("cvl") || 0.9) : KP ? 0.5 : 1.1);
   if (KP && t > KR0()) { const fade = clamp((NIGHT() + 0.5 - t) / 1.2); for (let tt = KR0(); tt <= Math.min(t, HOLD()); tt += 0.035) { const age = (t - tt) * 1.4, p = HA("krishna").at(tt), [sx, sy, k0] = PJ(p[0], p[1] + 14, 4), k = Math.min(k0, 2.2), r = (9 + 22 * Math.min(age, 1)) * k;
     g.fillStyle = `rgba(222,190,140,${0.42 * fade * (1 - Math.min(age, 1) * 0.55)})`; g.beginPath(); g.ellipse(sx, sy, r, r * SQ, 0, 0, 7); g.fill(); } }
   { const u = (t - VOW()) / 0.9; if (u > 0 && u < 1) { const [sx, sy, k] = PJ(A[0], A[1], 20); g.save(); g.lineCap = "round"; for (const sd of [-1, 1]) { g.strokeStyle = `rgba(255,220,120,${1 - u})`; g.lineWidth = 7 * k; g.beginPath(); g.arc(sx + sd * 60 * easeOut(u) * k, sy - 20 * u * k, 70 * k, sd > 0 ? -1.3 : 1.85, sd > 0 ? 1.3 : 4.45); g.stroke(); } g.restore(); flash(VOW(), "255,226,150", 0.22); } }
   tokenAt("krishna", t);
-  { const wk = ease(seg(t, KR0() + 0.28, KR0() + 0.55)) * (1 - ease(seg(t, NIGHT() + 0.2, NIGHT() + 0.9))); if (wk > 0) { const [wx, wy, k] = PJ(KPLOW ? K[0] + Math.cos(kpYaw()) * 30 : KP ? K[0] : K[0] + 34, KPLOW ? K[1] - Math.sin(kpYaw()) * 30 : K[1] + 4, KPLOW ? 16 : KP ? 34 : 70), R = (KPLOW ? 17 * Math.min(k, 2.4) : (KP ? 26 : 44) * k) * wk;
+  { const wk = ease(seg(t, KR0() + 0.28, KR0() + 0.55)) * (1 - ease(seg(t, NIGHT() + 0.2, NIGHT() + 0.9))); if (wk > 0) { const [wx, wy, k] = PJ(KPLOW ? K[0] + Math.cos(kpYaw()) * 30 : KP ? K[0] : K[0] + 34, KPLOW ? K[1] - Math.sin(kpYaw()) * 30 : K[1] + 4, KPLOW ? 16 : KP ? 34 : 70), R = (KPLOW ? 17 * Math.min(k, 2.4) : (KP ? 26 : 44) * k) * wk * (KCV ? +(Q.get("cvw") || 1.7) : 1);
     g.save(); g.translate(wx, wy); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(0, 0, R * 0.3, 0, 0, R * 2.4); gr.addColorStop(0, "rgba(255,220,120,.55)"); gr.addColorStop(1, "rgba(255,180,60,0)"); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, R * 2.4, 0, 7); g.fill(); g.globalCompositeOperation = "source-over";
     g.rotate(t * 7); g.lineCap = "round"; for (const [lw, col] of [[7, "rgba(120,60,10,.9)"], [4, "#ffd45a"], [1.6, "#fff6d0"]]) { g.strokeStyle = col; g.lineWidth = lw * k; g.beginPath(); g.arc(0, 0, R, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, R * 0.22, 0, 7); g.stroke();
       for (let i = 0; i < 8; i++) { const an = i / 8 * Math.PI * 2; g.moveTo(Math.cos(an) * R * 0.22, Math.sin(an) * R * 0.22); g.lineTo(Math.cos(an) * R, Math.sin(an) * R); } g.stroke(); } g.restore();
@@ -728,7 +729,7 @@ function spot(t) { if (!DIMV) return; for (const [cx, cy, R] of arenasAt(t)) { c
     const gr = g.createRadialGradient(sx, sy, r * 0.75, sx, sy, r * 2.6); gr.addColorStop(0, "rgba(10,6,2,0)"); gr.addColorStop(1, `rgba(10,6,2,${0.3 * k})`); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); } }
 function render(t) { const TR = t; t = slowT(t);
   if (!PROG) { const p = document.getElementById("prog"); p.innerHTML = TITLES.map(() => "<b></b>").join(""); PROG = [...p.children]; }
-  let [cx, cy, z] = COVER ? [540, 935, 1.05] : (CV || CVB) ? CVCAM : camAt(t);
+  let [cx, cy, z] = COVER ? [540, 935, 1.05] : (CV || CVB) && Q.get("cvcam") !== "live" ? CVCAM : camAt(t);
   if (!COVER && !CVB) for (const [h0, amp] of [[MEET, 7], [WD(0, 14), 6], [WD(1, 1), 5], [WD(1, 4), 5], [WD(1, 7), 5], [WD(2, 0), 4], [STRIKE(), 11], [DARK(), 5], [SUNB(), 11], [STM(), 6], [FLE(), 6], ...[0, 1, 2, 3, 4, 5].map(k => [MK9(k), 5]), ...BW().map((w, k) => [w + 0.8, k ? 5 : 8]), [VOW(), 7], [HOLD(), 6]]) { const u = (t - h0) / 0.55; if (u >= 0 && u < 1) { cx += Math.sin(t * 83) * amp * (1 - u); cy += Math.cos(t * 71) * amp * (1 - u); } }
   const sun = ease(seg(t, B(9) - 0.5, B(9) + 1.2));
   updateGL(t, cx, cy, z, sun);
@@ -743,7 +744,7 @@ function render(t) { const TR = t; t = slowT(t);
       if (al <= 0.01) continue; const gr = g.createRadialGradient(sx, sy, 0, sx, sy, r); gr.addColorStop(0, `rgba(205,172,124,${al})`); gr.addColorStop(1, "rgba(205,172,124,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill(); } }
   // heroes: ground light (stepped sun discs, squashed by the tilt) + token floating over the chariot
   const labs = [];
-  if (CV || (CVB && (Q.get("cvt") !== "2" || Q.has("ol")))) armyOutline(t); spot(t);
+  if (!KCV && (CV || (CVB && (Q.get("cvt") !== "2" || Q.has("ol"))))) armyOutline(t); spot(t);
   for (const h of HEROES) { const dT = h.dieT ? h.dieT() : 1e9; const [x, y] = h.at(Math.min(t, dT + 0.2)); const dead = t >= dT;
     const lit = dead ? 0 : (h.show(t - 0.3) + h.show(t) + h.show(t + 0.3)) / 3, rr = ROSTER(t) * (h.ros ? 1 : 0); if (!h.ros && !(dead && t < dT + 2.5) && !(h.show(t - 0.6) || h.show(t) || h.show(t + 0.6))) continue;
     const kq = KP ? kpF(t) : 0, lit2 = lit * (h.id === "krishna" ? 1 - kq : 1 - 0.75 * kq); if (lit2 > 0.01) { const [gx, gy, gk] = PJ(x, y, 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "K" ? "255,128,96" : "110,240,220", lit2 * (h.id === "bhishma" ? 1 : 0.9), 0, t, h.big); g.restore(); }
@@ -784,4 +785,4 @@ if (false) { document.getElementById("cvl1").textContent = "24 लाख कौ�
 window.READY = Promise.all([READY_TL, document.fonts.ready, document.fonts.load('800 27px "Baloo 2"')]).then(() => { buildGround(); buildGL(); assignDeaths(); if (CV) for (const s of SOL) s.dieT = 1e9; setupHeroes(); render(0); });
 if (!navigator.webdriver) READY.then(() => { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; loop(); });
 </script>
-<script>{ const T = { 3: ["कृष्ण दौड़े", "भीष्म की ओर!", "प्रतिज्ञा टूटी 😳"], 4: ["अभिमन्यु ने चीरा", "माया का अंधेरा!", "सूर्य अस्त्र 😳"] }[new URLSearchParams(location.search).get("cvt")]; if (T) addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = T[0]; document.getElementById("cvl2").textContent = T[1]; document.querySelector("#cv .red").textContent = T[2]; }); }</script></body></html>
+<script>{ const T = { 3: ["कृष्ण दौड़े", "भीष्म की ओर!", "प्रतिज्ञा टूटी 😳"], 4: ["अभिमन्यु ने चीरा", "माया का अंधेरा!", "सूर्य अस्त्र 😳"], 5: ["कृष्ण ने तोड़ी", "अपनी प्रतिज्ञा!", "भीष्म की ओर दौड़े 😳"], 6: ["शस्त्र न उठाने वाले", "कृष्ण ने उठाया पहिया!", "भीष्म बोले: आइए प्रभु 😳"] }[new URLSearchParams(location.search).get("cvt")]; if (T) addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = T[0]; document.getElementById("cvl2").textContent = T[1]; document.querySelector("#cv .red").textContent = T[2]; }); }</script><script>if (["5","6"].includes(new URLSearchParams(location.search).get("cvt"))) addEventListener("DOMContentLoaded", () => { document.getElementById("cvb").innerHTML = "<b>भीष्म</b> &nbsp;कौरव सेनापति &nbsp;·&nbsp; <i>कृष्ण</i> &nbsp;अर्जुन के सारथी"; });</script></body></html>
