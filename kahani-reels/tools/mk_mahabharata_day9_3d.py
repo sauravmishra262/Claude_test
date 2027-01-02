@@ -178,8 +178,7 @@ R("rr = ROSTER(t);", "rr = ROSTER(t) * (h.ros ? 1 : 0); if (!h.ros && !(dead && 
 R("const ROSTER = t => COVER ? 1 : clamp((t - B(1) - 0.2) / 0.3) * clamp((E(1) + 0.3 - t) / 0.4);", "const ROSTER = t => COVER ? 1 : clamp((t - B(1) - 0.2) / 0.3) * clamp((E(1) + 0.6 - t) / 0.4);")
 # ---- camera: wide from frame 1, both full armies marching in; then gentle glides to each beat (z <= 0.76)
 i = s.index("  const K = [[0, [540, 800, 0.64]]"); j = s.index("\n", i)
-s = s[:i] + ("  const K = [[0, [540, 790, 0.62]], [MEET + 0.2, [540, 790, 0.66]], [B(2), [540, 790, 0.68]], [STRIKE() + 0.2, [540, 800, 0.7]], [B(3) + 0.3, [500, 790, 0.74]], [E(3), [500, 790, 0.74]],"
-  " [B(4) + 0.3, [660, 800, 0.74]], [E(4), [660, 790, 0.74]], [B(5) + 0.3, [420, 820, 0.74]], [E(5), [420, 820, 0.74]], [B(6) + 0.3, [540, 800, 0.7]], [E(6), [540, 800, 0.7]], [B(7) + 0.3, [600, 830, 0.74]], [E(8), [570, 800, 0.76]], [B(9) + 0.5, [540, 770, 0.74]], [DURATION + 1, [540, 770, 0.76]]];") + s[j:]
+s = s[:i] + ("  const K = [[0, [540, 790, 0.62]], [MEET + 0.2, [540, 790, 0.66]], [B(2) - 0.2, [540, 790, 0.68]], [STRIKE() + 0.4, [560, 805, 1.0]], [B(7) - 0.2, [560, 805, 1.0]], [KR0() + 0.5, [590, 790, 1.08]], [E(8) + 0.2, [590, 790, 1.08]], [B(9) + 1.3, [540, 770, 0.74]], [DURATION + 1, [540, 770, 0.76]]];") + s[j:]
 i = s.index("for (const [h0, amp] of ["); j = s.index("]) {", i)
 s = s[:i] + "for (const [h0, amp] of [[MEET, 7], [WD(2, 0), 4], [STRIKE(), 11], [DARK(), 5], [SUNB(), 11], [STM(), 6], [FLE(), 6], ...[0, 1, 2, 3, 4, 5].map(k => [MK9(k), 5]), ...BW().map((w, k) => [w + 0.8, k ? 5 : 8]), [VOW(), 7], [HOLD(), 6]" + s[j:]
 R('    if (t < s.dieT) { const fz = faintK(s, t); if (fz > 0) { rx = (s.ph > 3.5 ? 1 : -1) * 1.45 * fz; lift = 0; } }\n', '')
@@ -189,6 +188,12 @@ R('  if (h.id !== "bhishma") { const fx', '  if (h.id !== "bhishma" && h.kind !=
 # elephant division: light-grey soldiers
 R("COL = s => s.kal ? KALC[s.v % 5]", "COL = s => (s.kal || s.gj) ? KALC[s.v % 5]")
 R("  const sun = ease(seg(t, B(7) - 0.3, B(7) + 2.0));", "  const sun = ease(seg(t, B(9) - 0.5, B(9) + 1.2));")
+# ---- cinematic camera (Day 9 look): top-down for the formations, ONE smooth drop to a low held angle for the fight, ONE turn for Krishna's run, back up for the night
+R("(COVER || MV ? TILT : camK(t, 1))", "(COVER ? TILT : camK(t, 1))"); R("(COVER || MV ? 0 : camK(t, 2))", "(COVER ? 0 : camK(t, 2))")
+i = s.index("const CK = () => ["); j = s.index("\n", i)
+s = s[:i] + "const CK = () => [[0, 0.6, 0], [B(2) - 0.2, 0.6, 0], [STRIKE() + 0.4, 1.12, 0.14], [B(7) - 0.2, 1.12, 0.14], [KR0() + 0.5, 1.12, -0.16], [E(8) + 0.2, 1.12, -0.16], [B(9) + 1.3, 0.62, 0], [99, 0.62, 0]];" + s[j:]
+R('SC.background = new THREE.Color("#22170d"); SC.fog = new THREE.Fog("#2a1c10", 4600, 9000);', 'SC.background = new THREE.Color("#cdb088"); SC.fog = new THREE.Fog("#cdb088", 4600, 9000);')
+R("const d = 2450 / z; CAM.position.set(", "const d = 2450 / z; if (SC && SC.fog) { SC.fog.near = d * 1.15; SC.fog.far = d * 2.9; } CAM.position.set(")
 # ---- arrows
 RB("  const HB = id => HEROES.find(h => h.id === id).at(t);\n  const volley", "function ring(", r'''  const HB = id => HEROES.find(h => h.id === id).at(t);
   const volley = (A, T, t0, t1, n, sp, col, lw, arc = 100) => { if (t < t0 || t > t1) return; const w = clamp((t - t0) / 0.2) * clamp((t1 - t) / 0.3);
@@ -278,11 +283,8 @@ function bhimaMace9(t) { if (CV || CVB) return; bvInit();
   const G0 = [BRK.reduce((q, b) => q + b[0][0], 0) / BRK.length, Math.min(...BRK.map(b => b[0][1]))]; pop("हाथी सेना", G0, B(5) - 0.1, MK9(2), "#e8e4dc", 44, "center", 0, -95); }
 // Alambusha's darkness, torn open by Abhimanyu's sun weapon; Alambusha flees
 function dark9(t) { if (CV || CVB) return; const t0 = DARK() - 0.15; if (t < t0 || t > SUNB() + 1.2) return;
-  const a = ease(seg(t, t0, t0 + 0.45)), A = HA("abhi").at(t), [ax, ay] = PJ(A[0], A[1], 20), hole = t < SUNB() ? 0 : 1500 * easeOut(clamp((t - SUNB()) / 0.9));
-  const gr = g.createRadialGradient(ax, ay, Math.max(0, hole - 260), ax, ay, hole + 1);
-  if (hole > 0) { gr.addColorStop(0, "rgba(12,5,24,0)"); gr.addColorStop(1, `rgba(12,5,24,${0.8 * a})`); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
-    g.save(); g.beginPath(); g.rect(0, 0, 1080, 1920); g.arc(ax, ay, hole + 1, 0, 7, true); g.clip("evenodd"); g.fillStyle = `rgba(12,5,24,${0.8 * a})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
-  else { g.fillStyle = `rgba(12,5,24,${0.8 * a})`; g.fillRect(0, 0, 1080, 1920); }
+  const a = ease(seg(t, t0, t0 + 0.45)) * (1 - ease(seg(t, SUNB(), SUNB() + 0.45))), A = HA("abhi").at(t);
+  g.fillStyle = `rgba(12,5,24,${0.8 * a})`; g.fillRect(0, 0, 1080, 1920);
   if (t < SUNB() + 0.3) { const L = HA("alamb").at(t); for (let i = 0; i < 14; i++) { const an = i / 14 * Math.PI * 2 + t * 0.8; puff(L[0] + Math.cos(an) * (70 + 40 * gfr(i)), L[1] + Math.sin(an) * 50, (t - t0 + gfr(i * 3.1) * 1.2) % 1.4, 1.4, 44, "120,60,170", 0.5 * a); }
     lightAt("alamb", t, "170,110,255", a * 0.8, 0.9); tokenAt("alamb", t); pop("माया", L, DARK(), SUNB() + 0.1, "#d7b8ff", 46, "left", 70, -60); }
   // the sun over Abhimanyu: it gathers, then bursts on "चीर"
@@ -311,6 +313,11 @@ function krishna9(t) { if (CV || CVB) return; if (t < KRN() - 0.2 || t > NIGHT()
   lightAt("krishna", t, "255,214,90", f, 1.1);
   { const u = (t - VOW()) / 0.9; if (u > 0 && u < 1) { const [sx, sy, k] = PJ(A[0], A[1], 20); g.save(); g.lineCap = "round"; for (const sd of [-1, 1]) { g.strokeStyle = `rgba(255,220,120,${1 - u})`; g.lineWidth = 7 * k; g.beginPath(); g.arc(sx + sd * 60 * easeOut(u) * k, sy - 20 * u * k, 70 * k, sd > 0 ? -1.3 : 1.85, sd > 0 ? 1.3 : 4.45); g.stroke(); } g.restore(); flash(VOW(), "255,226,150", 0.22); } }
   tokenAt("krishna", t);
+  { const wk = ease(seg(t, KR0() - 0.2, KR0() + 0.25)) * (1 - ease(seg(t, NIGHT() + 0.2, NIGHT() + 0.9))); if (wk > 0) { const [wx, wy, k] = PJ(K[0] + 34, K[1] + 4, 70), R = 44 * k * wk;
+    g.save(); g.translate(wx, wy); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(0, 0, R * 0.3, 0, 0, R * 2.4); gr.addColorStop(0, "rgba(255,220,120,.55)"); gr.addColorStop(1, "rgba(255,180,60,0)"); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, R * 2.4, 0, 7); g.fill(); g.globalCompositeOperation = "source-over";
+    g.rotate(t * 7); g.lineCap = "round"; for (const [lw, col] of [[7, "rgba(120,60,10,.9)"], [4, "#ffd45a"], [1.6, "#fff6d0"]]) { g.strokeStyle = col; g.lineWidth = lw * k; g.beginPath(); g.arc(0, 0, R, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, R * 0.22, 0, 7); g.stroke();
+      for (let i = 0; i < 8; i++) { const an = i / 8 * Math.PI * 2; g.moveTo(Math.cos(an) * R * 0.22, Math.sin(an) * R * 0.22); g.lineTo(Math.cos(an) * R, Math.sin(an) * R); } g.stroke(); } g.restore();
+    pop("रथ का पहिया", [K[0], K[1]], KR0(), KR0() + 1.8, "#ffe08a", 40, "left", 70, -70); } }
   pop("प्रतिज्ञा टूटी!", A, VOW(), KR0() + 1.4, "#ffe08a", 46, "left", 60, -70);
   { const u = clamp((t - HOLD()) / 0.7); if (u > 0 && u < 1) ring(K[0], K[1], t, HOLD(), "200,255,245", 2); }
   pop("अर्जुन ने रोका", K, HOLD(), NIGHT() + 0.6, "#aef7ea", 42, "left", 60, 40); }
