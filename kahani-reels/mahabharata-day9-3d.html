@@ -222,7 +222,7 @@ function buildGL() {
   R3.setPixelRatio(2); R3.setSize(540, 960, false);
   R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap;
   R3.toneMapping = THREE.ACESFilmicToneMapping; R3.toneMappingExposure = 1.0; R3.outputColorSpace = THREE.SRGBColorSpace;
-  SC = new THREE.Scene(); SC.background = new THREE.Color("#cdb088"); SC.fog = new THREE.Fog("#cdb088", 4600, 9000);
+  SC = new THREE.Scene(); SC.background = new THREE.Color(Q.get("cam") === "low" ? "#cdb088" : "#22170d"); SC.fog = new THREE.Fog(Q.get("cam") === "low" ? "#cdb088" : "#2a1c10", 4600, 9000);
   CAM = new THREE.PerspectiveCamera(FOV, 540 / 960, 100, 14000);
   HEMI = new THREE.HemisphereLight("#dfe8ff", "#8a6438", 1.15); SC.add(HEMI);
   SUN = new THREE.DirectionalLight("#fff0d6", 3.3); SUN.castShadow = true; SUN.shadow.mapSize.set(4096, 4096);
@@ -280,10 +280,10 @@ function buildGL() {
   for (let i = 0; i < ELE.length; i++) ME.setColorAt(i, Cc.set("#ffffff")); SC.add(ME);
 }
 const _M = new THREE.Matrix4(), _Q = new THREE.Quaternion(), _E = new THREE.Euler(), _P = new THREE.Vector3(), _S = new THREE.Vector3(), _C = new THREE.Color();
-let CT = TILT, CY = 0; function camSet(cx, cy, z, t) { if (t !== undefined) { CT = tiltAt(t); CY = yawAt(t); SQ = Math.cos(CT); } const d = 2450 / z; if (SC && SC.fog) { SC.fog.near = d * 1.15; SC.fog.far = d * 2.9; } CAM.position.set(cx + d * Math.sin(CT) * Math.sin(CY), d * Math.cos(CT), cy + d * Math.sin(CT) * Math.cos(CY)); CAM.lookAt(cx, 0, cy); CAM.updateMatrixWorld(); }
-const TQ = +(Q.get("tilt") || 0), YQ = +(Q.get("yaw") || 0); const CK = () => [[0, 0.6, 0], [B(2) - 0.2, 0.6, 0], [STRIKE() + 0.4, 1.12, 0.14], [B(7) - 0.2, 1.12, 0.14], [KR0() + 0.5, 1.12, -0.16], [E(8) + 0.2, 1.12, -0.16], [B(9) + 1.3, 0.62, 0], [99, 0.62, 0]];
+let CT = TILT, CY = 0; function camSet(cx, cy, z, t) { if (t !== undefined) { CT = tiltAt(t); CY = yawAt(t); SQ = Math.cos(CT); } const d = 2450 / (z * (LOWC ? lerp(1, 1.28, clamp((CT - 0.6) / 0.52)) : 1)); if (LOWC && SC && SC.fog) { SC.fog.near = d * 1.15; SC.fog.far = d * 2.9; } CAM.position.set(cx + d * Math.sin(CT) * Math.sin(CY), d * Math.cos(CT), cy + d * Math.sin(CT) * Math.cos(CY)); CAM.lookAt(cx, 0, cy); CAM.updateMatrixWorld(); }
+const TQ = +(Q.get("tilt") || 0), YQ = +(Q.get("yaw") || 0); const LOWC = Q.get('cam') === 'low'; const CK = () => [[0, 0.6, 0], [B(2) - 0.2, 0.6, 0], [STRIKE() + 0.4, 1.12, 0.12], [B(7) - 0.2, 1.12, 0.12], [KR0() + 0.5, 1.12, -0.14], [E(8) + 0.2, 1.12, -0.14], [B(9) + 1.3, 0.62, 0], [99, 0.62, 0]];
 function camK(t, j) { const K = CK(); if (t <= K[0][0]) return K[0][j]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) return lerp(K[i - 1][j], K[i][j], ease(seg(t, K[i - 1][0], K[i][0]))); return K[K.length - 1][j]; }
-function tiltAt(t) { return TQ || (COVER ? TILT : camK(t, 1)); } function yawAt(t) { return YQ || (COVER ? 0 : camK(t, 2)); }
+function tiltAt(t) { return TQ || (COVER || (MV && !LOWC) ? TILT : camK(t, 1)); } function yawAt(t) { return YQ || (COVER || (MV && !LOWC) ? 0 : camK(t, 2)); }
 function updateGL(t, cx, cy, z, sun) {
   camSet(cx, cy, z, t);
   SUN.position.set(cx - 820, lerp(900, 520, sun), cy - 640); SUN.target.position.set(cx, 0, cy); SUN.target.updateMatrixWorld();
@@ -453,7 +453,7 @@ function armyOutline(t) { if (!OLM) { OLM = document.createElement("canvas"); OL
     g.save(); g.shadowBlur = 22; g.shadowColor = "#ffb22e"; g.drawImage(OLR, 0, 0); g.shadowBlur = 0; g.drawImage(OLR, 0, 0); g.restore(); } }
 function camAt(t) {
   const bh = HEROES[0].at(t);
-  const K = [[0, [540, 790, 0.62]], [MEET + 0.2, [540, 790, 0.66]], [B(2) - 0.2, [540, 790, 0.68]], [STRIKE() + 0.4, [560, 805, 1.0]], [B(7) - 0.2, [560, 805, 1.0]], [KR0() + 0.5, [590, 790, 1.08]], [E(8) + 0.2, [590, 790, 1.08]], [B(9) + 1.3, [540, 770, 0.74]], [DURATION + 1, [540, 770, 0.76]]];
+  const K = [[0, [540, 790, 0.62]], [MEET + 0.2, [540, 790, 0.66]], [B(2) - 0.1, [540, 790, 0.68]], [STRIKE() + 0.3, [490, 765, 0.8]], [E(3) + 0.1, [490, 765, 0.8]], [B(4) + 0.5, [STC()[0] - 50, STC()[1] + 20, 0.8]], [E(4), [STC()[0] - 50, STC()[1] + 20, 0.8]], [B(5) + 0.3, [440, 800, 0.82]], [E(5), [440, 800, 0.82]], [B(6) + 0.3, [540, 800, 0.74]], [E(6), [540, 800, 0.74]], [B(7) + 0.4, [610, 790, 0.82]], [E(8), [600, 790, 0.82]], [B(9) + 0.8, [540, 770, 0.72]], [DURATION + 1, [540, 770, 0.74]]];
   if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { const k = ease(seg(t, K[i - 1][0], K[i][0])), a = K[i - 1][1], b = K[i][1]; const za = Math.log(a[2]), zb = Math.log(b[2]);
     return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), Math.exp(lerp(za, zb, k))]; } return K[K.length - 1][1]; }
 
