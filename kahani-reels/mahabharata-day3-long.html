@@ -148,7 +148,7 @@ const WF_ = +(Q.get("wf") || 2.0), WR0 = 650;
 let WB = null; function wingBuckets() { if (WB) return WB; WB = {}; for (const s of SOL) if (s.wing) { const d = s.wing < 0 ? 370 - s.x : s.x - 710, b = Math.floor(d / 40) + "" + s.wing; WB[b] = Math.max(WB[b] || -1e9, s.y); } return WB; }
 function wrapInit(s) { const B0 = wingBuckets(), d = s.wing < 0 ? 370 - s.x : s.x - 710; s.wd = Math.max(0, d); s.wq = Math.max(0, (B0[Math.floor(d / 40) + "" + s.wing] ?? s.y) - s.y); }
 const wrapK = (s, st) => ease(seg(st, T.WING + 0.8 + 1.5 * s.wd / 1250, T.WING + 6.5 + 3 * s.wd / 1250)) * (1 - 0.55 * flee1(st)) * (1 - retreat(st));
-const wrapXY = (s, st) => { const cy = 1035 - PADV * mk(st), f0 = s.wing < 0 ? 4.40 : -1.26, ph = f0 - s.wing * WF_ * s.wd / 840, r = WR0 + 1.2 * s.wq; return [540 + Math.cos(ph) * r, cy + Math.sin(ph) * r]; };
+const wrapXY = (s, st) => { const cy = 1035 - PADV * mk(st), f0 = s.wing < 0 ? 4.40 : -1.26, ph = f0 + s.wing * WF_ * s.wd / 840, r = WR0 + 1.2 * s.wq; return [540 + Math.cos(ph) * r, cy + Math.sin(ph) * r]; };
 const war0 = st => ease(seg(st, T.COL - 0.4, T.COL + 0.6)) * (1 - 0.8 * retreat(st));
 const warAmt = st => war0(st) * (1 - 0.5 * flee1(st));
 const wear = st => st < T.COL ? 0 : 0.35 * ease(seg(st, T.COL + 3, T.AFT)) + 0.45 * ease(seg(st, T.AFT, T.SUNSET + 2));
