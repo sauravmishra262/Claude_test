@@ -535,7 +535,7 @@ function armyTag(x, y, a, b, col, al) { g.save(); g.globalAlpha = al; g.font = '
 const ARW = Array.from({ length: 110 }, () => [rnd(), rnd(), rnd(), rnd(), rnd()]);
 function streak(x0, y0, x1, y1, p, arc, col, lw) { const q = p - 0.07, A = PJ(lerp(x0, x1, q), lerp(y0, y1, q), 10 + Math.sin(q * Math.PI) * arc), C = PJ(lerp(x0, x1, p), lerp(y0, y1, p), 10 + Math.sin(p * Math.PI) * arc);
   g.strokeStyle = col; g.lineWidth = lw * (KP ? Math.min(C[2], 1.2) : C[2]); g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(C[0], C[1]); g.stroke(); }
-function arrows(t) { if (CV) return; const w = warAmt(t); const n = Math.round(ARW.length * Math.max(w, 0.3));
+function arrows(t) { if (CV || KCV) return; const w = warAmt(t); const n = Math.round(ARW.length * Math.max(w, 0.3));
   g.lineCap = "round";
   for (let i = 0; i < n; i++) { const [a, b, c, d, e] = ARW[i]; const p = (t * (1.0 + c * 0.6) + d) % 1, up = e < 0.45; const x0 = 120 + a * 840, x1 = x0 + (b - 0.5) * 160;
     const fx = front(x0, t), ky = KWAVE(x0) + advK(t) + fx, py = PFR[clamp((x0 + 40) >> 3, 0, 150)] - advP(t), s0 = up ? py + 10 : ky - 10, s1 = up ? ky - 60 : py + 60;
@@ -738,16 +738,16 @@ function render(t) { const TR = t; t = slowT(t);
   for (const s of SOL) if (t >= s.dieT && t < s.dieT + 0.5) { const [x, y] = solPos(s, s.dieT), [sx, sy, k] = PJ(x, y, 4), u = (t - s.dieT) / 0.5;
     g.fillStyle = `rgba(${s.a === "K" ? "150,70,40" : "110,90,60"},${0.4 * (1 - u)})`; g.beginPath(); g.ellipse(sx, sy, (4 + 12 * u) * k, (4 + 12 * u) * k * SQ, 0, 0, 7); g.fill(); }
   // dust kicked up along the fighting line (thicker right after each hit)
-  if (!COVER) { const w = warAmt(t), hit = Math.max(0, 1 - Math.abs(t - HIT_GADA() - 0.3) / 1.2, 1 - Math.abs(t - PUSH() - 0.3) / 1.2), m = Math.max(0, 1 - Math.abs(t - MEET - 0.2) / 0.9);
+  if (!COVER && !KCV) { const w = warAmt(t), hit = Math.max(0, 1 - Math.abs(t - HIT_GADA() - 0.3) / 1.2, 1 - Math.abs(t - PUSH() - 0.3) / 1.2), m = Math.max(0, 1 - Math.abs(t - MEET - 0.2) / 0.9);
     if (w + hit + m > 0.05) for (let i = 0; i < 26; i++) { const [a, b, c, d] = ARW[i]; const xx = 260 + a * 560 + Math.sin(t * 0.3 + d * 6) * 30, yy = (KF0() + advK(t) + PF0() - advP(t)) / 2 + front(xx, t) + retreat(t) * 0.5 + (b - 0.5) * 50;
       const [sx, sy, k] = PJ(xx, yy, 10 + ((t * 9 + c * 40) % 40)), r = (40 + c * 50 + 60 * hit) * k, al = (0.1 * w + 0.32 * hit + 0.22 * m) * (0.6 + 0.4 * Math.sin(t * 1.3 + i));
       if (al <= 0.01) continue; const gr = g.createRadialGradient(sx, sy, 0, sx, sy, r); gr.addColorStop(0, `rgba(205,172,124,${al})`); gr.addColorStop(1, "rgba(205,172,124,0)"); g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill(); } }
   // heroes: ground light (stepped sun discs, squashed by the tilt) + token floating over the chariot
   const labs = [];
   if (!KCV && (CV || (CVB && (Q.get("cvt") !== "2" || Q.has("ol"))))) armyOutline(t); spot(t);
-  for (const h of HEROES) { const dT = h.dieT ? h.dieT() : 1e9; const [x, y] = h.at(Math.min(t, dT + 0.2)); const dead = t >= dT;
+  for (const h of HEROES) { if (KCV && !(Q.get("cvk") || "krishna,bhishma").split(",").includes(h.id)) continue; const dT = h.dieT ? h.dieT() : 1e9; const [x, y] = h.at(Math.min(t, dT + 0.2)); const dead = t >= dT;
     const lit = dead ? 0 : (h.show(t - 0.3) + h.show(t) + h.show(t + 0.3)) / 3, rr = ROSTER(t) * (h.ros ? 1 : 0); if (!h.ros && !(dead && t < dT + 2.5) && !(h.show(t - 0.6) || h.show(t) || h.show(t + 0.6))) continue;
-    const kq = KP ? kpF(t) : 0, lit2 = lit * (h.id === "krishna" ? 1 - kq : 1 - 0.75 * kq); if (lit2 > 0.01) { const [gx, gy, gk] = PJ(x, y, 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "K" ? "255,128,96" : "110,240,220", lit2 * (h.id === "bhishma" ? 1 : 0.9), 0, t, h.big); g.restore(); }
+    const kq = KP ? (KCV && h.id !== "krishna" && !Q.has("cvd") ? 0 : kpF(t)) : 0, lit2 = lit * (h.id === "krishna" ? 1 - kq : 1 - 0.75 * kq); if (lit2 > 0.01) { const [gx, gy, gk] = PJ(x, y, 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, h.a === "K" ? "255,128,96" : "110,240,220", lit2 * (h.id === "bhishma" ? 1 : 0.9), 0, t, h.big); g.restore(); }
     const [sx, sy, k] = PJ(x, y, 16);
     g.save(); if (dead || (h.faint && h.faint(t))) { g.globalAlpha = 0.55; g.filter = "grayscale(1)"; } g.translate(sx, sy); g.scale(k, k); token(0, 0, h, t); g.restore();
     const beat = h.show(t) || (dead && t < dT + 2.5) ? 1 : 0;
@@ -785,4 +785,4 @@ if (false) { document.getElementById("cvl1").textContent = "24 लाख कौ�
 window.READY = Promise.all([READY_TL, document.fonts.ready, document.fonts.load('800 27px "Baloo 2"')]).then(() => { buildGround(); buildGL(); assignDeaths(); if (CV) for (const s of SOL) s.dieT = 1e9; setupHeroes(); render(0); });
 if (!navigator.webdriver) READY.then(() => { const t0 = performance.now(); const loop = () => { render(((performance.now() - t0) / 1000) % window.DURATION); requestAnimationFrame(loop); }; loop(); });
 </script>
-<script>{ const T = { 3: ["कृष्ण दौड़े", "भीष्म की ओर!", "प्रतिज्ञा टूटी 😳"], 4: ["अभिमन्यु ने चीरा", "माया का अंधेरा!", "सूर्य अस्त्र 😳"], 5: ["कृष्ण ने तोड़ी", "अपनी प्रतिज्ञा!", "भीष्म की ओर दौड़े 😳"], 6: ["शस्त्र न उठाने वाले", "कृष्ण ने उठाया पहिया!", "भीष्म बोले: आइए प्रभु 😳"] }[new URLSearchParams(location.search).get("cvt")]; if (T) addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = T[0]; document.getElementById("cvl2").textContent = T[1]; document.querySelector("#cv .red").textContent = T[2]; }); }</script><script>if (["5","6"].includes(new URLSearchParams(location.search).get("cvt"))) addEventListener("DOMContentLoaded", () => { document.getElementById("cvb").innerHTML = "<b>भीष्म</b> &nbsp;कौरव सेनापति &nbsp;·&nbsp; <i>कृष्ण</i> &nbsp;अर्जुन के सारथी"; });</script></body></html>
+<script>{ const T = { 3: ["कृष्ण दौड़े", "भीष्म की ओर!", "प्रतिज्ञा टूटी 😳"], 4: ["अभिमन्यु ने चीरा", "माया का अंधेरा!", "सूर्य अस्त्र 😳"], 5: ["कृष्ण ने तोड़ी", "अपनी प्रतिज्ञा!", "भीष्म की ओर दौड़े 😳"], 6: ["शस्त्र न उठाने वाले", "कृष्ण ने उठाया पहिया!", "भीष्म बोले: आइए प्रभु 😳"] }[new URLSearchParams(location.search).get("cvt")]; if (T) addEventListener("DOMContentLoaded", () => { document.getElementById("cvl1").textContent = T[0]; document.getElementById("cvl2").textContent = T[1]; document.querySelector("#cv .red").textContent = T[2]; }); }</script><script>if (["5","6"].includes(new URLSearchParams(location.search).get("cvt"))) addEventListener("DOMContentLoaded", () => { document.getElementById("cvb").innerHTML = "<b>भीष्म</b> &nbsp;कौरव सेनापति &nbsp;·&nbsp; <i>कृष्ण</i> &nbsp;अर्जुन के सारथी"; });</script><script>if (["5","6"].includes(new URLSearchParams(location.search).get("cvt")) && new URLSearchParams(location.search).get("cvcam") === "live") addEventListener("DOMContentLoaded", () => { document.getElementById("cvb").style.display = "none"; });</script></body></html>
