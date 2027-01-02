@@ -228,3 +228,65 @@ Disclaimer: यह वीडियो शिक्षा और कथा-वा
 
 #महाभारत #श्रीकृष्ण #Mahabharata
 ```
+
+---
+
+# Krishna version: English title + English-only description
+
+## Title
+```
+Krishna Turned the Chariot, and Lone Arjuna Outmatched 5 Great Warriors | Mahabharata War Day 2
+```
+
+## Description (English only)
+```
+"Take my chariot to the grandsire." When Arjuna said these words, Krishna turned the white-horse chariot straight at Bhishma. Five great warriors then loosed 214 arrows at once, and Arjuna alone cut every one of them down in mid-air. By sunset, Bhishma himself told Drona: "Today no one can defeat Arjuna while Krishna is with him." This is the full story of Day 2 of the Kurukshetra war, told from the Bhishma Parva of the Mahabharata.
+
+Krishna's night with Yudhishthira
+After the heavy losses of the first day, Yudhishthira went to Krishna in the night. Bhishma, he said, was burning the Pandava army the way fire burns dry grass, and he would rather go to the forest than see his warriors die like this. Krishna smiled and told him not to grieve: his brothers were great archers, Dhrishtadyumna would be the cause of Drona's death, and Shikhandi of Bhishma's. In that same gathering Dhrishtadyumna vowed to fight Bhishma, Drona, Kripa and Shalya, all of them, the next day.
+
+The crane and the wall
+At dawn the Pandavas stood in the Krauncharuna, the flying crane formation taught by Brihaspati, the teacher of the gods. Drupada stood at its head, Kuntibhoja and Shaibya at its eyes, and Arjuna, with the Gandiva, at the very front. The white umbrellas over the chariots shone as if many suns were rising together on the horizon. Facing them, Bhishma and Drona spread Duryodhana's eleven akshauhinis from horizon to horizon, and Duryodhana told his commanders that each of them alone could defeat the Pandavas.
+
+Panchajanya answers
+Bhishma's conch rang out, followed by thousands of conches and drums. In answer came Krishna's Panchajanya, Arjuna's Devadatta and Bhima's Paundra, and the two armies crashed together in a cloud of dust.
+
+Krishna turns the chariot
+Bhishma fell upon the Pandava army, and horsemen, chariot warriors and elephants fell fast before him. Arjuna turned to Krishna: take my chariot to the grandsire, or he will wipe out our whole army. Krishna turned the white-horse chariot, and Hanuman on the banner roared so loudly that the Kaurava army trembled. Bhishma loosed 70 arrows, Drona 25, Kripa 50, Shalya 9 and Ashwatthama 60. Arjuna cut all 214 down in mid-air and pierced each of the five in return. Then Bhishma and Arjuna fought arrow for arrow, neither giving ground, and it is said that even the gods watched in wonder.
+
+The lone warriors
+Elsewhere, Drona and Dhrishtadyumna called on divine weapons, and arrows like fire collided in the air. Having lost his horses, his charioteer and his mace, Dhrishtadyumna stood his ground on foot with a sword and a shield until Bhima came to his rescue. Duryodhana then sent the whole Kalinga army against Bhima, and Bhima crushed it alone, with bow, mace and sword. When Bhishma came to save the Kalingas, Satyaki's arrow struck down his charioteer, and the runaway horses carried the grandsire off the field.
+
+The sky goes dark
+In the evening Abhimanyu faced Duryodhana's son Lakshmana, and when Arjuna arrived to stand by his son, whoever came within reach of his arrows did not survive. Arjuna filled the sky with so many arrows that darkness fell over the battlefield, and the Kaurava army began to flee.
+
+Bhishma's words
+At the victory, Krishna and Arjuna blew their conches. Then Bhishma said to Drona: "Today no one can defeat Arjuna while Krishna is with him. Our soldiers are fleeing and the sun is setting." And he called off the second day's fighting.
+
+Krishna at every turn
+On this day Krishna stood by the Pandavas at every turn: he gave hope to a broken Yudhishthira at night, answered the Kaurava conches with his Panchajanya at dawn, drove Arjuna's chariot against Bhishma himself, and at sunset blew the victory conch with Arjuna. The night before, Yudhishthira had spoken of the forest. That evening his army came home victorious.
+
+In which moment of this day do you think Krishna's support mattered most? Tell us in the comments.
+
+Chapters
+0:00 Day 2
+0:35 Yudhishthira and Krishna
+1:08 The Krauncharuna formation
+1:54 The Kaurava answer
+2:22 Conches and the clash
+2:44 Bhishma attacks
+3:01 Krishna turns the chariot
+3:52 Drona vs Dhrishtadyumna
+4:32 The Kalinga army
+5:08 Bhima alone
+7:00 Bhishma's chariot bolts
+7:37 Abhimanyu and Arjuna
+8:34 Sunset: Bhishma's words
+
+Every day of the Mahabharata war, from Day 1 to Day 18. Next: Day 3, and Bhishma's Garuda formation.
+
+Source: Mahabharata (Ved Vyasa), Bhishma Parva.
+Disclaimer: This video is for education and storytelling. The armies, formations and weapon effects are artistic visualizations. The voice was made with the help of AI.
+
+#Krishna #Mahabharata #Kurukshetra
+```
