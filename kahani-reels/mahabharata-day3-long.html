@@ -461,36 +461,36 @@ function camKeys() { const K = (t, f, z, tl, yw) => [t, f, z, tl, yw];
     K(B(25) + 0.5, ["arjuna", 0, 20], 2.2, 1.2, -0.25), K(E(25), ["arjuna", 0, 20], 2.3, 1.25, -0.35),
     // march and collision: the wings slam onto the horns
     K(T.MARCH, [540, 560], 0.5, 1.12, 2.85), K(T.COL + 0.2, [540, 640], 0.56, 1.08, 2.7), K(T.WING + 1.2, [540, 640], 0.56, 1.0, 2.35),
-    K(B(27) + 0.5, [1050, 580], 1.3, 1.1, 0.3), K(E(27), [60, 580], 1.3, 1.1, -0.3), K(B(28) + 0.5, [540, 780], 0.9, 1.35, 0.1), K(E(28), [540, 780], 0.95, 1.38, 0.2),
+    K(B(27) + 0.5, [880, 600], 1.9, 1.34, 0.95), K(E(27), [200, 600], 1.9, 1.34, -0.95), K(B(28) + 0.5, [540, 780], 0.9, 1.35, 0.1), K(E(28), [540, 780], 0.95, 1.38, 0.2),
     K(B(29) + 0.5, [700, 640], 1.6, 1.15, 0.2), K(E(29), [400, 640], 1.6, 1.15, -0.1), K(B(30) + 0.6, [540, 620], 0.55, 1.05, -1.25), K(E(30), [540, 620], 0.55, 1.05, -1.0),
     // Arjuna surrounded
-    K(B(31) + 0.5, ["arjuna"], 1.5, 0.84, -0.15), K(E(31), ["arjuna"], 1.4, 0.82, -0.2), K(T.LOC, ["arjuna"], 1.6, 0.88, -0.1), K(T.GOLD, ["arjuna"], 1.9, 0.9, -0.05), K(E(33), ["arjuna"], 1.7, 0.9, 0),
-    K(B(34) + 0.4, ["arjuna"], 1.5, 1.2, -0.2), K(E(34), ["arjuna"], 1.4, 1.25, -0.3),
+    K(B(31) + 0.5, ["arjuna"], 1.5, 0.84, -0.15), K(E(31), ["arjuna"], 1.4, 0.82, -0.2), K(T.LOC, ["arjuna"], 2.1, 1.3, -2.55), K(T.GOLD, ["arjuna"], 2.3, 1.32, -2.35), K(E(33), ["arjuna"], 2.0, 1.28, -2.2),
+    K(B(34) + 0.4, ["arjuna"], 1.6, 1.22, -1.9), K(E(34), ["arjuna"], 1.4, 1.2, -1.2),
     // Satyaki and Abhimanyu
-    K(B(35) + 0.5, ["satyaki"], 1.7, 0.86, 0.1), K(T.SBRK, ["satyaki"], 2.2, 0.9, 0.15), K(T.SJUMP, ["abhi", -40, 0], 2.3, 0.9, 0.1), K(E(36), ["abhi"], 2.2, 0.9, 0.05), K(B(37) + 0.5, ["abhi"], 1.6, 0.86, 0), K(E(37), ["abhi"], 1.5, 0.84, -0.05),
+    K(B(35) + 0.5, ["satyaki"], 1.7, 0.86, 0.1), K(T.SBRK, ["satyaki"], 2.0, 1.36, 0.4), K(T.SJUMP, ["abhi", -40, 0], 2.1, 1.34, 0.3), K(E(36), ["abhi"], 2.0, 1.3, 0.2), K(B(37) + 0.5, ["abhi"], 1.6, 0.86, 0), K(E(37), ["abhi"], 1.5, 0.84, -0.05),
     // Bhima, Ghatotkacha, Duryodhana's fall
     K(B(38) + 0.5, [780, 900], 1.4, 0.86, 0.2), K(E(38), [780, 900], 1.5, 0.88, 0.25), K(B(39) + 0.4, [800, 760], 1.3, 0.84, 0.15), K(E(39), ["bdur"], 1.6, 0.86, 0.2), K(B(40) + 0.4, ["ghat"], 1.9, 1.1, 0.3), K(E(40), ["ghat"], 2.0, 1.12, 0.35),
-    K(B(41) + 0.3, ["bdur"], 1.9, 0.9, 0.2), K(T.BHIT, ["duryo"], 2.4, 0.92, 0.15), K(E(42), ["duryo"], 2.5, 0.92, 0.1), K(T.CARRY + 1.5, ["duryo"], 1.5, 0.84, 0.05),
+    K(B(41) + 0.3, ["bdur"], 1.9, 1.3, 0.45), K(T.BHIT, ["duryo"], 2.1, 1.36, 0.5), K(E(42), ["duryo"], 2.2, 1.34, 0.4), K(T.CARRY + 1.5, ["duryo"], 1.5, 0.84, 0.05),
     K(B(44) + 0.5, [650, 500], 0.8, 0.7, 0), K(E(45), [500, 520], 0.8, 0.72, 0), K(B(46) + 0.4, [500, 820], 1.3, 0.86, 0), K(E(46), [500, 820], 1.3, 0.86, 0),
     // the taunt and Bhishma's vow
     K(B(47) + 0.5, ["duryo"], 1.4, 0.84, 0.1), K(E(47), ["duryo"], 1.5, 0.84, 0.05), K(B(48) + 0.5, ["dbh"], 1.8, 1.1, 0.25), K(E(51), ["dbh"], 2.2, 1.18, 0.4),
     K(B(52) + 0.3, ["bhishma", 0, 20], 2.4, 1.2, 0.3), K(E(54), ["bhishma", 0, 20], 2.5, 1.22, 0.2), K(T.VOW1, ["bhishma", 0, 20], 2.2, 1.15, 0.1), K(E(56), ["bhishma"], 1.6, 0.9, 0),
     K(B(57) + 0.4, ["duryo"], 1.6, 1.2, 0.2), K(E(58), [540, 740], 0.65, 0.64, 0),
     // Bhishma's storm
-    K(B(59) + 0.5, [540, 560], 0.55, 1.08, 2.8), K(B(60) + 0.4, ["bhishma"], 1.5, 0.86, 0), K(E(61), ["bhishma"], 1.7, 0.9, 0.1), K(B(62) + 0.5, ["bhishma"], 1.6, 0.88, -0.1), K(T.FIRE, ["bhishma"], 1.9, 1.05, 0.1),
+    K(B(59) + 0.5, [540, 560], 0.55, 1.08, 2.8), K(B(60) + 0.4, ["bhishma"], 1.5, 0.86, 0), K(E(61), ["bhishma"], 1.7, 0.9, 0.1), K(B(62) + 0.5, ["bhishma"], 1.6, 0.88, -0.1), K(T.FIRE, ["bhishma"], 1.8, 1.38, 0.3),
     K(B(64) + 0.5, [560, 1040], 0.95, 0.75, 0), K(T.EAST, [760, 1020], 1.0, 0.75, 0.05), K(T.WEST, [360, 1020], 1.0, 0.75, -0.05), K(B(66) + 0.5, [540, 1150], 0.75, 0.66, 0), K(E(67), [540, 1200], 0.78, 0.7, 0),
     // Krishna sends Arjuna at Bhishma
     K(B(68) + 0.5, ["arjuna", 0, 20], 2.2, 1.2, -0.3), K(E(71), ["arjuna", 0, 20], 2.4, 1.25, -0.45), K(B(72) + 0.5, ["arjuna"], 1.3, 0.86, -0.1), K(E(73), ["duel"], 1.3, 0.86, 0),
-    K(B(74) + 0.5, ["arjuna"], 2.0, 0.9, -0.1), K(E(75), ["arjuna"], 2.0, 0.92, -0.05), K(B(76) + 0.3, ["duel"], 1.7, 1.18, 0.1), K(E(77), ["duel"], 1.8, 1.2, 0.1),
+    K(B(74) + 0.5, ["arjuna"], 2.0, 0.9, -0.1), K(E(75), ["arjuna"], 2.0, 0.92, -0.05), K(B(76) + 0.3, ["duel"], 1.6, 1.38, 0.2), K(E(77), ["duel"], 1.7, 1.38, 0.15),
     K(B(79) + 0.4, ["bhishma", 0, 20], 2.3, 1.2, 0.25), K(E(79), ["bhishma", 0, 20], 2.4, 1.22, 0.3), K(B(80) + 0.4, ["duel"], 1.8, 1.12, 0.05), K(E(80), ["arjuna"], 2.2, 1.0, -0.1),
     K(B(81) + 0.4, ["bhishma", 0, 10], 1.9, 1.25, 0.3), K(E(82), ["arjuna"], 2.2, 1.2, -0.3), K(B(83) + 0.5, [540, 1000], 0.8, 0.7, 0), K(E(84), ["duel"], 1.6, 1.1, 0),
     // the Sudarshan and the tenth step
     K(T.KJ - 0.3, ["kri"], 2.3, 1.18, 0.25), K(E(86), ["kri"], 2.2, 1.2, 0.35), K(T.TREM, ["kri", 0, 10], 1.9, 1.28, 0.45), K(E(88), ["kri"], 2.0, 1.3, 0.3), K(B(89) + 0.5, ["duel"], 1.2, 1.0, 0.1), K(E(90), ["duel"], 1.4, 1.1, 0.05),
     K(B(91) + 0.3, ["bhishma", 0, 20], 2.4, 1.2, -0.2), K(E(93), ["bhishma", 0, 20], 2.6, 1.24, -0.3), K(B(94) + 0.4, ["duel"], 1.9, 1.15, 0.2), K(T.DRAG, ["kri"], 2.1, 1.2, 0.35),
-    K(T.TEN - 0.5, ["kri"], 2.4, 1.25, 0.4), K(T.TEN + 0.8, ["kri"], 2.2, 1.22, 0.35), K(E(96), ["duel"], 1.9, 1.15, 0.2), K(B(97) + 0.5, ["kri"], 2.6, 1.2, 0.1), K(E(99), ["kri"], 2.7, 1.22, -0.1),
+    K(T.TEN - 0.5, ["kri"], 2.2, 1.36, 0.45), K(T.TEN + 0.8, ["kri"], 2.1, 1.36, 0.4), K(E(96), ["duel"], 1.9, 1.15, 0.2), K(B(97) + 0.5, ["kri"], 2.6, 1.2, 0.1), K(E(99), ["kri"], 2.7, 1.22, -0.1),
     K(B(100) + 0.4, ["duel"], 1.5, 1.0, 0), K(T.REMOUNT, ["arjuna"], 2.0, 1.15, -0.2), K(T.PANCH, ["arjuna", 0, 20], 1.8, 1.3, -0.25), K(E(102), ["arjuna", 0, 20], 1.5, 1.36, -0.2),
     // into the Kaurava army; the Mahendra astra
-    K(B(103) + 0.5, ["arjuna"], 1.3, 0.86, 0), K(E(103), ["arjuna"], 1.4, 0.86, 0), K(B(104) + 0.4, ["arjuna", 40, -40], 1.5, 0.86, 0.05), K(E(105), ["arjuna"], 1.6, 0.88, 0),
+    K(B(103) + 0.5, ["arjuna"], 1.3, 0.86, 0), K(E(103), ["arjuna"], 1.4, 0.86, 0), K(B(104) + 0.4, ["arjuna", 40, -40], 1.6, 1.34, -0.3), K(E(105), ["arjuna"], 1.6, 1.32, -0.2),
     K(T.GAND - 0.5, ["arjuna"], 2.0, 1.2, -0.1), K(T.MAH, [540, 300], 0.78, 1.26, 0.0), K(E(107), [540, 250], 0.72, 1.2, 0.05), K(B(108) + 0.5, [540, 300], 0.9, 0.9, 0), K(E(109), [540, 250], 0.68, 0.7, 0),
     // sunset, back to camp, the night, the end
     K(B(110) + 0.5, [540, 400], 0.55, 1.05, 2.6), K(B(111) + 0.5, [540, 800], 0.9, 1.38, 0.3), K(E(111), [540, 1500], 1.0, 1.2, 0.1), K(B(112) + 0.4, ["kcamp"], 1.3, 1.34, 0.2), K(E(113), ["kcamp"], 1.5, 1.3, 0.05),
@@ -907,8 +907,8 @@ function render(t) {
   const HF = Q.get("heroes") ? Q.get("heroes").split(",") : null, hideNight = night(st) > 0.5;
   for (const h of HEROES) { if (!h.vis(st) || hideNight || (Q.get("clean") === "2" && !HF) || (HF && !HF.includes(h.id))) continue; const [x, y] = h.at(st);
     const lit = (+h.show(st - 0.3) + +h.show(st) + +h.show(st + 0.3)) / 3;
-    if (lit > 0) { const [gx, gy, gk] = PJ(x, y, 1); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, HCOL[h.a], lit * 0.95 * nt, st, h.big); g.restore(); }
-    const [sx, sy, k] = PJ(x, y, 16); g.save(); g.globalAlpha = nt * (h.id === "duryo" && st > T.FAINT && st < T.CARRY + 3 ? 0.75 : 1); g.translate(sx, sy); g.scale(k * 1.15, k * 1.15); token(0, 0, h, st, h.foot(st), false); g.restore();
+    if (lit > 0) { const [gx, gy, gk0] = PJ(x, y, 1), gk = Math.min(gk0, 1.7); g.save(); g.translate(gx, gy); g.scale(gk, gk * SQ); heroLight(0, 0, HCOL[h.a], lit * 0.95 * nt, st, h.big); g.restore(); }
+    const [sx, sy, k0] = PJ(x, y, 16), k = Math.min(k0, 1.45); g.save(); g.globalAlpha = nt * (h.id === "duryo" && st > T.FAINT && st < T.CARRY + 3 ? 0.75 : 1); g.translate(sx, sy); g.scale(k * 1.15, k * 1.15); token(0, 0, h, st, h.foot(st), false); g.restore();
     if (h.show(st) || HF) labs.push([sx, sy, h, nt]); }
   arrowsFx(st); heroFx(st, t); ringFx(st); satFx(st); bhimaFx(st, t); vowFx(st); stormFx(st); duelFx3(st); krishnaFx(st, t); javFx(st, t); mahFx(st); campLights(st); wingBanners(st);
   // grading: the dust that hid the sun, Bhishma's blaze, evening glow, night blue, vignette
