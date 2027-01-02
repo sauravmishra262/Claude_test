@@ -295,6 +295,8 @@ async function render(t) {
 let READY = null;
 export function start(cfg) {
   CFG = cfg; PLACES = cfg.PLACES;
+  const TK = Q.get("thumb"), TH = TK && cfg.THUMBS && cfg.THUMBS[TK];   // ?thumb=<key>: one custom thumbnail scene, no video overlays, with the page's own thumbnail text
+  if (TH) { stage.classList.add("clean"); cfg.SHOTS = () => [[0, { art: TH.art, zoom: [1, 1] }]]; cfg.CHAPTERS = () => []; stage.insertAdjacentHTML("beforeend", `<style>${TH.css || ""}</style><div id="thumbtxt" style="position:absolute;inset:0;z-index:50">${TH.html}</div>`); }
   hookEl.innerHTML = `<div class="ser">${cfg.HOOK.tag}</div><div class="tl">${cfg.HOOK.l1}</div><div class="tl2">${cfg.HOOK.l2}</div>`;
   let EN = null;
   READY = Promise.all([buildMap(), (cfg.EN ? fetch(cfg.EN).then(r => r.text()).then(x => EN = x.split("\n")) : Promise.resolve()).then(() => fetch(cfg.VO + "-timeline.json")).then(r => r.json()).then(d => {
