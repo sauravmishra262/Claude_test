@@ -2,7 +2,7 @@
 
 ## Voice style (one line, paste into AI Studio)
 ```
-Deep, powerful Hindi storyteller, medium-fast pace, no pauses between sentences, dramatic and weighty.
+Confident Hindi storyteller, medium-fast pace, no pauses between sentences, dramatic but clear.
 ```
 
 ## Voice script v3 (hard-hitting everyday words; record as ONE file, one line after another)
