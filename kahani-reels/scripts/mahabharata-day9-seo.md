@@ -1,7 +1,7 @@
 # महाभारत · नौवाँ दिन: SEO copy-paste (Krishna focus)
 
 Video: `out/mahabharata-day9-3d-krishna.mp4` (ground-view chase, the owner's pick)
-Cover 1: `out/thumbnails/myth-maha-day9-3d-cover-k1.png` ("कृष्ण ने तोड़ी / अपनी प्रतिज्ञा!" + "भीष्म की ओर दौड़े 😳", low camera behind Krishna with the wheel)
+Cover 1: `out/thumbnails/myth-maha-day9-3d-cover-k1.png` ("कृष्ण ने तोड़ी / अपनी प्रतिज्ञा!" + "भीष्म की ओर दौड़े 😳", same top view as cover 2)
 Cover 2: `out/thumbnails/myth-maha-day9-3d-cover-k2.png` ("शस्त्र न उठाने वाले / कृष्ण ने उठाया पहिया!" + "भीष्म बोले: आइए प्रभु 😳", top view of the cleared path to Bhishma)
 
 ## Title 1 (goes with cover 1)
